@@ -36,6 +36,12 @@ module Aws::MailManager
     AddressLists = Shapes::ListShape.new(name: 'AddressLists')
     AddressPageSize = Shapes::IntegerShape.new(name: 'AddressPageSize')
     AddressPrefix = Shapes::StringShape.new(name: 'AddressPrefix')
+    AgentCoreHarnessReplyEngine = Shapes::StructureShape.new(name: 'AgentCoreHarnessReplyEngine')
+    AgentCoreRuntimeReplyEngine = Shapes::StructureShape.new(name: 'AgentCoreRuntimeReplyEngine')
+    AgentHarnessArn = Shapes::StringShape.new(name: 'AgentHarnessArn')
+    AgentHarnessQualifier = Shapes::StringShape.new(name: 'AgentHarnessQualifier')
+    AgentRuntimeArn = Shapes::StringShape.new(name: 'AgentRuntimeArn')
+    AgentRuntimeQualifier = Shapes::StringShape.new(name: 'AgentRuntimeQualifier')
     Analysis = Shapes::StructureShape.new(name: 'Analysis')
     AnalyzerArn = Shapes::StringShape.new(name: 'AnalyzerArn')
     Archive = Shapes::StructureShape.new(name: 'Archive')
@@ -50,6 +56,7 @@ module Aws::MailManager
     ArchiveFilters = Shapes::StructureShape.new(name: 'ArchiveFilters')
     ArchiveId = Shapes::StringShape.new(name: 'ArchiveId')
     ArchiveIdString = Shapes::StringShape.new(name: 'ArchiveIdString')
+    ArchiveMessageThread = Shapes::StructureShape.new(name: 'ArchiveMessageThread')
     ArchiveNameString = Shapes::StringShape.new(name: 'ArchiveNameString')
     ArchiveRetention = Shapes::UnionShape.new(name: 'ArchiveRetention')
     ArchiveState = Shapes::StringShape.new(name: 'ArchiveState')
@@ -57,12 +64,17 @@ module Aws::MailManager
     ArchiveStringExpression = Shapes::StructureShape.new(name: 'ArchiveStringExpression')
     ArchiveStringOperator = Shapes::StringShape.new(name: 'ArchiveStringOperator')
     ArchiveStringToEvaluate = Shapes::UnionShape.new(name: 'ArchiveStringToEvaluate')
+    ArchiveThreadLinkState = Shapes::StringShape.new(name: 'ArchiveThreadLinkState')
+    ArchiveThreadMessage = Shapes::StructureShape.new(name: 'ArchiveThreadMessage')
+    ArchiveThreadMessageList = Shapes::ListShape.new(name: 'ArchiveThreadMessageList')
+    ArchiveThreadStatus = Shapes::StringShape.new(name: 'ArchiveThreadStatus')
     ArchivedMessageId = Shapes::StringShape.new(name: 'ArchivedMessageId')
     ArchivesList = Shapes::ListShape.new(name: 'ArchivesList')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BounceAction = Shapes::StructureShape.new(name: 'BounceAction')
     BounceMessage = Shapes::StringShape.new(name: 'BounceMessage')
     CAContent = Shapes::StringShape.new(name: 'CAContent')
+    ConfigurationSetName = Shapes::StringShape.new(name: 'ConfigurationSetName')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     CreateAddonInstanceRequest = Shapes::StructureShape.new(name: 'CreateAddonInstanceRequest')
     CreateAddonInstanceResponse = Shapes::StructureShape.new(name: 'CreateAddonInstanceResponse')
@@ -108,6 +120,8 @@ module Aws::MailManager
     DropAction = Shapes::StructureShape.new(name: 'DropAction')
     EmailAddress = Shapes::StringShape.new(name: 'EmailAddress')
     EmailReceivedHeadersList = Shapes::ListShape.new(name: 'EmailReceivedHeadersList')
+    EmailReferencesList = Shapes::ListShape.new(name: 'EmailReferencesList')
+    EmailReplyToList = Shapes::ListShape.new(name: 'EmailReplyToList')
     Envelope = Shapes::StructureShape.new(name: 'Envelope')
     ErrorMessage = Shapes::StringShape.new(name: 'ErrorMessage')
     ExportDestinationConfiguration = Shapes::UnionShape.new(name: 'ExportDestinationConfiguration')
@@ -206,6 +220,7 @@ module Aws::MailManager
     KmsKeyId = Shapes::StringShape.new(name: 'KmsKeyId')
     LambdaFunctionArn = Shapes::StringShape.new(name: 'LambdaFunctionArn')
     LambdaInvocationType = Shapes::StringShape.new(name: 'LambdaInvocationType')
+    LambdaReplyEngine = Shapes::StructureShape.new(name: 'LambdaReplyEngine')
     LambdaRetryTimeMinutes = Shapes::IntegerShape.new(name: 'LambdaRetryTimeMinutes')
     ListAddonInstancesRequest = Shapes::StructureShape.new(name: 'ListAddonInstancesRequest')
     ListAddonInstancesResponse = Shapes::StructureShape.new(name: 'ListAddonInstancesResponse')
@@ -265,6 +280,10 @@ module Aws::MailManager
     RelayServerPort = Shapes::IntegerShape.new(name: 'RelayServerPort')
     Relays = Shapes::ListShape.new(name: 'Relays')
     ReplaceRecipientAction = Shapes::StructureShape.new(name: 'ReplaceRecipientAction')
+    ReplyAction = Shapes::StructureShape.new(name: 'ReplyAction')
+    ReplyEngine = Shapes::UnionShape.new(name: 'ReplyEngine')
+    ReplyFromEmailAddress = Shapes::StringShape.new(name: 'ReplyFromEmailAddress')
+    ReplyRetryTimeMinutes = Shapes::IntegerShape.new(name: 'ReplyRetryTimeMinutes')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     ResultField = Shapes::StringShape.new(name: 'ResultField')
     RetentionPeriod = Shapes::StringShape.new(name: 'RetentionPeriod')
@@ -300,6 +319,9 @@ module Aws::MailManager
     RuleNumberToEvaluate = Shapes::UnionShape.new(name: 'RuleNumberToEvaluate')
     RuleSet = Shapes::StructureShape.new(name: 'RuleSet')
     RuleSetArn = Shapes::StringShape.new(name: 'RuleSetArn')
+    RuleSetFilter = Shapes::MapShape.new(name: 'RuleSetFilter')
+    RuleSetFilterKey = Shapes::StringShape.new(name: 'RuleSetFilterKey')
+    RuleSetFilterValue = Shapes::StringShape.new(name: 'RuleSetFilterValue')
     RuleSetId = Shapes::StringShape.new(name: 'RuleSetId')
     RuleSetName = Shapes::StringShape.new(name: 'RuleSetName')
     RuleSets = Shapes::ListShape.new(name: 'RuleSets')
@@ -389,6 +411,7 @@ module Aws::MailManager
     UpdateTrafficPolicyRequest = Shapes::StructureShape.new(name: 'UpdateTrafficPolicyRequest')
     UpdateTrafficPolicyResponse = Shapes::StructureShape.new(name: 'UpdateTrafficPolicyResponse')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
+    ValidationExceptionReason = Shapes::StringShape.new(name: 'ValidationExceptionReason')
     VpcEndpointId = Shapes::StringShape.new(name: 'VpcEndpointId')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
@@ -426,6 +449,14 @@ module Aws::MailManager
     AddressList.struct_class = Types::AddressList
 
     AddressLists.member = Shapes::ShapeRef.new(shape: AddressList)
+
+    AgentCoreHarnessReplyEngine.add_member(:agent_harness_arn, Shapes::ShapeRef.new(shape: AgentHarnessArn, required: true, location_name: "AgentHarnessArn"))
+    AgentCoreHarnessReplyEngine.add_member(:harness_qualifier, Shapes::ShapeRef.new(shape: AgentHarnessQualifier, location_name: "HarnessQualifier"))
+    AgentCoreHarnessReplyEngine.struct_class = Types::AgentCoreHarnessReplyEngine
+
+    AgentCoreRuntimeReplyEngine.add_member(:agent_runtime_arn, Shapes::ShapeRef.new(shape: AgentRuntimeArn, required: true, location_name: "AgentRuntimeArn"))
+    AgentCoreRuntimeReplyEngine.add_member(:runtime_qualifier, Shapes::ShapeRef.new(shape: AgentRuntimeQualifier, location_name: "RuntimeQualifier"))
+    AgentCoreRuntimeReplyEngine.struct_class = Types::AgentCoreRuntimeReplyEngine
 
     Analysis.add_member(:analyzer, Shapes::ShapeRef.new(shape: AnalyzerArn, required: true, location_name: "Analyzer"))
     Analysis.add_member(:result_field, Shapes::ShapeRef.new(shape: ResultField, required: true, location_name: "ResultField"))
@@ -465,6 +496,10 @@ module Aws::MailManager
     ArchiveFilters.add_member(:unless, Shapes::ShapeRef.new(shape: ArchiveFilterConditions, location_name: "Unless"))
     ArchiveFilters.struct_class = Types::ArchiveFilters
 
+    ArchiveMessageThread.add_member(:status, Shapes::ShapeRef.new(shape: ArchiveThreadStatus, required: true, location_name: "Status"))
+    ArchiveMessageThread.add_member(:messages, Shapes::ShapeRef.new(shape: ArchiveThreadMessageList, required: true, location_name: "Messages"))
+    ArchiveMessageThread.struct_class = Types::ArchiveMessageThread
+
     ArchiveRetention.add_member(:retention_period, Shapes::ShapeRef.new(shape: RetentionPeriod, location_name: "RetentionPeriod"))
     ArchiveRetention.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ArchiveRetention.add_member_subclass(:retention_period, Types::ArchiveRetention::RetentionPeriod)
@@ -481,6 +516,14 @@ module Aws::MailManager
     ArchiveStringToEvaluate.add_member_subclass(:attribute, Types::ArchiveStringToEvaluate::Attribute)
     ArchiveStringToEvaluate.add_member_subclass(:unknown, Types::ArchiveStringToEvaluate::Unknown)
     ArchiveStringToEvaluate.struct_class = Types::ArchiveStringToEvaluate
+
+    ArchiveThreadMessage.add_member(:archived_message_id, Shapes::ShapeRef.new(shape: ArchivedMessageId, required: true, location_name: "ArchivedMessageId"))
+    ArchiveThreadMessage.add_member(:parent_archived_message_id, Shapes::ShapeRef.new(shape: ArchivedMessageId, location_name: "ParentArchivedMessageId"))
+    ArchiveThreadMessage.add_member(:received_timestamp, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ReceivedTimestamp"))
+    ArchiveThreadMessage.add_member(:link_state, Shapes::ShapeRef.new(shape: ArchiveThreadLinkState, required: true, location_name: "LinkState"))
+    ArchiveThreadMessage.struct_class = Types::ArchiveThreadMessage
+
+    ArchiveThreadMessageList.member = Shapes::ShapeRef.new(shape: ArchiveThreadMessage)
 
     ArchivesList.member = Shapes::ShapeRef.new(shape: Archive)
 
@@ -646,6 +689,10 @@ module Aws::MailManager
 
     EmailReceivedHeadersList.member = Shapes::ShapeRef.new(shape: String)
 
+    EmailReferencesList.member = Shapes::ShapeRef.new(shape: String)
+
+    EmailReplyToList.member = Shapes::ShapeRef.new(shape: String)
+
     Envelope.add_member(:helo, Shapes::ShapeRef.new(shape: String, location_name: "Helo"))
     Envelope.add_member(:from, Shapes::ShapeRef.new(shape: String, location_name: "From"))
     Envelope.add_member(:to, Shapes::ShapeRef.new(shape: StringList, location_name: "To"))
@@ -737,6 +784,7 @@ module Aws::MailManager
     GetArchiveMessageResponse.add_member(:message_download_link, Shapes::ShapeRef.new(shape: S3PresignedURL, location_name: "MessageDownloadLink"))
     GetArchiveMessageResponse.add_member(:metadata, Shapes::ShapeRef.new(shape: Metadata, location_name: "Metadata"))
     GetArchiveMessageResponse.add_member(:envelope, Shapes::ShapeRef.new(shape: Envelope, location_name: "Envelope"))
+    GetArchiveMessageResponse.add_member(:thread, Shapes::ShapeRef.new(shape: ArchiveMessageThread, location_name: "Thread"))
     GetArchiveMessageResponse.struct_class = Types::GetArchiveMessageResponse
 
     GetArchiveRequest.add_member(:archive_id, Shapes::ShapeRef.new(shape: ArchiveIdString, required: true, location_name: "ArchiveId"))
@@ -901,6 +949,8 @@ module Aws::MailManager
     IngressPoint.add_member(:status, Shapes::ShapeRef.new(shape: IngressPointStatus, required: true, location_name: "Status"))
     IngressPoint.add_member(:type, Shapes::ShapeRef.new(shape: IngressPointType, required: true, location_name: "Type"))
     IngressPoint.add_member(:a_record, Shapes::ShapeRef.new(shape: IngressPointARecord, location_name: "ARecord"))
+    IngressPoint.add_member(:rule_set_id, Shapes::ShapeRef.new(shape: RuleSetId, location_name: "RuleSetId"))
+    IngressPoint.add_member(:traffic_policy_id, Shapes::ShapeRef.new(shape: TrafficPolicyId, location_name: "TrafficPolicyId"))
     IngressPoint.struct_class = Types::IngressPoint
 
     IngressPointAuthConfiguration.add_member(:ingress_point_password_configuration, Shapes::ShapeRef.new(shape: IngressPointPasswordConfiguration, location_name: "IngressPointPasswordConfiguration"))
@@ -959,6 +1009,9 @@ module Aws::MailManager
     Ipv4Cidrs.member = Shapes::ShapeRef.new(shape: Ipv4Cidr)
 
     Ipv6Cidrs.member = Shapes::ShapeRef.new(shape: Ipv6Cidr)
+
+    LambdaReplyEngine.add_member(:function_arn, Shapes::ShapeRef.new(shape: LambdaFunctionArn, required: true, location_name: "FunctionArn"))
+    LambdaReplyEngine.struct_class = Types::LambdaReplyEngine
 
     ListAddonInstancesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
     ListAddonInstancesRequest.add_member(:page_size, Shapes::ShapeRef.new(shape: PageSize, location_name: "PageSize"))
@@ -1045,6 +1098,7 @@ module Aws::MailManager
     ListRelaysResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
     ListRelaysResponse.struct_class = Types::ListRelaysResponse
 
+    ListRuleSetsRequest.add_member(:filter, Shapes::ShapeRef.new(shape: RuleSetFilter, location_name: "Filter"))
     ListRuleSetsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
     ListRuleSetsRequest.add_member(:page_size, Shapes::ShapeRef.new(shape: PageSize, location_name: "PageSize"))
     ListRuleSetsRequest.struct_class = Types::ListRuleSetsRequest
@@ -1156,6 +1210,24 @@ module Aws::MailManager
     ReplaceRecipientAction.add_member(:replace_with, Shapes::ShapeRef.new(shape: Recipients, location_name: "ReplaceWith"))
     ReplaceRecipientAction.struct_class = Types::ReplaceRecipientAction
 
+    ReplyAction.add_member(:action_failure_policy, Shapes::ShapeRef.new(shape: ActionFailurePolicy, location_name: "ActionFailurePolicy"))
+    ReplyAction.add_member(:role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "RoleArn"))
+    ReplyAction.add_member(:engine, Shapes::ShapeRef.new(shape: ReplyEngine, required: true, location_name: "Engine"))
+    ReplyAction.add_member(:from_email_address, Shapes::ShapeRef.new(shape: ReplyFromEmailAddress, required: true, location_name: "FromEmailAddress"))
+    ReplyAction.add_member(:retry_time_minutes, Shapes::ShapeRef.new(shape: ReplyRetryTimeMinutes, location_name: "RetryTimeMinutes"))
+    ReplyAction.add_member(:configuration_set_name, Shapes::ShapeRef.new(shape: ConfigurationSetName, location_name: "ConfigurationSetName"))
+    ReplyAction.struct_class = Types::ReplyAction
+
+    ReplyEngine.add_member(:lambda, Shapes::ShapeRef.new(shape: LambdaReplyEngine, location_name: "Lambda"))
+    ReplyEngine.add_member(:agent_core_runtime, Shapes::ShapeRef.new(shape: AgentCoreRuntimeReplyEngine, location_name: "AgentCoreRuntime"))
+    ReplyEngine.add_member(:agent_core_harness, Shapes::ShapeRef.new(shape: AgentCoreHarnessReplyEngine, location_name: "AgentCoreHarness"))
+    ReplyEngine.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ReplyEngine.add_member_subclass(:lambda, Types::ReplyEngine::Lambda)
+    ReplyEngine.add_member_subclass(:agent_core_runtime, Types::ReplyEngine::AgentCoreRuntime)
+    ReplyEngine.add_member_subclass(:agent_core_harness, Types::ReplyEngine::AgentCoreHarness)
+    ReplyEngine.add_member_subclass(:unknown, Types::ReplyEngine::Unknown)
+    ReplyEngine.struct_class = Types::ReplyEngine
+
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     ResourceNotFoundException.struct_class = Types::ResourceNotFoundException
 
@@ -1170,6 +1242,8 @@ module Aws::MailManager
     Row.add_member(:has_attachments, Shapes::ShapeRef.new(shape: Boolean, location_name: "HasAttachments"))
     Row.add_member(:received_headers, Shapes::ShapeRef.new(shape: EmailReceivedHeadersList, location_name: "ReceivedHeaders"))
     Row.add_member(:in_reply_to, Shapes::ShapeRef.new(shape: String, location_name: "InReplyTo"))
+    Row.add_member(:reply_to, Shapes::ShapeRef.new(shape: EmailReplyToList, location_name: "ReplyTo"))
+    Row.add_member(:references, Shapes::ShapeRef.new(shape: EmailReferencesList, location_name: "References"))
     Row.add_member(:x_mailer, Shapes::ShapeRef.new(shape: String, location_name: "XMailer"))
     Row.add_member(:x_original_mailer, Shapes::ShapeRef.new(shape: String, location_name: "XOriginalMailer"))
     Row.add_member(:x_priority, Shapes::ShapeRef.new(shape: String, location_name: "XPriority"))
@@ -1200,6 +1274,7 @@ module Aws::MailManager
     RuleAction.add_member(:publish_to_sns, Shapes::ShapeRef.new(shape: SnsAction, location_name: "PublishToSns"))
     RuleAction.add_member(:bounce, Shapes::ShapeRef.new(shape: BounceAction, location_name: "Bounce"))
     RuleAction.add_member(:invoke_lambda, Shapes::ShapeRef.new(shape: InvokeLambdaAction, location_name: "InvokeLambda"))
+    RuleAction.add_member(:reply, Shapes::ShapeRef.new(shape: ReplyAction, location_name: "Reply"))
     RuleAction.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     RuleAction.add_member_subclass(:drop, Types::RuleAction::Drop)
     RuleAction.add_member_subclass(:relay, Types::RuleAction::Relay)
@@ -1213,6 +1288,7 @@ module Aws::MailManager
     RuleAction.add_member_subclass(:publish_to_sns, Types::RuleAction::PublishToSns)
     RuleAction.add_member_subclass(:bounce, Types::RuleAction::Bounce)
     RuleAction.add_member_subclass(:invoke_lambda, Types::RuleAction::InvokeLambda)
+    RuleAction.add_member_subclass(:reply, Types::RuleAction::Reply)
     RuleAction.add_member_subclass(:unknown, Types::RuleAction::Unknown)
     RuleAction.struct_class = Types::RuleAction
 
@@ -1290,6 +1366,9 @@ module Aws::MailManager
     RuleSet.add_member(:rule_set_name, Shapes::ShapeRef.new(shape: RuleSetName, location_name: "RuleSetName"))
     RuleSet.add_member(:last_modification_date, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModificationDate"))
     RuleSet.struct_class = Types::RuleSet
+
+    RuleSetFilter.key = Shapes::ShapeRef.new(shape: RuleSetFilterKey)
+    RuleSetFilter.value = Shapes::ShapeRef.new(shape: RuleSetFilterValue)
 
     RuleSets.member = Shapes::ShapeRef.new(shape: RuleSet)
 
@@ -1499,6 +1578,7 @@ module Aws::MailManager
     UpdateTrafficPolicyResponse.struct_class = Types::UpdateTrafficPolicyResponse
 
     ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    ValidationException.add_member(:reason, Shapes::ShapeRef.new(shape: ValidationExceptionReason, location_name: "Reason"))
     ValidationException.struct_class = Types::ValidationException
 
 

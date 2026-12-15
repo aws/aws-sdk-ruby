@@ -34,6 +34,8 @@ module Aws::EFS
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     CreateAccessPointRequest = Shapes::StructureShape.new(name: 'CreateAccessPointRequest')
     CreateFileSystemRequest = Shapes::StructureShape.new(name: 'CreateFileSystemRequest')
+    CreateMountSessionRequest = Shapes::StructureShape.new(name: 'CreateMountSessionRequest')
+    CreateMountSessionResponse = Shapes::StructureShape.new(name: 'CreateMountSessionResponse')
     CreateMountTargetRequest = Shapes::StructureShape.new(name: 'CreateMountTargetRequest')
     CreateReplicationConfigurationRequest = Shapes::StructureShape.new(name: 'CreateReplicationConfigurationRequest')
     CreateTagsRequest = Shapes::StructureShape.new(name: 'CreateTagsRequest')
@@ -105,15 +107,20 @@ module Aws::EFS
     MaxItems = Shapes::IntegerShape.new(name: 'MaxItems')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     ModifyMountTargetSecurityGroupsRequest = Shapes::StructureShape.new(name: 'ModifyMountTargetSecurityGroupsRequest')
+    MountSessionEndpoint = Shapes::StructureShape.new(name: 'MountSessionEndpoint')
+    MountSessionEndpoints = Shapes::ListShape.new(name: 'MountSessionEndpoints')
+    MountSessionPort = Shapes::IntegerShape.new(name: 'MountSessionPort')
     MountTargetConflict = Shapes::StructureShape.new(name: 'MountTargetConflict')
     MountTargetCount = Shapes::IntegerShape.new(name: 'MountTargetCount')
     MountTargetDescription = Shapes::StructureShape.new(name: 'MountTargetDescription')
     MountTargetDescriptions = Shapes::ListShape.new(name: 'MountTargetDescriptions')
     MountTargetId = Shapes::StringShape.new(name: 'MountTargetId')
     MountTargetNotFound = Shapes::StructureShape.new(name: 'MountTargetNotFound')
+    MountToken = Shapes::StringShape.new(name: 'MountToken')
     Name = Shapes::StringShape.new(name: 'Name')
     NetworkInterfaceId = Shapes::StringShape.new(name: 'NetworkInterfaceId')
     NetworkInterfaceLimitExceeded = Shapes::StructureShape.new(name: 'NetworkInterfaceLimitExceeded')
+    NetworkOrigin = Shapes::StringShape.new(name: 'NetworkOrigin')
     NoFreeAddressesInSubnet = Shapes::StructureShape.new(name: 'NoFreeAddressesInSubnet')
     OwnerGid = Shapes::IntegerShape.new(name: 'OwnerGid')
     OwnerUid = Shapes::IntegerShape.new(name: 'OwnerUid')
@@ -238,6 +245,16 @@ module Aws::EFS
     CreateFileSystemRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateFileSystemRequest.struct_class = Types::CreateFileSystemRequest
 
+    CreateMountSessionRequest.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, required: true, location: "uri", location_name: "FileSystemId"))
+    CreateMountSessionRequest.add_member(:preferred_availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "PreferredAvailabilityZoneId"))
+    CreateMountSessionRequest.add_member(:network_origin, Shapes::ShapeRef.new(shape: NetworkOrigin, location_name: "NetworkOrigin"))
+    CreateMountSessionRequest.struct_class = Types::CreateMountSessionRequest
+
+    CreateMountSessionResponse.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, location_name: "FileSystemId"))
+    CreateMountSessionResponse.add_member(:preferred_availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "PreferredAvailabilityZoneId"))
+    CreateMountSessionResponse.add_member(:endpoints, Shapes::ShapeRef.new(shape: MountSessionEndpoints, location_name: "Endpoints"))
+    CreateMountSessionResponse.struct_class = Types::CreateMountSessionResponse
+
     CreateMountTargetRequest.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, required: true, location_name: "FileSystemId"))
     CreateMountTargetRequest.add_member(:subnet_id, Shapes::ShapeRef.new(shape: SubnetId, required: true, location_name: "SubnetId"))
     CreateMountTargetRequest.add_member(:ip_address, Shapes::ShapeRef.new(shape: IpAddress, location_name: "IpAddress"))
@@ -293,8 +310,8 @@ module Aws::EFS
     DescribeAccessPointsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     DescribeAccessPointsResponse.struct_class = Types::DescribeAccessPointsResponse
 
-    DescribeAccountPreferencesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    DescribeAccountPreferencesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    DescribeAccountPreferencesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    DescribeAccountPreferencesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
     DescribeAccountPreferencesRequest.struct_class = Types::DescribeAccountPreferencesRequest
 
     DescribeAccountPreferencesResponse.add_member(:resource_id_preference, Shapes::ShapeRef.new(shape: ResourceIdPreference, location_name: "ResourceIdPreference"))
@@ -478,6 +495,16 @@ module Aws::EFS
     ModifyMountTargetSecurityGroupsRequest.add_member(:security_groups, Shapes::ShapeRef.new(shape: SecurityGroups, location_name: "SecurityGroups"))
     ModifyMountTargetSecurityGroupsRequest.struct_class = Types::ModifyMountTargetSecurityGroupsRequest
 
+    MountSessionEndpoint.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
+    MountSessionEndpoint.add_member(:ipv_4_address, Shapes::ShapeRef.new(shape: IpAddress, location_name: "Ipv4Address"))
+    MountSessionEndpoint.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: Ipv6Address, location_name: "Ipv6Address"))
+    MountSessionEndpoint.add_member(:port, Shapes::ShapeRef.new(shape: MountSessionPort, location_name: "Port"))
+    MountSessionEndpoint.add_member(:mount_token, Shapes::ShapeRef.new(shape: MountToken, location_name: "MountToken"))
+    MountSessionEndpoint.add_member(:issued_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "IssuedAt"))
+    MountSessionEndpoint.struct_class = Types::MountSessionEndpoint
+
+    MountSessionEndpoints.member = Shapes::ShapeRef.new(shape: MountSessionEndpoint)
+
     MountTargetConflict.add_member(:error_code, Shapes::ShapeRef.new(shape: ErrorCode, required: true, location_name: "ErrorCode"))
     MountTargetConflict.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     MountTargetConflict.struct_class = Types::MountTargetConflict
@@ -493,6 +520,7 @@ module Aws::EFS
     MountTargetDescription.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
     MountTargetDescription.add_member(:availability_zone_name, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "AvailabilityZoneName"))
     MountTargetDescription.add_member(:vpc_id, Shapes::ShapeRef.new(shape: VpcId, location_name: "VpcId"))
+    MountTargetDescription.add_member(:status_message, Shapes::ShapeRef.new(shape: StatusMessage, location_name: "StatusMessage"))
     MountTargetDescription.struct_class = Types::MountTargetDescription
 
     MountTargetDescriptions.member = Shapes::ShapeRef.new(shape: MountTargetDescription)
@@ -674,6 +702,20 @@ module Aws::EFS
         o.errors << Shapes::ShapeRef.new(shape: InsufficientThroughputCapacity)
         o.errors << Shapes::ShapeRef.new(shape: ThroughputLimitExceeded)
         o.errors << Shapes::ShapeRef.new(shape: UnsupportedAvailabilityZone)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:create_mount_session, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateMountSession"
+        o.http_method = "POST"
+        o.http_request_uri = "/2015-02-01/file-systems/{FileSystemId}/mount-sessions"
+        o.input = Shapes::ShapeRef.new(shape: CreateMountSessionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateMountSessionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequest)
+        o.errors << Shapes::ShapeRef.new(shape: FileSystemNotFound)
+        o.errors << Shapes::ShapeRef.new(shape: IncorrectFileSystemLifeCycleState)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:create_mount_target, Seahorse::Model::Operation.new.tap do |o|
@@ -695,6 +737,7 @@ module Aws::EFS
         o.errors << Shapes::ShapeRef.new(shape: SecurityGroupNotFound)
         o.errors << Shapes::ShapeRef.new(shape: UnsupportedAvailabilityZone)
         o.errors << Shapes::ShapeRef.new(shape: AvailabilityZonesMismatch)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:create_replication_configuration, Seahorse::Model::Operation.new.tap do |o|
@@ -773,6 +816,7 @@ module Aws::EFS
         o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
         o.errors << Shapes::ShapeRef.new(shape: DependencyTimeout)
         o.errors << Shapes::ShapeRef.new(shape: MountTargetNotFound)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:delete_replication_configuration, Seahorse::Model::Operation.new.tap do |o|
@@ -785,6 +829,7 @@ module Aws::EFS
         o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
         o.errors << Shapes::ShapeRef.new(shape: FileSystemNotFound)
         o.errors << Shapes::ShapeRef.new(shape: ReplicationNotFound)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:delete_tags, Seahorse::Model::Operation.new.tap do |o|
@@ -977,6 +1022,7 @@ module Aws::EFS
         o.errors << Shapes::ShapeRef.new(shape: IncorrectMountTargetState)
         o.errors << Shapes::ShapeRef.new(shape: SecurityGroupLimitExceeded)
         o.errors << Shapes::ShapeRef.new(shape: SecurityGroupNotFound)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:put_account_preferences, Seahorse::Model::Operation.new.tap do |o|

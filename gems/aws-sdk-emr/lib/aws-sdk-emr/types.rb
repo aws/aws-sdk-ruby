@@ -10,6 +10,20 @@
 module Aws::EMR
   module Types
 
+    # You do not have sufficient permissions to perform this operation.
+    #
+    # @!attribute [rw] message
+    #   The message associated with the exception.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/AccessDeniedException AWS API Documentation
+    #
+    class AccessDeniedException < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] cluster_id
     #   The unique identifier of the cluster.
     #   @return [String]
@@ -1127,6 +1141,20 @@ module Aws::EMR
       :classification,
       :configurations,
       :properties)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The request conflicts with the current state of the resource.
+    #
+    # @!attribute [rw] message
+    #   The message associated with the exception.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/ConflictException AWS API Documentation
+    #
+    class ConflictException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2461,6 +2489,38 @@ module Aws::EMR
     #
     class GetStudioSessionMappingOutput < Struct.new(
       :session_mapping)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input to the `GetSystemTablesConfiguration` operation.
+    #
+    # @!attribute [rw] platform
+    #   The platform to return. If you omit it, the response includes every
+    #   platform.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfigurationInput AWS API Documentation
+    #
+    class GetSystemTablesConfigurationInput < Struct.new(
+      :platform)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output of the `GetSystemTablesConfiguration` operation.
+    #
+    # @!attribute [rw] configurations
+    #   The system tables configuration of every platform, or of the
+    #   platform that you requested. A platform that has never been
+    #   configured has a `Mode` of `NONE`, and each of its tables is
+    #   `DISABLED`.
+    #   @return [Array<Types::SystemTablesConfigurationSummary>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfigurationOutput AWS API Documentation
+    #
+    class GetSystemTablesConfigurationOutput < Struct.new(
+      :configurations)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5721,6 +5781,36 @@ module Aws::EMR
     #
     class PutManagedScalingPolicyOutput < Aws::EmptyStructure; end
 
+    # Input to the `PutSystemTablesConfiguration` operation.
+    #
+    # @!attribute [rw] platforms
+    #   The system tables configuration to apply to each platform. Specify
+    #   each platform at most once.
+    #   @return [Array<Types::SystemTablesConfiguration>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfigurationInput AWS API Documentation
+    #
+    class PutSystemTablesConfigurationInput < Struct.new(
+      :platforms)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output of the `PutSystemTablesConfiguration` operation.
+    #
+    # @!attribute [rw] configurations
+    #   The resulting system tables configuration of every platform,
+    #   including platforms that the request didn't change.
+    #   @return [Array<Types::SystemTablesConfigurationSummary>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfigurationOutput AWS API Documentation
+    #
+    class PutSystemTablesConfigurationOutput < Struct.new(
+      :configurations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The release label filters by application or version prefix.
     #
     # @!attribute [rw] prefix
@@ -7888,6 +7978,125 @@ module Aws::EMR
       include Aws::Structure
     end
 
+    # A system table and its status for a platform.
+    #
+    # @!attribute [rw] table_type
+    #   The type of the system table.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the system table for the platform.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   Why the table is `FAILED`. Present only when `Status` is `FAILED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/SystemTable AWS API Documentation
+    #
+    class SystemTable < Struct.new(
+      :table_type,
+      :status,
+      :status_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The system tables configuration to apply to one Amazon EMR platform.
+    #
+    # @!attribute [rw] platform
+    #   The platform that the configuration applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] system_tables
+    #   The system tables to enable for the platform.
+    #   @return [Types::SystemTablesSelection]
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption of the system tables. Valid only when `Mode` is
+    #   `ALL`. System tables are shared across platforms, so a `KmsKeyArn`
+    #   that you specify for any platform applies to every platform that the
+    #   request enables, and all platforms that specify a key must use the
+    #   same `KmsKeyArn`.
+    #   @return [Types::SystemTablesEncryptionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/SystemTablesConfiguration AWS API Documentation
+    #
+    class SystemTablesConfiguration < Struct.new(
+      :platform,
+      :system_tables,
+      :encryption_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The current system tables configuration of one Amazon EMR platform,
+    # with the status of each system table.
+    #
+    # @!attribute [rw] platform
+    #   The platform that the configuration applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] system_tables
+    #   The system tables that are enabled for the platform. `Mode` is `ALL`
+    #   when the platform's tables are enabled and `NONE` otherwise.
+    #   @return [Types::SystemTablesSelection]
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption of the system tables. Present only when the tables
+    #   are encrypted with a customer managed KMS key.
+    #   @return [Types::SystemTablesEncryptionConfiguration]
+    #
+    # @!attribute [rw] tables
+    #   The status of each system table type for the platform, including
+    #   table types that the platform doesn't enable.
+    #   @return [Array<Types::SystemTable>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/SystemTablesConfigurationSummary AWS API Documentation
+    #
+    class SystemTablesConfigurationSummary < Struct.new(
+      :platform,
+      :system_tables,
+      :encryption_configuration,
+      :tables)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The encryption configuration of the system tables. If you specify a
+    # `KmsKeyArn`, the tables are encrypted with that customer managed KMS
+    # key. Otherwise, service-managed encryption is used. You can't change
+    # the encryption of tables that already exist.
+    #
+    # @!attribute [rw] kms_key_arn
+    #   The Amazon Resource Name (ARN) of the customer managed KMS key that
+    #   encrypts the system tables. Specify the full key ARN; key aliases
+    #   and key IDs are not accepted.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/SystemTablesEncryptionConfiguration AWS API Documentation
+    #
+    class SystemTablesEncryptionConfiguration < Struct.new(
+      :kms_key_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies which system tables are enabled for a platform.
+    #
+    # @!attribute [rw] mode
+    #   `ALL` enables every system table type and `NONE` disables every
+    #   system table type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/SystemTablesSelection AWS API Documentation
+    #
+    class SystemTablesSelection < Struct.new(
+      :mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A key-value pair containing user-defined metadata that you can
     # associate with an Amazon EMR resource. Tags make it easier to
     # associate clusters in various ways, such as grouping clusters to track
@@ -7979,6 +8188,21 @@ module Aws::EMR
       :cluster_id,
       :session_id,
       :state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The request was denied because of request throttling. Retry the
+    # request after a delay.
+    #
+    # @!attribute [rw] message
+    #   The message associated with the exception.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/ThrottlingException AWS API Documentation
+    #
+    class ThrottlingException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -8093,6 +8317,20 @@ module Aws::EMR
     class UsernamePassword < Struct.new(
       :username,
       :password)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The request failed because an input parameter is not valid.
+    #
+    # @!attribute [rw] message
+    #   The message associated with the exception.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/ValidationException AWS API Documentation
+    #
+    class ValidationException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.141.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.140.0 (2026-12-10)
+------------------
+
+* Feature - Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+
+1.139.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.138.0 (2026-12-01)
+------------------
+
+* Feature - Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
+
+1.137.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.136.0 (2026-11-16)
 ------------------
 

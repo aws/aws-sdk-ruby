@@ -1,0 +1,1408 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module AmplifyGen3
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _AcceptForkPullRequestDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AcceptForkPullRequestDeploymentResponse]
+        def outcome: () -> ("ACCEPTED" | "ALREADY_ACCEPTED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#accept_fork_pull_request_deployment-instance_method
+      def accept_fork_pull_request_deployment: (
+                                                 app_name: ::String,
+                                                 environment_name: ::String,
+                                                 commit_sha: ::String,
+                                                 ?pull_request_number: ::String
+                                               ) -> _AcceptForkPullRequestDeploymentResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptForkPullRequestDeploymentResponseSuccess
+
+      interface _CancelGradualRolloutResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelGradualRolloutResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#cancel_gradual_rollout-instance_method
+      def cancel_gradual_rollout: (
+                                    app_name: ::String,
+                                    environment_name: ::String,
+                                    alias_name: ::String
+                                  ) -> _CancelGradualRolloutResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelGradualRolloutResponseSuccess
+
+      interface _CreateAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAppResponse]
+        def app_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_app-instance_method
+      def create_app: (
+                        app_name: ::String,
+                        ?source_config: {
+                          git_hub_source: {
+                            repository_url: ::String,
+                            production_branch: ::String
+                          }?,
+                          git_lab_source: {
+                            repository_url: ::String,
+                            owner: ::String,
+                            production_branch: ::String
+                          }?
+                        },
+                        ?web: {
+                          build_config: {
+                            install_command: ::String?,
+                            build_command: ::String?,
+                            root_directory: ::String?,
+                            output_directory: ::String?
+                          }?
+                        },
+                        ?backend: {
+                          migrations_directory: ::String?
+                        },
+                        default_environments_configuration: Array[
+                          {
+                            environment_type: ("PRODUCTION" | "PREVIEW"),
+                            environment_permissions_config: {
+                              execution_role_arn: ::String,
+                              permission_mode: ("SCOPED" | "FULL")?
+                            },
+                            environment_network_config: {
+                              build_network_connector_arn: ::String?,
+                              compute_network_connector_arn: ::String?
+                            }?,
+                            backend: {
+                              auth: ::String?,
+                              database: {
+                                max_backend_capacity_units: ::Integer?,
+                                backup_retention_days: ::Integer?
+                              }?
+                            }?
+                          }
+                        ],
+                        ?tags: Hash[::String, ::String]
+                      ) -> _CreateAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAppResponseSuccess
+
+      interface _CreateDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def status: () -> ("QUEUED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "CANCELLED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_deployment-instance_method
+      def create_deployment: (
+                               app_name: ::String,
+                               environment_name: ::String,
+                               ?source_config: {
+                                 git_source: {
+                                   git_ref: ::String
+                                 }?,
+                                 manual_upload_source: {
+                                   source_upload_id: ::String,
+                                   source_type: ("SOURCE_CODE" | "PREBUILT_ARTIFACT")
+                                 }?
+                               },
+                               ?description: ::String,
+                               ?tags: Hash[::String, ::String],
+                               ?branch_arn: ::String,
+                               ?publishable_key_action: ("REUSE" | "CREATE_NEW")
+                             ) -> _CreateDeploymentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDeploymentResponseSuccess
+
+      interface _CreateDomainAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDomainAssociationResponse]
+        def domain_association_arn: () -> ::String
+        def domain_status: () -> ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+        def dns_records: () -> ::Array[Types::DnsRecord]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_domain_association-instance_method
+      def create_domain_association: (
+                                       app_name: ::String,
+                                       domain_name: ::String,
+                                       routing: Params::routing,
+                                       dns_management_type: ("ROUTE_53" | "MANUAL" | "NS_DELEGATION"),
+                                       ?tags: Hash[::String, ::String]
+                                     ) -> _CreateDomainAssociationResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainAssociationResponseSuccess
+
+      interface _CreateEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateEnvironmentResponse]
+        def environment_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_environment-instance_method
+      def create_environment: (
+                                app_name: ::String,
+                                environment_name: ::String,
+                                environment_role_arn: ::String,
+                                ?environment_role_permission_mode: ("SCOPED" | "FULL"),
+                                ?source_config: {
+                                  git_source: {
+                                    branch_match_patterns: Array[::String],
+                                    deployment_trigger_events: Array[("PUSH" | "PULL_REQUEST" | "FORK_PULL_REQUEST")]?
+                                  }?
+                                },
+                                ?gradual_rollout_config: {
+                                  preset_config: {
+                                    preset: ("ALL_AT_ONCE" | "CANARY_10_PERCENT_5_MINUTES" | "CANARY_10_PERCENT_15_MINUTES" | "CANARY_10_PERCENT_30_MINUTES" | "LINEAR_10_PERCENT_EVERY_1_MINUTE" | "LINEAR_10_PERCENT_EVERY_3_MINUTES" | "LINEAR_10_PERCENT_EVERY_10_MINUTES")
+                                  }?
+                                },
+                                ?tags: Hash[::String, ::String],
+                                ?web: {
+                                  environment_alias_config: {
+                                    routing_mode: ("AUTO_ROUTE_TO_LATEST" | "MANUAL")?
+                                  }?,
+                                  skew_protection_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    cookie_max_age_seconds: ::Integer?
+                                  }?
+                                },
+                                ?network_config: {
+                                  build_network_connector_arn: ::String?,
+                                  compute_network_connector_arn: ::String?
+                                },
+                                ?backend: {
+                                  auth: ::String?,
+                                  database: {
+                                    max_backend_capacity_units: ::Integer?,
+                                    backup_retention_days: ::Integer?
+                                  }?
+                                }
+                              ) -> _CreateEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateEnvironmentResponseSuccess
+
+      interface _CreateIntegrationConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateIntegrationConfigurationResponse]
+        def integration_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_integration_configuration-instance_method
+      def create_integration_configuration: (
+                                              integration_name: ::String,
+                                              integration_type_id: ::String,
+                                              ?resource_configuration: Params::resource_configuration,
+                                              ?tags: Hash[::String, ::String],
+                                              ?environment_variables: Array[
+                                                {
+                                                  key: ::String,
+                                                  key_override: ::String?,
+                                                  value: ::String?,
+                                                  type: ("PLAINTEXT" | "SENSITIVE")?
+                                                }
+                                              ]
+                                            ) -> _CreateIntegrationConfigurationResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationConfigurationResponseSuccess
+
+      interface _CreateIntegrationConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateIntegrationConnectionResponse]
+        def connection_id: () -> ::String
+        def integration_name: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_integration_connection-instance_method
+      def create_integration_connection: (
+                                           integration_arn: ::String,
+                                           environment_arn: ::String
+                                         ) -> _CreateIntegrationConnectionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationConnectionResponseSuccess
+
+      interface _CreateNetworkConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateNetworkConnectorResponse]
+        def status: () -> ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_network_connector-instance_method
+      def create_network_connector: (
+                                      network_connector_name: ::String,
+                                      subnet_ids: Array[::String],
+                                      security_group_ids: Array[::String],
+                                      network_connector_role_arn: ::String,
+                                      ?tags: Hash[::String, ::String]
+                                    ) -> _CreateNetworkConnectorResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateNetworkConnectorResponseSuccess
+
+      interface _CreateSourceUploadResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSourceUploadResponse]
+        def source_upload_id: () -> ::String
+        def zip_upload: () -> Types::ZipUpload
+        def upload_expires_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#create_source_upload-instance_method
+      def create_source_upload: (
+                                  zip_upload: {
+                                    digest: ::String
+                                  }
+                                ) -> _CreateSourceUploadResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSourceUploadResponseSuccess
+
+      interface _DeleteAliasResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAliasResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_alias-instance_method
+      def delete_alias: (
+                          app_name: ::String,
+                          environment_name: ::String,
+                          alias_name: ::String
+                        ) -> _DeleteAliasResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAliasResponseSuccess
+
+      interface _DeleteAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAppResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_app-instance_method
+      def delete_app: (
+                        app_name: ::String
+                      ) -> _DeleteAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAppResponseSuccess
+
+      interface _DeleteBackendFromAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBackendFromAppResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_backend_from_app-instance_method
+      def delete_backend_from_app: (
+                                     app_name: ::String
+                                   ) -> _DeleteBackendFromAppResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBackendFromAppResponseSuccess
+
+      interface _DeleteBranchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBranchResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_branch-instance_method
+      def delete_branch: (
+                           app_name: ::String,
+                           environment_name: ::String,
+                           branch_name: ::String
+                         ) -> _DeleteBranchResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBranchResponseSuccess
+
+      interface _DeleteDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDeploymentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_deployment-instance_method
+      def delete_deployment: (
+                               app_name: ::String,
+                               environment_name: ::String,
+                               deployment_id: ::String
+                             ) -> _DeleteDeploymentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDeploymentResponseSuccess
+
+      interface _DeleteDomainAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDomainAssociationResponse]
+        def domain_status: () -> ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_domain_association-instance_method
+      def delete_domain_association: (
+                                       app_name: ::String,
+                                       domain_name: ::String
+                                     ) -> _DeleteDomainAssociationResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDomainAssociationResponseSuccess
+
+      interface _DeleteEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEnvironmentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_environment-instance_method
+      def delete_environment: (
+                                app_name: ::String,
+                                environment_name: ::String
+                              ) -> _DeleteEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteEnvironmentResponseSuccess
+
+      interface _DeleteEnvironmentVariablesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEnvironmentVariablesResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_environment_variables-instance_method
+      def delete_environment_variables: (
+                                          app_name: ::String,
+                                          environment_name: ::String,
+                                          keys: Array[::String]
+                                        ) -> _DeleteEnvironmentVariablesResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteEnvironmentVariablesResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_git_connection-instance_method
+      def delete_git_connection: (
+                                   provider: ("GITHUB" | "GITLAB"),
+                                   owner: ::String
+                                 ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _DeleteIdentityProviderConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIdentityProviderConfigResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_identity_provider_config-instance_method
+      def delete_identity_provider_config: (
+                                             app_name: ::String
+                                           ) -> _DeleteIdentityProviderConfigResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIdentityProviderConfigResponseSuccess
+
+      interface _DeleteIntegrationConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIntegrationConfigurationResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_integration_configuration-instance_method
+      def delete_integration_configuration: (
+                                              integration_name: ::String
+                                            ) -> _DeleteIntegrationConfigurationResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIntegrationConfigurationResponseSuccess
+
+      interface _DeleteIntegrationConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIntegrationConnectionResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_integration_connection-instance_method
+      def delete_integration_connection: (
+                                           connection_id: ::String
+                                         ) -> _DeleteIntegrationConnectionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIntegrationConnectionResponseSuccess
+
+      interface _DeleteNetworkConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteNetworkConnectorResponse]
+        def status: () -> ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_network_connector-instance_method
+      def delete_network_connector: (
+                                      network_connector_name: ::String
+                                    ) -> _DeleteNetworkConnectorResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNetworkConnectorResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#delete_source_upload-instance_method
+      def delete_source_upload: (
+                                  source_upload_id: ::String
+                                ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _DisableAccessControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableAccessControlResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#disable_access_control-instance_method
+      def disable_access_control: (
+                                    app_name: ::String,
+                                    environment_name: ::String
+                                  ) -> _DisableAccessControlResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableAccessControlResponseSuccess
+
+      interface _EnableAccessControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableAccessControlResponse]
+        def status: () -> ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+        def status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#enable_access_control-instance_method
+      def enable_access_control: (
+                                   app_name: ::String,
+                                   environment_name: ::String,
+                                   ?scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS"),
+                                   ?rule: Params::access_control_rule,
+                                   ?client_token: ::String
+                                 ) -> _EnableAccessControlResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableAccessControlResponseSuccess
+
+      interface _GetAccessControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAccessControlResponse]
+        def app_name: () -> ::String
+        def environment_name: () -> ::String
+        def provider_type: () -> ("OIDC" | "IAM_IDENTITY_CENTER")
+        def scope: () -> ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS")
+        def rule: () -> Types::AccessControlRule
+        def status: () -> ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+        def status_reason: () -> ::String
+        def enabled_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_access_control-instance_method
+      def get_access_control: (
+                                app_name: ::String,
+                                environment_name: ::String
+                              ) -> _GetAccessControlResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAccessControlResponseSuccess
+
+      interface _GetAliasResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAliasResponse]
+        def alias_name: () -> ::String
+        def alias_arn: () -> ::String
+        def type: () -> ("ENVIRONMENT" | "BRANCH" | "PULL_REQUEST")
+        def url: () -> ::String
+        def routing_config: () -> ::Array[Types::RoutingConfigEntry]
+        def gradual_rollout_config: () -> Types::GradualRolloutConfig
+        def gradual_rollout_state: () -> Types::GradualRolloutState
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_alias-instance_method
+      def get_alias: (
+                       app_name: ::String,
+                       environment_name: ::String,
+                       alias_name: ::String
+                     ) -> _GetAliasResponseSuccess
+                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAliasResponseSuccess
+
+      interface _GetApiKeyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetApiKeyResponse]
+        def api_key: () -> ::String
+        def api_key_id: () -> ::String
+        def created_at: () -> ::Time
+        def status: () -> ("ACTIVE" | "INACTIVE")
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_api_key-instance_method
+      def get_api_key: (
+                         branch_arn: ::String,
+                         api_key_id: ::String
+                       ) -> _GetApiKeyResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetApiKeyResponseSuccess
+
+      interface _GetAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppResponse]
+        def app_name: () -> ::String
+        def app_arn: () -> ::String
+        def source_config: () -> Types::AppSourceConfig
+        def web: () -> Types::AppWebConfig
+        def backend: () -> Types::AppBackend
+        def waf_configs: () -> ::Array[Types::WafConfig]
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_app-instance_method
+      def get_app: (
+                     app_name: ::String
+                   ) -> _GetAppResponseSuccess
+                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppResponseSuccess
+
+      interface _GetBranchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBranchResponse]
+        def app_name: () -> ::String
+        def environment_name: () -> ::String
+        def branch_name: () -> ::String
+        def branch_arn: () -> ::String
+        def git_branch_name: () -> ::String
+        def created_at: () -> ::Time
+        def backend: () -> Types::BranchBackend
+        def source_branch: () -> Types::RestoreSourceBranch
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_branch-instance_method
+      def get_branch: (
+                        app_name: ::String,
+                        environment_name: ::String,
+                        branch_name: ::String
+                      ) -> _GetBranchResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBranchResponseSuccess
+
+      interface _GetDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDeploymentResponse]
+        def app_name: () -> ::String
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def environment_name: () -> ::String
+        def source_config: () -> Types::DeploymentSourceConfig
+        def description: () -> ::String
+        def status: () -> ("QUEUED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "CANCELLED")
+        def domain_name: () -> ::String
+        def aliases: () -> ::Array[Types::AliasSummary]
+        def environment_variables: () -> ::Array[Types::EnvironmentVariableOutput]
+        def created_at: () -> ::Time
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def expired_at: () -> ::Time
+        def status_reason: () -> ::String
+        def status_reason_code: () -> ("INTERNAL_SERVICE_ERROR" | "BUILD_FAILED" | "BUILD_TIMEOUT" | "OUTPUT_DIRECTORY_NOT_FOUND" | "GIT_CLONE_FAILED" | "SOURCE_DOWNLOAD_FAILED" | "CONFIG_RETRIEVAL_FAILED" | "BINDING_RESOLUTION_FAILED" | "RESOURCE_DELETED" | "COLLAPSED" | "AT_ACCOUNT_CONCURRENCY_LIMIT" | "OTHER_DEPLOYMENT_IN_PROGRESS" | "MIGRATION_FAILED" | "BRANCH_LIMIT_EXCEEDED" | "PUBLISHABLE_KEY_LIMIT_EXCEEDED" | "ROLE_NOT_ASSUMABLE")
+        def session_policy: () -> ::String
+        def branch: () -> Types::DeploymentBranch
+        def backend: () -> Types::DeploymentBackend
+        def steps: () -> Types::DeploymentSteps
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_deployment-instance_method
+      def get_deployment: (
+                            app_name: ::String,
+                            environment_name: ::String,
+                            deployment_id: ::String
+                          ) -> _GetDeploymentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDeploymentResponseSuccess
+
+      interface _GetDomainAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDomainAssociationResponse]
+        def domain_association_arn: () -> ::String
+        def domain_name: () -> ::String
+        def app_name: () -> ::String
+        def routing: () -> Types::Routing
+        def dns_management_type: () -> ("ROUTE_53" | "MANUAL" | "NS_DELEGATION")
+        def domain_status: () -> ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+        def status_reason_code: () -> ("CERTIFICATE_VALIDATION_TIMEOUT" | "DNS_VALIDATION_TIMEOUT" | "OWNERSHIP_VALIDATION_TIMEOUT" | "NS_DELEGATION_TIMEOUT" | "CAA_RECORD_BLOCKED" | "ALIAS_NOT_FOUND" | "CLOUDFRONT_LIMIT_EXCEEDED" | "CERTIFICATE_ISSUANCE_FAILED" | "CLOUDFRONT_CONFIGURATION_FAILED" | "CLOUDFRONT_UPDATE_FAILED" | "CLOUDFRONT_CLEANUP_FAILED" | "INTERNAL_ERROR")
+        def status_message: () -> ::String
+        def ownership_verification_status: () -> ("PENDING_VERIFICATION" | "VERIFIED" | "FAILED")
+        def certificate_status: () -> ("PENDING_VERIFICATION" | "ISSUED" | "FAILED")
+        def dns_records: () -> ::Array[Types::DnsRecord]
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_domain_association-instance_method
+      def get_domain_association: (
+                                    app_name: ::String,
+                                    domain_name: ::String
+                                  ) -> _GetDomainAssociationResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainAssociationResponseSuccess
+
+      interface _GetDomainConnectUrlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDomainConnectUrlResponse]
+        def status: () -> ("SUPPORTED" | "UNSUPPORTED")
+        def signed_redirect_url: () -> ::String
+        def provider_id: () -> ::String
+        def provider_display_name: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_domain_connect_url-instance_method
+      def get_domain_connect_url: (
+                                    app_name: ::String,
+                                    domain_name: ::String,
+                                    ?callback_url: ::String
+                                  ) -> _GetDomainConnectUrlResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainConnectUrlResponseSuccess
+
+      interface _GetEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEnvironmentResponse]
+        def app_name: () -> ::String
+        def environment_name: () -> ::String
+        def environment_arn: () -> ::String
+        def type: () -> ("PRODUCTION" | "PREVIEW" | "CUSTOM")
+        def environment_role_arn: () -> ::String
+        def environment_role_permission_mode: () -> ("SCOPED" | "FULL")
+        def source_config: () -> Types::EnvironmentSourceConfig
+        def waf_log_configs: () -> ::Array[Types::WafLogConfig]
+        def gradual_rollout_config: () -> Types::GradualRolloutConfig
+        def web: () -> Types::EnvironmentWebConfig
+        def backend: () -> Types::EnvironmentBackend
+        def network_config: () -> Types::EnvironmentNetworkConfig
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_environment-instance_method
+      def get_environment: (
+                             app_name: ::String,
+                             environment_name: ::String
+                           ) -> _GetEnvironmentResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEnvironmentResponseSuccess
+
+      interface _GetEnvironmentsForNetworkConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEnvironmentsForNetworkConnectorResponse]
+        def connector_references: () -> ::Array[Types::ConnectorReferenceSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_environments_for_network_connector-instance_method
+      def get_environments_for_network_connector: (
+                                                    network_connector_name: ::String,
+                                                    ?max_results: ::Integer,
+                                                    ?next_token: ::String
+                                                  ) -> _GetEnvironmentsForNetworkConnectorResponseSuccess
+                                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEnvironmentsForNetworkConnectorResponseSuccess
+
+      interface _GetFileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetFileResponse]
+        def file_path: () -> ::String
+        def content: () -> ::String
+        def sha: () -> ::String
+        def size: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_file-instance_method
+      def get_file: (
+                      provider: ("GITHUB" | "GITLAB"),
+                      owner: ::String,
+                      ?repository_name: ::String,
+                      repository_path: ::String,
+                      file_path: ::String,
+                      branch: ::String
+                    ) -> _GetFileResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetFileResponseSuccess
+
+      interface _GetFolderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetFolderResponse]
+        def folder_path: () -> ::String
+        def sub_folders: () -> ::Array[Types::FolderReference]
+        def files: () -> ::Array[Types::FileReference]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_folder-instance_method
+      def get_folder: (
+                        provider: ("GITHUB" | "GITLAB"),
+                        owner: ::String,
+                        ?repository_name: ::String,
+                        repository_path: ::String,
+                        folder_path: ::String,
+                        branch: ::String
+                      ) -> _GetFolderResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetFolderResponseSuccess
+
+      interface _GetIdentityProviderConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIdentityProviderConfigResponse]
+        def app_name: () -> ::String
+        def identity_provider_name: () -> ::String
+        def identity_provider_config: () -> Types::IdentityProviderConfig
+        def status: () -> ("ACTIVE" | "UPDATING" | "ROLLED_BACK")
+        def status_reason: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_identity_provider_config-instance_method
+      def get_identity_provider_config: (
+                                          app_name: ::String
+                                        ) -> _GetIdentityProviderConfigResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIdentityProviderConfigResponseSuccess
+
+      interface _GetIntegrationConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIntegrationConfigurationResponse]
+        def integration_name: () -> ::String
+        def integration_arn: () -> ::String
+        def integration_type_id: () -> ::String
+        def resource_configuration: () -> Types::ResourceConfiguration
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def environment_variables: () -> ::Array[Types::IntegrationEnvironmentVariable]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_integration_configuration-instance_method
+      def get_integration_configuration: (
+                                           integration_name: ::String
+                                         ) -> _GetIntegrationConfigurationResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntegrationConfigurationResponseSuccess
+
+      interface _GetIntegrationConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIntegrationConnectionResponse]
+        def connection_id: () -> ::String
+        def integration_name: () -> ::String
+        def integration_arn: () -> ::String
+        def environment_arn: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_integration_connection-instance_method
+      def get_integration_connection: (
+                                        connection_id: ::String
+                                      ) -> _GetIntegrationConnectionResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntegrationConnectionResponseSuccess
+
+      interface _GetNetworkConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetNetworkConnectorResponse]
+        def network_connector_name: () -> ::String
+        def network_connector_arn: () -> ::String
+        def subnet_ids: () -> ::Array[::String]
+        def security_group_ids: () -> ::Array[::String]
+        def network_connector_role_arn: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+        def status_reason: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_network_connector-instance_method
+      def get_network_connector: (
+                                   network_connector_name: ::String
+                                 ) -> _GetNetworkConnectorResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNetworkConnectorResponseSuccess
+
+      interface _GetRestoreWindowResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetRestoreWindowResponse]
+        def earliest_restorable_time: () -> ::Time
+        def latest_restorable_time: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_restore_window-instance_method
+      def get_restore_window: (
+                                branch_arn: ::String
+                              ) -> _GetRestoreWindowResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetRestoreWindowResponseSuccess
+
+      interface _GetSourceUploadResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSourceUploadResponse]
+        def source_upload_id: () -> ::String
+        def zip_upload: () -> Types::ZipUpload
+        def created_at: () -> ::Time
+        def upload_expires_at: () -> ::Time
+        def size_in_bytes: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#get_source_upload-instance_method
+      def get_source_upload: (
+                               source_upload_id: ::String
+                             ) -> _GetSourceUploadResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSourceUploadResponseSuccess
+
+      interface _ListAccessControlsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAccessControlsResponse]
+        def access_controls: () -> ::Array[Types::AccessControlSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_access_controls-instance_method
+      def list_access_controls: (
+                                  app_name: ::String,
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListAccessControlsResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAccessControlsResponseSuccess
+
+      interface _ListAliasesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAliasesResponse]
+        def aliases: () -> ::Array[Types::AliasSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_aliases-instance_method
+      def list_aliases: (
+                          app_name: ::String,
+                          environment_name: ::String,
+                          ?next_token: ::String,
+                          ?max_results: ::Integer
+                        ) -> _ListAliasesResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAliasesResponseSuccess
+
+      interface _ListApiKeysResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListApiKeysResponse]
+        def api_keys: () -> ::Array[Types::ApiKeySummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_api_keys-instance_method
+      def list_api_keys: (
+                           branch_arn: ::String,
+                           ?status: ("ACTIVE" | "INACTIVE"),
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListApiKeysResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListApiKeysResponseSuccess
+
+      interface _ListAppsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAppsResponse]
+        def apps: () -> ::Array[Types::AppSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_apps-instance_method
+      def list_apps: (
+                       ?max_results: ::Integer,
+                       ?next_token: ::String
+                     ) -> _ListAppsResponseSuccess
+                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAppsResponseSuccess
+
+      interface _ListBranchesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBranchesResponse]
+        def branches: () -> ::Array[Types::BranchSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_branches-instance_method
+      def list_branches: (
+                           app_name: ::String,
+                           environment_name: ::String,
+                           ?next_token: ::String,
+                           ?max_results: ::Integer
+                         ) -> _ListBranchesResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBranchesResponseSuccess
+
+      interface _ListDeploymentsForAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDeploymentsForAppResponse]
+        def deployments: () -> ::Array[Types::DeploymentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_deployments_for_app-instance_method
+      def list_deployments_for_app: (
+                                      app_name: ::String,
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String
+                                    ) -> _ListDeploymentsForAppResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDeploymentsForAppResponseSuccess
+
+      interface _ListDeploymentsForEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDeploymentsForEnvironmentResponse]
+        def deployments: () -> ::Array[Types::DeploymentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_deployments_for_environment-instance_method
+      def list_deployments_for_environment: (
+                                              app_name: ::String,
+                                              environment_name: ::String,
+                                              ?max_results: ::Integer,
+                                              ?next_token: ::String
+                                            ) -> _ListDeploymentsForEnvironmentResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDeploymentsForEnvironmentResponseSuccess
+
+      interface _ListDomainAssociationsForAccountResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainAssociationsForAccountResponse]
+        def domain_associations: () -> ::Array[Types::DomainAssociationAccountSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_domain_associations_for_account-instance_method
+      def list_domain_associations_for_account: (
+                                                  ?max_results: ::Integer,
+                                                  ?next_token: ::String
+                                                ) -> _ListDomainAssociationsForAccountResponseSuccess
+                                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainAssociationsForAccountResponseSuccess
+
+      interface _ListDomainAssociationsForAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainAssociationsForAppResponse]
+        def domain_associations: () -> ::Array[Types::DomainAssociationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_domain_associations_for_app-instance_method
+      def list_domain_associations_for_app: (
+                                              app_name: ::String,
+                                              ?max_results: ::Integer,
+                                              ?next_token: ::String
+                                            ) -> _ListDomainAssociationsForAppResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainAssociationsForAppResponseSuccess
+
+      interface _ListEnvironmentVariablesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentVariablesResponse]
+        def environment_variables: () -> ::Array[Types::EnvironmentVariableOutput]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_environment_variables-instance_method
+      def list_environment_variables: (
+                                        app_name: ::String,
+                                        environment_name: ::String,
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String
+                                      ) -> _ListEnvironmentVariablesResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnvironmentVariablesResponseSuccess
+
+      interface _ListEnvironmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentsResponse]
+        def environments: () -> ::Array[Types::EnvironmentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_environments-instance_method
+      def list_environments: (
+                               app_name: ::String,
+                               ?next_token: ::String,
+                               ?max_results: ::Integer
+                             ) -> _ListEnvironmentsResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnvironmentsResponseSuccess
+
+      interface _ListGitBranchesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListGitBranchesResponse]
+        def branches: () -> ::Array[Types::GitBranchSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_git_branches-instance_method
+      def list_git_branches: (
+                               provider: ("GITHUB" | "GITLAB"),
+                               owner: ::String,
+                               ?repository_name: ::String,
+                               repository_path: ::String,
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListGitBranchesResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListGitBranchesResponseSuccess
+
+      interface _ListGitConnectionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListGitConnectionsResponse]
+        def git_connections: () -> ::Array[Types::GitConnectionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_git_connections-instance_method
+      def list_git_connections: (
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListGitConnectionsResponseSuccess
+                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListGitConnectionsResponseSuccess
+
+      interface _ListIntegrationConfigurationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIntegrationConfigurationsResponse]
+        def integration_configurations: () -> ::Array[Types::IntegrationConfigurationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_integration_configurations-instance_method
+      def list_integration_configurations: (
+                                             ?max_results: ::Integer,
+                                             ?next_token: ::String
+                                           ) -> _ListIntegrationConfigurationsResponseSuccess
+                                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationConfigurationsResponseSuccess
+
+      interface _ListIntegrationConnectionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIntegrationConnectionsResponse]
+        def integration_connections: () -> ::Array[Types::IntegrationConnectionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_integration_connections-instance_method
+      def list_integration_connections: (
+                                          ?integration_arn: ::String,
+                                          ?environment_arn: ::String,
+                                          ?max_results: ::Integer,
+                                          ?next_token: ::String
+                                        ) -> _ListIntegrationConnectionsResponseSuccess
+                                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationConnectionsResponseSuccess
+
+      interface _ListIntegrationTypesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIntegrationTypesResponse]
+        def integration_types: () -> ::Array[Types::IntegrationType]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_integration_types-instance_method
+      def list_integration_types: (
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListIntegrationTypesResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationTypesResponseSuccess
+
+      interface _ListNetworkConnectorsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListNetworkConnectorsResponse]
+        def network_connectors: () -> ::Array[Types::NetworkConnectorSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_network_connectors-instance_method
+      def list_network_connectors: (
+                                     ?status_filter: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED"),
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListNetworkConnectorsResponseSuccess
+                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNetworkConnectorsResponseSuccess
+
+      interface _ListPlanViolationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPlanViolationsResponse]
+        def violations: () -> ::Array[Types::PlanViolation]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_plan_violations-instance_method
+      def list_plan_violations: (
+                                  target_plan: ("BASIC" | "PRO"),
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListPlanViolationsResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPlanViolationsResponseSuccess
+
+      interface _ListRepositoriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListRepositoriesResponse]
+        def repositories: () -> ::Array[Types::RepositorySummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_repositories-instance_method
+      def list_repositories: (
+                               provider: ("GITHUB" | "GITLAB"),
+                               owner: ::String,
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListRepositoriesResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListRepositoriesResponseSuccess
+
+      interface _ListSourceUploadsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSourceUploadsResponse]
+        def source_uploads: () -> ::Array[Types::SourceUploadSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_source_uploads-instance_method
+      def list_source_uploads: (
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListSourceUploadsResponseSuccess
+                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSourceUploadsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _PutEnvironmentVariablesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutEnvironmentVariablesResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#put_environment_variables-instance_method
+      def put_environment_variables: (
+                                       app_name: ::String,
+                                       environment_name: ::String,
+                                       environment_variables: Array[
+                                         {
+                                           key: ::String,
+                                           value: ::String,
+                                           type: ("PLAINTEXT" | "SENSITIVE"),
+                                           comment: ::String?,
+                                           scope: ("BUILD" | "RUNTIME" | "ALL" | "BACKEND")?
+                                         }
+                                       ]
+                                     ) -> _PutEnvironmentVariablesResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutEnvironmentVariablesResponseSuccess
+
+      interface _PutIdentityProviderConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutIdentityProviderConfigResponse]
+        def status: () -> ("ACTIVE" | "UPDATING" | "ROLLED_BACK")
+        def status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#put_identity_provider_config-instance_method
+      def put_identity_provider_config: (
+                                          app_name: ::String,
+                                          identity_provider_name: ::String,
+                                          identity_provider_config: {
+                                            oidc: {
+                                              issuer_url: ::String,
+                                              client_id: ::String,
+                                              client_secret: ::String,
+                                              token_type: ("ID" | "ACCESS")?,
+                                              token_validations: Array[::String]?,
+                                              authorization_endpoint: ::String?,
+                                              token_endpoint: ::String?,
+                                              grant_type: ("CODE" | "CODE_WITH_PKCE")?,
+                                              refresh_token_strategy: ("OFFLINE_ACCESS_SCOPE" | "NO_SCOPE")?,
+                                              authorize_request_params: Hash[::String, ::String]?,
+                                              token_request_params: Hash[::String, ::String]?
+                                            }?,
+                                            iam_identity_center: {
+                                              instance_arn: ::String?,
+                                              group_id: ::String?
+                                            }?
+                                          },
+                                          ?client_token: ::String
+                                        ) -> _PutIdentityProviderConfigResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutIdentityProviderConfigResponseSuccess
+
+      interface _ResetCacheResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ResetCacheOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#reset_cache-instance_method
+      def reset_cache: (
+                         app_name: ::String,
+                         environment_name: ::String,
+                         deployment_id: ::String,
+                         cache_tags: Array[::String]
+                       ) -> _ResetCacheResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ResetCacheResponseSuccess
+
+      interface _RestoreBranchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RestoreBranchResponse]
+        def branch_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#restore_branch-instance_method
+      def restore_branch: (
+                            branch_arn: ::String,
+                            restore_to_time: ::Time
+                          ) -> _RestoreBranchResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreBranchResponseSuccess
+
+      interface _ResumeBackendResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ResumeBackendResponse]
+        def status: () -> ("READY" | "CREATING" | "DELETING" | "PAUSING" | "PAUSED" | "RESUMING")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#resume_backend-instance_method
+      def resume_backend: (
+                            app_name: ::String
+                          ) -> _ResumeBackendResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ResumeBackendResponseSuccess
+
+      interface _RevokeApiKeyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RevokeApiKeyResponse]
+        def api_key_id: () -> ::String
+        def status: () -> ("ACTIVE" | "INACTIVE")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#revoke_api_key-instance_method
+      def revoke_api_key: (
+                            branch_arn: ::String,
+                            api_key_id: ::String
+                          ) -> _RevokeApiKeyResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeApiKeyResponseSuccess
+
+      interface _RotateIdentityProviderSecretResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RotateIdentityProviderSecretResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#rotate_identity_provider_secret-instance_method
+      def rotate_identity_provider_secret: (
+                                             app_name: ::String,
+                                             client_secret: ::String
+                                           ) -> _RotateIdentityProviderSecretResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RotateIdentityProviderSecretResponseSuccess
+
+      interface _StartAuthorizationFlowResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartAuthorizationFlowResponse]
+        def git_provider_authorization_url: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#start_authorization_flow-instance_method
+      def start_authorization_flow: (
+                                      provider: ("GITHUB" | "GITLAB"),
+                                      redirect_url: ::String
+                                    ) -> _StartAuthorizationFlowResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartAuthorizationFlowResponseSuccess
+
+      interface _StartCacheRevalidationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartCacheRevalidationOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#start_cache_revalidation-instance_method
+      def start_cache_revalidation: (
+                                      app_name: ::String,
+                                      environment_name: ::String,
+                                      deployment_id: ::String,
+                                      cache_tags: Array[::String],
+                                      ?expiration_period_seconds: ::Integer
+                                    ) -> _StartCacheRevalidationResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartCacheRevalidationResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateAccessControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAccessControlResponse]
+        def status: () -> ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+        def status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_access_control-instance_method
+      def update_access_control: (
+                                   app_name: ::String,
+                                   environment_name: ::String,
+                                   ?scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS"),
+                                   ?rule: Params::access_control_rule,
+                                   ?client_token: ::String
+                                 ) -> _UpdateAccessControlResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAccessControlResponseSuccess
+
+      interface _UpdateAliasRoutingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAliasRoutingResponse]
+        def gradual_rollout_state: () -> Types::GradualRolloutState
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_alias_routing-instance_method
+      def update_alias_routing: (
+                                  app_name: ::String,
+                                  environment_name: ::String,
+                                  alias_name: ::String,
+                                  routing_config: Array[
+                                    {
+                                      deployment_id: ::String,
+                                      weight: ::Integer
+                                    }
+                                  ],
+                                  ?gradual_rollout_config: {
+                                    preset_config: {
+                                      preset: ("ALL_AT_ONCE" | "CANARY_10_PERCENT_5_MINUTES" | "CANARY_10_PERCENT_15_MINUTES" | "CANARY_10_PERCENT_30_MINUTES" | "LINEAR_10_PERCENT_EVERY_1_MINUTE" | "LINEAR_10_PERCENT_EVERY_3_MINUTES" | "LINEAR_10_PERCENT_EVERY_10_MINUTES")
+                                    }?
+                                  }
+                                ) -> _UpdateAliasRoutingResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAliasRoutingResponseSuccess
+
+      interface _UpdateAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAppResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_app-instance_method
+      def update_app: (
+                        app_name: ::String,
+                        ?source_config: {
+                          git_hub_source: {
+                            repository_url: ::String
+                          }?,
+                          git_lab_source: {
+                            repository_url: ::String,
+                            owner: ::String
+                          }?,
+                          no_source: {
+                          }?
+                        },
+                        ?web: {
+                          build_config: {
+                            install_command: ::String?,
+                            build_command: ::String?,
+                            root_directory: ::String?,
+                            output_directory: ::String?
+                          }?
+                        },
+                        ?backend: {
+                          migrations_directory: ::String?
+                        }
+                      ) -> _UpdateAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAppResponseSuccess
+
+      interface _UpdateDomainAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateDomainAssociationResponse]
+        def domain_status: () -> ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_domain_association-instance_method
+      def update_domain_association: (
+                                       app_name: ::String,
+                                       domain_name: ::String,
+                                       ?routing: Params::routing
+                                     ) -> _UpdateDomainAssociationResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainAssociationResponseSuccess
+
+      interface _UpdateEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateEnvironmentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_environment-instance_method
+      def update_environment: (
+                                app_name: ::String,
+                                environment_name: ::String,
+                                ?environment_role_arn: ::String,
+                                ?environment_role_permission_mode: ("SCOPED" | "FULL"),
+                                ?source_config: {
+                                  git_source: {
+                                    branch_match_patterns: Array[::String],
+                                    deployment_trigger_events: Array[("PUSH" | "PULL_REQUEST" | "FORK_PULL_REQUEST")]?
+                                  }?,
+                                  no_source: {
+                                  }?
+                                },
+                                ?waf_log_configs: Array[
+                                  {
+                                    cloud_watch_logs_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?,
+                                      scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")?
+                                    }?,
+                                    s3_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?,
+                                      scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")?,
+                                      bucket_arn: ::String?
+                                    }?
+                                  }
+                                ],
+                                ?gradual_rollout_config: {
+                                  preset_config: {
+                                    preset: ("ALL_AT_ONCE" | "CANARY_10_PERCENT_5_MINUTES" | "CANARY_10_PERCENT_15_MINUTES" | "CANARY_10_PERCENT_30_MINUTES" | "LINEAR_10_PERCENT_EVERY_1_MINUTE" | "LINEAR_10_PERCENT_EVERY_3_MINUTES" | "LINEAR_10_PERCENT_EVERY_10_MINUTES")
+                                  }?
+                                },
+                                ?web: {
+                                  access_log_config: {
+                                    cloud_watch_logs_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?
+                                    }?,
+                                    s3_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?,
+                                      bucket_arn: ::String?
+                                    }?
+                                  }?,
+                                  environment_alias_config: {
+                                    routing_mode: ("AUTO_ROUTE_TO_LATEST" | "MANUAL")?
+                                  }?,
+                                  skew_protection_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    cookie_max_age_seconds: ::Integer?
+                                  }?
+                                },
+                                ?backend: {
+                                  auth: ::String?,
+                                  database: {
+                                    max_backend_capacity_units: ::Integer?,
+                                    backup_retention_days: ::Integer?
+                                  }?,
+                                  database_log_config: {
+                                    cloud_watch_logs_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?
+                                    }?,
+                                    s3_config: {
+                                      status: ("ENABLED" | "DISABLED"),
+                                      sampling_rate: ::Integer?,
+                                      bucket_arn: ::String?
+                                    }?
+                                  }?
+                                },
+                                ?network_config: {
+                                  build_network_connector_arn: ::String?,
+                                  compute_network_connector_arn: ::String?
+                                }
+                              ) -> _UpdateEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEnvironmentResponseSuccess
+
+      interface _UpdateIntegrationConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateIntegrationConfigurationResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_integration_configuration-instance_method
+      def update_integration_configuration: (
+                                              integration_name: ::String,
+                                              ?integration_type_id: ::String,
+                                              ?resource_configuration: Params::resource_configuration,
+                                              ?environment_variables: Array[
+                                                {
+                                                  key: ::String,
+                                                  key_override: ::String?,
+                                                  value: ::String?,
+                                                  type: ("PLAINTEXT" | "SENSITIVE")?
+                                                }
+                                              ],
+                                              ?remove_environment_variable_keys: Array[::String]
+                                            ) -> _UpdateIntegrationConfigurationResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateIntegrationConfigurationResponseSuccess
+
+      interface _UpdateNetworkConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateNetworkConnectorResponse]
+        def status: () -> ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AmplifyGen3/Client.html#update_network_connector-instance_method
+      def update_network_connector: (
+                                      network_connector_name: ::String,
+                                      ?subnet_ids: Array[::String],
+                                      ?security_group_ids: Array[::String],
+                                      ?network_connector_role_arn: ::String
+                                    ) -> _UpdateNetworkConnectorResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateNetworkConnectorResponseSuccess
+    end
+  end
+end
+

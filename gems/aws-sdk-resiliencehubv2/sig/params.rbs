@@ -28,6 +28,37 @@ module Aws
       }?
     }
 
+      type failure_mode_assessment_signals = {
+      failure_mode_finding_severity: {
+        status: ("ENABLED" | "DISABLED")?,
+        weight: ::Integer?
+      }?,
+      failure_mode_finding_resolution_rate: {
+        status: ("ENABLED" | "DISABLED")?,
+        weight: ::Integer?,
+        resolution_target_days: ::Integer?
+      }?,
+      policy_achievability: {
+        status: ("ENABLED" | "DISABLED")?,
+        weight: ::Integer?
+      }?,
+      failure_mode_assessment_recency: {
+        status: ("ENABLED" | "DISABLED")?,
+        weight: ::Integer?,
+        staleness_threshold_days: ::Integer?
+      }?
+    }
+
+      type scoring_signals = {
+      failure_mode_assessment: Params::failure_mode_assessment_signals?,
+      resilience_testing: {
+        test_run_success_rate: {
+          status: ("ENABLED" | "DISABLED")?,
+          weight: ::Integer?
+        }?
+      }?
+    }
+
     end
   end
 end

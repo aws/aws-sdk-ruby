@@ -705,6 +705,10 @@ module Aws::Resiliencehubv2
     # @option params [required, String] :report_type
     #   The type of report to generate.
     #
+    # @option params [String] :test_run_id
+    #   The identifier of the test run to generate the report for. Required
+    #   when reportType is TESTING, and not supported for other report types.
+    #
     # @option params [String] :client_token
     #   Idempotency token.
     #
@@ -720,6 +724,7 @@ module Aws::Resiliencehubv2
     #   resp = client.create_report({
     #     service_arn: "Arn", # required
     #     report_type: "FAILURE_MODE", # required, accepts FAILURE_MODE, TESTING
+    #     test_run_id: "TestRunId",
     #     client_token: "ClientToken",
     #   })
     #
@@ -913,6 +918,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -1107,6 +1128,12 @@ module Aws::Resiliencehubv2
     # @option params [Hash<String,Array>] :parameters
     #   The parameter values for the test.
     #
+    # @option params [String] :test_template_version
+    #   The version of a custom test template to create the test from. If you
+    #   don't specify a version, the test uses the latest version. Member
+    #   accounts can use only the latest version of a shared test template,
+    #   and recommended test templates have only version 1.
+    #
     # @return [Types::CreateTestResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateTestResponse#test #test} => Types::Test
@@ -1131,18 +1158,25 @@ module Aws::Resiliencehubv2
     #     parameters: {
     #       "ParameterKey" => ["ParameterValue"],
     #     },
+    #     test_template_version: "TestTemplateVersionId",
     #   })
     #
     # @example Response structure
     #
     #   resp.test.test_id #=> String
     #   resp.test.test_template_arn #=> String
+    #   resp.test.test_template_version #=> String
     #   resp.test.service_arn #=> String
     #   resp.test.name #=> String
     #   resp.test.actions #=> Array
     #   resp.test.actions[0].action_id #=> String
     #   resp.test.actions[0].description #=> String
     #   resp.test.actions[0].resource_type #=> String
+    #   resp.test.actions[0].action_name #=> String
+    #   resp.test.actions[0].parameters #=> Hash
+    #   resp.test.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test.actions[0].start_after #=> Array
+    #   resp.test.actions[0].start_after[0] #=> String
     #   resp.test.logging_configuration.s3_bucket_name #=> String
     #   resp.test.logging_configuration.cloud_watch_log_group_arn #=> String
     #   resp.test.logging_configuration.log_schema_version #=> String
@@ -1153,6 +1187,9 @@ module Aws::Resiliencehubv2
     #   resp.test.parameters #=> Hash
     #   resp.test.parameters["ParameterKey"] #=> Array
     #   resp.test.parameters["ParameterKey"][0] #=> String
+    #   resp.test.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test.max_duration_in_minutes #=> Integer
     #   resp.test.total_test_runs #=> Integer
     #   resp.test.successful_test_runs #=> Integer
     #   resp.test.creation_time #=> Time
@@ -1163,6 +1200,237 @@ module Aws::Resiliencehubv2
     # @param [Hash] params ({})
     def create_test(params = {}, options = {})
       req = build_request(:create_test, params)
+      req.send_request(options)
+    end
+
+    # The `CreateTestTemplate` operation creates a custom test template in
+    # AWS Resilience Hub. A custom test template defines the fault actions
+    # to run, the order to run them in, the test boundary, and the
+    # evaluation criteria. You can then create tests for your services from
+    # the template. The new template starts at version 1.
+    #
+    # You don't specify a test duration. The maximum duration of a test run
+    # is the duration of the longest chain of actions in the template, up to
+    # 720 minutes. Each account has a quota of 100 test templates. If you
+    # exceed this quota, the operation fails with a
+    # `ServiceQuotaExceededException`.
+    #
+    # @option params [required, String] :name
+    #   The name of the test template. The name must meet the following
+    #   requirements:
+    #
+    #   * Contains 2-60 letters, numbers, hyphens, or underscores, and starts
+    #     with a letter or number.
+    #
+    #   * Doesn't start with `aws`, in any combination of uppercase and
+    #     lowercase letters.
+    #
+    #   * Is unique among the test templates in your account and Region.
+    #
+    #   You can't change the name after you create the template.
+    #
+    # @option params [required, String] :description
+    #   A description of the test template. You must provide a description,
+    #   and it can't be blank.
+    #
+    # @option params [required, String] :test_boundary
+    #   The scope of the disruption that the test template simulates. You
+    #   can't change the test boundary after you create the template.
+    #
+    # @option params [required, String] :evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of tests that you create
+    #   from this template.
+    #
+    # @option params [required, Array<Types::TestTemplateActionInput>] :actions
+    #   The fault actions that the test template runs. A template can have up
+    #   to 10 actions, including wait actions.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to add to the test template.
+    #
+    # @option params [Boolean] :sharing_enabled
+    #   Specifies whether you share the test template with your organization.
+    #   To enable sharing, you must be the delegated administrator or the
+    #   management account of your organization. The default is false.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, AWS Resilience Hub ignores the request, but doesn't
+    #   return an error, and returns the test template that the first request
+    #   created.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateTestTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateTestTemplateResponse#test_template #test_template} => Types::TestTemplate
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_test_template({
+    #     name: "EntityName", # required
+    #     description: "EntityDescription", # required
+    #     test_boundary: "MULTI_REGION", # required, accepts MULTI_REGION, AVAILABILITY_ZONE, REGION
+    #     evaluation_criteria: "RTO", # required, accepts RTO, SUSTAINED_HEALTH
+    #     actions: [ # required
+    #       {
+    #         action_name: "TestTemplateActionName", # required
+    #         action_id: "TestTemplateActionId", # required
+    #         parameters: {
+    #           "TestTemplateActionParamKey" => "TestTemplateActionParamValue",
+    #         },
+    #         start_after: ["TestTemplateActionName"],
+    #       },
+    #     ],
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     sharing_enabled: false,
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.test_template.test_template_arn #=> String
+    #   resp.test_template.name #=> String
+    #   resp.test_template.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test_template.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test_template.description #=> String
+    #   resp.test_template.version_description #=> String
+    #   resp.test_template.parameters #=> Array
+    #   resp.test_template.parameters[0].name #=> String
+    #   resp.test_template.parameters[0].description #=> String
+    #   resp.test_template.parameters[0].type #=> String, one of "STRING", "STRING_LIST", "INTEGER"
+    #   resp.test_template.parameters[0].required #=> Boolean
+    #   resp.test_template.parameters[0].default_value #=> String
+    #   resp.test_template.parameters[0].max_values #=> Integer
+    #   resp.test_template.actions #=> Array
+    #   resp.test_template.actions[0].action_id #=> String
+    #   resp.test_template.actions[0].description #=> String
+    #   resp.test_template.actions[0].resource_type #=> String
+    #   resp.test_template.actions[0].action_name #=> String
+    #   resp.test_template.actions[0].parameters #=> Hash
+    #   resp.test_template.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test_template.actions[0].start_after #=> Array
+    #   resp.test_template.actions[0].start_after[0] #=> String
+    #   resp.test_template.max_duration_in_minutes #=> Integer
+    #   resp.test_template.version #=> String
+    #   resp.test_template.created_at #=> Time
+    #   resp.test_template.updated_at #=> Time
+    #   resp.test_template.version_created_at #=> Time
+    #   resp.test_template.tags #=> Hash
+    #   resp.test_template.tags["TagKey"] #=> String
+    #   resp.test_template.sharing_enabled #=> Boolean
+    #   resp.test_template.organization_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplate AWS API Documentation
+    #
+    # @overload create_test_template(params = {})
+    # @param [Hash] params ({})
+    def create_test_template(params = {}, options = {})
+      req = build_request(:create_test_template, params)
+      req.send_request(options)
+    end
+
+    # Creates a new version of a custom test template. You must specify at
+    # least one of `evaluationCriteria`, `actions`, or `versionDescription`.
+    # Every request creates a new version, even if it matches the previous
+    # version. The new version becomes the latest version of the template,
+    # and fields that you don't specify keep their values from the previous
+    # latest version.
+    #
+    # Tests that you pinned to an earlier version keep using that version
+    # until you update them. You can't create versions of recommended test
+    # templates.
+    #
+    # @option params [required, String] :test_template_arn
+    #   The ARN of the test template to create a version of.
+    #
+    # @option params [String] :evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of tests that use this
+    #   version.
+    #
+    # @option params [Array<Types::TestTemplateActionInput>] :actions
+    #   The fault actions for the new version. When specified, this list
+    #   replaces all of the actions of the previous version.
+    #
+    # @option params [String] :version_description
+    #   A description of the changes in this version.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, AWS Resilience Hub ignores the request, but doesn't
+    #   return an error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateTestTemplateVersionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateTestTemplateVersionResponse#test_template #test_template} => Types::TestTemplate
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_test_template_version({
+    #     test_template_arn: "ServiceOwnedArn", # required
+    #     evaluation_criteria: "RTO", # accepts RTO, SUSTAINED_HEALTH
+    #     actions: [
+    #       {
+    #         action_name: "TestTemplateActionName", # required
+    #         action_id: "TestTemplateActionId", # required
+    #         parameters: {
+    #           "TestTemplateActionParamKey" => "TestTemplateActionParamValue",
+    #         },
+    #         start_after: ["TestTemplateActionName"],
+    #       },
+    #     ],
+    #     version_description: "EntityDescription",
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.test_template.test_template_arn #=> String
+    #   resp.test_template.name #=> String
+    #   resp.test_template.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test_template.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test_template.description #=> String
+    #   resp.test_template.version_description #=> String
+    #   resp.test_template.parameters #=> Array
+    #   resp.test_template.parameters[0].name #=> String
+    #   resp.test_template.parameters[0].description #=> String
+    #   resp.test_template.parameters[0].type #=> String, one of "STRING", "STRING_LIST", "INTEGER"
+    #   resp.test_template.parameters[0].required #=> Boolean
+    #   resp.test_template.parameters[0].default_value #=> String
+    #   resp.test_template.parameters[0].max_values #=> Integer
+    #   resp.test_template.actions #=> Array
+    #   resp.test_template.actions[0].action_id #=> String
+    #   resp.test_template.actions[0].description #=> String
+    #   resp.test_template.actions[0].resource_type #=> String
+    #   resp.test_template.actions[0].action_name #=> String
+    #   resp.test_template.actions[0].parameters #=> Hash
+    #   resp.test_template.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test_template.actions[0].start_after #=> Array
+    #   resp.test_template.actions[0].start_after[0] #=> String
+    #   resp.test_template.max_duration_in_minutes #=> Integer
+    #   resp.test_template.version #=> String
+    #   resp.test_template.created_at #=> Time
+    #   resp.test_template.updated_at #=> Time
+    #   resp.test_template.version_created_at #=> Time
+    #   resp.test_template.tags #=> Hash
+    #   resp.test_template.tags["TagKey"] #=> String
+    #   resp.test_template.sharing_enabled #=> Boolean
+    #   resp.test_template.organization_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersion AWS API Documentation
+    #
+    # @overload create_test_template_version(params = {})
+    # @param [Hash] params ({})
+    def create_test_template_version(params = {}, options = {})
+      req = build_request(:create_test_template_version, params)
       req.send_request(options)
     end
 
@@ -1513,6 +1781,35 @@ module Aws::Resiliencehubv2
       req.send_request(options)
     end
 
+    # Deletes a custom test template and all of its versions. You can't
+    # delete recommended test templates.
+    #
+    # @option params [required, String] :test_template_arn
+    #   The ARN of the test template to delete.
+    #
+    # @return [Types::DeleteTestTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteTestTemplateResponse#test_template_arn #test_template_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_test_template({
+    #     test_template_arn: "ServiceOwnedArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.test_template_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplate AWS API Documentation
+    #
+    # @overload delete_test_template(params = {})
+    # @param [Hash] params ({})
+    def delete_test_template(params = {}, options = {})
+      req = build_request(:delete_test_template, params)
+      req.send_request(options)
+    end
+
     # Deletes a user journey.
     #
     # @option params [required, String] :system_arn
@@ -1690,6 +1987,127 @@ module Aws::Resiliencehubv2
       req.send_request(options)
     end
 
+    # Retrieves the resilience score of a service, or previews it under a
+    # proposed scoring configuration.
+    #
+    # @option params [required, String] :service_arn
+    #   The ARN of the service to retrieve the score for.
+    #
+    # @option params [Types::ScoringSignals] :signals
+    #   The signal settings of a proposed scoring configuration to preview.
+    #
+    # @option params [Types::ScoreThresholds] :score_thresholds
+    #   The score thresholds of a proposed scoring configuration to preview.
+    #
+    # @return [Types::GetResilienceScoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetResilienceScoreResponse#service_arn #service_arn} => String
+    #   * {Types::GetResilienceScoreResponse#resilience_score #resilience_score} => Types::ResilienceScore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_resilience_score({
+    #     service_arn: "Arn", # required
+    #     signals: {
+    #       failure_mode_assessment: {
+    #         failure_mode_finding_severity: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_finding_resolution_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           resolution_target_days: 1,
+    #         },
+    #         policy_achievability: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_assessment_recency: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           staleness_threshold_days: 1,
+    #         },
+    #       },
+    #       resilience_testing: {
+    #         test_run_success_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #       },
+    #     },
+    #     score_thresholds: {
+    #       good: 1,
+    #       fair: 1,
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.service_arn #=> String
+    #   resp.resilience_score.score #=> Float
+    #   resp.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.resilience_score.signals #=> Array
+    #   resp.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.resilience_score.signals[0].weight #=> Integer
+    #   resp.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.resilience_score.signals[0].sub_score #=> Float
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore AWS API Documentation
+    #
+    # @overload get_resilience_score(params = {})
+    # @param [Hash] params ({})
+    def get_resilience_score(params = {}, options = {})
+      req = build_request(:get_resilience_score, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the active resilience scoring configuration for your
+    # account.
+    #
+    # @return [Types::GetScoringConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetScoringConfigurationResponse#scoring_configuration #scoring_configuration} => Types::ScoringConfiguration
+    #
+    # @example Response structure
+    #
+    #   resp.scoring_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.scope #=> String, one of "ACCOUNT", "ORG_STANDARD"
+    #   resp.scoring_configuration.source #=> String, one of "SELF", "ORG"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.resolution_target_days #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.staleness_threshold_days #=> Integer
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.weight #=> Integer
+    #   resp.scoring_configuration.score_thresholds.good #=> Integer
+    #   resp.scoring_configuration.score_thresholds.fair #=> Integer
+    #   resp.scoring_configuration.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration AWS API Documentation
+    #
+    # @overload get_scoring_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_scoring_configuration(params = {}, options = {})
+      req = build_request(:get_scoring_configuration, params)
+      req.send_request(options)
+    end
+
     # Retrieves a service by ARN.
     #
     # @option params [required, String] :service_arn
@@ -1780,6 +2198,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -1860,12 +2294,18 @@ module Aws::Resiliencehubv2
     #
     #   resp.test.test_id #=> String
     #   resp.test.test_template_arn #=> String
+    #   resp.test.test_template_version #=> String
     #   resp.test.service_arn #=> String
     #   resp.test.name #=> String
     #   resp.test.actions #=> Array
     #   resp.test.actions[0].action_id #=> String
     #   resp.test.actions[0].description #=> String
     #   resp.test.actions[0].resource_type #=> String
+    #   resp.test.actions[0].action_name #=> String
+    #   resp.test.actions[0].parameters #=> Hash
+    #   resp.test.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test.actions[0].start_after #=> Array
+    #   resp.test.actions[0].start_after[0] #=> String
     #   resp.test.logging_configuration.s3_bucket_name #=> String
     #   resp.test.logging_configuration.cloud_watch_log_group_arn #=> String
     #   resp.test.logging_configuration.log_schema_version #=> String
@@ -1876,6 +2316,9 @@ module Aws::Resiliencehubv2
     #   resp.test.parameters #=> Hash
     #   resp.test.parameters["ParameterKey"] #=> Array
     #   resp.test.parameters["ParameterKey"][0] #=> String
+    #   resp.test.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test.max_duration_in_minutes #=> Integer
     #   resp.test.total_test_runs #=> Integer
     #   resp.test.successful_test_runs #=> Integer
     #   resp.test.creation_time #=> Time
@@ -1913,7 +2356,7 @@ module Aws::Resiliencehubv2
     #
     #   resp.test_run.test_run_id #=> String
     #   resp.test_run.test_id #=> String
-    #   resp.test_run.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.test_run.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.test_run.service_arn #=> String
     #   resp.test_run.started_at #=> Time
     #   resp.test_run.ended_at #=> Time
@@ -1924,7 +2367,9 @@ module Aws::Resiliencehubv2
     #   resp.test_run.parameters #=> Hash
     #   resp.test_run.parameters["ParameterKey"] #=> Array
     #   resp.test_run.parameters["ParameterKey"][0] #=> String
+    #   resp.test_run.max_duration_in_minutes #=> Integer
     #   resp.test_run.error_message #=> String
+    #   resp.test_run.reason_code #=> String, one of "SUCCESS_CRITERIA_NOT_MET", "PERMISSION_DENIED", "INVALID_CONFIGURATION", "STOP_CONDITION_NOT_OK", "TARGET_NOT_FOUND", "QUOTA_EXCEEDED", "POLICY_NOT_CONFIGURED", "POLICY_RTO_MISMATCH", "TIMEOUT", "INTERNAL_ERROR"
     #   resp.test_run.stop_conditions #=> Array
     #   resp.test_run.stop_conditions[0].source #=> String, one of "aws:cloudwatch:alarm", "none"
     #   resp.test_run.stop_conditions[0].value #=> String
@@ -1933,6 +2378,7 @@ module Aws::Resiliencehubv2
     #   resp.test_run.logging_configuration.log_schema_version #=> String
     #   resp.test_run.role_name #=> String
     #   resp.test_run.test_template_arn #=> String
+    #   resp.test_run.test_template_version #=> String
     #   resp.test_run.report_configuration.report_output #=> Array
     #   resp.test_run.report_configuration.report_output[0].s3.bucket_path #=> String
     #   resp.test_run.report_configuration.report_output[0].s3.bucket_owner #=> String
@@ -1946,6 +2392,30 @@ module Aws::Resiliencehubv2
     #   resp.test_run.policy.multi_region.rpo_in_minutes #=> Integer
     #   resp.test_run.policy.multi_region.disaster_recovery_approach #=> String, one of "ACTIVE_ACTIVE", "HOT_STANDBY", "WARM_STANDBY", "PILOT_LIGHT", "BACKUP_AND_RESTORE"
     #   resp.test_run.policy.data_recovery.time_between_backups_in_minutes #=> Integer
+    #   resp.test_run.effective_policy_values.availability_slo.value #=> Float
+    #   resp.test_run.effective_policy_values.availability_slo.policy_name #=> String
+    #   resp.test_run.effective_policy_values.availability_slo.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_az_rto.value #=> Integer
+    #   resp.test_run.effective_policy_values.multi_az_rto.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_az_rto.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_az_rpo.value #=> Integer
+    #   resp.test_run.effective_policy_values.multi_az_rpo.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_az_rpo.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_az_dr_approach.value #=> String
+    #   resp.test_run.effective_policy_values.multi_az_dr_approach.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_az_dr_approach.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_region_rto.value #=> Integer
+    #   resp.test_run.effective_policy_values.multi_region_rto.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_region_rto.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_region_rpo.value #=> Integer
+    #   resp.test_run.effective_policy_values.multi_region_rpo.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_region_rpo.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.multi_region_dr_approach.value #=> String
+    #   resp.test_run.effective_policy_values.multi_region_dr_approach.policy_name #=> String
+    #   resp.test_run.effective_policy_values.multi_region_dr_approach.source #=> String, one of "SELF", "CROSS_ACCOUNT"
+    #   resp.test_run.effective_policy_values.data_recovery_time_between_backups.value #=> Integer
+    #   resp.test_run.effective_policy_values.data_recovery_time_between_backups.policy_name #=> String
+    #   resp.test_run.effective_policy_values.data_recovery_time_between_backups.source #=> String, one of "SELF", "CROSS_ACCOUNT"
     #   resp.test_run.report_output.report_type #=> String, one of "FAILURE_MODE", "TESTING"
     #   resp.test_run.report_output.status #=> String, one of "PENDING", "SUCCEEDED", "FAILED"
     #   resp.test_run.report_output.service_arn #=> String
@@ -1986,6 +2456,10 @@ module Aws::Resiliencehubv2
     # @option params [required, String] :test_template_arn
     #   The ARN of the test template to retrieve.
     #
+    # @option params [String] :test_template_version
+    #   The version of the test template to retrieve. If you don't specify a
+    #   version, the operation returns the latest version.
+    #
     # @return [Types::GetTestTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetTestTemplateResponse#test_template #test_template} => Types::TestTemplate
@@ -1994,13 +2468,17 @@ module Aws::Resiliencehubv2
     #
     #   resp = client.get_test_template({
     #     test_template_arn: "ServiceOwnedArn", # required
+    #     test_template_version: "TestTemplateVersionId",
     #   })
     #
     # @example Response structure
     #
     #   resp.test_template.test_template_arn #=> String
     #   resp.test_template.name #=> String
+    #   resp.test_template.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test_template.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
     #   resp.test_template.description #=> String
+    #   resp.test_template.version_description #=> String
     #   resp.test_template.parameters #=> Array
     #   resp.test_template.parameters[0].name #=> String
     #   resp.test_template.parameters[0].description #=> String
@@ -2012,6 +2490,20 @@ module Aws::Resiliencehubv2
     #   resp.test_template.actions[0].action_id #=> String
     #   resp.test_template.actions[0].description #=> String
     #   resp.test_template.actions[0].resource_type #=> String
+    #   resp.test_template.actions[0].action_name #=> String
+    #   resp.test_template.actions[0].parameters #=> Hash
+    #   resp.test_template.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test_template.actions[0].start_after #=> Array
+    #   resp.test_template.actions[0].start_after[0] #=> String
+    #   resp.test_template.max_duration_in_minutes #=> Integer
+    #   resp.test_template.version #=> String
+    #   resp.test_template.created_at #=> Time
+    #   resp.test_template.updated_at #=> Time
+    #   resp.test_template.version_created_at #=> Time
+    #   resp.test_template.tags #=> Hash
+    #   resp.test_template.tags["TagKey"] #=> String
+    #   resp.test_template.sharing_enabled #=> Boolean
+    #   resp.test_template.organization_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetTestTemplate AWS API Documentation
     #
@@ -2186,6 +2678,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -3008,6 +3516,7 @@ module Aws::Resiliencehubv2
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.availability_slo #=> String
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.multi_az_rto_rpo #=> String
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.multi_region_rto_rpo #=> String
+    #   resp.events[0].event_details.event_metadata.service_achievability_updated.data_recovery_time_between_backups #=> String
     #   resp.events[0].event_details.event_metadata.assertion_created.assertion_id #=> String
     #   resp.events[0].event_details.event_metadata.assertion_created.assertion_name #=> String
     #   resp.events[0].event_details.event_metadata.assertion_updated.assertion_id #=> String
@@ -3071,6 +3580,64 @@ module Aws::Resiliencehubv2
     # @param [Hash] params ({})
     def list_service_functions(params = {}, options = {})
       req = build_request(:list_service_functions, params)
+      req.send_request(options)
+    end
+
+    # Lists score events for a service.
+    #
+    # @option params [required, String] :service_arn
+    #   The ARN of the service to list score events for.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :start_time
+    #   The start time for filtering events.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The end time for filtering events.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of events to return, from 1 to 100. The default is
+    #   100.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListServiceScoreEventsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListServiceScoreEventsResponse#events #events} => Array&lt;Types::ServiceScoreEvent&gt;
+    #   * {Types::ListServiceScoreEventsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_service_score_events({
+    #     service_arn: "Arn", # required
+    #     start_time: Time.now,
+    #     end_time: Time.now,
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.events #=> Array
+    #   resp.events[0].event_id #=> String
+    #   resp.events[0].timestamp #=> Time
+    #   resp.events[0].service_arn #=> String
+    #   resp.events[0].event_type #=> String, one of "FAILURE_MODE_ASSESSMENT_COMPLETED", "FAILURE_MODE_FINDING_CHANGED", "TEST_RUN_COMPLETED", "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED", "SCORING_CONFIGURATION_CHANGED"
+    #   resp.events[0].old_score #=> Float
+    #   resp.events[0].new_score #=> Float
+    #   resp.events[0].band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.events[0].event_details.title #=> String
+    #   resp.events[0].event_details.description #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents AWS API Documentation
+    #
+    # @overload list_service_score_events(params = {})
+    # @param [Hash] params ({})
+    def list_service_score_events(params = {}, options = {})
+      req = build_request(:list_service_score_events, params)
       req.send_request(options)
     end
 
@@ -3198,6 +3765,8 @@ module Aws::Resiliencehubv2
     #   resp.service_summaries[0].organization_id #=> String
     #   resp.service_summaries[0].ou_id #=> String
     #   resp.service_summaries[0].account_id #=> String
+    #   resp.service_summaries[0].resilience_score.score #=> Float
+    #   resp.service_summaries[0].resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
     #   resp.service_summaries[0].created_at #=> Time
     #   resp.service_summaries[0].updated_at #=> Time
     #   resp.next_token #=> String
@@ -3648,12 +4217,14 @@ module Aws::Resiliencehubv2
     #
     #   resp.test_runs #=> Array
     #   resp.test_runs[0].test_run_id #=> String
-    #   resp.test_runs[0].status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.test_runs[0].status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.test_runs[0].started_at #=> Time
     #   resp.test_runs[0].ended_at #=> Time
     #   resp.test_runs[0].test_template_arn #=> String
+    #   resp.test_runs[0].test_template_version #=> String
     #   resp.test_runs[0].service_arn #=> String
     #   resp.test_runs[0].error_message #=> String
+    #   resp.test_runs[0].reason_code #=> String, one of "SUCCESS_CRITERIA_NOT_MET", "PERMISSION_DENIED", "INVALID_CONFIGURATION", "STOP_CONDITION_NOT_OK", "TARGET_NOT_FOUND", "QUOTA_EXCEEDED", "POLICY_NOT_CONFIGURED", "POLICY_RTO_MISMATCH", "TIMEOUT", "INTERNAL_ERROR"
     #   resp.test_runs[0].account_targeting #=> String, one of "SINGLE_ACCOUNT", "MULTI_ACCOUNT"
     #   resp.next_token #=> String
     #
@@ -3725,13 +4296,83 @@ module Aws::Resiliencehubv2
       req.send_request(options)
     end
 
+    # Lists the versions of a test template. We recommend using pagination
+    # to ensure that the operation returns quickly and successfully.
+    #
+    # @option params [required, String] :test_template_arn
+    #   The ARN of the test template to list versions for.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in a single call. The default
+    #   is 100.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListTestTemplateVersionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListTestTemplateVersionsResponse#test_template_versions #test_template_versions} => Array&lt;Types::TestTemplateVersionSummary&gt;
+    #   * {Types::ListTestTemplateVersionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_test_template_versions({
+    #     test_template_arn: "ServiceOwnedArn", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.test_template_versions #=> Array
+    #   resp.test_template_versions[0].test_template_arn #=> String
+    #   resp.test_template_versions[0].name #=> String
+    #   resp.test_template_versions[0].description #=> String
+    #   resp.test_template_versions[0].version_description #=> String
+    #   resp.test_template_versions[0].version_created_at #=> Time
+    #   resp.test_template_versions[0].version #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersions AWS API Documentation
+    #
+    # @overload list_test_template_versions(params = {})
+    # @param [Hash] params ({})
+    def list_test_template_versions(params = {}, options = {})
+      req = build_request(:list_test_template_versions, params)
+      req.send_request(options)
+    end
+
     # Lists the available resilience test templates. A test template is a
     # pre-configured, AWS recommended test that defines which resilience
     # capability to validate.
     #
+    # @option params [String] :source
+    #   Filters the test templates by where they come from. If you don't
+    #   specify a source, the operation returns test templates from all
+    #   sources.
+    #
+    # @option params [Integer] :max_results
+    #   Pagination page size.
+    #
+    # @option params [String] :next_token
+    #   Pagination token.
+    #
     # @return [Types::ListTestTemplatesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListTestTemplatesResponse#test_templates #test_templates} => Array&lt;Types::TestTemplateSummary&gt;
+    #   * {Types::ListTestTemplatesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_test_templates({
+    #     source: "AWS", # accepts AWS, SELF, CROSS_ACCOUNT
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
     #
     # @example Response structure
     #
@@ -3739,6 +4380,13 @@ module Aws::Resiliencehubv2
     #   resp.test_templates[0].test_template_arn #=> String
     #   resp.test_templates[0].name #=> String
     #   resp.test_templates[0].description #=> String
+    #   resp.test_templates[0].test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test_templates[0].latest_version #=> String
+    #   resp.test_templates[0].source #=> String, one of "AWS", "SELF", "CROSS_ACCOUNT"
+    #   resp.test_templates[0].created_at #=> Time
+    #   resp.test_templates[0].sharing_enabled #=> Boolean
+    #   resp.test_templates[0].organization_id #=> String
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplates AWS API Documentation
     #
@@ -3780,6 +4428,7 @@ module Aws::Resiliencehubv2
     #   resp.tests #=> Array
     #   resp.tests[0].test_id #=> String
     #   resp.tests[0].test_template_arn #=> String
+    #   resp.tests[0].test_template_version #=> String
     #   resp.tests[0].service_arn #=> String
     #   resp.tests[0].total_test_runs #=> Integer
     #   resp.tests[0].successful_test_runs #=> Integer
@@ -3836,6 +4485,93 @@ module Aws::Resiliencehubv2
     # @param [Hash] params ({})
     def list_user_journeys(params = {}, options = {})
       req = build_request(:list_user_journeys, params)
+      req.send_request(options)
+    end
+
+    # Sets the resilience scoring configuration for your account.
+    #
+    # @option params [required, String] :status
+    #   The enablement status of scoring for your account.
+    #
+    # @option params [required, String] :scope
+    #   The scope of the scoring configuration.
+    #
+    # @option params [Types::ScoringSignals] :signals
+    #   The settings of the signals that contribute to the resilience score.
+    #
+    # @option params [Types::ScoreThresholds] :score_thresholds
+    #   The score thresholds that define the score bands.
+    #
+    # @return [Types::PutScoringConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutScoringConfigurationResponse#scoring_configuration #scoring_configuration} => Types::ScoringConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_scoring_configuration({
+    #     status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #     scope: "ACCOUNT", # required, accepts ACCOUNT, ORG_STANDARD
+    #     signals: {
+    #       failure_mode_assessment: {
+    #         failure_mode_finding_severity: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_finding_resolution_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           resolution_target_days: 1,
+    #         },
+    #         policy_achievability: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_assessment_recency: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           staleness_threshold_days: 1,
+    #         },
+    #       },
+    #       resilience_testing: {
+    #         test_run_success_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #       },
+    #     },
+    #     score_thresholds: {
+    #       good: 1,
+    #       fair: 1,
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.scoring_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.scope #=> String, one of "ACCOUNT", "ORG_STANDARD"
+    #   resp.scoring_configuration.source #=> String, one of "SELF", "ORG"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.resolution_target_days #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.staleness_threshold_days #=> Integer
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.weight #=> Integer
+    #   resp.scoring_configuration.score_thresholds.good #=> Integer
+    #   resp.scoring_configuration.score_thresholds.fair #=> Integer
+    #   resp.scoring_configuration.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration AWS API Documentation
+    #
+    # @overload put_scoring_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_scoring_configuration(params = {}, options = {})
+      req = build_request(:put_scoring_configuration, params)
       req.send_request(options)
     end
 
@@ -3985,7 +4721,7 @@ module Aws::Resiliencehubv2
     # @example Response structure
     #
     #   resp.test_run_id #=> String
-    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.experiment_arns #=> Array
     #   resp.experiment_arns[0] #=> String
     #
@@ -4021,7 +4757,7 @@ module Aws::Resiliencehubv2
     # @example Response structure
     #
     #   resp.test_run_id #=> String
-    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/StopTestRun AWS API Documentation
     #
@@ -4473,6 +5209,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -4604,6 +5356,18 @@ module Aws::Resiliencehubv2
     # @option params [Hash<String,Array>] :parameters
     #   The updated parameter values for the test.
     #
+    # @option params [String] :test_template_version
+    #   The version of the custom test template to pin the test to. The test
+    #   takes the actions, evaluation criteria, and duration of that version.
+    #   Member accounts can use only the latest version of a shared test
+    #   template. You can't change the version of a test that you created
+    #   from a recommended test template.
+    #
+    #   AWS Resilience Hub checks the test boundary and RTO again for the new
+    #   version. If the version can't be used, the operation fails with the
+    #   message `Version N can't be used for this test`, followed by the
+    #   reason.
+    #
     # @return [Types::UpdateTestResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateTestResponse#test #test} => Types::Test
@@ -4628,18 +5392,25 @@ module Aws::Resiliencehubv2
     #     parameters: {
     #       "ParameterKey" => ["ParameterValue"],
     #     },
+    #     test_template_version: "TestTemplateVersionId",
     #   })
     #
     # @example Response structure
     #
     #   resp.test.test_id #=> String
     #   resp.test.test_template_arn #=> String
+    #   resp.test.test_template_version #=> String
     #   resp.test.service_arn #=> String
     #   resp.test.name #=> String
     #   resp.test.actions #=> Array
     #   resp.test.actions[0].action_id #=> String
     #   resp.test.actions[0].description #=> String
     #   resp.test.actions[0].resource_type #=> String
+    #   resp.test.actions[0].action_name #=> String
+    #   resp.test.actions[0].parameters #=> Hash
+    #   resp.test.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test.actions[0].start_after #=> Array
+    #   resp.test.actions[0].start_after[0] #=> String
     #   resp.test.logging_configuration.s3_bucket_name #=> String
     #   resp.test.logging_configuration.cloud_watch_log_group_arn #=> String
     #   resp.test.logging_configuration.log_schema_version #=> String
@@ -4650,6 +5421,9 @@ module Aws::Resiliencehubv2
     #   resp.test.parameters #=> Hash
     #   resp.test.parameters["ParameterKey"] #=> Array
     #   resp.test.parameters["ParameterKey"][0] #=> String
+    #   resp.test.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test.max_duration_in_minutes #=> Integer
     #   resp.test.total_test_runs #=> Integer
     #   resp.test.successful_test_runs #=> Integer
     #   resp.test.creation_time #=> Time
@@ -4660,6 +5434,77 @@ module Aws::Resiliencehubv2
     # @param [Hash] params ({})
     def update_test(params = {}, options = {})
       req = build_request(:update_test, params)
+      req.send_request(options)
+    end
+
+    # Updates the description and organization sharing of a custom test
+    # template. These settings apply to the template as a whole and don't
+    # create a new version. To change the actions or evaluation criteria,
+    # use `CreateTestTemplateVersion`.
+    #
+    # @option params [required, String] :test_template_arn
+    #   The Amazon Resource Name (ARN) of the test template to update.
+    #
+    # @option params [String] :description
+    #   The new description of the test template.
+    #
+    # @option params [Boolean] :sharing_enabled
+    #   Specifies whether you share the test template with your organization.
+    #   To enable sharing, you must be the delegated administrator or the
+    #   management account of your organization.
+    #
+    # @return [Types::UpdateTestTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateTestTemplateResponse#test_template #test_template} => Types::TestTemplate
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_test_template({
+    #     test_template_arn: "ServiceOwnedArn", # required
+    #     description: "EntityDescription",
+    #     sharing_enabled: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.test_template.test_template_arn #=> String
+    #   resp.test_template.name #=> String
+    #   resp.test_template.test_boundary #=> String, one of "MULTI_REGION", "AVAILABILITY_ZONE", "REGION"
+    #   resp.test_template.evaluation_criteria #=> String, one of "RTO", "SUSTAINED_HEALTH"
+    #   resp.test_template.description #=> String
+    #   resp.test_template.version_description #=> String
+    #   resp.test_template.parameters #=> Array
+    #   resp.test_template.parameters[0].name #=> String
+    #   resp.test_template.parameters[0].description #=> String
+    #   resp.test_template.parameters[0].type #=> String, one of "STRING", "STRING_LIST", "INTEGER"
+    #   resp.test_template.parameters[0].required #=> Boolean
+    #   resp.test_template.parameters[0].default_value #=> String
+    #   resp.test_template.parameters[0].max_values #=> Integer
+    #   resp.test_template.actions #=> Array
+    #   resp.test_template.actions[0].action_id #=> String
+    #   resp.test_template.actions[0].description #=> String
+    #   resp.test_template.actions[0].resource_type #=> String
+    #   resp.test_template.actions[0].action_name #=> String
+    #   resp.test_template.actions[0].parameters #=> Hash
+    #   resp.test_template.actions[0].parameters["TestTemplateActionParamKey"] #=> String
+    #   resp.test_template.actions[0].start_after #=> Array
+    #   resp.test_template.actions[0].start_after[0] #=> String
+    #   resp.test_template.max_duration_in_minutes #=> Integer
+    #   resp.test_template.version #=> String
+    #   resp.test_template.created_at #=> Time
+    #   resp.test_template.updated_at #=> Time
+    #   resp.test_template.version_created_at #=> Time
+    #   resp.test_template.tags #=> Hash
+    #   resp.test_template.tags["TagKey"] #=> String
+    #   resp.test_template.sharing_enabled #=> Boolean
+    #   resp.test_template.organization_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplate AWS API Documentation
+    #
+    # @overload update_test_template(params = {})
+    # @param [Hash] params ({})
+    def update_test_template(params = {}, options = {})
+      req = build_request(:update_test_template, params)
       req.send_request(options)
     end
 
@@ -4730,7 +5575,7 @@ module Aws::Resiliencehubv2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-resiliencehubv2'
-      context[:gem_version] = '1.19.0'
+      context[:gem_version] = '1.23.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

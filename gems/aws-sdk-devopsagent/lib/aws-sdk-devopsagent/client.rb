@@ -529,12 +529,32 @@ module Aws::DevOpsAgent
     #         agent_elevated_role_arn: "RoleArn",
     #         agent_elevated_role_arn_status: "valid", # accepts valid, invalid, pending-confirmation
     #       },
+    #       source_aws_org: {
+    #         account_type: "source", # required, accepts source
+    #         organizational_unit: { # required
+    #           organizational_unit_id: "OrgUnitId", # required
+    #           account_ids: ["AwsAccountId"],
+    #         },
+    #         deployment_state: {
+    #           deployed_account_count: 1,
+    #           issues: [
+    #             {
+    #               reason_code: "accountSuspended", # required, accepts accountSuspended, accountNotInScope, managementAccountNotSupported, stackInstanceInoperable, accessDenied, deploymentFailed, secondaryAccountLimitExceeded
+    #               account_count: 1, # required
+    #               account_ids: ["AwsAccountId"], # required
+    #               message: "OrgSourceIssueMessage",
+    #             },
+    #           ],
+    #           last_evaluated_at: Time.now,
+    #         },
+    #       },
     #       aws: {
     #         assumable_role_arn: "RoleArn", # required
     #         account_id: "AWSConfigurationAccountIdString", # required
     #         account_type: "monitor", # required, accepts monitor
     #         agent_elevated_role_arn: "RoleArn",
     #         agent_elevated_role_arn_status: "valid", # accepts valid, invalid, pending-confirmation
+    #         service_management_role_arn: "RoleArn",
     #       },
     #       github: {
     #         repo_name: "String", # required
@@ -657,6 +677,12 @@ module Aws::DevOpsAgent
     #           enabled: false,
     #         },
     #       },
+    #       agentspace: {
+    #         target_agent_space_arn: "AgentSpaceArn", # required
+    #         relationship_type: "lead", # required, accepts lead, member, dependency, consumer
+    #         target_agent_space_name: "AgentSpaceName",
+    #         target_agent_space_description: "Description",
+    #       },
     #       release_management: {
     #         name: "DisplayName", # required
     #         network_access: { # required
@@ -696,11 +722,24 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.source_aws.external_id #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.source_aws_org.account_type #=> String, one of "source"
+    #   resp.association.configuration.source_aws_org.organizational_unit.organizational_unit_id #=> String
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.deployed_account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].reason_code #=> String, one of "accountSuspended", "accountNotInScope", "managementAccountNotSupported", "stackInstanceInoperable", "accessDenied", "deploymentFailed", "secondaryAccountLimitExceeded"
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].message #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.last_evaluated_at #=> Time
     #   resp.association.configuration.aws.assumable_role_arn #=> String
     #   resp.association.configuration.aws.account_id #=> String
     #   resp.association.configuration.aws.account_type #=> String, one of "monitor"
     #   resp.association.configuration.aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.aws.service_management_role_arn #=> String
     #   resp.association.configuration.github.repo_name #=> String
     #   resp.association.configuration.github.repo_id #=> String
     #   resp.association.configuration.github.owner #=> String
@@ -764,6 +803,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -821,6 +864,11 @@ module Aws::DevOpsAgent
     #   The preferences to configure on the agent space. Preferences not
     #   provided take their default values.
     #
+    # @option params [String] :aws_source_mode
+    #   Specifies whether the AgentSpace's Amazon Web Services source
+    #   configuration targets an individual Amazon Web Services account or an
+    #   Amazon Web Services Organization.
+    #
     # @return [Types::CreateAgentSpaceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateAgentSpaceOutput#agent_space #agent_space} => Types::AgentSpace
@@ -840,6 +888,7 @@ module Aws::DevOpsAgent
     #     preferences: {
     #       "elevatedActionsEnabled" => false,
     #     },
+    #     aws_source_mode: "standalone", # accepts standalone, organization
     #   })
     #
     # @example Response structure
@@ -853,6 +902,7 @@ module Aws::DevOpsAgent
     #   resp.agent_space.agent_space_id #=> String
     #   resp.agent_space.preferences #=> Hash
     #   resp.agent_space.preferences["AgentSpacePreferenceKey"] #=> Boolean
+    #   resp.agent_space.aws_source_mode #=> String, one of "standalone", "organization"
     #   resp.tags #=> Hash
     #   resp.tags["TagKey"] #=> String
     #
@@ -1701,6 +1751,7 @@ module Aws::DevOpsAgent
     #   resp.agent_space.agent_space_id #=> String
     #   resp.agent_space.preferences #=> Hash
     #   resp.agent_space.preferences["AgentSpacePreferenceKey"] #=> Boolean
+    #   resp.agent_space.aws_source_mode #=> String, one of "standalone", "organization"
     #   resp.tags #=> Hash
     #   resp.tags["TagKey"] #=> String
     #
@@ -1872,11 +1923,24 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.source_aws.external_id #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.source_aws_org.account_type #=> String, one of "source"
+    #   resp.association.configuration.source_aws_org.organizational_unit.organizational_unit_id #=> String
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.deployed_account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].reason_code #=> String, one of "accountSuspended", "accountNotInScope", "managementAccountNotSupported", "stackInstanceInoperable", "accessDenied", "deploymentFailed", "secondaryAccountLimitExceeded"
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].message #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.last_evaluated_at #=> Time
     #   resp.association.configuration.aws.assumable_role_arn #=> String
     #   resp.association.configuration.aws.account_id #=> String
     #   resp.association.configuration.aws.account_type #=> String, one of "monitor"
     #   resp.association.configuration.aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.aws.service_management_role_arn #=> String
     #   resp.association.configuration.github.repo_name #=> String
     #   resp.association.configuration.github.repo_id #=> String
     #   resp.association.configuration.github.owner #=> String
@@ -1940,6 +2004,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -2170,7 +2238,7 @@ module Aws::DevOpsAgent
     # @example Response structure
     #
     #   resp.service.service_id #=> String
-    #   resp.service.service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4"
+    #   resp.service.service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4", "agentspace"
     #   resp.service.name #=> String
     #   resp.service.accessible_resources #=> Array
     #   resp.service.additional_service_details.github.owner #=> String
@@ -2236,6 +2304,7 @@ module Aws::DevOpsAgent
     #   resp.service.additional_service_details.remoteagentsigv4.region #=> String
     #   resp.service.additional_service_details.remoteagentsigv4.service #=> String
     #   resp.service.additional_service_details.remoteagentsigv4.role_arn #=> String
+    #   resp.service.additional_service_details.agentspace.assumable_role_arn #=> String
     #   resp.service.kms_key_arn #=> String
     #   resp.service.private_connection_name #=> String
     #   resp.service.created_at #=> Time
@@ -2334,6 +2403,7 @@ module Aws::DevOpsAgent
     #   resp.agent_spaces[0].agent_space_id #=> String
     #   resp.agent_spaces[0].preferences #=> Hash
     #   resp.agent_spaces[0].preferences["AgentSpacePreferenceKey"] #=> Boolean
+    #   resp.agent_spaces[0].aws_source_mode #=> String, one of "standalone", "organization"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/ListAgentSpaces AWS API Documentation
     #
@@ -2590,11 +2660,24 @@ module Aws::DevOpsAgent
     #   resp.associations[0].configuration.source_aws.external_id #=> String
     #   resp.associations[0].configuration.source_aws.agent_elevated_role_arn #=> String
     #   resp.associations[0].configuration.source_aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.associations[0].configuration.source_aws_org.account_type #=> String, one of "source"
+    #   resp.associations[0].configuration.source_aws_org.organizational_unit.organizational_unit_id #=> String
+    #   resp.associations[0].configuration.source_aws_org.organizational_unit.account_ids #=> Array
+    #   resp.associations[0].configuration.source_aws_org.organizational_unit.account_ids[0] #=> String
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.deployed_account_count #=> Integer
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues #=> Array
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues[0].reason_code #=> String, one of "accountSuspended", "accountNotInScope", "managementAccountNotSupported", "stackInstanceInoperable", "accessDenied", "deploymentFailed", "secondaryAccountLimitExceeded"
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues[0].account_count #=> Integer
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues[0].account_ids #=> Array
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues[0].account_ids[0] #=> String
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.issues[0].message #=> String
+    #   resp.associations[0].configuration.source_aws_org.deployment_state.last_evaluated_at #=> Time
     #   resp.associations[0].configuration.aws.assumable_role_arn #=> String
     #   resp.associations[0].configuration.aws.account_id #=> String
     #   resp.associations[0].configuration.aws.account_type #=> String, one of "monitor"
     #   resp.associations[0].configuration.aws.agent_elevated_role_arn #=> String
     #   resp.associations[0].configuration.aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.associations[0].configuration.aws.service_management_role_arn #=> String
     #   resp.associations[0].configuration.github.repo_name #=> String
     #   resp.associations[0].configuration.github.repo_id #=> String
     #   resp.associations[0].configuration.github.owner #=> String
@@ -2658,6 +2741,10 @@ module Aws::DevOpsAgent
     #   resp.associations[0].configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.associations[0].configuration.msteams.bidirectional.role_arn #=> String
     #   resp.associations[0].configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.associations[0].configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.associations[0].configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.associations[0].configuration.agentspace.target_agent_space_name #=> String
+    #   resp.associations[0].configuration.agentspace.target_agent_space_description #=> String
     #   resp.associations[0].configuration.release_management.name #=> String
     #   resp.associations[0].configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.associations[0].configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -3164,7 +3251,7 @@ module Aws::DevOpsAgent
     #   resp = client.list_services({
     #     max_results: 1,
     #     next_token: "NextToken",
-    #     filter_service_type: "github", # accepts github, slack, azure, azuredevops, msteams, dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4
+    #     filter_service_type: "github", # accepts github, slack, azure, azuredevops, msteams, dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4, agentspace
     #   })
     #
     # @example Response structure
@@ -3172,7 +3259,7 @@ module Aws::DevOpsAgent
     #   resp.next_token #=> String
     #   resp.services #=> Array
     #   resp.services[0].service_id #=> String
-    #   resp.services[0].service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4"
+    #   resp.services[0].service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4", "agentspace"
     #   resp.services[0].name #=> String
     #   resp.services[0].accessible_resources #=> Array
     #   resp.services[0].additional_service_details.github.owner #=> String
@@ -3238,6 +3325,7 @@ module Aws::DevOpsAgent
     #   resp.services[0].additional_service_details.remoteagentsigv4.region #=> String
     #   resp.services[0].additional_service_details.remoteagentsigv4.service #=> String
     #   resp.services[0].additional_service_details.remoteagentsigv4.role_arn #=> String
+    #   resp.services[0].additional_service_details.agentspace.assumable_role_arn #=> String
     #   resp.services[0].kms_key_arn #=> String
     #   resp.services[0].private_connection_name #=> String
     #   resp.services[0].created_at #=> Time
@@ -3415,7 +3503,7 @@ module Aws::DevOpsAgent
     # @example Request syntax with placeholder values
     #
     #   resp = client.register_service({
-    #     service: "dynatrace", # required, accepts dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4
+    #     service: "dynatrace", # required, accepts dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4, agentspace
     #     service_details: { # required
     #       dynatrace: {
     #         account_urn: "DynatraceServiceDetailsAccountUrnString", # required
@@ -3687,6 +3775,9 @@ module Aws::DevOpsAgent
     #           service: "RemoteAgentSigV4AuthorizationConfigServiceString", # required
     #           role_arn: "RoleArn",
     #         },
+    #       },
+    #       agentspace: {
+    #         assumable_role_arn: "RoleArn", # required
     #       },
     #     },
     #     kms_key_arn: "KmsKeyArn",
@@ -4085,6 +4176,12 @@ module Aws::DevOpsAgent
     #   included revert to their default values. When omitted, the current
     #   preferences are left unchanged.
     #
+    # @option params [String] :aws_source_mode
+    #   Specifies whether the AgentSpace's Amazon Web Services source
+    #   configuration targets an individual Amazon Web Services account or an
+    #   Amazon Web Services Organization. Use this parameter to switch an
+    #   existing AgentSpace between source modes.
+    #
     # @return [Types::UpdateAgentSpaceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateAgentSpaceOutput#agent_space #agent_space} => Types::AgentSpace
@@ -4099,6 +4196,7 @@ module Aws::DevOpsAgent
     #     preferences: {
     #       "elevatedActionsEnabled" => false,
     #     },
+    #     aws_source_mode: "standalone", # accepts standalone, organization
     #   })
     #
     # @example Response structure
@@ -4112,6 +4210,7 @@ module Aws::DevOpsAgent
     #   resp.agent_space.agent_space_id #=> String
     #   resp.agent_space.preferences #=> Hash
     #   resp.agent_space.preferences["AgentSpacePreferenceKey"] #=> Boolean
+    #   resp.agent_space.aws_source_mode #=> String, one of "standalone", "organization"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/UpdateAgentSpace AWS API Documentation
     #
@@ -4381,12 +4480,32 @@ module Aws::DevOpsAgent
     #         agent_elevated_role_arn: "RoleArn",
     #         agent_elevated_role_arn_status: "valid", # accepts valid, invalid, pending-confirmation
     #       },
+    #       source_aws_org: {
+    #         account_type: "source", # required, accepts source
+    #         organizational_unit: { # required
+    #           organizational_unit_id: "OrgUnitId", # required
+    #           account_ids: ["AwsAccountId"],
+    #         },
+    #         deployment_state: {
+    #           deployed_account_count: 1,
+    #           issues: [
+    #             {
+    #               reason_code: "accountSuspended", # required, accepts accountSuspended, accountNotInScope, managementAccountNotSupported, stackInstanceInoperable, accessDenied, deploymentFailed, secondaryAccountLimitExceeded
+    #               account_count: 1, # required
+    #               account_ids: ["AwsAccountId"], # required
+    #               message: "OrgSourceIssueMessage",
+    #             },
+    #           ],
+    #           last_evaluated_at: Time.now,
+    #         },
+    #       },
     #       aws: {
     #         assumable_role_arn: "RoleArn", # required
     #         account_id: "AWSConfigurationAccountIdString", # required
     #         account_type: "monitor", # required, accepts monitor
     #         agent_elevated_role_arn: "RoleArn",
     #         agent_elevated_role_arn_status: "valid", # accepts valid, invalid, pending-confirmation
+    #         service_management_role_arn: "RoleArn",
     #       },
     #       github: {
     #         repo_name: "String", # required
@@ -4509,6 +4628,12 @@ module Aws::DevOpsAgent
     #           enabled: false,
     #         },
     #       },
+    #       agentspace: {
+    #         target_agent_space_arn: "AgentSpaceArn", # required
+    #         relationship_type: "lead", # required, accepts lead, member, dependency, consumer
+    #         target_agent_space_name: "AgentSpaceName",
+    #         target_agent_space_description: "Description",
+    #       },
     #       release_management: {
     #         name: "DisplayName", # required
     #         network_access: { # required
@@ -4548,11 +4673,24 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.source_aws.external_id #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.source_aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.source_aws_org.account_type #=> String, one of "source"
+    #   resp.association.configuration.source_aws_org.organizational_unit.organizational_unit_id #=> String
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.organizational_unit.account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.deployed_account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].reason_code #=> String, one of "accountSuspended", "accountNotInScope", "managementAccountNotSupported", "stackInstanceInoperable", "accessDenied", "deploymentFailed", "secondaryAccountLimitExceeded"
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_count #=> Integer
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids #=> Array
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].account_ids[0] #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.issues[0].message #=> String
+    #   resp.association.configuration.source_aws_org.deployment_state.last_evaluated_at #=> Time
     #   resp.association.configuration.aws.assumable_role_arn #=> String
     #   resp.association.configuration.aws.account_id #=> String
     #   resp.association.configuration.aws.account_type #=> String, one of "monitor"
     #   resp.association.configuration.aws.agent_elevated_role_arn #=> String
     #   resp.association.configuration.aws.agent_elevated_role_arn_status #=> String, one of "valid", "invalid", "pending-confirmation"
+    #   resp.association.configuration.aws.service_management_role_arn #=> String
     #   resp.association.configuration.github.repo_name #=> String
     #   resp.association.configuration.github.repo_id #=> String
     #   resp.association.configuration.github.owner #=> String
@@ -4616,6 +4754,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -5073,7 +5215,7 @@ module Aws::DevOpsAgent
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-devopsagent'
-      context[:gem_version] = '1.31.0'
+      context[:gem_version] = '1.36.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

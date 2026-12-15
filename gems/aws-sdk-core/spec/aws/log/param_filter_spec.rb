@@ -72,6 +72,87 @@ module Aws
           })
         end
 
+        context 'with String keys' do
+          it 'filters sensitive hash params and keeps the String keys' do
+            filtered = subject.filter(
+              { 'password' => 'peccy', 'peccy_id' => 'peccy-id' }, SensitiveType
+            )
+            expect(filtered).to eq(
+              'password' => '[FILTERED]', 'peccy_id' => 'peccy-id'
+            )
+          end
+
+          it 'filters mixed String and Symbol keys' do
+            filtered = subject.filter(
+              { 'password' => 'peccy', peccy_id: 'peccy-id' }, SensitiveType
+            )
+            expect(filtered).to eq('password' => '[FILTERED]', peccy_id: 'peccy-id')
+          end
+
+          it 'filters nested sensitive params' do
+            filtered = subject.filter(
+              { 'nested' => { 'password' => 'peccy', 'peccy_id' => 'peccy-id' } },
+              ComplexSensitiveType
+            )
+            expect(filtered).to eq('nested' => {
+              'password' => '[FILTERED]', 'peccy_id' => 'peccy-id'
+            })
+          end
+
+          it 'filters using the global list for old service gems' do
+            filtered = subject.filter(
+              { 'password' => 'peccy', 'peccy_id' => 'peccy-id' }, OldServiceType
+            )
+            expect(filtered).to eq(
+              'password' => '[FILTERED]', 'peccy_id' => 'peccy-id'
+            )
+          end
+
+          context 'that are not validly encoded' do
+            let(:invalid_key) { (+"\xFFkey").force_encoding(Encoding::UTF_8) }
+
+            it 'leaves them as-is instead of raising' do
+              params = { invalid_key => 'visible', 'password' => 'peccy' }
+              [SensitiveType, OldServiceType, nil].each do |type|
+                expect(subject.filter(params, type)).to eq(
+                  invalid_key => 'visible', 'password' => '[FILTERED]'
+                )
+              end
+            end
+
+            it 'accepts them in the :filter option' do
+              filter = Aws::Log::ParamFilter.new(filter: [invalid_key])
+              expect(filter.filter({ invalid_key => 'secret' }, SensitiveType))
+                .to eq(invalid_key => '[FILTERED]')
+            end
+          end
+
+          context 'when disabled' do
+            subject { Aws::Log::ParamFilter.new(filter_sensitive_params: false) }
+
+            it 'does not filter sensitive hash params' do
+              unfiltered = subject.filter({ 'password' => 'peccy' }, SensitiveType)
+              expect(unfiltered).to eq('password' => 'peccy')
+            end
+          end
+        end
+
+        context 'with additional filters given as Strings' do
+          subject { Aws::Log::ParamFilter.new(filter: ['peccy_id']) }
+
+          it 'filters both Symbol and String keys' do
+            filtered = subject.filter(
+              { peccy_id: 'peccy-id' }, SensitiveType
+            )
+            expect(filtered).to eq(peccy_id: '[FILTERED]')
+
+            filtered = subject.filter(
+              { 'peccy_id' => 'peccy-id' }, SensitiveType
+            )
+            expect(filtered).to eq('peccy_id' => '[FILTERED]')
+          end
+        end
+
         context 'with additional filters' do
           subject { Aws::Log::ParamFilter.new(filter: [:peccy_id]) }
 
@@ -260,6 +341,65 @@ module Aws
           it 'does not filter ordinary map keys using the global name list' do
             params = { string_map: { password: 'visible', name: 'visible' } }
             expect(subject.filter(params, input_ref)).to eq(params)
+          end
+
+          context 'with String keys' do
+            let(:string_inner_params) do
+              { 'sensitive_string' => 'secret', 'string' => 'visible' }
+            end
+
+            let(:string_filtered_inner) do
+              { 'sensitive_string' => '[FILTERED]', 'string' => 'visible' }
+            end
+
+            it 'filters sensitive members through nested structures, lists, and maps' do
+              params = {
+                'sensitive_string' => 'secret',
+                'nested' => string_inner_params,
+                'nested_list' => [string_inner_params],
+                'nested_map' => { 'a' => { 'nested_list' => [string_inner_params] } }
+              }
+              expect(subject.filter(params, input_ref)).to eq(
+                'sensitive_string' => '[FILTERED]',
+                'nested' => string_filtered_inner,
+                'nested_list' => [string_filtered_inner],
+                'nested_map' => {
+                  'a' => { 'nested_list' => [string_filtered_inner] }
+                }
+              )
+            end
+
+            it 'does not filter ordinary String map keys using the global name list' do
+              params = { 'string_map' => { 'password' => 'visible', 'name' => 'visible' } }
+              expect(subject.filter(params, input_ref)).to eq(params)
+            end
+
+            it 'leaves map keys that are not validly encoded as-is instead of raising' do
+              invalid_key = (+"\xFFkey").force_encoding(Encoding::UTF_8)
+              params = { string_map: { invalid_key => 'visible' } }
+              expect(subject.filter(params, input_ref)).to eq(params)
+            end
+
+            [[:string], ['string']].each do |filter|
+              context "with additional filters #{filter.inspect}" do
+                subject { Aws::Log::ParamFilter.new(filter: filter) }
+
+                it 'filters both key types in structures and maps' do
+                  params = {
+                    'string' => 'secret',
+                    nested: { string: 'secret' },
+                    string_map: { 'string' => 'secret', string: 'secret', 'other' => 'visible' }
+                  }
+                  expect(subject.filter(params, input_ref)).to eq(
+                    'string' => '[FILTERED]',
+                    nested: { string: '[FILTERED]' },
+                    string_map: {
+                      'string' => '[FILTERED]', string: '[FILTERED]', 'other' => 'visible'
+                    }
+                  )
+                end
+              end
+            end
           end
 
           it 'filters a typed union using its member model' do

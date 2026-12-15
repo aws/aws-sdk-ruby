@@ -261,7 +261,7 @@ module Aws
                                               enable_auto_renew: bool
                                             }?,
                                             variable_payment_term_configuration: {
-                                              payment_request_approval_strategy: ("AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL"),
+                                              payment_request_approval_strategy: ("AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL" | "AUTO_APPROVE_ON_CREATION"),
                                               expiration_duration: ::String?
                                             }?
                                           }?
@@ -363,9 +363,11 @@ module Aws
         def status_message: () -> ::String
         def name: () -> ::String
         def description: () -> ::String
+        def invoice_description: () -> ::String
         def charge_id: () -> ::String
         def charge_amount: () -> ::String
         def currency_code: () -> ::String
+        def invoice_id: () -> ::String
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
       end
@@ -678,6 +680,7 @@ module Aws
         def status: () -> ("VALIDATING" | "VALIDATION_FAILED" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "CANCELLED")
         def name: () -> ::String
         def description: () -> ::String
+        def invoice_description: () -> ::String
         def charge_amount: () -> ::String
         def currency_code: () -> ::String
         def created_at: () -> ::Time
@@ -689,7 +692,8 @@ module Aws
                                             term_id: ::String,
                                             name: ::String,
                                             charge_amount: ::String,
-                                            ?description: ::String
+                                            ?description: ::String,
+                                            ?invoice_description: ::String
                                           ) -> _SendAgreementPaymentRequestResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SendAgreementPaymentRequestResponseSuccess
 

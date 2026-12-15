@@ -36,11 +36,23 @@ module Aws::Organizations
     #   [1]: http://wikipedia.org/wiki/regex
     #   @return [String]
     #
+    # @!attribute [rw] one_time_passcode
+    #   The one-time passcode that we sent to the primary email address of
+    #   the invited account. Required only when the handshake's `Resources`
+    #   includes a `VERIFICATION_METHOD` entry with the value
+    #   `ONE_TIME_PASSCODE`. If you requested a new passcode, specify the
+    #   most recent one. If you specify this parameter for a handshake that
+    #   doesn't require a passcode, the operation fails with
+    #   `ConstraintViolationException` and the reason
+    #   `ONE_TIME_PASSCODE_NOT_APPLICABLE`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/AcceptHandshakeRequest AWS API Documentation
     #
     class AcceptHandshakeRequest < Struct.new(
-      :handshake_id)
-      SENSITIVE = []
+      :handshake_id,
+      :one_time_passcode)
+      SENSITIVE = [:one_time_passcode]
       include Aws::Structure
     end
 
@@ -571,6 +583,10 @@ module Aws::Organizations
     #   in Russia or Belarus. For more information, see [Managing your
     #   Amazon Web Services payments][3].
     #
+    # * INVALID\_RESOURCE\_STATE: The resource isn't in a valid state for
+    #   this request. For example, you can't request a one-time passcode
+    #   for a handshake that isn't in the OPEN state.
+    #
     # * MASTER\_ACCOUNT\_ADDRESS\_DOES\_NOT\_MATCH\_MARKETPLACE: To create
     #   an account in this organization, you first must migrate the
     #   organization's management account to the marketplace that
@@ -618,6 +634,28 @@ module Aws::Organizations
     #   detach a policy from an entity that would cause the entity to have
     #   fewer than the minimum number of policies of a certain type
     #   required.
+    #
+    # * ONE\_TIME\_PASSCODE\_ATTEMPTS\_EXCEEDED: Too many incorrect one-time
+    #   passcode attempts. Request a new passcode with
+    #   `ResendOneTimePasscode`, and then try again.
+    #
+    # * ONE\_TIME\_PASSCODE\_EXPIRED: The one-time passcode expired. A
+    #   passcode is valid for 15 minutes. Request a new passcode with
+    #   `ResendOneTimePasscode`, and then try again.
+    #
+    # * ONE\_TIME\_PASSCODE\_INVALID: The one-time passcode doesn't match.
+    #   Check the passcode in the most recent email, and then try again.
+    #
+    # * ONE\_TIME\_PASSCODE\_NOT\_APPLICABLE: One-time passcodes don't
+    #   apply to this resource.
+    #
+    # * ONE\_TIME\_PASSCODE\_REQUIRED: This operation requires a one-time
+    #   passcode. In the `OneTimePasscode` parameter, specify the passcode
+    #   that we sent to the primary email address of the account.
+    #
+    # * ONE\_TIME\_PASSCODE\_RESEND\_LIMIT\_EXCEEDED: You requested the
+    #   maximum number of new one-time passcodes for this resource. For next
+    #   steps, see the *Organizations User Guide*.
     #
     # * ORGANIZATION\_NOT\_IN\_ALL\_FEATURES\_MODE: You attempted to perform
     #   an operation that requires the organization to be configured to
@@ -2665,6 +2703,11 @@ module Aws::Organizations
     #
     #   * **NOTES**: Additional text included by the sender for the
     #     recipient.
+    #
+    #   * **VERIFICATION\_METHOD**: Verification required to accept the
+    #     handshake. The value `ONE_TIME_PASSCODE` means the recipient must
+    #     specify a one-time passcode in the `OneTimePasscode` parameter of
+    #     `AcceptHandshake`.
     #   @return [String]
     #
     # @!attribute [rw] resources
@@ -4529,6 +4572,25 @@ module Aws::Organizations
       include Aws::Structure
     end
 
+    # You just requested a one-time passcode. You can request a new one
+    # after the time shown in `NextPasscodeAvailableAt`.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @!attribute [rw] next_passcode_available_at
+    #   The date and time when you can request the next one-time passcode.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/OneTimePasscodeResendCooldownException AWS API Documentation
+    #
+    class OneTimePasscodeResendCooldownException < Struct.new(
+      :message,
+      :next_passcode_available_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains details about an organization. An organization is a
     # collection of accounts that are centrally managed together using
     # consolidated billing, organized hierarchically with organizational
@@ -5142,6 +5204,39 @@ module Aws::Organizations
     #
     class RemoveAccountFromOrganizationRequest < Struct.new(
       :account_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] resource_id
+    #   The ID of the resource that you want a new one-time passcode for,
+    #   such as a handshake that requires one.
+    #
+    #   The [regex pattern][1] for handshake ID string requires "h-"
+    #   followed by from 8 to 32 lowercase letters or digits.
+    #
+    #
+    #
+    #   [1]: http://wikipedia.org/wiki/regex
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/ResendOneTimePasscodeRequest AWS API Documentation
+    #
+    class ResendOneTimePasscodeRequest < Struct.new(
+      :resource_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] passcodes_remaining
+    #   The number of new passcodes that you can still request for this
+    #   resource.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/ResendOneTimePasscodeResponse AWS API Documentation
+    #
+    class ResendOneTimePasscodeResponse < Struct.new(
+      :passcodes_remaining)
       SENSITIVE = []
       include Aws::Structure
     end

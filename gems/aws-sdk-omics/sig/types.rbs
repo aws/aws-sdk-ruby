@@ -524,6 +524,7 @@ module Aws::Omics
       attr_accessor session_policy: ::String
       attr_accessor engine_settings: untyped
       attr_accessor scratch_storage_mode: ("LOCAL" | "SHARED")
+      attr_accessor requester_pays_enabled: bool
       SENSITIVE: []
     end
 
@@ -1090,6 +1091,8 @@ module Aws::Omics
       attr_accessor engine_settings: untyped
       attr_accessor session_policy: ::String
       attr_accessor output_uri_prefix_mode: ("SERVICE_DEFINED" | "NONE_WITH_OVERWRITE")
+      attr_accessor requester_pays_enabled: bool
+      attr_accessor parameters_uri: ::String
       SENSITIVE: []
     end
 
@@ -1117,6 +1120,8 @@ module Aws::Omics
       attr_accessor failure_reason: ::String
       attr_accessor image_details: Types::ImageDetails
       attr_accessor uuid: ::String
+      attr_accessor networking_mode: ("RESTRICTED" | "VPC")
+      attr_accessor configuration: Types::ConfigurationDetails
       SENSITIVE: []
     end
 
@@ -2018,6 +2023,7 @@ module Aws::Omics
     class RunLogLocation
       attr_accessor engine_log_stream: ::String
       attr_accessor run_log_stream: ::String
+      attr_accessor manifest_log_stream: ::String
       SENSITIVE: []
     end
 
@@ -2268,6 +2274,8 @@ module Aws::Omics
       attr_accessor session_policy: ::String
       attr_accessor engine_settings: untyped
       attr_accessor output_uri_prefix_mode: ("SERVICE_DEFINED" | "NONE_WITH_OVERWRITE")
+      attr_accessor requester_pays_enabled: bool
+      attr_accessor parameters_uri: ::String
       SENSITIVE: []
     end
 

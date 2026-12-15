@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.102.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.101.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.100.0 (2026-12-02)
+------------------
+
+* Feature - Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+
+1.99.0 (2026-11-29)
+------------------
+
+* Feature - This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+
+1.98.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.97.0 (2026-11-17)
 ------------------
 

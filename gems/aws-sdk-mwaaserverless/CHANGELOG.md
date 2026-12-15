@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.28.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.27.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.26.0 (2026-11-29)
+------------------
+
+* Feature - Add support of Onbehalf of scheduling
+
+1.25.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.24.0 (2026-11-16)
 ------------------
 

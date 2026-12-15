@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.71.0 (2026-12-14)
+------------------
+
+* Feature - Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+
+1.70.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.69.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.68.0 (2026-11-16)
 ------------------
 

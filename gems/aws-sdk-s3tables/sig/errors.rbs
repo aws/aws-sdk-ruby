@@ -32,6 +32,9 @@ module Aws
       class NotFoundException < ServiceError
         def message: () -> ::String
       end
+      class ServiceUnavailableException < ServiceError
+        def message: () -> ::String
+      end
       class TooManyRequestsException < ServiceError
         def message: () -> ::String
       end

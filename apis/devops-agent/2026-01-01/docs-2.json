@@ -85,6 +85,13 @@
       "base": "<p>Access to the requested resource is denied due to insufficient permissions.</p>",
       "refs": {}
     },
+    "AccountIdList": {
+      "base": null,
+      "refs": {
+        "OrgSourceIssue$accountIds": "<p>The Amazon Web Services account IDs affected by this issue.</p>",
+        "SourceAwsOrgUnit$accountIds": "<p>The Amazon Web Services account IDs that belong to this organizational unit and are targeted for source monitoring.</p>"
+      }
+    },
     "AdditionalServiceDetails": {
       "base": "<p>Union of service-specific details for different service types.</p>",
       "refs": {
@@ -104,6 +111,18 @@
         "CreateAgentSpaceOutput$agentSpace": null,
         "GetAgentSpaceOutput$agentSpace": null,
         "UpdateAgentSpaceOutput$agentSpace": null
+      }
+    },
+    "AgentSpaceArn": {
+      "base": null,
+      "refs": {
+        "AgentSpaceConfiguration$targetAgentSpaceArn": "<p>The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.</p>"
+      }
+    },
+    "AgentSpaceConfiguration": {
+      "base": "<p>Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.</p>",
+      "refs": {
+        "ServiceConfiguration$agentspace": "<p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>"
       }
     },
     "AgentSpaceId": {
@@ -181,6 +200,7 @@
       "base": "<p>Agent space name field</p>",
       "refs": {
         "AgentSpace$name": "<p>The name of the AgentSpace.</p>",
+        "AgentSpaceConfiguration$targetAgentSpaceName": "<p>The name of the target AgentSpace resource.</p>",
         "CreateAgentSpaceInput$name": "<p>The name of the AgentSpace.</p>",
         "UpdateAgentSpaceInput$name": "<p>The updated name of the AgentSpace.</p>"
       }
@@ -197,6 +217,18 @@
         "AgentSpace$preferences": "<p>The preferences configured on the agent space. Preferences that are not set take their default values.</p>",
         "CreateAgentSpaceInput$preferences": "<p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>",
         "UpdateAgentSpaceInput$preferences": "<p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>"
+      }
+    },
+    "AgentSpaceRelationshipType": {
+      "base": null,
+      "refs": {
+        "AgentSpaceConfiguration$relationshipType": "<p>The type of relationship to establish with the target AgentSpace.</p>"
+      }
+    },
+    "AgentSpaceServiceDetails": {
+      "base": "<p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+      "refs": {
+        "ServiceDetails$agentspace": "<p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>"
       }
     },
     "ApiKeyValue": {
@@ -473,6 +505,20 @@
       "refs": {
         "DisableOperatorAppInput$authFlow": "<p>The authentication flow configured for the operator App. e.g. idc</p>",
         "EnableOperatorAppInput$authFlow": "<p>The authentication flow configured for the operator App. e.g. iam or idc</p>"
+      }
+    },
+    "AwsAccountId": {
+      "base": null,
+      "refs": {
+        "AccountIdList$member": null
+      }
+    },
+    "AwsSourceMode": {
+      "base": null,
+      "refs": {
+        "AgentSpace$awsSourceMode": "<p>The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>",
+        "CreateAgentSpaceInput$awsSourceMode": "<p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>",
+        "UpdateAgentSpaceInput$awsSourceMode": "<p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>"
       }
     },
     "AzureConfiguration": {
@@ -833,6 +879,7 @@
       "base": "<p>Description field</p>",
       "refs": {
         "AgentSpace$description": "<p>The description of the AgentSpace.</p>",
+        "AgentSpaceConfiguration$targetAgentSpaceDescription": "<p>The description of the target AgentSpace resource.</p>",
         "CreateAgentSpaceInput$description": "<p>The description of the AgentSpace.</p>",
         "RegisteredMCPServerDetails$description": "<p>Optional description for the MCP server.</p>",
         "RegisteredNewRelicDetails$description": "<p>Optional user description.</p>",
@@ -2135,6 +2182,54 @@
         "ListJournalRecordsRequest$order": "<p>Sort order for the records based on timestamp (default: DESC)</p>"
       }
     },
+    "OrgSourceAccountReasonCode": {
+      "base": null,
+      "refs": {
+        "OrgSourceIssue$reasonCode": "<p>A code that identifies the reason for the issue.</p>"
+      }
+    },
+    "OrgSourceDeploymentState": {
+      "base": "<p>Describes the current rollout state of an Amazon Web Services Organization source configuration, including the number of accounts that have been deployed to and any issues encountered during deployment.</p>",
+      "refs": {
+        "SourceAwsOrgConfiguration$deploymentState": "<p>The current deployment state of the Amazon Web Services Organization-wide source configuration.</p>"
+      }
+    },
+    "OrgSourceDeploymentStateDeployedAccountCountInteger": {
+      "base": null,
+      "refs": {
+        "OrgSourceDeploymentState$deployedAccountCount": "<p>The number of accounts in the targeted Amazon Web Services Organization or organizational unit that have successfully been deployed to.</p>"
+      }
+    },
+    "OrgSourceIssue": {
+      "base": "<p>Describes an issue encountered while deploying or evaluating an Amazon Web Services Organization source configuration.</p>",
+      "refs": {
+        "OrgSourceIssueList$member": null
+      }
+    },
+    "OrgSourceIssueAccountCountInteger": {
+      "base": null,
+      "refs": {
+        "OrgSourceIssue$accountCount": "<p>The number of accounts affected by this issue.</p>"
+      }
+    },
+    "OrgSourceIssueList": {
+      "base": null,
+      "refs": {
+        "OrgSourceDeploymentState$issues": "<p>The issues encountered while deploying the source configuration across the accounts in the Amazon Web Services Organization.</p>"
+      }
+    },
+    "OrgSourceIssueMessage": {
+      "base": null,
+      "refs": {
+        "OrgSourceIssue$message": "<p>A description of the issue.</p>"
+      }
+    },
+    "OrgUnitId": {
+      "base": null,
+      "refs": {
+        "SourceAwsOrgUnit$organizationalUnitId": "<p>The identifier of the Organizations organizational unit.</p>"
+      }
+    },
     "PagerDutyAuthorizationConfig": {
       "base": "<p>Authorization configuration options for PagerDuty service.</p>",
       "refs": {
@@ -2379,6 +2474,12 @@
     "RegisterServiceOutput": {
       "base": "<p>Output containing the service ID and any additional steps required for registration.</p>",
       "refs": {}
+    },
+    "RegisteredAgentSpaceServiceDetails": {
+      "base": "<p>Contains the configuration details for a service of type AgentSpace that has been registered.</p>",
+      "refs": {
+        "AdditionalServiceDetails$agentspace": "<p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>"
+      }
     },
     "RegisteredAzureDevOpsServiceDetails": {
       "base": "<p>Details specific to a registered Azure DevOps service.</p>",
@@ -2739,12 +2840,15 @@
       "refs": {
         "AWSConfiguration$assumableRoleArn": "<p>Role ARN to be assumed by AIDevOps to operate on behalf of customer.</p>",
         "AWSConfiguration$agentElevatedRoleArn": "<p>Optional IAM role ARN to be assumed by AIDevOps for elevated directed actions on behalf of the customer. Used for mutating operations gated by elevatedActionsEnabled on the AgentSpace. When not provided, only non-elevated directed actions are available for this AWS account.</p>",
+        "AWSConfiguration$serviceManagementRoleArn": "<p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>",
+        "AgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
         "EnableOperatorAppInput$operatorAppRoleArn": "<p>The IAM role end users assume to access AIDevOps APIs</p>",
         "GitHubConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "GitLabConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "MCPServerSigV4AuthorizationConfig$mcpRoleArn": "<p>IAM role ARN to assume for SigV4 signing. Optional — when omitted, credentials are resolved at runtime via a monitor account association.</p>",
         "MSTeamsBidirectionalConfiguration$roleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.</p>",
         "PrivateNetworkAccess$runtimeRoleArn": "<p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>",
+        "RegisteredAgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
         "RegisteredAzureIdentityDetails$webIdentityRoleArn": "<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>",
         "RegisteredMCPServerSigV4Details$mcpRoleArn": null,
         "RegisteredRemoteAgentSigV4Details$roleArn": null,
@@ -3044,7 +3148,8 @@
     "SourceAccountType": {
       "base": "<p>AWS association type for source account.</p>",
       "refs": {
-        "SourceAwsConfiguration$accountType": "<p>Account Type 'source' for AIDevOps monitoring.</p>"
+        "SourceAwsConfiguration$accountType": "<p>Account Type 'source' for AIDevOps monitoring.</p>",
+        "SourceAwsOrgConfiguration$accountType": "<p>The account type for this configuration. For Amazon Web Services Organization-level configurations, this value is <code>source</code>.</p>"
       }
     },
     "SourceAwsConfiguration": {
@@ -3057,6 +3162,18 @@
       "base": null,
       "refs": {
         "SourceAwsConfiguration$accountId": "<p>AWS Account Id corresponding to provided resources.</p>"
+      }
+    },
+    "SourceAwsOrgConfiguration": {
+      "base": "<p>Configuration for Amazon Web Services Organization-wide source account integration. Use this configuration to monitor Amazon Web Services resources across multiple accounts within an organization or within targeted organizational units.</p>",
+      "refs": {
+        "ServiceConfiguration$sourceAwsOrg": "<p>The Amazon Web Services Organization source configuration used to monitor resources across an entire Amazon Web Services Organization or specified organizational units.</p>"
+      }
+    },
+    "SourceAwsOrgUnit": {
+      "base": "<p>Identifies an Organizations organizational unit and its member accounts that are targeted for source monitoring.</p>",
+      "refs": {
+        "SourceAwsOrgConfiguration$organizationalUnit": "<p>The organizational units within the Amazon Web Services Organization that are targeted for source monitoring.</p>"
       }
     },
     "String": {
@@ -3224,6 +3341,7 @@
         "IdcAuthConfiguration$updatedAt": "<p>The timestamp when the Operator App IdC auth flow was updated.</p>",
         "IdpAuthConfiguration$createdAt": "<p>The timestamp when the Operator App IdP auth flow was enabled.</p>",
         "IdpAuthConfiguration$updatedAt": "<p>The timestamp when the Operator App IdP auth flow was updated.</p>",
+        "OrgSourceDeploymentState$lastEvaluatedAt": "<p>The timestamp of the most recent evaluation of the organization-wide deployment state.</p>",
         "PrivateConnectionSummary$certificateExpiryTime": "<p>The expiry time of the certificate associated with the Private Connection. Only present when a certificate is associated.</p>",
         "RegisteredService$createdAt": "<p>The timestamp when the service was registered.</p>",
         "RegisteredService$updatedAt": "<p>The timestamp when the service was last updated.</p>",

@@ -79,6 +79,22 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _CreateAgreementAcceptanceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgreementAcceptanceOutput]
+        def agreement_acceptance: () -> Types::AgreementAcceptance
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#create_agreement_acceptance-instance_method
+      def create_agreement_acceptance: (
+                                         agreement_name: ::String,
+                                         ?tags: Array[
+                                           {
+                                             key: ::String,
+                                             value: ::String
+                                           }
+                                         ]
+                                       ) -> _CreateAgreementAcceptanceResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgreementAcceptanceResponseSuccess
+
       interface _CreateBrandProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateBrandProfileOutput]
         def brand_profile_id: () -> ::String
@@ -182,6 +198,15 @@ module Aws
                                                    ) -> _CreateRegistrationsFromBrandProfileResponseSuccess
                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateRegistrationsFromBrandProfileResponseSuccess
 
+      interface _DeleteAgreementAcceptanceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAgreementAcceptanceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#delete_agreement_acceptance-instance_method
+      def delete_agreement_acceptance: (
+                                         acceptance_id: ::String
+                                       ) -> _DeleteAgreementAcceptanceResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAgreementAcceptanceResponseSuccess
+
       interface _DeleteBrandProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBrandProfileOutput]
         def brand_profile_id: () -> ::String
@@ -213,6 +238,28 @@ module Aws
                                               notify_code_configuration_id: ::String
                                             ) -> _DeleteNotifyCodeConfigurationResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNotifyCodeConfigurationResponseSuccess
+
+      interface _GetAgreementResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgreementOutput]
+        def agreement: () -> Types::Agreement
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#get_agreement-instance_method
+      def get_agreement: (
+                           agreement_name: ::String,
+                           ?agreement_version: ::String
+                         ) -> _GetAgreementResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgreementResponseSuccess
+
+      interface _GetAgreementAcceptanceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgreementAcceptanceOutput]
+        def agreement_acceptance: () -> Types::AgreementAcceptance
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#get_agreement_acceptance-instance_method
+      def get_agreement_acceptance: (
+                                      acceptance_id: ::String,
+                                      ?include_agreement: bool
+                                    ) -> _GetAgreementAcceptanceResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgreementAcceptanceResponseSuccess
 
       interface _GetBrandProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetBrandProfileOutput]
@@ -277,6 +324,42 @@ module Aws
                                            notify_code_configuration_id: ::String
                                          ) -> _GetNotifyCodeConfigurationResponseSuccess
                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNotifyCodeConfigurationResponseSuccess
+
+      interface _ListAgreementAcceptancesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgreementAcceptancesOutput]
+        def agreement_acceptances: () -> ::Array[Types::AgreementAcceptance]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#list_agreement_acceptances-instance_method
+      def list_agreement_acceptances: (
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String,
+                                        ?filters: Array[
+                                          {
+                                            name: ::String,
+                                            values: Array[::String]
+                                          }
+                                        ]
+                                      ) -> _ListAgreementAcceptancesResponseSuccess
+                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgreementAcceptancesResponseSuccess
+
+      interface _ListAgreementsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgreementsOutput]
+        def agreements: () -> ::Array[Types::Agreement]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#list_agreements-instance_method
+      def list_agreements: (
+                             ?max_results: ::Integer,
+                             ?next_token: ::String,
+                             ?filters: Array[
+                               {
+                                 name: ::String,
+                                 values: Array[::String]
+                               }
+                             ]
+                           ) -> _ListAgreementsResponseSuccess
+                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgreementsResponseSuccess
 
       interface _ListBrandProfileAttributesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListBrandProfileAttributesOutput]
@@ -401,6 +484,18 @@ module Aws
                             tag_keys: Array[::String]
                           ) -> _UntagResourceResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateAgreementAcceptanceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAgreementAcceptanceOutput]
+        def agreement_acceptance: () -> Types::AgreementAcceptance
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EndUserMessaging/Client.html#update_agreement_acceptance-instance_method
+      def update_agreement_acceptance: (
+                                         acceptance_id: ::String,
+                                         ?acceptance_status: ("ACCEPTED" | "WITHDRAWN" | "REVOKED"),
+                                         ?accepted_agreement_version: ::String
+                                       ) -> _UpdateAgreementAcceptanceResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgreementAcceptanceResponseSuccess
 
       interface _UpdateBrandProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateBrandProfileOutput]

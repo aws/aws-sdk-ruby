@@ -2153,7 +2153,8 @@ module Aws::KinesisAnalyticsV2
     #
     # @!attribute [rw] snapshot_creation_timestamp
     #   The creation timestamp of the application snapshot to delete. You
-    #   can retrieve this value using or .
+    #   can retrieve this value using DescribeApplicationSnapshot or
+    #   ListApplicationSnapshots.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/kinesisanalyticsv2-2018-05-23/DeleteApplicationSnapshotRequest AWS API Documentation
@@ -2403,7 +2404,7 @@ module Aws::KinesisAnalyticsV2
     #
     # @!attribute [rw] snapshot_name
     #   The identifier of an application snapshot. You can retrieve this
-    #   value using .
+    #   value using ListApplicationSnapshots.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/kinesisanalyticsv2-2018-05-23/DescribeApplicationSnapshotRequest AWS API Documentation
@@ -4764,7 +4765,8 @@ module Aws::KinesisAnalyticsV2
     # @!attribute [rw] s3_reference_data_source
     #   Identifies the S3 bucket and object that contains the reference
     #   data. A SQL-based Kinesis Data Analytics application loads reference
-    #   data only once. If the data changes, you call the UpdateApplication
+    #   data
+    #   only once. If the data changes, you call the UpdateApplication
     #   operation to trigger reloading of data into your application.
     #   @return [Types::S3ReferenceDataSource]
     #

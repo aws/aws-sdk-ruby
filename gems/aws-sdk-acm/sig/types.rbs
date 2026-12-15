@@ -13,6 +13,19 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class AccountScope
+      attr_accessor mode: ("ALL_ACCOUNTS" | "INCLUDE" | "EXCLUDE")
+      attr_accessor organizational_unit_ids: ::Array[::String]
+      attr_accessor account_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AcmCertificateArnPredicate
+      attr_accessor value: ::String
+      attr_accessor match: ("CURRENT" | "ANY")
+      SENSITIVE: []
+    end
+
     class AcmCertificateMetadata
       attr_accessor created_at: ::Time
       attr_accessor exported: bool
@@ -30,6 +43,8 @@ module Aws::ACM
       attr_accessor certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")
       attr_accessor acme_endpoint_arn: ::String
       attr_accessor acme_account_id: ::String
+      attr_accessor certificate_usage: ("CLIENT_AND_SERVER_AUTH" | "CLIENT_AUTH_ONLY")
+      attr_accessor root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -45,6 +60,7 @@ module Aws::ACM
       attr_accessor certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")
       attr_accessor acme_endpoint_arn: ::String
       attr_accessor acme_account_id: ::String
+      attr_accessor root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -70,8 +86,62 @@ module Aws::ACM
       end
       class AcmeAccountId < AcmCertificateMetadataFilter
       end
+      class RootHierarchyType < AcmCertificateMetadataFilter
+      end
       class Unknown < AcmCertificateMetadataFilter
       end
+    end
+
+    class AcmCertificateOptions
+      attr_accessor export: ("ENABLED" | "DISABLED")
+      attr_accessor validation_method: ("EMAIL" | "DNS" | "HTTP")
+      SENSITIVE: []
+    end
+
+    class AcmMetadataCertificate
+      attr_accessor updated_at: ::Time
+      attr_accessor domain_name: ::String
+      attr_accessor serial: ::String
+      attr_accessor not_after: ::Time
+      attr_accessor status: ("PENDING_VALIDATION" | "ISSUED" | "INACTIVE" | "EXPIRED" | "VALIDATION_TIMED_OUT" | "REVOKED" | "FAILED")
+      attr_accessor type: ("IMPORTED" | "AMAZON_ISSUED" | "PRIVATE")
+      attr_accessor in_use_by_count: ::Integer
+      attr_accessor renewal_eligibility: ("ELIGIBLE" | "INELIGIBLE")
+      attr_accessor renewal_summary: Types::AcmRenewalSummary
+      attr_accessor options: Types::AcmMetadataCertificateOptions
+      attr_accessor update_summary: Types::AcmUpdateSummary
+      attr_accessor certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")
+      attr_accessor managed_by: ("CLOUDFRONT")
+      attr_accessor created_at: ::Time
+      attr_accessor issued_at: ::Time
+      attr_accessor imported_at: ::Time
+      attr_accessor revoked_at: ::Time
+      attr_accessor revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CA_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERCEDED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "CERTIFICATE_HOLD" | "REMOVE_FROM_CRL" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor acme_endpoint_arn: ::String
+      attr_accessor acme_account_id: ::String
+      SENSITIVE: []
+    end
+
+    class AcmMetadataCertificateOptions
+      attr_accessor export: ("ENABLED" | "DISABLED")
+      attr_accessor validation_method: ("EMAIL" | "DNS" | "HTTP")
+      SENSITIVE: []
+    end
+
+    class AcmRenewalSummary
+      attr_accessor renewal_status: ("PENDING_AUTO_RENEWAL" | "PENDING_VALIDATION" | "SUCCESS" | "FAILED")
+      attr_accessor renewal_status_reason: ("NO_AVAILABLE_CONTACTS" | "ADDITIONAL_VERIFICATION_REQUIRED" | "DOMAIN_NOT_ALLOWED" | "INVALID_PUBLIC_DOMAIN" | "DOMAIN_VALIDATION_DENIED" | "CAA_ERROR" | "PCA_LIMIT_EXCEEDED" | "PCA_INVALID_ARN" | "PCA_INVALID_STATE" | "PCA_REQUEST_FAILED" | "PCA_NAME_CONSTRAINTS_VALIDATION" | "PCA_RESOURCE_NOT_FOUND" | "PCA_INVALID_ARGS" | "PCA_INVALID_DURATION" | "PCA_ACCESS_DENIED" | "SLR_NOT_FOUND" | "OTHER")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AcmUpdateSummary
+      attr_accessor status: ("PENDING_DOMAIN_VALIDATION" | "SUCCESS" | "FAILED")
+      attr_accessor type: ("DOMAIN_VALIDATION_METHOD")
+      attr_accessor requested_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
     end
 
     class AcmeAccount
@@ -178,6 +248,31 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class AgentAutomationDetail
+      attr_accessor certificate_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AgentDiscoveryDetail
+      attr_accessor port: ::Integer
+      attr_accessor server_name: ::String
+      SENSITIVE: []
+    end
+
+    class AgentUsageDetail
+      attr_accessor discovery: Types::AgentDiscoveryDetail
+      attr_accessor automation: Types::AgentAutomationDetail
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Discovery < AgentUsageDetail
+      end
+      class Automation < AgentUsageDetail
+      end
+      class Unknown < AgentUsageDetail
+      end
+    end
+
     class CertificateAuthority
       attr_accessor public_certificate_authority: Types::PublicCertificateAuthority
       attr_accessor unknown: untyped
@@ -221,6 +316,8 @@ module Aws::ACM
       attr_accessor certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")
       attr_accessor acme_endpoint_arn: ::String
       attr_accessor acme_account_id: ::String
+      attr_accessor certificate_usage: ("CLIENT_AND_SERVER_AUTH" | "CLIENT_AUTH_ONLY")
+      attr_accessor root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -308,6 +405,8 @@ module Aws::ACM
       attr_accessor revoked_at: ::Time
       attr_accessor managed_by: ("CLOUDFRONT")
       attr_accessor certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")
+      attr_accessor certificate_usage: ("CLIENT_AND_SERVER_AUTH" | "CLIENT_AUTH_ONLY")
+      attr_accessor root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -389,6 +488,23 @@ module Aws::ACM
     class DeleteCertificateRequest
       attr_accessor certificate_arn: ::String
       SENSITIVE: []
+    end
+
+    class DeleteMemberCertificateAuthorityInput
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor permanent_deletion_time_in_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class DeleteMemberCertificateAuthorityOutput < Aws::EmptyStructure
+    end
+
+    class DeleteMemberCertificateInput
+      attr_accessor certificate_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteMemberCertificateOutput < Aws::EmptyStructure
     end
 
     class DescribeAcmeAccountRequest
@@ -486,6 +602,12 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class DomainPredicate
+      attr_accessor value: ::String
+      attr_accessor match: ("EQUALS" | "IN_DOMAIN" | "CONTAINS")
+      SENSITIVE: []
+    end
+
     class DomainScope
       attr_accessor exact_domain: ("ENABLED" | "DISABLED")
       attr_accessor subdomains: ("ENABLED" | "DISABLED")
@@ -574,6 +696,26 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class FindingCounts
+      attr_accessor critical: ::Integer
+      attr_accessor high: ::Integer
+      attr_accessor medium: ::Integer
+      attr_accessor low: ::Integer
+      attr_accessor informational: ::Integer
+      SENSITIVE: []
+    end
+
+    class FindingScope
+      attr_accessor series: Types::SeriesFindingContext
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Series < FindingScope
+      end
+      class Unknown < FindingScope
+      end
+    end
+
     class GeneralName
       attr_accessor directory_name: Types::DistinguishedName
       attr_accessor dns_name: ::String
@@ -627,6 +769,26 @@ module Aws::ACM
     class GetCertificateResponse
       attr_accessor certificate: ::String
       attr_accessor certificate_chain: ::String
+      SENSITIVE: []
+    end
+
+    class GetInventoryConfigurationInput < Aws::EmptyStructure
+    end
+
+    class GetInventoryConfigurationOutput
+      attr_accessor configuration: Types::InventoryConfiguration
+      SENSITIVE: []
+    end
+
+    class GetInventoryInsightsInput
+      attr_accessor requested_aggregates: ::Array[Types::InventoryAggregateRequest]
+      SENSITIVE: []
+    end
+
+    class GetInventoryInsightsOutput
+      attr_accessor certificate_count: ::Integer
+      attr_accessor updated_at: ::Time
+      attr_accessor aggregates: ::Array[Types::InventoryAggregateResult]
       SENSITIVE: []
     end
 
@@ -685,8 +847,300 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class InventoryAggregateGroup
+      attr_accessor value: ::String
+      attr_accessor count: ::Integer
+      attr_accessor min_days: ::Integer
+      attr_accessor max_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class InventoryAggregateRequest
+      attr_accessor expiry_window: Types::InventoryExpiryWindowOptions
+      attr_accessor issuance_type: Types::InventoryIssuanceTypeOptions
+      attr_accessor region: Types::InventoryRegionOptions
+      attr_accessor in_use: Types::InventoryInUseOptions
+      attr_accessor key_algorithm: Types::InventoryKeyAlgorithmOptions
+      attr_accessor highest_finding_severity: Types::InventoryHighestFindingSeverityOptions
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ExpiryWindow < InventoryAggregateRequest
+      end
+      class IssuanceType < InventoryAggregateRequest
+      end
+      class Region < InventoryAggregateRequest
+      end
+      class InUse < InventoryAggregateRequest
+      end
+      class KeyAlgorithm < InventoryAggregateRequest
+      end
+      class HighestFindingSeverity < InventoryAggregateRequest
+      end
+      class Unknown < InventoryAggregateRequest
+      end
+    end
+
+    class InventoryAggregateResult
+      attr_accessor aggregate: ("EXPIRY_WINDOW" | "ISSUANCE_TYPE" | "REGION" | "IN_USE" | "KEY_ALGORITHM" | "HIGHEST_FINDING_SEVERITY")
+      attr_accessor status: ("COMPLETE" | "FAILED")
+      attr_accessor updated_at: ::Time
+      attr_accessor groups: ::Array[Types::InventoryAggregateGroup]
+      attr_accessor other_count: ::Integer
+      attr_accessor certificate_type_groups: ::Array[Types::InventoryCertificateTypeGroup]
+      SENSITIVE: []
+    end
+
+    class InventoryCertificate
+      attr_accessor identifier: ::String
+      attr_accessor material_type: ("X509_CERTIFICATE")
+      attr_accessor validity: Types::ValidityWindow
+      attr_accessor identity: Types::InventoryCertificateIdentity
+      attr_accessor usage_count: ::Integer
+      attr_accessor finding_counts: Types::FindingCounts
+      attr_accessor x509_details: Types::InventoryX509Details
+      attr_accessor highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")
+      attr_accessor related_resource_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class InventoryCertificateIdentity
+      attr_accessor subject: ::String
+      attr_accessor identifiers: ::Array[::String]
+      attr_accessor has_additional_identifiers: bool
+      SENSITIVE: []
+    end
+
+    class InventoryCertificateTypeGroup
+      attr_accessor certificate_type: ("PUBLIC_TLS" | "PRIVATE_TLS" | "ACME" | "IMPORTED" | "OTHER")
+      attr_accessor certificate_count: ::Integer
+      attr_accessor groups: ::Array[Types::InventoryAggregateGroup]
+      SENSITIVE: []
+    end
+
+    class InventoryConfiguration
+      attr_accessor regional_scope: Types::RegionalScope
+      attr_accessor account_scope: Types::AccountScope
+      attr_accessor data_retention_days: ::Integer
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor provisioning_status: ("ENABLING" | "ENABLED" | "DISABLING" | "DISABLED" | "FAILED")
+      attr_accessor provisioning_status_reason: Types::ProvisioningStatusReason
+      attr_accessor home_region: ::String
+      attr_accessor lifecycle_management: Types::LifecycleManagementConfiguration
+      attr_accessor expiry_notification: Types::InventoryExpiryNotification
+      attr_accessor last_delivery_status: Types::InventoryNotificationDeliveryStatus
+      attr_accessor inventory_tier_configuration: Types::InventoryTierConfiguration
+      SENSITIVE: []
+    end
+
+    class InventoryExpiryNotification
+      attr_accessor enabled: bool
+      attr_accessor channel: ("SNS")
+      attr_accessor topic_arn: ::String
+      attr_accessor lead_time_days: ::Integer
+      attr_accessor frequency: ("ONCE" | "DAILY" | "WEEKLY")
+      SENSITIVE: []
+    end
+
+    class InventoryExpiryWindowOptions < Aws::EmptyStructure
+    end
+
+    class InventoryFilterPredicate
+      attr_accessor identifier: ::String
+      attr_accessor material_type: ("X509_CERTIFICATE")
+      attr_accessor account_id: ::String
+      attr_accessor region: ::String
+      attr_accessor issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")
+      attr_accessor key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")
+      attr_accessor usage_status: ("IN_USE" | "NOT_IN_USE")
+      attr_accessor issuer: ::String
+      attr_accessor domain: Types::DomainPredicate
+      attr_accessor not_after: Types::InventoryTimeRange
+      attr_accessor related_resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")
+      attr_accessor highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")
+      attr_accessor acm_certificate_arn: Types::AcmCertificateArnPredicate
+      attr_accessor pca_certificate_arn: ::String
+      attr_accessor pca_certificate_authority_arn: Types::PrivateCaCertificateAuthorityArnPredicate
+      attr_accessor issuer_words: ::String
+      attr_accessor signature_algorithm: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Identifier < InventoryFilterPredicate
+      end
+      class MaterialType < InventoryFilterPredicate
+      end
+      class AccountId < InventoryFilterPredicate
+      end
+      class Region < InventoryFilterPredicate
+      end
+      class IssuanceType < InventoryFilterPredicate
+      end
+      class KeyAlgorithm < InventoryFilterPredicate
+      end
+      class UsageStatus < InventoryFilterPredicate
+      end
+      class Issuer < InventoryFilterPredicate
+      end
+      class Domain < InventoryFilterPredicate
+      end
+      class NotAfter < InventoryFilterPredicate
+      end
+      class RelatedResourceType < InventoryFilterPredicate
+      end
+      class HighestFindingSeverity < InventoryFilterPredicate
+      end
+      class AcmCertificateArn < InventoryFilterPredicate
+      end
+      class PcaCertificateArn < InventoryFilterPredicate
+      end
+      class PcaCertificateAuthorityArn < InventoryFilterPredicate
+      end
+      class IssuerWords < InventoryFilterPredicate
+      end
+      class SignatureAlgorithm < InventoryFilterPredicate
+      end
+      class Unknown < InventoryFilterPredicate
+      end
+    end
+
+    class InventoryFilterStatement
+      attr_accessor and: ::Array[Types::InventoryFilterStatement]
+      attr_accessor or: ::Array[Types::InventoryFilterStatement]
+      attr_accessor not: Types::InventoryFilterStatement
+      attr_accessor filter: Types::InventoryFilterPredicate
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class And < InventoryFilterStatement
+      end
+      class Or < InventoryFilterStatement
+      end
+      class Not < InventoryFilterStatement
+      end
+      class Filter < InventoryFilterStatement
+      end
+      class Unknown < InventoryFilterStatement
+      end
+    end
+
+    class InventoryFinding
+      attr_accessor finding_id: ::String
+      attr_accessor certificate_identifier: ::String
+      attr_accessor rule_id: ("NO_VALID_CERTIFICATE" | "ACM_RENEWAL_OVERDUE" | "EXPIRING_SOON" | "NO_USAGE_EVIDENCE" | "EXPIRED_CERTIFICATE_IN_USE")
+      attr_accessor severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL")
+      attr_accessor scope: Types::FindingScope
+      attr_accessor reason: ("USAGE_NOT_OBSERVABLE" | "EXPIRED_NOT_IN_USE" | "NOT_IN_USE")
+      attr_accessor expected: ::String
+      attr_accessor actual: ::String
+      attr_accessor remediation: ::String
+      attr_accessor evaluated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class InventoryHighestFindingSeverityOptions
+      attr_accessor group_by: ("CERTIFICATE_TYPE")
+      SENSITIVE: []
+    end
+
+    class InventoryInUseOptions < Aws::EmptyStructure
+    end
+
+    class InventoryIssuanceTypeOptions < Aws::EmptyStructure
+    end
+
+    class InventoryKeyAlgorithmOptions < Aws::EmptyStructure
+    end
+
+    class InventoryNotificationDeliveryStatus
+      attr_accessor status: ("PENDING_VERIFICATION" | "VERIFIED" | "VERIFICATION_FAILED" | "DELIVERED" | "DELIVERY_FAILED")
+      attr_accessor updated_at: ::Time
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class InventoryRegionOptions < Aws::EmptyStructure
+    end
+
+    class InventoryRelatedResource
+      attr_accessor resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")
+      attr_accessor resource_arn: ::String
+      attr_accessor issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")
+      attr_accessor association_status: ("CURRENT" | "REPLACED")
+      attr_accessor metadata: Types::InventoryRelatedResourceMetadata
+      SENSITIVE: []
+    end
+
+    class InventoryRelatedResourceMetadata
+      attr_accessor acm_certificate: Types::AcmMetadataCertificate
+      attr_accessor pca_certificate_authority: Types::PrivateCaMetadataCertificateAuthority
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class AcmCertificate < InventoryRelatedResourceMetadata
+      end
+      class PcaCertificateAuthority < InventoryRelatedResourceMetadata
+      end
+      class Unknown < InventoryRelatedResourceMetadata
+      end
+    end
+
+    class InventoryTierConfiguration
+      attr_accessor tier: ("ESSENTIALS" | "PRO")
+      attr_accessor status: ("PENDING" | "ACTIVE")
+      attr_accessor scheduled_change: Types::InventoryTierScheduledChange
+      SENSITIVE: []
+    end
+
+    class InventoryTierScheduledChange
+      attr_accessor tier: ("ESSENTIALS" | "PRO")
+      attr_accessor effective_at: ::Time
+      SENSITIVE: []
+    end
+
+    class InventoryTimeRange
+      attr_accessor after: ::Time
+      attr_accessor before: ::Time
+      SENSITIVE: []
+    end
+
+    class InventoryUsage
+      attr_accessor certificate_identifier: ::String
+      attr_accessor target: Types::UsageTarget
+      attr_accessor last_observed_at: ::Time
+      attr_accessor account_id: ::String
+      attr_accessor region: ::String
+      attr_accessor agent_reported: Types::AgentUsageDetail
+      SENSITIVE: []
+    end
+
+    class InventoryX509Details
+      attr_accessor issuer: ::String
+      attr_accessor serial_number: ::String
+      attr_accessor not_before: ::Time
+      attr_accessor not_after: ::Time
+      attr_accessor subject_alternative_names: ::Array[::String]
+      attr_accessor key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")
+      attr_accessor issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")
+      attr_accessor signature_algorithm: ::String
+      attr_accessor key_size_bits: ::Integer
+      SENSITIVE: []
+    end
+
     class KeyUsage
       attr_accessor name: ("DIGITAL_SIGNATURE" | "NON_REPUDIATION" | "KEY_ENCIPHERMENT" | "DATA_ENCIPHERMENT" | "KEY_AGREEMENT" | "CERTIFICATE_SIGNING" | "CRL_SIGNING" | "ENCIPHER_ONLY" | "DECIPHER_ONLY" | "ANY" | "CUSTOM")
+      SENSITIVE: []
+    end
+
+    class LifecycleManagement
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class LifecycleManagementConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor provisioning_status: ("ENABLING" | "ENABLED" | "DISABLING" | "DISABLED" | "FAILED")
+      attr_accessor provisioning_status_reason: Types::ProvisioningStatusReason
       SENSITIVE: []
     end
 
@@ -762,6 +1216,7 @@ module Aws::ACM
     class ListCertificatesRequest
       attr_accessor certificate_statuses: ::Array[("PENDING_VALIDATION" | "ISSUED" | "INACTIVE" | "EXPIRED" | "VALIDATION_TIMED_OUT" | "REVOKED" | "FAILED")]
       attr_accessor certificate_key_pair_origins: ::Array[("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")]
+      attr_accessor root_hierarchy_types: ::Array[("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")]
       attr_accessor includes: Types::Filters
       attr_accessor next_token: ::String
       attr_accessor max_items: ::Integer
@@ -773,6 +1228,53 @@ module Aws::ACM
     class ListCertificatesResponse
       attr_accessor next_token: ::String
       attr_accessor certificate_summary_list: ::Array[Types::CertificateSummary]
+      SENSITIVE: []
+    end
+
+    class ListInventoryFindingsInput
+      attr_accessor certificate_identifier: ::String
+      attr_accessor severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInventoryFindingsOutput
+      attr_accessor findings: ::Array[Types::InventoryFinding]
+      attr_accessor highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")
+      attr_accessor next_token: ::String
+      attr_accessor total_count: ::Integer
+      attr_accessor total_count_relation: ("EXACT" | "AT_LEAST")
+      SENSITIVE: []
+    end
+
+    class ListInventoryRelatedResourcesInput
+      attr_accessor certificate_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInventoryRelatedResourcesOutput
+      attr_accessor related_resources: ::Array[Types::InventoryRelatedResource]
+      attr_accessor next_token: ::String
+      attr_accessor total_count: ::Integer
+      attr_accessor total_count_relation: ("EXACT" | "AT_LEAST")
+      SENSITIVE: []
+    end
+
+    class ListInventoryUsagesInput
+      attr_accessor certificate_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInventoryUsagesOutput
+      attr_accessor usages: ::Array[Types::InventoryUsage]
+      attr_accessor next_token: ::String
+      attr_accessor total_count: ::Integer
+      attr_accessor total_count_relation: ("EXACT" | "AT_LEAST")
       SENSITIVE: []
     end
 
@@ -824,6 +1326,61 @@ module Aws::ACM
       end
     end
 
+    class PrivateCaCertificateAuthorityArnPredicate
+      attr_accessor value: ::String
+      attr_accessor relationship: ("ISSUED_BY" | "CA_CERTIFICATE")
+      SENSITIVE: []
+    end
+
+    class PrivateCaCrlConfiguration
+      attr_accessor enabled: bool
+      attr_accessor expiration_in_days: ::Integer
+      attr_accessor custom_cname: ::String
+      attr_accessor s3_object_acl: ("PUBLIC_READ" | "BUCKET_OWNER_FULL_CONTROL")
+      attr_accessor crl_distribution_point_extension_configuration: Types::PrivateCaCrlDistributionPointExtensionConfiguration
+      attr_accessor crl_type: ("COMPLETE" | "PARTITIONED")
+      attr_accessor custom_path: ::String
+      SENSITIVE: []
+    end
+
+    class PrivateCaCrlDistributionPointExtensionConfiguration
+      attr_accessor omit_extension: bool
+      SENSITIVE: []
+    end
+
+    class PrivateCaMetadataCertificateAuthority
+      attr_accessor updated_at: ::Time
+      attr_accessor status: ("CREATING" | "PENDING_CERTIFICATE" | "ACTIVE" | "DELETED" | "DISABLED" | "EXPIRED" | "FAILED")
+      attr_accessor type: ("ROOT" | "SUBORDINATE")
+      attr_accessor usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE")
+      attr_accessor key_storage_security_standard: ("FIPS_140_2_LEVEL_2_OR_HIGHER" | "FIPS_140_2_LEVEL_3_OR_HIGHER" | "CCPC_LEVEL_1_OR_HIGHER")
+      attr_accessor serial: ::String
+      attr_accessor not_before: ::Time
+      attr_accessor not_after: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor last_state_change_at: ::Time
+      attr_accessor restorable_until: ::Time
+      SENSITIVE: []
+    end
+
+    class PrivateCaOcspConfiguration
+      attr_accessor enabled: bool
+      attr_accessor ocsp_custom_cname: ::String
+      SENSITIVE: []
+    end
+
+    class PrivateCaRevocationConfiguration
+      attr_accessor crl_configuration: Types::PrivateCaCrlConfiguration
+      attr_accessor ocsp_configuration: Types::PrivateCaOcspConfiguration
+      SENSITIVE: []
+    end
+
+    class ProvisioningStatusReason
+      attr_accessor code: ("TRUSTED_ACCESS_DISABLED" | "INTERNAL_FAILURE")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class PublicCertificateAuthority
       attr_accessor allowed_key_algorithms: ::Array[("RSA_2048" | "EC_prime256v1" | "EC_secp384r1")]
       SENSITIVE: []
@@ -832,6 +1389,28 @@ module Aws::ACM
     class PutAccountConfigurationRequest
       attr_accessor expiry_events: Types::ExpiryEventsConfiguration
       attr_accessor idempotency_token: ::String
+      SENSITIVE: []
+    end
+
+    class PutInventoryConfigurationInput
+      attr_accessor regional_scope: Types::RegionalScope
+      attr_accessor account_scope: Types::AccountScope
+      attr_accessor data_retention_days: ::Integer
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor lifecycle_management: Types::LifecycleManagement
+      attr_accessor expiry_notification: Types::InventoryExpiryNotification
+      attr_accessor inventory_tier: ("ESSENTIALS" | "PRO")
+      SENSITIVE: []
+    end
+
+    class PutInventoryConfigurationOutput
+      attr_accessor configuration: Types::InventoryConfiguration
+      SENSITIVE: []
+    end
+
+    class RegionalScope
+      attr_accessor mode: ("ALL_REGIONS" | "INCLUDE" | "EXCLUDE")
+      attr_accessor regions: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -844,6 +1423,14 @@ module Aws::ACM
     class RenewCertificateRequest
       attr_accessor certificate_arn: ::String
       SENSITIVE: []
+    end
+
+    class RenewMemberCertificateInput
+      attr_accessor certificate_arn: ::String
+      SENSITIVE: []
+    end
+
+    class RenewMemberCertificateOutput < Aws::EmptyStructure
     end
 
     class RenewalSummary
@@ -865,6 +1452,8 @@ module Aws::ACM
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1")
       attr_accessor managed_by: ("CLOUDFRONT")
+      attr_accessor certificate_usage: ("CLIENT_AND_SERVER_AUTH" | "CLIENT_AUTH_ONLY")
+      attr_accessor root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -885,6 +1474,12 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class ResourceIdentifier
+      attr_accessor resource_type: ("HOST" | "EKS_POD")
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
     class ResourceInUseException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -900,6 +1495,14 @@ module Aws::ACM
       attr_accessor type: ("CNAME")
       attr_accessor value: ::String
       SENSITIVE: []
+    end
+
+    class RestoreMemberCertificateAuthorityInput
+      attr_accessor certificate_authority_arn: ::String
+      SENSITIVE: []
+    end
+
+    class RestoreMemberCertificateAuthorityOutput < Aws::EmptyStructure
     end
 
     class RevokeAcmeAccountRequest
@@ -924,6 +1527,27 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class RevokeMemberCertificateInput
+      attr_accessor certificate_arn: ::String
+      attr_accessor revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CA_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERCEDED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "CERTIFICATE_HOLD" | "REMOVE_FROM_CRL" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+      SENSITIVE: []
+    end
+
+    class RevokeMemberCertificateOutput
+      attr_accessor certificate_arn: ::String
+      SENSITIVE: []
+    end
+
+    class RevokeMemberIssuedCertificateInput
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor certificate_serial: ::String
+      attr_accessor revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CERTIFICATE_AUTHORITY_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+      SENSITIVE: []
+    end
+
+    class RevokeMemberIssuedCertificateOutput < Aws::EmptyStructure
+    end
+
     class SearchCertificatesRequest
       attr_accessor filter_statement: Types::CertificateFilterStatement
       attr_accessor max_results: ::Integer
@@ -936,6 +1560,30 @@ module Aws::ACM
     class SearchCertificatesResponse
       attr_accessor results: ::Array[Types::CertificateSearchResult]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class SearchInventoryInput
+      attr_accessor filter: Types::InventoryFilterStatement
+      attr_accessor sort_by: ("NOT_AFTER" | "NOT_BEFORE" | "USAGE_COUNT" | "SUBJECT" | "HIGHEST_FINDING_SEVERITY")
+      attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class SearchInventoryOutput
+      attr_accessor certificates: ::Array[Types::InventoryCertificate]
+      attr_accessor next_token: ::String
+      attr_accessor total_count: ::Integer
+      attr_accessor total_count_relation: ("EXACT" | "AT_LEAST")
+      SENSITIVE: []
+    end
+
+    class SeriesFindingContext
+      attr_accessor certificate_arn: ::String
+      attr_accessor account_id: ::String
+      attr_accessor region: ::String
       SENSITIVE: []
     end
 
@@ -1032,6 +1680,25 @@ module Aws::ACM
       SENSITIVE: []
     end
 
+    class UpdateMemberCertificateAuthorityInput
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor status: ("CREATING" | "PENDING_CERTIFICATE" | "ACTIVE" | "DELETED" | "DISABLED" | "EXPIRED" | "FAILED")
+      attr_accessor revocation_configuration: Types::PrivateCaRevocationConfiguration
+      SENSITIVE: []
+    end
+
+    class UpdateMemberCertificateAuthorityOutput < Aws::EmptyStructure
+    end
+
+    class UpdateMemberCertificateOptionsInput
+      attr_accessor certificate_arn: ::String
+      attr_accessor options: Types::AcmCertificateOptions
+      SENSITIVE: []
+    end
+
+    class UpdateMemberCertificateOptionsOutput < Aws::EmptyStructure
+    end
+
     class UpdateSummary
       attr_accessor status: ("PENDING_DOMAIN_VALIDATION" | "SUCCESS" | "FAILED")
       attr_accessor type: ("DOMAIN_VALIDATION_METHOD")
@@ -1039,6 +1706,20 @@ module Aws::ACM
       attr_accessor requested_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: []
+    end
+
+    class UsageTarget
+      attr_accessor arn: ::String
+      attr_accessor resource_identifier: Types::ResourceIdentifier
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Arn < UsageTarget
+      end
+      class ResourceIdentifier < UsageTarget
+      end
+      class Unknown < UsageTarget
+      end
     end
 
     class ValidationChallenge
@@ -1064,6 +1745,12 @@ module Aws::ACM
 
     class ValidationException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ValidityWindow
+      attr_accessor not_before: ::Time
+      attr_accessor not_after: ::Time
       SENSITIVE: []
     end
 

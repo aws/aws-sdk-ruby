@@ -696,6 +696,7 @@ module Aws::StorageGateway
       attr_accessor smb_security_strategy: ("ClientSpecified" | "MandatorySigning" | "MandatoryEncryption" | "MandatoryEncryptionNoAes128")
       attr_accessor file_shares_visible: bool
       attr_accessor smb_local_groups: Types::SMBLocalGroups
+      attr_accessor smb_ldaps_settings: Types::SMBLdapsSettings
       SENSITIVE: []
     end
 
@@ -1255,6 +1256,20 @@ module Aws::StorageGateway
       SENSITIVE: []
     end
 
+    class SMBLdapsCertificateInfo
+      attr_accessor common_name: ::String
+      attr_accessor issuer: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor imported_at: ::Time
+      SENSITIVE: []
+    end
+
+    class SMBLdapsSettings
+      attr_accessor transport: ("LDAP" | "LDAPS")
+      attr_accessor certificates: ::Array[Types::SMBLdapsCertificateInfo]
+      SENSITIVE: []
+    end
+
     class SMBLocalGroups
       attr_accessor gateway_admins: ::Array[::String]
       SENSITIVE: []
@@ -1342,7 +1357,7 @@ module Aws::StorageGateway
     end
 
     class StorageGatewayError
-      attr_accessor error_code: ("ActivationKeyExpired" | "ActivationKeyInvalid" | "ActivationKeyNotFound" | "GatewayInternalError" | "GatewayNotConnected" | "GatewayNotFound" | "GatewayProxyNetworkConnectionBusy" | "AuthenticationFailure" | "BandwidthThrottleScheduleNotFound" | "Blocked" | "CannotExportSnapshot" | "ChapCredentialNotFound" | "DiskAlreadyAllocated" | "DiskDoesNotExist" | "DiskSizeGreaterThanVolumeMaxSize" | "DiskSizeLessThanVolumeSize" | "DiskSizeNotGigAligned" | "DuplicateCertificateInfo" | "DuplicateSchedule" | "EndpointNotFound" | "IAMNotSupported" | "InitiatorInvalid" | "InitiatorNotFound" | "InternalError" | "InvalidGateway" | "InvalidEndpoint" | "InvalidParameters" | "InvalidSchedule" | "LocalStorageLimitExceeded" | "LunAlreadyAllocated " | "LunInvalid" | "JoinDomainInProgress" | "MaximumContentLengthExceeded" | "MaximumTapeCartridgeCountExceeded" | "MaximumVolumeCountExceeded" | "NetworkConfigurationChanged" | "NoDisksAvailable" | "NotImplemented" | "NotSupported" | "OperationAborted" | "OutdatedGateway" | "ParametersNotImplemented" | "RegionInvalid" | "RequestTimeout" | "ServiceUnavailable" | "SnapshotDeleted" | "SnapshotIdInvalid" | "SnapshotInProgress" | "SnapshotNotFound" | "SnapshotScheduleNotFound" | "StagingAreaFull" | "StorageFailure" | "TapeCartridgeNotFound" | "TargetAlreadyExists" | "TargetInvalid" | "TargetNotFound" | "UnauthorizedOperation" | "VolumeAlreadyExists" | "VolumeIdInvalid" | "VolumeInUse" | "VolumeNotFound" | "VolumeNotReady")
+      attr_accessor error_code: ("ActivationKeyExpired" | "ActivationKeyInvalid" | "ActivationKeyNotFound" | "GatewayInternalError" | "GatewayNotConnected" | "GatewayNotFound" | "GatewayProxyNetworkConnectionBusy" | "AuthenticationFailure" | "BandwidthThrottleScheduleNotFound" | "Blocked" | "CannotExportSnapshot" | "ChapCredentialNotFound" | "DiskAlreadyAllocated" | "DiskDoesNotExist" | "DiskSizeGreaterThanVolumeMaxSize" | "DiskSizeLessThanVolumeSize" | "DiskSizeNotGigAligned" | "DuplicateCertificateInfo" | "DuplicateSchedule" | "EndpointNotFound" | "IAMNotSupported" | "InitiatorInvalid" | "InitiatorNotFound" | "InternalError" | "InvalidGateway" | "InvalidEndpoint" | "InvalidParameters" | "InvalidSchedule" | "LocalStorageLimitExceeded" | "LunAlreadyAllocated " | "LunInvalid" | "JoinDomainInProgress" | "LdapsCertificateExpired" | "LdapsCertificateInvalid" | "LdapsCertificateNotFound" | "MaximumContentLengthExceeded" | "MaximumTapeCartridgeCountExceeded" | "MaximumVolumeCountExceeded" | "NetworkConfigurationChanged" | "NoDisksAvailable" | "NotImplemented" | "NotSupported" | "OperationAborted" | "OutdatedGateway" | "ParametersNotImplemented" | "RegionInvalid" | "RequestTimeout" | "ServiceUnavailable" | "SnapshotDeleted" | "SnapshotIdInvalid" | "SnapshotInProgress" | "SnapshotNotFound" | "SnapshotScheduleNotFound" | "StagingAreaFull" | "StorageFailure" | "TapeCartridgeNotFound" | "TargetAlreadyExists" | "TargetInvalid" | "TargetNotFound" | "UnauthorizedOperation" | "VolumeAlreadyExists" | "VolumeIdInvalid" | "VolumeInUse" | "VolumeNotFound" | "VolumeNotReady")
       attr_accessor error_details: ::Hash[::String, ::String]
       SENSITIVE: []
     end
@@ -1505,11 +1520,13 @@ module Aws::StorageGateway
 
     class UpdateGatewaySoftwareNowInput
       attr_accessor gateway_arn: ::String
+      attr_accessor target_software_version: ::String
       SENSITIVE: []
     end
 
     class UpdateGatewaySoftwareNowOutput
       attr_accessor gateway_arn: ::String
+      attr_accessor target_software_version: ::String
       SENSITIVE: []
     end
 
@@ -1589,6 +1606,18 @@ module Aws::StorageGateway
     end
 
     class UpdateSMBFileShareVisibilityOutput
+      attr_accessor gateway_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateSMBLdapsSettingsInput
+      attr_accessor gateway_arn: ::String
+      attr_accessor transport: ("LDAP" | "LDAPS")
+      attr_accessor ldaps_ca_certificate_bundle: ::String
+      SENSITIVE: [:ldaps_ca_certificate_bundle]
+    end
+
+    class UpdateSMBLdapsSettingsOutput
       attr_accessor gateway_arn: ::String
       SENSITIVE: []
     end

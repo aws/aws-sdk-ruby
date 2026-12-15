@@ -1146,11 +1146,30 @@ module Aws::Inspector2
     #
     #   resp = client.create_code_security_integration({
     #     name: "IntegrationName", # required
-    #     type: "GITLAB_SELF_MANAGED", # required, accepts GITLAB_SELF_MANAGED, GITHUB
+    #     type: "GITLAB_SELF_MANAGED", # required, accepts GITLAB_SELF_MANAGED, GITHUB, GITHUB_ENTERPRISE_SERVER
     #     details: {
     #       gitlab_self_managed: {
     #         instance_url: "InstanceUrl", # required
     #         access_token: "GitLabAccessToken", # required
+    #         vpc_configuration: {
+    #           vpc_id: "VpcId", # required
+    #           vpc_endpoint_id: "VpcEndpointId", # required
+    #           code_connections_host_arn: "CodeConnectionsHostArn",
+    #           subnet_ids: ["SubnetId"],
+    #           security_groups: ["SecurityGroupId"],
+    #           tls_certificate: "TlsCertificate",
+    #         },
+    #       },
+    #       github_enterprise: {
+    #         instance_url: "InstanceUrl", # required
+    #         vpc_configuration: {
+    #           vpc_id: "VpcId", # required
+    #           vpc_endpoint_id: "VpcEndpointId", # required
+    #           code_connections_host_arn: "CodeConnectionsHostArn",
+    #           subnet_ids: ["SubnetId"],
+    #           security_groups: ["SecurityGroupId"],
+    #           tls_certificate: "TlsCertificate",
+    #         },
     #       },
     #     },
     #     tags: {
@@ -1161,7 +1180,7 @@ module Aws::Inspector2
     # @example Response structure
     #
     #   resp.integration_arn #=> String
-    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING"
+    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "ESTABLISHING_CONNECTION_IN_PROGRESS", "ESTABLISHING_CONNECTION_COMPLETED", "ESTABLISHING_CONNECTION_FAILED", "PENDING_MANIFEST_CODE", "DELETE_IN_PROGRESS", "DELETE_FAILED"
     #   resp.authorization_url #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/inspector2-2020-06-08/CreateCodeSecurityIntegration AWS API Documentation
@@ -1623,6 +1642,19 @@ module Aws::Inspector2
     #           file_path: {
     #             comparison: "EQUALS", # required, accepts EQUALS, PREFIX, NOT_EQUALS
     #             value: "StringInput", # required
+    #           },
+    #           runtime_reachability: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "REACHABLE", # required, accepts REACHABLE, NOT_REACHABLE, UNKNOWN
+    #           },
+    #           runtime_reachability_reason: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", # required, accepts PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH, PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH, PROCESS_OBSERVED_IN_EC2_RUNTIME, PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME
+    #           },
+    #           purl_qualifier: {
+    #             comparison: "EQUALS", # required, accepts EQUALS
+    #             key: "arch", # required, accepts arch, collector, dev_dependency, distro, epoch, go_toolchain, hardened, private, rust_toolchain, scope, skip_chromium_download, source, stream, transitive_dependency, unresolved, vendor
+    #             value: "MapValue",
     #           },
     #         },
     #       ],
@@ -2110,6 +2142,19 @@ module Aws::Inspector2
     #           file_path: {
     #             comparison: "EQUALS", # required, accepts EQUALS, PREFIX, NOT_EQUALS
     #             value: "StringInput", # required
+    #           },
+    #           runtime_reachability: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "REACHABLE", # required, accepts REACHABLE, NOT_REACHABLE, UNKNOWN
+    #           },
+    #           runtime_reachability_reason: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", # required, accepts PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH, PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH, PROCESS_OBSERVED_IN_EC2_RUNTIME, PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME
+    #           },
+    #           purl_qualifier: {
+    #             comparison: "EQUALS", # required, accepts EQUALS
+    #             key: "arch", # required, accepts arch, collector, dev_dependency, distro, epoch, go_toolchain, hardened, private, rust_toolchain, scope, skip_chromium_download, source, stream, transitive_dependency, unresolved, vendor
+    #             value: "MapValue",
     #           },
     #         },
     #       ],
@@ -3176,6 +3221,8 @@ module Aws::Inspector2
     #   * {Types::GetCodeSecurityIntegrationResponse#created_on #created_on} => Time
     #   * {Types::GetCodeSecurityIntegrationResponse#last_update_on #last_update_on} => Time
     #   * {Types::GetCodeSecurityIntegrationResponse#authorization_url #authorization_url} => String
+    #   * {Types::GetCodeSecurityIntegrationResponse#vpc_configuration #vpc_configuration} => Types::CodeSecurityIntegrationVpcConfiguration
+    #   * {Types::GetCodeSecurityIntegrationResponse#instance_url #instance_url} => String
     #   * {Types::GetCodeSecurityIntegrationResponse#tags #tags} => Hash&lt;String,String&gt;
     #
     # @example Request syntax with placeholder values
@@ -3191,12 +3238,21 @@ module Aws::Inspector2
     #
     #   resp.integration_arn #=> String
     #   resp.name #=> String
-    #   resp.type #=> String, one of "GITLAB_SELF_MANAGED", "GITHUB"
-    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING"
+    #   resp.type #=> String, one of "GITLAB_SELF_MANAGED", "GITHUB", "GITHUB_ENTERPRISE_SERVER"
+    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "ESTABLISHING_CONNECTION_IN_PROGRESS", "ESTABLISHING_CONNECTION_COMPLETED", "ESTABLISHING_CONNECTION_FAILED", "PENDING_MANIFEST_CODE", "DELETE_IN_PROGRESS", "DELETE_FAILED"
     #   resp.status_reason #=> String
     #   resp.created_on #=> Time
     #   resp.last_update_on #=> Time
     #   resp.authorization_url #=> String
+    #   resp.vpc_configuration.vpc_id #=> String
+    #   resp.vpc_configuration.vpc_endpoint_id #=> String
+    #   resp.vpc_configuration.code_connections_host_arn #=> String
+    #   resp.vpc_configuration.subnet_ids #=> Array
+    #   resp.vpc_configuration.subnet_ids[0] #=> String
+    #   resp.vpc_configuration.security_groups #=> Array
+    #   resp.vpc_configuration.security_groups[0] #=> String
+    #   resp.vpc_configuration.tls_certificate #=> String
+    #   resp.instance_url #=> String
     #   resp.tags #=> Hash
     #   resp.tags["MapKey"] #=> String
     #
@@ -3583,6 +3639,13 @@ module Aws::Inspector2
     #   resp.filter_criteria.vulnerable_packages[0].source_lambda_layer_arn.value #=> String
     #   resp.filter_criteria.vulnerable_packages[0].file_path.comparison #=> String, one of "EQUALS", "PREFIX", "NOT_EQUALS"
     #   resp.filter_criteria.vulnerable_packages[0].file_path.value #=> String
+    #   resp.filter_criteria.vulnerable_packages[0].runtime_reachability.comparison #=> String, one of "EQUALS", "NOT_EQUALS"
+    #   resp.filter_criteria.vulnerable_packages[0].runtime_reachability.value #=> String, one of "REACHABLE", "NOT_REACHABLE", "UNKNOWN"
+    #   resp.filter_criteria.vulnerable_packages[0].runtime_reachability_reason.comparison #=> String, one of "EQUALS", "NOT_EQUALS"
+    #   resp.filter_criteria.vulnerable_packages[0].runtime_reachability_reason.value #=> String, one of "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH", "PROCESS_OBSERVED_IN_EC2_RUNTIME", "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
+    #   resp.filter_criteria.vulnerable_packages[0].purl_qualifier.comparison #=> String, one of "EQUALS"
+    #   resp.filter_criteria.vulnerable_packages[0].purl_qualifier.key #=> String, one of "arch", "collector", "dev_dependency", "distro", "epoch", "go_toolchain", "hardened", "private", "rust_toolchain", "scope", "skip_chromium_download", "source", "stream", "transitive_dependency", "unresolved", "vendor"
+    #   resp.filter_criteria.vulnerable_packages[0].purl_qualifier.value #=> String
     #   resp.filter_criteria.related_vulnerabilities #=> Array
     #   resp.filter_criteria.related_vulnerabilities[0].comparison #=> String, one of "EQUALS", "PREFIX", "NOT_EQUALS"
     #   resp.filter_criteria.related_vulnerabilities[0].value #=> String
@@ -4538,8 +4601,8 @@ module Aws::Inspector2
     #   resp.integrations #=> Array
     #   resp.integrations[0].integration_arn #=> String
     #   resp.integrations[0].name #=> String
-    #   resp.integrations[0].type #=> String, one of "GITLAB_SELF_MANAGED", "GITHUB"
-    #   resp.integrations[0].status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING"
+    #   resp.integrations[0].type #=> String, one of "GITLAB_SELF_MANAGED", "GITHUB", "GITHUB_ENTERPRISE_SERVER"
+    #   resp.integrations[0].status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "ESTABLISHING_CONNECTION_IN_PROGRESS", "ESTABLISHING_CONNECTION_COMPLETED", "ESTABLISHING_CONNECTION_FAILED", "PENDING_MANIFEST_CODE", "DELETE_IN_PROGRESS", "DELETE_FAILED"
     #   resp.integrations[0].status_reason #=> String
     #   resp.integrations[0].created_on #=> Time
     #   resp.integrations[0].last_update_on #=> Time
@@ -5179,7 +5242,7 @@ module Aws::Inspector2
     #   resp.covered_resources[0].resource_metadata.lambda_function.layers #=> Array
     #   resp.covered_resources[0].resource_metadata.lambda_function.layers[0] #=> String
     #   resp.covered_resources[0].resource_metadata.lambda_function.function_name #=> String
-    #   resp.covered_resources[0].resource_metadata.lambda_function.runtime #=> String, one of "NODEJS", "NODEJS_12_X", "NODEJS_14_X", "NODEJS_16_X", "JAVA_8", "JAVA_8_AL2", "JAVA_11", "PYTHON_3_7", "PYTHON_3_8", "PYTHON_3_9", "UNSUPPORTED", "NODEJS_18_X", "GO_1_X", "JAVA_17", "PYTHON_3_10", "PYTHON_3_11", "DOTNETCORE_3_1", "DOTNET_6", "DOTNET_7", "RUBY_2_7", "RUBY_3_2", "DOTNET_10", "NODEJS_24_X", "NODEJS_22_X", "JAVA_21", "JAVA_25", "PYTHON_3_12", "PYTHON_3_13", "PYTHON_3_14", "RUBY_3_3", "DOTNET_8", "NODEJS_20_X"
+    #   resp.covered_resources[0].resource_metadata.lambda_function.runtime #=> String, one of "NODEJS", "NODEJS_12_X", "NODEJS_14_X", "NODEJS_16_X", "JAVA_8", "JAVA_8_AL2", "JAVA_11", "PYTHON_3_7", "PYTHON_3_8", "PYTHON_3_9", "UNSUPPORTED", "NODEJS_18_X", "GO_1_X", "JAVA_17", "PYTHON_3_10", "PYTHON_3_11", "DOTNETCORE_3_1", "DOTNET_6", "DOTNET_7", "RUBY_2_7", "RUBY_3_2", "DOTNET_10", "NODEJS_24_X", "NODEJS_22_X", "JAVA_21", "JAVA_25", "PYTHON_3_12", "PYTHON_3_13", "PYTHON_3_14", "RUBY_3_3", "DOTNET_8", "NODEJS_20_X", "NODEJS_26_X"
     #   resp.covered_resources[0].resource_metadata.code_repository.project_name #=> String
     #   resp.covered_resources[0].resource_metadata.code_repository.integration_arn #=> String
     #   resp.covered_resources[0].resource_metadata.code_repository.provider_type #=> String
@@ -5692,6 +5755,13 @@ module Aws::Inspector2
     #   resp.filters[0].criteria.vulnerable_packages[0].source_lambda_layer_arn.value #=> String
     #   resp.filters[0].criteria.vulnerable_packages[0].file_path.comparison #=> String, one of "EQUALS", "PREFIX", "NOT_EQUALS"
     #   resp.filters[0].criteria.vulnerable_packages[0].file_path.value #=> String
+    #   resp.filters[0].criteria.vulnerable_packages[0].runtime_reachability.comparison #=> String, one of "EQUALS", "NOT_EQUALS"
+    #   resp.filters[0].criteria.vulnerable_packages[0].runtime_reachability.value #=> String, one of "REACHABLE", "NOT_REACHABLE", "UNKNOWN"
+    #   resp.filters[0].criteria.vulnerable_packages[0].runtime_reachability_reason.comparison #=> String, one of "EQUALS", "NOT_EQUALS"
+    #   resp.filters[0].criteria.vulnerable_packages[0].runtime_reachability_reason.value #=> String, one of "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH", "PROCESS_OBSERVED_IN_EC2_RUNTIME", "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
+    #   resp.filters[0].criteria.vulnerable_packages[0].purl_qualifier.comparison #=> String, one of "EQUALS"
+    #   resp.filters[0].criteria.vulnerable_packages[0].purl_qualifier.key #=> String, one of "arch", "collector", "dev_dependency", "distro", "epoch", "go_toolchain", "hardened", "private", "rust_toolchain", "scope", "skip_chromium_download", "source", "stream", "transitive_dependency", "unresolved", "vendor"
+    #   resp.filters[0].criteria.vulnerable_packages[0].purl_qualifier.value #=> String
     #   resp.filters[0].criteria.related_vulnerabilities #=> Array
     #   resp.filters[0].criteria.related_vulnerabilities[0].comparison #=> String, one of "EQUALS", "PREFIX", "NOT_EQUALS"
     #   resp.filters[0].criteria.related_vulnerabilities[0].value #=> String
@@ -6830,6 +6900,19 @@ module Aws::Inspector2
     #             comparison: "EQUALS", # required, accepts EQUALS, PREFIX, NOT_EQUALS
     #             value: "StringInput", # required
     #           },
+    #           runtime_reachability: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "REACHABLE", # required, accepts REACHABLE, NOT_REACHABLE, UNKNOWN
+    #           },
+    #           runtime_reachability_reason: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", # required, accepts PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH, PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH, PROCESS_OBSERVED_IN_EC2_RUNTIME, PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME
+    #           },
+    #           purl_qualifier: {
+    #             comparison: "EQUALS", # required, accepts EQUALS
+    #             key: "arch", # required, accepts arch, collector, dev_dependency, distro, epoch, go_toolchain, hardened, private, rust_toolchain, scope, skip_chromium_download, source, stream, transitive_dependency, unresolved, vendor
+    #             value: "MapValue",
+    #           },
     #         },
     #       ],
     #       related_vulnerabilities: [
@@ -7108,7 +7191,7 @@ module Aws::Inspector2
     #   resp.findings[0].resources[0].details.aws_ecr_container_image.last_in_use_at #=> Time
     #   resp.findings[0].resources[0].details.aws_ecr_container_image.in_use_count #=> Integer
     #   resp.findings[0].resources[0].details.aws_lambda_function.function_name #=> String
-    #   resp.findings[0].resources[0].details.aws_lambda_function.runtime #=> String, one of "NODEJS", "NODEJS_12_X", "NODEJS_14_X", "NODEJS_16_X", "JAVA_8", "JAVA_8_AL2", "JAVA_11", "PYTHON_3_7", "PYTHON_3_8", "PYTHON_3_9", "UNSUPPORTED", "NODEJS_18_X", "GO_1_X", "JAVA_17", "PYTHON_3_10", "PYTHON_3_11", "DOTNETCORE_3_1", "DOTNET_6", "DOTNET_7", "RUBY_2_7", "RUBY_3_2", "DOTNET_10", "NODEJS_24_X", "NODEJS_22_X", "JAVA_21", "JAVA_25", "PYTHON_3_12", "PYTHON_3_13", "PYTHON_3_14", "RUBY_3_3", "DOTNET_8", "NODEJS_20_X"
+    #   resp.findings[0].resources[0].details.aws_lambda_function.runtime #=> String, one of "NODEJS", "NODEJS_12_X", "NODEJS_14_X", "NODEJS_16_X", "JAVA_8", "JAVA_8_AL2", "JAVA_11", "PYTHON_3_7", "PYTHON_3_8", "PYTHON_3_9", "UNSUPPORTED", "NODEJS_18_X", "GO_1_X", "JAVA_17", "PYTHON_3_10", "PYTHON_3_11", "DOTNETCORE_3_1", "DOTNET_6", "DOTNET_7", "RUBY_2_7", "RUBY_3_2", "DOTNET_10", "NODEJS_24_X", "NODEJS_22_X", "JAVA_21", "JAVA_25", "PYTHON_3_12", "PYTHON_3_13", "PYTHON_3_14", "RUBY_3_3", "DOTNET_8", "NODEJS_20_X", "NODEJS_26_X"
     #   resp.findings[0].resources[0].details.aws_lambda_function.code_sha_256 #=> String
     #   resp.findings[0].resources[0].details.aws_lambda_function.version #=> String
     #   resp.findings[0].resources[0].details.aws_lambda_function.execution_role_arn #=> String
@@ -7212,6 +7295,9 @@ module Aws::Inspector2
     #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].fixed_in_version #=> String
     #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].remediation #=> String
     #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].source_lambda_layer_arn #=> String
+    #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].runtime_reachability #=> String, one of "REACHABLE", "NOT_REACHABLE", "UNKNOWN"
+    #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].runtime_reachability_reason #=> String, one of "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH", "PROCESS_OBSERVED_IN_EC2_RUNTIME", "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
+    #   resp.findings[0].package_vulnerability_details.vulnerable_packages[0].purl #=> String
     #   resp.findings[0].package_vulnerability_details.source #=> String
     #   resp.findings[0].package_vulnerability_details.cvss #=> Array
     #   resp.findings[0].package_vulnerability_details.cvss[0].base_score #=> Float
@@ -8049,10 +8135,22 @@ module Aws::Inspector2
     #     details: { # required
     #       gitlab_self_managed: {
     #         auth_code: "GitLabAuthCode", # required
+    #         state_token: "PkceState",
     #       },
     #       github: {
     #         code: "GitHubAuthCode", # required
     #         installation_id: "GitHubInstallationId", # required
+    #         state_token: "PkceState",
+    #       },
+    #       github_enterprise_server: {
+    #         app_installation: {
+    #           code: "GitHubAuthCode", # required
+    #           installation_id: "GitHubInstallationId", # required
+    #           state_token: "PkceState",
+    #         },
+    #         app_registration: {
+    #           manifest_code: "GitHubEnterpriseServerManifestCode", # required
+    #         },
     #       },
     #     },
     #   })
@@ -8060,7 +8158,7 @@ module Aws::Inspector2
     # @example Response structure
     #
     #   resp.integration_arn #=> String
-    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING"
+    #   resp.status #=> String, one of "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "ESTABLISHING_CONNECTION_IN_PROGRESS", "ESTABLISHING_CONNECTION_COMPLETED", "ESTABLISHING_CONNECTION_FAILED", "PENDING_MANIFEST_CODE", "DELETE_IN_PROGRESS", "DELETE_FAILED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/inspector2-2020-06-08/UpdateCodeSecurityIntegration AWS API Documentation
     #
@@ -8672,6 +8770,19 @@ module Aws::Inspector2
     #             comparison: "EQUALS", # required, accepts EQUALS, PREFIX, NOT_EQUALS
     #             value: "StringInput", # required
     #           },
+    #           runtime_reachability: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "REACHABLE", # required, accepts REACHABLE, NOT_REACHABLE, UNKNOWN
+    #           },
+    #           runtime_reachability_reason: {
+    #             comparison: "EQUALS", # required, accepts EQUALS, NOT_EQUALS
+    #             value: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", # required, accepts PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH, PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH, PROCESS_OBSERVED_IN_EC2_RUNTIME, PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME
+    #           },
+    #           purl_qualifier: {
+    #             comparison: "EQUALS", # required, accepts EQUALS
+    #             key: "arch", # required, accepts arch, collector, dev_dependency, distro, epoch, go_toolchain, hardened, private, rust_toolchain, scope, skip_chromium_download, source, stream, transitive_dependency, unresolved, vendor
+    #             value: "MapValue",
+    #           },
     #         },
     #       ],
     #       related_vulnerabilities: [
@@ -8999,7 +9110,7 @@ module Aws::Inspector2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-inspector2'
-      context[:gem_version] = '1.97.0'
+      context[:gem_version] = '1.103.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

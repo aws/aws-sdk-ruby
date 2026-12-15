@@ -2064,7 +2064,7 @@ module Aws::Connect
     #   resp.files[0].file_status #=> String, one of "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
     #   resp.files[0].created_by.connect_user_arn #=> String
     #   resp.files[0].created_by.aws_identity_arn #=> String
-    #   resp.files[0].file_use_case_type #=> String, one of "CONTACT_ANALYSIS", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_REDACTED", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "ATTACHMENT", "VOICE_RECORDING"
+    #   resp.files[0].file_use_case_type #=> String, one of "CONTACT_ANALYSIS", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_REDACTED", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "ATTACHMENT", "VOICE_RECORDING", "VOICEMAIL_RECORDING", "VOICEMAIL_RECORDING_REDACTED", "VOICEMAIL_ANALYSIS", "VOICEMAIL_ANALYSIS_REDACTED"
     #   resp.files[0].associated_resource_arn #=> String
     #   resp.files[0].tags #=> Hash
     #   resp.files[0].tags["TagKey"] #=> String
@@ -2597,7 +2597,7 @@ module Aws::Connect
     #   resp = client.create_attached_file({
     #     client_token: "ClientToken",
     #     instance_id: "InstanceId", # required
-    #     file_use_case_type: "CONTACT_ANALYSIS", # required, accepts CONTACT_ANALYSIS, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_REDACTED, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, ATTACHMENT, VOICE_RECORDING
+    #     file_use_case_type: "CONTACT_ANALYSIS", # required, accepts CONTACT_ANALYSIS, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_REDACTED, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, ATTACHMENT, VOICE_RECORDING, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #     file_source_uri: "FileSourceUri", # required
     #     associated_resource_arn: "ARN", # required
     #     tags: {
@@ -2830,7 +2830,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -3608,7 +3608,7 @@ module Aws::Connect
     #                       contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                       segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                       evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                     },
     #                     values: [ # required
     #                       {
@@ -3660,7 +3660,7 @@ module Aws::Connect
     #               ],
     #               automation: {
     #                 property_value: {
-    #                   label: "OVERALL_CUSTOMER_SENTIMENT_SCORE", # required, accepts OVERALL_CUSTOMER_SENTIMENT_SCORE, OVERALL_AGENT_SENTIMENT_SCORE, CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT, CUSTOMER_SENTIMENT_SCORE_WITH_AGENT, NON_TALK_TIME, NON_TALK_TIME_PERCENTAGE, NUMBER_OF_INTERRUPTIONS, CONTACT_DURATION, AGENT_INTERACTION_DURATION, CUSTOMER_HOLD_TIME, LONGEST_HOLD_DURATION, NUMBER_OF_HOLDS, AGENT_INTERACTION_AND_HOLD_DURATION, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                   label: "OVERALL_CUSTOMER_SENTIMENT_SCORE", # required, accepts OVERALL_CUSTOMER_SENTIMENT_SCORE, OVERALL_AGENT_SENTIMENT_SCORE, CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT, CUSTOMER_SENTIMENT_SCORE_WITH_AGENT, NON_TALK_TIME, NON_TALK_TIME_PERCENTAGE, NUMBER_OF_INTERRUPTIONS, CONTACT_DURATION, AGENT_INTERACTION_DURATION, CUSTOMER_HOLD_TIME, LONGEST_HOLD_DURATION, NUMBER_OF_HOLDS, AGENT_INTERACTION_AND_HOLD_DURATION, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY, AI_AGENT_CONVERSATION_TURNS, AI_AGENT_CONTEXT_FIDELITY_SCORE, LEX_BOT_INTENTS_SUCCESS_RATE
     #                 },
     #                 answer_source: {
     #                   source_type: "CONTACT_LENS_DATA", # required, accepts CONTACT_LENS_DATA, GEN_AI, CONDITION
@@ -3704,7 +3704,7 @@ module Aws::Connect
     #                                 contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                                 segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                                 evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                                 ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                                 ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                               },
     #                               values: [ # required
     #                                 {
@@ -3788,7 +3788,7 @@ module Aws::Connect
     #                       contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                       segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                       evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                     },
     #                     values: [ # required
     #                       {
@@ -3867,6 +3867,7 @@ module Aws::Connect
     #     },
     #     target_configuration: {
     #       contact_interaction_type: "AGENT", # required, accepts AGENT, AUTOMATED, CUSTOMER
+    #       automated_participant_role: "LEX_BOT", # accepts LEX_BOT, AI_AGENT, SYSTEM
     #     },
     #     language_configuration: {
     #       form_language: "de-DE", # accepts de-DE, en-US, es-ES, fr-FR, it-IT, pt-BR, ja-JP, ko-KR, zh-CN, ms-MY, af-ZA, sq-AL, am-ET, ar-AE, ar-SA, hy-AM, eu-ES, be-BY, bs-BA, bg-BG, ca-ES, ckb-IR, ckb-IQ, zh-TW, hr-HR, cs-CZ, da-DK, nl-BE, nl-NL, en-AU, en-IN, en-IE, en-NZ, en-AB, en-SG, en-ZA, en-GB, en-WL, fa-IR, fa-AF, fi-FI, fr-BE, fr-CA, ga-IE, gl-ES, ka-GE, de-AT, de-CH, el-GR, gu-IN, ht-HT, he-IL, hi-IN, hu-HU, is-IS, id-ID, jv-ID, km-KH, kn-IN, kk-KZ, lo-LA, lv-LV, lt-LT, mk-MK, ml-IN, mr-IN, ne-NP, no-NO, or-IN, ps-AF, pl-PL, pt-PT, pa-IN, ro-RO, ru-RU, sr-RS, si-LK, sk-SK, sl-SI, es-MX, es-US, su-ID, sw-BI, sw-KE, sw-RW, sw-TZ, sw-UG, sv-SE, tl-PH, ta-IN, te-IN, th-TH, tr-TR, uk-UA, uz-UZ, vi-VN, zu-ZA, my-MM, so-SO, yue-HK, et-EE, hmn, lg-UG, cy-GB, xh-ZA, bn-BD
@@ -5302,7 +5303,7 @@ module Aws::Connect
     #     instance_id: "InstanceId", # required
     #     name: "RuleName", # required
     #     trigger_event_source: { # required
-    #       event_source_name: "OnPostCallAnalysisAvailable", # required, accepts OnPostCallAnalysisAvailable, OnRealTimeCallAnalysisAvailable, OnRealTimeChatAnalysisAvailable, OnPostChatAnalysisAvailable, OnAfterCallWorkAvailable, OnAfterChatWorkAvailable, OnEmailAnalysisAvailable, OnZendeskTicketCreate, OnZendeskTicketStatusUpdate, OnSalesforceCaseCreate, OnContactEvaluationSubmit, OnMetricDataUpdate, OnCaseCreate, OnCaseUpdate, OnSlaBreach, OnAlertUpdate, OnSchedulePublish, OnScheduleUpdate, OnScheduleTimeOffRequestActivity
+    #       event_source_name: "OnPostCallAnalysisAvailable", # required, accepts OnPostCallAnalysisAvailable, OnRealTimeCallAnalysisAvailable, OnRealTimeChatAnalysisAvailable, OnPostChatAnalysisAvailable, OnAfterCallWorkAvailable, OnAfterChatWorkAvailable, OnEmailAnalysisAvailable, OnZendeskTicketCreate, OnZendeskTicketStatusUpdate, OnSalesforceCaseCreate, OnContactEvaluationSubmit, OnMetricDataUpdate, OnCaseCreate, OnCaseUpdate, OnSlaBreach, OnAlertUpdate, OnSchedulePublish, OnScheduleUpdate, OnScheduleTimeOffRequestActivity, OnAIAgentLogAvailable
     #       integration_association_id: "IntegrationAssociationId",
     #     },
     #     function: "RuleFunction", # required
@@ -5316,7 +5317,7 @@ module Aws::Connect
     #           references: {
     #             "ReferenceKey" => {
     #               value: "ReferenceValue",
-    #               type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #               type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #               status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #               arn: "ReferenceArn",
     #               status_reason: "ReferenceStatusReason",
@@ -5399,6 +5400,11 @@ module Aws::Connect
     #         },
     #         submit_auto_evaluation_action: {
     #           evaluation_form_id: "EvaluationFormId", # required
+    #           participant_selection: {
+    #             participant_type: "AI_AGENT", # required, accepts AI_AGENT, LEX_BOT
+    #             selection_mode: "ALL", # required, accepts ALL, SPECIFIC
+    #             participant_identifiers: ["AutoEvaluationParticipantIdentifier"],
+    #           },
     #         },
     #         extract_information_action: {
     #           rules_extraction_definitions: [ # required
@@ -5770,6 +5776,14 @@ module Aws::Connect
     # @option params [String] :initialization_data
     #   Defines the initial custom attributes for your test.
     #
+    # @option params [Types::SyntheticCustomerConfiguration] :synthetic_customer_configuration
+    #   The configuration of an AI-driven synthetic customer that you use to
+    #   simulate the customer side of the test. If you set `Enabled` to `true`
+    #   and the test case status to `PUBLISHED`, you must provide a `Persona`
+    #   with a `Name`, and a `Scenario` with a `Name`, `Goal`, and
+    #   `ExpectedOutcome`. If the test case status is `SAVED`, you can provide
+    #   a partial configuration.
+    #
     # @option params [String] :status
     #   Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED
     #   status will initiate validation on the content. The SAVED status does
@@ -5806,12 +5820,41 @@ module Aws::Connect
     #         source_phone_number: "PhoneNumber",
     #         destination_phone_number: "PhoneNumber",
     #         flow_id: "ContactFlowId",
+    #         transcription_language_codes: ["TranscriptionLanguageCode"],
     #       },
     #       chat_entry_point_parameters: {
     #         flow_id: "ContactFlowId",
     #       },
     #     },
     #     initialization_data: "TestCaseInitializationData",
+    #     synthetic_customer_configuration: {
+    #       enabled: false, # required
+    #       persona: {
+    #         name: "PersonaName",
+    #         communication_style: "STANDARD", # accepts STANDARD, VERBOSE, CONCISE, TERSE
+    #         language: "PersonaLanguage",
+    #         voice: "PersonaVoice",
+    #         voice_engine: "STANDARD", # accepts STANDARD, NEURAL, GENERATIVE
+    #         domain_knowledge: "PersonaDomainKnowledge",
+    #         emotional_state: "NEUTRAL", # accepts NEUTRAL, FRUSTRATED, ANGRY, ANXIOUS, HAPPY, CONFUSED
+    #         cooperativeness: "NEUTRAL", # accepts NEUTRAL, COOPERATIVE, UNCOOPERATIVE
+    #       },
+    #       scenario: {
+    #         name: "ScenarioName",
+    #         goal: "ScenarioGoal",
+    #         expected_outcome: "ScenarioExpectedOutcome",
+    #         initial_query: "ScenarioInitialQuery",
+    #         stop_conditions: {
+    #           max_turns: 1,
+    #         },
+    #         known_inputs: [
+    #           {
+    #             input_name: "ScenarioKnownInputName", # required
+    #             input_value: "ScenarioKnownInputValue", # required
+    #           },
+    #         ],
+    #       },
+    #     },
     #     status: "PUBLISHED", # accepts PUBLISHED, SAVED
     #     test_case_id: "TestCaseId",
     #     tags: {
@@ -8620,6 +8663,7 @@ module Aws::Connect
     #   resp.contact.contact_lens.conversational_analytics.configuration.sentiment_configuration.behavior #=> String
     #   resp.contact.contact_lens.conversational_analytics.contact_analysis_reference_state.status #=> String
     #   resp.contact.contact_lens.conversational_analytics.contact_analysis_reference_state.status_reason #=> String
+    #   resp.contact.voicemail_info.number_of_voicemails #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeContact AWS API Documentation
     #
@@ -8685,7 +8729,7 @@ module Aws::Connect
     #   resp.evaluation.metadata.review.review_request_comments[0].comment #=> String
     #   resp.evaluation.metadata.review.review_request_comments[0].created_time #=> Time
     #   resp.evaluation.metadata.review.review_request_comments[0].created_by #=> String
-    #   resp.evaluation.metadata.contact_participant.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER"
+    #   resp.evaluation.metadata.contact_participant.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER", "LEX_BOT", "AI_AGENT"
     #   resp.evaluation.metadata.contact_participant.contact_participant_id #=> String
     #   resp.evaluation.metadata.sampling_job_id #=> String
     #   resp.evaluation.answers #=> Hash
@@ -8747,7 +8791,7 @@ module Aws::Connect
     #   resp.evaluation.source_values[0].source.contact_attribute_key #=> String
     #   resp.evaluation.source_values[0].source.segment_attribute_key #=> String
     #   resp.evaluation.source_values[0].source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation.source_values[0].source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation.source_values[0].source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation.source_values[0].status #=> String, one of "PENDING", "RESOLVED", "FAILED"
     #   resp.evaluation.source_values[0].values #=> Array
     #   resp.evaluation.source_values[0].values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
@@ -8779,7 +8823,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values[0].ref_id #=> String
@@ -8807,7 +8851,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].automatic_fail_configuration.target_section #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].points_configuration.point_value #=> Integer
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].points_configuration.is_bonus #=> Boolean
-    #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.property_value.label #=> String, one of "OVERALL_CUSTOMER_SENTIMENT_SCORE", "OVERALL_AGENT_SENTIMENT_SCORE", "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT", "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT", "NON_TALK_TIME", "NON_TALK_TIME_PERCENTAGE", "NUMBER_OF_INTERRUPTIONS", "CONTACT_DURATION", "AGENT_INTERACTION_DURATION", "CUSTOMER_HOLD_TIME", "LONGEST_HOLD_DURATION", "NUMBER_OF_HOLDS", "AGENT_INTERACTION_AND_HOLD_DURATION", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.property_value.label #=> String, one of "OVERALL_CUSTOMER_SENTIMENT_SCORE", "OVERALL_AGENT_SENTIMENT_SCORE", "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT", "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT", "NON_TALK_TIME", "NON_TALK_TIME_PERCENTAGE", "NUMBER_OF_INTERRUPTIONS", "CONTACT_DURATION", "AGENT_INTERACTION_DURATION", "CUSTOMER_HOLD_TIME", "LONGEST_HOLD_DURATION", "NUMBER_OF_HOLDS", "AGENT_INTERACTION_AND_HOLD_DURATION", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY", "AI_AGENT_CONVERSATION_TURNS", "AI_AGENT_CONTEXT_FIDELITY_SCORE", "LEX_BOT_INTENTS_SUCCESS_RATE"
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.answer_source.source_type #=> String, one of "CONTACT_LENS_DATA", "GEN_AI", "CONDITION"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.options #=> Array
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.options[0].ref_id #=> String
@@ -8829,7 +8873,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values[0].ref_id #=> String
@@ -8868,7 +8912,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values[0].ref_id #=> String
@@ -8900,6 +8944,7 @@ module Aws::Connect
     #   resp.evaluation_form.scoring_strategy.score_thresholds[0].max_score_percentage #=> Float
     #   resp.evaluation_form.auto_evaluation_configuration.enabled #=> Boolean
     #   resp.evaluation_form.target_configuration.contact_interaction_type #=> String, one of "AGENT", "AUTOMATED", "CUSTOMER"
+    #   resp.evaluation_form.target_configuration.automated_participant_role #=> String, one of "LEX_BOT", "AI_AGENT", "SYSTEM"
     #   resp.evaluation_form.language_configuration.form_language #=> String, one of "de-DE", "en-US", "es-ES", "fr-FR", "it-IT", "pt-BR", "ja-JP", "ko-KR", "zh-CN", "ms-MY", "af-ZA", "sq-AL", "am-ET", "ar-AE", "ar-SA", "hy-AM", "eu-ES", "be-BY", "bs-BA", "bg-BG", "ca-ES", "ckb-IR", "ckb-IQ", "zh-TW", "hr-HR", "cs-CZ", "da-DK", "nl-BE", "nl-NL", "en-AU", "en-IN", "en-IE", "en-NZ", "en-AB", "en-SG", "en-ZA", "en-GB", "en-WL", "fa-IR", "fa-AF", "fi-FI", "fr-BE", "fr-CA", "ga-IE", "gl-ES", "ka-GE", "de-AT", "de-CH", "el-GR", "gu-IN", "ht-HT", "he-IL", "hi-IN", "hu-HU", "is-IS", "id-ID", "jv-ID", "km-KH", "kn-IN", "kk-KZ", "lo-LA", "lv-LV", "lt-LT", "mk-MK", "ml-IN", "mr-IN", "ne-NP", "no-NO", "or-IN", "ps-AF", "pl-PL", "pt-PT", "pa-IN", "ro-RO", "ru-RU", "sr-RS", "si-LK", "sk-SK", "sl-SI", "es-MX", "es-US", "su-ID", "sw-BI", "sw-KE", "sw-RW", "sw-TZ", "sw-UG", "sv-SE", "tl-PH", "ta-IN", "te-IN", "th-TH", "tr-TR", "uk-UA", "uz-UZ", "vi-VN", "zu-ZA", "my-MM", "so-SO", "yue-HK", "et-EE", "hmn", "lg-UG", "cy-GB", "xh-ZA", "bn-BD"
     #   resp.evaluation_form.review_configuration.review_notification_recipients #=> Array
     #   resp.evaluation_form.review_configuration.review_notification_recipients[0].type #=> String, one of "USER_ID"
@@ -9368,7 +9413,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].section.enablement.condition.operands[0].expression.values[0].ref_id #=> String
@@ -9396,7 +9441,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].automatic_fail_configuration.target_section #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].points_configuration.point_value #=> Integer
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.options[0].points_configuration.is_bonus #=> Boolean
-    #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.property_value.label #=> String, one of "OVERALL_CUSTOMER_SENTIMENT_SCORE", "OVERALL_AGENT_SENTIMENT_SCORE", "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT", "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT", "NON_TALK_TIME", "NON_TALK_TIME_PERCENTAGE", "NUMBER_OF_INTERRUPTIONS", "CONTACT_DURATION", "AGENT_INTERACTION_DURATION", "CUSTOMER_HOLD_TIME", "LONGEST_HOLD_DURATION", "NUMBER_OF_HOLDS", "AGENT_INTERACTION_AND_HOLD_DURATION", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.property_value.label #=> String, one of "OVERALL_CUSTOMER_SENTIMENT_SCORE", "OVERALL_AGENT_SENTIMENT_SCORE", "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT", "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT", "NON_TALK_TIME", "NON_TALK_TIME_PERCENTAGE", "NUMBER_OF_INTERRUPTIONS", "CONTACT_DURATION", "AGENT_INTERACTION_DURATION", "CUSTOMER_HOLD_TIME", "LONGEST_HOLD_DURATION", "NUMBER_OF_HOLDS", "AGENT_INTERACTION_AND_HOLD_DURATION", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY", "AI_AGENT_CONVERSATION_TURNS", "AI_AGENT_CONTEXT_FIDELITY_SCORE", "LEX_BOT_INTENTS_SUCCESS_RATE"
     #   resp.evaluation_form.items[0].question.question_type_properties.numeric.automation.answer_source.source_type #=> String, one of "CONTACT_LENS_DATA", "GEN_AI", "CONDITION"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.options #=> Array
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.options[0].ref_id #=> String
@@ -9418,7 +9463,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].question.question_type_properties.single_select.automation.options[0].automation_rule.condition.operands[0].expression.values[0].ref_id #=> String
@@ -9457,7 +9502,7 @@ module Aws::Connect
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.contact_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.segment_attribute_key #=> String
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.evaluation_metadata_field #=> String, one of "EVALUATION_TYPE"
-    #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
+    #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.source.ai_metrics_field #=> String, one of "AI_SESSION_IS_HANDED_OFF", "AI_SESSION_SELF_SERVICE_DURATION", "AI_SESSION_GOAL_SUCCESS_RATE", "AI_SESSION_COMPLETENESS_SCORE", "AI_SESSION_FAITHFULNESS_SCORE", "AI_AGENT_MAX_PROMPT_LATENCY", "AI_AGENT_INVOCATION_SUCCESS", "AI_AGENT_GOAL_SUCCESS", "AI_TOOL_MAX_LATENCY", "AI_TOOL_SELECTION_ACCURACY", "AI_TOOL_PARAMETER_ACCURACY", "AI_TOOL_UTILIZATION_ACCURACY"
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values #=> Array
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values[0].type #=> String, one of "OPTION_REF_ID", "STRING_VALUE", "NUMERIC_VALUE", "BOOLEAN_VALUE", "DATETIME_VALUE"
     #   resp.evaluation_form.items[0].question.enablement.condition.operands[0].expression.values[0].ref_id #=> String
@@ -9499,6 +9544,7 @@ module Aws::Connect
     #   resp.evaluation_form.tags #=> Hash
     #   resp.evaluation_form.tags["TagKey"] #=> String
     #   resp.evaluation_form.target_configuration.contact_interaction_type #=> String, one of "AGENT", "AUTOMATED", "CUSTOMER"
+    #   resp.evaluation_form.target_configuration.automated_participant_role #=> String, one of "LEX_BOT", "AI_AGENT", "SYSTEM"
     #   resp.evaluation_form.language_configuration.form_language #=> String, one of "de-DE", "en-US", "es-ES", "fr-FR", "it-IT", "pt-BR", "ja-JP", "ko-KR", "zh-CN", "ms-MY", "af-ZA", "sq-AL", "am-ET", "ar-AE", "ar-SA", "hy-AM", "eu-ES", "be-BY", "bs-BA", "bg-BG", "ca-ES", "ckb-IR", "ckb-IQ", "zh-TW", "hr-HR", "cs-CZ", "da-DK", "nl-BE", "nl-NL", "en-AU", "en-IN", "en-IE", "en-NZ", "en-AB", "en-SG", "en-ZA", "en-GB", "en-WL", "fa-IR", "fa-AF", "fi-FI", "fr-BE", "fr-CA", "ga-IE", "gl-ES", "ka-GE", "de-AT", "de-CH", "el-GR", "gu-IN", "ht-HT", "he-IL", "hi-IN", "hu-HU", "is-IS", "id-ID", "jv-ID", "km-KH", "kn-IN", "kk-KZ", "lo-LA", "lv-LV", "lt-LT", "mk-MK", "ml-IN", "mr-IN", "ne-NP", "no-NO", "or-IN", "ps-AF", "pl-PL", "pt-PT", "pa-IN", "ro-RO", "ru-RU", "sr-RS", "si-LK", "sk-SK", "sl-SI", "es-MX", "es-US", "su-ID", "sw-BI", "sw-KE", "sw-RW", "sw-TZ", "sw-UG", "sv-SE", "tl-PH", "ta-IN", "te-IN", "th-TH", "tr-TR", "uk-UA", "uz-UZ", "vi-VN", "zu-ZA", "my-MM", "so-SO", "yue-HK", "et-EE", "hmn", "lg-UG", "cy-GB", "xh-ZA", "bn-BD"
     #   resp.evaluation_form.latest_validation_status #=> String, one of "IN_PROGRESS", "COMPLETED", "FAILED"
     #   resp.evaluation_form.last_validation_time #=> Time
@@ -9724,6 +9770,7 @@ module Aws::Connect
     #   resp.replication_configuration.replication_status_summary_list[0].region #=> String
     #   resp.replication_configuration.replication_status_summary_list[0].replication_status #=> String, one of "INSTANCE_REPLICATION_COMPLETE", "INSTANCE_REPLICATION_IN_PROGRESS", "INSTANCE_REPLICATION_FAILED", "INSTANCE_REPLICA_DELETING", "INSTANCE_REPLICATION_DELETION_FAILED", "RESOURCE_REPLICATION_NOT_STARTED"
     #   resp.replication_configuration.replication_status_summary_list[0].replication_status_reason #=> String
+    #   resp.replication_configuration.replication_status_summary_list[0].regional_access_url #=> String
     #   resp.replication_configuration.source_region #=> String
     #   resp.replication_configuration.global_sign_in_endpoint #=> String
     #
@@ -9760,12 +9807,12 @@ module Aws::Connect
     #
     #   resp = client.describe_instance_attribute({
     #     instance_id: "InstanceId", # required
-    #     attribute_type: "INBOUND_CALLS", # required, accepts INBOUND_CALLS, OUTBOUND_CALLS, CONTACTFLOW_LOGS, CONTACT_LENS, AUTO_RESOLVE_BEST_VOICES, USE_CUSTOM_TTS_VOICES, EARLY_MEDIA, MULTI_PARTY_CONFERENCE, AUTO_MUTE_AGENT_ON_HOLD, HIGH_VOLUME_OUTBOUND, ENHANCED_CONTACT_MONITORING, ENHANCED_CHAT_MONITORING, MULTI_PARTY_CHAT_CONFERENCE, MESSAGE_STREAMING
+    #     attribute_type: "INBOUND_CALLS", # required, accepts INBOUND_CALLS, OUTBOUND_CALLS, CONTACTFLOW_LOGS, CONTACT_LENS, AUTO_RESOLVE_BEST_VOICES, USE_CUSTOM_TTS_VOICES, EARLY_MEDIA, MULTI_PARTY_CONFERENCE, AUTO_MUTE_AGENT_ON_HOLD, HIGH_VOLUME_OUTBOUND, ENHANCED_CONTACT_MONITORING, ENHANCED_CHAT_MONITORING, MULTI_PARTY_CHAT_CONFERENCE, MESSAGE_STREAMING, LIVE_SCREEN_MONITORING
     #   })
     #
     # @example Response structure
     #
-    #   resp.attribute.attribute_type #=> String, one of "INBOUND_CALLS", "OUTBOUND_CALLS", "CONTACTFLOW_LOGS", "CONTACT_LENS", "AUTO_RESOLVE_BEST_VOICES", "USE_CUSTOM_TTS_VOICES", "EARLY_MEDIA", "MULTI_PARTY_CONFERENCE", "AUTO_MUTE_AGENT_ON_HOLD", "HIGH_VOLUME_OUTBOUND", "ENHANCED_CONTACT_MONITORING", "ENHANCED_CHAT_MONITORING", "MULTI_PARTY_CHAT_CONFERENCE", "MESSAGE_STREAMING"
+    #   resp.attribute.attribute_type #=> String, one of "INBOUND_CALLS", "OUTBOUND_CALLS", "CONTACTFLOW_LOGS", "CONTACT_LENS", "AUTO_RESOLVE_BEST_VOICES", "USE_CUSTOM_TTS_VOICES", "EARLY_MEDIA", "MULTI_PARTY_CONFERENCE", "AUTO_MUTE_AGENT_ON_HOLD", "HIGH_VOLUME_OUTBOUND", "ENHANCED_CONTACT_MONITORING", "ENHANCED_CHAT_MONITORING", "MULTI_PARTY_CHAT_CONFERENCE", "MESSAGE_STREAMING", "LIVE_SCREEN_MONITORING"
     #   resp.attribute.value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeInstanceAttribute AWS API Documentation
@@ -10335,7 +10382,7 @@ module Aws::Connect
     #   resp.rule.name #=> String
     #   resp.rule.rule_id #=> String
     #   resp.rule.rule_arn #=> String
-    #   resp.rule.trigger_event_source.event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity"
+    #   resp.rule.trigger_event_source.event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity", "OnAIAgentLogAvailable"
     #   resp.rule.trigger_event_source.integration_association_id #=> String
     #   resp.rule.rule_capability_tiers #=> Array
     #   resp.rule.rule_capability_tiers[0] #=> String, one of "GenerativeAI"
@@ -10347,7 +10394,7 @@ module Aws::Connect
     #   resp.rule.actions[0].task_action.contact_flow_id #=> String
     #   resp.rule.actions[0].task_action.references #=> Hash
     #   resp.rule.actions[0].task_action.references["ReferenceKey"].value #=> String
-    #   resp.rule.actions[0].task_action.references["ReferenceKey"].type #=> String, one of "URL", "ATTACHMENT", "CONTACT_ANALYSIS", "NUMBER", "STRING", "DATE", "EMAIL", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "EMAIL_MESSAGE_REDACTED"
+    #   resp.rule.actions[0].task_action.references["ReferenceKey"].type #=> String, one of "URL", "ATTACHMENT", "CONTACT_ANALYSIS", "NUMBER", "STRING", "DATE", "EMAIL", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "EMAIL_MESSAGE_REDACTED", "VOICEMAIL_RECORDING", "VOICEMAIL_RECORDING_REDACTED", "VOICEMAIL_ANALYSIS", "VOICEMAIL_ANALYSIS_REDACTED"
     #   resp.rule.actions[0].task_action.references["ReferenceKey"].status #=> String, one of "AVAILABLE", "DELETED", "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
     #   resp.rule.actions[0].task_action.references["ReferenceKey"].arn #=> String
     #   resp.rule.actions[0].task_action.references["ReferenceKey"].status_reason #=> String
@@ -10385,6 +10432,10 @@ module Aws::Connect
     #   resp.rule.actions[0].assign_sla_action.case_sla_configuration.target_field_values[0].string_value #=> String
     #   resp.rule.actions[0].assign_sla_action.case_sla_configuration.target_sla_minutes #=> Integer
     #   resp.rule.actions[0].submit_auto_evaluation_action.evaluation_form_id #=> String
+    #   resp.rule.actions[0].submit_auto_evaluation_action.participant_selection.participant_type #=> String, one of "AI_AGENT", "LEX_BOT"
+    #   resp.rule.actions[0].submit_auto_evaluation_action.participant_selection.selection_mode #=> String, one of "ALL", "SPECIFIC"
+    #   resp.rule.actions[0].submit_auto_evaluation_action.participant_selection.participant_identifiers #=> Array
+    #   resp.rule.actions[0].submit_auto_evaluation_action.participant_selection.participant_identifiers[0] #=> String
     #   resp.rule.actions[0].extract_information_action.rules_extraction_definitions #=> Array
     #   resp.rule.actions[0].extract_information_action.rules_extraction_definitions[0].identifier #=> String
     #   resp.rule.actions[0].send_in_app_notification_action.content #=> Hash
@@ -10525,8 +10576,27 @@ module Aws::Connect
     #   resp.test_case.entry_point.voice_call_entry_point_parameters.source_phone_number #=> String
     #   resp.test_case.entry_point.voice_call_entry_point_parameters.destination_phone_number #=> String
     #   resp.test_case.entry_point.voice_call_entry_point_parameters.flow_id #=> String
+    #   resp.test_case.entry_point.voice_call_entry_point_parameters.transcription_language_codes #=> Array
+    #   resp.test_case.entry_point.voice_call_entry_point_parameters.transcription_language_codes[0] #=> String
     #   resp.test_case.entry_point.chat_entry_point_parameters.flow_id #=> String
     #   resp.test_case.initialization_data #=> String
+    #   resp.test_case.synthetic_customer_configuration.enabled #=> Boolean
+    #   resp.test_case.synthetic_customer_configuration.persona.name #=> String
+    #   resp.test_case.synthetic_customer_configuration.persona.communication_style #=> String, one of "STANDARD", "VERBOSE", "CONCISE", "TERSE"
+    #   resp.test_case.synthetic_customer_configuration.persona.language #=> String
+    #   resp.test_case.synthetic_customer_configuration.persona.voice #=> String
+    #   resp.test_case.synthetic_customer_configuration.persona.voice_engine #=> String, one of "STANDARD", "NEURAL", "GENERATIVE"
+    #   resp.test_case.synthetic_customer_configuration.persona.domain_knowledge #=> String
+    #   resp.test_case.synthetic_customer_configuration.persona.emotional_state #=> String, one of "NEUTRAL", "FRUSTRATED", "ANGRY", "ANXIOUS", "HAPPY", "CONFUSED"
+    #   resp.test_case.synthetic_customer_configuration.persona.cooperativeness #=> String, one of "NEUTRAL", "COOPERATIVE", "UNCOOPERATIVE"
+    #   resp.test_case.synthetic_customer_configuration.scenario.name #=> String
+    #   resp.test_case.synthetic_customer_configuration.scenario.goal #=> String
+    #   resp.test_case.synthetic_customer_configuration.scenario.expected_outcome #=> String
+    #   resp.test_case.synthetic_customer_configuration.scenario.initial_query #=> String
+    #   resp.test_case.synthetic_customer_configuration.scenario.stop_conditions.max_turns #=> Integer
+    #   resp.test_case.synthetic_customer_configuration.scenario.known_inputs #=> Array
+    #   resp.test_case.synthetic_customer_configuration.scenario.known_inputs[0].input_name #=> String
+    #   resp.test_case.synthetic_customer_configuration.scenario.known_inputs[0].input_value #=> String
     #   resp.test_case.description #=> String
     #   resp.test_case.status #=> String, one of "PUBLISHED", "SAVED"
     #   resp.test_case.last_modified_time #=> Time
@@ -10928,7 +10998,7 @@ module Aws::Connect
     #
     # @example Response structure
     #
-    #   resp.workspace.visibility #=> String, one of "ALL", "ASSIGNED", "NONE"
+    #   resp.workspace.visibility #=> String, one of "ALL", "ASSIGNED", "PUBLIC", "NONE"
     #   resp.workspace.id #=> String
     #   resp.workspace.name #=> String
     #   resp.workspace.arn #=> String
@@ -12108,7 +12178,7 @@ module Aws::Connect
     #   resp.file_name #=> String
     #   resp.file_size_in_bytes #=> Integer
     #   resp.associated_resource_arn #=> String
-    #   resp.file_use_case_type #=> String, one of "CONTACT_ANALYSIS", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_REDACTED", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "ATTACHMENT", "VOICE_RECORDING"
+    #   resp.file_use_case_type #=> String, one of "CONTACT_ANALYSIS", "EMAIL_MESSAGE", "EMAIL_MESSAGE_PLAIN_TEXT", "EMAIL_MESSAGE_REDACTED", "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED", "ATTACHMENT", "VOICE_RECORDING", "VOICEMAIL_RECORDING", "VOICEMAIL_RECORDING_REDACTED", "VOICEMAIL_ANALYSIS", "VOICEMAIL_ANALYSIS_REDACTED"
     #   resp.created_by.connect_user_arn #=> String
     #   resp.created_by.aws_identity_arn #=> String
     #   resp.download_url_metadata.url #=> String
@@ -16923,7 +16993,7 @@ module Aws::Connect
     #   resp.evaluation_summary_list[0].evaluation_type #=> String, one of "STANDARD", "CALIBRATION"
     #   resp.evaluation_summary_list[0].created_time #=> Time
     #   resp.evaluation_summary_list[0].last_modified_time #=> Time
-    #   resp.evaluation_summary_list[0].contact_participant.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER"
+    #   resp.evaluation_summary_list[0].contact_participant.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER", "LEX_BOT", "AI_AGENT"
     #   resp.evaluation_summary_list[0].contact_participant.contact_participant_id #=> String
     #   resp.next_token #=> String
     #
@@ -17328,7 +17398,7 @@ module Aws::Connect
     #   resp = client.list_contact_references({
     #     instance_id: "InstanceId", # required
     #     contact_id: "ContactId", # required
-    #     reference_types: ["URL"], # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #     reference_types: ["URL"], # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #     next_token: "NextToken",
     #   })
     #
@@ -17363,6 +17433,22 @@ module Aws::Connect
     #   resp.reference_summary_list[0].contact_analysis.arn #=> String
     #   resp.reference_summary_list[0].contact_analysis.analytics_mode #=> String, one of "PostContact", "RealTime", "ContactLens", "AutomatedInteraction"
     #   resp.reference_summary_list[0].contact_analysis.is_redacted #=> Boolean
+    #   resp.reference_summary_list[0].voicemail_recording.name #=> String
+    #   resp.reference_summary_list[0].voicemail_recording.value #=> String
+    #   resp.reference_summary_list[0].voicemail_recording.status #=> String, one of "AVAILABLE", "DELETED", "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
+    #   resp.reference_summary_list[0].voicemail_recording.arn #=> String
+    #   resp.reference_summary_list[0].voicemail_recording_redacted.name #=> String
+    #   resp.reference_summary_list[0].voicemail_recording_redacted.value #=> String
+    #   resp.reference_summary_list[0].voicemail_recording_redacted.status #=> String, one of "AVAILABLE", "DELETED", "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
+    #   resp.reference_summary_list[0].voicemail_recording_redacted.arn #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis.name #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis.value #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis.status #=> String, one of "AVAILABLE", "DELETED", "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
+    #   resp.reference_summary_list[0].voicemail_analysis.arn #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis_redacted.name #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis_redacted.value #=> String
+    #   resp.reference_summary_list[0].voicemail_analysis_redacted.status #=> String, one of "AVAILABLE", "DELETED", "APPROVED", "REJECTED", "PROCESSING", "FAILED", "DRAFTING"
+    #   resp.reference_summary_list[0].voicemail_analysis_redacted.arn #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListContactReferences AWS API Documentation
@@ -18229,7 +18315,7 @@ module Aws::Connect
     # @example Response structure
     #
     #   resp.attributes #=> Array
-    #   resp.attributes[0].attribute_type #=> String, one of "INBOUND_CALLS", "OUTBOUND_CALLS", "CONTACTFLOW_LOGS", "CONTACT_LENS", "AUTO_RESOLVE_BEST_VOICES", "USE_CUSTOM_TTS_VOICES", "EARLY_MEDIA", "MULTI_PARTY_CONFERENCE", "AUTO_MUTE_AGENT_ON_HOLD", "HIGH_VOLUME_OUTBOUND", "ENHANCED_CONTACT_MONITORING", "ENHANCED_CHAT_MONITORING", "MULTI_PARTY_CHAT_CONFERENCE", "MESSAGE_STREAMING"
+    #   resp.attributes[0].attribute_type #=> String, one of "INBOUND_CALLS", "OUTBOUND_CALLS", "CONTACTFLOW_LOGS", "CONTACT_LENS", "AUTO_RESOLVE_BEST_VOICES", "USE_CUSTOM_TTS_VOICES", "EARLY_MEDIA", "MULTI_PARTY_CONFERENCE", "AUTO_MUTE_AGENT_ON_HOLD", "HIGH_VOLUME_OUTBOUND", "ENHANCED_CONTACT_MONITORING", "ENHANCED_CHAT_MONITORING", "MULTI_PARTY_CHAT_CONFERENCE", "MESSAGE_STREAMING", "LIVE_SCREEN_MONITORING"
     #   resp.attributes[0].value #=> String
     #   resp.next_token #=> String
     #
@@ -19735,7 +19821,7 @@ module Aws::Connect
     #   resp = client.list_rules({
     #     instance_id: "InstanceId", # required
     #     publish_status: "DRAFT", # accepts DRAFT, PUBLISHED
-    #     event_source_name: "OnPostCallAnalysisAvailable", # accepts OnPostCallAnalysisAvailable, OnRealTimeCallAnalysisAvailable, OnRealTimeChatAnalysisAvailable, OnPostChatAnalysisAvailable, OnAfterCallWorkAvailable, OnAfterChatWorkAvailable, OnEmailAnalysisAvailable, OnZendeskTicketCreate, OnZendeskTicketStatusUpdate, OnSalesforceCaseCreate, OnContactEvaluationSubmit, OnMetricDataUpdate, OnCaseCreate, OnCaseUpdate, OnSlaBreach, OnAlertUpdate, OnSchedulePublish, OnScheduleUpdate, OnScheduleTimeOffRequestActivity
+    #     event_source_name: "OnPostCallAnalysisAvailable", # accepts OnPostCallAnalysisAvailable, OnRealTimeCallAnalysisAvailable, OnRealTimeChatAnalysisAvailable, OnPostChatAnalysisAvailable, OnAfterCallWorkAvailable, OnAfterChatWorkAvailable, OnEmailAnalysisAvailable, OnZendeskTicketCreate, OnZendeskTicketStatusUpdate, OnSalesforceCaseCreate, OnContactEvaluationSubmit, OnMetricDataUpdate, OnCaseCreate, OnCaseUpdate, OnSlaBreach, OnAlertUpdate, OnSchedulePublish, OnScheduleUpdate, OnScheduleTimeOffRequestActivity, OnAIAgentLogAvailable
     #     max_results: 1,
     #     next_token: "NextToken",
     #   })
@@ -19746,7 +19832,7 @@ module Aws::Connect
     #   resp.rule_summary_list[0].name #=> String
     #   resp.rule_summary_list[0].rule_id #=> String
     #   resp.rule_summary_list[0].rule_arn #=> String
-    #   resp.rule_summary_list[0].event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity"
+    #   resp.rule_summary_list[0].event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity", "OnAIAgentLogAvailable"
     #   resp.rule_summary_list[0].publish_status #=> String, one of "DRAFT", "PUBLISHED"
     #   resp.rule_summary_list[0].rule_capability_tiers #=> Array
     #   resp.rule_summary_list[0].rule_capability_tiers[0] #=> String, one of "GenerativeAI"
@@ -20287,6 +20373,7 @@ module Aws::Connect
     #   resp.execution_records[0].status #=> String, one of "PASSED", "FAILED", "IN_PROGRESS", "STOPPED"
     #   resp.execution_records[0].timestamp #=> Time
     #   resp.execution_records[0].record #=> String
+    #   resp.execution_records[0].record_type #=> String, one of "INITIATION", "EXECUTION_START", "OBSERVATION", "COMPLETION", "MESSAGE"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListTestCaseExecutionRecords AWS API Documentation
@@ -21787,7 +21874,7 @@ module Aws::Connect
     #   resp.evaluation_search_summary_list[0].metadata.acknowledger_comment #=> String
     #   resp.evaluation_search_summary_list[0].metadata.sampling_job_id #=> String
     #   resp.evaluation_search_summary_list[0].metadata.review_id #=> String
-    #   resp.evaluation_search_summary_list[0].metadata.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER"
+    #   resp.evaluation_search_summary_list[0].metadata.contact_participant_role #=> String, one of "AGENT", "SYSTEM", "CUSTOM_BOT", "CUSTOMER", "LEX_BOT", "AI_AGENT"
     #   resp.evaluation_search_summary_list[0].metadata.contact_participant_id #=> String
     #   resp.evaluation_search_summary_list[0].metadata.earned_points #=> Integer
     #   resp.evaluation_search_summary_list[0].metadata.max_base_point #=> Integer
@@ -22658,6 +22745,7 @@ module Aws::Connect
     #   resp.evaluation_form_search_summary_list[0].auto_evaluation_enabled #=> Boolean
     #   resp.evaluation_form_search_summary_list[0].evaluation_form_language #=> String, one of "de-DE", "en-US", "es-ES", "fr-FR", "it-IT", "pt-BR", "ja-JP", "ko-KR", "zh-CN", "ms-MY", "af-ZA", "sq-AL", "am-ET", "ar-AE", "ar-SA", "hy-AM", "eu-ES", "be-BY", "bs-BA", "bg-BG", "ca-ES", "ckb-IR", "ckb-IQ", "zh-TW", "hr-HR", "cs-CZ", "da-DK", "nl-BE", "nl-NL", "en-AU", "en-IN", "en-IE", "en-NZ", "en-AB", "en-SG", "en-ZA", "en-GB", "en-WL", "fa-IR", "fa-AF", "fi-FI", "fr-BE", "fr-CA", "ga-IE", "gl-ES", "ka-GE", "de-AT", "de-CH", "el-GR", "gu-IN", "ht-HT", "he-IL", "hi-IN", "hu-HU", "is-IS", "id-ID", "jv-ID", "km-KH", "kn-IN", "kk-KZ", "lo-LA", "lv-LV", "lt-LT", "mk-MK", "ml-IN", "mr-IN", "ne-NP", "no-NO", "or-IN", "ps-AF", "pl-PL", "pt-PT", "pa-IN", "ro-RO", "ru-RU", "sr-RS", "si-LK", "sk-SK", "sl-SI", "es-MX", "es-US", "su-ID", "sw-BI", "sw-KE", "sw-RW", "sw-TZ", "sw-UG", "sv-SE", "tl-PH", "ta-IN", "te-IN", "th-TH", "tr-TR", "uk-UA", "uz-UZ", "vi-VN", "zu-ZA", "my-MM", "so-SO", "yue-HK", "et-EE", "hmn", "lg-UG", "cy-GB", "xh-ZA", "bn-BD"
     #   resp.evaluation_form_search_summary_list[0].contact_interaction_type #=> String, one of "AGENT", "AUTOMATED", "CUSTOMER"
+    #   resp.evaluation_form_search_summary_list[0].automated_participant_role #=> String, one of "LEX_BOT", "AI_AGENT", "SYSTEM"
     #   resp.evaluation_form_search_summary_list[0].tags #=> Hash
     #   resp.evaluation_form_search_summary_list[0].tags["TagKey"] #=> String
     #   resp.evaluation_form_search_summary_list[0].ai_version #=> String
@@ -23955,7 +24043,7 @@ module Aws::Connect
     #   resp.rules[0].name #=> String
     #   resp.rules[0].rule_id #=> String
     #   resp.rules[0].rule_arn #=> String
-    #   resp.rules[0].trigger_event_source.event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity"
+    #   resp.rules[0].trigger_event_source.event_source_name #=> String, one of "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnAfterCallWorkAvailable", "OnAfterChatWorkAvailable", "OnEmailAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnContactEvaluationSubmit", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnAlertUpdate", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity", "OnAIAgentLogAvailable"
     #   resp.rules[0].trigger_event_source.integration_association_id #=> String
     #   resp.rules[0].action_summaries #=> Array
     #   resp.rules[0].action_summaries[0].action_type #=> String, one of "CREATE_TASK", "ASSIGN_CONTACT_CATEGORY", "GENERATE_EVENTBRIDGE_EVENT", "SEND_NOTIFICATION", "CREATE_CASE", "UPDATE_CASE", "ASSIGN_SLA", "END_ASSOCIATED_TASKS", "END_ASSOCIATED_EMAILS", "SUBMIT_AUTO_EVALUATION", "EXTRACT_INFORMATION", "SEND_IN_APP_NOTIFICATION"
@@ -24196,8 +24284,27 @@ module Aws::Connect
     #   resp.test_cases[0].entry_point.voice_call_entry_point_parameters.source_phone_number #=> String
     #   resp.test_cases[0].entry_point.voice_call_entry_point_parameters.destination_phone_number #=> String
     #   resp.test_cases[0].entry_point.voice_call_entry_point_parameters.flow_id #=> String
+    #   resp.test_cases[0].entry_point.voice_call_entry_point_parameters.transcription_language_codes #=> Array
+    #   resp.test_cases[0].entry_point.voice_call_entry_point_parameters.transcription_language_codes[0] #=> String
     #   resp.test_cases[0].entry_point.chat_entry_point_parameters.flow_id #=> String
     #   resp.test_cases[0].initialization_data #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.enabled #=> Boolean
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.name #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.communication_style #=> String, one of "STANDARD", "VERBOSE", "CONCISE", "TERSE"
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.language #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.voice #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.voice_engine #=> String, one of "STANDARD", "NEURAL", "GENERATIVE"
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.domain_knowledge #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.emotional_state #=> String, one of "NEUTRAL", "FRUSTRATED", "ANGRY", "ANXIOUS", "HAPPY", "CONFUSED"
+    #   resp.test_cases[0].synthetic_customer_configuration.persona.cooperativeness #=> String, one of "NEUTRAL", "COOPERATIVE", "UNCOOPERATIVE"
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.name #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.goal #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.expected_outcome #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.initial_query #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.stop_conditions.max_turns #=> Integer
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.known_inputs #=> Array
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.known_inputs[0].input_name #=> String
+    #   resp.test_cases[0].synthetic_customer_configuration.scenario.known_inputs[0].input_value #=> String
     #   resp.test_cases[0].description #=> String
     #   resp.test_cases[0].status #=> String, one of "PUBLISHED", "SAVED"
     #   resp.test_cases[0].last_modified_time #=> Time
@@ -24933,7 +25040,7 @@ module Aws::Connect
     #   resp.workspaces #=> Array
     #   resp.workspaces[0].id #=> String
     #   resp.workspaces[0].name #=> String
-    #   resp.workspaces[0].visibility #=> String, one of "ALL", "ASSIGNED", "NONE"
+    #   resp.workspaces[0].visibility #=> String, one of "ALL", "ASSIGNED", "PUBLIC", "NONE"
     #   resp.workspaces[0].description #=> String
     #   resp.workspaces[0].title #=> String
     #   resp.workspaces[0].arn #=> String
@@ -25456,7 +25563,7 @@ module Aws::Connect
     #     file_name: "FileName", # required
     #     file_size_in_bytes: 1, # required
     #     url_expiry_in_seconds: 1,
-    #     file_use_case_type: "CONTACT_ANALYSIS", # required, accepts CONTACT_ANALYSIS, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_REDACTED, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, ATTACHMENT, VOICE_RECORDING
+    #     file_use_case_type: "CONTACT_ANALYSIS", # required, accepts CONTACT_ANALYSIS, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_REDACTED, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, ATTACHMENT, VOICE_RECORDING, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #     associated_resource_arn: "ARN", # required
     #     created_by: {
     #       connect_user_arn: "ARN",
@@ -25901,6 +26008,11 @@ module Aws::Connect
     # @option params [required, String] :evaluation_form_id
     #   The unique identifier for the evaluation form.
     #
+    # @option params [Types::EvaluationContactParticipant] :contact_participant
+    #   The target contact participant in this evaluation. Specify this when
+    #   you need to evaluate a particular automated participant, such as an AI
+    #   agent or an Amazon Lex bot.
+    #
     # @option params [Types::AutoEvaluationConfiguration] :auto_evaluation_configuration
     #   Whether automated evaluations are enabled.
     #
@@ -25933,6 +26045,10 @@ module Aws::Connect
     #     instance_id: "InstanceId", # required
     #     contact_id: "ContactId", # required
     #     evaluation_form_id: "ResourceId", # required
+    #     contact_participant: {
+    #       contact_participant_role: "AGENT", # accepts AGENT, SYSTEM, CUSTOM_BOT, CUSTOMER, LEX_BOT, AI_AGENT
+    #       contact_participant_id: "ResourceId",
+    #     },
     #     auto_evaluation_configuration: {
     #       enabled: false, # required
     #     },
@@ -26255,7 +26371,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -26839,7 +26955,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -27128,7 +27244,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -27334,7 +27450,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -28302,7 +28418,7 @@ module Aws::Connect
     #     references: {
     #       "ReferenceKey" => {
     #         value: "ReferenceValue",
-    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #         type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #         status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #         arn: "ReferenceArn",
     #         status_reason: "ReferenceStatusReason",
@@ -29523,7 +29639,7 @@ module Aws::Connect
     #                       contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                       segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                       evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                     },
     #                     values: [ # required
     #                       {
@@ -29575,7 +29691,7 @@ module Aws::Connect
     #               ],
     #               automation: {
     #                 property_value: {
-    #                   label: "OVERALL_CUSTOMER_SENTIMENT_SCORE", # required, accepts OVERALL_CUSTOMER_SENTIMENT_SCORE, OVERALL_AGENT_SENTIMENT_SCORE, CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT, CUSTOMER_SENTIMENT_SCORE_WITH_AGENT, NON_TALK_TIME, NON_TALK_TIME_PERCENTAGE, NUMBER_OF_INTERRUPTIONS, CONTACT_DURATION, AGENT_INTERACTION_DURATION, CUSTOMER_HOLD_TIME, LONGEST_HOLD_DURATION, NUMBER_OF_HOLDS, AGENT_INTERACTION_AND_HOLD_DURATION, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                   label: "OVERALL_CUSTOMER_SENTIMENT_SCORE", # required, accepts OVERALL_CUSTOMER_SENTIMENT_SCORE, OVERALL_AGENT_SENTIMENT_SCORE, CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT, CUSTOMER_SENTIMENT_SCORE_WITH_AGENT, NON_TALK_TIME, NON_TALK_TIME_PERCENTAGE, NUMBER_OF_INTERRUPTIONS, CONTACT_DURATION, AGENT_INTERACTION_DURATION, CUSTOMER_HOLD_TIME, LONGEST_HOLD_DURATION, NUMBER_OF_HOLDS, AGENT_INTERACTION_AND_HOLD_DURATION, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY, AI_AGENT_CONVERSATION_TURNS, AI_AGENT_CONTEXT_FIDELITY_SCORE, LEX_BOT_INTENTS_SUCCESS_RATE
     #                 },
     #                 answer_source: {
     #                   source_type: "CONTACT_LENS_DATA", # required, accepts CONTACT_LENS_DATA, GEN_AI, CONDITION
@@ -29619,7 +29735,7 @@ module Aws::Connect
     #                                 contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                                 segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                                 evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                                 ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                                 ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                               },
     #                               values: [ # required
     #                                 {
@@ -29703,7 +29819,7 @@ module Aws::Connect
     #                       contact_attribute_key: "EvaluationFormContactAttributeKey",
     #                       segment_attribute_key: "EvaluationFormSegmentAttributeKey",
     #                       evaluation_metadata_field: "EVALUATION_TYPE", # accepts EVALUATION_TYPE
-    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
+    #                       ai_metrics_field: "AI_SESSION_IS_HANDED_OFF", # accepts AI_SESSION_IS_HANDED_OFF, AI_SESSION_SELF_SERVICE_DURATION, AI_SESSION_GOAL_SUCCESS_RATE, AI_SESSION_COMPLETENESS_SCORE, AI_SESSION_FAITHFULNESS_SCORE, AI_AGENT_MAX_PROMPT_LATENCY, AI_AGENT_INVOCATION_SUCCESS, AI_AGENT_GOAL_SUCCESS, AI_TOOL_MAX_LATENCY, AI_TOOL_SELECTION_ACCURACY, AI_TOOL_PARAMETER_ACCURACY, AI_TOOL_UTILIZATION_ACCURACY
     #                     },
     #                     values: [ # required
     #                       {
@@ -29779,6 +29895,7 @@ module Aws::Connect
     #     client_token: "ClientToken",
     #     target_configuration: {
     #       contact_interaction_type: "AGENT", # required, accepts AGENT, AUTOMATED, CUSTOMER
+    #       automated_participant_role: "LEX_BOT", # accepts LEX_BOT, AI_AGENT, SYSTEM
     #     },
     #     language_configuration: {
     #       form_language: "de-DE", # accepts de-DE, en-US, es-ES, fr-FR, it-IT, pt-BR, ja-JP, ko-KR, zh-CN, ms-MY, af-ZA, sq-AL, am-ET, ar-AE, ar-SA, hy-AM, eu-ES, be-BY, bs-BA, bg-BG, ca-ES, ckb-IR, ckb-IQ, zh-TW, hr-HR, cs-CZ, da-DK, nl-BE, nl-NL, en-AU, en-IN, en-IE, en-NZ, en-AB, en-SG, en-ZA, en-GB, en-WL, fa-IR, fa-AF, fi-FI, fr-BE, fr-CA, ga-IE, gl-ES, ka-GE, de-AT, de-CH, el-GR, gu-IN, ht-HT, he-IL, hi-IN, hu-HU, is-IS, id-ID, jv-ID, km-KH, kn-IN, kk-KZ, lo-LA, lv-LV, lt-LT, mk-MK, ml-IN, mr-IN, ne-NP, no-NO, or-IN, ps-AF, pl-PL, pt-PT, pa-IN, ro-RO, ru-RU, sr-RS, si-LK, sk-SK, sl-SI, es-MX, es-US, su-ID, sw-BI, sw-KE, sw-RW, sw-TZ, sw-UG, sv-SE, tl-PH, ta-IN, te-IN, th-TH, tr-TR, uk-UA, uz-UZ, vi-VN, zu-ZA, my-MM, so-SO, yue-HK, et-EE, hmn, lg-UG, cy-GB, xh-ZA, bn-BD
@@ -30045,6 +30162,20 @@ module Aws::Connect
     #
     #    </note>
     #
+    #   <note markdown="1"> If you set the attribute type `LIVE_SCREEN_MONITORING` to `true`,
+    #   Amazon Connect records live screen monitoring sessions. The instance
+    #   must also have a storage configuration for the `SCREEN_RECORDINGS`
+    #   resource type.
+    #
+    #    For more information about storage configurations, see
+    #   [AssociateInstanceStorageConfig][1].
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html
+    #
     # @option params [required, String] :value
     #   The value for the attribute. Maximum character limit is 100.
     #
@@ -30067,7 +30198,7 @@ module Aws::Connect
     #
     #   resp = client.update_instance_attribute({
     #     instance_id: "InstanceId", # required
-    #     attribute_type: "INBOUND_CALLS", # required, accepts INBOUND_CALLS, OUTBOUND_CALLS, CONTACTFLOW_LOGS, CONTACT_LENS, AUTO_RESOLVE_BEST_VOICES, USE_CUSTOM_TTS_VOICES, EARLY_MEDIA, MULTI_PARTY_CONFERENCE, AUTO_MUTE_AGENT_ON_HOLD, HIGH_VOLUME_OUTBOUND, ENHANCED_CONTACT_MONITORING, ENHANCED_CHAT_MONITORING, MULTI_PARTY_CHAT_CONFERENCE, MESSAGE_STREAMING
+    #     attribute_type: "INBOUND_CALLS", # required, accepts INBOUND_CALLS, OUTBOUND_CALLS, CONTACTFLOW_LOGS, CONTACT_LENS, AUTO_RESOLVE_BEST_VOICES, USE_CUSTOM_TTS_VOICES, EARLY_MEDIA, MULTI_PARTY_CONFERENCE, AUTO_MUTE_AGENT_ON_HOLD, HIGH_VOLUME_OUTBOUND, ENHANCED_CONTACT_MONITORING, ENHANCED_CHAT_MONITORING, MULTI_PARTY_CHAT_CONFERENCE, MESSAGE_STREAMING, LIVE_SCREEN_MONITORING
     #     value: "InstanceAttributeValue", # required
     #     client_token: "ClientToken",
     #   })
@@ -31375,7 +31506,7 @@ module Aws::Connect
     #           references: {
     #             "ReferenceKey" => {
     #               value: "ReferenceValue",
-    #               type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED
+    #               type: "URL", # required, accepts URL, ATTACHMENT, CONTACT_ANALYSIS, NUMBER, STRING, DATE, EMAIL, EMAIL_MESSAGE, EMAIL_MESSAGE_PLAIN_TEXT, EMAIL_MESSAGE_PLAIN_TEXT_REDACTED, EMAIL_MESSAGE_REDACTED, VOICEMAIL_RECORDING, VOICEMAIL_RECORDING_REDACTED, VOICEMAIL_ANALYSIS, VOICEMAIL_ANALYSIS_REDACTED
     #               status: "AVAILABLE", # accepts AVAILABLE, DELETED, APPROVED, REJECTED, PROCESSING, FAILED, DRAFTING
     #               arn: "ReferenceArn",
     #               status_reason: "ReferenceStatusReason",
@@ -31458,6 +31589,11 @@ module Aws::Connect
     #         },
     #         submit_auto_evaluation_action: {
     #           evaluation_form_id: "EvaluationFormId", # required
+    #           participant_selection: {
+    #             participant_type: "AI_AGENT", # required, accepts AI_AGENT, LEX_BOT
+    #             selection_mode: "ALL", # required, accepts ALL, SPECIFIC
+    #             participant_identifiers: ["AutoEvaluationParticipantIdentifier"],
+    #           },
     #         },
     #         extract_information_action: {
     #           rules_extraction_definitions: [ # required
@@ -31826,6 +31962,15 @@ module Aws::Connect
     # @option params [String] :initialization_data
     #   Defines the test attributes for precise data representation.
     #
+    # @option params [Types::SyntheticCustomerConfiguration] :synthetic_customer_configuration
+    #   The configuration of an AI-driven synthetic customer that you use to
+    #   simulate the customer side of the test. If you specify this parameter,
+    #   it replaces your entire existing configuration. If you omit it, Amazon
+    #   Connect keeps your existing configuration. If you set `Enabled` to
+    #   `true` and the test case status to `PUBLISHED`, you must provide a
+    #   `Persona` with a `Name`, and a `Scenario` with a `Name`, `Goal`, and
+    #   `ExpectedOutcome`.
+    #
     # @option params [String] :name
     #   The name of the test case.
     #
@@ -31857,12 +32002,41 @@ module Aws::Connect
     #         source_phone_number: "PhoneNumber",
     #         destination_phone_number: "PhoneNumber",
     #         flow_id: "ContactFlowId",
+    #         transcription_language_codes: ["TranscriptionLanguageCode"],
     #       },
     #       chat_entry_point_parameters: {
     #         flow_id: "ContactFlowId",
     #       },
     #     },
     #     initialization_data: "TestCaseInitializationData",
+    #     synthetic_customer_configuration: {
+    #       enabled: false, # required
+    #       persona: {
+    #         name: "PersonaName",
+    #         communication_style: "STANDARD", # accepts STANDARD, VERBOSE, CONCISE, TERSE
+    #         language: "PersonaLanguage",
+    #         voice: "PersonaVoice",
+    #         voice_engine: "STANDARD", # accepts STANDARD, NEURAL, GENERATIVE
+    #         domain_knowledge: "PersonaDomainKnowledge",
+    #         emotional_state: "NEUTRAL", # accepts NEUTRAL, FRUSTRATED, ANGRY, ANXIOUS, HAPPY, CONFUSED
+    #         cooperativeness: "NEUTRAL", # accepts NEUTRAL, COOPERATIVE, UNCOOPERATIVE
+    #       },
+    #       scenario: {
+    #         name: "ScenarioName",
+    #         goal: "ScenarioGoal",
+    #         expected_outcome: "ScenarioExpectedOutcome",
+    #         initial_query: "ScenarioInitialQuery",
+    #         stop_conditions: {
+    #           max_turns: 1,
+    #         },
+    #         known_inputs: [
+    #           {
+    #             input_name: "ScenarioKnownInputName", # required
+    #             input_value: "ScenarioKnownInputValue", # required
+    #           },
+    #         ],
+    #       },
+    #     },
     #     name: "TestCaseName",
     #     description: "TestCaseDescription",
     #     status: "PUBLISHED", # accepts PUBLISHED, SAVED
@@ -32780,8 +32954,10 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Updates the visibility setting of a workspace, controlling whether it
-    # is available to all users, assigned users only, or none.
+    # Updates the visibility setting of a workspace. The setting controls
+    # whether the workspace is available to all users, only to assigned
+    # users and routing profiles, to end customers who sign in with a
+    # customer profile, or to no one.
     #
     # @option params [required, String] :instance_id
     #   The identifier of the Amazon Connect instance. You can [find the
@@ -32797,7 +32973,8 @@ module Aws::Connect
     # @option params [required, String] :visibility
     #   The visibility setting for the workspace. Valid values are: `ALL`
     #   (available to all users), `ASSIGNED` (available only to assigned users
-    #   and routing profiles), and `NONE` (not visible to any users).
+    #   and routing profiles), `PUBLIC` (available to end customers who sign
+    #   in with a customer profile), and `NONE` (not visible to any users).
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -32806,7 +32983,7 @@ module Aws::Connect
     #   resp = client.update_workspace_visibility({
     #     instance_id: "InstanceId", # required
     #     workspace_id: "WorkspaceId", # required
-    #     visibility: "ALL", # required, accepts ALL, ASSIGNED, NONE
+    #     visibility: "ALL", # required, accepts ALL, ASSIGNED, PUBLIC, NONE
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateWorkspaceVisibility AWS API Documentation
@@ -32836,7 +33013,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.301.0'
+      context[:gem_version] = '1.308.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

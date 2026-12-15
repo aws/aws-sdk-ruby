@@ -471,6 +471,27 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class CreateLayerRequest
+      attr_accessor layer_name: ::String
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
+      SENSITIVE: []
+    end
+
     class DeadLetterConfig
       attr_accessor target_arn: ::String
       SENSITIVE: []
@@ -545,6 +566,20 @@ module Aws::Lambda
     class DeleteFunctionUrlConfigRequest
       attr_accessor function_name: ::String
       attr_accessor qualifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteLayerRequest
+      attr_accessor layer_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
       SENSITIVE: []
     end
 
@@ -1169,6 +1204,25 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class GetLayerRequest
+      attr_accessor layer_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
+      SENSITIVE: []
+    end
+
     class GetLayerVersionByArnRequest
       attr_accessor arn: ::String
       SENSITIVE: []
@@ -1490,6 +1544,8 @@ module Aws::Lambda
     class LayersListItem
       attr_accessor layer_name: ::String
       attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
       attr_accessor latest_matching_version: Types::LayerVersionsListItem
       SENSITIVE: []
     end
@@ -1653,6 +1709,7 @@ module Aws::Lambda
       attr_accessor compatible_runtime: ("nodejs" | "nodejs4.3" | "nodejs6.10" | "nodejs8.10" | "nodejs10.x" | "nodejs12.x" | "nodejs14.x" | "nodejs16.x" | "nodejs18.x" | "nodejs20.x" | "nodejs22.x" | "nodejs24.x" | "java8" | "java8.al2" | "java11" | "java17" | "java21" | "java25" | "python2.7" | "python3.6" | "python3.7" | "python3.8" | "python3.9" | "python3.10" | "python3.11" | "python3.12" | "python3.13" | "python3.14" | "dotnetcore1.0" | "dotnetcore2.0" | "dotnetcore2.1" | "dotnetcore3.1" | "dotnet6" | "dotnet8" | "dotnet10" | "nodejs4.3-edge" | "go1.x" | "ruby2.5" | "ruby2.7" | "ruby3.2" | "ruby3.3" | "ruby3.4" | "ruby4.0" | "provided" | "provided.al2" | "provided.al2023" | "nodejs26.x" | "python3.15" | "java8.al2023" | "java11.al2023" | "java17.al2023" | "custom")
       attr_accessor marker: ::String
       attr_accessor max_items: ::Integer
+      attr_accessor states: ::Array[("None" | "Active" | "Deleting" | "Failed" | "Pending")]
       SENSITIVE: []
     end
 
@@ -2415,6 +2472,26 @@ module Aws::Lambda
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor invoke_mode: ("BUFFERED" | "RESPONSE_STREAM")
+      SENSITIVE: []
+    end
+
+    class UpdateLayerRequest
+      attr_accessor layer_name: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
       SENSITIVE: []
     end
 

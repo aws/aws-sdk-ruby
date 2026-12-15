@@ -91,6 +91,8 @@ module Aws::OpenSearchService
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     CancelDomainConfigChangeRequest = Shapes::StructureShape.new(name: 'CancelDomainConfigChangeRequest')
     CancelDomainConfigChangeResponse = Shapes::StructureShape.new(name: 'CancelDomainConfigChangeResponse')
+    CancelIngestionJobRequest = Shapes::StructureShape.new(name: 'CancelIngestionJobRequest')
+    CancelIngestionJobResponse = Shapes::StructureShape.new(name: 'CancelIngestionJobResponse')
     CancelServiceSoftwareUpdateRequest = Shapes::StructureShape.new(name: 'CancelServiceSoftwareUpdateRequest')
     CancelServiceSoftwareUpdateResponse = Shapes::StructureShape.new(name: 'CancelServiceSoftwareUpdateResponse')
     CancelledChangeProperty = Shapes::StructureShape.new(name: 'CancelledChangeProperty')
@@ -104,6 +106,9 @@ module Aws::OpenSearchService
     CapabilityFailures = Shapes::ListShape.new(name: 'CapabilityFailures')
     CapabilityName = Shapes::StringShape.new(name: 'CapabilityName')
     CapabilityStatus = Shapes::StringShape.new(name: 'CapabilityStatus')
+    CatalogConfiguration = Shapes::UnionShape.new(name: 'CatalogConfiguration')
+    CatalogOptions = Shapes::StructureShape.new(name: 'CatalogOptions')
+    CatalogOptionsStatus = Shapes::StructureShape.new(name: 'CatalogOptionsStatus')
     CategoryDiffResult = Shapes::StructureShape.new(name: 'CategoryDiffResult')
     ChangeProgressDetails = Shapes::StructureShape.new(name: 'ChangeProgressDetails')
     ChangeProgressStage = Shapes::StructureShape.new(name: 'ChangeProgressStage')
@@ -142,6 +147,10 @@ module Aws::OpenSearchService
     CreateDomainResponse = Shapes::StructureShape.new(name: 'CreateDomainResponse')
     CreateIndexRequest = Shapes::StructureShape.new(name: 'CreateIndexRequest')
     CreateIndexResponse = Shapes::StructureShape.new(name: 'CreateIndexResponse')
+    CreateIngestionJobRequest = Shapes::StructureShape.new(name: 'CreateIngestionJobRequest')
+    CreateIngestionJobResponse = Shapes::StructureShape.new(name: 'CreateIngestionJobResponse')
+    CreateIngestionStreamRequest = Shapes::StructureShape.new(name: 'CreateIngestionStreamRequest')
+    CreateIngestionStreamResponse = Shapes::StructureShape.new(name: 'CreateIngestionStreamResponse')
     CreateOutboundConnectionRequest = Shapes::StructureShape.new(name: 'CreateOutboundConnectionRequest')
     CreateOutboundConnectionResponse = Shapes::StructureShape.new(name: 'CreateOutboundConnectionResponse')
     CreatePackageRequest = Shapes::StructureShape.new(name: 'CreatePackageRequest')
@@ -176,6 +185,8 @@ module Aws::OpenSearchService
     DeleteInboundConnectionResponse = Shapes::StructureShape.new(name: 'DeleteInboundConnectionResponse')
     DeleteIndexRequest = Shapes::StructureShape.new(name: 'DeleteIndexRequest')
     DeleteIndexResponse = Shapes::StructureShape.new(name: 'DeleteIndexResponse')
+    DeleteIngestionStreamRequest = Shapes::StructureShape.new(name: 'DeleteIngestionStreamRequest')
+    DeleteIngestionStreamResponse = Shapes::StructureShape.new(name: 'DeleteIngestionStreamResponse')
     DeleteOutboundConnectionRequest = Shapes::StructureShape.new(name: 'DeleteOutboundConnectionRequest')
     DeleteOutboundConnectionResponse = Shapes::StructureShape.new(name: 'DeleteOutboundConnectionResponse')
     DeletePackageRequest = Shapes::StructureShape.new(name: 'DeletePackageRequest')
@@ -332,6 +343,10 @@ module Aws::OpenSearchService
     GetDomainMaintenanceStatusResponse = Shapes::StructureShape.new(name: 'GetDomainMaintenanceStatusResponse')
     GetIndexRequest = Shapes::StructureShape.new(name: 'GetIndexRequest')
     GetIndexResponse = Shapes::StructureShape.new(name: 'GetIndexResponse')
+    GetIngestionJobRequest = Shapes::StructureShape.new(name: 'GetIngestionJobRequest')
+    GetIngestionJobResponse = Shapes::StructureShape.new(name: 'GetIngestionJobResponse')
+    GetIngestionStreamRequest = Shapes::StructureShape.new(name: 'GetIngestionStreamRequest')
+    GetIngestionStreamResponse = Shapes::StructureShape.new(name: 'GetIngestionStreamResponse')
     GetMigrationRequest = Shapes::StructureShape.new(name: 'GetMigrationRequest')
     GetMigrationResponse = Shapes::StructureShape.new(name: 'GetMigrationResponse')
     GetPackageVersionHistoryRequest = Shapes::StructureShape.new(name: 'GetPackageVersionHistoryRequest')
@@ -364,6 +379,40 @@ module Aws::OpenSearchService
     IndexName = Shapes::StringShape.new(name: 'IndexName')
     IndexSchema = Shapes::DocumentShape.new(name: 'IndexSchema', document: true)
     IndexStatus = Shapes::StringShape.new(name: 'IndexStatus')
+    IngestionBucketOwnerAccountId = Shapes::StringShape.new(name: 'IngestionBucketOwnerAccountId')
+    IngestionIndexName = Shapes::StringShape.new(name: 'IngestionIndexName')
+    IngestionInitialScan = Shapes::StringShape.new(name: 'IngestionInitialScan')
+    IngestionIssue = Shapes::StructureShape.new(name: 'IngestionIssue')
+    IngestionIssueCode = Shapes::StringShape.new(name: 'IngestionIssueCode')
+    IngestionIssues = Shapes::ListShape.new(name: 'IngestionIssues')
+    IngestionJobArn = Shapes::StringShape.new(name: 'IngestionJobArn')
+    IngestionJobDetail = Shapes::StructureShape.new(name: 'IngestionJobDetail')
+    IngestionJobId = Shapes::StringShape.new(name: 'IngestionJobId')
+    IngestionJobName = Shapes::StringShape.new(name: 'IngestionJobName')
+    IngestionJobS3Source = Shapes::StructureShape.new(name: 'IngestionJobS3Source')
+    IngestionJobSource = Shapes::StructureShape.new(name: 'IngestionJobSource')
+    IngestionJobStatus = Shapes::StringShape.new(name: 'IngestionJobStatus')
+    IngestionJobSummaries = Shapes::ListShape.new(name: 'IngestionJobSummaries')
+    IngestionJobSummary = Shapes::StructureShape.new(name: 'IngestionJobSummary')
+    IngestionMaxResults = Shapes::IntegerShape.new(name: 'IngestionMaxResults')
+    IngestionRoleArn = Shapes::StringShape.new(name: 'IngestionRoleArn')
+    IngestionS3BucketNameOrArn = Shapes::StringShape.new(name: 'IngestionS3BucketNameOrArn')
+    IngestionS3KeyPrefix = Shapes::StringShape.new(name: 'IngestionS3KeyPrefix')
+    IngestionS3Statistics = Shapes::StructureShape.new(name: 'IngestionS3Statistics')
+    IngestionSqsArn = Shapes::StringShape.new(name: 'IngestionSqsArn')
+    IngestionState = Shapes::StringShape.new(name: 'IngestionState')
+    IngestionStatistics = Shapes::StructureShape.new(name: 'IngestionStatistics')
+    IngestionStreamArn = Shapes::StringShape.new(name: 'IngestionStreamArn')
+    IngestionStreamBucketConfig = Shapes::StructureShape.new(name: 'IngestionStreamBucketConfig')
+    IngestionStreamBucketConfigs = Shapes::ListShape.new(name: 'IngestionStreamBucketConfigs')
+    IngestionStreamDetail = Shapes::StructureShape.new(name: 'IngestionStreamDetail')
+    IngestionStreamId = Shapes::StringShape.new(name: 'IngestionStreamId')
+    IngestionStreamName = Shapes::StringShape.new(name: 'IngestionStreamName')
+    IngestionStreamS3Source = Shapes::StructureShape.new(name: 'IngestionStreamS3Source')
+    IngestionStreamSource = Shapes::StructureShape.new(name: 'IngestionStreamSource')
+    IngestionStreamStatus = Shapes::StringShape.new(name: 'IngestionStreamStatus')
+    IngestionStreamSummaries = Shapes::ListShape.new(name: 'IngestionStreamSummaries')
+    IngestionStreamSummary = Shapes::StructureShape.new(name: 'IngestionStreamSummary')
     InitiatedBy = Shapes::StringShape.new(name: 'InitiatedBy')
     Insight = Shapes::StructureShape.new(name: 'Insight')
     InsightEntity = Shapes::StructureShape.new(name: 'InsightEntity')
@@ -429,6 +478,10 @@ module Aws::OpenSearchService
     ListDomainNamesResponse = Shapes::StructureShape.new(name: 'ListDomainNamesResponse')
     ListDomainsForPackageRequest = Shapes::StructureShape.new(name: 'ListDomainsForPackageRequest')
     ListDomainsForPackageResponse = Shapes::StructureShape.new(name: 'ListDomainsForPackageResponse')
+    ListIngestionJobsRequest = Shapes::StructureShape.new(name: 'ListIngestionJobsRequest')
+    ListIngestionJobsResponse = Shapes::StructureShape.new(name: 'ListIngestionJobsResponse')
+    ListIngestionStreamsRequest = Shapes::StructureShape.new(name: 'ListIngestionStreamsRequest')
+    ListIngestionStreamsResponse = Shapes::StructureShape.new(name: 'ListIngestionStreamsResponse')
     ListInsightsRequest = Shapes::StructureShape.new(name: 'ListInsightsRequest')
     ListInsightsResponse = Shapes::StructureShape.new(name: 'ListInsightsResponse')
     ListInstanceTypeDetailsRequest = Shapes::StructureShape.new(name: 'ListInstanceTypeDetailsRequest')
@@ -582,6 +635,7 @@ module Aws::OpenSearchService
     S3BucketName = Shapes::StringShape.new(name: 'S3BucketName')
     S3GlueDataCatalog = Shapes::StructureShape.new(name: 'S3GlueDataCatalog')
     S3Key = Shapes::StringShape.new(name: 'S3Key')
+    S3TablesEncryptionConfiguration = Shapes::StructureShape.new(name: 'S3TablesEncryptionConfiguration')
     S3VectorsEngine = Shapes::StructureShape.new(name: 'S3VectorsEngine')
     SAMLEntityId = Shapes::StringShape.new(name: 'SAMLEntityId')
     SAMLIdp = Shapes::StructureShape.new(name: 'SAMLIdp')
@@ -600,6 +654,7 @@ module Aws::OpenSearchService
     ScheduledBy = Shapes::StringShape.new(name: 'ScheduledBy')
     SecurityLakeDirectQueryDataSource = Shapes::StructureShape.new(name: 'SecurityLakeDirectQueryDataSource')
     ServerlessVectorAcceleration = Shapes::StructureShape.new(name: 'ServerlessVectorAcceleration')
+    ServiceManagedS3TablesCatalog = Shapes::StructureShape.new(name: 'ServiceManagedS3TablesCatalog')
     ServiceOptions = Shapes::StructureShape.new(name: 'ServiceOptions')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     ServiceSoftwareOptions = Shapes::StructureShape.new(name: 'ServiceSoftwareOptions')
@@ -962,6 +1017,16 @@ module Aws::OpenSearchService
     CancelDomainConfigChangeResponse.add_member(:dry_run, Shapes::ShapeRef.new(shape: DryRun, location_name: "DryRun"))
     CancelDomainConfigChangeResponse.struct_class = Types::CancelDomainConfigChangeResponse
 
+    CancelIngestionJobRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    CancelIngestionJobRequest.add_member(:ingestion_job_id, Shapes::ShapeRef.new(shape: IngestionJobId, required: true, location: "uri", location_name: "IngestionJobId"))
+    CancelIngestionJobRequest.struct_class = Types::CancelIngestionJobRequest
+
+    CancelIngestionJobResponse.add_member(:ingestion_job_id, Shapes::ShapeRef.new(shape: IngestionJobId, location_name: "IngestionJobId"))
+    CancelIngestionJobResponse.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, location_name: "DomainName"))
+    CancelIngestionJobResponse.add_member(:ingestion_job_name, Shapes::ShapeRef.new(shape: IngestionJobName, location_name: "IngestionJobName"))
+    CancelIngestionJobResponse.add_member(:status, Shapes::ShapeRef.new(shape: IngestionJobStatus, location_name: "Status"))
+    CancelIngestionJobResponse.struct_class = Types::CancelIngestionJobResponse
+
     CancelServiceSoftwareUpdateRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location_name: "DomainName"))
     CancelServiceSoftwareUpdateRequest.struct_class = Types::CancelServiceSoftwareUpdateRequest
 
@@ -998,6 +1063,20 @@ module Aws::OpenSearchService
     CapabilityFailure.struct_class = Types::CapabilityFailure
 
     CapabilityFailures.member = Shapes::ShapeRef.new(shape: CapabilityFailure)
+
+    CatalogConfiguration.add_member(:service_managed_s3_tables, Shapes::ShapeRef.new(shape: ServiceManagedS3TablesCatalog, location_name: "ServiceManagedS3Tables"))
+    CatalogConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    CatalogConfiguration.add_member_subclass(:service_managed_s3_tables, Types::CatalogConfiguration::ServiceManagedS3Tables)
+    CatalogConfiguration.add_member_subclass(:unknown, Types::CatalogConfiguration::Unknown)
+    CatalogConfiguration.struct_class = Types::CatalogConfiguration
+
+    CatalogOptions.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "Enabled"))
+    CatalogOptions.add_member(:catalog, Shapes::ShapeRef.new(shape: CatalogConfiguration, location_name: "Catalog"))
+    CatalogOptions.struct_class = Types::CatalogOptions
+
+    CatalogOptionsStatus.add_member(:options, Shapes::ShapeRef.new(shape: CatalogOptions, location_name: "Options"))
+    CatalogOptionsStatus.add_member(:status, Shapes::ShapeRef.new(shape: OptionStatus, location_name: "Status"))
+    CatalogOptionsStatus.struct_class = Types::CatalogOptionsStatus
 
     CategoryDiffResult.add_member(:status, Shapes::ShapeRef.new(shape: DiffStatus, location_name: "Status"))
     CategoryDiffResult.add_member(:in_sync, Shapes::ShapeRef.new(shape: DiffCount, location_name: "InSync"))
@@ -1144,6 +1223,7 @@ module Aws::OpenSearchService
     CreateDomainRequest.add_member(:node_to_node_encryption_options, Shapes::ShapeRef.new(shape: NodeToNodeEncryptionOptions, location_name: "NodeToNodeEncryptionOptions"))
     CreateDomainRequest.add_member(:advanced_options, Shapes::ShapeRef.new(shape: AdvancedOptions, location_name: "AdvancedOptions"))
     CreateDomainRequest.add_member(:log_publishing_options, Shapes::ShapeRef.new(shape: LogPublishingOptions, location_name: "LogPublishingOptions"))
+    CreateDomainRequest.add_member(:catalog_options, Shapes::ShapeRef.new(shape: CatalogOptions, location_name: "CatalogOptions"))
     CreateDomainRequest.add_member(:domain_endpoint_options, Shapes::ShapeRef.new(shape: DomainEndpointOptions, location_name: "DomainEndpointOptions"))
     CreateDomainRequest.add_member(:advanced_security_options, Shapes::ShapeRef.new(shape: AdvancedSecurityOptionsInput, location_name: "AdvancedSecurityOptions"))
     CreateDomainRequest.add_member(:identity_center_options, Shapes::ShapeRef.new(shape: IdentityCenterOptionsInput, location_name: "IdentityCenterOptions"))
@@ -1168,6 +1248,29 @@ module Aws::OpenSearchService
 
     CreateIndexResponse.add_member(:status, Shapes::ShapeRef.new(shape: IndexStatus, required: true, location_name: "Status"))
     CreateIndexResponse.struct_class = Types::CreateIndexResponse
+
+    CreateIngestionJobRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    CreateIngestionJobRequest.add_member(:ingestion_job_name, Shapes::ShapeRef.new(shape: IngestionJobName, required: true, location_name: "IngestionJobName"))
+    CreateIngestionJobRequest.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, required: true, location_name: "IndexName"))
+    CreateIngestionJobRequest.add_member(:failure_index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "FailureIndexName"))
+    CreateIngestionJobRequest.add_member(:source, Shapes::ShapeRef.new(shape: IngestionJobSource, required: true, location_name: "Source"))
+    CreateIngestionJobRequest.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    CreateIngestionJobRequest.struct_class = Types::CreateIngestionJobRequest
+
+    CreateIngestionJobResponse.add_member(:ingestion_job_detail, Shapes::ShapeRef.new(shape: IngestionJobDetail, location_name: "IngestionJobDetail"))
+    CreateIngestionJobResponse.struct_class = Types::CreateIngestionJobResponse
+
+    CreateIngestionStreamRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    CreateIngestionStreamRequest.add_member(:ingestion_stream_name, Shapes::ShapeRef.new(shape: IngestionStreamName, required: true, location_name: "IngestionStreamName"))
+    CreateIngestionStreamRequest.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, required: true, location_name: "IndexName"))
+    CreateIngestionStreamRequest.add_member(:failure_index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "FailureIndexName"))
+    CreateIngestionStreamRequest.add_member(:source, Shapes::ShapeRef.new(shape: IngestionStreamSource, required: true, location_name: "Source"))
+    CreateIngestionStreamRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: IngestionRoleArn, required: true, location_name: "RoleArn"))
+    CreateIngestionStreamRequest.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    CreateIngestionStreamRequest.struct_class = Types::CreateIngestionStreamRequest
+
+    CreateIngestionStreamResponse.add_member(:ingestion_stream_detail, Shapes::ShapeRef.new(shape: IngestionStreamDetail, location_name: "IngestionStreamDetail"))
+    CreateIngestionStreamResponse.struct_class = Types::CreateIngestionStreamResponse
 
     CreateOutboundConnectionRequest.add_member(:local_domain_info, Shapes::ShapeRef.new(shape: DomainInformationContainer, required: true, location_name: "LocalDomainInfo"))
     CreateOutboundConnectionRequest.add_member(:remote_domain_info, Shapes::ShapeRef.new(shape: DomainInformationContainer, required: true, location_name: "RemoteDomainInfo"))
@@ -1277,6 +1380,16 @@ module Aws::OpenSearchService
 
     DeleteIndexResponse.add_member(:status, Shapes::ShapeRef.new(shape: IndexStatus, required: true, location_name: "Status"))
     DeleteIndexResponse.struct_class = Types::DeleteIndexResponse
+
+    DeleteIngestionStreamRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    DeleteIngestionStreamRequest.add_member(:ingestion_stream_id, Shapes::ShapeRef.new(shape: IngestionStreamId, required: true, location: "uri", location_name: "IngestionStreamId"))
+    DeleteIngestionStreamRequest.struct_class = Types::DeleteIngestionStreamRequest
+
+    DeleteIngestionStreamResponse.add_member(:ingestion_stream_id, Shapes::ShapeRef.new(shape: IngestionStreamId, location_name: "IngestionStreamId"))
+    DeleteIngestionStreamResponse.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, location_name: "DomainName"))
+    DeleteIngestionStreamResponse.add_member(:ingestion_stream_name, Shapes::ShapeRef.new(shape: IngestionStreamName, location_name: "IngestionStreamName"))
+    DeleteIngestionStreamResponse.add_member(:status, Shapes::ShapeRef.new(shape: IngestionStreamStatus, location_name: "Status"))
+    DeleteIngestionStreamResponse.struct_class = Types::DeleteIngestionStreamResponse
 
     DeleteOutboundConnectionRequest.add_member(:connection_id, Shapes::ShapeRef.new(shape: ConnectionId, required: true, location: "uri", location_name: "ConnectionId"))
     DeleteOutboundConnectionRequest.struct_class = Types::DeleteOutboundConnectionRequest
@@ -1559,6 +1672,7 @@ module Aws::OpenSearchService
     DomainConfig.add_member(:node_to_node_encryption_options, Shapes::ShapeRef.new(shape: NodeToNodeEncryptionOptionsStatus, location_name: "NodeToNodeEncryptionOptions"))
     DomainConfig.add_member(:advanced_options, Shapes::ShapeRef.new(shape: AdvancedOptionsStatus, location_name: "AdvancedOptions"))
     DomainConfig.add_member(:log_publishing_options, Shapes::ShapeRef.new(shape: LogPublishingOptionsStatus, location_name: "LogPublishingOptions"))
+    DomainConfig.add_member(:catalog_options, Shapes::ShapeRef.new(shape: CatalogOptionsStatus, location_name: "CatalogOptions"))
     DomainConfig.add_member(:domain_endpoint_options, Shapes::ShapeRef.new(shape: DomainEndpointOptionsStatus, location_name: "DomainEndpointOptions"))
     DomainConfig.add_member(:advanced_security_options, Shapes::ShapeRef.new(shape: AdvancedSecurityOptionsStatus, location_name: "AdvancedSecurityOptions"))
     DomainConfig.add_member(:identity_center_options, Shapes::ShapeRef.new(shape: IdentityCenterOptionsStatus, location_name: "IdentityCenterOptions"))
@@ -1658,6 +1772,7 @@ module Aws::OpenSearchService
     DomainStatus.add_member(:node_to_node_encryption_options, Shapes::ShapeRef.new(shape: NodeToNodeEncryptionOptions, location_name: "NodeToNodeEncryptionOptions"))
     DomainStatus.add_member(:advanced_options, Shapes::ShapeRef.new(shape: AdvancedOptions, location_name: "AdvancedOptions"))
     DomainStatus.add_member(:log_publishing_options, Shapes::ShapeRef.new(shape: LogPublishingOptions, location_name: "LogPublishingOptions"))
+    DomainStatus.add_member(:catalog_options, Shapes::ShapeRef.new(shape: CatalogOptions, location_name: "CatalogOptions"))
     DomainStatus.add_member(:service_software_options, Shapes::ShapeRef.new(shape: ServiceSoftwareOptions, location_name: "ServiceSoftwareOptions"))
     DomainStatus.add_member(:domain_endpoint_options, Shapes::ShapeRef.new(shape: DomainEndpointOptions, location_name: "DomainEndpointOptions"))
     DomainStatus.add_member(:advanced_security_options, Shapes::ShapeRef.new(shape: AdvancedSecurityOptions, location_name: "AdvancedSecurityOptions"))
@@ -1829,6 +1944,20 @@ module Aws::OpenSearchService
     GetIndexResponse.add_member(:index_schema, Shapes::ShapeRef.new(shape: IndexSchema, required: true, location_name: "IndexSchema"))
     GetIndexResponse.struct_class = Types::GetIndexResponse
 
+    GetIngestionJobRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    GetIngestionJobRequest.add_member(:ingestion_job_id, Shapes::ShapeRef.new(shape: IngestionJobId, required: true, location: "uri", location_name: "IngestionJobId"))
+    GetIngestionJobRequest.struct_class = Types::GetIngestionJobRequest
+
+    GetIngestionJobResponse.add_member(:ingestion_job_detail, Shapes::ShapeRef.new(shape: IngestionJobDetail, location_name: "IngestionJobDetail"))
+    GetIngestionJobResponse.struct_class = Types::GetIngestionJobResponse
+
+    GetIngestionStreamRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    GetIngestionStreamRequest.add_member(:ingestion_stream_id, Shapes::ShapeRef.new(shape: IngestionStreamId, required: true, location: "uri", location_name: "IngestionStreamId"))
+    GetIngestionStreamRequest.struct_class = Types::GetIngestionStreamRequest
+
+    GetIngestionStreamResponse.add_member(:ingestion_stream_detail, Shapes::ShapeRef.new(shape: IngestionStreamDetail, location_name: "IngestionStreamDetail"))
+    GetIngestionStreamResponse.struct_class = Types::GetIngestionStreamResponse
+
     GetMigrationRequest.add_member(:migration_id, Shapes::ShapeRef.new(shape: String, required: true, location: "uri", location_name: "migrationId"))
     GetMigrationRequest.struct_class = Types::GetMigrationRequest
 
@@ -1927,6 +2056,99 @@ module Aws::OpenSearchService
     InboundConnectionStatus.struct_class = Types::InboundConnectionStatus
 
     InboundConnections.member = Shapes::ShapeRef.new(shape: InboundConnection)
+
+    IngestionIssue.add_member(:code, Shapes::ShapeRef.new(shape: IngestionIssueCode, location_name: "Code"))
+    IngestionIssue.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
+    IngestionIssue.struct_class = Types::IngestionIssue
+
+    IngestionIssues.member = Shapes::ShapeRef.new(shape: IngestionIssue)
+
+    IngestionJobDetail.add_member(:ingestion_job_id, Shapes::ShapeRef.new(shape: IngestionJobId, location_name: "IngestionJobId"))
+    IngestionJobDetail.add_member(:arn, Shapes::ShapeRef.new(shape: IngestionJobArn, location_name: "Arn"))
+    IngestionJobDetail.add_member(:domain_arn, Shapes::ShapeRef.new(shape: DomainArn, location_name: "DomainArn"))
+    IngestionJobDetail.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, location_name: "DomainName"))
+    IngestionJobDetail.add_member(:ingestion_job_name, Shapes::ShapeRef.new(shape: IngestionJobName, location_name: "IngestionJobName"))
+    IngestionJobDetail.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "IndexName"))
+    IngestionJobDetail.add_member(:failure_index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "FailureIndexName"))
+    IngestionJobDetail.add_member(:source, Shapes::ShapeRef.new(shape: IngestionJobSource, location_name: "Source"))
+    IngestionJobDetail.add_member(:status, Shapes::ShapeRef.new(shape: IngestionJobStatus, location_name: "Status"))
+    IngestionJobDetail.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
+    IngestionJobDetail.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    IngestionJobDetail.add_member(:state, Shapes::ShapeRef.new(shape: IngestionState, location_name: "State"))
+    IngestionJobDetail.add_member(:statistics, Shapes::ShapeRef.new(shape: IngestionStatistics, location_name: "Statistics"))
+    IngestionJobDetail.add_member(:failure_reasons, Shapes::ShapeRef.new(shape: IngestionIssues, location_name: "FailureReasons"))
+    IngestionJobDetail.add_member(:active_alerts, Shapes::ShapeRef.new(shape: IngestionIssues, location_name: "ActiveAlerts"))
+    IngestionJobDetail.struct_class = Types::IngestionJobDetail
+
+    IngestionJobS3Source.add_member(:bucket, Shapes::ShapeRef.new(shape: IngestionS3BucketNameOrArn, required: true, location_name: "Bucket"))
+    IngestionJobS3Source.add_member(:bucket_owner_account_id, Shapes::ShapeRef.new(shape: IngestionBucketOwnerAccountId, location_name: "BucketOwnerAccountId"))
+    IngestionJobS3Source.add_member(:key_prefix, Shapes::ShapeRef.new(shape: IngestionS3KeyPrefix, location_name: "KeyPrefix"))
+    IngestionJobS3Source.struct_class = Types::IngestionJobS3Source
+
+    IngestionJobSource.add_member(:s3, Shapes::ShapeRef.new(shape: IngestionJobS3Source, required: true, location_name: "S3"))
+    IngestionJobSource.struct_class = Types::IngestionJobSource
+
+    IngestionJobSummaries.member = Shapes::ShapeRef.new(shape: IngestionJobSummary)
+
+    IngestionJobSummary.add_member(:ingestion_job_id, Shapes::ShapeRef.new(shape: IngestionJobId, location_name: "IngestionJobId"))
+    IngestionJobSummary.add_member(:arn, Shapes::ShapeRef.new(shape: IngestionJobArn, location_name: "Arn"))
+    IngestionJobSummary.add_member(:ingestion_job_name, Shapes::ShapeRef.new(shape: IngestionJobName, location_name: "IngestionJobName"))
+    IngestionJobSummary.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "IndexName"))
+    IngestionJobSummary.add_member(:status, Shapes::ShapeRef.new(shape: IngestionJobStatus, location_name: "Status"))
+    IngestionJobSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
+    IngestionJobSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    IngestionJobSummary.struct_class = Types::IngestionJobSummary
+
+    IngestionS3Statistics.add_member(:objects_discovered, Shapes::ShapeRef.new(shape: Long, location_name: "ObjectsDiscovered"))
+    IngestionS3Statistics.add_member(:objects_ingested, Shapes::ShapeRef.new(shape: Long, location_name: "ObjectsIngested"))
+    IngestionS3Statistics.add_member(:objects_failed, Shapes::ShapeRef.new(shape: Long, location_name: "ObjectsFailed"))
+    IngestionS3Statistics.struct_class = Types::IngestionS3Statistics
+
+    IngestionStatistics.add_member(:s3, Shapes::ShapeRef.new(shape: IngestionS3Statistics, location_name: "S3"))
+    IngestionStatistics.struct_class = Types::IngestionStatistics
+
+    IngestionStreamBucketConfig.add_member(:bucket, Shapes::ShapeRef.new(shape: IngestionS3BucketNameOrArn, required: true, location_name: "Bucket"))
+    IngestionStreamBucketConfig.add_member(:bucket_owner_account_id, Shapes::ShapeRef.new(shape: IngestionBucketOwnerAccountId, location_name: "BucketOwnerAccountId"))
+    IngestionStreamBucketConfig.add_member(:initial_scan, Shapes::ShapeRef.new(shape: IngestionInitialScan, location_name: "InitialScan"))
+    IngestionStreamBucketConfig.struct_class = Types::IngestionStreamBucketConfig
+
+    IngestionStreamBucketConfigs.member = Shapes::ShapeRef.new(shape: IngestionStreamBucketConfig)
+
+    IngestionStreamDetail.add_member(:ingestion_stream_id, Shapes::ShapeRef.new(shape: IngestionStreamId, location_name: "IngestionStreamId"))
+    IngestionStreamDetail.add_member(:arn, Shapes::ShapeRef.new(shape: IngestionStreamArn, location_name: "Arn"))
+    IngestionStreamDetail.add_member(:domain_arn, Shapes::ShapeRef.new(shape: DomainArn, location_name: "DomainArn"))
+    IngestionStreamDetail.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, location_name: "DomainName"))
+    IngestionStreamDetail.add_member(:ingestion_stream_name, Shapes::ShapeRef.new(shape: IngestionStreamName, location_name: "IngestionStreamName"))
+    IngestionStreamDetail.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "IndexName"))
+    IngestionStreamDetail.add_member(:failure_index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "FailureIndexName"))
+    IngestionStreamDetail.add_member(:source, Shapes::ShapeRef.new(shape: IngestionStreamSource, location_name: "Source"))
+    IngestionStreamDetail.add_member(:role_arn, Shapes::ShapeRef.new(shape: IngestionRoleArn, location_name: "RoleArn"))
+    IngestionStreamDetail.add_member(:status, Shapes::ShapeRef.new(shape: IngestionStreamStatus, location_name: "Status"))
+    IngestionStreamDetail.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
+    IngestionStreamDetail.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    IngestionStreamDetail.add_member(:state, Shapes::ShapeRef.new(shape: IngestionState, location_name: "State"))
+    IngestionStreamDetail.add_member(:statistics, Shapes::ShapeRef.new(shape: IngestionStatistics, location_name: "Statistics"))
+    IngestionStreamDetail.add_member(:failure_reasons, Shapes::ShapeRef.new(shape: IngestionIssues, location_name: "FailureReasons"))
+    IngestionStreamDetail.add_member(:active_alerts, Shapes::ShapeRef.new(shape: IngestionIssues, location_name: "ActiveAlerts"))
+    IngestionStreamDetail.struct_class = Types::IngestionStreamDetail
+
+    IngestionStreamS3Source.add_member(:sqs_arn, Shapes::ShapeRef.new(shape: IngestionSqsArn, required: true, location_name: "SqsArn"))
+    IngestionStreamS3Source.add_member(:buckets, Shapes::ShapeRef.new(shape: IngestionStreamBucketConfigs, location_name: "Buckets"))
+    IngestionStreamS3Source.struct_class = Types::IngestionStreamS3Source
+
+    IngestionStreamSource.add_member(:s3, Shapes::ShapeRef.new(shape: IngestionStreamS3Source, required: true, location_name: "S3"))
+    IngestionStreamSource.struct_class = Types::IngestionStreamSource
+
+    IngestionStreamSummaries.member = Shapes::ShapeRef.new(shape: IngestionStreamSummary)
+
+    IngestionStreamSummary.add_member(:ingestion_stream_id, Shapes::ShapeRef.new(shape: IngestionStreamId, location_name: "IngestionStreamId"))
+    IngestionStreamSummary.add_member(:arn, Shapes::ShapeRef.new(shape: IngestionStreamArn, location_name: "Arn"))
+    IngestionStreamSummary.add_member(:ingestion_stream_name, Shapes::ShapeRef.new(shape: IngestionStreamName, location_name: "IngestionStreamName"))
+    IngestionStreamSummary.add_member(:index_name, Shapes::ShapeRef.new(shape: IngestionIndexName, location_name: "IndexName"))
+    IngestionStreamSummary.add_member(:status, Shapes::ShapeRef.new(shape: IngestionStreamStatus, location_name: "Status"))
+    IngestionStreamSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
+    IngestionStreamSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    IngestionStreamSummary.struct_class = Types::IngestionStreamSummary
 
     Insight.add_member(:insight_id, Shapes::ShapeRef.new(shape: GUID, location_name: "InsightId"))
     Insight.add_member(:display_name, Shapes::ShapeRef.new(shape: String, location_name: "DisplayName"))
@@ -2083,6 +2305,24 @@ module Aws::OpenSearchService
     ListDomainsForPackageResponse.add_member(:domain_package_details_list, Shapes::ShapeRef.new(shape: DomainPackageDetailsList, location_name: "DomainPackageDetailsList"))
     ListDomainsForPackageResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
     ListDomainsForPackageResponse.struct_class = Types::ListDomainsForPackageResponse
+
+    ListIngestionJobsRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    ListIngestionJobsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: IngestionMaxResults, location: "querystring", location_name: "maxResults"))
+    ListIngestionJobsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListIngestionJobsRequest.struct_class = Types::ListIngestionJobsRequest
+
+    ListIngestionJobsResponse.add_member(:ingestion_job_summaries, Shapes::ShapeRef.new(shape: IngestionJobSummaries, location_name: "IngestionJobSummaries"))
+    ListIngestionJobsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListIngestionJobsResponse.struct_class = Types::ListIngestionJobsResponse
+
+    ListIngestionStreamsRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location: "uri", location_name: "DomainName"))
+    ListIngestionStreamsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: IngestionMaxResults, location: "querystring", location_name: "maxResults"))
+    ListIngestionStreamsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListIngestionStreamsRequest.struct_class = Types::ListIngestionStreamsRequest
+
+    ListIngestionStreamsResponse.add_member(:ingestion_stream_summaries, Shapes::ShapeRef.new(shape: IngestionStreamSummaries, location_name: "IngestionStreamSummaries"))
+    ListIngestionStreamsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListIngestionStreamsResponse.struct_class = Types::ListIngestionStreamsResponse
 
     ListInsightsRequest.add_member(:entity, Shapes::ShapeRef.new(shape: InsightEntity, required: true, location_name: "Entity"))
     ListInsightsRequest.add_member(:time_range, Shapes::ShapeRef.new(shape: InsightTimeRange, location_name: "TimeRange"))
@@ -2485,6 +2725,10 @@ module Aws::OpenSearchService
     S3GlueDataCatalog.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "RoleArn"))
     S3GlueDataCatalog.struct_class = Types::S3GlueDataCatalog
 
+    S3TablesEncryptionConfiguration.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "Enabled"))
+    S3TablesEncryptionConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyArn"))
+    S3TablesEncryptionConfiguration.struct_class = Types::S3TablesEncryptionConfiguration
+
     S3VectorsEngine.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "Enabled"))
     S3VectorsEngine.struct_class = Types::S3VectorsEngine
 
@@ -2538,6 +2782,9 @@ module Aws::OpenSearchService
 
     ServerlessVectorAcceleration.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "Enabled"))
     ServerlessVectorAcceleration.struct_class = Types::ServerlessVectorAcceleration
+
+    ServiceManagedS3TablesCatalog.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: S3TablesEncryptionConfiguration, location_name: "EncryptionConfiguration"))
+    ServiceManagedS3TablesCatalog.struct_class = Types::ServiceManagedS3TablesCatalog
 
     ServiceOptions.add_member(:supported_regions, Shapes::ShapeRef.new(shape: RegionsList, location_name: "SupportedRegions"))
     ServiceOptions.struct_class = Types::ServiceOptions
@@ -2702,6 +2949,7 @@ module Aws::OpenSearchService
     UpdateDomainConfigRequest.add_member(:access_policies, Shapes::ShapeRef.new(shape: PolicyDocument, location_name: "AccessPolicies"))
     UpdateDomainConfigRequest.add_member(:ip_address_type, Shapes::ShapeRef.new(shape: IPAddressType, location_name: "IPAddressType"))
     UpdateDomainConfigRequest.add_member(:log_publishing_options, Shapes::ShapeRef.new(shape: LogPublishingOptions, location_name: "LogPublishingOptions"))
+    UpdateDomainConfigRequest.add_member(:catalog_options, Shapes::ShapeRef.new(shape: CatalogOptions, location_name: "CatalogOptions"))
     UpdateDomainConfigRequest.add_member(:encryption_at_rest_options, Shapes::ShapeRef.new(shape: EncryptionAtRestOptions, location_name: "EncryptionAtRestOptions"))
     UpdateDomainConfigRequest.add_member(:domain_endpoint_options, Shapes::ShapeRef.new(shape: DomainEndpointOptions, location_name: "DomainEndpointOptions"))
     UpdateDomainConfigRequest.add_member(:node_to_node_encryption_options, Shapes::ShapeRef.new(shape: NodeToNodeEncryptionOptions, location_name: "NodeToNodeEncryptionOptions"))
@@ -3030,6 +3278,21 @@ module Aws::OpenSearchService
         o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
       end)
 
+      api.add_operation(:cancel_ingestion_job, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CancelIngestionJob"
+        o.http_method = "POST"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel"
+        o.input = Shapes::ShapeRef.new(shape: CancelIngestionJobRequest)
+        o.output = Shapes::ShapeRef.new(shape: CancelIngestionJobResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:cancel_service_software_update, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CancelServiceSoftwareUpdate"
         o.http_method = "POST"
@@ -3097,6 +3360,42 @@ module Aws::OpenSearchService
         o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
         o.errors << Shapes::ShapeRef.new(shape: DependencyFailureException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:create_ingestion_job, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateIngestionJob"
+        o.http_method = "POST"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob"
+        o.input = Shapes::ShapeRef.new(shape: CreateIngestionJobRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateIngestionJobResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: DependencyFailureException)
+      end)
+
+      api.add_operation(:create_ingestion_stream, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateIngestionStream"
+        o.http_method = "POST"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream"
+        o.input = Shapes::ShapeRef.new(shape: CreateIngestionStreamRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateIngestionStreamResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: DependencyFailureException)
       end)
 
       api.add_operation(:create_outbound_connection, Seahorse::Model::Operation.new.tap do |o|
@@ -3216,6 +3515,21 @@ module Aws::OpenSearchService
         o.errors << Shapes::ShapeRef.new(shape: InternalException)
         o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
         o.errors << Shapes::ShapeRef.new(shape: DependencyFailureException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:delete_ingestion_stream, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteIngestionStream"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteIngestionStreamRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteIngestionStreamResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
@@ -3687,6 +4001,34 @@ module Aws::OpenSearchService
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
+      api.add_operation(:get_ingestion_job, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetIngestionJob"
+        o.http_method = "GET"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}"
+        o.input = Shapes::ShapeRef.new(shape: GetIngestionJobRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetIngestionJobResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:get_ingestion_stream, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetIngestionStream"
+        o.http_method = "GET"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"
+        o.input = Shapes::ShapeRef.new(shape: GetIngestionStreamRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetIngestionStreamResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:get_migration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetMigration"
         o.http_method = "GET"
@@ -3865,6 +4207,46 @@ module Aws::OpenSearchService
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_ingestion_jobs, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListIngestionJobs"
+        o.http_method = "GET"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs"
+        o.input = Shapes::ShapeRef.new(shape: ListIngestionJobsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListIngestionJobsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_ingestion_streams, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListIngestionStreams"
+        o.http_method = "GET"
+        o.http_request_uri = "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams"
+        o.input = Shapes::ShapeRef.new(shape: ListIngestionStreamsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListIngestionStreamsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalException)
+        o.errors << Shapes::ShapeRef.new(shape: DisabledOperationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {

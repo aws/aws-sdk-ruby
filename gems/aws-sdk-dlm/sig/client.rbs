@@ -91,6 +91,7 @@ module Aws
                                      ?policy_details: Params::policy_details,
                                      ?tags: Hash[::String, ::String],
                                      ?default_policy: ("VOLUME" | "INSTANCE"),
+                                     ?policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY"),
                                      ?create_interval: ::Integer,
                                      ?retain_interval: ::Integer,
                                      ?copy_tags: bool,
@@ -100,6 +101,7 @@ module Aws
                                          target_region: ::String?
                                        }
                                      ],
+                                     ?cross_region_copy_configuration: Params::cross_region_copy_configuration,
                                      ?exclusions: Params::exclusions
                                    ) -> _CreateLifecyclePolicyResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLifecyclePolicyResponseSuccess
@@ -124,7 +126,8 @@ module Aws
                                     ?resource_types: Array[("VOLUME" | "INSTANCE")],
                                     ?target_tags: Array[::String],
                                     ?tags_to_add: Array[::String],
-                                    ?default_policy_type: ("VOLUME" | "INSTANCE" | "ALL")
+                                    ?default_policy_type: ("VOLUME" | "INSTANCE" | "ALL"),
+                                    ?policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY")
                                   ) -> _GetLifecyclePoliciesResponseSuccess
                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLifecyclePoliciesResponseSuccess
 
@@ -187,6 +190,7 @@ module Aws
                                          target_region: ::String?
                                        }
                                      ],
+                                     ?cross_region_copy_configuration: Params::cross_region_copy_configuration,
                                      ?exclusions: Params::exclusions
                                    ) -> _UpdateLifecyclePolicyResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLifecyclePolicyResponseSuccess

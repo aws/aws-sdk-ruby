@@ -223,6 +223,11 @@ module Aws::DataZone
     #   The metadata form in the subscription request.
     #   @return [Array<Types::FormOutput>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/AcceptSubscriptionRequestOutput AWS API Documentation
     #
     class AcceptSubscriptionRequestOutput < Struct.new(
@@ -239,7 +244,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms)
+      :metadata_forms,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end
@@ -1108,6 +1114,50 @@ module Aws::DataZone
       include Aws::Structure
     end
 
+    # The details of an asset ownership transfer.
+    #
+    # @!attribute [rw] status
+    #   The status of the ownership transfer. Valid values:
+    #
+    #   * `IN_PROGRESS` — The transfer is in progress. Requests that change
+    #     the asset or its listing fail until the transfer completes.
+    #
+    #   * `SUCCEEDED` — The transfer completed. The target project owns the
+    #     asset, its listing, and the subscriptions to the asset.
+    #
+    #   * `FAILED` — The transfer didn't complete, and the service rolled
+    #     back its changes. The source project owns the asset.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_project_id
+    #   The ID of the project that owned the asset when the transfer
+    #   started.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_project_id
+    #   The ID of the project that the asset is transferred to.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The timestamp of when the transfer started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp of when the status of the transfer was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/AssetOwnershipTransfer AWS API Documentation
+    #
+    class AssetOwnershipTransfer < Struct.new(
+      :status,
+      :source_project_id,
+      :target_project_id,
+      :started_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The asset permissions.
     #
     # @!attribute [rw] asset_id
@@ -1896,6 +1946,11 @@ module Aws::DataZone
     #   the subscription is cancelled.
     #   @return [Boolean]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which grants for this subscription are
+    #   fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CancelSubscriptionOutput AWS API Documentation
     #
     class CancelSubscriptionOutput < Struct.new(
@@ -1909,7 +1964,8 @@ module Aws::DataZone
       :subscribed_principal,
       :subscribed_listing,
       :subscription_request_id,
-      :retain_permissions)
+      :retain_permissions,
+      :default_subscribed_location)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5807,6 +5863,17 @@ module Aws::DataZone
     #   not need to pass this option.
     #   @return [String]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal to which the subscription grant is given.
+    #   @return [Types::SubscribedPrincipalInput]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled. If you
+    #   don't specify a location, the grant is fulfilled in place, in the
+    #   same account and Region as the published resource. If you specify a
+    #   location, you must provide both the account ID and the Region.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CreateSubscriptionGrantInput AWS API Documentation
     #
     class CreateSubscriptionGrantInput < Struct.new(
@@ -5815,7 +5882,9 @@ module Aws::DataZone
       :subscription_target_identifier,
       :granted_entity,
       :asset_target_names,
-      :client_token)
+      :client_token,
+      :subscribed_principal,
+      :subscribed_location)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5866,6 +5935,14 @@ module Aws::DataZone
     #   The assets for which the subscription grant is created.
     #   @return [Array<Types::SubscribedAsset>]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal that has the subscription grant.
+    #   @return [Types::SubscribedPrincipal]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @!attribute [rw] subscription_id
     #   The identifier of the subscription grant.
     #   @return [String]
@@ -5884,6 +5961,8 @@ module Aws::DataZone
       :granted_entity,
       :status,
       :assets,
+      :subscribed_principal,
+      :subscribed_location,
       :subscription_id)
       SENSITIVE = []
       include Aws::Structure
@@ -5928,6 +6007,13 @@ module Aws::DataZone
     #   The asset scopes of the subscription request.
     #   @return [Array<Types::AcceptedAssetScope>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled. If you don't specify a
+    #   location, grants are fulfilled in place, in the same account and
+    #   Region as the published resource.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CreateSubscriptionRequestInput AWS API Documentation
     #
     class CreateSubscriptionRequestInput < Struct.new(
@@ -5938,7 +6024,8 @@ module Aws::DataZone
       :client_token,
       :metadata_forms,
       :asset_permissions,
-      :asset_scopes)
+      :asset_scopes,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :metadata_forms]
       include Aws::Structure
     end
@@ -6001,6 +6088,11 @@ module Aws::DataZone
     #   The metadata form included in the subscription request.
     #   @return [Array<Types::FormOutput>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CreateSubscriptionRequestOutput AWS API Documentation
     #
     class CreateSubscriptionRequestOutput < Struct.new(
@@ -6017,7 +6109,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms)
+      :metadata_forms,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end
@@ -7775,6 +7868,14 @@ module Aws::DataZone
     #   access.
     #   @return [Array<Types::SubscribedAsset>]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal that has the subscription grant.
+    #   @return [Types::SubscribedPrincipal]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @!attribute [rw] subscription_id
     #   The identifier of the subsctiption whose subscription grant is to be
     #   deleted.
@@ -7794,6 +7895,8 @@ module Aws::DataZone
       :granted_entity,
       :status,
       :assets,
+      :subscribed_principal,
+      :subscribed_location,
       :subscription_id)
       SENSITIVE = []
       include Aws::Structure
@@ -8664,6 +8767,10 @@ module Aws::DataZone
     #   The ID of the environment.
     #   @return [String]
     #
+    # @!attribute [rw] environment_blueprint_id
+    #   The ID of the environment blueprint.
+    #   @return [String]
+    #
     # @!attribute [rw] environment_resolved_account
     #   Specifies the account/Region that is to be used during project
     #   creation for a particular blueprint.
@@ -8681,6 +8788,7 @@ module Aws::DataZone
     #
     class EnvironmentConfigurationUserParameter < Struct.new(
       :environment_id,
+      :environment_blueprint_id,
       :environment_resolved_account,
       :environment_configuration_name,
       :environment_parameters)
@@ -9536,6 +9644,11 @@ module Aws::DataZone
     #   for the asset.
     #   @return [Array<Types::TimeSeriesDataPointSummaryFormOutput>]
     #
+    # @!attribute [rw] ownership_transfer
+    #   The most recent ownership transfer of the asset. The response omits
+    #   this member if the asset has never had an ownership transfer.
+    #   @return [Types::AssetOwnershipTransfer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetAssetOutput AWS API Documentation
     #
     class GetAssetOutput < Struct.new(
@@ -9557,7 +9670,8 @@ module Aws::DataZone
       :listing,
       :forms_output,
       :read_only_forms_output,
-      :latest_time_series_data_point_forms_output)
+      :latest_time_series_data_point_forms_output,
+      :ownership_transfer)
       SENSITIVE = [:name, :description]
       include Aws::Structure
     end
@@ -12412,6 +12526,14 @@ module Aws::DataZone
     #   The assets for which the subscription grant is created.
     #   @return [Array<Types::SubscribedAsset>]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal that has the subscription grant.
+    #   @return [Types::SubscribedPrincipal]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @!attribute [rw] subscription_id
     #   The identifier of the subscription.
     #   @return [String]
@@ -12430,6 +12552,8 @@ module Aws::DataZone
       :granted_entity,
       :status,
       :assets,
+      :subscribed_principal,
+      :subscribed_location,
       :subscription_id)
       SENSITIVE = []
       include Aws::Structure
@@ -12499,6 +12623,11 @@ module Aws::DataZone
     #   The retain permissions of the subscription.
     #   @return [Boolean]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which grants for this subscription are
+    #   fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetSubscriptionOutput AWS API Documentation
     #
     class GetSubscriptionOutput < Struct.new(
@@ -12512,7 +12641,8 @@ module Aws::DataZone
       :subscribed_principal,
       :subscribed_listing,
       :subscription_request_id,
-      :retain_permissions)
+      :retain_permissions,
+      :default_subscribed_location)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12594,6 +12724,11 @@ module Aws::DataZone
     #   The metadata forms included in the subscription request.
     #   @return [Array<Types::FormOutput>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetSubscriptionRequestDetailsOutput AWS API Documentation
     #
     class GetSubscriptionRequestDetailsOutput < Struct.new(
@@ -12610,7 +12745,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms)
+      :metadata_forms,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end
@@ -16719,6 +16855,13 @@ module Aws::DataZone
     #   The ID of the owning group.
     #   @return [String]
     #
+    # @!attribute [rw] requester_id
+    #   The identifier of the user who submitted the originating
+    #   subscription request. Use this parameter to list subscription grants
+    #   that the caller submitted, either for themselves or on behalf of a
+    #   group.
+    #   @return [String]
+    #
     # @!attribute [rw] sort_by
     #   Specifies the way of sorting the results of this action.
     #   @return [String]
@@ -16758,6 +16901,7 @@ module Aws::DataZone
       :owning_iam_principal_arn,
       :owning_user_id,
       :owning_group_id,
+      :requester_id,
       :sort_by,
       :sort_order,
       :max_results,
@@ -16826,6 +16970,13 @@ module Aws::DataZone
     #   The ID of the owning group.
     #   @return [String]
     #
+    # @!attribute [rw] requester_id
+    #   The identifier of the user who submitted the originating
+    #   subscription request. Use this parameter to list subscription
+    #   requests that the caller submitted, either for themselves or on
+    #   behalf of a group.
+    #   @return [String]
+    #
     # @!attribute [rw] sort_by
     #   Specifies the way to sort the results of this action.
     #   @return [String]
@@ -16864,6 +17015,7 @@ module Aws::DataZone
       :approver_project_id,
       :owning_user_id,
       :owning_group_id,
+      :requester_id,
       :sort_by,
       :sort_order,
       :max_results,
@@ -17012,6 +17164,12 @@ module Aws::DataZone
     #   The identifier of the project for the subscription's approver.
     #   @return [String]
     #
+    # @!attribute [rw] requester_id
+    #   The identifier of the user who submitted the originating
+    #   subscription request. Use this parameter to list subscriptions that
+    #   the caller submitted, either for themselves or on behalf of a group.
+    #   @return [String]
+    #
     # @!attribute [rw] sort_by
     #   Specifies the way in which the results of this action are to be
     #   sorted.
@@ -17050,6 +17208,7 @@ module Aws::DataZone
       :owning_user_id,
       :owning_group_id,
       :approver_project_id,
+      :requester_id,
       :sort_by,
       :sort_order,
       :max_results,
@@ -20018,6 +20177,11 @@ module Aws::DataZone
     #   Metadata forms included in the subscription request.
     #   @return [Array<Types::FormOutput>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/RejectSubscriptionRequestOutput AWS API Documentation
     #
     class RejectSubscriptionRequestOutput < Struct.new(
@@ -20034,7 +20198,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms)
+      :metadata_forms,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end
@@ -20404,6 +20569,11 @@ module Aws::DataZone
     #   revoked.
     #   @return [Boolean]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which grants for this subscription are
+    #   fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/RevokeSubscriptionOutput AWS API Documentation
     #
     class RevokeSubscriptionOutput < Struct.new(
@@ -20417,7 +20587,8 @@ module Aws::DataZone
       :subscribed_principal,
       :subscribed_listing,
       :subscription_request_id,
-      :retain_permissions)
+      :retain_permissions,
+      :default_subscribed_location)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23071,6 +23242,30 @@ module Aws::DataZone
       class Unknown < SubscribedListingItem; end
     end
 
+    # The Amazon Web Services account and Region in which a subscription
+    # grant is fulfilled. If you don't specify a location, the grant is
+    # fulfilled in place, in the same account and Region as the published
+    # resource.
+    #
+    # @!attribute [rw] account_id
+    #   The ID of the Amazon Web Services account in which the subscription
+    #   grant is fulfilled.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region in which the subscription grant is
+    #   fulfilled.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/SubscribedLocation AWS API Documentation
+    #
+    class SubscribedLocation < Struct.new(
+      :account_id,
+      :region)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The principal that has the subscription grant for the asset.
     #
     # @note SubscribedPrincipal is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of SubscribedPrincipal corresponding to the set member.
@@ -23302,6 +23497,14 @@ module Aws::DataZone
     #   The assets included in the subscription grant.
     #   @return [Array<Types::SubscribedAsset>]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal that has the subscription grant.
+    #   @return [Types::SubscribedPrincipal]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @!attribute [rw] subscription_id
     #   The ID of the subscription.
     #   @return [String]
@@ -23320,6 +23523,8 @@ module Aws::DataZone
       :granted_entity,
       :status,
       :assets,
+      :subscribed_principal,
+      :subscribed_location,
       :subscription_id)
       SENSITIVE = []
       include Aws::Structure
@@ -23385,6 +23590,11 @@ module Aws::DataZone
     #   The summary of the metadata forms.
     #   @return [Array<Types::MetadataFormSummary>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/SubscriptionRequestSummary AWS API Documentation
     #
     class SubscriptionRequestSummary < Struct.new(
@@ -23401,7 +23611,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms_summary)
+      :metadata_forms_summary,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end
@@ -23453,6 +23664,11 @@ module Aws::DataZone
     #   The retain permissions included in the subscription.
     #   @return [Boolean]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which grants for this subscription are
+    #   fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/SubscriptionSummary AWS API Documentation
     #
     class SubscriptionSummary < Struct.new(
@@ -23466,7 +23682,8 @@ module Aws::DataZone
       :subscribed_principal,
       :subscribed_listing,
       :subscription_request_id,
-      :retain_permissions)
+      :retain_permissions,
+      :default_subscribed_location)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -24077,6 +24294,69 @@ module Aws::DataZone
       :effective_column_names,
       :effective_row_filter)
       SENSITIVE = [:name, :description]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_identifier
+    #   The ID of the Amazon DataZone domain that contains the asset.
+    #   @return [String]
+    #
+    # @!attribute [rw] identifier
+    #   The ID of the asset whose ownership is transferred.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_project_identifier
+    #   The ID of the project that the asset is transferred to. The project
+    #   must be in the same domain and must be different from the project
+    #   that currently owns the asset.
+    #
+    #   If the domain's administration project owns the asset, the target
+    #   can be any project. Otherwise, the target must be the administration
+    #   project.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier to ensure that the operation
+    #   completes no more than one time. If this token matches a previous
+    #   request while its transfer is in progress, the service returns that
+    #   transfer and doesn't start a new one. This field is automatically
+    #   populated if not provided.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateAssetOwnerInput AWS API Documentation
+    #
+    class UpdateAssetOwnerInput < Struct.new(
+      :domain_identifier,
+      :identifier,
+      :target_project_identifier,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the asset.
+    #   @return [String]
+    #
+    # @!attribute [rw] revision
+    #   The revision of the asset that was created when the transfer
+    #   started.
+    #   @return [String]
+    #
+    # @!attribute [rw] ownership_transfer
+    #   The state of the ownership transfer that the request started.
+    #   @return [Types::AssetOwnershipTransfer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateAssetOwnerOutput AWS API Documentation
+    #
+    class UpdateAssetOwnerOutput < Struct.new(
+      :id,
+      :revision,
+      :ownership_transfer)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -25653,6 +25933,11 @@ module Aws::DataZone
     #   `latest`.
     #   @return [String]
     #
+    # @!attribute [rw] project_profile_action
+    #   The action to perform on the project profile of the project. Specify
+    #   `DISASSOCIATE` to disassociate the project from its project profile.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateProjectInput AWS API Documentation
     #
     class UpdateProjectInput < Struct.new(
@@ -25665,7 +25950,8 @@ module Aws::DataZone
       :domain_unit_id,
       :environment_deployment_details,
       :user_parameters,
-      :project_profile_version)
+      :project_profile_version,
+      :project_profile_action)
       SENSITIVE = [:name, :description]
       include Aws::Structure
     end
@@ -26135,6 +26421,14 @@ module Aws::DataZone
     #   created.
     #   @return [Array<Types::SubscribedAsset>]
     #
+    # @!attribute [rw] subscribed_principal
+    #   The principal that has the subscription grant.
+    #   @return [Types::SubscribedPrincipal]
+    #
+    # @!attribute [rw] subscribed_location
+    #   The location in which the subscription grant is fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @!attribute [rw] subscription_id
     #   The identifier of the subscription.
     #   @return [String]
@@ -26153,6 +26447,8 @@ module Aws::DataZone
       :granted_entity,
       :status,
       :assets,
+      :subscribed_principal,
+      :subscribed_location,
       :subscription_id)
       SENSITIVE = []
       include Aws::Structure
@@ -26239,6 +26535,11 @@ module Aws::DataZone
     #   Metadata forms included in the subscription request.
     #   @return [Array<Types::FormOutput>]
     #
+    # @!attribute [rw] default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled.
+    #   @return [Types::SubscribedLocation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateSubscriptionRequestOutput AWS API Documentation
     #
     class UpdateSubscriptionRequestOutput < Struct.new(
@@ -26255,7 +26556,8 @@ module Aws::DataZone
       :reviewer_id,
       :decision_comment,
       :existing_subscription_id,
-      :metadata_forms)
+      :metadata_forms,
+      :default_subscribed_location)
       SENSITIVE = [:request_reason, :decision_comment]
       include Aws::Structure
     end

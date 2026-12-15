@@ -15,5 +15,18 @@
       "useDualstack" : false,
       "useAccountIdRouting" : true
     }
+  }, {
+    "id" : "ListSupplyChainPoliciesSuccess",
+    "operationName" : "ListSupplyChainPolicies",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
   } ]
 }

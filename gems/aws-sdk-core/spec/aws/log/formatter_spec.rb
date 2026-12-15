@@ -74,6 +74,17 @@ module Aws
           )
         end
 
+        it 'filters String-keyed sensitive request parameters' do
+          response.context.params = {
+            'sensitive_string' => 'secret',
+            nested: { 'sensitive_string' => 'secret', 'string' => 'visible' }
+          }
+          expect(format(':request_params')).to eq(
+            '"sensitive_string"=>"[FILTERED]",' \
+            ':nested=>{"sensitive_string"=>"[FILTERED]","string"=>"visible"}'
+          )
+        end
+
         it 'provides a :time replacement' do
           now = Time.now
           response.context[:logging_started_at] = now - 1.54321

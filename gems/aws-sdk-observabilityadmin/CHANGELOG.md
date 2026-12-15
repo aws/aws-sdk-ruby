@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.58.0 (2026-12-14)
+------------------
+
+* Feature - Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+
+1.57.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.56.0 (2026-11-20)
+------------------
+
+* Feature - Enablement for Network Firewall and Omni Events via Observability Admin Telemetry Rule for account and organization level
+
+1.55.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.54.0 (2026-11-17)
 ------------------
 

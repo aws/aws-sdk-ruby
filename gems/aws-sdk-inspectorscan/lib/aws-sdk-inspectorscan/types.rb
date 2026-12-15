@@ -49,7 +49,7 @@ module Aws::InspectorScan
 
     # @!attribute [rw] sbom
     #   The JSON file for the SBOM you want to scan. The SBOM must be in
-    #   CycloneDX 1.5 format. This format limits you to passing 2000
+    #   CycloneDX 1.5 format. This format limits you to passing 5000
     #   components before throwing a `ValidException` error.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
@@ -57,11 +57,31 @@ module Aws::InspectorScan
     #   The output format for the vulnerability report.
     #   @return [String]
     #
+    # @!attribute [rw] truncated
+    #   Specifies whether to return only the ID and affected components for
+    #   each vulnerability. The default is `false`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] scan_duplicates
+    #   Specifies whether to scan components that the SBOM identifies as
+    #   duplicates. If `true`, the scan includes them. If `false` or not
+    #   set, the scan skips them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] use_vendor_advisories
+    #   Specifies whether to return vendor advisory IDs as vulnerabilities
+    #   when available. Currently supported for Amazon Linux 2023 only. The
+    #   default is `false`.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/inspector-scan-2023-08-08/ScanSbomRequest AWS API Documentation
     #
     class ScanSbomRequest < Struct.new(
       :sbom,
-      :output_format)
+      :output_format,
+      :truncated,
+      :scan_duplicates,
+      :use_vendor_advisories)
       SENSITIVE = []
       include Aws::Structure
     end

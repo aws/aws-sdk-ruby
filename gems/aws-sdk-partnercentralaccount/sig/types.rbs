@@ -22,7 +22,7 @@ module Aws::PartnerCentralAccount
 
     class AccessDeniedException
       attr_accessor message: ::String
-      attr_accessor reason: ("ACCESS_DENIED" | "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE")
+      attr_accessor reason: ("ACCESS_DENIED" | "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE" | "INCOMPATIBLE_PARTNER_STATE")
       SENSITIVE: []
     end
 
@@ -51,9 +51,137 @@ module Aws::PartnerCentralAccount
     class AssociateAwsTrainingCertificationEmailDomainResponse < Aws::EmptyStructure
     end
 
+    class AssociateBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor association_resource_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateBusinessPlanResponse < Aws::EmptyStructure
+    end
+
+    class AssociationSummary
+      attr_accessor catalog: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor association_resource_arn: ::String
+      attr_accessor associated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AttachmentDetail
+      attr_accessor file_name: ::String
+      attr_accessor source: ("AWS" | "PARTNER")
+      attr_accessor plan_item_id: ::String
+      attr_accessor size_bytes: ::Integer
+      attr_accessor content_type: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AttachmentSummary
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor file_name: ::String
+      attr_accessor source: ("AWS" | "PARTNER")
+      attr_accessor plan_item_id: ::String
+      attr_accessor size_bytes: ::Integer
+      attr_accessor content_type: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class BusinessPlanAttachmentImportTask
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor file_name: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
+      SENSITIVE: []
+    end
+
+    class BusinessPlanErrorDetail
+      attr_accessor reason: ("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST" | "INCOMPATIBLE_LEGAL_NAME" | "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS" | "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS" | "INVALID_ACCOUNT_LINKING_STATUS" | "INVALID_ACCOUNT_STATE" | "INCOMPATIBLE_DOMAIN" | "INELIGIBLE_ACCOUNT_TIER" | "MISSING_ACTIVE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_PRIMARY_PARTNER" | "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED" | "QUALIFICATIONS_ASSOCIATION_NOT_FOUND" | "QUALIFICATIONS_ASSOCIATION_EXISTS" | "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION" | "INCOMPATIBLE_BUSINESS_PLAN_DATE" | "INVALID_VALUE" | "INCOMPATIBLE_CATALOG" | "INCOMPATIBLE_LOCATION" | "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM" | "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM" | "INCOMPATIBLE_BUSINESS_PLAN_ITEM" | "INCOMPATIBLE_ASSOCIATION_RESOURCE" | "INCOMPATIBLE_ANALYSIS_DOCUMENT" | "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION" | "INTERNAL_PROCESSING_ERROR" | "REWORK_NEEDED")
+      attr_accessor name: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BusinessPlanHistoryAttributeChange
+      attr_accessor attribute_name: ::String
+      attr_accessor old_value: untyped
+      attr_accessor new_value: untyped
+      SENSITIVE: [:old_value, :new_value]
+    end
+
+    class BusinessPlanHistoryEntry
+      attr_accessor id: ::String
+      attr_accessor scope: ("PLAN" | "ITEM")
+      attr_accessor action: ("CREATE" | "UPDATE" | "DELETE")
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor changed_by: ("PARTNER" | "AWS")
+      attr_accessor changed_at: ::Time
+      attr_accessor changes: ::Array[Types::BusinessPlanHistoryAttributeChange]
+      SENSITIVE: []
+    end
+
+    class BusinessPlanItemSummary
+      attr_accessor plan_item_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor display_name: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor parent_item_id: ::String
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:owner]
+    end
+
+    class BusinessPlanSubmissionTask
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
+      SENSITIVE: []
+    end
+
+    class BusinessPlanSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor ended_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class BusinessValidationError
       attr_accessor message: ::String
-      attr_accessor code: ("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST" | "INCOMPATIBLE_LEGAL_NAME" | "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS" | "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS" | "INVALID_ACCOUNT_LINKING_STATUS" | "INVALID_ACCOUNT_STATE" | "INCOMPATIBLE_DOMAIN" | "INELIGIBLE_ACCOUNT_TIER" | "MISSING_ACTIVE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_PRIMARY_PARTNER" | "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED" | "QUALIFICATIONS_ASSOCIATION_NOT_FOUND" | "QUALIFICATIONS_ASSOCIATION_EXISTS")
+      attr_accessor code: ("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST" | "INCOMPATIBLE_LEGAL_NAME" | "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS" | "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS" | "INVALID_ACCOUNT_LINKING_STATUS" | "INVALID_ACCOUNT_STATE" | "INCOMPATIBLE_DOMAIN" | "INELIGIBLE_ACCOUNT_TIER" | "MISSING_ACTIVE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_SUBSIDIARY_CONNECTION" | "INCOMPATIBLE_PRIMARY_PARTNER" | "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED" | "QUALIFICATIONS_ASSOCIATION_NOT_FOUND" | "QUALIFICATIONS_ASSOCIATION_EXISTS" | "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION" | "INCOMPATIBLE_BUSINESS_PLAN_DATE" | "INVALID_VALUE" | "INCOMPATIBLE_CATALOG" | "INCOMPATIBLE_LOCATION" | "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM" | "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM" | "INCOMPATIBLE_BUSINESS_PLAN_ITEM" | "INCOMPATIBLE_ASSOCIATION_RESOURCE" | "INCOMPATIBLE_ANALYSIS_DOCUMENT" | "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION" | "INTERNAL_PROCESSING_ERROR" | "REWORK_NEEDED")
       SENSITIVE: []
     end
 
@@ -69,6 +197,47 @@ module Aws::PartnerCentralAccount
       attr_accessor business_verification_details: Types::BusinessVerificationDetails
       attr_accessor completion_url: ::String
       attr_accessor completion_url_expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CancelBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor identifier: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CancelBusinessPlanResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:analysis_document]
+    end
+
+    class CancelBusinessPlanSubmissionTaskRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor client_token: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelBusinessPlanSubmissionTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
       SENSITIVE: []
     end
 
@@ -139,7 +308,7 @@ module Aws::PartnerCentralAccount
 
     class ConflictException
       attr_accessor message: ::String
-      attr_accessor reason: ("CONFLICT_CLIENT_TOKEN" | "DUPLICATE_PARTNER" | "INCOMPATIBLE_PROFILE_STATE" | "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE" | "DUPLICATE_CONNECTION_INVITATION" | "INCOMPATIBLE_CONNECTION_INVITATION_STATE" | "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER" | "DUPLICATE_CONNECTION" | "INCOMPATIBLE_CONNECTION_STATE" | "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION" | "ACCOUNT_ALREADY_VERIFIED" | "VERIFICATION_ALREADY_IN_PROGRESS" | "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE")
+      attr_accessor reason: ("CONFLICT_CLIENT_TOKEN" | "DUPLICATE_PARTNER" | "INCOMPATIBLE_PROFILE_STATE" | "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE" | "DUPLICATE_CONNECTION_INVITATION" | "INCOMPATIBLE_CONNECTION_INVITATION_STATE" | "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER" | "DUPLICATE_CONNECTION" | "INCOMPATIBLE_CONNECTION_STATE" | "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION" | "ACCOUNT_ALREADY_VERIFIED" | "VERIFICATION_ALREADY_IN_PROGRESS" | "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE" | "DUPLICATE_METRIC_NAME" | "INCOMPATIBLE_TASK_STATE" | "DUPLICATE_BUSINESS_PLAN_NAME" | "INCOMPATIBLE_BUSINESS_PLAN_STATE" | "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM")
       SENSITIVE: []
     end
 
@@ -195,6 +364,71 @@ module Aws::PartnerCentralAccount
       SENSITIVE: []
     end
 
+    class CreateBusinessPlanItemRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor owner: ::String
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor due_at: ::Time
+      attr_accessor parent_item_id: ::String
+      attr_accessor contributes_to_item_ids: ::Array[::String]
+      attr_accessor keywords: ::Array[::String]
+      attr_accessor detail: untyped
+      attr_accessor client_token: ::String
+      SENSITIVE: [:owner, :detail]
+    end
+
+    class CreateBusinessPlanItemResponse
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor completion_status: ("COMPLETED" | "DID_NOT_MEET")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor due_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor parent_item_id: ::String
+      attr_accessor contributes_to_item_ids: ::Array[::String]
+      attr_accessor keywords: ::Array[::String]
+      attr_accessor detail: untyped
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:owner, :detail]
+    end
+
+    class CreateBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: [:analysis_document]
+    end
+
+    class CreateBusinessPlanResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:analysis_document]
+    end
+
     class CreateConnectionInvitationRequest
       attr_accessor catalog: ::String
       attr_accessor client_token: ::String
@@ -247,6 +481,32 @@ module Aws::PartnerCentralAccount
       SENSITIVE: [:legal_name]
     end
 
+    class DeleteBusinessPlanAttachmentRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor file_name: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteBusinessPlanAttachmentResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor attachment: Types::AttachmentSummary
+      SENSITIVE: []
+    end
+
+    class DeleteBusinessPlanItemRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor plan_item_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteBusinessPlanItemResponse < Aws::EmptyStructure
+    end
+
     class DisassociateAwsTrainingCertificationEmailDomainRequest
       attr_accessor catalog: ::String
       attr_accessor identifier: ::String
@@ -256,6 +516,17 @@ module Aws::PartnerCentralAccount
     end
 
     class DisassociateAwsTrainingCertificationEmailDomainResponse < Aws::EmptyStructure
+    end
+
+    class DisassociateBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor association_resource_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateBusinessPlanResponse < Aws::EmptyStructure
     end
 
     class ErrorDetail
@@ -268,7 +539,7 @@ module Aws::PartnerCentralAccount
     class FieldValidationError
       attr_accessor name: ::String
       attr_accessor message: ::String
-      attr_accessor code: ("REQUIRED_FIELD_MISSING" | "DUPLICATE_VALUE" | "INVALID_VALUE" | "INVALID_STRING_FORMAT" | "TOO_MANY_VALUES" | "ACTION_NOT_PERMITTED" | "INVALID_ENUM_VALUE")
+      attr_accessor code: ("REQUIRED_FIELD_MISSING" | "DUPLICATE_VALUE" | "INVALID_VALUE" | "INVALID_STRING_FORMAT" | "TOO_MANY_VALUES" | "ACTION_NOT_PERMITTED" | "INVALID_ENUM_VALUE" | "INVALID_DATE_RANGE")
       SENSITIVE: []
     end
 
@@ -283,6 +554,136 @@ module Aws::PartnerCentralAccount
       attr_accessor arn: ::String
       attr_accessor id: ::String
       attr_accessor alliance_lead_contact: Types::AllianceLeadContact
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanAttachmentImportTaskRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanAttachmentImportTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor file_name: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanAttachmentRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor file_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanAttachmentResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor attachment: Types::AttachmentDetail
+      attr_accessor download_url: ::String
+      SENSITIVE: [:download_url]
+    end
+
+    class GetBusinessPlanItemRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor plan_item_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanItemResponse
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor completion_status: ("COMPLETED" | "DID_NOT_MEET")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor due_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor parent_item_id: ::String
+      attr_accessor contributes_to_item_ids: ::Array[::String]
+      attr_accessor keywords: ::Array[::String]
+      attr_accessor detail: untyped
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:owner, :detail]
+    end
+
+    class GetBusinessPlanItemSchemaRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanItemSchemaResponse
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor schema: untyped
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:analysis_document]
+    end
+
+    class GetBusinessPlanSettingsRequest
+      attr_accessor catalog: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanSettingsResponse
+      attr_accessor allow_aws_engagement: ("ENABLED" | "DISABLED")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanSubmissionTaskRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetBusinessPlanSubmissionTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
       SENSITIVE: []
     end
 
@@ -471,6 +872,119 @@ module Aws::PartnerCentralAccount
       SENSITIVE: []
     end
 
+    class ListBusinessPlanAssociationsRequest
+      attr_accessor catalog: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor association_resource_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanAssociationsResponse
+      attr_accessor associations: ::Array[Types::AssociationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanAttachmentImportTasksRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanAttachmentImportTasksResponse
+      attr_accessor tasks: ::Array[Types::BusinessPlanAttachmentImportTask]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanAttachmentsRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanAttachmentsResponse
+      attr_accessor attachment_summary_list: ::Array[Types::AttachmentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanHistoryRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("PLAN" | "ITEM")
+      attr_accessor plan_item_id: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanHistoryResponse
+      attr_accessor entries: ::Array[Types::BusinessPlanHistoryEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanItemsRequest
+      attr_accessor catalog: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor parent_item_id: ::String
+      attr_accessor contribution_by_item_id: ::String
+      attr_accessor contribution_to_item_id: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanItemsResponse
+      attr_accessor business_plan_item_summary_list: ::Array[Types::BusinessPlanItemSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanSubmissionTasksRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlanSubmissionTasksResponse
+      attr_accessor tasks: ::Array[Types::BusinessPlanSubmissionTask]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlansRequest
+      attr_accessor catalog: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor name: ::String
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor ended_after: ::Time
+      attr_accessor ended_before: ::Time
+      SENSITIVE: []
+    end
+
+    class ListBusinessPlansResponse
+      attr_accessor business_plan_summary_list: ::Array[Types::BusinessPlanSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListConnectionInvitationsRequest
       attr_accessor catalog: ::String
       attr_accessor next_token: ::String
@@ -603,6 +1117,19 @@ module Aws::PartnerCentralAccount
       SENSITIVE: []
     end
 
+    class PutBusinessPlanSettingsRequest
+      attr_accessor catalog: ::String
+      attr_accessor allow_aws_engagement: ("ENABLED" | "DISABLED")
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class PutBusinessPlanSettingsResponse
+      attr_accessor allow_aws_engagement: ("ENABLED" | "DISABLED")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class PutProfileVisibilityRequest
       attr_accessor catalog: ::String
       attr_accessor identifier: ::String
@@ -662,7 +1189,7 @@ module Aws::PartnerCentralAccount
 
     class ResourceNotFoundException
       attr_accessor message: ::String
-      attr_accessor reason: ("PARTNER_NOT_FOUND" | "PARTNER_PROFILE_NOT_FOUND" | "PARTNER_PROFILE_TASK_NOT_FOUND" | "PARTNER_DOMAIN_NOT_FOUND" | "SENDER_PROFILE_NOT_FOUND" | "RECEIVER_PROFILE_NOT_FOUND" | "CONNECTION_INVITATION_NOT_FOUND" | "CONNECTION_NOT_FOUND" | "VERIFICATION_NOT_FOUND" | "QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND" | "QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND")
+      attr_accessor reason: ("PARTNER_NOT_FOUND" | "PARTNER_PROFILE_NOT_FOUND" | "PARTNER_PROFILE_TASK_NOT_FOUND" | "PARTNER_DOMAIN_NOT_FOUND" | "SENDER_PROFILE_NOT_FOUND" | "RECEIVER_PROFILE_NOT_FOUND" | "CONNECTION_INVITATION_NOT_FOUND" | "CONNECTION_NOT_FOUND" | "VERIFICATION_NOT_FOUND" | "QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND" | "QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND" | "BUSINESS_PLAN_NOT_FOUND" | "BUSINESS_PLAN_ITEM_NOT_FOUND" | "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND" | "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND" | "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND")
       SENSITIVE: []
     end
 
@@ -683,7 +1210,49 @@ module Aws::PartnerCentralAccount
 
     class ServiceQuotaExceededException
       attr_accessor message: ::String
-      attr_accessor reason: ("LIMIT_EXCEEDED_NUMBER_OF_EMAIL" | "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN" | "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY" | "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION" | "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION" | "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY" | "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY")
+      attr_accessor reason: ("LIMIT_EXCEEDED_NUMBER_OF_EMAIL" | "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN" | "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY" | "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION" | "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION" | "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY" | "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY" | "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN" | "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN" | "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR")
+      SENSITIVE: []
+    end
+
+    class StartBusinessPlanAttachmentImportTaskRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor file_url: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: [:file_url]
+    end
+
+    class StartBusinessPlanAttachmentImportTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor file_name: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
+      SENSITIVE: []
+    end
+
+    class StartBusinessPlanSubmissionTaskRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class StartBusinessPlanSubmissionTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor error_detail_list: ::Array[Types::BusinessPlanErrorDetail]
       SENSITIVE: []
     end
 
@@ -804,6 +1373,70 @@ module Aws::PartnerCentralAccount
     end
 
     class UntagResourceResponse < Aws::EmptyStructure
+    end
+
+    class UpdateBusinessPlanItemRequest
+      attr_accessor catalog: ::String
+      attr_accessor plan_identifier: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor owner: ::String
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor due_at: ::Time
+      attr_accessor parent_item_id: ::String
+      attr_accessor contributes_to_item_ids: ::Array[::String]
+      attr_accessor keywords: ::Array[::String]
+      attr_accessor detail: untyped
+      attr_accessor plan_item_id: ::String
+      SENSITIVE: [:owner, :detail]
+    end
+
+    class UpdateBusinessPlanItemResponse
+      attr_accessor plan_id: ::String
+      attr_accessor plan_arn: ::String
+      attr_accessor plan_item_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+      attr_accessor name: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+      attr_accessor completion_status: ("COMPLETED" | "DID_NOT_MEET")
+      attr_accessor stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+      attr_accessor due_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor parent_item_id: ::String
+      attr_accessor contributes_to_item_ids: ::Array[::String]
+      attr_accessor keywords: ::Array[::String]
+      attr_accessor detail: untyped
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:owner, :detail]
+    end
+
+    class UpdateBusinessPlanRequest
+      attr_accessor catalog: ::String
+      attr_accessor identifier: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      SENSITIVE: [:analysis_document]
+    end
+
+    class UpdateBusinessPlanResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor name: ::String
+      attr_accessor ended_at: ::Time
+      attr_accessor location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+      attr_accessor analysis_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:analysis_document]
     end
 
     class UpdateConnectionPreferencesRequest

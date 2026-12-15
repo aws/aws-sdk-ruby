@@ -525,6 +525,60 @@ module Aws::ElasticLoadBalancingV2
       include Aws::Structure
     end
 
+    # Describes a client certificate identity filter.
+    #
+    # @!attribute [rw] field
+    #   The client certificate field to match. The possible values are:
+    #
+    #   * `subject-cn` – The common name in the certificate subject.
+    #
+    #   * `subject-ou` – The organizational unit in the certificate subject.
+    #
+    #   * `san-dns` – A DNS name in the subject alternative name (SAN).
+    #
+    #   * `san-uri` – A URI in the subject alternative name (SAN).
+    #
+    #   If the client certificate doesn't contain the field, the filter
+    #   doesn't match. If the field has multiple values, the filter matches
+    #   if it matches any one of the values.
+    #   @return [String]
+    #
+    # @!attribute [rw] action
+    #   The action to take when the client certificate matches the filter.
+    #   The only supported action is `accept`.
+    #   @return [String]
+    #
+    # @!attribute [rw] match_type
+    #   The match type. The possible values are `exact` and `prefix`.
+    #
+    #   For the `subject-cn`, `subject-ou`, and `san-dns` fields, matching
+    #   is case-insensitive. For the `san-uri` field, the scheme and host
+    #   are matched case-insensitively, and the rest of the URI is matched
+    #   case-sensitively.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value to match. The value must be 1–256 printable ASCII
+    #   characters.
+    #
+    #   If the field is `san-uri`, the value must begin with a letter.
+    #   Before the first colon, the value can contain only letters, digits,
+    #   plus signs (+), hyphens (-), or periods (.). If the match type is
+    #   `exact`, the value must contain a colon. For example,
+    #   `spiffe://example.com/workload` is a valid value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/ClientCertificateIdentityFilter AWS API Documentation
+    #
+    class ClientCertificateIdentityFilter < Struct.new(
+      :field,
+      :action,
+      :match_type,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] load_balancer_arn
     #   The Amazon Resource Name (ARN) of the load balancer.
     #   @return [String]
@@ -547,14 +601,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* and [Security policies][2] in the *Network
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* and [Security policies][3] in the *Network
     #   Load Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #   @return [String]
     #
     # @!attribute [rw] certificates
@@ -595,7 +663,7 @@ module Aws::ElasticLoadBalancingV2
     #   @return [Array<Types::Tag>]
     #
     # @!attribute [rw] mutual_authentication
-    #   \[HTTPS listeners\] The mutual authentication configuration
+    #   \[HTTPS and TLS listeners\] The mutual authentication configuration
     #   information.
     #   @return [Types::MutualAuthenticationAttributes]
     #
@@ -977,6 +1045,27 @@ module Aws::ElasticLoadBalancingV2
     #   feature.
     #   @return [Integer]
     #
+    # @!attribute [rw] quic_cid_encryption_enabled
+    #   Specifies whether to enable QUIC connection ID encryption for the
+    #   target group. You can enable it only if the protocol is `QUIC` or
+    #   `TCP_QUIC` and the IP address type is `ipv4`. The default is
+    #   `false`.
+    #
+    #   If you enable it, Elastic Load Balancing creates a secret in your
+    #   Amazon Web Services account that it manages for you in Amazon Web
+    #   Services Secrets Manager (Secrets Manager), and rotates the
+    #   encryption keys automatically. Your targets read their keys from the
+    #   secret and use them to encrypt the server ID and the nonce in the
+    #   connection IDs that they generate. You can't enable or disable QUIC
+    #   connection ID encryption after you create the target group. For more
+    #   information, see [Encrypt QUIC connection IDs for your Network Load
+    #   Balancer target groups][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/CreateTargetGroupInput AWS API Documentation
     #
     class CreateTargetGroupInput < Struct.new(
@@ -997,7 +1086,8 @@ module Aws::ElasticLoadBalancingV2
       :target_type,
       :tags,
       :ip_address_type,
-      :target_control_port)
+      :target_control_port,
+      :quic_cid_encryption_enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2721,6 +2811,13 @@ module Aws::ElasticLoadBalancingV2
     #     Both headers are in OpenSSL format. The possible values for the
     #     attribute are `true` and `false`. The default is `false`.
     #
+    #   * `routing.http.x_amzn_tls_kx.enabled` - Indicates whether the
+    #     `x-amzn-tls-kx` header, which contains information about the
+    #     negotiated key exchange group, is added to the client request
+    #     before sending it to the target. The `x-amzn-tls-kx` header uses
+    #     IANA TLS Supported Groups registry naming. The possible values for
+    #     the attribute are `true` and `false`. The default is `false`.
+    #
     #   * `routing.http.xff_client_port.enabled` - Indicates whether the
     #     `X-Forwarded-For` header should preserve the source port that the
     #     client used to connect to the load balancer. The possible values
@@ -3000,14 +3097,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* or [Security policies][2] in the *Network Load
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* or [Security policies][3] in the *Network Load
     #   Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #   @return [String]
     #
     # @!attribute [rw] certificates
@@ -3044,7 +3155,7 @@ module Aws::ElasticLoadBalancingV2
     #   @return [Array<String>]
     #
     # @!attribute [rw] mutual_authentication
-    #   \[HTTPS listeners\] The mutual authentication configuration
+    #   \[HTTPS and TLS listeners\] The mutual authentication configuration
     #   information.
     #   @return [Types::MutualAuthenticationAttributes]
     #
@@ -3319,8 +3430,13 @@ module Aws::ElasticLoadBalancingV2
     # Information about the mutual authentication attributes of a listener.
     #
     # @!attribute [rw] mode
-    #   The client certificate handling method. Options are `off`,
-    #   `passthrough` or `verify`. The default value is `off`.
+    #   The client certificate handling method. The default value is `off`.
+    #
+    #   \[Application Load Balancers\] The possible values are `off`,
+    #   `passthrough`, and `verify`.
+    #
+    #   \[Network Load Balancers\] The possible values are `off` and
+    #   `verify`.
     #   @return [String]
     #
     # @!attribute [rw] trust_store_arn
@@ -3339,6 +3455,17 @@ module Aws::ElasticLoadBalancingV2
     #   Indicates whether trust store CA certificate names are advertised.
     #   @return [String]
     #
+    # @!attribute [rw] client_certificate_identity_filters
+    #   \[Network Load Balancers\] The client certificate identity filters.
+    #   The load balancer admits a connection only if the client certificate
+    #   matches at least one filter. If you don't specify any filters, the
+    #   load balancer admits every client certificate that passes trust
+    #   store validation and revocation checks.
+    #
+    #   You can specify filters only when the mode is `verify`. You can
+    #   specify up to 100 filters per listener.
+    #   @return [Array<Types::ClientCertificateIdentityFilter>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/MutualAuthenticationAttributes AWS API Documentation
     #
     class MutualAuthenticationAttributes < Struct.new(
@@ -3346,7 +3473,8 @@ module Aws::ElasticLoadBalancingV2
       :trust_store_arn,
       :ignore_client_certificate_expiry,
       :trust_store_association_status,
-      :advertise_trust_store_ca_names)
+      :advertise_trust_store_ca_names,
+      :client_certificate_identity_filters)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3446,6 +3574,53 @@ module Aws::ElasticLoadBalancingV2
     class QueryStringKeyValuePair < Struct.new(
       :key,
       :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the QUIC connection ID encryption settings for a target
+    # group, including the secret that holds the encryption keys and the
+    # status of that secret.
+    #
+    # @!attribute [rw] secret_arn
+    #   The Amazon Resource Name (ARN) of the secret that Elastic Load
+    #   Balancing manages for you in Secrets Manager. Your targets read
+    #   their encryption keys from this secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] secret_status
+    #   The status of the secret. The possible values are:
+    #
+    #   * `active` – The secret is available for normal use and rotation.
+    #
+    #   * `impaired` – The load balancer can't rotate the secret. For the
+    #     cause, see `Reason`.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   The reason that the secret status is `impaired`. The possible values
+    #   are:
+    #
+    #   * `Secret.AccessDenied` – Your keys are still readable and your
+    #     connections are unaffected, but the load balancer can't rotate
+    #     the secret. Restore access to the secret for Elastic Load
+    #     Balancing.
+    #
+    #   * `Secret.Deleted` – The secret no longer exists, so your targets
+    #     can't read keys. If the secret is still in its recovery window,
+    #     restore it and then set a rotation schedule in Secrets Manager.
+    #     Otherwise, create a new target group.
+    #
+    #   After you correct the condition, the status stays `impaired` until
+    #   the next rotation.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/QuicCidEncryption AWS API Documentation
+    #
+    class QuicCidEncryption < Struct.new(
+      :secret_arn,
+      :secret_status,
+      :reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4457,6 +4632,12 @@ module Aws::ElasticLoadBalancingV2
     #   feature.
     #   @return [Integer]
     #
+    # @!attribute [rw] quic_cid_encryption
+    #   The QUIC connection ID encryption settings for the target group.
+    #   This appears only if QUIC connection ID encryption is enabled for
+    #   the target group.
+    #   @return [Types::QuicCidEncryption]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/TargetGroup AWS API Documentation
     #
     class TargetGroup < Struct.new(
@@ -4478,7 +4659,8 @@ module Aws::ElasticLoadBalancingV2
       :target_type,
       :protocol_version,
       :ip_address_type,
-      :target_control_port)
+      :target_control_port,
+      :quic_cid_encryption)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4589,6 +4771,23 @@ module Aws::ElasticLoadBalancingV2
     #     balancer-generated cookie is considered stale. The range is 1
     #     second to 1 week (604800 seconds). The default value is 1 day
     #     (86400 seconds).
+    #
+    #   * `waf.http2.traffic_inspection_behavior` – Specifies when Amazon
+    #     Web Services WAF inspects HTTP/2 requests. This attribute applies
+    #     only to target groups that use the `HTTP2` protocol version. The
+    #     possible values are:
+    #
+    #     * `inspect_immediately` – Inspects each request as soon as data is
+    #       available. This is the default.
+    #
+    #     * `inspect_after_sufficient_data` – Accumulates HTTP/2 data frames
+    #       before inspection.
+    #   * `routing.http2.rst_stream_error_forwarding.enabled` – Specifies
+    #     whether the load balancer forwards an HTTP/2 or gRPC target's
+    #     `RST_STREAM` error code to the client, instead of returning an
+    #     HTTP 502 (Bad Gateway) response. This attribute applies only to
+    #     target groups that use the `HTTP2` or `GRPC` protocol version. The
+    #     value is `true` or `false`. The default is `false`.
     #
     #   The following attribute is supported only if the load balancer is an
     #   Application Load Balancer and the target is a Lambda function:

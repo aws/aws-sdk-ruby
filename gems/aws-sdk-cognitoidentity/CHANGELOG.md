@@ -1,6 +1,25 @@
 Unreleased Changes
 ------------------
 
+1.107.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+* Feature - The `CognitoIdentityCredentials` provider now continues using cached credentials after refresh failures, retries refresh with backoff, and refreshes within standard refresh windows. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details.
+
+* Issue - Remove duplicate `before_refresh` callback during credential refresh.
+
+1.106.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.105.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.104.0 (2026-11-16)
 ------------------
 

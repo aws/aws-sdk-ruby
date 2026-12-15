@@ -676,14 +676,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* and [Security policies][2] in the *Network Load
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* and [Security policies][3] in the *Network Load
     #   Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #
     # @option params [Array<Types::Certificate>] :certificates
     #   \[HTTPS and TLS listeners\] The default certificate for the listener.
@@ -719,7 +733,7 @@ module Aws::ElasticLoadBalancingV2
     #   The tags to assign to the listener.
     #
     # @option params [Types::MutualAuthenticationAttributes] :mutual_authentication
-    #   \[HTTPS listeners\] The mutual authentication configuration
+    #   \[HTTPS and TLS listeners\] The mutual authentication configuration
     #   information.
     #
     # @return [Types::CreateListenerOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
@@ -908,6 +922,14 @@ module Aws::ElasticLoadBalancingV2
     #       ignore_client_certificate_expiry: false,
     #       trust_store_association_status: "active", # accepts active, removed
     #       advertise_trust_store_ca_names: "on", # accepts on, off
+    #       client_certificate_identity_filters: [
+    #         {
+    #           field: "subject-cn", # required, accepts subject-cn, subject-ou, san-dns, san-uri
+    #           action: "accept", # required, accepts accept
+    #           match_type: "exact", # required, accepts exact, prefix
+    #           value: "ClientCertificateIdentityFilterValue", # required
+    #         },
+    #       ],
     #     },
     #   })
     #
@@ -976,6 +998,11 @@ module Aws::ElasticLoadBalancingV2
     #   resp.listeners[0].mutual_authentication.ignore_client_certificate_expiry #=> Boolean
     #   resp.listeners[0].mutual_authentication.trust_store_association_status #=> String, one of "active", "removed"
     #   resp.listeners[0].mutual_authentication.advertise_trust_store_ca_names #=> String, one of "on", "off"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters #=> Array
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].field #=> String, one of "subject-cn", "subject-ou", "san-dns", "san-uri"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].action #=> String, one of "accept"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].match_type #=> String, one of "exact", "prefix"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/CreateListener AWS API Documentation
     #
@@ -1809,6 +1836,25 @@ module Aws::ElasticLoadBalancingV2
     #   The port on which the target control agent and application load
     #   balancer exchange management traffic for the target optimizer feature.
     #
+    # @option params [Boolean] :quic_cid_encryption_enabled
+    #   Specifies whether to enable QUIC connection ID encryption for the
+    #   target group. You can enable it only if the protocol is `QUIC` or
+    #   `TCP_QUIC` and the IP address type is `ipv4`. The default is `false`.
+    #
+    #   If you enable it, Elastic Load Balancing creates a secret in your
+    #   Amazon Web Services account that it manages for you in Amazon Web
+    #   Services Secrets Manager (Secrets Manager), and rotates the encryption
+    #   keys automatically. Your targets read their keys from the secret and
+    #   use them to encrypt the server ID and the nonce in the connection IDs
+    #   that they generate. You can't enable or disable QUIC connection ID
+    #   encryption after you create the target group. For more information,
+    #   see [Encrypt QUIC connection IDs for your Network Load Balancer target
+    #   groups][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html
+    #
     # @return [Types::CreateTargetGroupOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateTargetGroupOutput#target_groups #target_groups} => Array&lt;Types::TargetGroup&gt;
@@ -1878,6 +1924,7 @@ module Aws::ElasticLoadBalancingV2
     #     ],
     #     ip_address_type: "ipv4", # accepts ipv4, ipv6
     #     target_control_port: 1,
+    #     quic_cid_encryption_enabled: false,
     #   })
     #
     # @example Response structure
@@ -1904,6 +1951,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/CreateTargetGroup AWS API Documentation
     #
@@ -1917,11 +1967,12 @@ module Aws::ElasticLoadBalancingV2
     # Creates a trust store.
     #
     # For more information, see [Mutual TLS for Application Load
-    # Balancers][1].
+    # Balancers][1] or [Mutual TLS for Network Load Balancers][2].
     #
     #
     #
     # [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html
+    # [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/mutual-authentication.html
     #
     # @option params [required, String] :name
     #   The name of the trust store.
@@ -2581,6 +2632,11 @@ module Aws::ElasticLoadBalancingV2
     #   resp.listeners[0].mutual_authentication.ignore_client_certificate_expiry #=> Boolean
     #   resp.listeners[0].mutual_authentication.trust_store_association_status #=> String, one of "active", "removed"
     #   resp.listeners[0].mutual_authentication.advertise_trust_store_ca_names #=> String, one of "on", "off"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters #=> Array
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].field #=> String, one of "subject-cn", "subject-ou", "san-dns", "san-uri"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].action #=> String, one of "accept"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].match_type #=> String, one of "exact", "prefix"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].value #=> String
     #   resp.next_marker #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/DescribeListeners AWS API Documentation
@@ -3437,6 +3493,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #   resp.next_marker #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/DescribeTargetGroups AWS API Documentation
@@ -3944,14 +4003,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* or [Security policies][2] in the *Network Load
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* or [Security policies][3] in the *Network Load
     #   Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #
     # @option params [Array<Types::Certificate>] :certificates
     #   \[HTTPS and TLS listeners\] The default certificate for the listener.
@@ -3984,7 +4057,7 @@ module Aws::ElasticLoadBalancingV2
     #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies
     #
     # @option params [Types::MutualAuthenticationAttributes] :mutual_authentication
-    #   \[HTTPS listeners\] The mutual authentication configuration
+    #   \[HTTPS and TLS listeners\] The mutual authentication configuration
     #   information.
     #
     # @return [Types::ModifyListenerOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
@@ -4152,6 +4225,14 @@ module Aws::ElasticLoadBalancingV2
     #       ignore_client_certificate_expiry: false,
     #       trust_store_association_status: "active", # accepts active, removed
     #       advertise_trust_store_ca_names: "on", # accepts on, off
+    #       client_certificate_identity_filters: [
+    #         {
+    #           field: "subject-cn", # required, accepts subject-cn, subject-ou, san-dns, san-uri
+    #           action: "accept", # required, accepts accept
+    #           match_type: "exact", # required, accepts exact, prefix
+    #           value: "ClientCertificateIdentityFilterValue", # required
+    #         },
+    #       ],
     #     },
     #   })
     #
@@ -4220,6 +4301,11 @@ module Aws::ElasticLoadBalancingV2
     #   resp.listeners[0].mutual_authentication.ignore_client_certificate_expiry #=> Boolean
     #   resp.listeners[0].mutual_authentication.trust_store_association_status #=> String, one of "active", "removed"
     #   resp.listeners[0].mutual_authentication.advertise_trust_store_ca_names #=> String, one of "on", "off"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters #=> Array
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].field #=> String, one of "subject-cn", "subject-ou", "san-dns", "san-uri"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].action #=> String, one of "accept"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].match_type #=> String, one of "exact", "prefix"
+    #   resp.listeners[0].mutual_authentication.client_certificate_identity_filters[0].value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/ModifyListener AWS API Documentation
     #
@@ -4928,6 +5014,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/ModifyTargetGroup AWS API Documentation
     #
@@ -5698,7 +5787,7 @@ module Aws::ElasticLoadBalancingV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-elasticloadbalancingv2'
-      context[:gem_version] = '1.170.0'
+      context[:gem_version] = '1.176.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

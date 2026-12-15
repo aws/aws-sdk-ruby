@@ -1099,7 +1099,7 @@ module Aws::Ivschat
     #
     # @option params [Hash<String,String>] :attributes
     #   Application-defined metadata to attach to the event sent to clients.
-    #   The maximum length of the metadata is 1 KB total.
+    #   The maximum length of the metadata is 4 KB total.
     #
     # @return [Types::SendEventResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1171,12 +1171,11 @@ module Aws::Ivschat
     #   The ARN of the resource to be untagged. The ARN must be URL-encoded.
     #
     # @option params [required, Array<String>] :tag_keys
-    #   Array of tags to be removed. Array of maps, each of the form
-    #   `string:string (key:value)`. See [Best practices and strategies][1] in
-    #   *Tagging Amazon Web Services Resources and Tag Editor* for details,
-    #   including restrictions that apply to tags and "Tag naming limits and
-    #   requirements"; Amazon IVS Chat has no constraints beyond what is
-    #   documented there.
+    #   Array of tag keys (strings) for the tags to be removed. See [Best
+    #   practices and strategies][1] in *Tagging Amazon Web Services Resources
+    #   and Tag Editor* for details, including restrictions that apply to tags
+    #   and "Tag naming limits and requirements"; Amazon IVS Chat has no
+    #   constraints on tags beyond what is documented there.
     #
     #
     #
@@ -1361,7 +1360,7 @@ module Aws::Ivschat
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ivschat'
-      context[:gem_version] = '1.73.0'
+      context[:gem_version] = '1.76.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

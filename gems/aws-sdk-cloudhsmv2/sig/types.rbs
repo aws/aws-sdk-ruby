@@ -87,7 +87,7 @@ module Aws::CloudHSMV2
       attr_accessor pre_co_password: ::String
       attr_accessor security_group: ::String
       attr_accessor source_backup_id: ::String
-      attr_accessor state: ("CREATE_IN_PROGRESS" | "UNINITIALIZED" | "INITIALIZE_IN_PROGRESS" | "INITIALIZED" | "ACTIVE" | "UPDATE_IN_PROGRESS" | "MODIFY_IN_PROGRESS" | "ROLLBACK_IN_PROGRESS" | "DELETE_IN_PROGRESS" | "DELETED" | "DEGRADED")
+      attr_accessor state: ("CREATE_IN_PROGRESS" | "UNINITIALIZED" | "INITIALIZE_IN_PROGRESS" | "INITIALIZED" | "ACTIVE" | "UPDATE_IN_PROGRESS" | "MODIFY_IN_PROGRESS" | "ROLLBACK_IN_PROGRESS" | "PENDING_ROLLBACK" | "DELETE_IN_PROGRESS" | "DELETED" | "DEGRADED")
       attr_accessor state_message: ::String
       attr_accessor subnet_mapping: ::Hash[::String, ::String]
       attr_accessor vpc_id: ::String
@@ -250,7 +250,7 @@ module Aws::CloudHSMV2
     end
 
     class InitializeClusterResponse
-      attr_accessor state: ("CREATE_IN_PROGRESS" | "UNINITIALIZED" | "INITIALIZE_IN_PROGRESS" | "INITIALIZED" | "ACTIVE" | "UPDATE_IN_PROGRESS" | "MODIFY_IN_PROGRESS" | "ROLLBACK_IN_PROGRESS" | "DELETE_IN_PROGRESS" | "DELETED" | "DEGRADED")
+      attr_accessor state: ("CREATE_IN_PROGRESS" | "UNINITIALIZED" | "INITIALIZE_IN_PROGRESS" | "INITIALIZED" | "ACTIVE" | "UPDATE_IN_PROGRESS" | "MODIFY_IN_PROGRESS" | "ROLLBACK_IN_PROGRESS" | "PENDING_ROLLBACK" | "DELETE_IN_PROGRESS" | "DELETED" | "DEGRADED")
       attr_accessor state_message: ::String
       SENSITIVE: []
     end

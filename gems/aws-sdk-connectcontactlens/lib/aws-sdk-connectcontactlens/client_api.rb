@@ -15,6 +15,10 @@ module Aws::ConnectContactLens
     include Seahorse::Model
 
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
+    AutomatedInteractionSummary = Shapes::StructureShape.new(name: 'AutomatedInteractionSummary')
+    AutomatedInteractionSummaryContent = Shapes::StringShape.new(name: 'AutomatedInteractionSummaryContent')
+    AutomatedInteractionSummaryFailureCode = Shapes::StringShape.new(name: 'AutomatedInteractionSummaryFailureCode')
+    AutomatedInteractionSummaryStatus = Shapes::StringShape.new(name: 'AutomatedInteractionSummaryStatus')
     Categories = Shapes::StructureShape.new(name: 'Categories')
     CategoriesAttributeAndCondition = Shapes::StructureShape.new(name: 'CategoriesAttributeAndCondition')
     CategoriesAttributeFilter = Shapes::StructureShape.new(name: 'CategoriesAttributeFilter')
@@ -32,7 +36,9 @@ module Aws::ConnectContactLens
     ExtractionDefinitionDisplayLabel = Shapes::StringShape.new(name: 'ExtractionDefinitionDisplayLabel')
     ExtractionDefinitionId = Shapes::StringShape.new(name: 'ExtractionDefinitionId')
     ExtractionDefinitionName = Shapes::StringShape.new(name: 'ExtractionDefinitionName')
+    InputType = Shapes::StringShape.new(name: 'InputType')
     InstanceId = Shapes::StringShape.new(name: 'InstanceId')
+    InteractionStage = Shapes::StringShape.new(name: 'InteractionStage')
     InternalServiceException = Shapes::StructureShape.new(name: 'InternalServiceException')
     InvalidRequestException = Shapes::StructureShape.new(name: 'InvalidRequestException')
     IssueDetected = Shapes::StructureShape.new(name: 'IssueDetected')
@@ -73,8 +79,14 @@ module Aws::ConnectContactLens
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: Message, required: true, location_name: "Message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
 
+    AutomatedInteractionSummary.add_member(:content, Shapes::ShapeRef.new(shape: AutomatedInteractionSummaryContent, location_name: "Content"))
+    AutomatedInteractionSummary.add_member(:status, Shapes::ShapeRef.new(shape: AutomatedInteractionSummaryStatus, required: true, location_name: "Status"))
+    AutomatedInteractionSummary.add_member(:failure_code, Shapes::ShapeRef.new(shape: AutomatedInteractionSummaryFailureCode, location_name: "FailureCode"))
+    AutomatedInteractionSummary.struct_class = Types::AutomatedInteractionSummary
+
     Categories.add_member(:matched_categories, Shapes::ShapeRef.new(shape: MatchedCategories, required: true, location_name: "MatchedCategories"))
     Categories.add_member(:matched_details, Shapes::ShapeRef.new(shape: MatchedDetails, required: true, location_name: "MatchedDetails"))
+    Categories.add_member(:interaction_stage, Shapes::ShapeRef.new(shape: InteractionStage, location_name: "InteractionStage"))
     Categories.struct_class = Types::Categories
 
     CategoriesAttributeAndCondition.add_member(:tag_conditions, Shapes::ShapeRef.new(shape: TagAndConditionList, location_name: "TagConditions"))
@@ -100,6 +112,7 @@ module Aws::ConnectContactLens
     ExtractedInformation.add_member(:extraction_definition_display_label, Shapes::ShapeRef.new(shape: ExtractionDefinitionDisplayLabel, location_name: "ExtractionDefinitionDisplayLabel"))
     ExtractedInformation.add_member(:extracted_values, Shapes::ShapeRef.new(shape: ExtractedInformationValues, location_name: "ExtractedValues"))
     ExtractedInformation.add_member(:failure_code, Shapes::ShapeRef.new(shape: ExtractedInformationFailureCode, location_name: "FailureCode"))
+    ExtractedInformation.add_member(:interaction_stage, Shapes::ShapeRef.new(shape: InteractionStage, location_name: "InteractionStage"))
     ExtractedInformation.struct_class = Types::ExtractedInformation
 
     ExtractedInformationValue.add_member(:content, Shapes::ShapeRef.new(shape: ExtractedInformationContent, required: true, location_name: "Content"))
@@ -153,6 +166,7 @@ module Aws::ConnectContactLens
     RealtimeContactAnalysisSegment.add_member(:categories, Shapes::ShapeRef.new(shape: Categories, location_name: "Categories"))
     RealtimeContactAnalysisSegment.add_member(:post_contact_summary, Shapes::ShapeRef.new(shape: PostContactSummary, location_name: "PostContactSummary"))
     RealtimeContactAnalysisSegment.add_member(:extracted_information, Shapes::ShapeRef.new(shape: ExtractedInformation, location_name: "ExtractedInformation"))
+    RealtimeContactAnalysisSegment.add_member(:automated_interaction_summary, Shapes::ShapeRef.new(shape: AutomatedInteractionSummary, location_name: "AutomatedInteractionSummary"))
     RealtimeContactAnalysisSegment.struct_class = Types::RealtimeContactAnalysisSegment
 
     RealtimeContactAnalysisSegments.member = Shapes::ShapeRef.new(shape: RealtimeContactAnalysisSegment)
@@ -179,6 +193,8 @@ module Aws::ConnectContactLens
     Transcript.add_member(:sentiment, Shapes::ShapeRef.new(shape: SentimentValue, location_name: "Sentiment"))
     Transcript.add_member(:issues_detected, Shapes::ShapeRef.new(shape: IssuesDetected, location_name: "IssuesDetected"))
     Transcript.add_member(:language_code, Shapes::ShapeRef.new(shape: LanguageCode, location_name: "LanguageCode"))
+    Transcript.add_member(:interaction_stage, Shapes::ShapeRef.new(shape: InteractionStage, location_name: "InteractionStage"))
+    Transcript.add_member(:input_type, Shapes::ShapeRef.new(shape: InputType, location_name: "InputType"))
     Transcript.struct_class = Types::Transcript
 
 

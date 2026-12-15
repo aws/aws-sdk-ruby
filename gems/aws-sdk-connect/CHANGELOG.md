@@ -1,6 +1,41 @@
 Unreleased Changes
 ------------------
 
+1.308.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.307.0 (2026-12-09)
+------------------
+
+* Feature - This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+
+1.306.0 (2026-12-07)
+------------------
+
+* Feature - Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+
+1.305.0 (2026-12-04)
+------------------
+
+* Feature - Updating workspace visibility in docs for end customer workspace launch
+
+1.304.0 (2026-11-30)
+------------------
+
+* Feature - This is the combined reInvent release for Amazon Connect.
+
+1.303.0 (2026-11-19)
+------------------
+
+* Feature - Amazon Connect adds voicemail support, with new reference types, file use case types, contact details, and a voicemail task contact subtype for managing voicemail recordings and transcripts.
+
+1.302.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.301.0 (2026-11-17)
 ------------------
 

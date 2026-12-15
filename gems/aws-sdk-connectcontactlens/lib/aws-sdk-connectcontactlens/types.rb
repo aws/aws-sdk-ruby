@@ -23,6 +23,57 @@ module Aws::ConnectContactLens
       include Aws::Structure
     end
 
+    # Information about the automated interaction summary. This summary
+    # describes the self-service part of the contact, such as the
+    # customer's interaction with an interactive voice response (IVR)
+    # system, before the contact reaches an agent.
+    #
+    # @!attribute [rw] content
+    #   The content of the summary.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Whether the summary was successfully COMPLETED or FAILED to be
+    #   generated.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_code
+    #   If the summary failed to be generated, one of the following failure
+    #   codes occurs:
+    #
+    #   * `QUOTA_EXCEEDED`: The number of concurrent analytics jobs reached
+    #     your service quota.
+    #
+    #   * `INSUFFICIENT_CONVERSATION_CONTENT`: The automated interaction did
+    #     not have enough content to generate a summary.
+    #
+    #   * `FAILED_SAFETY_GUIDELINES`: The generated summary cannot be
+    #     provided because it failed to meet system safety guidelines.
+    #
+    #   * `INVALID_ANALYSIS_CONFIGURATION`: This code occurs when, for
+    #     example, you're using a [language][1] that isn't supported by
+    #     generative AI-powered summaries.
+    #
+    #   * `INTERNAL_ERROR`: Internal system error.
+    #
+    #   * `CRIS_ONLY_FEATURE`: The summary requires cross-Region inference,
+    #     which is not enabled for your instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/AutomatedInteractionSummary AWS API Documentation
+    #
+    class AutomatedInteractionSummary < Struct.new(
+      :content,
+      :status,
+      :failure_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Provides the category rules that are used to automatically categorize
     # contacts based on uttered keywords and phrases.
     #
@@ -35,11 +86,24 @@ module Aws::ConnectContactLens
     #   transcript.
     #   @return [Hash<String,Types::CategoryDetails>]
     #
+    # @!attribute [rw] interaction_stage
+    #   The stage of the contact in which the categories matched. The value
+    #   is one of the following:
+    #
+    #   * `AGENT_INTERACTION`: The part of the contact after an agent joins
+    #     and before the contact disconnects or the agent starts after
+    #     contact work (ACW).
+    #
+    #   * `AFTER_CONTACT_WORK`: After contact work (ACW), after the
+    #     conversation with the agent ends.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/Categories AWS API Documentation
     #
     class Categories < Struct.new(
       :matched_categories,
-      :matched_details)
+      :matched_details,
+      :interaction_stage)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -174,6 +238,13 @@ module Aws::ConnectContactLens
     #     available in Amazon Connect Customer instances.
     #   @return [String]
     #
+    # @!attribute [rw] interaction_stage
+    #   The stage of the contact from which the information was extracted.
+    #   For extracted information, the value is `AGENT_INTERACTION`: the
+    #   part of the contact after an agent joins and before the contact
+    #   disconnects or the agent starts after contact work (ACW).
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/ExtractedInformation AWS API Documentation
     #
     class ExtractedInformation < Struct.new(
@@ -181,7 +252,8 @@ module Aws::ConnectContactLens
       :extraction_definition_name,
       :extraction_definition_display_label,
       :extracted_values,
-      :failure_code)
+      :failure_code,
+      :interaction_stage)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -364,6 +436,9 @@ module Aws::ConnectContactLens
     #
     #   * `INTERNAL_ERROR`: Internal system error.
     #
+    #   * `CRIS_ONLY_FEATURE`: The summary requires cross-Region inference,
+    #     which is not enabled for your instance.
+    #
     #
     #
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens
@@ -415,13 +490,20 @@ module Aws::ConnectContactLens
     #   The extracted information from the conversation.
     #   @return [Types::ExtractedInformation]
     #
+    # @!attribute [rw] automated_interaction_summary
+    #   Information about the automated interaction summary. This summary
+    #   describes the self-service part of the contact, before the contact
+    #   reaches an agent.
+    #   @return [Types::AutomatedInteractionSummary]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/RealtimeContactAnalysisSegment AWS API Documentation
     #
     class RealtimeContactAnalysisSegment < Struct.new(
       :transcript,
       :categories,
       :post_contact_summary,
-      :extracted_information)
+      :extracted_information,
+      :automated_interaction_summary)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -519,6 +601,24 @@ module Aws::ConnectContactLens
     #   example, `en-US`.
     #   @return [String]
     #
+    # @!attribute [rw] interaction_stage
+    #   The stage of the contact in which this piece of transcript occurred.
+    #   For transcripts, the value is one of the following:
+    #
+    #   * `AUTOMATED_INTERACTION`: The self-service part of the contact,
+    #     such as an interactive voice response (IVR) system, before an
+    #     agent joins.
+    #
+    #   * `AGENT_INTERACTION`: The part of the contact after an agent joins
+    #     and before the contact disconnects or the agent starts after
+    #     contact work (ACW).
+    #   @return [String]
+    #
+    # @!attribute [rw] input_type
+    #   How the customer provided this input. Valid values are `VOICE` and
+    #   `DTMF` (keypad entry).
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/Transcript AWS API Documentation
     #
     class Transcript < Struct.new(
@@ -530,7 +630,9 @@ module Aws::ConnectContactLens
       :end_offset_millis,
       :sentiment,
       :issues_detected,
-      :language_code)
+      :language_code,
+      :interaction_stage,
+      :input_type)
       SENSITIVE = []
       include Aws::Structure
     end

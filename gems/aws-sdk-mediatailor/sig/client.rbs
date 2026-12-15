@@ -259,6 +259,7 @@ module Aws
         def clip_range: () -> Types::ClipRange
         def duration_millis: () -> ::Integer
         def audience_media: () -> ::Array[Types::AudienceMedia]
+        def scte_35_markers: () -> Types::Scte35Markers
         def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MediaTailor/Client.html#create_program-instance_method
@@ -287,6 +288,12 @@ module Aws
                             ?audience_media: Array[
                               Params::audience_media
                             ],
+                            ?scte_35_markers: {
+                              program_start_end_markers: {
+                                segmentation_upid_type: ::Integer,
+                                segmentation_upid: ::String
+                              }?
+                            },
                             ?tags: Hash[::String, ::String]
                           ) -> _CreateProgramResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProgramResponseSuccess
@@ -486,6 +493,7 @@ module Aws
         def clip_range: () -> Types::ClipRange
         def duration_millis: () -> ::Integer
         def audience_media: () -> ::Array[Types::AudienceMedia]
+        def scte_35_markers: () -> Types::Scte35Markers
         def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MediaTailor/Client.html#describe_program-instance_method
@@ -1076,6 +1084,7 @@ module Aws
         def duration_millis: () -> ::Integer
         def scheduled_start_time: () -> ::Time
         def audience_media: () -> ::Array[Types::AudienceMedia]
+        def scte_35_markers: () -> Types::Scte35Markers
         def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MediaTailor/Client.html#update_program-instance_method
@@ -1097,7 +1106,13 @@ module Aws
                             },
                             ?audience_media: Array[
                               Params::audience_media
-                            ]
+                            ],
+                            ?scte_35_markers: {
+                              program_start_end_markers: {
+                                segmentation_upid_type: ::Integer,
+                                segmentation_upid: ::String
+                              }?
+                            }
                           ) -> _UpdateProgramResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProgramResponseSuccess
 

@@ -117,14 +117,38 @@ module Aws::Glue
       SENSITIVE: []
     end
 
-    class AssetTypeFormReference
+    class AssetFormInput
       attr_accessor form_type_identifier: ::String
+      attr_accessor content: ::String
+      SENSITIVE: []
+    end
+
+    class AssetTypeFormOutput
+      attr_accessor form_type_id: ::String
       SENSITIVE: []
     end
 
     class AssetTypeItem
       attr_accessor id: ::String
       attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class AssetsExport
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class AssetsExportResult
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      attr_accessor s3_tables_export_state: Types::S3TablesExportState
+      SENSITIVE: []
+    end
+
+    class AssetsSyncConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor refresh_interval_minutes: ::Integer
+      attr_accessor managed_crawler_details: Types::ManagedCrawlerDetails
       SENSITIVE: []
     end
 
@@ -138,9 +162,9 @@ module Aws::Glue
     end
 
     class AssociateGlossaryTermsResponse
-      attr_accessor asset_identifier: ::String
+      attr_accessor asset_id: ::String
       attr_accessor iterable_form_name: ::String
-      attr_accessor item_identifier: ::String
+      attr_accessor item_id: ::String
       attr_accessor glossary_terms: ::Array[::String]
       SENSITIVE: []
     end
@@ -176,6 +200,7 @@ module Aws::Glue
       attr_accessor authentication_type: ("BASIC" | "OAUTH2" | "CUSTOM" | "IAM")
       attr_accessor secret_arn: ::String
       attr_accessor kms_key_arn: ::String
+      attr_accessor credential_broker_properties: Types::CredentialBrokerProperties
       attr_accessor o_auth_2_properties: Types::OAuth2Properties
       SENSITIVE: []
     end
@@ -185,6 +210,7 @@ module Aws::Glue
       attr_accessor o_auth_2_properties: Types::OAuth2PropertiesInput
       attr_accessor secret_arn: ::String
       attr_accessor kms_key_arn: ::String
+      attr_accessor credential_broker_properties: Types::CredentialBrokerProperties
       attr_accessor basic_authentication_credentials: Types::BasicAuthenticationCredentials
       attr_accessor custom_authentication_credentials: ::Hash[::String, ::String]
       SENSITIVE: [:custom_authentication_credentials]
@@ -664,6 +690,12 @@ module Aws::Glue
       attr_accessor table: ::String
       attr_accessor additional_delta_options: ::Hash[::String, ::String]
       attr_accessor output_schemas: ::Array[Types::GlueSchema]
+      SENSITIVE: []
+    end
+
+    class CatalogDiscoveryError
+      attr_accessor error_code: ::String
+      attr_accessor error_message: ::String
       SENSITIVE: []
     end
 
@@ -1293,6 +1325,9 @@ module Aws::Glue
       attr_accessor tables_created: ::Integer
       attr_accessor tables_updated: ::Integer
       attr_accessor tables_deleted: ::Integer
+      attr_accessor assets_created: ::Integer
+      attr_accessor assets_updated: ::Integer
+      attr_accessor assets_deleted: ::Integer
       SENSITIVE: []
     end
 
@@ -1325,6 +1360,7 @@ module Aws::Glue
       attr_accessor delta_targets: ::Array[Types::DeltaTarget]
       attr_accessor iceberg_targets: ::Array[Types::IcebergTarget]
       attr_accessor hudi_targets: ::Array[Types::HudiTarget]
+      attr_accessor lineage_targets: ::Array[Types::LineageTarget]
       SENSITIVE: []
     end
 
@@ -1507,7 +1543,7 @@ module Aws::Glue
       attr_accessor public_key: ::String
       attr_accessor public_keys: ::Array[::String]
       attr_accessor number_of_nodes: ::Integer
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor glue_version: ::String
       attr_accessor number_of_workers: ::Integer
       attr_accessor extra_python_libs_s3_path: ::String
@@ -1527,7 +1563,7 @@ module Aws::Glue
       attr_accessor yarn_endpoint_address: ::String
       attr_accessor zeppelin_remote_spark_interpreter_port: ::Integer
       attr_accessor number_of_nodes: ::Integer
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor glue_version: ::String
       attr_accessor number_of_workers: ::Integer
       attr_accessor availability_zone: ::String
@@ -1680,7 +1716,7 @@ module Aws::Glue
       attr_accessor notification_property: Types::NotificationProperty
       attr_accessor glue_version: ::String
       attr_accessor number_of_workers: ::Integer
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor code_gen_configuration_nodes: ::Hash[::String, Types::CodeGenConfigurationNode]
       attr_accessor execution_class: ("FLEX" | "STANDARD")
       attr_accessor source_control_details: Types::SourceControlDetails
@@ -1707,7 +1743,7 @@ module Aws::Glue
       attr_accessor role: ::String
       attr_accessor glue_version: ::String
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_retries: ::Integer
@@ -1823,7 +1859,7 @@ module Aws::Glue
       attr_accessor connections: Types::ConnectionsList
       attr_accessor max_capacity: ::Float
       attr_accessor number_of_workers: ::Integer
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor security_configuration: ::String
       attr_accessor glue_version: ::String
       attr_accessor tags: ::Hash[::String, ::String]
@@ -1923,6 +1959,13 @@ module Aws::Glue
       attr_accessor classification: ::String
       attr_accessor name: ::String
       attr_accessor row_tag: ::String
+      SENSITIVE: []
+    end
+
+    class CredentialBrokerProperties
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN" | "TOKEN_EXCHANGE")
+      attr_accessor scopes: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -2127,6 +2170,17 @@ module Aws::Glue
       attr_accessor observation_mode: ("SCHEDULED" | "FIXED")
       attr_accessor data_quality_rule_results: Types::DataQualityRuleResultsOptions
       attr_accessor observation_results: Types::ObservationResultsOptions
+      SENSITIVE: []
+    end
+
+    class DataQualityExport
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class DataQualityExportResult
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      attr_accessor s3_tables_export_state: Types::S3TablesExportState
       SENSITIVE: []
     end
 
@@ -2435,14 +2489,6 @@ module Aws::Glue
     class DeleteAssetResponse < Aws::EmptyStructure
     end
 
-    class DeleteAssetTypeRequest
-      attr_accessor identifier: ::String
-      SENSITIVE: []
-    end
-
-    class DeleteAssetTypeResponse < Aws::EmptyStructure
-    end
-
     class DeleteAttachmentRequest
       attr_accessor asset_identifier: ::String
       attr_accessor iterable_form_name: ::String
@@ -2452,9 +2498,10 @@ module Aws::Glue
     end
 
     class DeleteAttachmentResponse
-      attr_accessor asset_identifier: ::String
+      attr_accessor asset_id: ::String
       attr_accessor iterable_form_name: ::String
-      attr_accessor item_identifier: ::String
+      attr_accessor item_id: ::String
+      attr_accessor attachment_name: ::String
       SENSITIVE: []
     end
 
@@ -2911,7 +2958,7 @@ module Aws::Glue
       attr_accessor zeppelin_remote_spark_interpreter_port: ::Integer
       attr_accessor public_address: ::String
       attr_accessor status: ::String
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor glue_version: ::String
       attr_accessor number_of_workers: ::Integer
       attr_accessor number_of_nodes: ::Integer
@@ -2983,9 +3030,9 @@ module Aws::Glue
     end
 
     class DisassociateGlossaryTermsResponse
-      attr_accessor asset_identifier: ::String
+      attr_accessor asset_id: ::String
       attr_accessor iterable_form_name: ::String
-      attr_accessor item_identifier: ::String
+      attr_accessor item_id: ::String
       attr_accessor glossary_terms: ::Array[::String]
       SENSITIVE: []
     end
@@ -3192,6 +3239,7 @@ module Aws::Glue
       attr_accessor identifier: ::String
       attr_accessor connection_name: ::String
       attr_accessor connection_type: ::String
+      attr_accessor sync_configuration: Types::SyncConfiguration
       SENSITIVE: []
     end
 
@@ -3343,6 +3391,7 @@ module Aws::Glue
     class FormTypeItem
       attr_accessor id: ::String
       attr_accessor name: ::String
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -3373,7 +3422,7 @@ module Aws::Glue
     class GetAssetTypeResponse
       attr_accessor id: ::String
       attr_accessor name: ::String
-      attr_accessor forms: ::Hash[::String, Types::AssetTypeFormReference]
+      attr_accessor forms: ::Hash[::String, Types::AssetTypeFormOutput]
       SENSITIVE: []
     end
 
@@ -3410,6 +3459,15 @@ module Aws::Glue
     class GetBlueprintRunsResponse
       attr_accessor blueprint_runs: ::Array[Types::BlueprintRun]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetCatalogDiscoveryInput < Aws::EmptyStructure
+    end
+
+    class GetCatalogDiscoveryOutput
+      attr_accessor mode: ("OPTED_IN" | "OPTED_OUT")
+      attr_accessor errors: ::Array[Types::CatalogDiscoveryError]
       SENSITIVE: []
     end
 
@@ -3645,12 +3703,12 @@ module Aws::Glue
     end
 
     class GetDataCatalogExportConfigurationOutput
-      attr_accessor export_setting: ("ENABLED" | "DISABLED")
-      attr_accessor status: ("ENABLING" | "ENABLED" | "DISABLING" | "DISABLED" | "FAILED")
-      attr_accessor encryption_configuration: Types::ExportEncryptionConfiguration
-      attr_accessor s3_table_bucket_arn: ::String
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      attr_accessor s3_tables_configuration: Types::S3TablesConfigurationResult
+      attr_accessor assets: Types::AssetsExportResult
+      attr_accessor lineage: Types::LineageExportResult
+      attr_accessor data_quality: Types::DataQualityExportResult
       SENSITIVE: []
     end
 
@@ -3914,6 +3972,7 @@ module Aws::Glue
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor schema: ::String
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -3926,6 +3985,8 @@ module Aws::Glue
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -3940,6 +4001,8 @@ module Aws::Glue
       attr_accessor name: ::String
       attr_accessor short_description: ::String
       attr_accessor long_description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -4058,6 +4121,24 @@ module Aws::Glue
       SENSITIVE: []
     end
 
+    class GetLineageNodeRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetLineageNodeResponse
+      attr_accessor id: ::String
+      attr_accessor type_name: ::String
+      attr_accessor source_identifier: ::String
+      attr_accessor event_timestamp: ::Time
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor upstream_nodes: ::Array[Types::LineageNodeReference]
+      attr_accessor downstream_nodes: ::Array[Types::LineageNodeReference]
+      attr_accessor forms_output: ::Array[Types::LineageForm]
+      SENSITIVE: []
+    end
+
     class GetMLTaskRunRequest
       attr_accessor transform_id: ::String
       attr_accessor task_run_id: ::String
@@ -4113,7 +4194,7 @@ module Aws::Glue
       attr_accessor role: ::String
       attr_accessor glue_version: ::String
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_retries: ::Integer
@@ -4407,6 +4488,21 @@ module Aws::Glue
       SENSITIVE: []
     end
 
+    class GetSystemTableRequest
+      attr_accessor system_table_type: ::String
+      SENSITIVE: []
+    end
+
+    class GetSystemTableResponse
+      attr_accessor system_table_type: ::String
+      attr_accessor status: ::String
+      attr_accessor table_arn: ::String
+      attr_accessor status_details: ::String
+      attr_accessor encryption_configuration: Types::SystemTableEncryptionConfiguration
+      attr_accessor additional_configuration: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
     class GetTableOptimizerRequest
       attr_accessor catalog_id: ::String
       attr_accessor database_name: ::String
@@ -4688,6 +4784,8 @@ module Aws::Glue
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -4695,6 +4793,8 @@ module Aws::Glue
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor short_description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -5199,7 +5299,7 @@ module Aws::Glue
       attr_accessor allocated_capacity: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor security_configuration: ::String
       attr_accessor notification_property: Types::NotificationProperty
@@ -5262,7 +5362,7 @@ module Aws::Glue
       attr_accessor execution_time: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor security_configuration: ::String
       attr_accessor log_group_name: ::String
@@ -5292,7 +5392,7 @@ module Aws::Glue
       attr_accessor allocated_capacity: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor security_configuration: ::String
       attr_accessor notification_property: Types::NotificationProperty
@@ -5419,6 +5519,40 @@ module Aws::Glue
 
     class LineageConfiguration
       attr_accessor crawler_lineage_settings: ("ENABLE" | "DISABLE")
+      SENSITIVE: []
+    end
+
+    class LineageExport
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class LineageExportResult
+      attr_accessor s3_tables_export: ("ENABLED" | "DISABLED")
+      attr_accessor s3_tables_export_state: Types::S3TablesExportState
+      SENSITIVE: []
+    end
+
+    class LineageForm
+      attr_accessor type_name: ::String
+      attr_accessor content: ::String
+      SENSITIVE: []
+    end
+
+    class LineageNodeReference
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class LineageSyncConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor refresh_interval_minutes: ::Integer
+      attr_accessor managed_crawler_details: Types::ManagedCrawlerDetails
+      SENSITIVE: []
+    end
+
+    class LineageTarget
+      attr_accessor connection_name: ::String
       SENSITIVE: []
     end
 
@@ -5922,7 +6056,7 @@ module Aws::Glue
       attr_accessor role: ::String
       attr_accessor glue_version: ::String
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_retries: ::Integer
@@ -5938,6 +6072,13 @@ module Aws::Glue
     class MLUserDataEncryption
       attr_accessor ml_user_data_encryption_mode: ("DISABLED" | "SSE-KMS")
       attr_accessor kms_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class ManagedCrawlerDetails
+      attr_accessor crawler_arn: ::String
+      attr_accessor status: ("PROVISIONING" | "PROVISIONED" | "FAILED")
+      attr_accessor error: Types::ErrorDetail
       SENSITIVE: []
     end
 
@@ -6135,7 +6276,7 @@ module Aws::Glue
     end
 
     class OAuth2Properties
-      attr_accessor o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN")
+      attr_accessor o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN" | "TOKEN_EXCHANGE")
       attr_accessor o_auth_2_client_application: Types::OAuth2ClientApplication
       attr_accessor token_url: ::String
       attr_accessor token_url_parameters_map: ::Hash[::String, ::String]
@@ -6143,7 +6284,7 @@ module Aws::Glue
     end
 
     class OAuth2PropertiesInput
-      attr_accessor o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN")
+      attr_accessor o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN" | "TOKEN_EXCHANGE")
       attr_accessor o_auth_2_client_application: Types::OAuth2ClientApplication
       attr_accessor token_url: ::String
       attr_accessor token_url_parameters_map: ::Hash[::String, ::String]
@@ -6307,6 +6448,14 @@ module Aws::Glue
       SENSITIVE: []
     end
 
+    class PostLineageEventRequest
+      attr_accessor event: ::String
+      SENSITIVE: [:event]
+    end
+
+    class PostLineageEventResponse < Aws::EmptyStructure
+    end
+
     class PostgreSQLCatalogSource
       attr_accessor name: ::String
       attr_accessor database: ::String
@@ -6400,11 +6549,11 @@ module Aws::Glue
     end
 
     class PutAssetRequest
-      attr_accessor asset_type_id: ::String
+      attr_accessor asset_type_identifier: ::String
       attr_accessor identifier: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
-      attr_accessor forms: ::Hash[::String, Types::AssetFormEntry]
+      attr_accessor forms: ::Hash[::String, Types::AssetFormInput]
       attr_accessor client_token: ::String
       SENSITIVE: []
     end
@@ -6413,22 +6562,9 @@ module Aws::Glue
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor asset_type_id: ::String
       attr_accessor created_at: ::Time
       attr_accessor forms: ::Hash[::String, Types::AssetFormEntry]
-      SENSITIVE: []
-    end
-
-    class PutAssetTypeRequest
-      attr_accessor name: ::String
-      attr_accessor forms: ::Hash[::String, Types::AssetTypeFormReference]
-      attr_accessor client_token: ::String
-      SENSITIVE: []
-    end
-
-    class PutAssetTypeResponse
-      attr_accessor id: ::String
-      attr_accessor name: ::String
-      attr_accessor forms: ::Hash[::String, Types::AssetTypeFormReference]
       SENSITIVE: []
     end
 
@@ -6438,17 +6574,29 @@ module Aws::Glue
       attr_accessor item_identifier: ::String
       attr_accessor attachment_name: ::String
       attr_accessor content: ::String
-      attr_accessor form_type_id: ::String
+      attr_accessor form_type_identifier: ::String
       attr_accessor client_token: ::String
       SENSITIVE: []
     end
 
     class PutAttachmentResponse
-      attr_accessor asset_identifier: ::String
+      attr_accessor asset_id: ::String
       attr_accessor iterable_form_name: ::String
-      attr_accessor item_identifier: ::String
+      attr_accessor item_id: ::String
       attr_accessor attachment_name: ::String
+      attr_accessor content: ::String
       attr_accessor form_type_id: ::String
+      SENSITIVE: []
+    end
+
+    class PutCatalogDiscoveryInput
+      attr_accessor mode: ("OPTED_IN" | "OPTED_OUT")
+      SENSITIVE: []
+    end
+
+    class PutCatalogDiscoveryOutput
+      attr_accessor mode: ("OPTED_IN" | "OPTED_OUT")
+      attr_accessor errors: ::Array[Types::CatalogDiscoveryError]
       SENSITIVE: []
     end
 
@@ -6462,15 +6610,19 @@ module Aws::Glue
     end
 
     class PutDataCatalogExportConfigurationInput
-      attr_accessor export_setting: ("ENABLED" | "DISABLED")
-      attr_accessor encryption_configuration: Types::ExportEncryptionConfiguration
       attr_accessor client_token: ::String
+      attr_accessor s3_tables_configuration: Types::S3TablesConfiguration
+      attr_accessor assets: Types::AssetsExport
+      attr_accessor lineage: Types::LineageExport
+      attr_accessor data_quality: Types::DataQualityExport
       SENSITIVE: []
     end
 
     class PutDataCatalogExportConfigurationOutput
-      attr_accessor export_setting: ("ENABLED" | "DISABLED")
-      attr_accessor encryption_configuration: Types::ExportEncryptionConfiguration
+      attr_accessor s3_tables_configuration: Types::S3TablesConfiguration
+      attr_accessor assets: Types::AssetsExport
+      attr_accessor lineage: Types::LineageExport
+      attr_accessor data_quality: Types::DataQualityExport
       SENSITIVE: []
     end
 
@@ -7095,6 +7247,22 @@ module Aws::Glue
       SENSITIVE: []
     end
 
+    class S3TablesConfiguration
+      attr_accessor encryption_configuration: Types::ExportEncryptionConfiguration
+      SENSITIVE: []
+    end
+
+    class S3TablesConfigurationResult
+      attr_accessor table_bucket_arn: ::String
+      attr_accessor encryption_configuration: Types::ExportEncryptionConfiguration
+      SENSITIVE: []
+    end
+
+    class S3TablesExportState
+      attr_accessor status: ("ENABLING" | "ENABLED" | "DISABLING" | "DISABLED" | "FAILED")
+      SENSITIVE: []
+    end
+
     class S3Target
       attr_accessor path: ::String
       attr_accessor exclusions: ::Array[::String]
@@ -7201,7 +7369,7 @@ module Aws::Glue
 
     class SearchAttributeFilter
       attr_accessor attribute: ::String
-      attr_accessor operator: ("equals" | "greaterThan" | "greaterThanOrEquals" | "lessThan" | "lessThanOrEquals" | "notExists")
+      attr_accessor comparator: ("EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUALS" | "LESS_THAN" | "LESS_THAN_OR_EQUALS" | "NOT_EXISTS")
       attr_accessor value: Types::SearchFilterValue
       SENSITIVE: []
     end
@@ -7260,8 +7428,9 @@ module Aws::Glue
 
     class SearchResultItem
       attr_accessor id: ::String
-      attr_accessor asset_name: ::String
-      attr_accessor asset_description: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor asset_type_id: ::String
       SENSITIVE: []
@@ -7340,7 +7509,7 @@ module Aws::Glue
       attr_accessor security_configuration: ::String
       attr_accessor glue_version: ::String
       attr_accessor number_of_workers: ::Integer
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor completed_on: ::Time
       attr_accessor execution_time: ::Float
       attr_accessor dpu_seconds: ::Float
@@ -7629,7 +7798,7 @@ module Aws::Glue
       attr_accessor max_capacity: ::Float
       attr_accessor security_configuration: ::String
       attr_accessor notification_property: Types::NotificationProperty
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor execution_class: ("FLEX" | "STANDARD")
       attr_accessor execution_role_session_policy: ::String
@@ -7910,6 +8079,19 @@ module Aws::Glue
     class SupportedDialect
       attr_accessor dialect: ("REDSHIFT" | "ATHENA" | "SPARK")
       attr_accessor dialect_version: ::String
+      SENSITIVE: []
+    end
+
+    class SyncConfiguration
+      attr_accessor role_arn: ::String
+      attr_accessor assets_sync_configuration: Types::AssetsSyncConfiguration
+      attr_accessor lineage_sync_configuration: Types::LineageSyncConfiguration
+      SENSITIVE: []
+    end
+
+    class SystemTableEncryptionConfiguration
+      attr_accessor encryption_type: ::String
+      attr_accessor kms_key_arn: ::String
       SENSITIVE: []
     end
 
@@ -8603,7 +8785,7 @@ module Aws::Glue
       attr_accessor role: ::String
       attr_accessor glue_version: ::String
       attr_accessor max_capacity: ::Float
-      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+      attr_accessor worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
       attr_accessor number_of_workers: ::Integer
       attr_accessor timeout: ::Integer
       attr_accessor max_retries: ::Integer
@@ -8675,6 +8857,17 @@ module Aws::Glue
     class UpdateSourceControlFromJobResponse
       attr_accessor job_name: ::String
       SENSITIVE: []
+    end
+
+    class UpdateSystemTableRequest
+      attr_accessor system_table_type: ::String
+      attr_accessor action: ::String
+      attr_accessor encryption_configuration: Types::SystemTableEncryptionConfiguration
+      attr_accessor additional_configuration: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class UpdateSystemTableResponse < Aws::EmptyStructure
     end
 
     class UpdateTableOptimizerRequest

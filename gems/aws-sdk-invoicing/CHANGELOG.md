@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.46.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.45.0 (2026-12-08)
+------------------
+
+* Feature - Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+
+1.44.0 (2026-12-04)
+------------------
+
+* Feature - Add Zip as an AWS-supported 3rd party procurement portal.
+
+1.43.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.42.0 (2026-11-16)
 ------------------
 

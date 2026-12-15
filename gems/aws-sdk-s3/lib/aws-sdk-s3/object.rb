@@ -1333,11 +1333,16 @@ module Aws::S3
     #   [4]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk
     #   [5]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk
     # @option options [String] :storage_class
-    #   If the `x-amz-storage-class` header is not used, the copied object
-    #   will be stored in the `STANDARD` Storage Class by default. The
-    #   `STANDARD` storage class provides high durability and high
-    #   availability. Depending on performance needs, you can specify a
-    #   different Storage Class.
+    #   If you don't specify a storage class, the copied object is stored in
+    #   the destination bucket's default storage class, which is `STANDARD`
+    #   unless you set a different default. The copy uses the destination
+    #   bucket's default storage class and does not inherit the storage class
+    #   of the source object. For more information, see [Setting the default
+    #   storage class for a bucket][1] in the *Amazon S3 User Guide*. A
+    #   storage class that you specify on the request takes precedence over
+    #   the bucket default. The `STANDARD` storage class provides high
+    #   durability and high availability. Depending on performance needs, you
+    #   can specify a different Storage Class.
     #
     #   <note markdown="1"> * <b>Directory buckets </b> - Directory buckets only support
     #     `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
@@ -1354,7 +1359,7 @@ module Aws::S3
     #   You can use the `CopyObject` action to change the storage class of an
     #   object that is already stored in Amazon S3 by using the
     #   `x-amz-storage-class` header. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   Before using an object as a source object for the copy operation, you
     #   must restore a copy of it if it meets any of the following conditions:
@@ -1363,18 +1368,19 @@ module Aws::S3
     #     `DEEP_ARCHIVE`.
     #
     #   * The storage class of the source object is `INTELLIGENT_TIERING` and
-    #     it's [S3 Intelligent-Tiering access tier][2] is `Archive Access` or
+    #     it's [S3 Intelligent-Tiering access tier][3] is `Archive Access` or
     #     `Deep Archive Access`.
     #
-    #   For more information, see [RestoreObject][3] and [Copying Objects][4]
+    #   For more information, see [RestoreObject][4] and [Copying Objects][5]
     #   in the *Amazon S3 User Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
-    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
-    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
-    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
+    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
+    #   [5]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
     # @option options [String] :website_redirect_location
     #   If the destination bucket is configured as a website, redirects
     #   requests for this object copy to another object in the same bucket or
@@ -2420,11 +2426,15 @@ module Aws::S3
     #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
     #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
     # @option options [String] :storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can specify
-    #   a different Storage Class. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a different
+    #   default. For more information, see [Setting the default storage class
+    #   for a bucket][1] in the *Amazon S3 User Guide*. A storage class that
+    #   you specify on the request takes precedence over the bucket default.
+    #   The STANDARD storage class provides high durability and high
+    #   availability. Depending on performance needs, you can specify a
+    #   different Storage Class. For more information, see [Storage
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
     #     Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3
@@ -2436,7 +2446,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     # @option options [String] :website_redirect_location
     #   If the bucket is configured as a website, redirects requests for this
     #   object to another object in the same bucket or to an external URL.
@@ -3116,11 +3127,15 @@ module Aws::S3
     #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
     #   [5]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
     # @option options [String] :storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can specify
-    #   a different Storage Class. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a different
+    #   default. For more information, see [Setting the default storage class
+    #   for a bucket][1] in the *Amazon S3 User Guide*. A storage class that
+    #   you specify on the request takes precedence over the bucket default.
+    #   The STANDARD storage class provides high durability and high
+    #   availability. Depending on performance needs, you can specify a
+    #   different Storage Class. For more information, see [Storage
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
     #     Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3
@@ -3132,7 +3147,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     # @option options [String] :website_redirect_location
     #   If the bucket is configured as a website, redirects requests for this
     #   object to another object in the same bucket or to an external URL.

@@ -1,0 +1,48 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module CloudExtensions
+    module Params
+      type authentication = {
+      none: bool?,
+      runtime_credentials: {
+      }?,
+      extension_key: {
+        access_key_id: ::String?,
+        secret_key: {
+          literal: ::String?,
+          reference: ::String?
+        }?
+      }?
+    }
+
+      type http_interface_defaults = {
+      authentication: Params::authentication?
+    }
+
+      type interface_defaults = {
+      http: Params::http_interface_defaults?
+    }
+
+      type extension_defaults = {
+      execution_role: ::String?,
+      interface_defaults: Params::interface_defaults?
+    }
+
+      type http_interface_options = {
+      authentication: Params::authentication?,
+      base_path: ::String?
+    }
+
+      type interface_options = {
+      http: Params::http_interface_options?
+    }
+
+    end
+  end
+end

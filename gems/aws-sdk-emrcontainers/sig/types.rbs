@@ -475,7 +475,7 @@ module Aws::EMRContainers
       attr_accessor container_provider_type: ("EKS")
       attr_accessor created_after: ::Time
       attr_accessor created_before: ::Time
-      attr_accessor states: ::Array[("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED")]
+      attr_accessor states: ::Array[("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED" | "SUBMITTED" | "BOOTSTRAPPING" | "TERMINATED_WITH_ERRORS")]
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       attr_accessor eks_access_entry_integrated: bool
@@ -676,7 +676,7 @@ module Aws::EMRContainers
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor arn: ::String
-      attr_accessor state: ("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED")
+      attr_accessor state: ("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED" | "SUBMITTED" | "BOOTSTRAPPING" | "TERMINATED_WITH_ERRORS")
       attr_accessor container_provider: Types::ContainerProvider
       attr_accessor created_at: ::Time
       attr_accessor tags: ::Hash[::String, ::String]
@@ -684,6 +684,8 @@ module Aws::EMRContainers
       attr_accessor session_enabled: bool
       attr_accessor scheduler_configuration: Types::SchedulerConfiguration
       attr_accessor scheduler_status: Types::SchedulerStatus
+      attr_accessor state_details: ::String
+      attr_accessor failure_reason: ("INTERNAL_ERROR" | "USER_ERROR" | "VALIDATION_ERROR" | "CLUSTER_UNAVAILABLE")
       SENSITIVE: []
     end
   end

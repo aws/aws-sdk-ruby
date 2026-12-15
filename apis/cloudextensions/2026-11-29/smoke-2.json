@@ -1,0 +1,116 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "GetProfileNotFound",
+    "operationName" : "GetProfile",
+    "input" : {
+      "identifier" : "00000000000"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListProfileEntriesProfileNotFound",
+    "operationName" : "ListProfileEntries",
+    "input" : {
+      "profileIdentifier" : "00000000000"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListExtensionVersionsNotFound",
+    "operationName" : "ListExtensionVersions",
+    "input" : {
+      "identifier" : "aws:smoke-test-missing"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListProfilesSuccess",
+    "operationName" : "ListProfiles",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetExtensionNotFound",
+    "operationName" : "GetExtension",
+    "input" : {
+      "identifier" : "aws:smoke-test-missing"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetProfileEntryProfileNotFound",
+    "operationName" : "GetProfileEntry",
+    "input" : {
+      "profileIdentifier" : "00000000000",
+      "identifier" : "00000000000"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListExtensionsSuccess",
+    "operationName" : "ListExtensions",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

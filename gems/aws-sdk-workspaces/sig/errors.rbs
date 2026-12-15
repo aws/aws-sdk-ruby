@@ -20,6 +20,7 @@ module Aws
       end
       class ConflictException < ServiceError
         def message: () -> ::String
+        def resource_id: () -> ::String
       end
       class IncompatibleApplicationsException < ServiceError
       end
@@ -44,6 +45,9 @@ module Aws
         def message: () -> ::String
         def reason: () -> ::String
       end
+      class PolicyApplyFailedException < ServiceError
+        def message: () -> ::String
+      end
       class ResourceAlreadyExistsException < ServiceError
         def message: () -> ::String
       end
@@ -63,10 +67,21 @@ module Aws
       class ResourceNotFoundException < ServiceError
         def message: () -> ::String
         def resource_id: () -> ::String
+        def resource_type: () -> ::String
       end
       class ResourceUnavailableException < ServiceError
         def message: () -> ::String
         def resource_id: () -> ::String
+      end
+      class ServiceQuotaExceededException < ServiceError
+        def message: () -> ::String
+        def resource_id: () -> ::String
+        def resource_type: () -> ::String
+        def service_code: () -> ::String
+        def quota_code: () -> ::String
+      end
+      class ThrottlingException < ServiceError
+        def message: () -> ::String
       end
       class UnsupportedNetworkConfigurationException < ServiceError
         def message: () -> ::String

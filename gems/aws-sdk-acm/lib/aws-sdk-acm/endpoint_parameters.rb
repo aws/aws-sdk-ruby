@@ -31,7 +31,7 @@ module Aws::ACM
   #   @return [boolean]
   #
   # @!attribute service_type
-  #   The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+  #   The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
   #
   #   @return [string]
   #

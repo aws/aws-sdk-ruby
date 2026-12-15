@@ -295,6 +295,26 @@ module Aws::EC2
       data[:instance_type_specification]
     end
 
+    # The organization path of the account that owns the AMI, as it was when
+    # the AMI was created, in the format of the `aws:PrincipalOrgPaths`
+    # condition key. When present, the list contains one path. Amazon EC2
+    # records the path when the owning account creates the AMI, if the
+    # account's organization has image organization path stamping enabled
+    # in that Amazon Web Services Region. The path doesn't change if the
+    # account later moves to another organizational unit or organization,
+    # and Amazon EC2 doesn't add it to AMIs that already exist.
+    #
+    # For more information, see [Organization path on AMIs][1] in the
+    # *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html
+    # @return [Array<Types::OwnerOrganizationPath>]
+    def owner_organization_paths
+      data[:owner_organization_paths]
+    end
+
     # The location of the AMI.
     # @return [String]
     def image_location

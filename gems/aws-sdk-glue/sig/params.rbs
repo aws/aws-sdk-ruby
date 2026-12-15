@@ -63,6 +63,40 @@ module Aws
       last_analyzed_time: ::Time?
     }
 
+      type managed_crawler_details = {
+      crawler_arn: ::String?,
+      status: ("PROVISIONING" | "PROVISIONED" | "FAILED"),
+      error: {
+        error_code: ::String?,
+        error_message: ::String?
+      }?
+    }
+
+      type assets_sync_configuration = {
+      status: ("ENABLED" | "DISABLED"),
+      refresh_interval_minutes: ::Integer?,
+      managed_crawler_details: Params::managed_crawler_details?
+    }
+
+      type lineage_sync_configuration = {
+      status: ("ENABLED" | "DISABLED"),
+      refresh_interval_minutes: ::Integer?,
+      managed_crawler_details: Params::managed_crawler_details?
+    }
+
+      type sync_configuration = {
+      role_arn: ::String,
+      assets_sync_configuration: Params::assets_sync_configuration?,
+      lineage_sync_configuration: Params::lineage_sync_configuration?
+    }
+
+      type federated_catalog = {
+      identifier: ::String?,
+      connection_name: ::String?,
+      connection_type: ::String?,
+      sync_configuration: Params::sync_configuration?
+    }
+
       type catalog_properties = {
       data_lake_access_properties: {
         data_lake_access: bool?,
@@ -81,11 +115,7 @@ module Aws
 
       type catalog_input = {
       description: ::String?,
-      federated_catalog: {
-        identifier: ::String?,
-        connection_name: ::String?,
-        connection_type: ::String?
-      }?,
+      federated_catalog: Params::federated_catalog?,
       parameters: Hash[::String, ::String]?,
       target_redshift_catalog: {
         catalog_arn: ::String
@@ -112,7 +142,7 @@ module Aws
     }
 
       type o_auth_2_properties_input = {
-      o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN")?,
+      o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN" | "TOKEN_EXCHANGE")?,
       o_auth_2_client_application: {
         user_managed_client_application_client_id: ::String?,
         aws_managed_client_application_reference: ::String?
@@ -136,6 +166,11 @@ module Aws
       o_auth_2_properties: Params::o_auth_2_properties_input?,
       secret_arn: ::String?,
       kms_key_arn: ::String?,
+      credential_broker_properties: {
+        credential_provider_arn: ::String?,
+        o_auth_2_grant_type: ("AUTHORIZATION_CODE" | "CLIENT_CREDENTIALS" | "JWT_BEARER" | "REFRESH_TOKEN" | "TOKEN_EXCHANGE")?,
+        scopes: Array[::String]?
+      }?,
       basic_authentication_credentials: {
         username: ::String?,
         password: ::String?
@@ -219,6 +254,11 @@ module Aws
           connection_name: ::String?,
           exclusions: Array[::String]?,
           maximum_traversal_depth: ::Integer?
+        }
+      ]?,
+      lineage_targets: Array[
+        {
+          connection_name: ::String
         }
       ]?
     }
@@ -2201,7 +2241,7 @@ module Aws
           or_any_filters: untyped?,
           attribute_filter: {
             attribute: ::String,
-            operator: ("equals" | "greaterThan" | "greaterThanOrEquals" | "lessThan" | "lessThanOrEquals" | "notExists"),
+            comparator: ("EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUALS" | "LESS_THAN" | "LESS_THAN_OR_EQUALS" | "NOT_EXISTS")?,
             value: {
               string_value: ::String?,
               long_value: ::Integer?
@@ -2222,7 +2262,7 @@ module Aws
           or_any_filters: untyped?,
           attribute_filter: {
             attribute: ::String,
-            operator: ("equals" | "greaterThan" | "greaterThanOrEquals" | "lessThan" | "lessThanOrEquals" | "notExists"),
+            comparator: ("EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUALS" | "LESS_THAN" | "LESS_THAN_OR_EQUALS" | "NOT_EXISTS")?,
             value: {
               string_value: ::String?,
               long_value: ::Integer?
@@ -2239,7 +2279,7 @@ module Aws
       ]?,
       attribute_filter: {
         attribute: ::String,
-        operator: ("equals" | "greaterThan" | "greaterThanOrEquals" | "lessThan" | "lessThanOrEquals" | "notExists"),
+        comparator: ("EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUALS" | "LESS_THAN" | "LESS_THAN_OR_EQUALS" | "NOT_EXISTS")?,
         value: {
           string_value: ::String?,
           long_value: ::Integer?

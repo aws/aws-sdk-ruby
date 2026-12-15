@@ -33,17 +33,31 @@ module Aws::STS
   #    * This error class is not used. `IDPCommunicationError` is used during parsing instead.
   # * {IDPRejectedClaimException}
   #    * This error class is not used. `IDPRejectedClaim` is used during parsing instead.
+  # * {InsufficientSessionLifetimeException}
+  #    * This error class is not used. `InsufficientSessionLifetime` is used during parsing instead.
+  # * {InvalidAttestationDocumentException}
+  #    * This error class is not used. `InvalidAttestationDocument` is used during parsing instead.
   # * {InvalidAuthorizationMessageException}
+  # * {InvalidContextAssertionException}
+  #    * This error class is not used. `InvalidContextAssertion` is used during parsing instead.
   # * {InvalidIdentityTokenException}
   #    * This error class is not used. `InvalidIdentityToken` is used during parsing instead.
+  # * {InvalidSubjectCredentialsException}
+  #    * This error class is not used. `InvalidSubjectCredentials` is used during parsing instead.
+  # * {InvalidWorkloadIdentityConfigurationException}
+  #    * This error class is not used. `InvalidWorkloadIdentityConfiguration` is used during parsing instead.
   # * {JWTPayloadSizeExceededException}
+  # * {MalformedCertificateSigningRequestException}
   # * {MalformedPolicyDocumentException}
   #    * This error class is not used. `MalformedPolicyDocument` is used during parsing instead.
   # * {OutboundWebIdentityFederationDisabledException}
   # * {PackedPolicyTooLargeException}
   #    * This error class is not used. `PackedPolicyTooLarge` is used during parsing instead.
   # * {RegionDisabledException}
+  # * {RegionalSignerUnavailableException}
+  # * {ResourceNotFoundException}
   # * {SessionDurationEscalationException}
+  # * {SignerNotConfiguredException}
   #
   # Additionally, error classes are dynamically generated for service errors based on the error code
   # if they are not defined above.
@@ -115,11 +129,67 @@ module Aws::STS
       end
     end
 
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InsufficientSessionLifetime` instead.
+    class InsufficientSessionLifetimeException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::InsufficientSessionLifetimeException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidAttestationDocument` instead.
+    class InvalidAttestationDocumentException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::InvalidAttestationDocumentException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def reason
+        @data[:reason]
+      end
+    end
+
     class InvalidAuthorizationMessageException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::STS::Types::InvalidAuthorizationMessageException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidContextAssertion` instead.
+    class InvalidContextAssertionException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::InvalidContextAssertionException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -147,11 +217,65 @@ module Aws::STS
       end
     end
 
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidSubjectCredentials` instead.
+    class InvalidSubjectCredentialsException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::InvalidSubjectCredentialsException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidWorkloadIdentityConfiguration` instead.
+    class InvalidWorkloadIdentityConfigurationException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::InvalidWorkloadIdentityConfigurationException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def reason
+        @data[:reason]
+      end
+    end
+
     class JWTPayloadSizeExceededException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::STS::Types::JWTPayloadSizeExceededException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class MalformedCertificateSigningRequestException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::MalformedCertificateSigningRequestException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -226,11 +350,66 @@ module Aws::STS
       end
     end
 
+    class RegionalSignerUnavailableException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::RegionalSignerUnavailableException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class ResourceNotFoundException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::ResourceNotFoundException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def resource_id
+        @data[:resource_id]
+      end
+
+      # @return [String]
+      def resource_type
+        @data[:resource_type]
+      end
+    end
+
     class SessionDurationEscalationException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::STS::Types::SessionDurationEscalationException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class SignerNotConfiguredException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::STS::Types::SignerNotConfiguredException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

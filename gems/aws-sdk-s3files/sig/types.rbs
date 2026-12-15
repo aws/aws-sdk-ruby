@@ -67,6 +67,20 @@ module Aws::S3Files
       SENSITIVE: []
     end
 
+    class CreateMountSessionRequest
+      attr_accessor file_system_id: ::String
+      attr_accessor preferred_availability_zone_id: ::String
+      attr_accessor network_origin: ("AWS_NETWORK" | "EXTERNAL_NETWORK")
+      SENSITIVE: []
+    end
+
+    class CreateMountSessionResponse
+      attr_accessor file_system_id: ::String
+      attr_accessor preferred_availability_zone_id: ::String
+      attr_accessor endpoints: ::Array[Types::MountSessionEndpoint]
+      SENSITIVE: []
+    end
+
     class CreateMountTargetRequest
       attr_accessor file_system_id: ::String
       attr_accessor subnet_id: ::String
@@ -315,6 +329,16 @@ module Aws::S3Files
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor next_token: ::String
       SENSITIVE: []
+    end
+
+    class MountSessionEndpoint
+      attr_accessor availability_zone_id: ::String
+      attr_accessor ipv4_address: ::String
+      attr_accessor ipv6_address: ::String
+      attr_accessor port: ::Integer
+      attr_accessor mount_token: ::String
+      attr_accessor issued_at: ::Time
+      SENSITIVE: [:mount_token]
     end
 
     class PosixUser

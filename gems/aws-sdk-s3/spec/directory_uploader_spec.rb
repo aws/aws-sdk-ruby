@@ -16,7 +16,7 @@ module Aws
         end
       end
 
-      describe '#upload', :jruby_flaky do
+      describe '#upload' do
         let(:temp_dir) { Dir.mktmpdir }
 
         before do
@@ -45,9 +45,9 @@ module Aws
 
         it 'can be aborted mid-upload' do
           call_count = 0
+          mutex = Mutex.new
           allow(client).to receive(:put_object) do
-            call_count += 1
-            uploader.abort if call_count == 2
+            uploader.abort if mutex.synchronize { (call_count += 1) == 2 }
           end
 
           expect do
@@ -131,6 +131,17 @@ module Aws
             expect(result[:completed_uploads]).to eq(4)
           end
 
+          it 'applies only to files when uploading recursively' do
+            uploaded_keys = []
+            mutex = Mutex.new
+            allow(client).to receive(:put_object) { |p| mutex.synchronize { uploaded_keys << p[:key] } }
+            filter_callback = ->(_path, file) { File.extname(file) == '.jpg' }
+            result = uploader.upload(temp_dir, 'test-bucket', recursive: true, filter_callback: filter_callback)
+
+            expect(uploaded_keys).to contain_exactly('images/photo1.jpg', 'images/thumbnails/thumb.jpg')
+            expect(result[:completed_uploads]).to eq(2)
+          end
+
           it 'raises instead of hanging when the callback raises a non-StandardError',
              thread_report_on_exception: false do
             filter_callback = ->(_path, file) { file == 'medium.log' ? raise(SystemStackError, 'filter failed') : true }
@@ -140,7 +151,7 @@ module Aws
           end
         end
 
-        context 'request callbacks', :jruby_flaky do
+        context 'request callbacks' do
           it 'modifies upload parameters' do
             uploaded_params = []
             mutex = Mutex.new

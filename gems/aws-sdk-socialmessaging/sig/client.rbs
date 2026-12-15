@@ -250,6 +250,15 @@ module Aws
                                              ) -> _DeleteWhatsAppMessageTemplateResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWhatsAppMessageTemplateResponseSuccess
 
+      interface _DeleteWhatsAppUsernameResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWhatsAppUsernameOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SocialMessaging/Client.html#delete_whats_app_username-instance_method
+      def delete_whats_app_username: (
+                                       origination_phone_number_id: ::String
+                                     ) -> _DeleteWhatsAppUsernameResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWhatsAppUsernameResponseSuccess
+
       interface _DeprecateWhatsAppFlowResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeprecateWhatsAppFlowOutput]
       end
@@ -461,6 +470,16 @@ module Aws
                                            ) -> _ListWhatsAppTemplateLibraryResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWhatsAppTemplateLibraryResponseSuccess
 
+      interface _ListWhatsAppUsernameSuggestionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWhatsAppUsernameSuggestionsOutput]
+        def meta_username_suggestions: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SocialMessaging/Client.html#list_whats_app_username_suggestions-instance_method
+      def list_whats_app_username_suggestions: (
+                                                 origination_phone_number_id: ::String
+                                               ) -> _ListWhatsAppUsernameSuggestionsResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWhatsAppUsernameSuggestionsResponseSuccess
+
       interface _PostWhatsAppMessageMediaResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PostWhatsAppMessageMediaOutput]
         def media_id: () -> ::String
@@ -664,6 +683,18 @@ module Aws
                                                ?cta_url_link_tracking_opted_out: bool
                                              ) -> _UpdateWhatsAppMessageTemplateResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateWhatsAppMessageTemplateResponseSuccess
+
+      interface _UpdateWhatsAppUsernameResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateWhatsAppUsernameOutput]
+        def status: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SocialMessaging/Client.html#update_whats_app_username-instance_method
+      def update_whats_app_username: (
+                                       origination_phone_number_id: ::String,
+                                       username: ::String,
+                                       ?transfer_action: ::String
+                                     ) -> _UpdateWhatsAppUsernameResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateWhatsAppUsernameResponseSuccess
     end
   end
 end

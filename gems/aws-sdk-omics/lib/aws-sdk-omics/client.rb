@@ -2966,6 +2966,7 @@ module Aws::Omics
     #   resp.default_run_setting.configuration_name #=> String
     #   resp.default_run_setting.session_policy #=> String
     #   resp.default_run_setting.scratch_storage_mode #=> String, one of "LOCAL", "SHARED"
+    #   resp.default_run_setting.requester_pays_enabled #=> Boolean
     #   resp.submission_summary.successful_start_submission_count #=> Integer
     #   resp.submission_summary.failed_start_submission_count #=> Integer
     #   resp.submission_summary.pending_start_submission_count #=> Integer
@@ -3624,6 +3625,8 @@ module Aws::Omics
     #   * {Types::GetRunResponse#engine_settings #engine_settings} => Hash,Array,String,Numeric,Boolean
     #   * {Types::GetRunResponse#session_policy #session_policy} => String
     #   * {Types::GetRunResponse#output_uri_prefix_mode #output_uri_prefix_mode} => String
+    #   * {Types::GetRunResponse#requester_pays_enabled #requester_pays_enabled} => Boolean
+    #   * {Types::GetRunResponse#parameters_uri #parameters_uri} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -3667,6 +3670,7 @@ module Aws::Omics
     #   resp.failure_reason #=> String
     #   resp.log_location.engine_log_stream #=> String
     #   resp.log_location.run_log_stream #=> String
+    #   resp.log_location.manifest_log_stream #=> String
     #   resp.uuid #=> String
     #   resp.run_output_uri #=> String
     #   resp.storage_type #=> String, one of "STATIC", "DYNAMIC"
@@ -3686,6 +3690,8 @@ module Aws::Omics
     #   resp.vpc_config.vpc_owner_account_id #=> String
     #   resp.session_policy #=> String
     #   resp.output_uri_prefix_mode #=> String, one of "SERVICE_DEFINED", "NONE_WITH_OVERWRITE"
+    #   resp.requester_pays_enabled #=> Boolean
+    #   resp.parameters_uri #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -3830,6 +3836,8 @@ module Aws::Omics
     #   * {Types::GetRunTaskResponse#failure_reason #failure_reason} => String
     #   * {Types::GetRunTaskResponse#image_details #image_details} => Types::ImageDetails
     #   * {Types::GetRunTaskResponse#uuid #uuid} => String
+    #   * {Types::GetRunTaskResponse#networking_mode #networking_mode} => String
+    #   * {Types::GetRunTaskResponse#configuration #configuration} => Types::ConfigurationDetails
     #
     # @example Request syntax with placeholder values
     #
@@ -3859,6 +3867,10 @@ module Aws::Omics
     #   resp.image_details.image_digest #=> String
     #   resp.image_details.source_image #=> String
     #   resp.uuid #=> String
+    #   resp.networking_mode #=> String, one of "RESTRICTED", "VPC"
+    #   resp.configuration.name #=> String
+    #   resp.configuration.arn #=> String
+    #   resp.configuration.uuid #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -6455,7 +6467,9 @@ module Aws::Omics
     #   Parameters for the run. The run needs all required parameters and can
     #   include optional parameters. The run cannot include any parameters
     #   that are not defined in the parameter template. To retrieve parameters
-    #   from the run, use the GetRun API operation.
+    #   from the run, use the GetRun API operation. To supply the parameters
+    #   in a file in S3 instead, use `parametersUri`. Specify either
+    #   `parameters` or `parametersUri`, not both.
     #
     #   Document type used to carry open content
     #   (Hash,Array,String,Numeric,Boolean). A document type value is
@@ -6565,7 +6579,7 @@ module Aws::Omics
     # @option params [Hash,Array,String,Numeric,Boolean] :engine_settings
     #   Engine-specific settings for the workflow run. Use this field to
     #   specify configuration options that are specific to the workflow engine
-    #   (for example, Nextflow profiles).
+    #   (for example, Nextflow profiles, Nextflow runtime configuration).
     #
     #   Document type used to carry open content
     #   (Hash,Array,String,Numeric,Boolean). A document type value is
@@ -6576,6 +6590,30 @@ module Aws::Omics
     #   You can control the path prefixes that the service adds beneath
     #   `outputUri`. If you don't specify a value, the service uses
     #   `SERVICE_DEFINED`, which adds a run-specific prefix.
+    #
+    # @option params [Boolean] :requester_pays_enabled
+    #   Specifies whether the workflow run that this request starts can read
+    #   inputs from Amazon S3 buckets that use Requester Pays. Your account
+    #   pays the request and data transfer charges for those reads. The
+    #   default is `false`.
+    #
+    # @option params [String] :parameters_uri
+    #   The S3 URI of a JSON file that contains the run parameters. Use this
+    #   field instead of `parameters` when your parameters are too large for
+    #   the request. Specify either `parameters` or `parametersUri`, not both.
+    #
+    #   Amazon Web Services HealthOmics validates the file after `StartRun`
+    #   returns. If the file isn't valid, Amazon Web Services HealthOmics
+    #   fails the run with the failure reason `INVALID_RUN_PARAMETERS`. For
+    #   more information about permissions, limits, and other requirements,
+    #   see [Amazon Web Services HealthOmics run inputs][1] and [Amazon Web
+    #   Services HealthOmics service quotas][2] in the *Amazon Web Services
+    #   HealthOmics User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html
+    #   [2]: https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html
     #
     # @return [Types::StartRunResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -6620,6 +6658,8 @@ module Aws::Omics
     #     engine_settings: {
     #     },
     #     output_uri_prefix_mode: "SERVICE_DEFINED", # accepts SERVICE_DEFINED, NONE_WITH_OVERWRITE
+    #     requester_pays_enabled: false,
+    #     parameters_uri: "RunParametersUri",
     #   })
     #
     # @example Response structure
@@ -6724,6 +6764,7 @@ module Aws::Omics
     #       engine_settings: {
     #       },
     #       scratch_storage_mode: "LOCAL", # accepts LOCAL, SHARED
+    #       requester_pays_enabled: false,
     #     },
     #     batch_run_settings: { # required
     #       inline_settings: [
@@ -7448,7 +7489,7 @@ module Aws::Omics
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-omics'
-      context[:gem_version] = '1.93.0'
+      context[:gem_version] = '1.98.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

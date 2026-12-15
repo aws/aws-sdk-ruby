@@ -8,13 +8,13 @@
 Feature: Smoke tests for EndUserMessaging
 
   @endusermessaging @smoke
-  Scenario: ListBrandProfilesSmokeTest
+  Scenario: GetBrandProfileNotFoundSmokeTest
     Given I create a 'Aws::EndUserMessaging' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_brand_profiles' with params:
+    When I call the operation 'get_brand_profile' with params:
       """
-{}
+{"brand_profile_id":"bp-00000000000000000"}
       """
-    Then I expect an error was raised
+    Then I expect a 'Aws::EndUserMessaging::Errors::ResourceNotFoundException' was raised

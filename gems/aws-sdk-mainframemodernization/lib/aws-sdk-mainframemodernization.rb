@@ -54,7 +54,7 @@ module Aws::MainframeModernization
   autoload :EndpointProvider, 'aws-sdk-mainframemodernization/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-mainframemodernization/endpoints'
 
-  GEM_VERSION = '1.67.0'
+  GEM_VERSION = '1.70.0'
 
 end
 

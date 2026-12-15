@@ -67,6 +67,31 @@ module Aws::DLM
       include Aws::Structure
     end
 
+    # **\[MultiAvailabilityZone policies only\]** Specifies the interval at
+    # which the policy copies snapshots to the destination Regions.
+    #
+    # @!attribute [rw] interval
+    #   The interval between copies, in the unit that you specify for
+    #   `IntervalUnit`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] interval_unit
+    #   The unit of time for the copy interval.
+    #
+    #   * `HOURS`; The interval is specified in hours.
+    #
+    #   * `DAYS`; The interval is specified in days.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/CopyInterval AWS API Documentation
+    #
+    class CopyInterval < Struct.new(
+      :interval,
+      :interval_unit)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] execution_role_arn
     #   The Amazon Resource Name (ARN) of the IAM role used to run the
     #   operations specified by the lifecycle policy.
@@ -87,6 +112,10 @@ module Aws::DLM
     #   If you create a default policy, you can specify the request
     #   parameters either in the request body, or in the PolicyDetails
     #   request structure, but not both.
+    #
+    #    If you create a MultiAvailabilityZone policy, specify the request
+    #   parameters in the request body. You can't use the PolicyDetails
+    #   request structure.
     #   @return [Types::PolicyDetails]
     #
     # @!attribute [rw] tags
@@ -104,6 +133,23 @@ module Aws::DLM
     #   * To create a default policy for EBS-backed AMIs, that creates
     #     EBS-backed AMIs from all instances in the Region that do not have
     #     recent backups, specify `INSTANCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_class
+    #   Specifies the class of the lifecycle policy. A policy's class
+    #   defines its overall behavior, including target selection, cadence,
+    #   and retention. Currently, the only supported class is:
+    #
+    #   * `MULTI_AVAILABILITY_ZONE_POLICY` - Creates a MultiAvailabilityZone
+    #     policy that takes a snapshot of each Multi-AZ volume every 15
+    #     minutes and retains only the most recent completed snapshot. If a
+    #     snapshot takes longer than 15 minutes, the policy creates the next
+    #     snapshot as soon as the previous one completes.
+    #     MultiAvailabilityZone policies create EBS snapshots only. They do
+    #     not create EBS-backed AMIs. You can create one
+    #     MultiAvailabilityZone policy per Region.
+    #
+    #   ^
     #   @return [String]
     #
     # @!attribute [rw] create_interval
@@ -126,9 +172,10 @@ module Aws::DLM
     #   @return [Integer]
     #
     # @!attribute [rw] copy_tags
-    #   **\[Default policies only\]** Indicates whether the policy should
-    #   copy tags from the source resource to the snapshot or AMI. If you do
-    #   not specify a value, the default is `false`.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Indicates
+    #   whether the policy should copy tags from the source resource to the
+    #   snapshot or AMI. If you do not specify a value, the default is
+    #   `false`.
     #
     #   Default: false
     #   @return [Boolean]
@@ -166,13 +213,24 @@ module Aws::DLM
     #   snapshot or AMI copies. You can specify up to 3 destination Regions.
     #   If you do not want to create cross-Region copies, omit this
     #   parameter.
+    #
+    #   **\[MultiAvailabilityZone policies only\]** Use
+    #   `CrossRegionCopyConfiguration` instead.
     #   @return [Array<Types::CrossRegionCopyTarget>]
     #
+    # @!attribute [rw] cross_region_copy_configuration
+    #   **\[MultiAvailabilityZone policies only\]** Specifies cross-Region
+    #   copy settings for the policy. You can copy each snapshot to up to 3
+    #   destination Regions, at a minimum copy interval of 1 hour. If you do
+    #   not want to create cross-Region copies, omit this parameter.
+    #   @return [Types::CrossRegionCopyConfiguration]
+    #
     # @!attribute [rw] exclusions
-    #   **\[Default policies only\]** Specifies exclusion parameters for
-    #   volumes or instances for which you do not want to create snapshots
-    #   or AMIs. The policy will not create snapshots or AMIs for target
-    #   resources that match any of the specified exclusion parameters.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   exclusion parameters for volumes or instances for which you do not
+    #   want to create snapshots or AMIs. The policy will not create
+    #   snapshots or AMIs for target resources that match any of the
+    #   specified exclusion parameters.
     #   @return [Types::Exclusions]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/CreateLifecyclePolicyRequest AWS API Documentation
@@ -184,11 +242,13 @@ module Aws::DLM
       :policy_details,
       :tags,
       :default_policy,
+      :policy_class,
       :create_interval,
       :retain_interval,
       :copy_tags,
       :extend_deletion,
       :cross_region_copy_targets,
+      :cross_region_copy_configuration,
       :exclusions)
       SENSITIVE = []
       include Aws::Structure
@@ -269,12 +329,12 @@ module Aws::DLM
     #
     # @!attribute [rw] cron_expression
     #   The schedule, as a Cron expression. The schedule interval must be
-    #   between 1 hour and 1 year. For more information, see the [Cron
-    #   expressions reference][1] in the *Amazon EventBridge User Guide*.
+    #   between 1 hour and 1 year. For more information, see the [Cron and
+    #   rate expressions][1] in the *Amazon EventBridge User Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html
+    #   [1]: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html
     #   @return [String]
     #
     # @!attribute [rw] scripts
@@ -339,6 +399,34 @@ module Aws::DLM
       :target,
       :encryption_configuration,
       :retain_rule)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # **\[MultiAvailabilityZone policies only\]** Specifies the cross-Region
+    # copy settings for a MultiAvailabilityZone policy, including the copy
+    # interval and destination Regions.
+    #
+    # @!attribute [rw] copy_interval
+    #   Specifies how often the policy copies snapshots to the destination
+    #   Regions. The first cross-Region copy is created after the first
+    #   snapshot of the volume completes in-region. After that, the policy
+    #   copies cross-Region at the specified interval, each time copying the
+    #   most recent completed snapshot of the volume.
+    #   @return [Types::CopyInterval]
+    #
+    # @!attribute [rw] destinations
+    #   The destination Regions for the snapshot copies, specified as a list
+    #   of `CrossRegionCopyTarget`. You can specify up to 3 destinations.
+    #   You can specify each Region only once, and you can't specify the
+    #   Region in which the policy is created.
+    #   @return [Array<Types::CrossRegionCopyTarget>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/CrossRegionCopyConfiguration AWS API Documentation
+    #
+    class CrossRegionCopyConfiguration < Struct.new(
+      :copy_interval,
+      :destinations)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -473,8 +561,8 @@ module Aws::DLM
       include Aws::Structure
     end
 
-    # **\[Default policies only\]** Specifies a destination Region for
-    # cross-Region copy actions.
+    # **\[Default and MultiAvailabilityZone policies only\]** Specifies a
+    # destination Region for cross-Region copy actions.
     #
     # @!attribute [rw] target_region
     #   The target Region, for example `us-east-1`.
@@ -606,8 +694,8 @@ module Aws::DLM
     # event-based policy.
     #
     # @!attribute [rw] type
-    #   The source of the event. Currently only managed CloudWatch Events
-    #   rules are supported.
+    #   The source of the event. Currently only managed Amazon EventBridge
+    #   (formerly known as Amazon CloudWatch) events are supported.
     #   @return [String]
     #
     # @!attribute [rw] parameters
@@ -623,28 +711,30 @@ module Aws::DLM
       include Aws::Structure
     end
 
-    # **\[Default policies only\]** Specifies exclusion parameters for
-    # volumes or instances for which you do not want to create snapshots or
-    # AMIs. The policy will not create snapshots or AMIs for target
-    # resources that match any of the specified exclusion parameters.
+    # **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    # exclusion parameters for volumes or instances for which you do not
+    # want to create snapshots or AMIs. The policy will not create snapshots
+    # or AMIs for target resources that match any of the specified exclusion
+    # parameters.
     #
     # @!attribute [rw] exclude_boot_volumes
-    #   **\[Default policies for EBS snapshots only\]** Indicates whether to
-    #   exclude volumes that are attached to instances as the boot volume.
-    #   If you exclude boot volumes, only volumes attached as data
-    #   (non-boot) volumes will be backed up by the policy. To exclude boot
-    #   volumes, specify `true`.
+    #   **\[Default and MultiAvailabilityZone policies for EBS snapshots
+    #   only\]** Indicates whether to exclude volumes that are attached to
+    #   instances as the boot volume. If you exclude boot volumes, only
+    #   volumes attached as data (non-boot) volumes will be backed up by the
+    #   policy. To exclude boot volumes, specify `true`.
     #   @return [Boolean]
     #
     # @!attribute [rw] exclude_volume_types
-    #   **\[Default policies for EBS snapshots only\]** Specifies the volume
-    #   types to exclude. Volumes of the specified types will not be
-    #   targeted by the policy.
+    #   **\[Default and MultiAvailabilityZone policies for EBS snapshots
+    #   only\]** Specifies the volume types to exclude. Volumes of the
+    #   specified types will not be targeted by the policy.
     #   @return [Array<String>]
     #
     # @!attribute [rw] exclude_tags
-    #   **\[Default policies for EBS-backed AMIs only\]** Specifies whether
-    #   to exclude volumes that have specific tags.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   the tags of the volumes or instances to exclude. Resources that have
+    #   any of the specified tags are not targeted by the policy.
     #   @return [Array<Types::Tag>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/Exclusions AWS API Documentation
@@ -734,6 +824,17 @@ module Aws::DLM
     #   * `ALL` - To get all default policies
     #   @return [String]
     #
+    # @!attribute [rw] policy_class
+    #   Specifies the class of policies to get. A policy's class defines
+    #   its overall behavior, including target selection, cadence, and
+    #   retention. Currently, the only supported value is:
+    #
+    #   * `MULTI_AVAILABILITY_ZONE_POLICY` - To get only the
+    #     MultiAvailabilityZone policy.
+    #
+    #   ^
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/GetLifecyclePoliciesRequest AWS API Documentation
     #
     class GetLifecyclePoliciesRequest < Struct.new(
@@ -742,7 +843,8 @@ module Aws::DLM
       :resource_types,
       :target_tags,
       :tags_to_add,
-      :default_policy_type)
+      :default_policy_type,
+      :policy_class)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -877,8 +979,15 @@ module Aws::DLM
     #
     #   * `true` - the policy is a default policy.
     #
-    #   * `false` - the policy is a custom policy.
+    #   * `false` - the policy is a custom policy or a MultiAvailabilityZone
+    #     policy.
     #   @return [Boolean]
+    #
+    # @!attribute [rw] policy_class
+    #   The class of the lifecycle policy. Returned only for policies that
+    #   have a class. Currently, the only value returned is
+    #   `MULTI_AVAILABILITY_ZONE_POLICY`.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/LifecyclePolicy AWS API Documentation
     #
@@ -893,7 +1002,8 @@ module Aws::DLM
       :policy_details,
       :tags,
       :policy_arn,
-      :default_policy)
+      :default_policy,
+      :policy_class)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -934,6 +1044,12 @@ module Aws::DLM
     #   * `INSTANCE` - Default policy for EBS-backed AMIs
     #   @return [Boolean]
     #
+    # @!attribute [rw] policy_class
+    #   The class of the lifecycle policy. Returned only for policies that
+    #   have a class. Currently, the only value returned is
+    #   `MULTI_AVAILABILITY_ZONE_POLICY`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/LifecyclePolicySummary AWS API Documentation
     #
     class LifecyclePolicySummary < Struct.new(
@@ -942,7 +1058,8 @@ module Aws::DLM
       :state,
       :tags,
       :policy_type,
-      :default_policy)
+      :default_policy,
+      :policy_class)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1124,7 +1241,7 @@ module Aws::DLM
     # @!attribute [rw] policy_language
     #   The type of policy to create. Specify one of the following:
     #
-    #   * `SIMPLIFIED` To create a default policy.
+    #   * `SIMPLIFIED` To create a default or MultiAvailabilityZone policy.
     #
     #   * `STANDARD` To create a custom policy.
     #   @return [String]
@@ -1140,6 +1257,9 @@ module Aws::DLM
     #   * To create a default policy for EBS-backed AMIs, that creates
     #     EBS-backed AMIs from all instances in the Region that do not have
     #     recent backups, specify `INSTANCE`.
+    #
+    #   **\[MultiAvailabilityZone policies only\]** For
+    #   MultiAvailabilityZone policies, this value is always `VOLUME`.
     #   @return [String]
     #
     # @!attribute [rw] create_interval
@@ -1162,9 +1282,10 @@ module Aws::DLM
     #   @return [Integer]
     #
     # @!attribute [rw] copy_tags
-    #   **\[Default policies only\]** Indicates whether the policy should
-    #   copy tags from the source resource to the snapshot or AMI. If you do
-    #   not specify a value, the default is `false`.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Indicates
+    #   whether the policy should copy tags from the source resource to the
+    #   snapshot or AMI. If you do not specify a value, the default is
+    #   `false`.
     #
     #   Default: false
     #   @return [Boolean]
@@ -1174,7 +1295,16 @@ module Aws::DLM
     #   snapshot or AMI copies. You can specify up to 3 destination Regions.
     #   If you do not want to create cross-Region copies, omit this
     #   parameter.
+    #
+    #   **\[MultiAvailabilityZone policies only\]** Use
+    #   `CrossRegionCopyConfiguration` instead.
     #   @return [Array<Types::CrossRegionCopyTarget>]
+    #
+    # @!attribute [rw] cross_region_copy_configuration
+    #   **\[MultiAvailabilityZone policies only\]** Specifies the
+    #   cross-Region copy settings for the policy, including the copy
+    #   interval and destination Regions.
+    #   @return [Types::CrossRegionCopyConfiguration]
     #
     # @!attribute [rw] extend_deletion
     #   **\[Default policies only\]** Defines the snapshot or AMI retention
@@ -1205,10 +1335,11 @@ module Aws::DLM
     #   @return [Boolean]
     #
     # @!attribute [rw] exclusions
-    #   **\[Default policies only\]** Specifies exclusion parameters for
-    #   volumes or instances for which you do not want to create snapshots
-    #   or AMIs. The policy will not create snapshots or AMIs for target
-    #   resources that match any of the specified exclusion parameters.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   exclusion parameters for volumes or instances for which you do not
+    #   want to create snapshots or AMIs. The policy will not create
+    #   snapshots or AMIs for target resources that match any of the
+    #   specified exclusion parameters.
     #   @return [Types::Exclusions]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/PolicyDetails AWS API Documentation
@@ -1228,6 +1359,7 @@ module Aws::DLM
       :retain_interval,
       :copy_tags,
       :cross_region_copy_targets,
+      :cross_region_copy_configuration,
       :extend_deletion,
       :exclusions)
       SENSITIVE = []
@@ -1732,8 +1864,9 @@ module Aws::DLM
     #   @return [Integer]
     #
     # @!attribute [rw] copy_tags
-    #   **\[Default policies only\]** Indicates whether the policy should
-    #   copy tags from the source resource to the snapshot or AMI.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Indicates
+    #   whether the policy should copy tags from the source resource to the
+    #   snapshot or AMI.
     #   @return [Boolean]
     #
     # @!attribute [rw] extend_deletion
@@ -1767,13 +1900,26 @@ module Aws::DLM
     #   snapshot or AMI copies. You can specify up to 3 destination Regions.
     #   If you do not want to create cross-Region copies, omit this
     #   parameter.
+    #
+    #   **\[MultiAvailabilityZone policies only\]** Use
+    #   `CrossRegionCopyConfiguration` instead.
     #   @return [Array<Types::CrossRegionCopyTarget>]
     #
+    # @!attribute [rw] cross_region_copy_configuration
+    #   **\[MultiAvailabilityZone policies only\]** Specifies a new
+    #   `CrossRegionCopyConfiguration` for the policy. The value you specify
+    #   replaces the existing `CrossRegionCopyConfiguration` on the policy.
+    #   To stop creating cross-Region copies, specify an empty configuration
+    #   (`{}`). To leave the existing configuration unchanged, omit this
+    #   parameter.
+    #   @return [Types::CrossRegionCopyConfiguration]
+    #
     # @!attribute [rw] exclusions
-    #   **\[Default policies only\]** Specifies exclusion parameters for
-    #   volumes or instances for which you do not want to create snapshots
-    #   or AMIs. The policy will not create snapshots or AMIs for target
-    #   resources that match any of the specified exclusion parameters.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   exclusion parameters for volumes or instances for which you do not
+    #   want to create snapshots or AMIs. The policy will not create
+    #   snapshots or AMIs for target resources that match any of the
+    #   specified exclusion parameters.
     #   @return [Types::Exclusions]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/UpdateLifecyclePolicyRequest AWS API Documentation
@@ -1789,6 +1935,7 @@ module Aws::DLM
       :copy_tags,
       :extend_deletion,
       :cross_region_copy_targets,
+      :cross_region_copy_configuration,
       :exclusions)
       SENSITIVE = []
       include Aws::Structure

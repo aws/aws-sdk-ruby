@@ -1,0 +1,1545 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module Assurance
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?event_stream_handler: Proc,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?input_event_stream_handler: Proc,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?output_event_stream_handler: Proc,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _AcceptInvitationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AcceptInvitationOutput]
+        def status: () -> ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#accept_invitation-instance_method
+      def accept_invitation: (
+                               environment_arn: ::String
+                             ) -> _AcceptInvitationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptInvitationResponseSuccess
+
+      interface _AssignPermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssignPermissionSetOutput]
+        def assignment_ids: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#assign_permission_set-instance_method
+      def assign_permission_set: (
+                                   environment_arn: ::String,
+                                   principal_type: ("USER" | "GROUP"),
+                                   principal_id: ::String,
+                                   permission_set_id: ::String,
+                                   ?scopes: Array[
+                                     {
+                                       type: ("ENVIRONMENT" | "PROJECT"),
+                                       id: ::String
+                                     }
+                                   ]
+                                 ) -> _AssignPermissionSetResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssignPermissionSetResponseSuccess
+
+      interface _BatchGetCommentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetCommentOutput]
+        def comments: () -> ::Array[Types::Comment]
+        def errors: () -> ::Array[Types::BatchGetCommentError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#batch_get_comment-instance_method
+      def batch_get_comment: (
+                               environment_arn: ::String,
+                               project: ::String,
+                               keys: Array[
+                                 {
+                                   framework: ::String,
+                                   framework_version: ::String,
+                                   control_id: ::String,
+                                   comment_id: ::String
+                                 }
+                               ]
+                             ) -> _BatchGetCommentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetCommentResponseSuccess
+
+      interface _BatchGetControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetControlOutput]
+        def controls: () -> ::Array[Types::Control]
+        def errors: () -> ::Array[Types::BatchGetControlError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#batch_get_control-instance_method
+      def batch_get_control: (
+                               environment_arn: ::String,
+                               keys: Array[
+                                 {
+                                   framework: ::String,
+                                   framework_version: ::String,
+                                   control_id: ::String
+                                 }
+                               ]
+                             ) -> _BatchGetControlResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetControlResponseSuccess
+
+      interface _BatchGetTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetTaskOutput]
+        def tasks: () -> ::Array[Types::Task]
+        def errors: () -> ::Array[Types::BatchGetTaskError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#batch_get_task-instance_method
+      def batch_get_task: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            keys: Array[
+                              {
+                                framework: ::String,
+                                framework_version: ::String,
+                                control_id: ::String,
+                                task_id: ::String
+                              }
+                            ]
+                          ) -> _BatchGetTaskResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetTaskResponseSuccess
+
+      interface _ChatResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ChatOutput]
+        def event_stream: () -> Types::ChatEventStream
+        def session_id: () -> ::String
+        def sequence_number: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#chat-instance_method
+      def chat: (
+                  message: ::String,
+                  ?session_id: ::String,
+                  environment_arn: ::String,
+                  ?expected_sequence_number: ::Integer
+                ) -> _ChatResponseSuccess
+              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ChatResponseSuccess
+
+      interface _CreateCommentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCommentOutput]
+        def comment_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_comment-instance_method
+      def create_comment: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            ?task_id: ::String,
+                            ?content: ::String
+                          ) -> _CreateCommentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCommentResponseSuccess
+
+      interface _CreateControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateControlOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_control-instance_method
+      def create_control: (
+                            environment_arn: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            parent_control_id: ::String,
+                            title: ::String,
+                            ?description: ::String,
+                            ?requirements: Array[
+                              {
+                                id: ::String,
+                                description: ::String
+                              }
+                            ],
+                            ?display_order: ::Integer,
+                            ?control_intents: Array[::String],
+                            ?workflow_type: ("automated-scan" | "document" | "hybrid")
+                          ) -> _CreateControlResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateControlResponseSuccess
+
+      interface _CreateControlGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateControlGroupOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_control_group-instance_method
+      def create_control_group: (
+                                  environment_arn: ::String,
+                                  framework: ::String,
+                                  framework_version: ::String,
+                                  control_id: ::String,
+                                  title: ::String,
+                                  ?description: ::String,
+                                  ?display_order: ::Integer
+                                ) -> _CreateControlGroupResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateControlGroupResponseSuccess
+
+      interface _CreateEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateEnvironmentOutput]
+        def environment_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_environment-instance_method
+      def create_environment: (
+                                environment_name: ::String,
+                                ?description: ::String,
+                                ?domain_prefix: ::String,
+                                ?operator_role: ::String,
+                                ?identity_store: {
+                                  instance_arn: ::String,
+                                  identity_center_role: ::String
+                                },
+                                ?kms_key_arn: ::String,
+                                ?regions: Array[::String],
+                                ?environment_scope: ("ORGANIZATION" | "SINGLE_ACCOUNT"),
+                                ?organizational_unit_ids: Array[::String],
+                                ?tags: Array[
+                                  {
+                                    key: ::String,
+                                    value: ::String
+                                  }
+                                ]
+                              ) -> _CreateEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateEnvironmentResponseSuccess
+
+      interface _CreateEnvironmentConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateEnvironmentConnectionOutput]
+        def status: () -> ("ACTIVE" | "PENDING")
+        def authorization_url: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_environment_connection-instance_method
+      def create_environment_connection: (
+                                           environment_arn: ::String,
+                                           provider_config: {
+                                             s3: {
+                                               source_uri: ::String,
+                                               expected_bucket_owner: ::String?
+                                             }?,
+                                             github: {
+                                               account: ::String?
+                                             }?,
+                                             sharepoint: {
+                                               tenant_id: ::String?,
+                                               sites: Array[::String]
+                                             }?
+                                           }
+                                         ) -> _CreateEnvironmentConnectionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateEnvironmentConnectionResponseSuccess
+
+      interface _CreateFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateFrameworkOutput]
+        def framework: () -> Types::Framework
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_framework-instance_method
+      def create_framework: (
+                              environment_arn: ::String,
+                              framework: ::String,
+                              framework_version: ::String,
+                              ?title: ::String,
+                              ?description: ::String
+                            ) -> _CreateFrameworkResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateFrameworkResponseSuccess
+
+      interface _CreateInvitationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateInvitationOutput]
+        def status: () -> ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+        def expires_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_invitation-instance_method
+      def create_invitation: (
+                               environment_arn: ::String,
+                               invitee_account_id: ::String
+                             ) -> _CreateInvitationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateInvitationResponseSuccess
+
+      interface _CreatePermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePermissionSetOutput]
+        def permission_set_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_permission_set-instance_method
+      def create_permission_set: (
+                                   environment_arn: ::String,
+                                   name: ::String,
+                                   ?description: ::String,
+                                   permissions: Array[::String]
+                                 ) -> _CreatePermissionSetResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePermissionSetResponseSuccess
+
+      interface _CreateProjectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProjectOutput]
+        def project: () -> ::String
+        def resource_filters: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#create_project-instance_method
+      def create_project: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            ?resource_filters: Array[::String]
+                          ) -> _CreateProjectResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProjectResponseSuccess
+
+      interface _DeleteCommentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteCommentOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_comment-instance_method
+      def delete_comment: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            comment_id: ::String
+                          ) -> _DeleteCommentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCommentResponseSuccess
+
+      interface _DeleteControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteControlOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_control-instance_method
+      def delete_control: (
+                            environment_arn: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String
+                          ) -> _DeleteControlResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteControlResponseSuccess
+
+      interface _DeleteControlGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteControlGroupOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_control_group-instance_method
+      def delete_control_group: (
+                                  environment_arn: ::String,
+                                  framework: ::String,
+                                  framework_version: ::String,
+                                  control_id: ::String
+                                ) -> _DeleteControlGroupResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteControlGroupResponseSuccess
+
+      interface _DeleteEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEnvironmentOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_environment-instance_method
+      def delete_environment: (
+                                environment_arn: ::String
+                              ) -> _DeleteEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteEnvironmentResponseSuccess
+
+      interface _DeleteEnvironmentConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEnvironmentConnectionOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_environment_connection-instance_method
+      def delete_environment_connection: (
+                                           environment_arn: ::String,
+                                           ?connection_id: ::String,
+                                           ?provider_config: Params::connection_provider_key
+                                         ) -> _DeleteEnvironmentConnectionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteEnvironmentConnectionResponseSuccess
+
+      interface _DeleteEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEvidenceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_evidence-instance_method
+      def delete_evidence: (
+                             environment_arn: ::String,
+                             evidence_id: ::String,
+                             project: ::String
+                           ) -> _DeleteEvidenceResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteEvidenceResponseSuccess
+
+      interface _DeleteFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteFrameworkOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_framework-instance_method
+      def delete_framework: (
+                              environment_arn: ::String,
+                              framework: ::String,
+                              framework_version: ::String
+                            ) -> _DeleteFrameworkResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteFrameworkResponseSuccess
+
+      interface _DeleteInvitationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteInvitationOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_invitation-instance_method
+      def delete_invitation: (
+                               environment_arn: ::String,
+                               invitee_account_id: ::String
+                             ) -> _DeleteInvitationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteInvitationResponseSuccess
+
+      interface _DeletePermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeletePermissionSetOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_permission_set-instance_method
+      def delete_permission_set: (
+                                   environment_arn: ::String,
+                                   permission_set_id: ::String
+                                 ) -> _DeletePermissionSetResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePermissionSetResponseSuccess
+
+      interface _DeleteProjectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteProjectOutput]
+        def message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#delete_project-instance_method
+      def delete_project: (
+                            environment_arn: ::String,
+                            project: ::String
+                          ) -> _DeleteProjectResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteProjectResponseSuccess
+
+      interface _DeregisterOrganizationDelegatedAdminResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeregisterOrganizationDelegatedAdminOutput]
+        def account_id: () -> ::String
+        def organization_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#deregister_organization_delegated_admin-instance_method
+      def deregister_organization_delegated_admin: (
+                                                     account_id: ::String
+                                                   ) -> _DeregisterOrganizationDelegatedAdminResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeregisterOrganizationDelegatedAdminResponseSuccess
+
+      interface _DisableFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableFrameworkOutput]
+        def environment: () -> ::String
+        def framework: () -> ::String
+        def project: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#disable_framework-instance_method
+      def disable_framework: (
+                               environment_arn: ::String,
+                               framework: ::String,
+                               framework_version: ::String,
+                               project: ::String
+                             ) -> _DisableFrameworkResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableFrameworkResponseSuccess
+
+      interface _EnableFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableFrameworkOutput]
+        def environment: () -> ::String
+        def framework: () -> ::String
+        def framework_version: () -> ::String
+        def project: () -> ::String
+        def type: () -> ("MANAGED" | "CUSTOM")
+        def assessment_mode: () -> ("SCHEDULED" | "CONTINUOUS")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#enable_framework-instance_method
+      def enable_framework: (
+                              environment_arn: ::String,
+                              framework: ::String,
+                              project: ::String,
+                              ?framework_version: ::String,
+                              ?assessment_mode: ("SCHEDULED" | "CONTINUOUS")
+                            ) -> _EnableFrameworkResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableFrameworkResponseSuccess
+
+      interface _GetAnnotationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAnnotationOutput]
+        def environment_arn: () -> ::String
+        def project: () -> ::String
+        def framework: () -> ::String
+        def framework_version: () -> ::String
+        def control_id: () -> ::String
+        def assessment_id: () -> ::String
+        def evidence_id: () -> ::String
+        def evidence_version: () -> ::Integer
+        def notes: () -> ::String
+        def created_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_annotation-instance_method
+      def get_annotation: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            assessment_id: ::String,
+                            evidence_id: ::String,
+                            evidence_version: ::Integer
+                          ) -> _GetAnnotationResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAnnotationResponseSuccess
+
+      interface _GetAssessmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAssessmentOutput]
+        def assessment_id: () -> ::String
+        def environment: () -> ::String
+        def framework: () -> ::String
+        def framework_version: () -> ::String
+        def control_id: () -> ::String
+        def project: () -> ::String
+        def status: () -> ("SCHEDULED" | "IN_PROGRESS" | "NEEDS_ATTENTION" | "FINISHED" | "NOT_APPLICABLE" | "ERROR" | "USER_ERROR")
+        def result: () -> ::String
+        def outcome_percentage: () -> ::Float
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def organization_summary: () -> Types::OrganizationSummary
+        def trigger: () -> ("SCHEDULE" | "DETECTED_CHANGE" | "USER_ACTION")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_assessment-instance_method
+      def get_assessment: (
+                            environment_arn: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            project: ::String,
+                            assessment_id: ::String
+                          ) -> _GetAssessmentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAssessmentResponseSuccess
+
+      interface _GetAssessmentReportContentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAssessmentReportContentOutput]
+        def content: () -> ::String
+        def content_type: () -> ("application/pdf")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_assessment_report_content-instance_method
+      def get_assessment_report_content: (
+                                           environment_arn: ::String,
+                                           project: ::String,
+                                           export_id: ::String
+                                         ) -> _GetAssessmentReportContentResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAssessmentReportContentResponseSuccess
+
+      interface _GetAssessmentReportExportResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAssessmentReportExportOutput]
+        def export_id: () -> ::String
+        def status: () -> ("QUEUED" | "IN_PROGRESS" | "COMPLETED" | "FAILED")
+        def framework: () -> ::String
+        def framework_version: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def control_ids: () -> ::Array[::String]
+        def failure_reason: () -> ("SYSTEM_ERROR" | "ENCRYPTED_CONTENT_UNREADABLE")
+        def failure_message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_assessment_report_export-instance_method
+      def get_assessment_report_export: (
+                                          environment_arn: ::String,
+                                          project: ::String,
+                                          export_id: ::String
+                                        ) -> _GetAssessmentReportExportResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAssessmentReportExportResponseSuccess
+
+      interface _GetChatMessagesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetChatMessagesOutput]
+        def messages: () -> ::Array[Types::ChatMessage]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_chat_messages-instance_method
+      def get_chat_messages: (
+                               environment_arn: ::String,
+                               session_id: ::String,
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _GetChatMessagesResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetChatMessagesResponseSuccess
+
+      interface _GetCommentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCommentOutput]
+        def comment: () -> Types::Comment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_comment-instance_method
+      def get_comment: (
+                         environment_arn: ::String,
+                         project: ::String,
+                         framework: ::String,
+                         framework_version: ::String,
+                         control_id: ::String,
+                         comment_id: ::String
+                       ) -> _GetCommentResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCommentResponseSuccess
+
+      interface _GetControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetControlOutput]
+        def control: () -> Types::Control
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_control-instance_method
+      def get_control: (
+                         environment_arn: ::String,
+                         framework: ::String,
+                         control_id: ::String,
+                         framework_version: ::String
+                       ) -> _GetControlResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetControlResponseSuccess
+
+      interface _GetControlGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetControlGroupOutput]
+        def control_group: () -> Types::ControlGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_control_group-instance_method
+      def get_control_group: (
+                               environment_arn: ::String,
+                               framework: ::String,
+                               control_id: ::String,
+                               framework_version: ::String
+                             ) -> _GetControlGroupResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetControlGroupResponseSuccess
+
+      interface _GetControlStatusResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetControlStatusOutput]
+        def control_id: () -> ::String
+        def control_group_id: () -> ::String
+        def status: () -> ("COMPLIANT" | "NEEDS_ATTENTION" | "NOT_APPLICABLE" | "NOT_ASSESSED")
+        def outcome_percentage: () -> ::Float
+        def applicable_requirement_count: () -> ::Integer
+        def excluded_requirement_count: () -> ::Integer
+        def status_override: () -> Types::StatusOverride
+        def last_assessment_id: () -> ::String
+        def last_assessed_at: () -> ::Time
+        def last_assessment_status: () -> ("SCHEDULED" | "IN_PROGRESS" | "NEEDS_ATTENTION" | "FINISHED" | "NOT_APPLICABLE" | "ERROR" | "USER_ERROR")
+        def requirement_statuses: () -> ::Array[Types::RequirementStatus]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_control_status-instance_method
+      def get_control_status: (
+                                environment_arn: ::String,
+                                project: ::String,
+                                framework: ::String,
+                                framework_version: ::String,
+                                control_id: ::String
+                              ) -> _GetControlStatusResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetControlStatusResponseSuccess
+
+      interface _GetEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEnvironmentOutput]
+        def environment: () -> Types::Environment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_environment-instance_method
+      def get_environment: (
+                             lookup: {
+                               environment_arn: ::String?,
+                               domain: ::String?
+                             }
+                           ) -> _GetEnvironmentResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEnvironmentResponseSuccess
+
+      interface _GetEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEvidenceOutput]
+        def evidence_id: () -> ::String
+        def version: () -> ::Integer
+        def title: () -> ::String
+        def description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status: () -> ("VALID" | "SCANNING" | "QUARANTINED" | "SCAN_FAILED" | "NOT_AUTO_ANALYZED" | "VALID_AUTO_ANALYZED")
+        def checksum: () -> ::String
+        def reference: () -> ::String
+        def linked_controls: () -> ::Array[Types::ControlReferenceDetail]
+        def uploaded_by: () -> ::String
+        def link_mode: () -> ("AUTO" | "MANUAL" | "DISABLED")
+        def purpose: () -> ("CONTROL_EVIDENCE" | "SCAN_EVIDENCE" | "FRAMEWORK_SOURCE")
+        def last_auto_analysis_started_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_evidence-instance_method
+      def get_evidence: (
+                          environment_arn: ::String,
+                          evidence_id: ::String,
+                          ?evidence_version: ::Integer,
+                          project: ::String
+                        ) -> _GetEvidenceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEvidenceResponseSuccess
+
+      interface _GetEvidenceContentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEvidenceContentOutput]
+        def content: () -> ::String
+        def content_type: () -> ::String
+        def title: () -> ::String
+        def checksum: () -> ::String
+        def version: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_evidence_content-instance_method
+      def get_evidence_content: (
+                                  environment_arn: ::String,
+                                  evidence_id: ::String,
+                                  ?evidence_version: ::Integer,
+                                  project: ::String
+                                ) -> _GetEvidenceContentResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEvidenceContentResponseSuccess
+
+      interface _GetFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetFrameworkOutput]
+        def framework: () -> Types::Framework
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_framework-instance_method
+      def get_framework: (
+                           framework: ::String,
+                           environment_arn: ::String,
+                           framework_version: ::String
+                         ) -> _GetFrameworkResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetFrameworkResponseSuccess
+
+      interface _GetInvitationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetInvitationOutput]
+        def environment_arn: () -> ::String
+        def invitee_account_id: () -> ::String
+        def status: () -> ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+        def role_arn: () -> ::String
+        def created_at: () -> ::Time
+        def expires_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_invitation-instance_method
+      def get_invitation: (
+                            environment_arn: ::String,
+                            ?invitee_account_id: ::String
+                          ) -> _GetInvitationResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetInvitationResponseSuccess
+
+      interface _GetPermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPermissionSetOutput]
+        def permission_set: () -> Types::PermissionSetDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_permission_set-instance_method
+      def get_permission_set: (
+                                environment_arn: ::String,
+                                permission_set_id: ::String
+                              ) -> _GetPermissionSetResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPermissionSetResponseSuccess
+
+      interface _GetProjectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetProjectOutput]
+        def project: () -> ::String
+        def resource_filters: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_project-instance_method
+      def get_project: (
+                         environment_arn: ::String,
+                         project: ::String
+                       ) -> _GetProjectResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetProjectResponseSuccess
+
+      interface _GetResourceActivitiesQueryResultsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetResourceActivitiesQueryResultsOutput]
+        def status: () -> ("RUNNING" | "COMPLETE" | "FAILED" | "EXPIRED")
+        def entries: () -> ::Array[Types::ResourceActivitiesEntry]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_resource_activities_query_results-instance_method
+      def get_resource_activities_query_results: (
+                                                   environment_arn: ::String,
+                                                   project: ::String,
+                                                   query_id: ::String,
+                                                   ?next_token: ::String,
+                                                   ?max_results: ::Integer
+                                                 ) -> _GetResourceActivitiesQueryResultsResponseSuccess
+                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourceActivitiesQueryResultsResponseSuccess
+
+      interface _GetTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetTaskOutput]
+        def task: () -> Types::Task
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#get_task-instance_method
+      def get_task: (
+                      environment_arn: ::String,
+                      project: ::String,
+                      framework: ::String,
+                      framework_version: ::String,
+                      control_id: ::String,
+                      task_id: ::String
+                    ) -> _GetTaskResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTaskResponseSuccess
+
+      interface _ListAssessmentAnnotationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAssessmentAnnotationsOutput]
+        def annotations: () -> ::Array[Types::AnnotationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_assessment_annotations-instance_method
+      def list_assessment_annotations: (
+                                         environment_arn: ::String,
+                                         project: ::String,
+                                         framework: ::String,
+                                         framework_version: ::String,
+                                         control_id: ::String,
+                                         assessment_id: ::String,
+                                         ?max_results: ::Integer,
+                                         ?next_token: ::String
+                                       ) -> _ListAssessmentAnnotationsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAssessmentAnnotationsResponseSuccess
+
+      interface _ListAssessmentJournalRecordsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAssessmentJournalRecordsOutput]
+        def records: () -> ::Array[Types::AssessmentJournalRecord]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_assessment_journal_records-instance_method
+      def list_assessment_journal_records: (
+                                             environment_arn: ::String,
+                                             project: ::String,
+                                             framework: ::String,
+                                             framework_version: ::String,
+                                             control_id: ::String,
+                                             assessment_id: ::String,
+                                             ?next_token: ::String,
+                                             ?max_results: ::Integer
+                                           ) -> _ListAssessmentJournalRecordsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAssessmentJournalRecordsResponseSuccess
+
+      interface _ListAssessmentOutcomesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAssessmentOutcomesOutput]
+        def assessment_outcomes: () -> ::Array[Types::AssessmentOutcomeDataPoint]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_assessment_outcomes-instance_method
+      def list_assessment_outcomes: (
+                                      environment_arn: ::String,
+                                      project: ::String,
+                                      framework: ::String,
+                                      framework_version: ::String,
+                                      ?control_id: ::String,
+                                      ?resource_identifier: ::String,
+                                      ?aggregation_level: ("FRAMEWORK" | "CONTROL"),
+                                      ?start_time: ::Time,
+                                      ?end_time: ::Time,
+                                      ?period: ("ONE_HOUR" | "ONE_DAY"),
+                                      ?statistic: ("LAST" | "MAX" | "MIN" | "AVG"),
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String
+                                    ) -> _ListAssessmentOutcomesResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAssessmentOutcomesResponseSuccess
+
+      interface _ListAssessmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAssessmentsOutput]
+        def assessments: () -> ::Array[Types::AssessmentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_assessments-instance_method
+      def list_assessments: (
+                              environment_arn: ::String,
+                              project: ::String,
+                              ?filters: Array[
+                                {
+                                  name: ("framework" | "framework-version" | "control-id" | "assessment-id" | "status"),
+                                  values: Array[::String]
+                                }
+                              ],
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _ListAssessmentsResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAssessmentsResponseSuccess
+
+      interface _ListChatSessionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListChatSessionsOutput]
+        def sessions: () -> ::Array[Types::ChatSessionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_chat_sessions-instance_method
+      def list_chat_sessions: (
+                                environment_arn: ::String,
+                                ?max_results: ::Integer,
+                                ?next_token: ::String
+                              ) -> _ListChatSessionsResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListChatSessionsResponseSuccess
+
+      interface _ListCommentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCommentsOutput]
+        def comments: () -> ::Array[Types::CommentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_comments-instance_method
+      def list_comments: (
+                           environment_arn: ::String,
+                           project: ::String,
+                           framework: ::String,
+                           framework_version: ::String,
+                           control_id: ::String,
+                           ?filters: Array[
+                             {
+                               name: ("task-id"),
+                               values: Array[::String]
+                             }
+                           ],
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListCommentsResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCommentsResponseSuccess
+
+      interface _ListConnectionItemsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListConnectionItemsOutput]
+        def items: () -> ::Array[Types::ConnectionItem]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_connection_items-instance_method
+      def list_connection_items: (
+                                   environment_arn: ::String,
+                                   ?connection_id: ::String,
+                                   ?provider_config: Params::connection_provider_key,
+                                   ?parent_id: ::String,
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListConnectionItemsResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListConnectionItemsResponseSuccess
+
+      interface _ListControlGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListControlGroupsOutput]
+        def control_groups: () -> ::Array[Types::ControlGroupSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_control_groups-instance_method
+      def list_control_groups: (
+                                 environment_arn: ::String,
+                                 framework: ::String,
+                                 framework_version: ::String,
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListControlGroupsResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListControlGroupsResponseSuccess
+
+      interface _ListControlResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListControlResourcesOutput]
+        def resources: () -> ::Array[Types::DiscoveredResource]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_control_resources-instance_method
+      def list_control_resources: (
+                                    environment_arn: ::String,
+                                    framework: ::String,
+                                    framework_version: ::String,
+                                    control_id: ::String,
+                                    ?project: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListControlResourcesResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListControlResourcesResponseSuccess
+
+      interface _ListControlsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListControlsOutput]
+        def controls: () -> ::Array[Types::ControlSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_controls-instance_method
+      def list_controls: (
+                           environment_arn: ::String,
+                           framework: ::String,
+                           framework_version: ::String,
+                           control_group_id: ::String,
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListControlsResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListControlsResponseSuccess
+
+      interface _ListDiscoveredResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDiscoveredResourcesOutput]
+        def resource_identifiers: () -> ::Array[Types::DiscoveredResource]
+        def coverage: () -> ("COMPLETE" | "PARTIAL")
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_discovered_resources-instance_method
+      def list_discovered_resources: (
+                                       environment_arn: ::String,
+                                       ?project: ::String,
+                                       ?account_id: ::String,
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListDiscoveredResourcesResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDiscoveredResourcesResponseSuccess
+
+      interface _ListEnabledFrameworksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEnabledFrameworksOutput]
+        def enabled_frameworks: () -> ::Array[Types::EnabledFrameworkSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_enabled_frameworks-instance_method
+      def list_enabled_frameworks: (
+                                     environment_arn: ::String,
+                                     ?project: ::String,
+                                     ?filters: Array[
+                                       {
+                                         name: ("framework" | "framework-version" | "project" | "type"),
+                                         values: Array[::String]
+                                       }
+                                     ],
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListEnabledFrameworksResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnabledFrameworksResponseSuccess
+
+      interface _ListEnvironmentConnectionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentConnectionsOutput]
+        def items: () -> ::Array[Types::EnvironmentConnectionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_environment_connections-instance_method
+      def list_environment_connections: (
+                                          environment_arn: ::String,
+                                          ?filters: Array[
+                                            {
+                                              name: ("connection-type"),
+                                              values: Array[::String]
+                                            }
+                                          ],
+                                          ?max_results: ::Integer,
+                                          ?next_token: ::String
+                                        ) -> _ListEnvironmentConnectionsResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnvironmentConnectionsResponseSuccess
+
+      interface _ListEnvironmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentsOutput]
+        def environments: () -> ::Array[Types::EnvironmentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_environments-instance_method
+      def list_environments: (
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListEnvironmentsResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnvironmentsResponseSuccess
+
+      interface _ListEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEvidenceOutput]
+        def evidence: () -> ::Array[Types::EvidenceSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_evidence-instance_method
+      def list_evidence: (
+                           environment_arn: ::String,
+                           ?max_results: ::Integer,
+                           ?next_token: ::String,
+                           project: ::String,
+                           ?filters: Array[
+                             {
+                               name: ("evidence-id" | "status" | "framework" | "framework-version" | "control-id" | "purpose" | "connection-type"),
+                               values: Array[::String]
+                             }
+                           ]
+                         ) -> _ListEvidenceResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEvidenceResponseSuccess
+
+      interface _ListEvidenceAnnotationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListEvidenceAnnotationsOutput]
+        def annotations: () -> ::Array[Types::AnnotationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_evidence_annotations-instance_method
+      def list_evidence_annotations: (
+                                       environment_arn: ::String,
+                                       project: ::String,
+                                       evidence_id: ::String,
+                                       evidence_version: ::Integer,
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListEvidenceAnnotationsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEvidenceAnnotationsResponseSuccess
+
+      interface _ListFrameworksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListFrameworksOutput]
+        def frameworks: () -> ::Array[Types::FrameworkSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_frameworks-instance_method
+      def list_frameworks: (
+                             ?type: ("MANAGED" | "CUSTOM"),
+                             environment_arn: ::String,
+                             ?max_results: ::Integer,
+                             ?next_token: ::String
+                           ) -> _ListFrameworksResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListFrameworksResponseSuccess
+
+      interface _ListInboundInvitationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListInboundInvitationsOutput]
+        def invitation_summaries: () -> ::Array[Types::InboundInvitationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_inbound_invitations-instance_method
+      def list_inbound_invitations: (
+                                      ?status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED"),
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String
+                                    ) -> _ListInboundInvitationsResponseSuccess
+                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListInboundInvitationsResponseSuccess
+
+      interface _ListOutboundInvitationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListOutboundInvitationsOutput]
+        def invitation_summaries: () -> ::Array[Types::InvitationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_outbound_invitations-instance_method
+      def list_outbound_invitations: (
+                                       environment_arn: ::String,
+                                       ?status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED"),
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListOutboundInvitationsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOutboundInvitationsResponseSuccess
+
+      interface _ListPermissionSetAssignmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPermissionSetAssignmentsOutput]
+        def assignments: () -> ::Array[Types::PermissionSetAssignment]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_permission_set_assignments-instance_method
+      def list_permission_set_assignments: (
+                                             environment_arn: ::String,
+                                             ?max_results: ::Integer,
+                                             ?next_token: ::String
+                                           ) -> _ListPermissionSetAssignmentsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPermissionSetAssignmentsResponseSuccess
+
+      interface _ListPermissionSetsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPermissionSetsOutput]
+        def permission_sets: () -> ::Array[Types::PermissionSetSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_permission_sets-instance_method
+      def list_permission_sets: (
+                                  environment_arn: ::String,
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListPermissionSetsResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPermissionSetsResponseSuccess
+
+      interface _ListProjectsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProjectsOutput]
+        def projects: () -> ::Array[Types::ProjectSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_projects-instance_method
+      def list_projects: (
+                           environment_arn: ::String,
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListProjectsResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProjectsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Array[Types::Tag]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _ListTaskHistoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTaskHistoryOutput]
+        def history: () -> ::Array[Types::TaskHistoryEntry]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_task_history-instance_method
+      def list_task_history: (
+                               environment_arn: ::String,
+                               project: ::String,
+                               framework: ::String,
+                               framework_version: ::String,
+                               control_id: ::String,
+                               task_id: ::String,
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListTaskHistoryResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTaskHistoryResponseSuccess
+
+      interface _ListTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTasksOutput]
+        def tasks: () -> ::Array[Types::TaskSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#list_tasks-instance_method
+      def list_tasks: (
+                        environment_arn: ::String,
+                        project: ::String,
+                        ?filters: Array[
+                          {
+                            name: ("framework" | "framework-version" | "control-id" | "task-id" | "status" | "priority" | "assessment-id"),
+                            values: Array[::String]
+                          }
+                        ],
+                        ?max_results: ::Integer,
+                        ?next_token: ::String
+                      ) -> _ListTasksResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTasksResponseSuccess
+
+      interface _PublishFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PublishFrameworkOutput]
+        def framework: () -> Types::Framework
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#publish_framework-instance_method
+      def publish_framework: (
+                               environment_arn: ::String,
+                               framework: ::String,
+                               framework_version: ::String
+                             ) -> _PublishFrameworkResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PublishFrameworkResponseSuccess
+
+      interface _PutControlStatusOverrideResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutControlStatusOverrideOutput]
+        def status_override: () -> Types::StatusOverride
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#put_control_status_override-instance_method
+      def put_control_status_override: (
+                                         environment_arn: ::String,
+                                         project: ::String,
+                                         framework: ::String,
+                                         framework_version: ::String,
+                                         control_id: ::String,
+                                         ?requirement_id: ::String,
+                                         type: ("NOT_APPLICABLE" | "NONE"),
+                                         ?justification: ::String
+                                       ) -> _PutControlStatusOverrideResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutControlStatusOverrideResponseSuccess
+
+      interface _PutEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutEvidenceOutput]
+        def evidence_id: () -> ::String
+        def version: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#put_evidence-instance_method
+      def put_evidence: (
+                          environment_arn: ::String,
+                          ?content: ::String,
+                          ?title: ::String,
+                          ?description: ::String,
+                          ?evidence_id: ::String,
+                          ?content_mime_type: ::String,
+                          project: ::String,
+                          ?reference: ::String,
+                          ?connection_id: ::String,
+                          ?control_references: Array[
+                            {
+                              framework: ::String,
+                              framework_version: ::String,
+                              control_id: ::String
+                            }
+                          ],
+                          ?link_mode: ("AUTO" | "MANUAL" | "DISABLED"),
+                          ?purpose: ("CONTROL_EVIDENCE" | "SCAN_EVIDENCE" | "FRAMEWORK_SOURCE")
+                        ) -> _PutEvidenceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutEvidenceResponseSuccess
+
+      interface _RegisterOrganizationDelegatedAdminResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RegisterOrganizationDelegatedAdminOutput]
+        def account_id: () -> ::String
+        def organization_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#register_organization_delegated_admin-instance_method
+      def register_organization_delegated_admin: (
+                                                   account_id: ::String
+                                                 ) -> _RegisterOrganizationDelegatedAdminResponseSuccess
+                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RegisterOrganizationDelegatedAdminResponseSuccess
+
+      interface _RejectInvitationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RejectInvitationOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#reject_invitation-instance_method
+      def reject_invitation: (
+                               environment_arn: ::String
+                             ) -> _RejectInvitationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RejectInvitationResponseSuccess
+
+      interface _RevokePermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RevokePermissionSetOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#revoke_permission_set-instance_method
+      def revoke_permission_set: (
+                                   environment_arn: ::String,
+                                   assignment_id: ::String
+                                 ) -> _RevokePermissionSetResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokePermissionSetResponseSuccess
+
+      interface _StartAssessmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartAssessmentOutput]
+        def assessment_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#start_assessment-instance_method
+      def start_assessment: (
+                              environment_arn: ::String,
+                              framework: ::String,
+                              framework_version: ::String,
+                              ?control_id: ::String,
+                              project: ::String,
+                              ?context: ::String
+                            ) -> _StartAssessmentResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartAssessmentResponseSuccess
+
+      interface _StartAssessmentReportExportResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartAssessmentReportExportOutput]
+        def export_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#start_assessment_report_export-instance_method
+      def start_assessment_report_export: (
+                                            environment_arn: ::String,
+                                            project: ::String,
+                                            framework: ::String,
+                                            framework_version: ::String,
+                                            ?control_ids: Array[::String]
+                                          ) -> _StartAssessmentReportExportResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartAssessmentReportExportResponseSuccess
+
+      interface _StartResourceActivitiesQueryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartResourceActivitiesQueryOutput]
+        def query_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#start_resource_activities_query-instance_method
+      def start_resource_activities_query: (
+                                             environment_arn: ::String,
+                                             project: ::String,
+                                             actor_arn: ::String,
+                                             ?start_time: ::Time,
+                                             ?end_time: ::Time,
+                                             ?aggregation_levels: Array[("ACTION" | "RESOURCE" | "SESSION")],
+                                             ?filters: Array[
+                                               {
+                                                 name: ("sessionId"),
+                                                 values: Array[::String]
+                                               }
+                                             ]
+                                           ) -> _StartResourceActivitiesQueryResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartResourceActivitiesQueryResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Array[
+                            {
+                              key: ::String,
+                              value: ::String
+                            }
+                          ]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateCommentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCommentOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_comment-instance_method
+      def update_comment: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            comment_id: ::String,
+                            ?content: ::String
+                          ) -> _UpdateCommentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCommentResponseSuccess
+
+      interface _UpdateControlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateControlOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_control-instance_method
+      def update_control: (
+                            environment_arn: ::String,
+                            framework: ::String,
+                            framework_version: ::String,
+                            control_id: ::String,
+                            ?parent_control_id: ::String,
+                            ?title: ::String,
+                            ?description: ::String,
+                            ?requirements: Array[
+                              {
+                                id: ::String,
+                                description: ::String
+                              }
+                            ],
+                            ?display_order: ::Integer,
+                            ?control_intents: Array[::String],
+                            ?workflow_type: ("automated-scan" | "document" | "hybrid")
+                          ) -> _UpdateControlResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateControlResponseSuccess
+
+      interface _UpdateControlGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateControlGroupOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_control_group-instance_method
+      def update_control_group: (
+                                  environment_arn: ::String,
+                                  framework: ::String,
+                                  framework_version: ::String,
+                                  control_id: ::String,
+                                  ?title: ::String,
+                                  ?description: ::String,
+                                  ?display_order: ::Integer
+                                ) -> _UpdateControlGroupResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateControlGroupResponseSuccess
+
+      interface _UpdateEnvironmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateEnvironmentOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_environment-instance_method
+      def update_environment: (
+                                environment_arn: ::String,
+                                ?description: ::String,
+                                ?identity_store: {
+                                  config: {
+                                    instance_arn: ::String,
+                                    identity_center_role: ::String
+                                  }?,
+                                  disabled: bool?
+                                },
+                                ?operator_role: ::String,
+                                ?kms_key_arn: ::String,
+                                ?regions: Array[::String],
+                                ?environment_scope: ("ORGANIZATION" | "SINGLE_ACCOUNT"),
+                                ?organizational_unit_ids: {
+                                  organizational_unit_ids: Array[::String]?,
+                                  cleared: bool?
+                                }
+                              ) -> _UpdateEnvironmentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEnvironmentResponseSuccess
+
+      interface _UpdateEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateEvidenceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_evidence-instance_method
+      def update_evidence: (
+                             environment_arn: ::String,
+                             project: ::String,
+                             evidence_id: ::String,
+                             ?title: ::String,
+                             ?description: ::String,
+                             ?add_control_reference_links: Array[
+                               {
+                                 framework: ::String,
+                                 framework_version: ::String,
+                                 control_id: ::String
+                               }
+                             ],
+                             ?remove_control_reference_links: Array[
+                               {
+                                 framework: ::String,
+                                 framework_version: ::String,
+                                 control_id: ::String
+                               }
+                             ],
+                             ?link_mode: ("AUTO" | "MANUAL" | "DISABLED")
+                           ) -> _UpdateEvidenceResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEvidenceResponseSuccess
+
+      interface _UpdateFrameworkResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateFrameworkOutput]
+        def framework: () -> Types::Framework
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_framework-instance_method
+      def update_framework: (
+                              environment_arn: ::String,
+                              framework: ::String,
+                              framework_version: ::String,
+                              ?title: ::String,
+                              ?description: ::String
+                            ) -> _UpdateFrameworkResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateFrameworkResponseSuccess
+
+      interface _UpdatePermissionSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePermissionSetOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_permission_set-instance_method
+      def update_permission_set: (
+                                   environment_arn: ::String,
+                                   permission_set_id: ::String,
+                                   ?name: ::String,
+                                   ?description: ::String,
+                                   ?permissions: Array[::String]
+                                 ) -> _UpdatePermissionSetResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePermissionSetResponseSuccess
+
+      interface _UpdateProjectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProjectOutput]
+        def project: () -> ::String
+        def resource_filters: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_project-instance_method
+      def update_project: (
+                            environment_arn: ::String,
+                            project: ::String,
+                            ?resource_filters: Array[::String]
+                          ) -> _UpdateProjectResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProjectResponseSuccess
+
+      interface _UpdateTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTaskOutput]
+        def task: () -> Types::Task
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Assurance/Client.html#update_task-instance_method
+      def update_task: (
+                         environment_arn: ::String,
+                         project: ::String,
+                         framework: ::String,
+                         framework_version: ::String,
+                         control_id: ::String,
+                         ?assessment_id: ::String,
+                         task_id: ::String,
+                         ?status: ("OPEN" | "PENDING" | "COMPLETED" | "CANCELLED"),
+                         ?due_at: ::Time,
+                         ?priority: ("HIGH" | "MEDIUM" | "LOW")
+                       ) -> _UpdateTaskResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTaskResponseSuccess
+    end
+  end
+end
+

@@ -80,6 +80,29 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _BatchCreateCertificateAuthorityReplicaResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchCreateCertificateAuthorityReplicaResponse]
+        def successful: () -> ::Array[Types::Replica]
+        def failed: () -> ::Array[Types::FailedReplica]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#batch_create_certificate_authority_replica-instance_method
+      def batch_create_certificate_authority_replica: (
+                                                        certificate_authority_arn: ::String,
+                                                        replicas: Array[
+                                                          {
+                                                            replica_region: ::String,
+                                                            tags: Array[
+                                                              {
+                                                                key: ::String,
+                                                                value: ::String?
+                                                              }
+                                                            ]?,
+                                                            idempotency_token: ::String
+                                                          }
+                                                        ]
+                                                      ) -> _BatchCreateCertificateAuthorityReplicaResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchCreateCertificateAuthorityReplicaResponseSuccess
+
       interface _CreateCertificateAuthorityResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateCertificateAuthorityResponse]
         def certificate_authority_arn: () -> ::String
@@ -113,9 +136,19 @@ module Aws
                                               value: ::String?
                                             }
                                           ],
-                                          ?usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE")
+                                          ?usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE" | "SERVICE_AFFILIATED"),
+                                          ?service_affiliation: {
+                                            service_affiliation_code: ::String
+                                          }
                                         ) -> _CreateCertificateAuthorityResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCertificateAuthorityResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#create_certificate_authority_association-instance_method
+      def create_certificate_authority_association: (
+                                                      certificate_authority_arn: ::String,
+                                                      associated_resource_arn: ::String
+                                                    ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       interface _CreateCertificateAuthorityAuditReportResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateCertificateAuthorityAuditReportResponse]
@@ -130,12 +163,30 @@ module Aws
                                                      ) -> _CreateCertificateAuthorityAuditReportResponseSuccess
                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCertificateAuthorityAuditReportResponseSuccess
 
+      interface _CreateCertificateAuthorityReplicaResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCertificateAuthorityReplicaResponse]
+        def replica: () -> Types::Replica
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#create_certificate_authority_replica-instance_method
+      def create_certificate_authority_replica: (
+                                                  certificate_authority_arn: ::String,
+                                                  replica_region: ::String,
+                                                  ?tags: Array[
+                                                    {
+                                                      key: ::String,
+                                                      value: ::String?
+                                                    }
+                                                  ],
+                                                  ?idempotency_token: ::String
+                                                ) -> _CreateCertificateAuthorityReplicaResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCertificateAuthorityReplicaResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#create_permission-instance_method
       def create_permission: (
                                certificate_authority_arn: ::String,
                                principal: ::String,
                                ?source_account: ::String,
-                               actions: Array[("IssueCertificate" | "GetCertificate" | "ListPermissions")]
+                               actions: Array[("IssueCertificate" | "GetCertificate" | "ListPermissions" | "CreateCertificateAuthorityAssociation" | "DescribeCertificateAuthority" | "GetCertificateAuthorityCertificate" | "DeleteCertificateAuthorityAssociation")]
                              ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
@@ -145,6 +196,13 @@ module Aws
                                           ?permanent_deletion_time_in_days: ::Integer
                                         ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#delete_certificate_authority_association-instance_method
+      def delete_certificate_authority_association: (
+                                                      certificate_authority_arn: ::String,
+                                                      associated_resource_arn: ::String
+                                                    ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#delete_permission-instance_method
       def delete_permission: (
@@ -238,6 +296,8 @@ module Aws
       interface _IssueCertificateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::IssueCertificateResponse]
         def certificate_arn: () -> ::String
+        def certificate: () -> ::String
+        def certificate_chain: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#issue_certificate-instance_method
       def issue_certificate: (
@@ -288,7 +348,8 @@ module Aws
                                  value: ::Integer,
                                  type: ("END_DATE" | "ABSOLUTE" | "DAYS" | "MONTHS" | "YEARS")
                                },
-                               ?idempotency_token: ::String
+                               ?idempotency_token: ::String,
+                               ?return_values: ("ARN" | "CERTIFICATE")
                              ) -> _IssueCertificateResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _IssueCertificateResponseSuccess
 
@@ -304,6 +365,33 @@ module Aws
                                           ?resource_owner: ("SELF" | "OTHER_ACCOUNTS")
                                         ) -> _ListCertificateAuthoritiesResponseSuccess
                                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCertificateAuthoritiesResponseSuccess
+
+      interface _ListCertificateAuthorityAssociationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCertificateAuthorityAssociationsResponse]
+        def next_token: () -> ::String
+        def associations: () -> ::Array[Types::Association]
+        def service_affiliation: () -> Types::ServiceAffiliation
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#list_certificate_authority_associations-instance_method
+      def list_certificate_authority_associations: (
+                                                     ?max_results: ::Integer,
+                                                     ?next_token: ::String,
+                                                     certificate_authority_arn: ::String
+                                                   ) -> _ListCertificateAuthorityAssociationsResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCertificateAuthorityAssociationsResponseSuccess
+
+      interface _ListCertificateAuthorityReplicasResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCertificateAuthorityReplicasResponse]
+        def next_token: () -> ::String
+        def replicas: () -> ::Array[Types::Replica]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACMPCA/Client.html#list_certificate_authority_replicas-instance_method
+      def list_certificate_authority_replicas: (
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String,
+                                                 certificate_authority_arn: ::String
+                                               ) -> _ListCertificateAuthorityReplicasResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCertificateAuthorityReplicasResponseSuccess
 
       interface _ListPermissionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListPermissionsResponse]

@@ -1141,12 +1141,17 @@ module Aws::GroundStation
     #   Error message for a dataflow.
     #   @return [String]
     #
+    # @!attribute [rw] dataflow_id
+    #   The UUID of the dataflow.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/DataflowDetail AWS API Documentation
     #
     class DataflowDetail < Struct.new(
       :source,
       :destination,
-      :error_message)
+      :error_message,
+      :dataflow_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1828,8 +1833,8 @@ module Aws::GroundStation
     # @note DownlinkDataflowDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of DownlinkDataflowDetails corresponding to the set member.
     #
     # @!attribute [rw] agent_connection_details
-    #   Downlink connection details for customer to Agent and Agent to
-    #   Ground Station
+    #   Downlink connection details for Ground Station to Agent and Agent to
+    #   customer
     #   @return [Types::DownlinkConnectionDetails]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/DownlinkDataflowDetails AWS API Documentation
@@ -2230,11 +2235,19 @@ module Aws::GroundStation
       class Unknown < EphemerisTypeDescription; end
     end
 
-    # Object that describes the frequency.
+    # Describes the frequency.
     #
     # @!attribute [rw] value
-    #   Frequency value. Valid values are between 2200 to 2300 MHz and 7750
-    #   to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+    #   Specifies the frequency value. Valid values depend on the antenna
+    #   capabilities at the ground station used for the contact. For the
+    #   frequency ranges supported at public ground stations, see the [AWS
+    #   Ground Station Site Capabilities][1]. If you have access to a
+    #   Dedicated Antenna, the Dedicated Antenna contract holder can provide
+    #   this information.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
     #   @return [Float]
     #
     # @!attribute [rw] units
@@ -2250,24 +2263,23 @@ module Aws::GroundStation
       include Aws::Structure
     end
 
-    # Object that describes the frequency bandwidth.
+    # Describes the signal bandwidth.
     #
     # @!attribute [rw] value
-    #   Frequency bandwidth value. AWS Ground Station currently has the
-    #   following bandwidth limitations:
+    #   Specifies the signal bandwidth value. Valid values depend on the
+    #   `Config` type and on the antenna capabilities at the ground station
+    #   used for the contact. For the bandwidths supported at public ground
+    #   stations, see the [AWS Ground Station Site Capabilities][1]. If you
+    #   have access to a Dedicated Antenna, the Dedicated Antenna contract
+    #   holder can provide this information.
     #
-    #   * For `AntennaDownlinkDemodDecodeconfig`, valid values are between
-    #     125 kHz to 650 MHz.
     #
-    #   * For `AntennaDownlinkconfig`, valid values are between 10 kHz to 54
-    #     MHz.
     #
-    #   * For `AntennaUplinkConfig`, valid values are between 10 kHz to 54
-    #     MHz.
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
     #   @return [Float]
     #
     # @!attribute [rw] units
-    #   Frequency bandwidth units.
+    #   Signal bandwidth units.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/FrequencyBandwidth AWS API Documentation
@@ -3881,23 +3893,32 @@ module Aws::GroundStation
     # Object that describes a spectral `Config`.
     #
     # @!attribute [rw] center_frequency
-    #   Center frequency of a spectral `Config`. Valid values are between
-    #   2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120
-    #   MHz for uplink.
+    #   Specifies the center frequency of a spectral `Config`. Valid values
+    #   depend on the antenna capabilities at the ground station used for
+    #   the contact. For the frequency ranges supported at public ground
+    #   stations, see the [AWS Ground Station Site Capabilities][1]. If you
+    #   have access to a Dedicated Antenna, the Dedicated Antenna contract
+    #   holder can provide this information.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
     #   @return [Types::Frequency]
     #
     # @!attribute [rw] bandwidth
-    #   Bandwidth of a spectral `Config`. AWS Ground Station currently has
-    #   the following bandwidth limitations:
+    #   Specifies the signal bandwidth of a spectral `Config`. Valid values
+    #   depend on the `Config` type and on the antenna capabilities at the
+    #   ground station used for the contact. For the bandwidths supported at
+    #   public ground stations, see the [AWS Ground Station Site
+    #   Capabilities][1]. If you have access to a Dedicated Antenna, the
+    #   Dedicated Antenna contract holder can provide this information.
     #
-    #   * For `AntennaDownlinkDemodDecodeconfig`, valid values are between
-    #     125 kHz to 650 MHz.
+    #   For the uplink bandwidth, use the `bandwidth` field of
+    #   `UplinkSpectrumConfig`.
     #
-    #   * For `AntennaDownlinkconfig` valid values are between 10 kHz to 54
-    #     MHz.
     #
-    #   * For `AntennaUplinkConfig`, valid values are between 10 kHz to 54
-    #     MHz.
+    #
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
     #   @return [Types::FrequencyBandwidth]
     #
     # @!attribute [rw] polarization
@@ -4339,9 +4360,9 @@ module Aws::GroundStation
     #   @return [String]
     #
     # @!attribute [rw] contact_pre_pass_duration_seconds
-    #   Amount of time after a contact ends that you'd like to receive a
-    #   Ground Station Contact State Change event indicating the pass has
-    #   finished.
+    #   Amount of time prior to contact start you'd like to receive a
+    #   Ground Station Contact State Change event indicating an upcoming
+    #   pass.
     #   @return [Integer]
     #
     # @!attribute [rw] contact_post_pass_duration_seconds
@@ -4512,8 +4533,16 @@ module Aws::GroundStation
     # Information about the uplink spectral `Config`.
     #
     # @!attribute [rw] center_frequency
-    #   Center frequency of an uplink spectral `Config`. Valid values are
-    #   between 2025 to 2120 MHz.
+    #   Specifies the center frequency of an uplink spectral `Config`. Valid
+    #   values depend on the antenna capabilities at the ground station used
+    #   for the contact. For the frequency ranges supported at public ground
+    #   stations, see the [AWS Ground Station Site Capabilities][1]. If you
+    #   have access to a Dedicated Antenna, the Dedicated Antenna contract
+    #   holder can provide this information.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
     #   @return [Types::Frequency]
     #
     # @!attribute [rw] polarization
@@ -4522,11 +4551,36 @@ module Aws::GroundStation
     #   configs.
     #   @return [String]
     #
+    # @!attribute [rw] bandwidth
+    #   Specifies the signal bandwidth of an uplink spectral `Config`. Valid
+    #   values depend on the antenna capabilities at the ground station used
+    #   for the contact. For the bandwidths supported at public ground
+    #   stations, see the [AWS Ground Station Site Capabilities][1]. If you
+    #   have access to a Dedicated Antenna, the Dedicated Antenna contract
+    #   holder can provide this information.
+    #
+    #   If you don't provide a value, AWS Ground Station uses an effective
+    #   bandwidth of 15 MHz for provisioning.
+    #
+    #   Provide the `bandwidth` field so that AWS Ground Station validates
+    #   your request against the antenna capabilities at scheduling time. If
+    #   the bandwidth isn't supported at the selected ground station, the
+    #   contact ends in `FAILED_TO_SCHEDULE` status. This lets you correct
+    #   the configuration before the contact runs. The service can also use
+    #   this value to configure the data streams, which further reduces the
+    #   likelihood of data loss.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
+    #   @return [Types::FrequencyBandwidth]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/UplinkSpectrumConfig AWS API Documentation
     #
     class UplinkSpectrumConfig < Struct.new(
       :center_frequency,
-      :polarization)
+      :polarization,
+      :bandwidth)
       SENSITIVE = []
       include Aws::Structure
     end

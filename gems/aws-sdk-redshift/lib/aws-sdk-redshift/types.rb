@@ -77,10 +77,117 @@ module Aws::Redshift
     #   A list of attributes assigned to an account.
     #   @return [Array<Types::AccountAttribute>]
     #
+    # @!attribute [rw] identity_configuration
+    #   The account-level identity configuration. Account-level settings are
+    #   the default for provisioned clusters and Redshift Serverless
+    #   namespaces in the Region that don't override them.
+    #   @return [Types::AccountIdentityConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/AccountAttributeList AWS API Documentation
     #
     class AccountAttributeList < Struct.new(
-      :account_attributes)
+      :account_attributes,
+      :identity_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The account-level identity configuration for Amazon Redshift in the
+    # current Amazon Web Services Region. These settings are the default for
+    # provisioned clusters and Redshift Serverless namespaces in the Region
+    # that don't override them.
+    #
+    # @!attribute [rw] identity_federation
+    #   The account-level identity federation setting, which controls how a
+    #   TIP for IAM federated user's login is handled.
+    #   @return [Types::AccountIdentityFederation]
+    #
+    # @!attribute [rw] system_roles_federation
+    #   The account-level system roles federation setting, which controls
+    #   the Amazon Redshift system-defined roles that an identity provider
+    #   (IdP) group can grant.
+    #   @return [Types::AccountSystemRolesFederation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/AccountIdentityConfiguration AWS API Documentation
+    #
+    class AccountIdentityConfiguration < Struct.new(
+      :identity_federation,
+      :system_roles_federation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The account-level identity federation setting for Amazon Redshift in
+    # the current Amazon Web Services Region, which controls how a TIP for
+    # IAM federated user's login is handled. This is the default for
+    # provisioned clusters and Redshift Serverless namespaces in the Region
+    # that don't override it.
+    #
+    # @!attribute [rw] mode
+    #   The identity federation mode for the account, which determines how a
+    #   TIP for IAM federated user's login is handled. This is the default
+    #   mode for provisioned clusters and Redshift Serverless namespaces in
+    #   the Region that don't override it.
+    #
+    #   Default: `DEFAULT`
+    #
+    #   Valid values are:
+    #
+    #   * `DEFAULT` – Preserves existing IAM role-based access and records
+    #     the IAM federated user's subject in [STL\_CONNECTION\_LOG][1]. If
+    #     the IAM role has no database user, the federated user logs in as
+    #     the database user with the same name, which is created if it
+    #     doesn't exist. The login fails if that database user exists but
+    #     is not enabled for federation. Does not associate IdP groups with
+    #     database roles.
+    #
+    #   * `FEDERATED` – Logs the IAM federated user in as the database user
+    #     with the same name, or creates that user if none exists. Does not
+    #     associate IdP groups with database roles.
+    #
+    #   * `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition,
+    #     associates each IdP group with the existing database role with the
+    #     same name. Associates a group with a system-defined role only if
+    #     the system roles federation setting allows it.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/AccountIdentityFederation AWS API Documentation
+    #
+    class AccountIdentityFederation < Struct.new(
+      :mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The account-level system roles federation setting for Amazon Redshift
+    # in the current Amazon Web Services Region, which controls the Amazon
+    # Redshift system-defined roles that an identity provider (IdP) group
+    # can grant to a TIP for IAM federated user with groups. This is the
+    # default for provisioned clusters and Redshift Serverless namespaces in
+    # the Region that don't override it.
+    #
+    # @!attribute [rw] roles
+    #   The Amazon Redshift system-defined roles that an identity provider
+    #   (IdP) group can grant to a TIP for IAM federated user with groups.
+    #   An empty list means no system-defined roles. For the available
+    #   roles, see [System-defined roles][1] in the Amazon Redshift Database
+    #   Developer Guide.
+    #
+    #   Default: no system-defined roles
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/AccountSystemRolesFederation AWS API Documentation
+    #
+    class AccountSystemRolesFederation < Struct.new(
+      :roles)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -590,6 +697,10 @@ module Aws::Redshift
     #   The unique identifier of the cluster.
     #   @return [String]
     #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration of the cluster.
+    #   @return [Types::IdentityConfiguration]
+    #
     # @!attribute [rw] node_type
     #   The node type for the nodes in the cluster.
     #   @return [String]
@@ -981,6 +1092,7 @@ module Aws::Redshift
     #
     class Cluster < Struct.new(
       :cluster_identifier,
+      :identity_configuration,
       :node_type,
       :cluster_status,
       :cluster_availability_status,
@@ -2408,6 +2520,10 @@ module Aws::Redshift
     #   Default: false
     #   @return [Boolean]
     #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration for the cluster.
+    #   @return [Types::IdentityConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/CreateClusterMessage AWS API Documentation
     #
     class CreateClusterMessage < Struct.new(
@@ -2451,7 +2567,8 @@ module Aws::Redshift
       :multi_az,
       :redshift_idc_application_arn,
       :catalog_name,
-      :extra_compute_for_automatic_optimization)
+      :extra_compute_for_automatic_optimization,
+      :identity_configuration)
       SENSITIVE = [:master_user_password]
       include Aws::Structure
     end
@@ -7607,6 +7724,74 @@ module Aws::Redshift
       include Aws::Structure
     end
 
+    # The identity configuration of a cluster.
+    #
+    # @!attribute [rw] identity_federation
+    #   The identity federation setting for the cluster, which controls how
+    #   a TIP for IAM federated user's login is handled.
+    #   @return [Types::IdentityFederationSetting]
+    #
+    # @!attribute [rw] system_roles_federation
+    #   The system roles federation setting for the cluster, which controls
+    #   the Amazon Redshift system-defined roles that an identity provider
+    #   (IdP) group can grant.
+    #   @return [Types::SystemRolesFederationSetting]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/IdentityConfiguration AWS API Documentation
+    #
+    class IdentityConfiguration < Struct.new(
+      :identity_federation,
+      :system_roles_federation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The identity federation setting for a cluster, which controls how a
+    # TIP for IAM federated user's login is handled, and whether it is
+    # inherited from the account.
+    #
+    # @!attribute [rw] mode
+    #   The identity federation mode for the cluster, which determines how a
+    #   TIP for IAM federated user's login is handled.
+    #
+    #   Valid values are:
+    #
+    #   * `DEFAULT` – Preserves existing IAM role-based access and records
+    #     the IAM federated user's subject in [STL\_CONNECTION\_LOG][1]. If
+    #     the IAM role has no database user, the federated user logs in as
+    #     the database user with the same name, which is created if it
+    #     doesn't exist. The login fails if that database user exists but
+    #     is not enabled for federation. Does not associate IdP groups with
+    #     database roles.
+    #
+    #   * `FEDERATED` – Logs the IAM federated user in as the database user
+    #     with the same name, or creates that user if none exists. Does not
+    #     associate IdP groups with database roles.
+    #
+    #   * `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition,
+    #     associates each IdP group with the existing database role with the
+    #     same name. Associates a group with a system-defined role only if
+    #     the system roles federation setting allows it.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+    #   @return [String]
+    #
+    # @!attribute [rw] inherited
+    #   Whether the identity federation mode is inherited from the account.
+    #   If `false`, the account-level mode is overridden for this cluster.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/IdentityFederationSetting AWS API Documentation
+    #
+    class IdentityFederationSetting < Struct.new(
+      :mode,
+      :inherited)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # You have exceeded the allowed number of table restore requests. Wait
     # for your current table restore requests to complete before making a
     # new request.
@@ -8329,6 +8514,34 @@ module Aws::Redshift
       include Aws::Structure
     end
 
+    # The account-level settings to change.
+    #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration to apply to the account.
+    #   @return [Types::AccountIdentityConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributesMessage AWS API Documentation
+    #
+    class ModifyAccountAttributesMessage < Struct.new(
+      :identity_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The account-level settings after the change.
+    #
+    # @!attribute [rw] identity_configuration
+    #   The account's identity configuration after the change.
+    #   @return [Types::AccountIdentityConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributesResult AWS API Documentation
+    #
+    class ModifyAccountAttributesResult < Struct.new(
+      :identity_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] cluster_identifier
     #   The identifier of the cluster to be modified.
     #   @return [String]
@@ -8609,6 +8822,11 @@ module Aws::Redshift
     #   You can't use `MasterUserPassword` if `ManageMasterPassword` is
     #   `true`.
     #
+    #   If your admin user account is locked, this operation also unlocks
+    #   your account and resets the failed-login counter. This option is
+    #   available only when account lockout security is enabled for the
+    #   cluster.
+    #
     #   <note markdown="1"> Operations never return the password, so this operation provides a
     #   way to regain access to the admin user account for a cluster if the
     #   password is lost.
@@ -8864,6 +9082,10 @@ module Aws::Redshift
     #   Default: false
     #   @return [Boolean]
     #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration for the cluster.
+    #   @return [Types::IdentityConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyClusterMessage AWS API Documentation
     #
     class ModifyClusterMessage < Struct.new(
@@ -8896,7 +9118,8 @@ module Aws::Redshift
       :master_password_secret_kms_key_id,
       :ip_address_type,
       :multi_az,
-      :extra_compute_for_automatic_optimization)
+      :extra_compute_for_automatic_optimization,
+      :identity_configuration)
       SENSITIVE = [:master_user_password]
       include Aws::Structure
     end
@@ -11454,6 +11677,10 @@ module Aws::Redshift
     #   Redshift federated permissions.
     #   @return [String]
     #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration for the restored cluster.
+    #   @return [Types::IdentityConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/RestoreFromClusterSnapshotMessage AWS API Documentation
     #
     class RestoreFromClusterSnapshotMessage < Struct.new(
@@ -11495,7 +11722,8 @@ module Aws::Redshift
       :ip_address_type,
       :multi_az,
       :catalog_name,
-      :redshift_idc_application_arn)
+      :redshift_idc_application_arn,
+      :identity_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12769,6 +12997,37 @@ module Aws::Redshift
     #
     class SupportedPlatform < Struct.new(
       :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The system roles federation setting for a cluster, which controls the
+    # Amazon Redshift system-defined roles that an identity provider (IdP)
+    # group can grant to a TIP for IAM federated user with groups, and
+    # whether it is inherited from the account.
+    #
+    # @!attribute [rw] roles
+    #   The Amazon Redshift system-defined roles that an IdP group can grant
+    #   to a TIP for IAM federated user with groups. An empty list means no
+    #   system-defined roles. For the available roles, see [System-defined
+    #   roles][1] in the Amazon Redshift Database Developer Guide.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] inherited
+    #   Whether the system roles federation setting is inherited from the
+    #   account. If `false`, the account-level setting is overridden for
+    #   this cluster.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/SystemRolesFederationSetting AWS API Documentation
+    #
+    class SystemRolesFederationSetting < Struct.new(
+      :roles,
+      :inherited)
       SENSITIVE = []
       include Aws::Structure
     end

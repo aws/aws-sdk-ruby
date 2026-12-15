@@ -487,6 +487,12 @@ module Aws::Resiliencehubv2
     #   The type of report to generate.
     #   @return [String]
     #
+    # @!attribute [rw] test_run_id
+    #   The identifier of the test run to generate the report for. Required
+    #   when reportType is TESTING, and not supported for other report
+    #   types.
+    #   @return [String]
+    #
     # @!attribute [rw] client_token
     #   Idempotency token.
     #
@@ -499,6 +505,7 @@ module Aws::Resiliencehubv2
     class CreateReportRequest < Struct.new(
       :service_arn,
       :report_type,
+      :test_run_id,
       :client_token)
       SENSITIVE = []
       include Aws::Structure
@@ -770,6 +777,13 @@ module Aws::Resiliencehubv2
     #   The parameter values for the test.
     #   @return [Hash<String,Array<String>>]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of a custom test template to create the test from. If
+    #   you don't specify a version, the test uses the latest version.
+    #   Member accounts can use only the latest version of a shared test
+    #   template, and recommended test templates have only version 1.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestRequest AWS API Documentation
     #
     class CreateTestRequest < Struct.new(
@@ -778,7 +792,8 @@ module Aws::Resiliencehubv2
       :logging_configuration,
       :stop_conditions,
       :role_name,
-      :parameters)
+      :parameters,
+      :test_template_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -791,6 +806,142 @@ module Aws::Resiliencehubv2
     #
     class CreateTestResponse < Struct.new(
       :test)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] name
+    #   The name of the test template. The name must meet the following
+    #   requirements:
+    #
+    #   * Contains 2-60 letters, numbers, hyphens, or underscores, and
+    #     starts with a letter or number.
+    #
+    #   * Doesn't start with `aws`, in any combination of uppercase and
+    #     lowercase letters.
+    #
+    #   * Is unique among the test templates in your account and Region.
+    #
+    #   You can't change the name after you create the template.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the test template. You must provide a description,
+    #   and it can't be blank.
+    #   @return [String]
+    #
+    # @!attribute [rw] test_boundary
+    #   The scope of the disruption that the test template simulates. You
+    #   can't change the test boundary after you create the template.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of tests that you create
+    #   from this template.
+    #   @return [String]
+    #
+    # @!attribute [rw] actions
+    #   The fault actions that the test template runs. A template can have
+    #   up to 10 actions, including wait actions.
+    #   @return [Array<Types::TestTemplateActionInput>]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the test template.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] sharing_enabled
+    #   Specifies whether you share the test template with your
+    #   organization. To enable sharing, you must be the delegated
+    #   administrator or the management account of your organization. The
+    #   default is false.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request, AWS Resilience Hub ignores the request, but
+    #   doesn't return an error, and returns the test template that the
+    #   first request created.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateRequest AWS API Documentation
+    #
+    class CreateTestTemplateRequest < Struct.new(
+      :name,
+      :description,
+      :test_boundary,
+      :evaluation_criteria,
+      :actions,
+      :tags,
+      :sharing_enabled,
+      :client_token)
+      SENSITIVE = [:tags]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template
+    #   The test template that was created.
+    #   @return [Types::TestTemplate]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateResponse AWS API Documentation
+    #
+    class CreateTestTemplateResponse < Struct.new(
+      :test_template)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template_arn
+    #   The ARN of the test template to create a version of.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of tests that use this
+    #   version.
+    #   @return [String]
+    #
+    # @!attribute [rw] actions
+    #   The fault actions for the new version. When specified, this list
+    #   replaces all of the actions of the previous version.
+    #   @return [Array<Types::TestTemplateActionInput>]
+    #
+    # @!attribute [rw] version_description
+    #   A description of the changes in this version.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request, AWS Resilience Hub ignores the request, but
+    #   doesn't return an error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersionRequest AWS API Documentation
+    #
+    class CreateTestTemplateVersionRequest < Struct.new(
+      :test_template_arn,
+      :evaluation_criteria,
+      :actions,
+      :version_description,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template
+    #   The test template at the new version.
+    #   @return [Types::TestTemplate]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersionResponse AWS API Documentation
+    #
+    class CreateTestTemplateVersionResponse < Struct.new(
+      :test_template)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1139,6 +1290,30 @@ module Aws::Resiliencehubv2
     #
     class DeleteTestSourcesResponse < Aws::EmptyStructure; end
 
+    # @!attribute [rw] test_template_arn
+    #   The ARN of the test template to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplateRequest AWS API Documentation
+    #
+    class DeleteTestTemplateRequest < Struct.new(
+      :test_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template_arn
+    #   The ARN of the deleted test template.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplateResponse AWS API Documentation
+    #
+    class DeleteTestTemplateResponse < Struct.new(
+      :test_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] system_arn
     #   ARN identifier.
     #   @return [String]
@@ -1215,7 +1390,8 @@ module Aws::Resiliencehubv2
     #     usage across the service.
     #
     #   * AWS\_SERVICE - The insight relates to a dependency on an Amazon
-    #     Web Services service.
+    #     Web Services service. Resilience Hub doesn't currently return
+    #     this value.
     #   @return [String]
     #
     # @!attribute [rw] description
@@ -1296,14 +1472,14 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
-    # The AWS DevOps Agent (DevOps Agent) integration configuration that you
-    # supply when creating or updating a service. Connecting a service to a
-    # DevOps Agent Agent Space lets DevOps Agent investigate the service's
-    # resilience test runs and attach its analysis to the results. Include
-    # this block with an Agent Space Amazon Resource Name (ARN) to connect
-    # or reconnect the service to an Agent Space. Include it without an
-    # Agent Space ARN to disconnect the service. Omit it to leave the
-    # existing linkage unchanged.
+    # The Amazon Web Services DevOps Agent (DevOps Agent) integration
+    # configuration that you supply when creating or updating a service.
+    # Connecting a service to an Agent Space lets DevOps Agent investigate
+    # the service's resilience test runs and attach its analysis to the
+    # results. Include this block with an Agent Space Amazon Resource Name
+    # (ARN) to connect or reconnect the service to an Agent Space. Include
+    # it without an Agent Space ARN to disconnect the service. Omit it to
+    # leave the existing linkage unchanged.
     #
     # @!attribute [rw] agent_space_arn
     #   The ARN of the DevOps Agent Agent Space to link to this service.
@@ -1680,6 +1856,162 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Defines the settings of the failure mode assessment recency signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] staleness_threshold_days
+    #   The number of days after which the latest assessment counts as
+    #   stale, from 1 to 90.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeAssessmentRecencySignal AWS API Documentation
+    #
+    class FailureModeAssessmentRecencySignal < Struct.new(
+      :status,
+      :weight,
+      :staleness_threshold_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that use failure mode assessment
+    # results.
+    #
+    # @!attribute [rw] failure_mode_finding_severity
+    #   The settings of the failure mode finding severity signal.
+    #   @return [Types::FailureModeFindingSeveritySignal]
+    #
+    # @!attribute [rw] failure_mode_finding_resolution_rate
+    #   The settings of the failure mode finding resolution rate signal.
+    #   @return [Types::FailureModeFindingResolutionRateSignal]
+    #
+    # @!attribute [rw] policy_achievability
+    #   The settings of the policy achievability signal.
+    #   @return [Types::PolicyAchievabilitySignal]
+    #
+    # @!attribute [rw] failure_mode_assessment_recency
+    #   The settings of the failure mode assessment recency signal.
+    #   @return [Types::FailureModeAssessmentRecencySignal]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeAssessmentSignals AWS API Documentation
+    #
+    class FailureModeAssessmentSignals < Struct.new(
+      :failure_mode_finding_severity,
+      :failure_mode_finding_resolution_rate,
+      :policy_achievability,
+      :failure_mode_assessment_recency)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the failure mode finding resolution rate
+    # signal.
+    #
+    # @!attribute [rw] resolved_finding_count
+    #   The number of resolved findings that the signal counted.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_resolution_days
+    #   The total number of days that your team took to resolve those
+    #   findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_finding_count
+    #   The number of open findings that the signal counted.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_open_days
+    #   The total number of days that those findings have been open, counted
+    #   when the score was calculated.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingResolutionRateDetails AWS API Documentation
+    #
+    class FailureModeFindingResolutionRateDetails < Struct.new(
+      :resolved_finding_count,
+      :total_resolution_days,
+      :open_finding_count,
+      :total_open_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the failure mode finding resolution rate
+    # signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] resolution_target_days
+    #   The target average number of days to resolve a finding, from 1 to
+    #   90.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingResolutionRateSignal AWS API Documentation
+    #
+    class FailureModeFindingResolutionRateSignal < Struct.new(
+      :status,
+      :weight,
+      :resolution_target_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the failure mode finding severity signal.
+    #
+    # @!attribute [rw] open_high_finding_count
+    #   The number of open high severity findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_medium_finding_count
+    #   The number of open medium severity findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_low_finding_count
+    #   The number of open low severity findings.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingSeverityDetails AWS API Documentation
+    #
+    class FailureModeFindingSeverityDetails < Struct.new(
+      :open_high_finding_count,
+      :open_medium_finding_count,
+      :open_low_finding_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the failure mode finding severity signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingSeveritySignal AWS API Documentation
+    #
+    class FailureModeFindingSeveritySignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a resilience finding from a failure mode assessment.
     #
     # @!attribute [rw] finding_id
@@ -1948,6 +2280,63 @@ module Aws::Resiliencehubv2
     end
 
     # @!attribute [rw] service_arn
+    #   The ARN of the service to retrieve the score for.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The signal settings of a proposed scoring configuration to preview.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds of a proposed scoring configuration to preview.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScoreRequest AWS API Documentation
+    #
+    class GetResilienceScoreRequest < Struct.new(
+      :service_arn,
+      :signals,
+      :score_thresholds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
+    #   The ARN of the service.
+    #   @return [String]
+    #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service.
+    #   @return [Types::ResilienceScore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScoreResponse AWS API Documentation
+    #
+    class GetResilienceScoreResponse < Struct.new(
+      :service_arn,
+      :resilience_score)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfigurationRequest AWS API Documentation
+    #
+    class GetScoringConfigurationRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] scoring_configuration
+    #   The active scoring configuration for your account.
+    #   @return [Types::ScoringConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfigurationResponse AWS API Documentation
+    #
+    class GetScoringConfigurationResponse < Struct.new(
+      :scoring_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
     #   ARN identifier.
     #   @return [String]
     #
@@ -2057,10 +2446,16 @@ module Aws::Resiliencehubv2
     #   The ARN of the test template to retrieve.
     #   @return [String]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the test template to retrieve. If you don't specify
+    #   a version, the operation returns the latest version.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetTestTemplateRequest AWS API Documentation
     #
     class GetTestTemplateRequest < Struct.new(
-      :test_template_arn)
+      :test_template_arn,
+      :test_template_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2927,6 +3322,56 @@ module Aws::Resiliencehubv2
     end
 
     # @!attribute [rw] service_arn
+    #   The ARN of the service to list score events for.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_time
+    #   The start time for filtering events.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_time
+    #   The end time for filtering events.
+    #   @return [Time]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of events to return, from 1 to 100. The default
+    #   is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEventsRequest AWS API Documentation
+    #
+    class ListServiceScoreEventsRequest < Struct.new(
+      :service_arn,
+      :start_time,
+      :end_time,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] events
+    #   The list of score events.
+    #   @return [Array<Types::ServiceScoreEvent>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEventsResponse AWS API Documentation
+    #
+    class ListServiceScoreEventsResponse < Struct.new(
+      :events,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
     #   ARN identifier.
     #   @return [String]
     #
@@ -3437,20 +3882,84 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
-    # @api private
+    # @!attribute [rw] test_template_arn
+    #   The ARN of the test template to list versions for.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in a single call. The
+    #   default is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersionsRequest AWS API Documentation
+    #
+    class ListTestTemplateVersionsRequest < Struct.new(
+      :test_template_arn,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template_versions
+    #   The versions of the test template.
+    #   @return [Array<Types::TestTemplateVersionSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   null when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersionsResponse AWS API Documentation
+    #
+    class ListTestTemplateVersionsResponse < Struct.new(
+      :test_template_versions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] source
+    #   Filters the test templates by where they come from. If you don't
+    #   specify a source, the operation returns test templates from all
+    #   sources.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   Pagination page size.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   Pagination token.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplatesRequest AWS API Documentation
     #
-    class ListTestTemplatesRequest < Aws::EmptyStructure; end
+    class ListTestTemplatesRequest < Struct.new(
+      :source,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] test_templates
     #   The list of test template summaries.
     #   @return [Array<Types::TestTemplateSummary>]
     #
+    # @!attribute [rw] next_token
+    #   Pagination token.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplatesResponse AWS API Documentation
     #
     class ListTestTemplatesResponse < Struct.new(
-      :test_templates)
+      :test_templates,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3771,6 +4280,25 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Defines the settings of the policy achievability signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PolicyAchievabilitySignal AWS API Documentation
+    #
+    class PolicyAchievabilitySignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains details about the service that started using the policy, such
     # as the account that owns the service.
     #
@@ -4025,6 +4553,45 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # @!attribute [rw] status
+    #   The enablement status of scoring for your account.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   The scope of the scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The settings of the signals that contribute to the resilience score.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds that define the score bands.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfigurationRequest AWS API Documentation
+    #
+    class PutScoringConfigurationRequest < Struct.new(
+      :status,
+      :scope,
+      :signals,
+      :score_thresholds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scoring_configuration
+    #   The saved scoring configuration.
+    #   @return [Types::ScoringConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfigurationResponse AWS API Documentation
+    #
+    class PutScoringConfigurationResponse < Struct.new(
+      :scoring_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] test_id
     #   The identifier of the test to add sources to.
     #   @return [String]
@@ -4198,6 +4765,63 @@ module Aws::Resiliencehubv2
 
       class S3 < ReportOutputConfiguration; end
       class Unknown < ReportOutputConfiguration; end
+    end
+
+    # Contains the resilience score of a service and the signals behind it.
+    #
+    # @!attribute [rw] score
+    #   The resilience score of the service, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band that the resilience score falls into.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The signals that make up the resilience score.
+    #   @return [Array<Types::ScoreSignal>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceScore AWS API Documentation
+    #
+    class ResilienceScore < Struct.new(
+      :score,
+      :band,
+      :signals)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the resilience score of a service, without its signals.
+    #
+    # @!attribute [rw] score
+    #   The resilience score of the service, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band that the resilience score falls into.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceScoreSummary AWS API Documentation
+    #
+    class ResilienceScoreSummary < Struct.new(
+      :score,
+      :band)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that use resilience test results.
+    #
+    # @!attribute [rw] test_run_success_rate
+    #   The settings of the test run success rate signal.
+    #   @return [Types::TestRunSuccessRateSignal]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceTestingSignals AWS API Documentation
+    #
+    class ResilienceTestingSignals < Struct.new(
+      :test_run_success_rate)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # A single AWS resource that AWS Fault Injection Service (AWS FIS)
@@ -4434,6 +5058,152 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains one signal that contributes to the resilience score.
+    #
+    # @!attribute [rw] name
+    #   The name of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status
+    #   The status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] sub_score
+    #   The sub-score of the signal, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] details
+    #   The data behind the sub-score of the signal.
+    #   @return [Types::ScoreSignalDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreSignal AWS API Documentation
+    #
+    class ScoreSignal < Struct.new(
+      :name,
+      :weight,
+      :status,
+      :sub_score,
+      :details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the sub-score of a signal.
+    #
+    # @note ScoreSignalDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ScoreSignalDetails corresponding to the set member.
+    #
+    # @!attribute [rw] failure_mode_finding_severity
+    #   The data behind the failure mode finding severity signal.
+    #   @return [Types::FailureModeFindingSeverityDetails]
+    #
+    # @!attribute [rw] failure_mode_finding_resolution_rate
+    #   The data behind the failure mode finding resolution rate signal.
+    #   @return [Types::FailureModeFindingResolutionRateDetails]
+    #
+    # @!attribute [rw] test_run_success_rate
+    #   The data behind the test run success rate signal.
+    #   @return [Types::TestRunSuccessRateDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreSignalDetails AWS API Documentation
+    #
+    class ScoreSignalDetails < Struct.new(
+      :failure_mode_finding_severity,
+      :failure_mode_finding_resolution_rate,
+      :test_run_success_rate,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class FailureModeFindingSeverity < ScoreSignalDetails; end
+      class FailureModeFindingResolutionRate < ScoreSignalDetails; end
+      class TestRunSuccessRate < ScoreSignalDetails; end
+      class Unknown < ScoreSignalDetails; end
+    end
+
+    # Contains the score thresholds that map a resilience score to a band.
+    #
+    # @!attribute [rw] good
+    #   The lowest score, from 0 to 100, in the GOOD band.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] fair
+    #   The lowest score, from 0 to 100, in the FAIR band.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreThresholds AWS API Documentation
+    #
+    class ScoreThresholds < Struct.new(
+      :good,
+      :fair)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the resilience scoring configuration of an account.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of scoring for the account.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   The scope of the scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The source of the active scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The settings of the signals that contribute to the resilience score.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds that define the score bands.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the configuration was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoringConfiguration AWS API Documentation
+    #
+    class ScoringConfiguration < Struct.new(
+      :status,
+      :scope,
+      :source,
+      :signals,
+      :score_thresholds,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that contribute to the resilience
+    # score.
+    #
+    # @!attribute [rw] failure_mode_assessment
+    #   The settings of the signals that use failure mode assessment
+    #   results.
+    #   @return [Types::FailureModeAssessmentSignals]
+    #
+    # @!attribute [rw] resilience_testing
+    #   The settings of the signals that use resilience test results.
+    #   @return [Types::ResilienceTestingSignals]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoringSignals AWS API Documentation
+    #
+    class ScoringSignals < Struct.new(
+      :failure_mode_assessment,
+      :resilience_testing)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a service in Resilience Hub. A service is the primary unit
     # of resilience assessment.
     #
@@ -4530,6 +5300,10 @@ module Aws::Resiliencehubv2
     #   The current DevOps Agent integration state for the service.
     #   @return [Types::DevOpsAgentConfigurationView]
     #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service.
+    #   @return [Types::ResilienceScore]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the service was created.
     #   @return [Time]
@@ -4564,6 +5338,7 @@ module Aws::Resiliencehubv2
       :ou_id,
       :account_id,
       :dev_ops_agent_configuration,
+      :resilience_score,
       :created_at,
       :updated_at)
       SENSITIVE = [:tags]
@@ -4590,13 +5365,19 @@ module Aws::Resiliencehubv2
     #   targets.
     #   @return [String]
     #
+    # @!attribute [rw] data_recovery_time_between_backups
+    #   Specifies the updated achievability status of the data recovery time
+    #   between backups.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceAchievabilityUpdatedMetadata AWS API Documentation
     #
     class ServiceAchievabilityUpdatedMetadata < Struct.new(
       :assessment_id,
       :availability_slo,
       :multi_az_rto_rpo,
-      :multi_region_rto_rpo)
+      :multi_region_rto_rpo,
+      :data_recovery_time_between_backups)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5180,6 +5961,74 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains a change in the resilience score of a service and its cause.
+    #
+    # @!attribute [rw] event_id
+    #   The unique identifier of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] timestamp
+    #   The timestamp of the event.
+    #   @return [Time]
+    #
+    # @!attribute [rw] service_arn
+    #   The ARN of the service the event belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_type
+    #   The type of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] old_score
+    #   The score of the service before the change.
+    #   @return [Float]
+    #
+    # @!attribute [rw] new_score
+    #   The score of the service after the change.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band of the score after the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_details
+    #   The title and description of the event.
+    #   @return [Types::ServiceScoreEventDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceScoreEvent AWS API Documentation
+    #
+    class ServiceScoreEvent < Struct.new(
+      :event_id,
+      :timestamp,
+      :service_arn,
+      :event_type,
+      :old_score,
+      :new_score,
+      :band,
+      :event_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the title and description of a score event.
+    #
+    # @!attribute [rw] title
+    #   The title of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the event.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceScoreEventDetails AWS API Documentation
+    #
+    class ServiceScoreEventDetails < Struct.new(
+      :title,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains summary information about a service.
     #
     # @!attribute [rw] service_arn
@@ -5251,6 +6100,10 @@ module Aws::Resiliencehubv2
     #   Displayed only if caller has access.
     #   @return [String]
     #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service, without its signals.
+    #   @return [Types::ResilienceScoreSummary]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the service was created.
     #   @return [Time]
@@ -5277,6 +6130,7 @@ module Aws::Resiliencehubv2
       :organization_id,
       :ou_id,
       :account_id,
+      :resilience_score,
       :created_at,
       :updated_at)
       SENSITIVE = []
@@ -6131,6 +6985,11 @@ module Aws::Resiliencehubv2
     #   The ARN of the test template the test was created from.
     #   @return [String]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the test template that the test is pinned to. This
+    #   value is 1 for recommended test templates.
+    #   @return [String]
+    #
     # @!attribute [rw] service_arn
     #   The ARN of the service the test belongs to.
     #   @return [String]
@@ -6159,6 +7018,23 @@ module Aws::Resiliencehubv2
     #   The parameter values configured for the test.
     #   @return [Hash<String,Array<String>>]
     #
+    # @!attribute [rw] evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of the test, from the
+    #   template version that the test is pinned to. Present for tests
+    #   created from custom test templates only.
+    #   @return [String]
+    #
+    # @!attribute [rw] test_boundary
+    #   The test boundary of the test template that the test was created
+    #   from. Present for tests created from custom test templates only.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_duration_in_minutes
+    #   The maximum duration of a test run, in minutes, from the template
+    #   version that the test is pinned to. Present for tests created from
+    #   custom test templates only.
+    #   @return [Integer]
+    #
     # @!attribute [rw] total_test_runs
     #   The total number of runs of the test.
     #   @return [Integer]
@@ -6176,6 +7052,7 @@ module Aws::Resiliencehubv2
     class Test < Struct.new(
       :test_id,
       :test_template_arn,
+      :test_template_version,
       :service_arn,
       :name,
       :actions,
@@ -6183,6 +7060,9 @@ module Aws::Resiliencehubv2
       :stop_conditions,
       :role_name,
       :parameters,
+      :evaluation_criteria,
+      :test_boundary,
+      :max_duration_in_minutes,
       :total_test_runs,
       :successful_test_runs,
       :creation_time)
@@ -6205,12 +7085,30 @@ module Aws::Resiliencehubv2
     #   The resource type that the action targets.
     #   @return [String]
     #
+    # @!attribute [rw] action_name
+    #   The name of the action within the test template. Present for custom
+    #   test templates only.
+    #   @return [String]
+    #
+    # @!attribute [rw] parameters
+    #   The parameters of the FIS action. Present for custom test templates
+    #   only.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] start_after
+    #   The names of the actions in the same test template that must finish
+    #   before this action starts.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestAction AWS API Documentation
     #
     class TestAction < Struct.new(
       :action_id,
       :description,
-      :resource_type)
+      :resource_type,
+      :action_name,
+      :parameters,
+      :start_after)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6256,9 +7154,19 @@ module Aws::Resiliencehubv2
     #   The parameter values used for the test run.
     #   @return [Hash<String,Array<String>>]
     #
+    # @!attribute [rw] max_duration_in_minutes
+    #   The maximum duration of the test run, in minutes, when the run
+    #   started. Present for test runs of tests created from custom test
+    #   templates only.
+    #   @return [Integer]
+    #
     # @!attribute [rw] error_message
     #   A human-readable reason for test run failure. Only present when the
     #   status is FAILED or ERROR.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason_code
+    #   Reason code for a FAILED, FAILED\_TO\_COMPLETE, or ERROR run.
     #   @return [String]
     #
     # @!attribute [rw] stop_conditions
@@ -6281,6 +7189,11 @@ module Aws::Resiliencehubv2
     #   was started.
     #   @return [String]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the test template that the test run used. This value
+    #   is 1 for recommended test templates.
+    #   @return [String]
+    #
     # @!attribute [rw] report_configuration
     #   The report configuration snapshotted from the service when the run
     #   was started.
@@ -6290,6 +7203,12 @@ module Aws::Resiliencehubv2
     #   The resilience policy snapshotted from the service when the run was
     #   started.
     #   @return [Types::TestRunPolicySnapshot]
+    #
+    # @!attribute [rw] effective_policy_values
+    #   The effective resilience policy values snapshotted from the service
+    #   when the run was started. The test run is evaluated against these
+    #   values.
+    #   @return [Types::TestRunEffectivePolicyValues]
     #
     # @!attribute [rw] report_output
     #   The report generation result for the test run. Present after report
@@ -6336,13 +7255,17 @@ module Aws::Resiliencehubv2
       :experiments,
       :event_count,
       :parameters,
+      :max_duration_in_minutes,
       :error_message,
+      :reason_code,
       :stop_conditions,
       :logging_configuration,
       :role_name,
       :test_template_arn,
+      :test_template_version,
       :report_configuration,
       :policy,
+      :effective_policy_values,
       :report_output,
       :region_switch_plan_arn,
       :region_switch_execution_id,
@@ -6405,6 +7328,59 @@ module Aws::Resiliencehubv2
       :location,
       :source_regions,
       :provider)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the effective resilience policy values captured onto a test
+    # run from the service when the run was started.
+    #
+    # @!attribute [rw] availability_slo
+    #   The effective availability SLO value for the test run.
+    #   @return [Types::SloSource]
+    #
+    # @!attribute [rw] multi_az_rto
+    #   The effective multi-AZ RTO value for the test run, in minutes.
+    #   @return [Types::TargetSource]
+    #
+    # @!attribute [rw] multi_az_rpo
+    #   The effective multi-AZ RPO value for the test run, in minutes.
+    #   @return [Types::TargetSource]
+    #
+    # @!attribute [rw] multi_az_dr_approach
+    #   The effective multi-Availability Zone (AZ) disaster recovery
+    #   approach for the test run.
+    #   @return [Types::DisasterRecoverySource]
+    #
+    # @!attribute [rw] multi_region_rto
+    #   The effective multi-Region RTO value for the test run, in minutes.
+    #   @return [Types::TargetSource]
+    #
+    # @!attribute [rw] multi_region_rpo
+    #   The effective multi-Region RPO value for the test run, in minutes.
+    #   @return [Types::TargetSource]
+    #
+    # @!attribute [rw] multi_region_dr_approach
+    #   The effective multi-Region disaster recovery approach for the test
+    #   run.
+    #   @return [Types::DisasterRecoverySource]
+    #
+    # @!attribute [rw] data_recovery_time_between_backups
+    #   The effective data recovery time between backups value for the test
+    #   run.
+    #   @return [Types::TargetSource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestRunEffectivePolicyValues AWS API Documentation
+    #
+    class TestRunEffectivePolicyValues < Struct.new(
+      :availability_slo,
+      :multi_az_rto,
+      :multi_az_rpo,
+      :multi_az_dr_approach,
+      :multi_region_rto,
+      :multi_region_rpo,
+      :multi_region_dr_approach,
+      :data_recovery_time_between_backups)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6676,6 +7652,45 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains the data behind the test run success rate signal.
+    #
+    # @!attribute [rw] total_test_run_count
+    #   The number of recommended test templates whose latest run passed or
+    #   failed.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] passed_test_run_count
+    #   The number of recommended test templates whose latest run passed.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestRunSuccessRateDetails AWS API Documentation
+    #
+    class TestRunSuccessRateDetails < Struct.new(
+      :total_test_run_count,
+      :passed_test_run_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the test run success rate signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestRunSuccessRateSignal AWS API Documentation
+    #
+    class TestRunSuccessRateSignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains summary information about a test run.
     #
     # @!attribute [rw] test_run_id
@@ -6698,6 +7713,11 @@ module Aws::Resiliencehubv2
     #   The ARN of the test template the test run was based on.
     #   @return [String]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the test template that the test run used. This value
+    #   is 1 for recommended test templates.
+    #   @return [String]
+    #
     # @!attribute [rw] service_arn
     #   The ARN of the service the test run belongs to.
     #   @return [String]
@@ -6705,6 +7725,10 @@ module Aws::Resiliencehubv2
     # @!attribute [rw] error_message
     #   A human-readable reason for test run failure. Only present when the
     #   status is FAILED or ERROR.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason_code
+    #   Reason code for a FAILED, FAILED\_TO\_COMPLETE, or ERROR run.
     #   @return [String]
     #
     # @!attribute [rw] account_targeting
@@ -6720,8 +7744,10 @@ module Aws::Resiliencehubv2
       :started_at,
       :ended_at,
       :test_template_arn,
+      :test_template_version,
       :service_arn,
       :error_message,
+      :reason_code,
       :account_targeting)
       SENSITIVE = []
       include Aws::Structure
@@ -6794,6 +7820,11 @@ module Aws::Resiliencehubv2
     #   The ARN of the test template the test was created from.
     #   @return [String]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the test template that the test is pinned to. This
+    #   value is 1 for recommended test templates.
+    #   @return [String]
+    #
     # @!attribute [rw] service_arn
     #   The ARN of the service the test belongs to.
     #   @return [String]
@@ -6815,6 +7846,7 @@ module Aws::Resiliencehubv2
     class TestSummary < Struct.new(
       :test_id,
       :test_template_arn,
+      :test_template_version,
       :service_arn,
       :total_test_runs,
       :successful_test_runs,
@@ -6835,8 +7867,22 @@ module Aws::Resiliencehubv2
     #   The name of the test template.
     #   @return [String]
     #
+    # @!attribute [rw] test_boundary
+    #   The scope of the disruption that the test template simulates.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluation_criteria
+    #   How AWS Resilience Hub evaluates the runs of tests that you create
+    #   from this test template.
+    #   @return [String]
+    #
     # @!attribute [rw] description
     #   A description of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] version_description
+    #   The description of the changes in this version. Absent when the
+    #   version has no description.
     #   @return [String]
     #
     # @!attribute [rw] parameters
@@ -6847,14 +7893,100 @@ module Aws::Resiliencehubv2
     #   The fault actions the test template runs.
     #   @return [Array<Types::TestAction>]
     #
+    # @!attribute [rw] max_duration_in_minutes
+    #   The maximum duration of a test run, in minutes, calculated from the
+    #   longest chain of actions in the test template. Present for custom
+    #   test templates only.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] version
+    #   The version of the test template. Recommended test templates have a
+    #   single version, 1.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the test template was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time that the description or organization sharing of
+    #   the test template was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] version_created_at
+    #   The date and time that this version was created. Absent for version
+    #   1. For version 1, see `createdAt`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the test template. Recommended test templates don't
+    #   have tags.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] sharing_enabled
+    #   Specifies whether the owner shares the test template with their
+    #   organization. Returned only to the account that owns the template.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] organization_id
+    #   The identifier of the organization that the test template is shared
+    #   with. Present only while sharing is enabled.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestTemplate AWS API Documentation
     #
     class TestTemplate < Struct.new(
       :test_template_arn,
       :name,
+      :test_boundary,
+      :evaluation_criteria,
       :description,
+      :version_description,
       :parameters,
-      :actions)
+      :actions,
+      :max_duration_in_minutes,
+      :version,
+      :created_at,
+      :updated_at,
+      :version_created_at,
+      :tags,
+      :sharing_enabled,
+      :organization_id)
+      SENSITIVE = [:tags]
+      include Aws::Structure
+    end
+
+    # Defines a fault action in a custom test template.
+    #
+    # @!attribute [rw] action_name
+    #   A name for the action that is unique within the test template. The
+    #   name can have up to 64 characters and can't contain whitespace.
+    #   Other actions use this name in `startAfter`.
+    #   @return [String]
+    #
+    # @!attribute [rw] action_id
+    #   The identifier of the AWS Fault Injection Service (FIS) action to
+    #   run, for example `aws:ec2:stop-instances`.
+    #   @return [String]
+    #
+    # @!attribute [rw] parameters
+    #   The parameters of the FIS action, as key-value pairs.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] start_after
+    #   The names of the actions in the same test template that must finish
+    #   before this action starts. You can specify up to 9 unique action
+    #   names, and the actions can't form a loop. If you don't specify
+    #   any, the action starts when the test run starts.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestTemplateActionInput AWS API Documentation
+    #
+    class TestTemplateActionInput < Struct.new(
+      :action_name,
+      :action_id,
+      :parameters,
+      :start_after)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6912,12 +8044,85 @@ module Aws::Resiliencehubv2
     #   A description of the test template.
     #   @return [String]
     #
+    # @!attribute [rw] test_boundary
+    #   The scope of the disruption that the test template simulates.
+    #   @return [String]
+    #
+    # @!attribute [rw] latest_version
+    #   The latest version of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   Where the test template comes from, relative to you.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the test template was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] sharing_enabled
+    #   Specifies whether the owner shares the test template with their
+    #   organization. Returned only to the account that owns the template.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] organization_id
+    #   The identifier of the organization that the test template is shared
+    #   with. Present only while sharing is enabled.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestTemplateSummary AWS API Documentation
     #
     class TestTemplateSummary < Struct.new(
       :test_template_arn,
       :name,
-      :description)
+      :description,
+      :test_boundary,
+      :latest_version,
+      :source,
+      :created_at,
+      :sharing_enabled,
+      :organization_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about a version of a test template.
+    #
+    # @!attribute [rw] test_template_arn
+    #   The ARN of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] version_description
+    #   The description of the changes in this version. Absent when the
+    #   version has no description.
+    #   @return [String]
+    #
+    # @!attribute [rw] version_created_at
+    #   The date and time that this version was created. Absent for version
+    #   1. For version 1, see the `createdAt` of the test template.
+    #   @return [Time]
+    #
+    # @!attribute [rw] version
+    #   The version number.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestTemplateVersionSummary AWS API Documentation
+    #
+    class TestTemplateVersionSummary < Struct.new(
+      :test_template_arn,
+      :name,
+      :description,
+      :version_description,
+      :version_created_at,
+      :version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7341,6 +8546,19 @@ module Aws::Resiliencehubv2
     #   The updated parameter values for the test.
     #   @return [Hash<String,Array<String>>]
     #
+    # @!attribute [rw] test_template_version
+    #   The version of the custom test template to pin the test to. The test
+    #   takes the actions, evaluation criteria, and duration of that
+    #   version. Member accounts can use only the latest version of a shared
+    #   test template. You can't change the version of a test that you
+    #   created from a recommended test template.
+    #
+    #   AWS Resilience Hub checks the test boundary and RTO again for the
+    #   new version. If the version can't be used, the operation fails with
+    #   the message `Version N can't be used for this test`, followed by the
+    #   reason.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestRequest AWS API Documentation
     #
     class UpdateTestRequest < Struct.new(
@@ -7349,7 +8567,8 @@ module Aws::Resiliencehubv2
       :logging_configuration,
       :stop_conditions,
       :role_name,
-      :parameters)
+      :parameters,
+      :test_template_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7362,6 +8581,42 @@ module Aws::Resiliencehubv2
     #
     class UpdateTestResponse < Struct.new(
       :test)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template_arn
+    #   The Amazon Resource Name (ARN) of the test template to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The new description of the test template.
+    #   @return [String]
+    #
+    # @!attribute [rw] sharing_enabled
+    #   Specifies whether you share the test template with your
+    #   organization. To enable sharing, you must be the delegated
+    #   administrator or the management account of your organization.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplateRequest AWS API Documentation
+    #
+    class UpdateTestTemplateRequest < Struct.new(
+      :test_template_arn,
+      :description,
+      :sharing_enabled)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] test_template
+    #   The updated test template.
+    #   @return [Types::TestTemplate]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplateResponse AWS API Documentation
+    #
+    class UpdateTestTemplateResponse < Struct.new(
+      :test_template)
       SENSITIVE = []
       include Aws::Structure
     end

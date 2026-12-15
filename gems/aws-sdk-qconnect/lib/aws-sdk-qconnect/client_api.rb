@@ -126,6 +126,13 @@ module Aws::QConnect
     ContentSummaryList = Shapes::ListShape.new(name: 'ContentSummaryList')
     ContentTitle = Shapes::StringShape.new(name: 'ContentTitle')
     ContentType = Shapes::StringShape.new(name: 'ContentType')
+    ContextConfiguration = Shapes::StructureShape.new(name: 'ContextConfiguration')
+    ContextConfigurationEntry = Shapes::StructureShape.new(name: 'ContextConfigurationEntry')
+    ContextConfigurationList = Shapes::ListShape.new(name: 'ContextConfigurationList')
+    ContextDataDestinationConfiguration = Shapes::StructureShape.new(name: 'ContextDataDestinationConfiguration')
+    ContextDataDestinationKey = Shapes::StringShape.new(name: 'ContextDataDestinationKey')
+    ContextFulfillmentConfiguration = Shapes::UnionShape.new(name: 'ContextFulfillmentConfiguration')
+    ContextFulfillmentTiming = Shapes::StringShape.new(name: 'ContextFulfillmentTiming')
     ConversationContext = Shapes::StructureShape.new(name: 'ConversationContext')
     ConversationState = Shapes::StructureShape.new(name: 'ConversationState')
     ConversationStatus = Shapes::StringShape.new(name: 'ConversationStatus')
@@ -165,8 +172,11 @@ module Aws::QConnect
     CrossRegionStatus = Shapes::StringShape.new(name: 'CrossRegionStatus')
     CustomAttributes = Shapes::MapShape.new(name: 'CustomAttributes')
     CustomerProfileAttributes = Shapes::StructureShape.new(name: 'CustomerProfileAttributes')
+    DataConfiguration = Shapes::StructureShape.new(name: 'DataConfiguration')
     DataDetails = Shapes::UnionShape.new(name: 'DataDetails')
     DataReference = Shapes::UnionShape.new(name: 'DataReference')
+    DataRequestFulfillmentConfiguration = Shapes::StructureShape.new(name: 'DataRequestFulfillmentConfiguration')
+    DataRequestType = Shapes::StringShape.new(name: 'DataRequestType')
     DataSummary = Shapes::StructureShape.new(name: 'DataSummary')
     DataSummaryList = Shapes::ListShape.new(name: 'DataSummaryList')
     DeactivateMessageTemplateRequest = Shapes::StructureShape.new(name: 'DeactivateMessageTemplateRequest')
@@ -204,6 +214,9 @@ module Aws::QConnect
     DeleteQuickResponseResponse = Shapes::StructureShape.new(name: 'DeleteQuickResponseResponse')
     DependencyFailedException = Shapes::StructureShape.new(name: 'DependencyFailedException')
     Description = Shapes::StringShape.new(name: 'Description')
+    DestinationConfiguration = Shapes::StructureShape.new(name: 'DestinationConfiguration')
+    DestinationType = Shapes::StringShape.new(name: 'DestinationType')
+    DestinationTypeConfiguration = Shapes::UnionShape.new(name: 'DestinationTypeConfiguration')
     Document = Shapes::StructureShape.new(name: 'Document')
     DocumentText = Shapes::StructureShape.new(name: 'DocumentText')
     EmailGenerativeAnswerAIAgentConfiguration = Shapes::StructureShape.new(name: 'EmailGenerativeAnswerAIAgentConfiguration')
@@ -378,7 +391,9 @@ module Aws::QConnect
     LlmModelId = Shapes::StringShape.new(name: 'LlmModelId')
     ManagedSourceConfiguration = Shapes::UnionShape.new(name: 'ManagedSourceConfiguration')
     ManualSearchAIAgentConfiguration = Shapes::StructureShape.new(name: 'ManualSearchAIAgentConfiguration')
+    MaxMergedContextCharacters = Shapes::IntegerShape.new(name: 'MaxMergedContextCharacters')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
+    MaxSingleContextCharacters = Shapes::IntegerShape.new(name: 'MaxSingleContextCharacters')
     MaxTokensToSample = Shapes::IntegerShape.new(name: 'MaxTokensToSample')
     MessageConfiguration = Shapes::StructureShape.new(name: 'MessageConfiguration')
     MessageData = Shapes::UnionShape.new(name: 'MessageData')
@@ -1210,6 +1225,25 @@ module Aws::QConnect
 
     ContentSummaryList.member = Shapes::ShapeRef.new(shape: ContentSummary)
 
+    ContextConfiguration.add_member(:entries, Shapes::ShapeRef.new(shape: ContextConfigurationList, required: true, location_name: "entries"))
+    ContextConfiguration.add_member(:max_merged_context_characters, Shapes::ShapeRef.new(shape: MaxMergedContextCharacters, location_name: "maxMergedContextCharacters"))
+    ContextConfiguration.struct_class = Types::ContextConfiguration
+
+    ContextConfigurationEntry.add_member(:destination_configuration, Shapes::ShapeRef.new(shape: DestinationConfiguration, required: true, location_name: "destinationConfiguration"))
+    ContextConfigurationEntry.add_member(:data_configuration, Shapes::ShapeRef.new(shape: DataConfiguration, required: true, location_name: "dataConfiguration"))
+    ContextConfigurationEntry.struct_class = Types::ContextConfigurationEntry
+
+    ContextConfigurationList.member = Shapes::ShapeRef.new(shape: ContextConfigurationEntry)
+
+    ContextDataDestinationConfiguration.add_member(:key, Shapes::ShapeRef.new(shape: ContextDataDestinationKey, required: true, location_name: "key"))
+    ContextDataDestinationConfiguration.struct_class = Types::ContextDataDestinationConfiguration
+
+    ContextFulfillmentConfiguration.add_member(:data_request_fulfillment_configuration, Shapes::ShapeRef.new(shape: DataRequestFulfillmentConfiguration, location_name: "dataRequestFulfillmentConfiguration"))
+    ContextFulfillmentConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ContextFulfillmentConfiguration.add_member_subclass(:data_request_fulfillment_configuration, Types::ContextFulfillmentConfiguration::DataRequestFulfillmentConfiguration)
+    ContextFulfillmentConfiguration.add_member_subclass(:unknown, Types::ContextFulfillmentConfiguration::Unknown)
+    ContextFulfillmentConfiguration.struct_class = Types::ContextFulfillmentConfiguration
+
     ConversationContext.add_member(:self_service_conversation_history, Shapes::ShapeRef.new(shape: SelfServiceConversationHistoryList, required: true, location_name: "selfServiceConversationHistory"))
     ConversationContext.struct_class = Types::ConversationContext
 
@@ -1486,6 +1520,10 @@ module Aws::QConnect
     CustomerProfileAttributes.add_member(:calculated_attributes, Shapes::ShapeRef.new(shape: CalculatedAttributes, location_name: "calculatedAttributes"))
     CustomerProfileAttributes.struct_class = Types::CustomerProfileAttributes
 
+    DataConfiguration.add_member(:context_fulfillment_timing, Shapes::ShapeRef.new(shape: ContextFulfillmentTiming, required: true, location_name: "contextFulfillmentTiming"))
+    DataConfiguration.add_member(:context_fulfillment_configuration, Shapes::ShapeRef.new(shape: ContextFulfillmentConfiguration, required: true, location_name: "contextFulfillmentConfiguration"))
+    DataConfiguration.struct_class = Types::DataConfiguration
+
     DataDetails.add_member(:content_data, Shapes::ShapeRef.new(shape: ContentDataDetails, location_name: "contentData"))
     DataDetails.add_member(:generative_data, Shapes::ShapeRef.new(shape: GenerativeDataDetails, location_name: "generativeData"))
     DataDetails.add_member(:intent_detected_data, Shapes::ShapeRef.new(shape: IntentDetectedDataDetails, location_name: "intentDetectedData"))
@@ -1525,6 +1563,10 @@ module Aws::QConnect
     DataReference.add_member_subclass(:suggested_message_reference, Types::DataReference::SuggestedMessageReference)
     DataReference.add_member_subclass(:unknown, Types::DataReference::Unknown)
     DataReference.struct_class = Types::DataReference
+
+    DataRequestFulfillmentConfiguration.add_member(:data_request_type, Shapes::ShapeRef.new(shape: DataRequestType, required: true, location_name: "dataRequestType"))
+    DataRequestFulfillmentConfiguration.add_member(:max_single_context_characters, Shapes::ShapeRef.new(shape: MaxSingleContextCharacters, location_name: "maxSingleContextCharacters"))
+    DataRequestFulfillmentConfiguration.struct_class = Types::DataRequestFulfillmentConfiguration
 
     DataSummary.add_member(:reference, Shapes::ShapeRef.new(shape: DataReference, required: true, location_name: "reference"))
     DataSummary.add_member(:details, Shapes::ShapeRef.new(shape: DataDetails, required: true, location_name: "details"))
@@ -1641,6 +1683,16 @@ module Aws::QConnect
 
     DependencyFailedException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
     DependencyFailedException.struct_class = Types::DependencyFailedException
+
+    DestinationConfiguration.add_member(:destination_type, Shapes::ShapeRef.new(shape: DestinationType, required: true, location_name: "destinationType"))
+    DestinationConfiguration.add_member(:destination, Shapes::ShapeRef.new(shape: DestinationTypeConfiguration, required: true, location_name: "destination"))
+    DestinationConfiguration.struct_class = Types::DestinationConfiguration
+
+    DestinationTypeConfiguration.add_member(:context_data, Shapes::ShapeRef.new(shape: ContextDataDestinationConfiguration, location_name: "contextData"))
+    DestinationTypeConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    DestinationTypeConfiguration.add_member_subclass(:context_data, Types::DestinationTypeConfiguration::ContextData)
+    DestinationTypeConfiguration.add_member_subclass(:unknown, Types::DestinationTypeConfiguration::Unknown)
+    DestinationTypeConfiguration.struct_class = Types::DestinationTypeConfiguration
 
     Document.add_member(:content_reference, Shapes::ShapeRef.new(shape: ContentReference, required: true, location_name: "contentReference"))
     Document.add_member(:title, Shapes::ShapeRef.new(shape: DocumentText, location_name: "title"))
@@ -2496,6 +2548,7 @@ module Aws::QConnect
     OrchestrationAIAgentConfiguration.add_member(:orchestration_ai_prompt_id, Shapes::ShapeRef.new(shape: UuidWithQualifier, location_name: "orchestrationAIPromptId"))
     OrchestrationAIAgentConfiguration.add_member(:orchestration_ai_guardrail_id, Shapes::ShapeRef.new(shape: UuidWithQualifier, location_name: "orchestrationAIGuardrailId"))
     OrchestrationAIAgentConfiguration.add_member(:tool_configurations, Shapes::ShapeRef.new(shape: ToolConfigurationList, location_name: "toolConfigurations"))
+    OrchestrationAIAgentConfiguration.add_member(:context_configuration, Shapes::ShapeRef.new(shape: ContextConfiguration, location_name: "contextConfiguration"))
     OrchestrationAIAgentConfiguration.add_member(:multi_agent_configurations, Shapes::ShapeRef.new(shape: MultiAgentConfigurationList, location_name: "multiAgentConfigurations"))
     OrchestrationAIAgentConfiguration.add_member(:connect_instance_arn, Shapes::ShapeRef.new(shape: GenericArn, location_name: "connectInstanceArn"))
     OrchestrationAIAgentConfiguration.add_member(:locale, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "locale"))

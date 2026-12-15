@@ -289,6 +289,62 @@ module Aws::S3Files
     end
 
     # @!attribute [rw] file_system_id
+    #   The ID of the S3 File System for which to create the mount session.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_availability_zone_id
+    #   The ID of the Availability Zone (for example, `use1-az1`) in which
+    #   you prefer the returned endpoints to be located. The Availability
+    #   Zone must be in the same Amazon Web Services Region as the file
+    #   system. This preference is best effort: if an endpoint in the
+    #   preferred Availability Zone isn't available, endpoints in another
+    #   Availability Zone are returned instead of failing the request. If
+    #   you don't specify a value, endpoints are returned without an
+    #   Availability Zone preference.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_origin
+    #   Indicates whether the client connects to the file system from within
+    #   the Amazon Web Services Cloud (`AWS_NETWORK`). External network
+    #   (`EXTERNAL_NETWORK`) connections are not supported.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSessionRequest AWS API Documentation
+    #
+    class CreateMountSessionRequest < Struct.new(
+      :file_system_id,
+      :preferred_availability_zone_id,
+      :network_origin)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] file_system_id
+    #   The ID of the S3 File System that the mount session applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_availability_zone_id
+    #   The ID of the preferred Availability Zone that was specified in the
+    #   request, if any. The Availability Zone of an individual endpoint can
+    #   differ from this value.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoints
+    #   The endpoints that you can use to mount the file system. Each
+    #   endpoint includes an IP address, a port, and a mount token.
+    #   @return [Array<Types::MountSessionEndpoint>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSessionResponse AWS API Documentation
+    #
+    class CreateMountSessionResponse < Struct.new(
+      :file_system_id,
+      :preferred_availability_zone_id,
+      :endpoints)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] file_system_id
     #   The ID or Amazon Resource Name (ARN) of the S3 File System to create
     #   the mount target for.
     #   @return [String]
@@ -1223,6 +1279,49 @@ module Aws::S3Files
       :tags,
       :next_token)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a single endpoint that a client can use to mount an S3 File
+    # System. An endpoint includes the network address, port, and mount
+    # token for the connection.
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone in which the endpoint is located.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv4_address
+    #   The IPv4 address to connect to for this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv6_address
+    #   The IPv6 address to connect to for this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] port
+    #   The port to connect to for this endpoint.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] mount_token
+    #   An opaque token that the client presents when it connects to this
+    #   endpoint to mount the file system. Treat the mount token as a
+    #   credential and keep it secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] issued_at
+    #   The time at which this endpoint was issued.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/MountSessionEndpoint AWS API Documentation
+    #
+    class MountSessionEndpoint < Struct.new(
+      :availability_zone_id,
+      :ipv4_address,
+      :ipv6_address,
+      :port,
+      :mount_token,
+      :issued_at)
+      SENSITIVE = [:mount_token]
       include Aws::Structure
     end
 

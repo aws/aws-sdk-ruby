@@ -268,6 +268,20 @@ module Aws::IoTSiteWise
       include Aws::Structure
     end
 
+    # Configures how long artifacts from failed pipeline executions are
+    # retained.
+    #
+    # @!attribute [rw] failed_execution_retention_in_hours
+    #   The number of hours to retain artifacts from a failed pipeline
+    #   execution. Specify 0 to delete artifacts when the execution fails.
+    #   @return [Integer]
+    #
+    class ArtifactsPersistenceConfiguration < Struct.new(
+      :failed_execution_retention_in_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A filter used to match data bindings based on a specific asset. This
     # filter identifies all computation models referencing a particular
     # asset in their data bindings.
@@ -3163,6 +3177,12 @@ module Aws::IoTSiteWise
     #   The task version that executed for this compute node.
     #   @return [String]
     #
+    # @!attribute [rw] attempt_number
+    #   The attempt number for this compute node execution. The first
+    #   attempt is 1, and the value increases each time the compute node is
+    #   re-driven.
+    #   @return [Integer]
+    #
     # @!attribute [rw] depends_on
     #   A list of compute node names that this node depends on.
     #   @return [Array<String>]
@@ -3197,6 +3217,7 @@ module Aws::IoTSiteWise
       :task_name,
       :task_arn,
       :task_version,
+      :attempt_number,
       :depends_on,
       :status,
       :start_time,
@@ -4470,6 +4491,12 @@ module Aws::IoTSiteWise
     #   their own environment variables.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] artifacts_persistence_configuration
+    #   Configures how long artifacts from failed executions of this
+    #   pipeline are retained. If omitted, failed execution artifacts are
+    #   not retained.
+    #   @return [Types::ArtifactsPersistenceConfiguration]
+    #
     # @!attribute [rw] computations
     #   The list of compute nodes that form the pipeline DAG. Each compute
     #   node references a task and can declare dependencies on other nodes.
@@ -4501,6 +4528,7 @@ module Aws::IoTSiteWise
       :pipeline_name,
       :description,
       :environment_variables,
+      :artifacts_persistence_configuration,
       :computations,
       :tags,
       :client_token)
@@ -5754,6 +5782,42 @@ module Aws::IoTSiteWise
     #
     class DeleteGatewayRequest < Struct.new(
       :gateway_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Request structure for DeletePipelineExecutionArtifacts operation.
+    #
+    # @!attribute [rw] workspace_name
+    #   The name of the workspace.
+    #   @return [String]
+    #
+    # @!attribute [rw] pipeline_name
+    #   The name of the pipeline.
+    #   @return [String]
+    #
+    # @!attribute [rw] pipeline_execution_id
+    #   The unique identifier of the failed pipeline execution whose
+    #   retained artifacts to delete.
+    #   @return [String]
+    #
+    class DeletePipelineExecutionArtifactsRequest < Struct.new(
+      :workspace_name,
+      :pipeline_name,
+      :pipeline_execution_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Response structure for DeletePipelineExecutionArtifacts operation.
+    #
+    # @!attribute [rw] artifacts_persistence_status
+    #   The deletion status of the pipeline execution's retained artifacts.
+    #   Can only be DELETING or DELETED.
+    #   @return [String]
+    #
+    class DeletePipelineExecutionArtifactsResponse < Struct.new(
+      :artifacts_persistence_status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7632,6 +7696,26 @@ module Aws::IoTSiteWise
     #   to lowest priority.
     #   @return [Integer]
     #
+    # @!attribute [rw] artifacts_persistence_configuration
+    #   The effective artifacts persistence configuration captured when this
+    #   execution was started. This value is unaffected by subsequent
+    #   updates to the pipeline.
+    #   @return [Types::ArtifactsPersistenceConfiguration]
+    #
+    # @!attribute [rw] artifacts_persistence_status
+    #   The current status of the pipeline execution's retained artifacts.
+    #   Use this value to monitor deletion after calling
+    #   DeletePipelineExecutionArtifacts. This field is absent for
+    #   executions that do not participate in retained-artifact lifecycle
+    #   management.
+    #   @return [String]
+    #
+    # @!attribute [rw] artifacts_persistence_expires_at
+    #   The timestamp when the pipeline execution's retained artifacts
+    #   expire. This field is present after an expiration time has been
+    #   assigned to the execution.
+    #   @return [Time]
+    #
     # @!attribute [rw] compute_node_execution_details
     #   A list of compute node execution details within this pipeline
     #   execution.
@@ -7652,6 +7736,9 @@ module Aws::IoTSiteWise
       :request_environment_variables,
       :request_mount_overrides,
       :execution_priority,
+      :artifacts_persistence_configuration,
+      :artifacts_persistence_status,
+      :artifacts_persistence_expires_at,
       :compute_node_execution_details,
       :next_token)
       SENSITIVE = [:request_environment_variables]
@@ -7708,6 +7795,12 @@ module Aws::IoTSiteWise
     #   pipeline.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] artifacts_persistence_configuration
+    #   The configured retention period for artifacts from failed
+    #   executions. This field is omitted if the configuration was not set
+    #   on the pipeline.
+    #   @return [Types::ArtifactsPersistenceConfiguration]
+    #
     # @!attribute [rw] computations
     #   The list of compute nodes that form the pipeline DAG.
     #   @return [Array<Types::ComputeNode>]
@@ -7731,6 +7824,7 @@ module Aws::IoTSiteWise
       :pipeline_arn,
       :version,
       :environment_variables,
+      :artifacts_persistence_configuration,
       :computations,
       :status,
       :created_at,
@@ -13367,6 +13461,64 @@ module Aws::IoTSiteWise
       include Aws::Structure
     end
 
+    # Request structure for RedrivePipelineExecution operation.
+    #
+    # @!attribute [rw] workspace_name
+    #   The name of the workspace.
+    #   @return [String]
+    #
+    # @!attribute [rw] pipeline_name
+    #   The name of the pipeline.
+    #   @return [String]
+    #
+    # @!attribute [rw] pipeline_execution_id
+    #   The unique identifier of the pipeline execution to re-drive.
+    #   @return [String]
+    #
+    # @!attribute [rw] compute_node_names
+    #   The names of the failed compute nodes to re-run. When omitted, every
+    #   compute node that is FAILED at the time of the call is re-run.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry a request that completed
+    #   successfully using the same client token, the server returns the
+    #   cached result from the original successful request without
+    #   performing the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    class RedrivePipelineExecutionRequest < Struct.new(
+      :workspace_name,
+      :pipeline_name,
+      :pipeline_execution_id,
+      :compute_node_names,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Response structure for RedrivePipelineExecution operation.
+    #
+    # @!attribute [rw] pipeline_execution_id
+    #   The unique identifier of the pipeline execution that was re-driven.
+    #   @return [String]
+    #
+    # @!attribute [rw] compute_node_names
+    #   The names of the compute nodes accepted for re-drive: the compute
+    #   nodes that were FAILED at the time of the call.
+    #   @return [Array<String>]
+    #
+    class RedrivePipelineExecutionResponse < Struct.new(
+      :pipeline_execution_id,
+      :compute_node_names)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains the reference information.
     #
     # @!attribute [rw] dataset
@@ -13760,6 +13912,12 @@ module Aws::IoTSiteWise
     #   priority. Defaults to 2 when not specified.
     #   @return [Integer]
     #
+    # @!attribute [rw] execution_artifacts_persistence_configuration_overrides
+    #   Overrides the pipeline's artifacts persistence configuration for
+    #   this execution. When omitted, the execution uses the configuration
+    #   defined on the pipeline.
+    #   @return [Types::ArtifactsPersistenceConfiguration]
+    #
     # @!attribute [rw] client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request. If you retry a request that completed
@@ -13777,6 +13935,7 @@ module Aws::IoTSiteWise
       :execution_environment_variable_overrides,
       :execution_mount_overrides,
       :execution_priority,
+      :execution_artifacts_persistence_configuration_overrides,
       :client_token)
       SENSITIVE = [:execution_environment_variable_overrides]
       include Aws::Structure
@@ -15138,6 +15297,11 @@ module Aws::IoTSiteWise
     #   Updated environment variables shared across all compute nodes.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] artifacts_persistence_configuration
+    #   Updated configuration for retaining artifacts from failed
+    #   executions. If omitted, the existing configuration is preserved.
+    #   @return [Types::ArtifactsPersistenceConfiguration]
+    #
     # @!attribute [rw] computations
     #   Updated list of compute nodes forming the pipeline DAG.
     #   @return [Array<Types::ComputeNode>]
@@ -15147,6 +15311,7 @@ module Aws::IoTSiteWise
       :pipeline_name,
       :description,
       :environment_variables,
+      :artifacts_persistence_configuration,
       :computations)
       SENSITIVE = [:environment_variables]
       include Aws::Structure

@@ -103,6 +103,9 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/DBClusterSnapshot.html#db_system_id-instance_method
       def db_system_id: () -> ::String
 
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/DBClusterSnapshot.html#custom_data_group_present-instance_method
+      def custom_data_group_present: () -> bool
+
       def client: () -> Client
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/DBClusterSnapshot.html#load-instance_method
@@ -223,6 +226,13 @@ module Aws
                        {
                          role_arn: ::String,
                          feature_name: ::String?
+                       }
+                     ],
+                     ?data_group_restore_configurations: Array[
+                       {
+                         data_group_identifier: ::String,
+                         additional_encryption_context: Hash[::String, ::String]?,
+                         kms_key_id: ::String?
                        }
                      ]
                    ) -> DBCluster

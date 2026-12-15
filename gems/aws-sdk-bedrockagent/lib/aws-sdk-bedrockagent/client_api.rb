@@ -341,6 +341,8 @@ module Aws::BedrockAgent
     HostHeader = Shapes::StringShape.new(name: 'HostHeader')
     HttpsUrl = Shapes::StringShape.new(name: 'HttpsUrl')
     Id = Shapes::StringShape.new(name: 'Id')
+    IdentityProviderArn = Shapes::StringShape.new(name: 'IdentityProviderArn')
+    IdentityStoreArn = Shapes::StringShape.new(name: 'IdentityStoreArn')
     ImageExtractionConfiguration = Shapes::StructureShape.new(name: 'ImageExtractionConfiguration')
     IncludeExclude = Shapes::StringShape.new(name: 'IncludeExclude')
     IncludedData = Shapes::StringShape.new(name: 'IncludedData')
@@ -726,6 +728,8 @@ module Aws::BedrockAgent
     TransformationFunction = Shapes::StructureShape.new(name: 'TransformationFunction')
     TransformationLambdaConfiguration = Shapes::StructureShape.new(name: 'TransformationLambdaConfiguration')
     Transformations = Shapes::ListShape.new(name: 'Transformations')
+    TrustedIdentitySource = Shapes::UnionShape.new(name: 'TrustedIdentitySource')
+    TrustedIdentitySources = Shapes::ListShape.new(name: 'TrustedIdentitySources')
     Type = Shapes::StringShape.new(name: 'Type')
     UnfulfilledNodeInputFlowValidationDetails = Shapes::StructureShape.new(name: 'UnfulfilledNodeInputFlowValidationDetails')
     UnknownConnectionConditionFlowValidationDetails = Shapes::StructureShape.new(name: 'UnknownConnectionConditionFlowValidationDetails')
@@ -766,6 +770,7 @@ module Aws::BedrockAgent
     UrlConfiguration = Shapes::StructureShape.new(name: 'UrlConfiguration')
     UserAgent = Shapes::StringShape.new(name: 'UserAgent')
     UserAgentHeader = Shapes::StringShape.new(name: 'UserAgentHeader')
+    UserContextModeForRetrieval = Shapes::StringShape.new(name: 'UserContextModeForRetrieval')
     ValidateFlowDefinitionRequest = Shapes::StructureShape.new(name: 'ValidateFlowDefinitionRequest')
     ValidateFlowDefinitionResponse = Shapes::StructureShape.new(name: 'ValidateFlowDefinitionResponse')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
@@ -1253,6 +1258,8 @@ module Aws::BedrockAgent
     CreateKnowledgeBaseRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: KnowledgeBaseRoleArn, required: true, location_name: "roleArn"))
     CreateKnowledgeBaseRequest.add_member(:knowledge_base_configuration, Shapes::ShapeRef.new(shape: KnowledgeBaseConfiguration, required: true, location_name: "knowledgeBaseConfiguration"))
     CreateKnowledgeBaseRequest.add_member(:storage_configuration, Shapes::ShapeRef.new(shape: StorageConfiguration, location_name: "storageConfiguration"))
+    CreateKnowledgeBaseRequest.add_member(:user_context_mode_for_retrieval, Shapes::ShapeRef.new(shape: UserContextModeForRetrieval, location_name: "userContextModeForRetrieval"))
+    CreateKnowledgeBaseRequest.add_member(:trusted_identity_sources, Shapes::ShapeRef.new(shape: TrustedIdentitySources, location_name: "trustedIdentitySources"))
     CreateKnowledgeBaseRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagsMap, location_name: "tags"))
     CreateKnowledgeBaseRequest.struct_class = Types::CreateKnowledgeBaseRequest
 
@@ -2132,6 +2139,8 @@ module Aws::BedrockAgent
     KnowledgeBase.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
     KnowledgeBase.add_member(:failure_reasons, Shapes::ShapeRef.new(shape: FailureReasons, location_name: "failureReasons"))
     KnowledgeBase.add_member(:metadata_configurations, Shapes::ShapeRef.new(shape: MetadataConfigurations, location_name: "metadataConfigurations"))
+    KnowledgeBase.add_member(:user_context_mode_for_retrieval, Shapes::ShapeRef.new(shape: UserContextModeForRetrieval, location_name: "userContextModeForRetrieval"))
+    KnowledgeBase.add_member(:trusted_identity_sources, Shapes::ShapeRef.new(shape: TrustedIdentitySources, location_name: "trustedIdentitySources"))
     KnowledgeBase.struct_class = Types::KnowledgeBase
 
     KnowledgeBaseConfiguration.add_member(:type, Shapes::ShapeRef.new(shape: KnowledgeBaseType, required: true, location_name: "type"))
@@ -3066,6 +3075,16 @@ module Aws::BedrockAgent
 
     Transformations.member = Shapes::ShapeRef.new(shape: Transformation)
 
+    TrustedIdentitySource.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: IdentityStoreArn, location_name: "identityStoreArn"))
+    TrustedIdentitySource.add_member(:identity_provider_arn, Shapes::ShapeRef.new(shape: IdentityProviderArn, location_name: "identityProviderArn"))
+    TrustedIdentitySource.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    TrustedIdentitySource.add_member_subclass(:identity_store_arn, Types::TrustedIdentitySource::IdentityStoreArn)
+    TrustedIdentitySource.add_member_subclass(:identity_provider_arn, Types::TrustedIdentitySource::IdentityProviderArn)
+    TrustedIdentitySource.add_member_subclass(:unknown, Types::TrustedIdentitySource::Unknown)
+    TrustedIdentitySource.struct_class = Types::TrustedIdentitySource
+
+    TrustedIdentitySources.member = Shapes::ShapeRef.new(shape: TrustedIdentitySource)
+
     UnfulfilledNodeInputFlowValidationDetails.add_member(:node, Shapes::ShapeRef.new(shape: FlowNodeName, required: true, location_name: "node"))
     UnfulfilledNodeInputFlowValidationDetails.add_member(:input, Shapes::ShapeRef.new(shape: FlowNodeInputName, required: true, location_name: "input"))
     UnfulfilledNodeInputFlowValidationDetails.struct_class = Types::UnfulfilledNodeInputFlowValidationDetails
@@ -3235,6 +3254,8 @@ module Aws::BedrockAgent
     UpdateKnowledgeBaseRequest.add_member(:knowledge_base_configuration, Shapes::ShapeRef.new(shape: KnowledgeBaseConfiguration, required: true, location_name: "knowledgeBaseConfiguration"))
     UpdateKnowledgeBaseRequest.add_member(:storage_configuration, Shapes::ShapeRef.new(shape: StorageConfiguration, location_name: "storageConfiguration"))
     UpdateKnowledgeBaseRequest.add_member(:metadata_configurations, Shapes::ShapeRef.new(shape: MetadataConfigurations, location_name: "metadataConfigurations"))
+    UpdateKnowledgeBaseRequest.add_member(:user_context_mode_for_retrieval, Shapes::ShapeRef.new(shape: UserContextModeForRetrieval, location_name: "userContextModeForRetrieval"))
+    UpdateKnowledgeBaseRequest.add_member(:trusted_identity_sources, Shapes::ShapeRef.new(shape: TrustedIdentitySources, location_name: "trustedIdentitySources"))
     UpdateKnowledgeBaseRequest.struct_class = Types::UpdateKnowledgeBaseRequest
 
     UpdateKnowledgeBaseResponse.add_member(:knowledge_base, Shapes::ShapeRef.new(shape: KnowledgeBase, required: true, location_name: "knowledgeBase"))

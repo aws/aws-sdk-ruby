@@ -1,0 +1,114 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module BackupExternal
+    module Params
+      type resource_provider_configuration = {
+      mssql_server: {
+        endpoint: ::String
+      }?,
+      nas_share: {
+        share_path: ::String,
+        protocol: ("NFS_3" | "NFS_4_1" | "SMB")
+      }?,
+      oracledb_server: {
+        endpoint: ::String
+      }?,
+      oracledb_cluster: {
+        alternative_endpoint: ::String?,
+        endpoint: ::String
+      }?,
+      server_host: {
+        endpoint: ::String
+      }?,
+      vmware_esxi: {
+        endpoint: ::String,
+        max_concurrent_streams_per_datastore: ::Integer?,
+        min_free_datastore_space_for_backup_percentage: ::Float?,
+        min_free_datastore_space_for_backup_gb: ::Float?
+      }?,
+      vmware_vcenter: {
+        endpoint: ::String,
+        max_concurrent_streams_per_datastore: ::Integer?,
+        min_free_datastore_space_for_backup_percentage: ::Float?,
+        min_free_datastore_space_for_backup_gb: ::Float?,
+        max_concurrent_vm_backups: ::Integer?
+      }?
+    }
+
+      type resource_target_configuration_for_oracledb_database = {
+      full_backup_after_days: ::Integer,
+      full_backup_after_schedule_expression: ::String?,
+      backup_channel_count: ::Integer?,
+      backup_node_host_name: ::String?,
+      log_backup_frequency_in_minutes: ::Integer?,
+      log_retention_on_host_in_hours: ::Integer?
+    }
+
+      type resource_target_configuration_for_server_filesystem = {
+      backup_consistency: ("NON_CONSISTENT" | "CRASH_CONSISTENT" | "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT")?,
+      post_backup_script: {
+        script_params: ::String?,
+        script_path: ::String,
+        timeout_in_minutes: ::Integer?
+      }?,
+      pre_backup_script: {
+        continue_backup_on_script_failure: bool,
+        script_params: ::String?,
+        script_path: ::String,
+        timeout_in_minutes: ::Integer?
+      }?
+    }
+
+      type resource_target_configurations = {
+      mssql_database: {
+        full_backup_after_days: ::Integer,
+        full_backup_after_schedule_expression: ::String?,
+        backup_stream_count: ::Integer?,
+        is_copy_only_full: bool,
+        log_backup_frequency_in_minutes: ::Integer?
+      }?,
+      nas_filesystem: {
+        allow_unencrypted_data_transfer: bool
+      }?,
+      oracledb_database: Params::resource_target_configuration_for_oracledb_database?,
+      server_filesystem: Params::resource_target_configuration_for_server_filesystem?,
+      vmware_vm: {
+        backup_consistency: ("APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT" | "APP_CONSISTENT" | "CRASH_CONSISTENT")?
+      }?
+    }
+
+      type sizing_standard_backup_configuration = {
+      backup_rules: Array[
+        {
+          frequency: ::Integer?,
+          frequency_unit: ("HOURS" | "DAYS" | "WEEKS" | "MONTHS" | "YEARS")?,
+          delete_after_days: ::Integer?,
+          enable_continuous_backup: bool?,
+          log_backup_frequency_in_minutes: ::Integer?
+        }
+      ]
+    }
+
+      type sizing_database_backup_configuration = {
+      backup_rules: Array[
+        {
+          frequency: ::Integer?,
+          frequency_unit: ("HOURS" | "DAYS" | "WEEKS" | "MONTHS" | "YEARS")?,
+          delete_after_days: ::Integer?,
+          enable_continuous_backup: bool?,
+          log_backup_frequency_in_minutes: ::Integer?
+        }
+      ],
+      full_backup_after_days: ::Integer,
+      log_change_rate_percent: ::Float?
+    }
+
+    end
+  end
+end

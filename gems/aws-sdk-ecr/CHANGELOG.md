@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.151.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.150.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.149.0 (2026-11-30)
+------------------
+
+* Feature - ECR Pull Through Cache Support for ECR Public release
+
+1.148.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.147.0 (2026-11-17)
 ------------------
 

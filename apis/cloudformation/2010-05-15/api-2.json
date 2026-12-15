@@ -295,6 +295,23 @@
         {"shape":"OperationInProgressException"}
       ]
     },
+    "DeleteTypePolicy":{
+      "name":"DeleteTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteTypePolicyInput"},
+      "output":{
+        "shape":"DeleteTypePolicyOutput",
+        "resultWrapper":"DeleteTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"}
+      ],
+      "idempotent":true
+    },
     "DeregisterType":{
       "name":"DeregisterType",
       "http":{
@@ -746,6 +763,24 @@
         {"shape":"StackSetNotFoundException"}
       ]
     },
+    "GetTypePolicy":{
+      "name":"GetTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetTypePolicyInput"},
+      "output":{
+        "shape":"GetTypePolicyOutput",
+        "resultWrapper":"GetTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"},
+        {"shape":"TypePolicyNotFoundException"}
+      ],
+      "idempotent":true
+    },
     "ImportStacksToStackSet":{
       "name":"ImportStacksToStackSet",
       "http":{
@@ -1077,6 +1112,24 @@
       ],
       "idempotent":true
     },
+    "PutTypePolicy":{
+      "name":"PutTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutTypePolicyInput"},
+      "output":{
+        "shape":"PutTypePolicyOutput",
+        "resultWrapper":"PutTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"},
+        {"shape":"ValidationException"}
+      ],
+      "idempotent":true
+    },
     "RecordHandlerProgress":{
       "name":"RecordHandlerProgress",
       "http":{
@@ -1389,6 +1442,11 @@
       ]
     },
     "AccountGateStatusReason":{"type":"string"},
+    "AccountId":{
+      "type":"string",
+      "max":12,
+      "min":1
+    },
     "AccountLimit":{
       "type":"structure",
       "members":{
@@ -1609,6 +1667,10 @@
         "ClientRequestToken":{"shape":"ClientRequestToken"}
       }
     },
+    "CancelledStackInstancesCount":{
+      "type":"integer",
+      "min":0
+    },
     "Capabilities":{
       "type":"list",
       "member":{"shape":"Capability"}
@@ -1628,7 +1690,8 @@
         "REGISTERED",
         "ACTIVATED",
         "THIRD_PARTY",
-        "AWS_TYPES"
+        "AWS_TYPES",
+        "AWS_MANAGED"
       ]
     },
     "CausingEntity":{"type":"string"},
@@ -1789,6 +1852,14 @@
       "type":"string",
       "max":128,
       "min":1
+    },
+    "CompletedAccountsCount":{
+      "type":"integer",
+      "min":0
+    },
+    "CompletedStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "ConcurrencyMode":{
       "type":"string",
@@ -1985,7 +2056,10 @@
           "shape":"ClientRequestToken",
           "idempotencyToken":true
         },
-        "ManagedExecution":{"shape":"ManagedExecution"}
+        "ManagedExecution":{"shape":"ManagedExecution"},
+        "ExecutionRoleTemplateBody":{"shape":"TemplateBody"},
+        "ExecutionRoleTemplateUrl":{"shape":"TemplateURL"},
+        "StackSetOutputBucket":{"shape":"StackSetOutputBucket"}
       }
     },
     "CreateStackSetOutput":{
@@ -2092,6 +2166,21 @@
       }
     },
     "DeleteStackSetOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"}
+      }
+    },
+    "DeleteTypePolicyOutput":{
       "type":"structure",
       "members":{}
     },
@@ -2737,6 +2826,10 @@
       "type":"list",
       "member":{"shape":"Export"}
     },
+    "FailedAccountsCount":{
+      "type":"integer",
+      "min":0
+    },
     "FailedEventsFilter":{"type":"boolean"},
     "FailedStackInstancesCount":{
       "type":"integer",
@@ -2901,6 +2994,26 @@
         "Warnings":{"shape":"Warnings"}
       }
     },
+    "GetTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"}
+      }
+    },
+    "GetTypePolicyOutput":{
+      "type":"structure",
+      "members":{
+        "PolicyDocument":{"shape":"TypePolicyDocument"},
+        "OrganizationId":{"shape":"OrganizationId"},
+        "OwnerAccountId":{"shape":"AccountId"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
     "HandlerErrorCode":{
       "type":"string",
       "enum":[
@@ -2923,6 +3036,13 @@
         "NonCompliant",
         "Unknown",
         "UnsupportedTarget"
+      ]
+    },
+    "HookCategory":{
+      "type":"string",
+      "enum":[
+        "MANAGED",
+        "CUSTOM"
       ]
     },
     "HookFailureMode":{
@@ -2982,7 +3102,8 @@
         "TargetType":{"shape":"ListHookResultsTargetType"},
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
-        "HookExecutionTarget":{"shape":"HookResultId"}
+        "HookExecutionTarget":{"shape":"HookResultId"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "HookStatus":{
@@ -3234,7 +3355,8 @@
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
         "Status":{"shape":"HookStatus"},
-        "NextToken":{"shape":"NextToken"}
+        "NextToken":{"shape":"NextToken"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "ListHookResultsOutput":{
@@ -3806,6 +3928,12 @@
       "type":"string",
       "max":4096
     },
+    "OrganizationId":{
+      "type":"string",
+      "max":34,
+      "min":12,
+      "pattern":"o-[a-z0-9]{10,32}"
+    },
     "OrganizationStatus":{
       "type":"string",
       "enum":[
@@ -3873,6 +4001,14 @@
     "Parameters":{
       "type":"list",
       "member":{"shape":"Parameter"}
+    },
+    "PendingAccountsCount":{
+      "type":"integer",
+      "min":0
+    },
+    "PendingStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "PercentageCompleted":{"type":"double"},
     "PermissionModels":{
@@ -3992,6 +4128,23 @@
         "UNVERIFIED"
       ]
     },
+    "PutTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName",
+        "PolicyDocument"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"},
+        "PolicyDocument":{"shape":"TypePolicyDocument"}
+      }
+    },
+    "PutTypePolicyOutput":{
+      "type":"structure",
+      "members":{}
+    },
     "Reason":{"type":"string"},
     "RecordHandlerProgressInput":{
       "type":"structure",
@@ -4028,6 +4181,41 @@
     "RegionList":{
       "type":"list",
       "member":{"shape":"Region"}
+    },
+    "RegionalStackInstancesDeployment":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"StageStatus"},
+        "SucceededStackInstancesCount":{"shape":"SucceededStackInstancesCount"},
+        "FailedStackInstancesCount":{"shape":"StackInstancesDeploymentFailedStackInstancesCount"},
+        "CompletedStackInstancesCount":{"shape":"CompletedStackInstancesCount"},
+        "PendingStackInstancesCount":{"shape":"PendingStackInstancesCount"},
+        "CancelledStackInstancesCount":{"shape":"CancelledStackInstancesCount"},
+        "SkippedStackInstancesCount":{"shape":"SkippedStackInstancesCount"},
+        "TotalStackInstancesCount":{"shape":"RegionalTotalStackInstancesCount"},
+        "PercentageCompleted":{"shape":"StagePercentageCompleted"}
+      }
+    },
+    "RegionalStages":{
+      "type":"structure",
+      "members":{
+        "RegionalStackInstancesDeployment":{"shape":"RegionalStackInstancesDeployment"}
+      }
+    },
+    "RegionalStatusDetail":{
+      "type":"structure",
+      "members":{
+        "Stages":{"shape":"RegionalStages"}
+      }
+    },
+    "RegionalStatusDetails":{
+      "type":"map",
+      "key":{"shape":"Region"},
+      "value":{"shape":"RegionalStatusDetail"}
+    },
+    "RegionalTotalStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "RegisterPublisherInput":{
       "type":"structure",
@@ -4511,6 +4699,17 @@
       "min":1,
       "pattern":"arn:.+:iam::[0-9]{12}:role/.+"
     },
+    "RoleProvisioning":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"StageStatus"},
+        "SucceededAccountsCount":{"shape":"SucceededAccountsCount"},
+        "FailedAccountsCount":{"shape":"FailedAccountsCount"},
+        "CompletedAccountsCount":{"shape":"CompletedAccountsCount"},
+        "PendingAccountsCount":{"shape":"PendingAccountsCount"},
+        "PercentageCompleted":{"shape":"StagePercentageCompleted"}
+      }
+    },
     "RollbackConfiguration":{
       "type":"structure",
       "members":{
@@ -4677,6 +4876,10 @@
         "UniqueId":{"shape":"ResourceSignalUniqueId"},
         "Status":{"shape":"ResourceSignalStatus"}
       }
+    },
+    "SkippedStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "Stack":{
       "type":"structure",
@@ -4939,6 +5142,23 @@
         "LastDriftCheckTimestamp":{"shape":"Timestamp"},
         "LastOperationId":{"shape":"ClientRequestToken"}
       }
+    },
+    "StackInstancesDeployment":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"StageStatus"},
+        "SucceededStackInstancesCount":{"shape":"SucceededStackInstancesCount"},
+        "FailedStackInstancesCount":{"shape":"StackInstancesDeploymentFailedStackInstancesCount"},
+        "CompletedStackInstancesCount":{"shape":"CompletedStackInstancesCount"},
+        "PendingStackInstancesCount":{"shape":"PendingStackInstancesCount"},
+        "CancelledStackInstancesCount":{"shape":"CancelledStackInstancesCount"},
+        "SkippedStackInstancesCount":{"shape":"SkippedStackInstancesCount"},
+        "PercentageCompleted":{"shape":"StagePercentageCompleted"}
+      }
+    },
+    "StackInstancesDeploymentFailedStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "StackName":{"type":"string"},
     "StackNameOrId":{
@@ -5234,7 +5454,8 @@
         "PermissionModel":{"shape":"PermissionModels"},
         "OrganizationalUnitIds":{"shape":"OrganizationalUnitIdList"},
         "ManagedExecution":{"shape":"ManagedExecution"},
-        "Regions":{"shape":"RegionList"}
+        "Regions":{"shape":"RegionList"},
+        "StackSetOutputBucketPath":{"shape":"StackSetOutputBucketPath"}
       }
     },
     "StackSetARN":{"type":"string"},
@@ -5326,7 +5547,8 @@
         "DeploymentTargets":{"shape":"DeploymentTargets"},
         "StackSetDriftDetectionDetails":{"shape":"StackSetDriftDetectionDetails"},
         "StatusReason":{"shape":"StackSetOperationStatusReason"},
-        "StatusDetails":{"shape":"StackSetOperationStatusDetails"}
+        "StatusDetails":{"shape":"StackSetOperationStatusDetails"},
+        "RegionalStatusDetails":{"shape":"RegionalStatusDetails"}
       }
     },
     "StackSetOperationAction":{
@@ -5389,6 +5611,9 @@
     "StackSetOperationStatusDetails":{
       "type":"structure",
       "members":{
+        "Stages":{"shape":"Stages"},
+        "TotalAccountsCount":{"shape":"TotalAccountsCount"},
+        "TotalStackInstancesCount":{"shape":"StackSetOperationTotalStackInstancesCount"},
         "FailedStackInstancesCount":{"shape":"FailedStackInstancesCount"}
       }
     },
@@ -5410,6 +5635,12 @@
         "OperationPreferences":{"shape":"StackSetOperationPreferences"}
       }
     },
+    "StackSetOperationTotalStackInstancesCount":{
+      "type":"integer",
+      "min":0
+    },
+    "StackSetOutputBucket":{"type":"string"},
+    "StackSetOutputBucketPath":{"type":"string"},
     "StackSetStatus":{
       "type":"string",
       "enum":[
@@ -5502,6 +5733,30 @@
       "type":"list",
       "member":{"shape":"TemplateStage"}
     },
+    "StagePercentageCompleted":{
+      "type":"double",
+      "max":100,
+      "min":0
+    },
+    "StageStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "NOT_APPLICABLE",
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "SUCCEEDED",
+        "PARTIAL_SUCCESS",
+        "FAILED"
+      ]
+    },
+    "Stages":{
+      "type":"structure",
+      "members":{
+        "RoleProvisioning":{"shape":"RoleProvisioning"},
+        "StackInstancesDeployment":{"shape":"StackInstancesDeployment"}
+      }
+    },
     "StaleRequestException":{
       "type":"structure",
       "members":{},
@@ -5544,6 +5799,14 @@
     "StopStackSetOperationOutput":{
       "type":"structure",
       "members":{}
+    },
+    "SucceededAccountsCount":{
+      "type":"integer",
+      "min":0
+    },
+    "SucceededStackInstancesCount":{
+      "type":"integer",
+      "min":0
     },
     "SupportedMajorVersion":{
       "type":"integer",
@@ -5704,6 +5967,10 @@
       },
       "exception":true
     },
+    "TotalAccountsCount":{
+      "type":"integer",
+      "min":0
+    },
     "TotalStackInstancesCount":{
       "type":"integer",
       "min":0
@@ -5808,6 +6075,21 @@
       "members":{},
       "error":{
         "code":"TypeNotFoundException",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "TypePolicyDocument":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TypePolicyNotFoundException":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"TypePolicyNotFoundException",
         "httpStatusCode":404,
         "senderFault":true
       },
@@ -5984,7 +6266,11 @@
         "Accounts":{"shape":"AccountList"},
         "Regions":{"shape":"RegionList"},
         "CallAs":{"shape":"CallAs"},
-        "ManagedExecution":{"shape":"ManagedExecution"}
+        "ManagedExecution":{"shape":"ManagedExecution"},
+        "ExecutionRoleTemplateBody":{"shape":"TemplateBody"},
+        "ExecutionRoleTemplateUrl":{"shape":"TemplateURL"},
+        "UseAdminExecutionRole":{"shape":"UseAdminExecutionRoleNullable"},
+        "StackSetOutputBucket":{"shape":"StackSetOutputBucket"}
       }
     },
     "UpdateStackSetOutput":{
@@ -6011,6 +6297,7 @@
       }
     },
     "Url":{"type":"string"},
+    "UseAdminExecutionRoleNullable":{"type":"boolean"},
     "UsePreviousTemplate":{"type":"boolean"},
     "UsePreviousValue":{"type":"boolean"},
     "ValidateTemplateInput":{
@@ -6029,6 +6316,16 @@
         "CapabilitiesReason":{"shape":"CapabilitiesReason"},
         "DeclaredTransforms":{"shape":"TransformsList"}
       }
+    },
+    "ValidationException":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"ValidationException",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
     },
     "ValidationName":{"type":"string"},
     "ValidationPath":{"type":"string"},
@@ -6053,7 +6350,8 @@
       "type":"string",
       "enum":[
         "PUBLIC",
-        "PRIVATE"
+        "PRIVATE",
+        "ORG"
       ]
     },
     "WarningDetail":{

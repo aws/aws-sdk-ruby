@@ -140,11 +140,6 @@ module Aws::PcaConnectorAd
       end
 
       # @return [String]
-      def quota_code
-        @data[:quota_code]
-      end
-
-      # @return [String]
       def resource_id
         @data[:resource_id]
       end
@@ -157,6 +152,11 @@ module Aws::PcaConnectorAd
       # @return [String]
       def service_code
         @data[:service_code]
+      end
+
+      # @return [String]
+      def quota_code
+        @data[:quota_code]
       end
     end
 
@@ -175,13 +175,13 @@ module Aws::PcaConnectorAd
       end
 
       # @return [String]
-      def quota_code
-        @data[:quota_code]
+      def service_code
+        @data[:service_code]
       end
 
       # @return [String]
-      def service_code
-        @data[:service_code]
+      def quota_code
+        @data[:quota_code]
       end
 
       def retryable?

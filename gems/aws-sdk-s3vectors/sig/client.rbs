@@ -190,6 +190,17 @@ module Aws
                              ) -> _GetVectorBucketResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetVectorBucketResponseSuccess
 
+      interface _GetVectorBucketLoggingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetVectorBucketLoggingOutput]
+        def vector_bucket_logging_status: () -> Types::VectorBucketLoggingStatus
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Vectors/Client.html#get_vector_bucket_logging-instance_method
+      def get_vector_bucket_logging: (
+                                       ?vector_bucket_name: ::String,
+                                       ?vector_bucket_arn: ::String
+                                     ) -> _GetVectorBucketLoggingResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetVectorBucketLoggingResponseSuccess
+
       interface _GetVectorBucketPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetVectorBucketPolicyOutput]
         def policy: () -> ::String
@@ -283,6 +294,27 @@ module Aws
                                                   default_index_mode: ("CLASSIC" | "ENHANCED")
                                                 ) -> _PutVectorBucketDefaultIndexModeResponseSuccess
                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutVectorBucketDefaultIndexModeResponseSuccess
+
+      interface _PutVectorBucketLoggingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutVectorBucketLoggingOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Vectors/Client.html#put_vector_bucket_logging-instance_method
+      def put_vector_bucket_logging: (
+                                       ?vector_bucket_name: ::String,
+                                       ?vector_bucket_arn: ::String,
+                                       vector_bucket_logging_status: {
+                                         logging_enabled: {
+                                           target_bucket: ::String,
+                                           target_prefix: ::String,
+                                           target_object_key_format: {
+                                             partitioned_prefix: {
+                                               partition_date_source: ("EventTime" | "DeliveryTime")
+                                             }
+                                           }
+                                         }?
+                                       }
+                                     ) -> _PutVectorBucketLoggingResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutVectorBucketLoggingResponseSuccess
 
       interface _PutVectorBucketPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutVectorBucketPolicyOutput]

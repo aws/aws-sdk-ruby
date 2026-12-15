@@ -555,6 +555,8 @@ module Aws::BedrockAgent
       attr_accessor role_arn: ::String
       attr_accessor knowledge_base_configuration: Types::KnowledgeBaseConfiguration
       attr_accessor storage_configuration: Types::StorageConfiguration
+      attr_accessor user_context_mode_for_retrieval: ("API_INPUT_ONLY" | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" | "IDENTITY_ENHANCED_SESSION")
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
@@ -1726,6 +1728,8 @@ module Aws::BedrockAgent
       attr_accessor updated_at: ::Time
       attr_accessor failure_reasons: ::Array[::String]
       attr_accessor metadata_configurations: ::Array[Types::MetadataConfiguration]
+      attr_accessor user_context_mode_for_retrieval: ("API_INPUT_ONLY" | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" | "IDENTITY_ENHANCED_SESSION")
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
       SENSITIVE: []
     end
 
@@ -3007,6 +3011,20 @@ module Aws::BedrockAgent
       SENSITIVE: []
     end
 
+    class TrustedIdentitySource
+      attr_accessor identity_store_arn: ::String
+      attr_accessor identity_provider_arn: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class IdentityStoreArn < TrustedIdentitySource
+      end
+      class IdentityProviderArn < TrustedIdentitySource
+      end
+      class Unknown < TrustedIdentitySource
+      end
+    end
+
     class UnfulfilledNodeInputFlowValidationDetails
       attr_accessor node: ::String
       attr_accessor input: ::String
@@ -3233,6 +3251,8 @@ module Aws::BedrockAgent
       attr_accessor knowledge_base_configuration: Types::KnowledgeBaseConfiguration
       attr_accessor storage_configuration: Types::StorageConfiguration
       attr_accessor metadata_configurations: ::Array[Types::MetadataConfiguration]
+      attr_accessor user_context_mode_for_retrieval: ("API_INPUT_ONLY" | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" | "IDENTITY_ENHANCED_SESSION")
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
       SENSITIVE: []
     end
 

@@ -63,7 +63,32 @@ module Aws::RDS
       data[:allocated_storage]
     end
 
-    # Specifies the status of this DB snapshot.
+    # The status of this DB snapshot. Valid statuses are the following:
+    #
+    # * `available` - The DB snapshot is complete. You can restore from it,
+    #   copy it, or share it.
+    #
+    # * `creating` - Amazon RDS is creating the DB snapshot or copying data
+    #   into it.
+    #
+    # * `pending` - A cross-Region copy of the DB snapshot is scheduled but
+    #   hasn't started yet.
+    #
+    # * `upgrading` - Amazon RDS is upgrading the engine version of the DB
+    #   snapshot.
+    #
+    # * `sharing` - Amazon RDS is modifying the accounts that the RDS Custom
+    #   DB snapshot is shared with.
+    #
+    # * `deleted` - Amazon RDS is deleting the DB snapshot. The
+    #   `DeleteDBSnapshot` operation returns this status.
+    #
+    # * `failed` - The DB snapshot couldn't be created, copied, or
+    #   upgraded. You can delete the DB snapshot.
+    #
+    # * `unavailable` - The DB snapshot can't be used, for example because
+    #   the snapshot is corrupted. You can't recover the DB snapshot from
+    #   this state.
     # @return [String]
     def status
       data[:status]

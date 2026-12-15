@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.197.0 (2026-12-14)
+------------------
+
+* Feature - Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+
+1.196.0 (2026-12-09)
+------------------
+
+* Feature - Adds support for worker node Certificate Authorities (CA) cluster insights.
+
+1.195.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.194.0 (2026-12-01)
+------------------
+
+* Feature - Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
+
+1.193.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.192.0 (2026-11-16)
 ------------------
 

@@ -1,0 +1,34 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "ListCredentialProviderPoolsSuccess",
+    "operationName" : "ListCredentialProviderPools",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "ap-northeast-3",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetCredentialProviderPoolNotFound",
+    "operationName" : "GetCredentialProviderPool",
+    "input" : {
+      "credentialProviderPoolIdentifier" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "ap-northeast-3",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

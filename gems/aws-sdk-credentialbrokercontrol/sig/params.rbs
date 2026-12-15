@@ -1,0 +1,147 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module CredentialBrokerControl
+    module Params
+      type client_authentication_configuration_input = {
+      client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "NONE")?,
+      client_id: ::String,
+      client_secret: {
+        client_secret: ::String?,
+        client_secret_reference: {
+          secret_id: ::String,
+          json_key: ::String
+        }?
+      }?
+    }
+
+      type github_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?
+    }
+
+      type google_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?
+    }
+
+      type token_exchange_requester_configuration_input = {
+      requester_client_authentication_configuration: Params::client_authentication_configuration_input?,
+      no_client: {
+      }?
+    }
+
+      type on_behalf_of_token_exchange_configuration_input = {
+      subject_token_source: {
+        iam_identity_center: {
+        }?,
+        credential_provider: ::String?,
+        credential_provider_self: {
+        }?
+      },
+      token_exchange_actor_configuration: {
+        actor_token_content: ("NONE" | "M2M"),
+        actor_token_scopes: Array[::String]?
+      }?,
+      token_exchange_requester_configuration: Params::token_exchange_requester_configuration_input?
+    }
+
+      type cognito_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?,
+      user_pool_id: ::String,
+      cognito_region: ::String?,
+      on_behalf_of_token_exchange_configuration: Params::on_behalf_of_token_exchange_configuration_input?
+    }
+
+      type microsoft_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?,
+      tenant_id: ::String?,
+      on_behalf_of_token_exchange_configuration: Params::on_behalf_of_token_exchange_configuration_input?
+    }
+
+      type atlassian_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?
+    }
+
+      type okta_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?,
+      okta_domain: ::String,
+      on_behalf_of_token_exchange_configuration: Params::on_behalf_of_token_exchange_configuration_input?
+    }
+
+      type slack_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?
+    }
+
+      type salesforce_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?,
+      instance_url: ::String,
+      on_behalf_of_token_exchange_configuration: Params::on_behalf_of_token_exchange_configuration_input?
+    }
+
+      type linkedin_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?
+    }
+
+      type o_auth_discovery = {
+      discovery_url: ::String?,
+      authorization_server_metadata: {
+        issuer: ::String,
+        token_endpoint: ::String,
+        authorization_endpoint: ::String?
+      }?
+    }
+
+      type custom_o_auth_configuration_input = {
+      client_authentication_configuration: Params::client_authentication_configuration_input?,
+      oauth_discovery: Params::o_auth_discovery,
+      on_behalf_of_token_exchange_configuration: Params::on_behalf_of_token_exchange_configuration_input?
+    }
+
+      type o_auth_vendor_configuration_input = {
+      github_configuration: Params::github_o_auth_configuration_input?,
+      google_configuration: Params::google_o_auth_configuration_input?,
+      cognito_configuration: Params::cognito_o_auth_configuration_input?,
+      microsoft_configuration: Params::microsoft_o_auth_configuration_input?,
+      atlassian_configuration: Params::atlassian_o_auth_configuration_input?,
+      okta_configuration: Params::okta_o_auth_configuration_input?,
+      slack_configuration: Params::slack_o_auth_configuration_input?,
+      salesforce_configuration: Params::salesforce_o_auth_configuration_input?,
+      linkedin_configuration: Params::linkedin_o_auth_configuration_input?,
+      custom_configuration: Params::custom_o_auth_configuration_input?
+    }
+
+      type o_auth_credential_provider_configuration_input = {
+      allowed_grant_types: Array[("CLIENT_CREDENTIALS" | "TOKEN_EXCHANGE" | "JWT_AUTHORIZATION_GRANT" | "AUTHORIZATION_CODE")]?,
+      vendor_configuration_input: Params::o_auth_vendor_configuration_input?,
+      allowed_session_binding_urls: Array[::String]?,
+      provider_encryption_configuration: {
+        customer_managed: {
+          kms_key_identifier: ::String
+        }?,
+        inherit_from_pool: {
+        }?
+      }?
+    }
+
+      type api_key_credential_provider_configuration_input = {
+      api_key_secret_input: {
+        api_key: ::String?,
+        api_key_secret_reference: {
+          secret_id: ::String,
+          json_key: ::String
+        }?
+      }?
+    }
+
+      type credential_provider_configuration_input = {
+      oauth_configuration: Params::o_auth_credential_provider_configuration_input?,
+      api_key_configuration: Params::api_key_credential_provider_configuration_input?
+    }
+
+    end
+  end
+end

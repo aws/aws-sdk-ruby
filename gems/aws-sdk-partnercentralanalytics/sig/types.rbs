@@ -1,0 +1,173 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::PartnerCentralAnalytics
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BadRequestException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class CreateDataSubscriptionInput
+      attr_accessor catalog: ::String
+      attr_accessor dataset_name: ::String
+      attr_accessor delivery_method: ("S3")
+      attr_accessor s3_arn: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateDataSubscriptionOutput
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DataSubscriptionSummary
+      attr_accessor data_subscription_identifier: ::String
+      attr_accessor dataset_name: ::String
+      attr_accessor delivery_state: ("ACTIVE" | "INITIAL_DELIVERY" | "DELAYED" | "ACTION_NEEDED" | "CANCELLED")
+      attr_accessor delivered_through: ::Time
+      attr_accessor last_delivery_time: ::Time
+      attr_accessor delivery_state_message: ::String
+      attr_accessor initial_delivery_progress: Types::InitialDeliveryProgress
+      SENSITIVE: []
+    end
+
+    class DeleteDataSubscriptionInput
+      attr_accessor catalog: ::String
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDataSubscriptionOutput < Aws::EmptyStructure
+    end
+
+    class GetDataSubscriptionInput
+      attr_accessor catalog: ::String
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetDataSubscriptionOutput
+      attr_accessor data_subscription_identifier: ::String
+      attr_accessor catalog: ::String
+      attr_accessor dataset_name: ::String
+      attr_accessor delivery_method: ("S3")
+      attr_accessor s3_arn: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor create_timestamp: ::Time
+      attr_accessor delivery_completeness: ::Time
+      attr_accessor delivery_status: ("Initiated" | "Pending" | "Created" | "Create_Failed" | "Deleted" | "Delete_Failed")
+      attr_accessor delivery_status_message: ::String
+      attr_accessor delete_timestamp: ::Time
+      attr_accessor delivery_state: ("ACTIVE" | "INITIAL_DELIVERY" | "DELAYED" | "ACTION_NEEDED" | "CANCELLED")
+      attr_accessor delivered_through: ::Time
+      attr_accessor last_delivery_time: ::Time
+      attr_accessor delivery_state_message: ::String
+      attr_accessor initial_delivery_progress: Types::InitialDeliveryProgress
+      SENSITIVE: []
+    end
+
+    class IdempotentParameterMismatchException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class InitialDeliveryProgress
+      attr_accessor days_delivered: ::Integer
+      attr_accessor days_total: ::Integer
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class KmsKeyAccessException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ListDataSubscriptionsInput
+      attr_accessor catalog: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDataSubscriptionsOutput
+      attr_accessor data_subscriptions: ::Array[Types::DataSubscriptionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor catalog: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceOutput
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class S3AccessException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class TagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class TooManyRequestsException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UntagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor catalog: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceOutput < Aws::EmptyStructure
+    end
+  end
+end

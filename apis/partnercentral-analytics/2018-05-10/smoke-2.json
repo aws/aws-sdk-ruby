@@ -1,0 +1,122 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "DeleteDataSubscriptionUnauthorized",
+    "operationName" : "DeleteDataSubscription",
+    "input" : {
+      "catalog" : "AWS",
+      "dataSubscriptionIdentifier" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListDataSubscriptionsUnauthorized",
+    "operationName" : "ListDataSubscriptions",
+    "input" : {
+      "catalog" : "AWS"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "UntagResourceUnauthorized",
+    "operationName" : "UntagResource",
+    "input" : {
+      "catalog" : "AWS",
+      "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+      "tagKeys" : [ "team" ]
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "TagResourceUnauthorized",
+    "operationName" : "TagResource",
+    "input" : {
+      "catalog" : "AWS",
+      "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+      "tags" : {
+        "team" : "analytics"
+      }
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "CreateDataSubscriptionUnauthorized",
+    "operationName" : "CreateDataSubscription",
+    "input" : {
+      "catalog" : "AWS",
+      "datasetName" : "Opportunity_V1",
+      "deliveryMethod" : "S3",
+      "s3Arn" : "arn:aws:s3:::example-partner-analytics-bucket",
+      "kmsKeyArn" : "arn:aws:kms:us-east-1:021234567890:key/12345678-1234-1234-1234-123456789012"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetDataSubscriptionUnauthorized",
+    "operationName" : "GetDataSubscription",
+    "input" : {
+      "catalog" : "AWS",
+      "dataSubscriptionIdentifier" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListTagsForResourceUnauthorized",
+    "operationName" : "ListTagsForResource",
+    "input" : {
+      "catalog" : "AWS",
+      "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

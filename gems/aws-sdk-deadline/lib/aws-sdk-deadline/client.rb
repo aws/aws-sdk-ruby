@@ -1194,6 +1194,7 @@ module Aws::Deadline
     #   resp.sessions[0].host_properties.host_name #=> String
     #   resp.sessions[0].host_properties.ec2_instance_arn #=> String
     #   resp.sessions[0].host_properties.ec2_instance_type #=> String
+    #   resp.sessions[0].host_properties.region #=> String
     #   resp.sessions[0].worker_log.log_driver #=> String
     #   resp.sessions[0].worker_log.options #=> Hash
     #   resp.sessions[0].worker_log.options["String"] #=> String
@@ -1582,6 +1583,7 @@ module Aws::Deadline
     #   resp.workers[0].host_properties.host_name #=> String
     #   resp.workers[0].host_properties.ec2_instance_arn #=> String
     #   resp.workers[0].host_properties.ec2_instance_type #=> String
+    #   resp.workers[0].host_properties.region #=> String
     #   resp.workers[0].status #=> String, one of "CREATED", "STARTED", "STOPPING", "STOPPED", "NOT_RESPONDING", "NOT_COMPATIBLE", "RUNNING", "IDLE"
     #   resp.workers[0].log.log_driver #=> String
     #   resp.workers[0].log.options #=> Hash
@@ -2171,6 +2173,15 @@ module Aws::Deadline
     #           worker_idle_duration_seconds: 1,
     #           scale_out_workers_per_minute: 1,
     #         },
+    #         multi_region_configuration: {
+    #           region_selection: {
+    #             regions: [ # required
+    #               {
+    #                 region: "AwsRegion", # required
+    #               },
+    #             ],
+    #           },
+    #         },
     #       },
     #     },
     #     tags: {
@@ -2622,6 +2633,15 @@ module Aws::Deadline
     #     job_attachment_settings: {
     #       s3_bucket_name: "S3BucketName", # required
     #       root_prefix: "S3Prefix", # required
+    #       multi_region_settings: {
+    #         regions: [ # required
+    #           {
+    #             region: "AwsRegion", # required
+    #             s3_bucket_name: "S3BucketName", # required
+    #             root_prefix: "S3Prefix", # required
+    #           },
+    #         ],
+    #       },
     #     },
     #     role_arn: "IamRoleArn",
     #     job_run_as_user: {
@@ -3673,6 +3693,8 @@ module Aws::Deadline
     #   resp.configuration.service_managed_ec2.auto_scaling_configuration.standby_worker_count #=> Integer
     #   resp.configuration.service_managed_ec2.auto_scaling_configuration.worker_idle_duration_seconds #=> Integer
     #   resp.configuration.service_managed_ec2.auto_scaling_configuration.scale_out_workers_per_minute #=> Integer
+    #   resp.configuration.service_managed_ec2.multi_region_configuration.region_selection.regions #=> Array
+    #   resp.configuration.service_managed_ec2.multi_region_configuration.region_selection.regions[0].region #=> String
     #   resp.created_at #=> Time
     #   resp.created_by #=> String
     #   resp.updated_at #=> Time
@@ -4058,6 +4080,10 @@ module Aws::Deadline
     #   resp.description #=> String
     #   resp.job_attachment_settings.s3_bucket_name #=> String
     #   resp.job_attachment_settings.root_prefix #=> String
+    #   resp.job_attachment_settings.multi_region_settings.regions #=> Array
+    #   resp.job_attachment_settings.multi_region_settings.regions[0].region #=> String
+    #   resp.job_attachment_settings.multi_region_settings.regions[0].s3_bucket_name #=> String
+    #   resp.job_attachment_settings.multi_region_settings.regions[0].root_prefix #=> String
     #   resp.role_arn #=> String
     #   resp.required_file_system_location_names #=> Array
     #   resp.required_file_system_location_names[0] #=> String
@@ -4312,6 +4338,7 @@ module Aws::Deadline
     #   resp.host_properties.host_name #=> String
     #   resp.host_properties.ec2_instance_arn #=> String
     #   resp.host_properties.ec2_instance_type #=> String
+    #   resp.host_properties.region #=> String
     #   resp.worker_log.log_driver #=> String
     #   resp.worker_log.options #=> Hash
     #   resp.worker_log.options["String"] #=> String
@@ -4467,6 +4494,7 @@ module Aws::Deadline
     #   resp.statistics[0].runtime_in_seconds.sum #=> Float
     #   resp.statistics[0].aggregation_start_time #=> Time
     #   resp.statistics[0].aggregation_end_time #=> Time
+    #   resp.statistics[0].region #=> String
     #   resp.status #=> String, one of "IN_PROGRESS", "TIMEOUT", "FAILED", "COMPLETED"
     #   resp.status_message #=> String
     #   resp.next_token #=> String
@@ -4854,6 +4882,7 @@ module Aws::Deadline
     #   resp.host_properties.host_name #=> String
     #   resp.host_properties.ec2_instance_arn #=> String
     #   resp.host_properties.ec2_instance_type #=> String
+    #   resp.host_properties.region #=> String
     #   resp.status #=> String, one of "CREATED", "STARTED", "STOPPING", "STOPPED", "NOT_RESPONDING", "NOT_COMPATIBLE", "RUNNING", "IDLE"
     #   resp.log.log_driver #=> String
     #   resp.log.options #=> Hash
@@ -5245,6 +5274,8 @@ module Aws::Deadline
     #   resp.fleets[0].configuration.service_managed_ec2.auto_scaling_configuration.standby_worker_count #=> Integer
     #   resp.fleets[0].configuration.service_managed_ec2.auto_scaling_configuration.worker_idle_duration_seconds #=> Integer
     #   resp.fleets[0].configuration.service_managed_ec2.auto_scaling_configuration.scale_out_workers_per_minute #=> Integer
+    #   resp.fleets[0].configuration.service_managed_ec2.multi_region_configuration.region_selection.regions #=> Array
+    #   resp.fleets[0].configuration.service_managed_ec2.multi_region_configuration.region_selection.regions[0].region #=> String
     #   resp.fleets[0].created_at #=> Time
     #   resp.fleets[0].created_by #=> String
     #   resp.fleets[0].updated_at #=> Time
@@ -6695,6 +6726,7 @@ module Aws::Deadline
     #   resp.workers[0].host_properties.host_name #=> String
     #   resp.workers[0].host_properties.ec2_instance_arn #=> String
     #   resp.workers[0].host_properties.ec2_instance_type #=> String
+    #   resp.workers[0].host_properties.region #=> String
     #   resp.workers[0].status #=> String, one of "CREATED", "STARTED", "STOPPING", "STOPPED", "NOT_RESPONDING", "NOT_COMPATIBLE", "RUNNING", "IDLE"
     #   resp.workers[0].log.log_driver #=> String
     #   resp.workers[0].log.options #=> Hash
@@ -7228,6 +7260,7 @@ module Aws::Deadline
     #   resp.workers[0].host_properties.host_name #=> String
     #   resp.workers[0].host_properties.ec2_instance_arn #=> String
     #   resp.workers[0].host_properties.ec2_instance_type #=> String
+    #   resp.workers[0].host_properties.region #=> String
     #   resp.workers[0].created_by #=> String
     #   resp.workers[0].created_at #=> Time
     #   resp.workers[0].updated_by #=> String
@@ -7295,7 +7328,7 @@ module Aws::Deadline
     #     end_time: Time.now, # required
     #     timezone: "Timezone",
     #     period: "HOURLY", # accepts HOURLY, DAILY, WEEKLY, MONTHLY
-    #     group_by: ["QUEUE_ID"], # required, accepts QUEUE_ID, FLEET_ID, JOB_ID, USER_ID, USAGE_TYPE, INSTANCE_TYPE, LICENSE_PRODUCT
+    #     group_by: ["QUEUE_ID"], # required, accepts QUEUE_ID, FLEET_ID, JOB_ID, USER_ID, USAGE_TYPE, INSTANCE_TYPE, LICENSE_PRODUCT, REGION
     #     statistics: ["SUM"], # required, accepts SUM, MIN, MAX, AVG
     #   })
     #
@@ -7698,6 +7731,15 @@ module Aws::Deadline
     #           worker_idle_duration_seconds: 1,
     #           scale_out_workers_per_minute: 1,
     #         },
+    #         multi_region_configuration: {
+    #           region_selection: {
+    #             regions: [ # required
+    #               {
+    #                 region: "AwsRegion", # required
+    #               },
+    #             ],
+    #           },
+    #         },
     #       },
     #     },
     #     host_configuration: {
@@ -8020,6 +8062,15 @@ module Aws::Deadline
     #     job_attachment_settings: {
     #       s3_bucket_name: "S3BucketName", # required
     #       root_prefix: "S3Prefix", # required
+    #       multi_region_settings: {
+    #         regions: [ # required
+    #           {
+    #             region: "AwsRegion", # required
+    #             s3_bucket_name: "S3BucketName", # required
+    #             root_prefix: "S3Prefix", # required
+    #           },
+    #         ],
+    #       },
     #     },
     #     role_arn: "IamRoleArn",
     #     job_run_as_user: {
@@ -8581,7 +8632,7 @@ module Aws::Deadline
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-deadline'
-      context[:gem_version] = '1.76.0'
+      context[:gem_version] = '1.79.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

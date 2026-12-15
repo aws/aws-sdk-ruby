@@ -364,6 +364,7 @@ module Aws::Omics
     ListWorkflowsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListWorkflowsRequestMaxResultsInteger')
     ListWorkflowsResponse = Shapes::StructureShape.new(name: 'ListWorkflowsResponse')
     Long = Shapes::IntegerShape.new(name: 'Long')
+    ManifestLogStream = Shapes::StringShape.new(name: 'ManifestLogStream')
     Md5 = Shapes::StringShape.new(name: 'Md5')
     MultipartReadSetUploadList = Shapes::ListShape.new(name: 'MultipartReadSetUploadList')
     MultipartReadSetUploadListItem = Shapes::StructureShape.new(name: 'MultipartReadSetUploadListItem')
@@ -485,6 +486,8 @@ module Aws::Omics
     RunOutputUri = Shapes::StringShape.new(name: 'RunOutputUri')
     RunOutputUriPrefixMode = Shapes::StringShape.new(name: 'RunOutputUriPrefixMode')
     RunParameters = Shapes::DocumentShape.new(name: 'RunParameters', document: true)
+    RunParametersUri = Shapes::StringShape.new(name: 'RunParametersUri')
+    RunParametersUriOrPresignedUrl = Shapes::StringShape.new(name: 'RunParametersUriOrPresignedUrl')
     RunRequestId = Shapes::StringShape.new(name: 'RunRequestId')
     RunResourceDigest = Shapes::StringShape.new(name: 'RunResourceDigest')
     RunResourceDigestKey = Shapes::StringShape.new(name: 'RunResourceDigestKey')
@@ -1131,6 +1134,7 @@ module Aws::Omics
     DefaultRunSetting.add_member(:session_policy, Shapes::ShapeRef.new(shape: SessionPolicy, location_name: "sessionPolicy"))
     DefaultRunSetting.add_member(:engine_settings, Shapes::ShapeRef.new(shape: EngineSettings, location_name: "engineSettings"))
     DefaultRunSetting.add_member(:scratch_storage_mode, Shapes::ShapeRef.new(shape: ScratchStorageMode, location_name: "scratchStorageMode"))
+    DefaultRunSetting.add_member(:requester_pays_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "requesterPaysEnabled"))
     DefaultRunSetting.struct_class = Types::DefaultRunSetting
 
     DefinitionRepository.add_member(:connection_arn, Shapes::ShapeRef.new(shape: ConnectionArn, required: true, location_name: "connectionArn"))
@@ -1573,6 +1577,8 @@ module Aws::Omics
     GetRunResponse.add_member(:engine_settings, Shapes::ShapeRef.new(shape: EngineSettings, location_name: "engineSettings"))
     GetRunResponse.add_member(:session_policy, Shapes::ShapeRef.new(shape: SessionPolicy, location_name: "sessionPolicy"))
     GetRunResponse.add_member(:output_uri_prefix_mode, Shapes::ShapeRef.new(shape: RunOutputUriPrefixMode, location_name: "outputUriPrefixMode"))
+    GetRunResponse.add_member(:requester_pays_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "requesterPaysEnabled"))
+    GetRunResponse.add_member(:parameters_uri, Shapes::ShapeRef.new(shape: RunParametersUriOrPresignedUrl, location_name: "parametersUri"))
     GetRunResponse.struct_class = Types::GetRunResponse
 
     GetRunTaskRequest.add_member(:id, Shapes::ShapeRef.new(shape: RunId, required: true, location: "uri", location_name: "id"))
@@ -1596,6 +1602,8 @@ module Aws::Omics
     GetRunTaskResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: TaskFailureReason, location_name: "failureReason"))
     GetRunTaskResponse.add_member(:image_details, Shapes::ShapeRef.new(shape: ImageDetails, location_name: "imageDetails"))
     GetRunTaskResponse.add_member(:uuid, Shapes::ShapeRef.new(shape: TaskUuid, location_name: "uuid"))
+    GetRunTaskResponse.add_member(:networking_mode, Shapes::ShapeRef.new(shape: NetworkingMode, location_name: "networkingMode"))
+    GetRunTaskResponse.add_member(:configuration, Shapes::ShapeRef.new(shape: ConfigurationDetails, location_name: "configuration"))
     GetRunTaskResponse.struct_class = Types::GetRunTaskResponse
 
     GetS3AccessPolicyRequest.add_member(:s3_access_point_arn, Shapes::ShapeRef.new(shape: S3AccessPointArn, required: true, location: "uri", location_name: "s3AccessPointArn"))
@@ -2322,6 +2330,7 @@ module Aws::Omics
 
     RunLogLocation.add_member(:engine_log_stream, Shapes::ShapeRef.new(shape: EngineLogStream, location_name: "engineLogStream"))
     RunLogLocation.add_member(:run_log_stream, Shapes::ShapeRef.new(shape: RunLogStream, location_name: "runLogStream"))
+    RunLogLocation.add_member(:manifest_log_stream, Shapes::ShapeRef.new(shape: ManifestLogStream, location_name: "manifestLogStream"))
     RunLogLocation.struct_class = Types::RunLogLocation
 
     RunResourceDigests.key = Shapes::ShapeRef.new(shape: RunResourceDigestKey)
@@ -2538,6 +2547,8 @@ module Aws::Omics
     StartRunRequest.add_member(:session_policy, Shapes::ShapeRef.new(shape: SessionPolicy, location_name: "sessionPolicy"))
     StartRunRequest.add_member(:engine_settings, Shapes::ShapeRef.new(shape: EngineSettings, location_name: "engineSettings"))
     StartRunRequest.add_member(:output_uri_prefix_mode, Shapes::ShapeRef.new(shape: RunOutputUriPrefixMode, location_name: "outputUriPrefixMode"))
+    StartRunRequest.add_member(:requester_pays_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "requesterPaysEnabled"))
+    StartRunRequest.add_member(:parameters_uri, Shapes::ShapeRef.new(shape: RunParametersUri, location_name: "parametersUri"))
     StartRunRequest.struct_class = Types::StartRunRequest
 
     StartRunResponse.add_member(:arn, Shapes::ShapeRef.new(shape: RunArn, location_name: "arn"))

@@ -328,6 +328,20 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class CancelIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelIngestionJobResponse
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      SENSITIVE: []
+    end
+
     class CancelServiceSoftwareUpdateRequest
       attr_accessor domain_name: ::String
       SENSITIVE: []
@@ -381,6 +395,29 @@ module Aws::OpenSearchService
     class CapabilityFailure
       attr_accessor reason: ("KMS_KEY_INSUFFICIENT_PERMISSION")
       attr_accessor details: ::String
+      SENSITIVE: []
+    end
+
+    class CatalogConfiguration
+      attr_accessor service_managed_s3_tables: Types::ServiceManagedS3TablesCatalog
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ServiceManagedS3Tables < CatalogConfiguration
+      end
+      class Unknown < CatalogConfiguration
+      end
+    end
+
+    class CatalogOptions
+      attr_accessor enabled: bool
+      attr_accessor catalog: Types::CatalogConfiguration
+      SENSITIVE: []
+    end
+
+    class CatalogOptionsStatus
+      attr_accessor options: Types::CatalogOptions
+      attr_accessor status: Types::OptionStatus
       SENSITIVE: []
     end
 
@@ -562,6 +599,7 @@ module Aws::OpenSearchService
       attr_accessor node_to_node_encryption_options: Types::NodeToNodeEncryptionOptions
       attr_accessor advanced_options: ::Hash[::String, ::String]
       attr_accessor log_publishing_options: ::Hash[("INDEX_SLOW_LOGS" | "SEARCH_SLOW_LOGS" | "ES_APPLICATION_LOGS" | "AUDIT_LOGS"), Types::LogPublishingOption]
+      attr_accessor catalog_options: Types::CatalogOptions
       attr_accessor domain_endpoint_options: Types::DomainEndpointOptions
       attr_accessor advanced_security_options: Types::AdvancedSecurityOptionsInput
       attr_accessor identity_center_options: Types::IdentityCenterOptionsInput
@@ -591,6 +629,37 @@ module Aws::OpenSearchService
 
     class CreateIndexResponse
       attr_accessor status: ("CREATED" | "UPDATED" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class CreateIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionJobSource
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateIngestionJobResponse
+      attr_accessor ingestion_job_detail: Types::IngestionJobDetail
+      SENSITIVE: []
+    end
+
+    class CreateIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionStreamSource
+      attr_accessor role_arn: ::String
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateIngestionStreamResponse
+      attr_accessor ingestion_stream_detail: Types::IngestionStreamDetail
       SENSITIVE: []
     end
 
@@ -744,6 +813,20 @@ module Aws::OpenSearchService
 
     class DeleteIndexResponse
       attr_accessor status: ("CREATED" | "UPDATED" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class DeleteIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIngestionStreamResponse
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
       SENSITIVE: []
     end
 
@@ -1140,6 +1223,7 @@ module Aws::OpenSearchService
       attr_accessor node_to_node_encryption_options: Types::NodeToNodeEncryptionOptionsStatus
       attr_accessor advanced_options: Types::AdvancedOptionsStatus
       attr_accessor log_publishing_options: Types::LogPublishingOptionsStatus
+      attr_accessor catalog_options: Types::CatalogOptionsStatus
       attr_accessor domain_endpoint_options: Types::DomainEndpointOptionsStatus
       attr_accessor advanced_security_options: Types::AdvancedSecurityOptionsStatus
       attr_accessor identity_center_options: Types::IdentityCenterOptionsStatus
@@ -1245,6 +1329,7 @@ module Aws::OpenSearchService
       attr_accessor node_to_node_encryption_options: Types::NodeToNodeEncryptionOptions
       attr_accessor advanced_options: ::Hash[::String, ::String]
       attr_accessor log_publishing_options: ::Hash[("INDEX_SLOW_LOGS" | "SEARCH_SLOW_LOGS" | "ES_APPLICATION_LOGS" | "AUDIT_LOGS"), Types::LogPublishingOption]
+      attr_accessor catalog_options: Types::CatalogOptions
       attr_accessor service_software_options: Types::ServiceSoftwareOptions
       attr_accessor domain_endpoint_options: Types::DomainEndpointOptions
       attr_accessor advanced_security_options: Types::AdvancedSecurityOptions
@@ -1465,6 +1550,28 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class GetIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetIngestionJobResponse
+      attr_accessor ingestion_job_detail: Types::IngestionJobDetail
+      SENSITIVE: []
+    end
+
+    class GetIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetIngestionStreamResponse
+      attr_accessor ingestion_stream_detail: Types::IngestionStreamDetail
+      SENSITIVE: []
+    end
+
     class GetMigrationRequest
       attr_accessor migration_id: ::String
       SENSITIVE: []
@@ -1595,6 +1702,115 @@ module Aws::OpenSearchService
     class InboundConnectionStatus
       attr_accessor status_code: ("PENDING_ACCEPTANCE" | "APPROVED" | "PROVISIONING" | "ACTIVE" | "REJECTING" | "REJECTED" | "DELETING" | "DELETED")
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionIssue
+      attr_accessor code: ("SOURCE_ACCESS_DENIED" | "SOURCE_RESOURCE_NOT_FOUND" | "DESTINATION_ACCESS_DENIED" | "DESTINATION_RESOURCE_NOT_FOUND" | "INTERNAL_SERVER_ERROR")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionJobDetail
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor domain_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionJobSource
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor state: ("STARTING" | "SCANNING" | "INGESTION_IN_PROGRESS" | "INGESTION_COMPLETE" | "STOPPED" | "FAILED")
+      attr_accessor statistics: Types::IngestionStatistics
+      attr_accessor failure_reasons: ::Array[Types::IngestionIssue]
+      attr_accessor active_alerts: ::Array[Types::IngestionIssue]
+      SENSITIVE: []
+    end
+
+    class IngestionJobS3Source
+      attr_accessor bucket: ::String
+      attr_accessor bucket_owner_account_id: ::String
+      attr_accessor key_prefix: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionJobSource
+      attr_accessor s3: Types::IngestionJobS3Source
+      SENSITIVE: []
+    end
+
+    class IngestionJobSummary
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class IngestionS3Statistics
+      attr_accessor objects_discovered: ::Integer
+      attr_accessor objects_ingested: ::Integer
+      attr_accessor objects_failed: ::Integer
+      SENSITIVE: []
+    end
+
+    class IngestionStatistics
+      attr_accessor s3: Types::IngestionS3Statistics
+      SENSITIVE: []
+    end
+
+    class IngestionStreamBucketConfig
+      attr_accessor bucket: ::String
+      attr_accessor bucket_owner_account_id: ::String
+      attr_accessor initial_scan: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class IngestionStreamDetail
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor domain_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionStreamSource
+      attr_accessor role_arn: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor state: ("STARTING" | "SCANNING" | "INGESTION_IN_PROGRESS" | "INGESTION_COMPLETE" | "STOPPED" | "FAILED")
+      attr_accessor statistics: Types::IngestionStatistics
+      attr_accessor failure_reasons: ::Array[Types::IngestionIssue]
+      attr_accessor active_alerts: ::Array[Types::IngestionIssue]
+      SENSITIVE: []
+    end
+
+    class IngestionStreamS3Source
+      attr_accessor sqs_arn: ::String
+      attr_accessor buckets: ::Array[Types::IngestionStreamBucketConfig]
+      SENSITIVE: []
+    end
+
+    class IngestionStreamSource
+      attr_accessor s3: Types::IngestionStreamS3Source
+      SENSITIVE: []
+    end
+
+    class IngestionStreamSummary
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -1795,6 +2011,32 @@ module Aws::OpenSearchService
 
     class ListDomainsForPackageResponse
       attr_accessor domain_package_details_list: ::Array[Types::DomainPackageDetails]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionJobsRequest
+      attr_accessor domain_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionJobsResponse
+      attr_accessor ingestion_job_summaries: ::Array[Types::IngestionJobSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionStreamsRequest
+      attr_accessor domain_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionStreamsResponse
+      attr_accessor ingestion_stream_summaries: ::Array[Types::IngestionStreamSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -2318,6 +2560,12 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class S3TablesEncryptionConfiguration
+      attr_accessor enabled: bool
+      attr_accessor kms_key_arn: ::String
+      SENSITIVE: []
+    end
+
     class S3VectorsEngine
       attr_accessor enabled: bool
       SENSITIVE: []
@@ -2383,6 +2631,11 @@ module Aws::OpenSearchService
 
     class ServerlessVectorAcceleration
       attr_accessor enabled: bool
+      SENSITIVE: []
+    end
+
+    class ServiceManagedS3TablesCatalog
+      attr_accessor encryption_configuration: Types::S3TablesEncryptionConfiguration
       SENSITIVE: []
     end
 
@@ -2600,6 +2853,7 @@ module Aws::OpenSearchService
       attr_accessor access_policies: ::String
       attr_accessor ip_address_type: ("ipv4" | "dualstack")
       attr_accessor log_publishing_options: ::Hash[("INDEX_SLOW_LOGS" | "SEARCH_SLOW_LOGS" | "ES_APPLICATION_LOGS" | "AUDIT_LOGS"), Types::LogPublishingOption]
+      attr_accessor catalog_options: Types::CatalogOptions
       attr_accessor encryption_at_rest_options: Types::EncryptionAtRestOptions
       attr_accessor domain_endpoint_options: Types::DomainEndpointOptions
       attr_accessor node_to_node_encryption_options: Types::NodeToNodeEncryptionOptions

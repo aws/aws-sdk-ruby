@@ -89,6 +89,7 @@ module Aws::PaymentCryptographyData
     Ibm3624RandomPin = Shapes::StructureShape.new(name: 'Ibm3624RandomPin')
     IncomingDiffieHellmanTr31KeyBlock = Shapes::StructureShape.new(name: 'IncomingDiffieHellmanTr31KeyBlock')
     IncomingKeyMaterial = Shapes::UnionShape.new(name: 'IncomingKeyMaterial')
+    IncomingZkaPekDerivationAttributes = Shapes::StructureShape.new(name: 'IncomingZkaPekDerivationAttributes')
     InitializationVectorType = Shapes::StringShape.new(name: 'InitializationVectorType')
     IntegerRangeBetween0And6 = Shapes::IntegerShape.new(name: 'IntegerRangeBetween0And6')
     IntegerRangeBetween3And5Type = Shapes::IntegerShape.new(name: 'IntegerRangeBetween3And5Type')
@@ -107,6 +108,8 @@ module Aws::PaymentCryptographyData
     MacAlgorithm = Shapes::StringShape.new(name: 'MacAlgorithm')
     MacAlgorithmDukpt = Shapes::StructureShape.new(name: 'MacAlgorithmDukpt')
     MacAlgorithmEmv = Shapes::StructureShape.new(name: 'MacAlgorithmEmv')
+    MacAlgorithmZkaGenerate = Shapes::StructureShape.new(name: 'MacAlgorithmZkaGenerate')
+    MacAlgorithmZkaVerify = Shapes::StructureShape.new(name: 'MacAlgorithmZkaVerify')
     MacAttributes = Shapes::UnionShape.new(name: 'MacAttributes')
     MacOutputType = Shapes::StringShape.new(name: 'MacOutputType')
     MacType = Shapes::StringShape.new(name: 'MacType')
@@ -116,6 +119,7 @@ module Aws::PaymentCryptographyData
     NumberLengthEquals2 = Shapes::StringShape.new(name: 'NumberLengthEquals2')
     OutgoingKeyMaterial = Shapes::UnionShape.new(name: 'OutgoingKeyMaterial')
     OutgoingTr31KeyBlock = Shapes::StructureShape.new(name: 'OutgoingTr31KeyBlock')
+    OutgoingZkaPekDerivationAttributes = Shapes::StructureShape.new(name: 'OutgoingZkaPekDerivationAttributes')
     PaddingType = Shapes::StringShape.new(name: 'PaddingType')
     PinBlockFormatForEmvPinChange = Shapes::StringShape.new(name: 'PinBlockFormatForEmvPinChange')
     PinBlockFormatForPinData = Shapes::StringShape.new(name: 'PinBlockFormatForPinData')
@@ -191,6 +195,11 @@ module Aws::PaymentCryptographyData
     WrappedKeyMaterial = Shapes::UnionShape.new(name: 'WrappedKeyMaterial')
     WrappedKeyMaterialFormat = Shapes::StringShape.new(name: 'WrappedKeyMaterialFormat')
     WrappedWorkingKey = Shapes::StructureShape.new(name: 'WrappedWorkingKey')
+    ZkaDecryptAttributes = Shapes::StructureShape.new(name: 'ZkaDecryptAttributes')
+    ZkaEncryptAttributes = Shapes::StructureShape.new(name: 'ZkaEncryptAttributes')
+    ZkaEncryptionMode = Shapes::StringShape.new(name: 'ZkaEncryptionMode')
+    ZkaMacAlgorithm = Shapes::StringShape.new(name: 'ZkaMacAlgorithm')
+    ZkaRandomValue = Shapes::StringShape.new(name: 'ZkaRandomValue')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
@@ -398,17 +407,22 @@ module Aws::PaymentCryptographyData
     EncryptDataOutput.add_member(:key_arn, Shapes::ShapeRef.new(shape: KeyArn, required: true, location_name: "KeyArn"))
     EncryptDataOutput.add_member(:key_check_value, Shapes::ShapeRef.new(shape: KeyCheckValue, location_name: "KeyCheckValue"))
     EncryptDataOutput.add_member(:cipher_text, Shapes::ShapeRef.new(shape: CipherTextType, required: true, location_name: "CipherText"))
+    EncryptDataOutput.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
     EncryptDataOutput.struct_class = Types::EncryptDataOutput
 
     EncryptionDecryptionAttributes.add_member(:symmetric, Shapes::ShapeRef.new(shape: SymmetricEncryptionAttributes, location_name: "Symmetric"))
     EncryptionDecryptionAttributes.add_member(:asymmetric, Shapes::ShapeRef.new(shape: AsymmetricEncryptionAttributes, location_name: "Asymmetric"))
     EncryptionDecryptionAttributes.add_member(:dukpt, Shapes::ShapeRef.new(shape: DukptEncryptionAttributes, location_name: "Dukpt"))
     EncryptionDecryptionAttributes.add_member(:emv, Shapes::ShapeRef.new(shape: EmvEncryptionAttributes, location_name: "Emv"))
+    EncryptionDecryptionAttributes.add_member(:zka_encrypt, Shapes::ShapeRef.new(shape: ZkaEncryptAttributes, location_name: "ZkaEncrypt"))
+    EncryptionDecryptionAttributes.add_member(:zka_decrypt, Shapes::ShapeRef.new(shape: ZkaDecryptAttributes, location_name: "ZkaDecrypt"))
     EncryptionDecryptionAttributes.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     EncryptionDecryptionAttributes.add_member_subclass(:symmetric, Types::EncryptionDecryptionAttributes::Symmetric)
     EncryptionDecryptionAttributes.add_member_subclass(:asymmetric, Types::EncryptionDecryptionAttributes::Asymmetric)
     EncryptionDecryptionAttributes.add_member_subclass(:dukpt, Types::EncryptionDecryptionAttributes::Dukpt)
     EncryptionDecryptionAttributes.add_member_subclass(:emv, Types::EncryptionDecryptionAttributes::Emv)
+    EncryptionDecryptionAttributes.add_member_subclass(:zka_encrypt, Types::EncryptionDecryptionAttributes::ZkaEncrypt)
+    EncryptionDecryptionAttributes.add_member_subclass(:zka_decrypt, Types::EncryptionDecryptionAttributes::ZkaDecrypt)
     EncryptionDecryptionAttributes.add_member_subclass(:unknown, Types::EncryptionDecryptionAttributes::Unknown)
     EncryptionDecryptionAttributes.struct_class = Types::EncryptionDecryptionAttributes
 
@@ -474,6 +488,7 @@ module Aws::PaymentCryptographyData
     GenerateMacOutput.add_member(:key_arn, Shapes::ShapeRef.new(shape: KeyArn, required: true, location_name: "KeyArn"))
     GenerateMacOutput.add_member(:key_check_value, Shapes::ShapeRef.new(shape: KeyCheckValue, required: true, location_name: "KeyCheckValue"))
     GenerateMacOutput.add_member(:mac, Shapes::ShapeRef.new(shape: MacOutputType, required: true, location_name: "Mac"))
+    GenerateMacOutput.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
     GenerateMacOutput.struct_class = Types::GenerateMacOutput
 
     GeneratePinDataInput.add_member(:generation_key_identifier, Shapes::ShapeRef.new(shape: KeyArnOrKeyAliasType, required: true, location_name: "GenerationKeyIdentifier"))
@@ -537,6 +552,9 @@ module Aws::PaymentCryptographyData
     IncomingKeyMaterial.add_member_subclass(:unknown, Types::IncomingKeyMaterial::Unknown)
     IncomingKeyMaterial.struct_class = Types::IncomingKeyMaterial
 
+    IncomingZkaPekDerivationAttributes.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, required: true, location_name: "RandomValue"))
+    IncomingZkaPekDerivationAttributes.struct_class = Types::IncomingZkaPekDerivationAttributes
+
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
     InternalServerException.struct_class = Types::InternalServerException
 
@@ -559,17 +577,29 @@ module Aws::PaymentCryptographyData
     MacAlgorithmEmv.add_member(:session_key_derivation_value, Shapes::ShapeRef.new(shape: SessionKeyDerivationValue, required: true, location_name: "SessionKeyDerivationValue"))
     MacAlgorithmEmv.struct_class = Types::MacAlgorithmEmv
 
+    MacAlgorithmZkaGenerate.add_member(:algorithm, Shapes::ShapeRef.new(shape: ZkaMacAlgorithm, required: true, location_name: "Algorithm"))
+    MacAlgorithmZkaGenerate.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
+    MacAlgorithmZkaGenerate.struct_class = Types::MacAlgorithmZkaGenerate
+
+    MacAlgorithmZkaVerify.add_member(:algorithm, Shapes::ShapeRef.new(shape: ZkaMacAlgorithm, required: true, location_name: "Algorithm"))
+    MacAlgorithmZkaVerify.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, required: true, location_name: "RandomValue"))
+    MacAlgorithmZkaVerify.struct_class = Types::MacAlgorithmZkaVerify
+
     MacAttributes.add_member(:algorithm, Shapes::ShapeRef.new(shape: MacAlgorithm, location_name: "Algorithm"))
     MacAttributes.add_member(:emv_mac, Shapes::ShapeRef.new(shape: MacAlgorithmEmv, location_name: "EmvMac"))
     MacAttributes.add_member(:dukpt_iso_9797_algorithm_1, Shapes::ShapeRef.new(shape: MacAlgorithmDukpt, location_name: "DukptIso9797Algorithm1"))
     MacAttributes.add_member(:dukpt_iso_9797_algorithm_3, Shapes::ShapeRef.new(shape: MacAlgorithmDukpt, location_name: "DukptIso9797Algorithm3"))
     MacAttributes.add_member(:dukpt_cmac, Shapes::ShapeRef.new(shape: MacAlgorithmDukpt, location_name: "DukptCmac"))
+    MacAttributes.add_member(:zka_generate, Shapes::ShapeRef.new(shape: MacAlgorithmZkaGenerate, location_name: "ZkaGenerate"))
+    MacAttributes.add_member(:zka_verify, Shapes::ShapeRef.new(shape: MacAlgorithmZkaVerify, location_name: "ZkaVerify"))
     MacAttributes.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     MacAttributes.add_member_subclass(:algorithm, Types::MacAttributes::Algorithm)
     MacAttributes.add_member_subclass(:emv_mac, Types::MacAttributes::EmvMac)
     MacAttributes.add_member_subclass(:dukpt_iso_9797_algorithm_1, Types::MacAttributes::DukptIso9797Algorithm1)
     MacAttributes.add_member_subclass(:dukpt_iso_9797_algorithm_3, Types::MacAttributes::DukptIso9797Algorithm3)
     MacAttributes.add_member_subclass(:dukpt_cmac, Types::MacAttributes::DukptCmac)
+    MacAttributes.add_member_subclass(:zka_generate, Types::MacAttributes::ZkaGenerate)
+    MacAttributes.add_member_subclass(:zka_verify, Types::MacAttributes::ZkaVerify)
     MacAttributes.add_member_subclass(:unknown, Types::MacAttributes::Unknown)
     MacAttributes.struct_class = Types::MacAttributes
 
@@ -587,6 +617,9 @@ module Aws::PaymentCryptographyData
 
     OutgoingTr31KeyBlock.add_member(:wrapping_key_identifier, Shapes::ShapeRef.new(shape: KeyArnOrKeyAliasType, required: true, location_name: "WrappingKeyIdentifier"))
     OutgoingTr31KeyBlock.struct_class = Types::OutgoingTr31KeyBlock
+
+    OutgoingZkaPekDerivationAttributes.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
+    OutgoingZkaPekDerivationAttributes.struct_class = Types::OutgoingZkaPekDerivationAttributes
 
     PinData.add_member(:pin_offset, Shapes::ShapeRef.new(shape: PinOffsetType, location_name: "PinOffset"))
     PinData.add_member(:verification_value, Shapes::ShapeRef.new(shape: VerificationValueType, location_name: "VerificationValue"))
@@ -726,11 +759,14 @@ module Aws::PaymentCryptographyData
     TranslatePinDataInput.add_member(:incoming_wrapped_key, Shapes::ShapeRef.new(shape: WrappedKey, location_name: "IncomingWrappedKey"))
     TranslatePinDataInput.add_member(:outgoing_wrapped_key, Shapes::ShapeRef.new(shape: WrappedKey, location_name: "OutgoingWrappedKey"))
     TranslatePinDataInput.add_member(:incoming_as_2805_attributes, Shapes::ShapeRef.new(shape: As2805PekDerivationAttributes, location_name: "IncomingAs2805Attributes"))
+    TranslatePinDataInput.add_member(:incoming_zka_attributes, Shapes::ShapeRef.new(shape: IncomingZkaPekDerivationAttributes, location_name: "IncomingZkaAttributes"))
+    TranslatePinDataInput.add_member(:outgoing_zka_attributes, Shapes::ShapeRef.new(shape: OutgoingZkaPekDerivationAttributes, location_name: "OutgoingZkaAttributes"))
     TranslatePinDataInput.struct_class = Types::TranslatePinDataInput
 
     TranslatePinDataOutput.add_member(:pin_block, Shapes::ShapeRef.new(shape: EncryptedPinBlockType, required: true, location_name: "PinBlock"))
     TranslatePinDataOutput.add_member(:key_arn, Shapes::ShapeRef.new(shape: KeyArn, required: true, location_name: "KeyArn"))
     TranslatePinDataOutput.add_member(:key_check_value, Shapes::ShapeRef.new(shape: KeyCheckValue, required: true, location_name: "KeyCheckValue"))
+    TranslatePinDataOutput.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
     TranslatePinDataOutput.struct_class = Types::TranslatePinDataOutput
 
     TranslationIsoFormats.add_member(:iso_format_0, Shapes::ShapeRef.new(shape: TranslationPinDataIsoFormat034, location_name: "IsoFormat0"))
@@ -861,6 +897,16 @@ module Aws::PaymentCryptographyData
     WrappedWorkingKey.add_member(:key_check_value, Shapes::ShapeRef.new(shape: KeyCheckValue, required: true, location_name: "KeyCheckValue"))
     WrappedWorkingKey.add_member(:wrapped_key_material_format, Shapes::ShapeRef.new(shape: WrappedKeyMaterialFormat, required: true, location_name: "WrappedKeyMaterialFormat"))
     WrappedWorkingKey.struct_class = Types::WrappedWorkingKey
+
+    ZkaDecryptAttributes.add_member(:mode, Shapes::ShapeRef.new(shape: ZkaEncryptionMode, required: true, location_name: "Mode"))
+    ZkaDecryptAttributes.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, required: true, location_name: "RandomValue"))
+    ZkaDecryptAttributes.add_member(:initialization_vector, Shapes::ShapeRef.new(shape: InitializationVectorType, location_name: "InitializationVector"))
+    ZkaDecryptAttributes.struct_class = Types::ZkaDecryptAttributes
+
+    ZkaEncryptAttributes.add_member(:mode, Shapes::ShapeRef.new(shape: ZkaEncryptionMode, required: true, location_name: "Mode"))
+    ZkaEncryptAttributes.add_member(:random_value, Shapes::ShapeRef.new(shape: ZkaRandomValue, location_name: "RandomValue"))
+    ZkaEncryptAttributes.add_member(:initialization_vector, Shapes::ShapeRef.new(shape: InitializationVectorType, location_name: "InitializationVector"))
+    ZkaEncryptAttributes.struct_class = Types::ZkaEncryptAttributes
 
 
     # @api private

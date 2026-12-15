@@ -1,0 +1,36 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "GetEnvironmentNotFound",
+    "operationName" : "GetEnvironment",
+    "input" : {
+      "lookup" : {
+        "environmentArn" : "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListEnvironmentsSuccess",
+    "operationName" : "ListEnvironments",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

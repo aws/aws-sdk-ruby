@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.50.0 (2026-12-14)
+------------------
+
+* Feature - Update the documentation of the point-in-time recover feature.
+
+1.49.0 (2026-12-10)
+------------------
+
+* Feature - Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days.
+
+1.48.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.47.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.46.0 (2026-11-16)
 ------------------
 

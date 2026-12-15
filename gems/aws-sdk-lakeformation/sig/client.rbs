@@ -97,6 +97,27 @@ module Aws
                                    ) -> _AddLFTagsToResourceResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AddLFTagsToResourceResponseSuccess
 
+      interface _AnalyzeAccessResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AnalyzeAccessResponse]
+        def access_decision: () -> Types::AccessDecision
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/LakeFormation/Client.html#analyze_access-instance_method
+      def analyze_access: (
+                            principal: {
+                              data_lake_principal_identifier: ::String?
+                            },
+                            ?groups: Array[::String],
+                            ?context_attributes: Array[
+                              {
+                                key: ::String?,
+                                value: ::String?,
+                                provider_type: ("IAM" | "IDP")?
+                              }
+                            ],
+                            resource: Params::resource
+                          ) -> _AnalyzeAccessResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AnalyzeAccessResponseSuccess
+
       interface _AssumeDecoratedRoleWithSAMLResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssumeDecoratedRoleWithSAMLResponse]
         def access_key_id: () -> ::String
@@ -905,7 +926,15 @@ module Aws
                                           data_lake_principal_identifier: ::String?
                                         }
                                       ]?,
-                                      authorized_session_tag_value_list: Array[::String]?
+                                      authorized_session_tag_value_list: Array[::String]?,
+                                      idp_settings: {
+                                        scope: Array[
+                                          {
+                                            data_lake_principal_identifier: ::String?
+                                          }
+                                        ]?,
+                                        use_iam_role_grants: bool?
+                                      }?
                                     }
                                   ) -> _PutDataLakeSettingsResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutDataLakeSettingsResponseSuccess

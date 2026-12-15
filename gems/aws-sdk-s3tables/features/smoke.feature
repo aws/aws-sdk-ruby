@@ -8,38 +8,14 @@
 Feature: Smoke tests for S3Tables
 
   @s3tables @smoke
-  Scenario: ListTableBuckets_Success
+  Scenario: GetStorageLensConfiguration_AccessDeniedException
     Given I create a 'Aws::S3Tables' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_table_buckets' with params:
+    When I call the operation 'get_storage_lens_configuration' with params:
       """
-{}
-      """
-    Then I expect an error was not raised
-
-  @s3tables @smoke
-  Scenario: GetTable_AccessDeniedException
-    Given I create a 'Aws::S3Tables' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'get_table' with params:
-      """
-{"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist","namespace":"doesnotexist","name":"doesnotexist"}
-      """
-    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
-
-  @s3tables @smoke
-  Scenario: GetTableArn_AccessDeniedException
-    Given I create a 'Aws::S3Tables' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'get_table' with params:
-      """
-{"table_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist/table/f577d6ca-c1dd-4686-9f41-62130a40e91b"}
+{"storage_lens_id":"does-not-exist"}
       """
     Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
 
@@ -52,18 +28,6 @@ Feature: Smoke tests for S3Tables
     When I call the operation 'list_namespaces' with params:
       """
 {"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist"}
-      """
-    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
-
-  @s3tables @smoke
-  Scenario: GetNamespace_AccessDeniedException
-    Given I create a 'Aws::S3Tables' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'get_namespace' with params:
-      """
-{"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist","namespace":"doesnotexist"}
       """
     Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
 
@@ -90,3 +54,63 @@ Feature: Smoke tests for S3Tables
 {"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist"}
       """
     Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
+
+  @s3tables @smoke
+  Scenario: DeleteStorageLensConfiguration_AccessDeniedException
+    Given I create a 'Aws::S3Tables' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'delete_storage_lens_configuration' with params:
+      """
+{"storage_lens_id":"does-not-exist"}
+      """
+    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
+
+  @s3tables @smoke
+  Scenario: GetNamespace_AccessDeniedException
+    Given I create a 'Aws::S3Tables' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'get_namespace' with params:
+      """
+{"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist","namespace":"doesnotexist"}
+      """
+    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
+
+  @s3tables @smoke
+  Scenario: GetTable_AccessDeniedException
+    Given I create a 'Aws::S3Tables' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'get_table' with params:
+      """
+{"table_bucket_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist","namespace":"doesnotexist","name":"doesnotexist"}
+      """
+    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
+
+  @s3tables @smoke
+  Scenario: GetTableArn_AccessDeniedException
+    Given I create a 'Aws::S3Tables' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'get_table' with params:
+      """
+{"table_arn":"arn:aws:s3tables:us-east-1:123456789012:bucket/does-not-exist/table/f577d6ca-c1dd-4686-9f41-62130a40e91b"}
+      """
+    Then I expect a 'Aws::S3Tables::Errors::AccessDeniedException' was raised
+
+  @s3tables @smoke
+  Scenario: ListTableBuckets_Success
+    Given I create a 'Aws::S3Tables' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'list_table_buckets' with params:
+      """
+{}
+      """
+    Then I expect an error was not raised

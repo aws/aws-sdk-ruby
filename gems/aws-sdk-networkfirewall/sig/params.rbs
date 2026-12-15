@@ -8,6 +8,27 @@
 module Aws
   module NetworkFirewall
     module Params
+      type container_monitoring_configuration = {
+      cluster_arn: ::String,
+      attribute_filters: Array[
+        {
+          key: ::String,
+          value: ::String
+        }
+      ]?,
+      attribute_filter_groups: Array[
+        {
+          attribute_filters: Array[
+            {
+              key: ::String,
+              value: ::String,
+              negated: bool?
+            }
+          ]?
+        }
+      ]?
+    }
+
       type proxy_settings = {
       listener_properties: Array[
         {

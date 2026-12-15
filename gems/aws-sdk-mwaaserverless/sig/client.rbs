@@ -138,7 +138,8 @@ module Aws
                                variables: Hash[::String, ::String]?
                              },
                              ?tags: Hash[::String, ::String],
-                             ?trigger_mode: ::String
+                             ?trigger_mode: ::String,
+                             ?on_behalf_of: ("EXECUTION_ROLE" | "ORIGIN_IDENTITY")
                            ) -> _CreateWorkflowResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkflowResponseSuccess
 
@@ -201,6 +202,8 @@ module Aws
         def environment: () -> Types::Environment
         def trigger_mode: () -> ::String
         def workflow_definition: () -> ::String
+        def on_behalf_of: () -> Types::OnBehalfOfDetails
+        def identity_context_status: () -> Types::IdentityContextStatus
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MWAAServerless/Client.html#get_workflow-instance_method
       def get_workflow: (
@@ -217,6 +220,7 @@ module Aws
         def run_type: () -> ("ON_DEMAND" | "SCHEDULED")
         def override_parameters: () -> ::Hash[::String, untyped]
         def run_detail: () -> Types::WorkflowRunDetail
+        def on_behalf_of: () -> Types::OnBehalfOfDetails
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MWAAServerless/Client.html#get_workflow_run-instance_method
       def get_workflow_run: (
@@ -373,7 +377,8 @@ module Aws
                              ?environment: {
                                variables: Hash[::String, ::String]?
                              },
-                             ?trigger_mode: ::String
+                             ?trigger_mode: ::String,
+                             ?on_behalf_of: ("EXECUTION_ROLE" | "ORIGIN_IDENTITY")
                            ) -> _UpdateWorkflowResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateWorkflowResponseSuccess
     end

@@ -14,15 +14,6 @@ module Aws::PcaConnectorAd
     # on their security identifiers (SIDs) from enrolling and/or
     # autoenrolling with the template.
     #
-    # @!attribute [rw] access_rights
-    #   Permissions to allow or deny an Active Directory group to enroll or
-    #   autoenroll certificates issued against a template.
-    #   @return [Types::AccessRights]
-    #
-    # @!attribute [rw] created_at
-    #   The date and time that the Access Control Entry was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] group_display_name
     #   Name of the Active Directory group. This name does not need to match
     #   the group name in Active Directory.
@@ -33,6 +24,11 @@ module Aws::PcaConnectorAd
     #   The SID starts with "S-".
     #   @return [String]
     #
+    # @!attribute [rw] access_rights
+    #   Permissions to allow or deny an Active Directory group to enroll or
+    #   autoenroll certificates issued against a template.
+    #   @return [Types::AccessRights]
+    #
     # @!attribute [rw] template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -42,6 +38,10 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the Access Control Entry was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the Access Control Entry was updated.
     #   @return [Time]
@@ -49,11 +49,11 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/AccessControlEntry AWS API Documentation
     #
     class AccessControlEntry < Struct.new(
-      :access_rights,
-      :created_at,
       :group_display_name,
       :group_security_identifier,
+      :access_rights,
       :template_arn,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -63,15 +63,6 @@ module Aws::PcaConnectorAd
     # Directory groups based on their security identifiers (SIDs) from
     # enrolling and/or autofenrolling with the template.
     #
-    # @!attribute [rw] access_rights
-    #   Allow or deny an Active Directory group from enrolling and
-    #   autoenrolling certificates issued against a template.
-    #   @return [Types::AccessRights]
-    #
-    # @!attribute [rw] created_at
-    #   The date and time that the Access Control Entry was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] group_display_name
     #   Name of the Active Directory group. This name does not need to match
     #   the group name in Active Directory.
@@ -82,6 +73,11 @@ module Aws::PcaConnectorAd
     #   The SID starts with "S-".
     #   @return [String]
     #
+    # @!attribute [rw] access_rights
+    #   Allow or deny an Active Directory group from enrolling and
+    #   autoenrolling certificates issued against a template.
+    #   @return [Types::AccessRights]
+    #
     # @!attribute [rw] template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -91,6 +87,10 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the Access Control Entry was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the Access Control Entry was updated.
     #   @return [Time]
@@ -98,11 +98,11 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/AccessControlEntrySummary AWS API Documentation
     #
     class AccessControlEntrySummary < Struct.new(
-      :access_rights,
-      :created_at,
       :group_display_name,
       :group_security_identifier,
+      :access_rights,
       :template_arn,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -130,22 +130,22 @@ module Aws::PcaConnectorAd
     # Allow or deny permissions for an Active Directory group to enroll or
     # autoenroll certificates for a template.
     #
+    # @!attribute [rw] enroll
+    #   Allow or deny an Active Directory group from enrolling certificates
+    #   issued against a template.
+    #   @return [String]
+    #
     # @!attribute [rw] auto_enroll
     #   Allow or deny an Active Directory group from autoenrolling
     #   certificates issued against a template. The Active Directory group
     #   must be allowed to enroll to allow autoenrollment
     #   @return [String]
     #
-    # @!attribute [rw] enroll
-    #   Allow or deny an Active Directory group from enrolling certificates
-    #   issued against a template.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/AccessRights AWS API Documentation
     #
     class AccessRights < Struct.new(
-      :auto_enroll,
-      :enroll)
+      :enroll,
+      :auto_enroll)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -175,26 +175,26 @@ module Aws::PcaConnectorAd
     #
     # @note ApplicationPolicy is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ApplicationPolicy corresponding to the set member.
     #
-    # @!attribute [rw] policy_object_identifier
-    #   The object identifier (OID) of an application policy.
-    #   @return [String]
-    #
     # @!attribute [rw] policy_type
     #   The type of application policy
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_object_identifier
+    #   The object identifier (OID) of an application policy.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ApplicationPolicy AWS API Documentation
     #
     class ApplicationPolicy < Struct.new(
-      :policy_object_identifier,
       :policy_type,
+      :policy_object_identifier,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
       include Aws::Structure::Union
 
-      class PolicyObjectIdentifier < ApplicationPolicy; end
       class PolicyType < ApplicationPolicy; end
+      class PolicyObjectIdentifier < ApplicationPolicy; end
       class Unknown < ApplicationPolicy; end
     end
 
@@ -209,11 +209,6 @@ module Aws::PcaConnectorAd
     # future, the certificate will expire 20 days from issuance time
     # regardless of the ValidityNotBefore value.
     #
-    # @!attribute [rw] renewal_period
-    #   Renewal period is the period of time before certificate expiration
-    #   when a new certificate will be requested.
-    #   @return [Types::ValidityPeriod]
-    #
     # @!attribute [rw] validity_period
     #   Information describing the end of the validity period of the
     #   certificate. This parameter sets the “Not After” date for the
@@ -227,11 +222,16 @@ module Aws::PcaConnectorAd
     #   issuance time regardless of the ValidityNotBefore value.
     #   @return [Types::ValidityPeriod]
     #
+    # @!attribute [rw] renewal_period
+    #   Renewal period is the period of time before certificate expiration
+    #   when a new certificate will be requested.
+    #   @return [Types::ValidityPeriod]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CertificateValidity AWS API Documentation
     #
     class CertificateValidity < Struct.new(
-      :renewal_period,
-      :validity_period)
+      :validity_period,
+      :renewal_period)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -288,13 +288,14 @@ module Aws::PcaConnectorAd
     #   objects reach out to when requesting certificates.
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the connector was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] directory_id
     #   The identifier of the Active Directory.
     #   @return [String]
+    #
+    # @!attribute [rw] vpc_information
+    #   Information of the VPC and security group(s) used with the
+    #   connector.
+    #   @return [Types::VpcInformation]
     #
     # @!attribute [rw] status
     #   Status of the connector. Status can be creating, active, deleting,
@@ -306,14 +307,13 @@ module Aws::PcaConnectorAd
     #   failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the connector was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the connector was updated.
     #   @return [Time]
-    #
-    # @!attribute [rw] vpc_information
-    #   Information of the VPC and security group(s) used with the
-    #   connector.
-    #   @return [Types::VpcInformation]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/Connector AWS API Documentation
     #
@@ -321,12 +321,12 @@ module Aws::PcaConnectorAd
       :arn,
       :certificate_authority_arn,
       :certificate_enrollment_policy_server_endpoint,
-      :created_at,
       :directory_id,
+      :vpc_information,
       :status,
       :status_reason,
-      :updated_at,
-      :vpc_information)
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -353,13 +353,14 @@ module Aws::PcaConnectorAd
     #   objects to request certificates.
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the connector was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] directory_id
     #   The identifier of the Active Directory.
     #   @return [String]
+    #
+    # @!attribute [rw] vpc_information
+    #   Information of the VPC and security group(s) used with the
+    #   connector.
+    #   @return [Types::VpcInformation]
     #
     # @!attribute [rw] status
     #   Status of the connector. Status can be creating, active, deleting,
@@ -371,14 +372,13 @@ module Aws::PcaConnectorAd
     #   failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the connector was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the connector was updated.
     #   @return [Time]
-    #
-    # @!attribute [rw] vpc_information
-    #   Information of the VPC and security group(s) used with the
-    #   connector.
-    #   @return [Types::VpcInformation]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ConnectorSummary AWS API Documentation
     #
@@ -386,20 +386,29 @@ module Aws::PcaConnectorAd
       :arn,
       :certificate_authority_arn,
       :certificate_enrollment_policy_server_endpoint,
-      :created_at,
       :directory_id,
+      :vpc_information,
       :status,
       :status_reason,
-      :updated_at,
-      :vpc_information)
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] directory_id
+    #   The identifier of the Active Directory.
+    #   @return [String]
+    #
     # @!attribute [rw] certificate_authority_arn
     #   The Amazon Resource Name (ARN) of the certificate authority being
     #   used.
     #   @return [String]
+    #
+    # @!attribute [rw] vpc_information
+    #   Information about your VPC and security groups used with the
+    #   connector.
+    #   @return [Types::VpcInformation]
     #
     # @!attribute [rw] client_token
     #   Idempotency token.
@@ -408,27 +417,18 @@ module Aws::PcaConnectorAd
     #   not need to pass this option.
     #   @return [String]
     #
-    # @!attribute [rw] directory_id
-    #   The identifier of the Active Directory.
-    #   @return [String]
-    #
     # @!attribute [rw] tags
     #   Metadata assigned to a connector consisting of a key-value pair.
     #   @return [Hash<String,String>]
     #
-    # @!attribute [rw] vpc_information
-    #   Information about your VPC and security groups used with the
-    #   connector.
-    #   @return [Types::VpcInformation]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateConnectorRequest AWS API Documentation
     #
     class CreateConnectorRequest < Struct.new(
-      :certificate_authority_arn,
-      :client_token,
       :directory_id,
-      :tags,
-      :vpc_information)
+      :certificate_authority_arn,
+      :vpc_information,
+      :client_token,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -446,15 +446,15 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
+    # @!attribute [rw] directory_id
+    #   The identifier of the Active Directory.
+    #   @return [String]
+    #
     # @!attribute [rw] client_token
     #   Idempotency token.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
-    #   @return [String]
-    #
-    # @!attribute [rw] directory_id
-    #   The identifier of the Active Directory.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -465,8 +465,8 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateDirectoryRegistrationRequest AWS API Documentation
     #
     class CreateDirectoryRegistrationRequest < Struct.new(
-      :client_token,
       :directory_id,
+      :client_token,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -489,11 +489,13 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] client_token
-    #   Idempotency token.
+    # @!attribute [rw] directory_registration_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateDirectoryRegistration][1].
     #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #   @return [String]
     #
     # @!attribute [rw] connector_arn
@@ -505,25 +507,42 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
-    # @!attribute [rw] directory_registration_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateDirectoryRegistration][1].
+    # @!attribute [rw] client_token
+    #   Idempotency token.
     #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateServicePrincipalNameRequest AWS API Documentation
     #
     class CreateServicePrincipalNameRequest < Struct.new(
-      :client_token,
+      :directory_registration_arn,
       :connector_arn,
-      :directory_registration_arn)
+      :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] template_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateTemplate][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
+    #   @return [String]
+    #
+    # @!attribute [rw] group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #   @return [String]
+    #
+    # @!attribute [rw] group_display_name
+    #   Name of the Active Directory group. This name does not need to match
+    #   the group name in Active Directory.
+    #   @return [String]
+    #
     # @!attribute [rw] access_rights
     #   Allow or deny permissions for an Active Directory group to enroll or
     #   autoenroll certificates for a template.
@@ -536,44 +555,18 @@ module Aws::PcaConnectorAd
     #   not need to pass this option.
     #   @return [String]
     #
-    # @!attribute [rw] group_display_name
-    #   Name of the Active Directory group. This name does not need to match
-    #   the group name in Active Directory.
-    #   @return [String]
-    #
-    # @!attribute [rw] group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #   @return [String]
-    #
-    # @!attribute [rw] template_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateTemplate][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateTemplateGroupAccessControlEntryRequest AWS API Documentation
     #
     class CreateTemplateGroupAccessControlEntryRequest < Struct.new(
-      :access_rights,
-      :client_token,
-      :group_display_name,
+      :template_arn,
       :group_security_identifier,
-      :template_arn)
+      :group_display_name,
+      :access_rights,
+      :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] client_token
-    #   Idempotency token.
-    #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.
-    #   @return [String]
-    #
     # @!attribute [rw] connector_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateConnector][1].
@@ -583,6 +576,10 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
+    # @!attribute [rw] name
+    #   Name of the template. The template name must be unique.
+    #   @return [String]
+    #
     # @!attribute [rw] definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
@@ -590,8 +587,11 @@ module Aws::PcaConnectorAd
     #   extensions, application policies, and cryptography settings.
     #   @return [Types::TemplateDefinition]
     #
-    # @!attribute [rw] name
-    #   Name of the template. The template name must be unique.
+    # @!attribute [rw] client_token
+    #   Idempotency token.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -601,10 +601,10 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateTemplateRequest AWS API Documentation
     #
     class CreateTemplateRequest < Struct.new(
-      :client_token,
       :connector_arn,
-      :definition,
       :name,
+      :definition,
+      :client_token,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -656,15 +656,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #   @return [String]
-    #
     # @!attribute [rw] directory_registration_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateDirectoryRegistration][1].
@@ -674,20 +665,24 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #   @return [String]
     #
+    # @!attribute [rw] connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/DeleteServicePrincipalNameRequest AWS API Documentation
     #
     class DeleteServicePrincipalNameRequest < Struct.new(
-      :connector_arn,
-      :directory_registration_arn)
+      :directory_registration_arn,
+      :connector_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #   @return [String]
-    #
     # @!attribute [rw] template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -697,11 +692,16 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #   @return [String]
     #
+    # @!attribute [rw] group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/DeleteTemplateGroupAccessControlEntryRequest AWS API Documentation
     #
     class DeleteTemplateGroupAccessControlEntryRequest < Struct.new(
-      :group_security_identifier,
-      :template_arn)
+      :template_arn,
+      :group_security_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -731,10 +731,6 @@ module Aws::PcaConnectorAd
     #   CreateDirectoryRegistration.
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the directory registration was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] directory_id
     #   The identifier of the Active Directory.
     #   @return [String]
@@ -748,6 +744,10 @@ module Aws::PcaConnectorAd
     #   the status is failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the directory registration was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the directory registration was updated.
     #   @return [Time]
@@ -756,10 +756,10 @@ module Aws::PcaConnectorAd
     #
     class DirectoryRegistration < Struct.new(
       :arn,
-      :created_at,
       :directory_id,
       :status,
       :status_reason,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -777,10 +777,6 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the directory registration was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] directory_id
     #   The identifier of the Active Directory.
     #   @return [String]
@@ -794,6 +790,10 @@ module Aws::PcaConnectorAd
     #   the status is failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the directory registration was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the directory registration was updated.
     #   @return [Time]
@@ -802,10 +802,10 @@ module Aws::PcaConnectorAd
     #
     class DirectoryRegistrationSummary < Struct.new(
       :arn,
-      :created_at,
       :directory_id,
       :status,
       :status_reason,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -813,12 +813,17 @@ module Aws::PcaConnectorAd
 
     # Template configurations for v2 template schema.
     #
-    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
-    #   Allow renewal using the same key.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] include_symmetric_algorithms
     #   Include symmetric algorithms allowed by the subject.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] user_interaction_required
+    #   Require user interaction when the subject is enrolled and the
+    #   private key associated with the certificate is used.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] remove_invalid_certificate_from_personal_store
+    #   Delete expired or revoked certificates instead of archiving them.
     #   @return [Boolean]
     #
     # @!attribute [rw] no_security_extension
@@ -829,35 +834,35 @@ module Aws::PcaConnectorAd
     #   elevation-of-privilege vulnerability.
     #   @return [Boolean]
     #
-    # @!attribute [rw] remove_invalid_certificate_from_personal_store
-    #   Delete expired or revoked certificates instead of archiving them.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] user_interaction_required
-    #   Require user interaction when the subject is enrolled and the
-    #   private key associated with the certificate is used.
+    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
+    #   Allow renewal using the same key.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/EnrollmentFlagsV2 AWS API Documentation
     #
     class EnrollmentFlagsV2 < Struct.new(
-      :enable_key_reuse_on_nt_token_keyset_storage_full,
       :include_symmetric_algorithms,
-      :no_security_extension,
+      :user_interaction_required,
       :remove_invalid_certificate_from_personal_store,
-      :user_interaction_required)
+      :no_security_extension,
+      :enable_key_reuse_on_nt_token_keyset_storage_full)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Template configurations for v3 template schema.
     #
-    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
-    #   Allow renewal using the same key.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] include_symmetric_algorithms
     #   Include symmetric algorithms allowed by the subject.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] user_interaction_required
+    #   Require user interaction when the subject is enrolled and the
+    #   private key associated with the certificate is used.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] remove_invalid_certificate_from_personal_store
+    #   Delete expired or revoked certificates instead of archiving them.
     #   @return [Boolean]
     #
     # @!attribute [rw] no_security_extension
@@ -868,35 +873,35 @@ module Aws::PcaConnectorAd
     #   elevation-of-privilege vulnerability.
     #   @return [Boolean]
     #
-    # @!attribute [rw] remove_invalid_certificate_from_personal_store
-    #   Delete expired or revoked certificates instead of archiving them.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] user_interaction_required
-    #   Require user interaction when the subject is enrolled and the
-    #   private key associated with the certificate is used.
+    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
+    #   Allow renewal using the same key.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/EnrollmentFlagsV3 AWS API Documentation
     #
     class EnrollmentFlagsV3 < Struct.new(
-      :enable_key_reuse_on_nt_token_keyset_storage_full,
       :include_symmetric_algorithms,
-      :no_security_extension,
+      :user_interaction_required,
       :remove_invalid_certificate_from_personal_store,
-      :user_interaction_required)
+      :no_security_extension,
+      :enable_key_reuse_on_nt_token_keyset_storage_full)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Template configurations for v4 template schema.
     #
-    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
-    #   Allow renewal using the same key.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] include_symmetric_algorithms
     #   Include symmetric algorithms allowed by the subject.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] user_interaction_required
+    #   Require user interaction when the subject is enrolled and the
+    #   private key associated with the certificate is used.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] remove_invalid_certificate_from_personal_store
+    #   Delete expired or revoked certificates instead of archiving them.
     #   @return [Boolean]
     #
     # @!attribute [rw] no_security_extension
@@ -907,88 +912,83 @@ module Aws::PcaConnectorAd
     #   elevation-of-privilege vulnerability.
     #   @return [Boolean]
     #
-    # @!attribute [rw] remove_invalid_certificate_from_personal_store
-    #   Delete expired or revoked certificates instead of archiving them.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] user_interaction_required
-    #   Require user interaction when the subject is enrolled and the
-    #   private key associated with the certificate is used.
+    # @!attribute [rw] enable_key_reuse_on_nt_token_keyset_storage_full
+    #   Allow renewal using the same key.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/EnrollmentFlagsV4 AWS API Documentation
     #
     class EnrollmentFlagsV4 < Struct.new(
-      :enable_key_reuse_on_nt_token_keyset_storage_full,
       :include_symmetric_algorithms,
-      :no_security_extension,
+      :user_interaction_required,
       :remove_invalid_certificate_from_personal_store,
-      :user_interaction_required)
+      :no_security_extension,
+      :enable_key_reuse_on_nt_token_keyset_storage_full)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Certificate extensions for v2 template schema
     #
-    # @!attribute [rw] application_policies
-    #   Application policies specify what the certificate is used for and
-    #   its purpose.
-    #   @return [Types::ApplicationPolicies]
-    #
     # @!attribute [rw] key_usage
     #   The key usage extension defines the purpose (e.g., encipherment,
     #   signature, certificate signing) of the key contained in the
     #   certificate.
     #   @return [Types::KeyUsage]
     #
+    # @!attribute [rw] application_policies
+    #   Application policies specify what the certificate is used for and
+    #   its purpose.
+    #   @return [Types::ApplicationPolicies]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ExtensionsV2 AWS API Documentation
     #
     class ExtensionsV2 < Struct.new(
-      :application_policies,
-      :key_usage)
+      :key_usage,
+      :application_policies)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Certificate extensions for v3 template schema
     #
-    # @!attribute [rw] application_policies
-    #   Application policies specify what the certificate is used for and
-    #   its purpose.
-    #   @return [Types::ApplicationPolicies]
-    #
     # @!attribute [rw] key_usage
     #   The key usage extension defines the purpose (e.g., encipherment,
     #   signature, certificate signing) of the key contained in the
     #   certificate.
     #   @return [Types::KeyUsage]
     #
+    # @!attribute [rw] application_policies
+    #   Application policies specify what the certificate is used for and
+    #   its purpose.
+    #   @return [Types::ApplicationPolicies]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ExtensionsV3 AWS API Documentation
     #
     class ExtensionsV3 < Struct.new(
-      :application_policies,
-      :key_usage)
+      :key_usage,
+      :application_policies)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Certificate extensions for v4 template schema
     #
-    # @!attribute [rw] application_policies
-    #   Application policies specify what the certificate is used for and
-    #   its purpose.
-    #   @return [Types::ApplicationPolicies]
-    #
     # @!attribute [rw] key_usage
     #   The key usage extension defines the purpose (e.g., encipherment,
     #   signature) of the key contained in the certificate.
     #   @return [Types::KeyUsage]
     #
+    # @!attribute [rw] application_policies
+    #   Application policies specify what the certificate is used for and
+    #   its purpose.
+    #   @return [Types::ApplicationPolicies]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ExtensionsV4 AWS API Documentation
     #
     class ExtensionsV4 < Struct.new(
-      :application_policies,
-      :key_usage)
+      :key_usage,
+      :application_policies)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1121,15 +1121,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #   @return [String]
-    #
     # @!attribute [rw] directory_registration_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateDirectoryRegistration][1].
@@ -1139,11 +1130,20 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #   @return [String]
     #
+    # @!attribute [rw] connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetServicePrincipalNameRequest AWS API Documentation
     #
     class GetServicePrincipalNameRequest < Struct.new(
-      :connector_arn,
-      :directory_registration_arn)
+      :directory_registration_arn,
+      :connector_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1161,11 +1161,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #   @return [String]
-    #
     # @!attribute [rw] template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -1175,11 +1170,16 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #   @return [String]
     #
+    # @!attribute [rw] group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetTemplateGroupAccessControlEntryRequest AWS API Documentation
     #
     class GetTemplateGroupAccessControlEntryRequest < Struct.new(
-      :group_security_identifier,
-      :template_arn)
+      :template_arn,
+      :group_security_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1265,25 +1265,9 @@ module Aws::PcaConnectorAd
     # The key usage flags represent the purpose (e.g., encipherment,
     # signature) of the key contained in the certificate.
     #
-    # @!attribute [rw] data_encipherment
-    #   DataEncipherment is asserted when the subject public key is used for
-    #   directly enciphering raw user data without the use of an
-    #   intermediate symmetric cipher.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] digital_signature
     #   The digitalSignature is asserted when the subject public key is used
     #   for verifying digital signatures.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] key_agreement
-    #   KeyAgreement is asserted when the subject public key is used for key
-    #   agreement.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] key_encipherment
-    #   KeyEncipherment is asserted when the subject public key is used for
-    #   enciphering private or secret keys, i.e., for key transport.
     #   @return [Boolean]
     #
     # @!attribute [rw] non_repudiation
@@ -1291,14 +1275,30 @@ module Aws::PcaConnectorAd
     #   verify digital signatures.
     #   @return [Boolean]
     #
+    # @!attribute [rw] key_encipherment
+    #   KeyEncipherment is asserted when the subject public key is used for
+    #   enciphering private or secret keys, i.e., for key transport.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] data_encipherment
+    #   DataEncipherment is asserted when the subject public key is used for
+    #   directly enciphering raw user data without the use of an
+    #   intermediate symmetric cipher.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] key_agreement
+    #   KeyAgreement is asserted when the subject public key is used for key
+    #   agreement.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/KeyUsageFlags AWS API Documentation
     #
     class KeyUsageFlags < Struct.new(
-      :data_encipherment,
       :digital_signature,
-      :key_agreement,
+      :non_repudiation,
       :key_encipherment,
-      :non_repudiation)
+      :data_encipherment,
+      :key_agreement)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1311,28 +1311,28 @@ module Aws::PcaConnectorAd
     #
     # @note KeyUsageProperty is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of KeyUsageProperty corresponding to the set member.
     #
-    # @!attribute [rw] property_flags
-    #   You can specify key usage for encryption, key agreement, and
-    #   signature. You can use property flags or property type but not both.
-    #   @return [Types::KeyUsagePropertyFlags]
-    #
     # @!attribute [rw] property_type
     #   You can specify all key usages using property type ALL. You can use
     #   property type or property flags but not both.
     #   @return [String]
     #
+    # @!attribute [rw] property_flags
+    #   You can specify key usage for encryption, key agreement, and
+    #   signature. You can use property flags or property type but not both.
+    #   @return [Types::KeyUsagePropertyFlags]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/KeyUsageProperty AWS API Documentation
     #
     class KeyUsageProperty < Struct.new(
-      :property_flags,
       :property_type,
+      :property_flags,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
       include Aws::Structure::Union
 
-      class PropertyFlags < KeyUsageProperty; end
       class PropertyType < KeyUsageProperty; end
+      class PropertyFlags < KeyUsageProperty; end
       class Unknown < KeyUsageProperty; end
     end
 
@@ -1449,15 +1449,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] directory_registration_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateDirectoryRegistration][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
-    #   @return [String]
-    #
     # @!attribute [rw] max_results
     #   Use this parameter when paginating results to specify the maximum
     #   number of items to return in the response on each page. If
@@ -1473,16 +1464,30 @@ module Aws::PcaConnectorAd
     #   received.
     #   @return [String]
     #
+    # @!attribute [rw] directory_registration_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateDirectoryRegistration][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListServicePrincipalNamesRequest AWS API Documentation
     #
     class ListServicePrincipalNamesRequest < Struct.new(
-      :directory_registration_arn,
       :max_results,
-      :next_token)
+      :next_token,
+      :directory_registration_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] service_principal_names
+    #   The service principal name, if any, that the connector uses to
+    #   authenticate with Active Directory.
+    #   @return [Array<Types::ServicePrincipalNameSummary>]
+    #
     # @!attribute [rw] next_token
     #   Use this parameter when paginating results in a subsequent request
     #   after you receive a response with truncated results. Set it to the
@@ -1490,16 +1495,11 @@ module Aws::PcaConnectorAd
     #   received.
     #   @return [String]
     #
-    # @!attribute [rw] service_principal_names
-    #   The service principal name, if any, that the connector uses to
-    #   authenticate with Active Directory.
-    #   @return [Array<Types::ServicePrincipalNameSummary>]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListServicePrincipalNamesResponse AWS API Documentation
     #
     class ListServicePrincipalNamesResponse < Struct.new(
-      :next_token,
-      :service_principal_names)
+      :service_principal_names,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1584,15 +1584,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #   @return [String]
-    #
     # @!attribute [rw] max_results
     #   Use this parameter when paginating results to specify the maximum
     #   number of items to return in the response on each page. If
@@ -1608,16 +1599,29 @@ module Aws::PcaConnectorAd
     #   received.
     #   @return [String]
     #
+    # @!attribute [rw] connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListTemplatesRequest AWS API Documentation
     #
     class ListTemplatesRequest < Struct.new(
-      :connector_arn,
       :max_results,
-      :next_token)
+      :next_token,
+      :connector_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] templates
+    #   Custom configuration templates used when issuing a certificate.
+    #   @return [Array<Types::TemplateSummary>]
+    #
     # @!attribute [rw] next_token
     #   Use this parameter when paginating results in a subsequent request
     #   after you receive a response with truncated results. Set it to the
@@ -1625,49 +1629,50 @@ module Aws::PcaConnectorAd
     #   received.
     #   @return [String]
     #
-    # @!attribute [rw] templates
-    #   Custom configuration templates used when issuing a certificate.
-    #   @return [Array<Types::TemplateSummary>]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListTemplatesResponse AWS API Documentation
     #
     class ListTemplatesResponse < Struct.new(
-      :next_token,
-      :templates)
+      :templates,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Defines the attributes of the private key.
     #
-    # @!attribute [rw] crypto_providers
-    #   Defines the cryptographic providers used to generate the private
-    #   key.
-    #   @return [Array<String>]
+    # @!attribute [rw] minimal_key_length
+    #   Set the minimum key length of the private key.
+    #   @return [Integer]
     #
     # @!attribute [rw] key_spec
     #   Defines the purpose of the private key. Set it to "KEY\_EXCHANGE"
     #   or "SIGNATURE" value.
     #   @return [String]
     #
-    # @!attribute [rw] minimal_key_length
-    #   Set the minimum key length of the private key.
-    #   @return [Integer]
+    # @!attribute [rw] crypto_providers
+    #   Defines the cryptographic providers used to generate the private
+    #   key.
+    #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyAttributesV2 AWS API Documentation
     #
     class PrivateKeyAttributesV2 < Struct.new(
-      :crypto_providers,
+      :minimal_key_length,
       :key_spec,
-      :minimal_key_length)
+      :crypto_providers)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Defines the attributes of the private key.
     #
-    # @!attribute [rw] algorithm
-    #   Defines the algorithm used to generate the private key.
+    # @!attribute [rw] minimal_key_length
+    #   Set the minimum key length of the private key.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] key_spec
+    #   Defines the purpose of the private key. Set it to "KEY\_EXCHANGE"
+    #   or "SIGNATURE" value.
     #   @return [String]
     #
     # @!attribute [rw] crypto_providers
@@ -1675,37 +1680,37 @@ module Aws::PcaConnectorAd
     #   key.
     #   @return [Array<String>]
     #
-    # @!attribute [rw] key_spec
-    #   Defines the purpose of the private key. Set it to "KEY\_EXCHANGE"
-    #   or "SIGNATURE" value.
-    #   @return [String]
-    #
     # @!attribute [rw] key_usage_property
     #   The key usage property defines the purpose of the private key
     #   contained in the certificate. You can specify specific purposes
     #   using property flags or all by using property type ALL.
     #   @return [Types::KeyUsageProperty]
     #
-    # @!attribute [rw] minimal_key_length
-    #   Set the minimum key length of the private key.
-    #   @return [Integer]
+    # @!attribute [rw] algorithm
+    #   Defines the algorithm used to generate the private key.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyAttributesV3 AWS API Documentation
     #
     class PrivateKeyAttributesV3 < Struct.new(
-      :algorithm,
-      :crypto_providers,
+      :minimal_key_length,
       :key_spec,
+      :crypto_providers,
       :key_usage_property,
-      :minimal_key_length)
+      :algorithm)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Defines the attributes of the private key.
     #
-    # @!attribute [rw] algorithm
-    #   Defines the algorithm used to generate the private key.
+    # @!attribute [rw] minimal_key_length
+    #   Set the minimum key length of the private key.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] key_spec
+    #   Defines the purpose of the private key. Set it to "KEY\_EXCHANGE"
+    #   or "SIGNATURE" value.
     #   @return [String]
     #
     # @!attribute [rw] crypto_providers
@@ -1713,29 +1718,24 @@ module Aws::PcaConnectorAd
     #   key.
     #   @return [Array<String>]
     #
-    # @!attribute [rw] key_spec
-    #   Defines the purpose of the private key. Set it to "KEY\_EXCHANGE"
-    #   or "SIGNATURE" value.
-    #   @return [String]
-    #
     # @!attribute [rw] key_usage_property
     #   The key usage property defines the purpose of the private key
     #   contained in the certificate. You can specify specific purposes
     #   using property flags or all by using property type ALL.
     #   @return [Types::KeyUsageProperty]
     #
-    # @!attribute [rw] minimal_key_length
-    #   Set the minimum key length of the private key.
-    #   @return [Integer]
+    # @!attribute [rw] algorithm
+    #   Defines the algorithm used to generate the private key.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyAttributesV4 AWS API Documentation
     #
     class PrivateKeyAttributesV4 < Struct.new(
-      :algorithm,
-      :crypto_providers,
+      :minimal_key_length,
       :key_spec,
+      :crypto_providers,
       :key_usage_property,
-      :minimal_key_length)
+      :algorithm)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1743,10 +1743,6 @@ module Aws::PcaConnectorAd
     # Private key flags for v2 templates specify the client compatibility,
     # if the private key can be exported, and if user input is required when
     # using a private key.
-    #
-    # @!attribute [rw] client_version
-    #   Defines the minimum client compatibility.
-    #   @return [String]
     #
     # @!attribute [rw] exportable_key
     #   Allows the private key to be exported.
@@ -1756,12 +1752,16 @@ module Aws::PcaConnectorAd
     #   Require user input when using the private key for enrollment.
     #   @return [Boolean]
     #
+    # @!attribute [rw] client_version
+    #   Defines the minimum client compatibility.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyFlagsV2 AWS API Documentation
     #
     class PrivateKeyFlagsV2 < Struct.new(
-      :client_version,
       :exportable_key,
-      :strong_key_protection_required)
+      :strong_key_protection_required,
+      :client_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1771,12 +1771,12 @@ module Aws::PcaConnectorAd
     # using a private key, and if an alternate signature algorithm should be
     # used.
     #
-    # @!attribute [rw] client_version
-    #   Defines the minimum client compatibility.
-    #   @return [String]
-    #
     # @!attribute [rw] exportable_key
     #   Allows the private key to be exported.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] strong_key_protection_required
+    #   Requirer user input when using the private key for enrollment.
     #   @return [Boolean]
     #
     # @!attribute [rw] require_alternate_signature_algorithm
@@ -1785,17 +1785,17 @@ module Aws::PcaConnectorAd
     #   this signature format.
     #   @return [Boolean]
     #
-    # @!attribute [rw] strong_key_protection_required
-    #   Requirer user input when using the private key for enrollment.
-    #   @return [Boolean]
+    # @!attribute [rw] client_version
+    #   Defines the minimum client compatibility.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyFlagsV3 AWS API Documentation
     #
     class PrivateKeyFlagsV3 < Struct.new(
-      :client_version,
       :exportable_key,
+      :strong_key_protection_required,
       :require_alternate_signature_algorithm,
-      :strong_key_protection_required)
+      :client_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1805,12 +1805,12 @@ module Aws::PcaConnectorAd
     # using a private key, if an alternate signature algorithm should be
     # used, and if certificates are renewed using the same private key.
     #
-    # @!attribute [rw] client_version
-    #   Defines the minimum client compatibility.
-    #   @return [String]
-    #
     # @!attribute [rw] exportable_key
     #   Allows the private key to be exported.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] strong_key_protection_required
+    #   Require user input when using the private key for enrollment.
     #   @return [Boolean]
     #
     # @!attribute [rw] require_alternate_signature_algorithm
@@ -1823,25 +1823,25 @@ module Aws::PcaConnectorAd
     #   Renew certificate using the same private key.
     #   @return [Boolean]
     #
-    # @!attribute [rw] strong_key_protection_required
-    #   Require user input when using the private key for enrollment.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] use_legacy_provider
     #   Specifies the cryptographic service provider category used to
     #   generate private keys. Set to TRUE to use Legacy Cryptographic
     #   Service Providers and FALSE to use Key Storage Providers.
     #   @return [Boolean]
     #
+    # @!attribute [rw] client_version
+    #   Defines the minimum client compatibility.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/PrivateKeyFlagsV4 AWS API Documentation
     #
     class PrivateKeyFlagsV4 < Struct.new(
-      :client_version,
       :exportable_key,
+      :strong_key_protection_required,
       :require_alternate_signature_algorithm,
       :require_same_key_renewal,
-      :strong_key_protection_required,
-      :use_legacy_provider)
+      :use_legacy_provider,
+      :client_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1875,19 +1875,6 @@ module Aws::PcaConnectorAd
     # The service principal name that the connector uses to authenticate
     # with Active Directory.
     #
-    # @!attribute [rw] connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector.html][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #   @return [String]
-    #
-    # @!attribute [rw] created_at
-    #   The date and time that the service principal name was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] directory_registration_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateDirectoryRegistration][1].
@@ -1895,6 +1882,15 @@ module Aws::PcaConnectorAd
     #
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #   @return [String]
+    #
+    # @!attribute [rw] connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector.html][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
     # @!attribute [rw] status
@@ -1906,6 +1902,10 @@ module Aws::PcaConnectorAd
     #   the status is failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the service principal name was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   The date and time that the service principal name was updated.
     #   @return [Time]
@@ -1913,11 +1913,11 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ServicePrincipalName AWS API Documentation
     #
     class ServicePrincipalName < Struct.new(
-      :connector_arn,
-      :created_at,
       :directory_registration_arn,
+      :connector_arn,
       :status,
       :status_reason,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -1925,6 +1925,15 @@ module Aws::PcaConnectorAd
 
     # The service principal name that the connector uses to authenticate
     # with Active Directory.
+    #
+    # @!attribute [rw] directory_registration_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateDirectoryRegistration][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #   @return [String]
     #
     # @!attribute [rw] connector_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
@@ -1935,19 +1944,6 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the service principal name was created.
-    #   @return [Time]
-    #
-    # @!attribute [rw] directory_registration_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateDirectoryRegistration][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
-    #   @return [String]
-    #
     # @!attribute [rw] status
     #   The status of a service principal name.
     #   @return [String]
@@ -1957,6 +1953,10 @@ module Aws::PcaConnectorAd
     #   the status is failed.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The date and time that the service principal name was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] updated_at
     #   Time when the service principal name was updated.
     #   @return [Time]
@@ -1964,11 +1964,11 @@ module Aws::PcaConnectorAd
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ServicePrincipalNameSummary AWS API Documentation
     #
     class ServicePrincipalNameSummary < Struct.new(
-      :connector_arn,
-      :created_at,
       :directory_registration_arn,
+      :connector_arn,
       :status,
       :status_reason,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -1977,10 +1977,6 @@ module Aws::PcaConnectorAd
     # Request would cause a service quota to be exceeded.
     #
     # @!attribute [rw] message
-    #   @return [String]
-    #
-    # @!attribute [rw] quota_code
-    #   The code associated with the service quota.
     #   @return [String]
     #
     # @!attribute [rw] resource_id
@@ -1997,14 +1993,18 @@ module Aws::PcaConnectorAd
     #   Identifies the originating service.
     #   @return [String]
     #
+    # @!attribute [rw] quota_code
+    #   The code associated with the service quota.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ServiceQuotaExceededException AWS API Documentation
     #
     class ServiceQuotaExceededException < Struct.new(
       :message,
-      :quota_code,
       :resource_id,
       :resource_type,
-      :service_code)
+      :service_code,
+      :quota_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2019,12 +2019,30 @@ module Aws::PcaConnectorAd
     # principal name (UPN). You can leave the SAN blank. If you leave the
     # SAN blank, then you must set a subject name.
     #
-    # @!attribute [rw] require_common_name
-    #   Include the common name in the subject name.
+    # @!attribute [rw] san_require_domain_dns
+    #   Include the domain DNS in the subject alternate name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] require_directory_path
-    #   Include the directory path in the subject name.
+    # @!attribute [rw] san_require_spn
+    #   Include the service principal name (SPN) in the subject alternate
+    #   name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_directory_guid
+    #   Include the globally unique identifier (GUID) in the subject
+    #   alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_upn
+    #   Include the user principal name (UPN) in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_email
+    #   Include the subject's email in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_dns
+    #   Include the DNS in the subject alternate name.
     #   @return [Boolean]
     #
     # @!attribute [rw] require_dns_as_cn
@@ -2035,45 +2053,27 @@ module Aws::PcaConnectorAd
     #   Include the subject's email in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_directory_guid
-    #   Include the globally unique identifier (GUID) in the subject
-    #   alternate name.
+    # @!attribute [rw] require_common_name
+    #   Include the common name in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_dns
-    #   Include the DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_domain_dns
-    #   Include the domain DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_email
-    #   Include the subject's email in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_spn
-    #   Include the service principal name (SPN) in the subject alternate
-    #   name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_upn
-    #   Include the user principal name (UPN) in the subject alternate name.
+    # @!attribute [rw] require_directory_path
+    #   Include the directory path in the subject name.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/SubjectNameFlagsV2 AWS API Documentation
     #
     class SubjectNameFlagsV2 < Struct.new(
-      :require_common_name,
-      :require_directory_path,
+      :san_require_domain_dns,
+      :san_require_spn,
+      :san_require_directory_guid,
+      :san_require_upn,
+      :san_require_email,
+      :san_require_dns,
       :require_dns_as_cn,
       :require_email,
-      :san_require_directory_guid,
-      :san_require_dns,
-      :san_require_domain_dns,
-      :san_require_email,
-      :san_require_spn,
-      :san_require_upn)
+      :require_common_name,
+      :require_directory_path)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2088,12 +2088,30 @@ module Aws::PcaConnectorAd
     # principal name (UPN). You can leave the SAN blank. If you leave the
     # SAN blank, then you must set a subject name.
     #
-    # @!attribute [rw] require_common_name
-    #   Include the common name in the subject name.
+    # @!attribute [rw] san_require_domain_dns
+    #   Include the domain DNS in the subject alternate name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] require_directory_path
-    #   Include the directory path in the subject name.
+    # @!attribute [rw] san_require_spn
+    #   Include the service principal name (SPN) in the subject alternate
+    #   name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_directory_guid
+    #   Include the globally unique identifier (GUID) in the subject
+    #   alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_upn
+    #   Include the user principal name (UPN) in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_email
+    #   Include the subject's email in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_dns
+    #   Include the DNS in the subject alternate name.
     #   @return [Boolean]
     #
     # @!attribute [rw] require_dns_as_cn
@@ -2104,45 +2122,27 @@ module Aws::PcaConnectorAd
     #   Include the subject's email in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_directory_guid
-    #   Include the globally unique identifier (GUID) in the subject
-    #   alternate name.
+    # @!attribute [rw] require_common_name
+    #   Include the common name in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_dns
-    #   Include the DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_domain_dns
-    #   Include the domain DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_email
-    #   Include the subject's email in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_spn
-    #   Include the service principal name (SPN) in the subject alternate
-    #   name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_upn
-    #   Include the user principal name (UPN) in the subject alternate name.
+    # @!attribute [rw] require_directory_path
+    #   Include the directory path in the subject name.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/SubjectNameFlagsV3 AWS API Documentation
     #
     class SubjectNameFlagsV3 < Struct.new(
-      :require_common_name,
-      :require_directory_path,
+      :san_require_domain_dns,
+      :san_require_spn,
+      :san_require_directory_guid,
+      :san_require_upn,
+      :san_require_email,
+      :san_require_dns,
       :require_dns_as_cn,
       :require_email,
-      :san_require_directory_guid,
-      :san_require_dns,
-      :san_require_domain_dns,
-      :san_require_email,
-      :san_require_spn,
-      :san_require_upn)
+      :require_common_name,
+      :require_directory_path)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2157,12 +2157,30 @@ module Aws::PcaConnectorAd
     # principal name (UPN). You can leave the SAN blank. If you leave the
     # SAN blank, then you must set a subject name.
     #
-    # @!attribute [rw] require_common_name
-    #   Include the common name in the subject name.
+    # @!attribute [rw] san_require_domain_dns
+    #   Include the domain DNS in the subject alternate name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] require_directory_path
-    #   Include the directory path in the subject name.
+    # @!attribute [rw] san_require_spn
+    #   Include the service principal name (SPN) in the subject alternate
+    #   name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_directory_guid
+    #   Include the globally unique identifier (GUID) in the subject
+    #   alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_upn
+    #   Include the user principal name (UPN) in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_email
+    #   Include the subject's email in the subject alternate name.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] san_require_dns
+    #   Include the DNS in the subject alternate name.
     #   @return [Boolean]
     #
     # @!attribute [rw] require_dns_as_cn
@@ -2173,45 +2191,27 @@ module Aws::PcaConnectorAd
     #   Include the subject's email in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_directory_guid
-    #   Include the globally unique identifier (GUID) in the subject
-    #   alternate name.
+    # @!attribute [rw] require_common_name
+    #   Include the common name in the subject name.
     #   @return [Boolean]
     #
-    # @!attribute [rw] san_require_dns
-    #   Include the DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_domain_dns
-    #   Include the domain DNS in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_email
-    #   Include the subject's email in the subject alternate name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_spn
-    #   Include the service principal name (SPN) in the subject alternate
-    #   name.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] san_require_upn
-    #   Include the user principal name (UPN) in the subject alternate name.
+    # @!attribute [rw] require_directory_path
+    #   Include the directory path in the subject name.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/SubjectNameFlagsV4 AWS API Documentation
     #
     class SubjectNameFlagsV4 < Struct.new(
-      :require_common_name,
-      :require_directory_path,
+      :san_require_domain_dns,
+      :san_require_spn,
+      :san_require_directory_guid,
+      :san_require_upn,
+      :san_require_email,
+      :san_require_dns,
       :require_dns_as_cn,
       :require_email,
-      :san_require_directory_guid,
-      :san_require_dns,
-      :san_require_domain_dns,
-      :san_require_email,
-      :san_require_spn,
-      :san_require_upn)
+      :require_common_name,
+      :require_directory_path)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2257,10 +2257,6 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the template was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
@@ -2282,16 +2278,20 @@ module Aws::PcaConnectorAd
     #   template schema version.
     #   @return [Integer]
     #
+    # @!attribute [rw] status
+    #   Status of the template. Status can be creating, active, deleting, or
+    #   failed.
+    #   @return [String]
+    #
     # @!attribute [rw] revision
     #   The version of the template. Template updates will increment the
     #   minor revision. Re-enrolling all certificate holders will increment
     #   the major revision.
     #   @return [Types::TemplateRevision]
     #
-    # @!attribute [rw] status
-    #   Status of the template. Status can be creating, active, deleting, or
-    #   failed.
-    #   @return [String]
+    # @!attribute [rw] created_at
+    #   The date and time that the template was created.
+    #   @return [Time]
     #
     # @!attribute [rw] updated_at
     #   The date and time that the template was updated.
@@ -2302,13 +2302,13 @@ module Aws::PcaConnectorAd
     class Template < Struct.new(
       :arn,
       :connector_arn,
-      :created_at,
       :definition,
       :name,
       :object_identifier,
       :policy_schema,
-      :revision,
       :status,
+      :revision,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -2406,10 +2406,6 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #   @return [String]
     #
-    # @!attribute [rw] created_at
-    #   The date and time that the template was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
@@ -2431,16 +2427,20 @@ module Aws::PcaConnectorAd
     #   template schema version.
     #   @return [Integer]
     #
+    # @!attribute [rw] status
+    #   Status of the template. Status can be creating, active, deleting, or
+    #   failed.
+    #   @return [String]
+    #
     # @!attribute [rw] revision
     #   The revision version of the template. Template updates will
     #   increment the minor revision. Re-enrolling all certificate holders
     #   will increment the major revision.
     #   @return [Types::TemplateRevision]
     #
-    # @!attribute [rw] status
-    #   Status of the template. Status can be creating, active, deleting, or
-    #   failed.
-    #   @return [String]
+    # @!attribute [rw] created_at
+    #   The date and time that the template was created.
+    #   @return [Time]
     #
     # @!attribute [rw] updated_at
     #   The date and time that the template was updated.
@@ -2451,13 +2451,13 @@ module Aws::PcaConnectorAd
     class TemplateSummary < Struct.new(
       :arn,
       :connector_arn,
-      :created_at,
       :definition,
       :name,
       :object_identifier,
       :policy_schema,
-      :revision,
       :status,
+      :revision,
+      :created_at,
       :updated_at)
       SENSITIVE = []
       include Aws::Structure
@@ -2470,21 +2470,10 @@ module Aws::PcaConnectorAd
     #   certificate.
     #   @return [Types::CertificateValidity]
     #
-    # @!attribute [rw] enrollment_flags
-    #   Enrollment flags describe the enrollment settings for certificates
-    #   such as using the existing private key and deleting expired or
-    #   revoked certificates.
-    #   @return [Types::EnrollmentFlagsV2]
-    #
-    # @!attribute [rw] extensions
-    #   Extensions describe the key usage extensions and application
-    #   policies for a template.
-    #   @return [Types::ExtensionsV2]
-    #
-    # @!attribute [rw] general_flags
-    #   General flags describe whether the template is used for computers or
-    #   users and if the template can be used with autoenrollment.
-    #   @return [Types::GeneralFlagsV2]
+    # @!attribute [rw] superseded_templates
+    #   List of templates in Active Directory that are superseded by this
+    #   template.
+    #   @return [Array<String>]
     #
     # @!attribute [rw] private_key_attributes
     #   Private key attributes allow you to specify the minimal key length,
@@ -2499,27 +2488,38 @@ module Aws::PcaConnectorAd
     #   when using a private key.
     #   @return [Types::PrivateKeyFlagsV2]
     #
+    # @!attribute [rw] enrollment_flags
+    #   Enrollment flags describe the enrollment settings for certificates
+    #   such as using the existing private key and deleting expired or
+    #   revoked certificates.
+    #   @return [Types::EnrollmentFlagsV2]
+    #
     # @!attribute [rw] subject_name_flags
     #   Subject name flags describe the subject name and subject alternate
     #   name that is included in a certificate.
     #   @return [Types::SubjectNameFlagsV2]
     #
-    # @!attribute [rw] superseded_templates
-    #   List of templates in Active Directory that are superseded by this
-    #   template.
-    #   @return [Array<String>]
+    # @!attribute [rw] general_flags
+    #   General flags describe whether the template is used for computers or
+    #   users and if the template can be used with autoenrollment.
+    #   @return [Types::GeneralFlagsV2]
+    #
+    # @!attribute [rw] extensions
+    #   Extensions describe the key usage extensions and application
+    #   policies for a template.
+    #   @return [Types::ExtensionsV2]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/TemplateV2 AWS API Documentation
     #
     class TemplateV2 < Struct.new(
       :certificate_validity,
-      :enrollment_flags,
-      :extensions,
-      :general_flags,
+      :superseded_templates,
       :private_key_attributes,
       :private_key_flags,
+      :enrollment_flags,
       :subject_name_flags,
-      :superseded_templates)
+      :general_flags,
+      :extensions)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2531,25 +2531,10 @@ module Aws::PcaConnectorAd
     #   certificate.
     #   @return [Types::CertificateValidity]
     #
-    # @!attribute [rw] enrollment_flags
-    #   Enrollment flags describe the enrollment settings for certificates
-    #   such as using the existing private key and deleting expired or
-    #   revoked certificates.
-    #   @return [Types::EnrollmentFlagsV3]
-    #
-    # @!attribute [rw] extensions
-    #   Extensions describe the key usage extensions and application
-    #   policies for a template.
-    #   @return [Types::ExtensionsV3]
-    #
-    # @!attribute [rw] general_flags
-    #   General flags describe whether the template is used for computers or
-    #   users and if the template can be used with autoenrollment.
-    #   @return [Types::GeneralFlagsV3]
-    #
-    # @!attribute [rw] hash_algorithm
-    #   Specifies the hash algorithm used to hash the private key.
-    #   @return [String]
+    # @!attribute [rw] superseded_templates
+    #   List of templates in Active Directory that are superseded by this
+    #   template.
+    #   @return [Array<String>]
     #
     # @!attribute [rw] private_key_attributes
     #   Private key attributes allow you to specify the algorithm, minimal
@@ -2565,28 +2550,43 @@ module Aws::PcaConnectorAd
     #   be used.
     #   @return [Types::PrivateKeyFlagsV3]
     #
+    # @!attribute [rw] enrollment_flags
+    #   Enrollment flags describe the enrollment settings for certificates
+    #   such as using the existing private key and deleting expired or
+    #   revoked certificates.
+    #   @return [Types::EnrollmentFlagsV3]
+    #
     # @!attribute [rw] subject_name_flags
     #   Subject name flags describe the subject name and subject alternate
     #   name that is included in a certificate.
     #   @return [Types::SubjectNameFlagsV3]
     #
-    # @!attribute [rw] superseded_templates
-    #   List of templates in Active Directory that are superseded by this
-    #   template.
-    #   @return [Array<String>]
+    # @!attribute [rw] general_flags
+    #   General flags describe whether the template is used for computers or
+    #   users and if the template can be used with autoenrollment.
+    #   @return [Types::GeneralFlagsV3]
+    #
+    # @!attribute [rw] hash_algorithm
+    #   Specifies the hash algorithm used to hash the private key.
+    #   @return [String]
+    #
+    # @!attribute [rw] extensions
+    #   Extensions describe the key usage extensions and application
+    #   policies for a template.
+    #   @return [Types::ExtensionsV3]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/TemplateV3 AWS API Documentation
     #
     class TemplateV3 < Struct.new(
       :certificate_validity,
-      :enrollment_flags,
-      :extensions,
-      :general_flags,
-      :hash_algorithm,
+      :superseded_templates,
       :private_key_attributes,
       :private_key_flags,
+      :enrollment_flags,
       :subject_name_flags,
-      :superseded_templates)
+      :general_flags,
+      :hash_algorithm,
+      :extensions)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2599,26 +2599,10 @@ module Aws::PcaConnectorAd
     #   certificate.
     #   @return [Types::CertificateValidity]
     #
-    # @!attribute [rw] enrollment_flags
-    #   Enrollment flags describe the enrollment settings for certificates
-    #   using the existing private key and deleting expired or revoked
-    #   certificates.
-    #   @return [Types::EnrollmentFlagsV4]
-    #
-    # @!attribute [rw] extensions
-    #   Extensions describe the key usage extensions and application
-    #   policies for a template.
-    #   @return [Types::ExtensionsV4]
-    #
-    # @!attribute [rw] general_flags
-    #   General flags describe whether the template is used for computers or
-    #   users and if the template can be used with autoenrollment.
-    #   @return [Types::GeneralFlagsV4]
-    #
-    # @!attribute [rw] hash_algorithm
-    #   Specifies the hash algorithm used to hash the private key. Hash
-    #   algorithm can only be specified when using Key Storage Providers.
-    #   @return [String]
+    # @!attribute [rw] superseded_templates
+    #   List of templates in Active Directory that are superseded by this
+    #   template.
+    #   @return [Array<String>]
     #
     # @!attribute [rw] private_key_attributes
     #   Private key attributes allow you to specify the minimal key length,
@@ -2636,28 +2620,44 @@ module Aws::PcaConnectorAd
     #   used, and if certificates are renewed using the same private key.
     #   @return [Types::PrivateKeyFlagsV4]
     #
+    # @!attribute [rw] enrollment_flags
+    #   Enrollment flags describe the enrollment settings for certificates
+    #   using the existing private key and deleting expired or revoked
+    #   certificates.
+    #   @return [Types::EnrollmentFlagsV4]
+    #
     # @!attribute [rw] subject_name_flags
     #   Subject name flags describe the subject name and subject alternate
     #   name that is included in a certificate.
     #   @return [Types::SubjectNameFlagsV4]
     #
-    # @!attribute [rw] superseded_templates
-    #   List of templates in Active Directory that are superseded by this
-    #   template.
-    #   @return [Array<String>]
+    # @!attribute [rw] general_flags
+    #   General flags describe whether the template is used for computers or
+    #   users and if the template can be used with autoenrollment.
+    #   @return [Types::GeneralFlagsV4]
+    #
+    # @!attribute [rw] hash_algorithm
+    #   Specifies the hash algorithm used to hash the private key. Hash
+    #   algorithm can only be specified when using Key Storage Providers.
+    #   @return [String]
+    #
+    # @!attribute [rw] extensions
+    #   Extensions describe the key usage extensions and application
+    #   policies for a template.
+    #   @return [Types::ExtensionsV4]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/TemplateV4 AWS API Documentation
     #
     class TemplateV4 < Struct.new(
       :certificate_validity,
-      :enrollment_flags,
-      :extensions,
-      :general_flags,
-      :hash_algorithm,
+      :superseded_templates,
       :private_key_attributes,
       :private_key_flags,
+      :enrollment_flags,
       :subject_name_flags,
-      :superseded_templates)
+      :general_flags,
+      :hash_algorithm,
+      :extensions)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2667,20 +2667,20 @@ module Aws::PcaConnectorAd
     # @!attribute [rw] message
     #   @return [String]
     #
-    # @!attribute [rw] quota_code
-    #   The code associated with the quota.
-    #   @return [String]
-    #
     # @!attribute [rw] service_code
     #   Identifies the originating service.
+    #   @return [String]
+    #
+    # @!attribute [rw] quota_code
+    #   The code associated with the quota.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ThrottlingException AWS API Documentation
     #
     class ThrottlingException < Struct.new(
       :message,
-      :quota_code,
-      :service_code)
+      :service_code,
+      :quota_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2704,21 +2704,6 @@ module Aws::PcaConnectorAd
       include Aws::Structure
     end
 
-    # @!attribute [rw] access_rights
-    #   Allow or deny permissions for an Active Directory group to enroll or
-    #   autoenroll certificates for a template.
-    #   @return [Types::AccessRights]
-    #
-    # @!attribute [rw] group_display_name
-    #   Name of the Active Directory group. This name does not need to match
-    #   the group name in Active Directory.
-    #   @return [String]
-    #
-    # @!attribute [rw] group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #   @return [String]
-    #
     # @!attribute [rw] template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -2728,17 +2713,41 @@ module Aws::PcaConnectorAd
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #   @return [String]
     #
+    # @!attribute [rw] group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #   @return [String]
+    #
+    # @!attribute [rw] group_display_name
+    #   Name of the Active Directory group. This name does not need to match
+    #   the group name in Active Directory.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_rights
+    #   Allow or deny permissions for an Active Directory group to enroll or
+    #   autoenroll certificates for a template.
+    #   @return [Types::AccessRights]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/UpdateTemplateGroupAccessControlEntryRequest AWS API Documentation
     #
     class UpdateTemplateGroupAccessControlEntryRequest < Struct.new(
-      :access_rights,
-      :group_display_name,
+      :template_arn,
       :group_security_identifier,
-      :template_arn)
+      :group_display_name,
+      :access_rights)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] template_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateTemplate][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
+    #   @return [String]
+    #
     # @!attribute [rw] definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
@@ -2753,21 +2762,12 @@ module Aws::PcaConnectorAd
     #   issued using that template.
     #   @return [Boolean]
     #
-    # @!attribute [rw] template_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateTemplate][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/UpdateTemplateRequest AWS API Documentation
     #
     class UpdateTemplateRequest < Struct.new(
+      :template_arn,
       :definition,
-      :reenroll_all_certificate_holders,
-      :template_arn)
+      :reenroll_all_certificate_holders)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2803,20 +2803,20 @@ module Aws::PcaConnectorAd
     # to 20 days in the future, the certificate will expire 20 days from
     # issuance time regardless of the ValidityNotBefore value.
     #
-    # @!attribute [rw] period
-    #   The numeric value for the validity period.
-    #   @return [Integer]
-    #
     # @!attribute [rw] period_type
     #   The unit of time. You can select hours, days, weeks, months, and
     #   years.
     #   @return [String]
     #
+    # @!attribute [rw] period
+    #   The numeric value for the validity period.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ValidityPeriod AWS API Documentation
     #
     class ValidityPeriod < Struct.new(
-      :period,
-      :period_type)
+      :period_type,
+      :period)
       SENSITIVE = []
       include Aws::Structure
     end

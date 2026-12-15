@@ -29,6 +29,7 @@ module Aws::ACMPCA
   # ## Error Classes
   # * {CertificateMismatchException}
   # * {ConcurrentModificationException}
+  # * {ConflictException}
   # * {InvalidArgsException}
   # * {InvalidArnException}
   # * {InvalidNextTokenException}
@@ -44,6 +45,7 @@ module Aws::ACMPCA
   # * {RequestAlreadyProcessedException}
   # * {RequestFailedException}
   # * {RequestInProgressException}
+  # * {ResourceInUseException}
   # * {ResourceNotFoundException}
   # * {TooManyTagsException}
   #
@@ -80,6 +82,26 @@ module Aws::ACMPCA
       # @return [String]
       def message
         @message || @data[:message]
+      end
+    end
+
+    class ConflictException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ACMPCA::Types::ConflictException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def resource_id
+        @data[:resource_id]
       end
     end
 
@@ -298,6 +320,21 @@ module Aws::ACMPCA
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::ACMPCA::Types::RequestInProgressException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class ResourceInUseException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ACMPCA::Types::ResourceInUseException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

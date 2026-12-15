@@ -4313,6 +4313,10 @@ module Aws::Drs
     #   The version of the DRS agent installed on the source server
     #   @return [String]
     #
+    # @!attribute [rw] multi_az_enabled_type
+    #   Specifies whether Multi-AZ is enabled for the source server.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/SourceServer AWS API Documentation
     #
     class SourceServer < Struct.new(
@@ -4329,7 +4333,8 @@ module Aws::Drs
       :replication_direction,
       :reversed_direction_source_server_arn,
       :source_network_id,
-      :agent_version)
+      :agent_version,
+      :multi_az_enabled_type)
       SENSITIVE = [:tags]
       include Aws::Structure
     end

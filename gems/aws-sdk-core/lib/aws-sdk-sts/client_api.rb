@@ -34,40 +34,68 @@ module Aws::STS
     GetAccessKeyInfoResponse = Shapes::StructureShape.new(name: 'GetAccessKeyInfoResponse')
     GetCallerIdentityRequest = Shapes::StructureShape.new(name: 'GetCallerIdentityRequest')
     GetCallerIdentityResponse = Shapes::StructureShape.new(name: 'GetCallerIdentityResponse')
+    GetCertificateRequest = Shapes::StructureShape.new(name: 'GetCertificateRequest')
+    GetCertificateResponse = Shapes::StructureShape.new(name: 'GetCertificateResponse')
     GetDelegatedAccessTokenRequest = Shapes::StructureShape.new(name: 'GetDelegatedAccessTokenRequest')
     GetDelegatedAccessTokenResponse = Shapes::StructureShape.new(name: 'GetDelegatedAccessTokenResponse')
     GetFederationTokenRequest = Shapes::StructureShape.new(name: 'GetFederationTokenRequest')
     GetFederationTokenResponse = Shapes::StructureShape.new(name: 'GetFederationTokenResponse')
+    GetScopedCredentialsRequest = Shapes::StructureShape.new(name: 'GetScopedCredentialsRequest')
+    GetScopedCredentialsResponse = Shapes::StructureShape.new(name: 'GetScopedCredentialsResponse')
     GetSessionTokenRequest = Shapes::StructureShape.new(name: 'GetSessionTokenRequest')
     GetSessionTokenResponse = Shapes::StructureShape.new(name: 'GetSessionTokenResponse')
+    GetTrustBundlesRequest = Shapes::StructureShape.new(name: 'GetTrustBundlesRequest')
+    GetTrustBundlesResponse = Shapes::StructureShape.new(name: 'GetTrustBundlesResponse')
     GetWebIdentityTokenRequest = Shapes::StructureShape.new(name: 'GetWebIdentityTokenRequest')
     GetWebIdentityTokenResponse = Shapes::StructureShape.new(name: 'GetWebIdentityTokenResponse')
     IDPCommunicationErrorException = Shapes::StructureShape.new(name: 'IDPCommunicationErrorException', error: {"code" => "IDPCommunicationError", "httpStatusCode" => 400, "senderFault" => true})
     IDPRejectedClaimException = Shapes::StructureShape.new(name: 'IDPRejectedClaimException', error: {"code" => "IDPRejectedClaim", "httpStatusCode" => 403, "senderFault" => true})
+    InsufficientSessionLifetimeException = Shapes::StructureShape.new(name: 'InsufficientSessionLifetimeException', error: {"code" => "InsufficientSessionLifetime", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidAttestationDocumentException = Shapes::StructureShape.new(name: 'InvalidAttestationDocumentException', error: {"code" => "InvalidAttestationDocument", "httpStatusCode" => 400, "senderFault" => true})
     InvalidAuthorizationMessageException = Shapes::StructureShape.new(name: 'InvalidAuthorizationMessageException', error: {"code" => "InvalidAuthorizationMessageException", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidContextAssertionException = Shapes::StructureShape.new(name: 'InvalidContextAssertionException', error: {"code" => "InvalidContextAssertion", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidContextAssertionMessage = Shapes::StringShape.new(name: 'InvalidContextAssertionMessage')
     InvalidIdentityTokenException = Shapes::StructureShape.new(name: 'InvalidIdentityTokenException', error: {"code" => "InvalidIdentityToken", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidSubjectCredentialsException = Shapes::StructureShape.new(name: 'InvalidSubjectCredentialsException', error: {"code" => "InvalidSubjectCredentials", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidSubjectCredentialsMessage = Shapes::StringShape.new(name: 'InvalidSubjectCredentialsMessage')
+    InvalidWorkloadIdentityConfigurationException = Shapes::StructureShape.new(name: 'InvalidWorkloadIdentityConfigurationException', error: {"code" => "InvalidWorkloadIdentityConfiguration", "httpStatusCode" => 400, "senderFault" => true})
+    IssueWorkloadIdentityContextRequest = Shapes::StructureShape.new(name: 'IssueWorkloadIdentityContextRequest')
+    IssueWorkloadIdentityContextResponse = Shapes::StructureShape.new(name: 'IssueWorkloadIdentityContextResponse')
     Issuer = Shapes::StringShape.new(name: 'Issuer')
     JWTPayloadSizeExceededException = Shapes::StructureShape.new(name: 'JWTPayloadSizeExceededException', error: {"code" => "JWTPayloadSizeExceededException", "httpStatusCode" => 400, "senderFault" => true})
+    MalformedCertificateSigningRequestException = Shapes::StructureShape.new(name: 'MalformedCertificateSigningRequestException', error: {"code" => "MalformedCertificateSigningRequestException", "httpStatusCode" => 400, "senderFault" => true})
     MalformedPolicyDocumentException = Shapes::StructureShape.new(name: 'MalformedPolicyDocumentException', error: {"code" => "MalformedPolicyDocument", "httpStatusCode" => 400, "senderFault" => true})
     NameQualifier = Shapes::StringShape.new(name: 'NameQualifier')
+    OriginIdentity = Shapes::StructureShape.new(name: 'OriginIdentity')
     OutboundWebIdentityFederationDisabledException = Shapes::StructureShape.new(name: 'OutboundWebIdentityFederationDisabledException', error: {"code" => "OutboundWebIdentityFederationDisabledException", "httpStatusCode" => 403, "senderFault" => true})
     PackedPolicyTooLargeException = Shapes::StructureShape.new(name: 'PackedPolicyTooLargeException', error: {"code" => "PackedPolicyTooLarge", "httpStatusCode" => 400, "senderFault" => true})
     PolicyDescriptorType = Shapes::StructureShape.new(name: 'PolicyDescriptorType')
     ProvidedContext = Shapes::StructureShape.new(name: 'ProvidedContext')
     ProvidedContextsListType = Shapes::ListShape.new(name: 'ProvidedContextsListType')
     RegionDisabledException = Shapes::StructureShape.new(name: 'RegionDisabledException', error: {"code" => "RegionDisabledException", "httpStatusCode" => 403, "senderFault" => true})
+    RegionalSignerUnavailableException = Shapes::StructureShape.new(name: 'RegionalSignerUnavailableException', error: {"code" => "RegionalSignerUnavailableException", "httpStatusCode" => 404, "senderFault" => true})
+    ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException', error: {"code" => "ResourceNotFoundException", "httpStatusCode" => 404, "senderFault" => true})
     RootDurationSecondsType = Shapes::IntegerShape.new(name: 'RootDurationSecondsType')
     SAMLAssertionType = Shapes::StringShape.new(name: 'SAMLAssertionType')
+    ScopedSession = Shapes::StructureShape.new(name: 'ScopedSession')
     SessionDurationEscalationException = Shapes::StructureShape.new(name: 'SessionDurationEscalationException', error: {"code" => "SessionDurationEscalationException", "httpStatusCode" => 403, "senderFault" => true})
+    SignerNotConfiguredException = Shapes::StructureShape.new(name: 'SignerNotConfiguredException', error: {"code" => "SignerNotConfiguredException", "httpStatusCode" => 404, "senderFault" => true})
     Subject = Shapes::StringShape.new(name: 'Subject')
     SubjectType = Shapes::StringShape.new(name: 'SubjectType')
     Tag = Shapes::StructureShape.new(name: 'Tag')
     TargetPrincipalType = Shapes::StringShape.new(name: 'TargetPrincipalType')
+    TransactionContext = Shapes::StructureShape.new(name: 'TransactionContext')
+    TrustBundleEntry = Shapes::StructureShape.new(name: 'TrustBundleEntry')
+    TrustedIdentityPropagationContext = Shapes::StructureShape.new(name: 'TrustedIdentityPropagationContext')
     accessKeyIdType = Shapes::StringShape.new(name: 'accessKeyIdType')
     accessKeySecretType = Shapes::StringShape.new(name: 'accessKeySecretType')
     accountType = Shapes::StringShape.new(name: 'accountType')
     arnType = Shapes::StringShape.new(name: 'arnType')
+    assertionAudienceType = Shapes::StringShape.new(name: 'assertionAudienceType')
     assumedRoleIdType = Shapes::StringShape.new(name: 'assumedRoleIdType')
+    attestationDocumentType = Shapes::StringShape.new(name: 'attestationDocumentType')
+    certificateBodyType = Shapes::StringShape.new(name: 'certificateBodyType')
+    certificateSigningRequestType = Shapes::StringShape.new(name: 'certificateSigningRequestType')
     clientTokenType = Shapes::StringShape.new(name: 'clientTokenType')
     contextAssertionType = Shapes::StringShape.new(name: 'contextAssertionType')
     dateType = Shapes::TimestampShape.new(name: 'dateType')
@@ -80,24 +108,42 @@ module Aws::STS
     federatedIdType = Shapes::StringShape.new(name: 'federatedIdType')
     idpCommunicationErrorMessage = Shapes::StringShape.new(name: 'idpCommunicationErrorMessage')
     idpRejectedClaimMessage = Shapes::StringShape.new(name: 'idpRejectedClaimMessage')
+    insufficientSessionLifetimeMessage = Shapes::StringShape.new(name: 'insufficientSessionLifetimeMessage')
+    invalidAttestationDocumentMessage = Shapes::StringShape.new(name: 'invalidAttestationDocumentMessage')
+    invalidAttestationDocumentReason = Shapes::StringShape.new(name: 'invalidAttestationDocumentReason')
     invalidAuthorizationMessage = Shapes::StringShape.new(name: 'invalidAuthorizationMessage')
     invalidIdentityTokenMessage = Shapes::StringShape.new(name: 'invalidIdentityTokenMessage')
+    invalidWorkloadIdentityConfigurationMessage = Shapes::StringShape.new(name: 'invalidWorkloadIdentityConfigurationMessage')
+    invalidWorkloadIdentityConfigurationReason = Shapes::StringShape.new(name: 'invalidWorkloadIdentityConfigurationReason')
     jwtAlgorithmType = Shapes::StringShape.new(name: 'jwtAlgorithmType')
     jwtPayloadSizeExceededException = Shapes::StringShape.new(name: 'jwtPayloadSizeExceededException')
+    malformedCertificateSigningRequestMessage = Shapes::StringShape.new(name: 'malformedCertificateSigningRequestMessage')
     malformedPolicyDocumentMessage = Shapes::StringShape.new(name: 'malformedPolicyDocumentMessage')
     minimumSessionTokenSizeType = Shapes::IntegerShape.new(name: 'minimumSessionTokenSizeType')
     nonNegativeIntegerType = Shapes::IntegerShape.new(name: 'nonNegativeIntegerType')
+    originIdentityIssuerType = Shapes::StringShape.new(name: 'originIdentityIssuerType')
+    originIdentitySubjectType = Shapes::StringShape.new(name: 'originIdentitySubjectType')
+    originIdentitySubjectTypeType = Shapes::StringShape.new(name: 'originIdentitySubjectTypeType')
     outboundWebIdentityFederationDisabledException = Shapes::StringShape.new(name: 'outboundWebIdentityFederationDisabledException')
     packedPolicyTooLargeMessage = Shapes::StringShape.new(name: 'packedPolicyTooLargeMessage')
     policyDescriptorListType = Shapes::ListShape.new(name: 'policyDescriptorListType')
     regionDisabledMessage = Shapes::StringShape.new(name: 'regionDisabledMessage')
+    regionalSignerUnavailableMessage = Shapes::StringShape.new(name: 'regionalSignerUnavailableMessage')
+    resourceIdType = Shapes::StringShape.new(name: 'resourceIdType')
+    resourceNotFoundMessage = Shapes::StringShape.new(name: 'resourceNotFoundMessage')
+    resourceTypeType = Shapes::StringShape.new(name: 'resourceTypeType')
     roleDurationSecondsType = Shapes::IntegerShape.new(name: 'roleDurationSecondsType')
     roleSessionNameType = Shapes::StringShape.new(name: 'roleSessionNameType')
+    scopedCredentialDurationSecondsType = Shapes::IntegerShape.new(name: 'scopedCredentialDurationSecondsType')
+    scopedPoliciesCountType = Shapes::IntegerShape.new(name: 'scopedPoliciesCountType')
+    scopedSessionDescriptionType = Shapes::StringShape.new(name: 'scopedSessionDescriptionType')
+    scopedSessionIdType = Shapes::StringShape.new(name: 'scopedSessionIdType')
     serialNumberType = Shapes::StringShape.new(name: 'serialNumberType')
     sessionDurationEscalationException = Shapes::StringShape.new(name: 'sessionDurationEscalationException')
     sessionPolicyDocumentType = Shapes::StringShape.new(name: 'sessionPolicyDocumentType')
     sessionTokenSizeType = Shapes::IntegerShape.new(name: 'sessionTokenSizeType')
     sessionTokenUtilizationType = Shapes::IntegerShape.new(name: 'sessionTokenUtilizationType')
+    signerNotConfiguredMessage = Shapes::StringShape.new(name: 'signerNotConfiguredMessage')
     sourceIdentityType = Shapes::StringShape.new(name: 'sourceIdentityType')
     tagKeyListType = Shapes::ListShape.new(name: 'tagKeyListType')
     tagKeyType = Shapes::StringShape.new(name: 'tagKeyType')
@@ -106,6 +152,12 @@ module Aws::STS
     tokenCodeType = Shapes::StringShape.new(name: 'tokenCodeType')
     tokenType = Shapes::StringShape.new(name: 'tokenType')
     tradeInTokenType = Shapes::StringShape.new(name: 'tradeInTokenType')
+    transactionContextIdentityProviderMapType = Shapes::MapShape.new(name: 'transactionContextIdentityProviderMapType')
+    transactionContextKeyType = Shapes::StringShape.new(name: 'transactionContextKeyType')
+    transactionContextValueType = Shapes::StringShape.new(name: 'transactionContextValueType')
+    trustBundleDocumentType = Shapes::StringShape.new(name: 'trustBundleDocumentType')
+    trustBundleListType = Shapes::ListShape.new(name: 'trustBundleListType')
+    trustDomainType = Shapes::StringShape.new(name: 'trustDomainType')
     unrestrictedSessionPolicyDocumentType = Shapes::StringShape.new(name: 'unrestrictedSessionPolicyDocumentType')
     urlType = Shapes::StringShape.new(name: 'urlType')
     userIdType = Shapes::StringShape.new(name: 'userIdType')
@@ -114,7 +166,15 @@ module Aws::STS
     webIdentityTokenAudienceListType = Shapes::ListShape.new(name: 'webIdentityTokenAudienceListType')
     webIdentityTokenAudienceStringType = Shapes::StringShape.new(name: 'webIdentityTokenAudienceStringType')
     webIdentityTokenDurationSecondsType = Shapes::IntegerShape.new(name: 'webIdentityTokenDurationSecondsType')
+    webIdentityTokenScopeType = Shapes::StringShape.new(name: 'webIdentityTokenScopeType')
+    webIdentityTokenSubjectModeType = Shapes::StringShape.new(name: 'webIdentityTokenSubjectModeType')
     webIdentityTokenType = Shapes::StringShape.new(name: 'webIdentityTokenType')
+    webIdentityTokenTypeType = Shapes::StringShape.new(name: 'webIdentityTokenTypeType')
+    workloadIdentityCertificateMaxDurationSecondsType = Shapes::IntegerShape.new(name: 'workloadIdentityCertificateMaxDurationSecondsType')
+    workloadIdentityContextDurationSecondsType = Shapes::IntegerShape.new(name: 'workloadIdentityContextDurationSecondsType')
+    workloadIdentitySessionDurationSecondsType = Shapes::IntegerShape.new(name: 'workloadIdentitySessionDurationSecondsType')
+    workloadIdentitySubjectType = Shapes::StringShape.new(name: 'workloadIdentitySubjectType')
+    workloadIdentityTemplateArnType = Shapes::StringShape.new(name: 'workloadIdentityTemplateArnType')
 
     AssumeRoleRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "RoleArn"))
     AssumeRoleRequest.add_member(:role_session_name, Shapes::ShapeRef.new(shape: roleSessionNameType, required: true, location_name: "RoleSessionName"))
@@ -159,10 +219,11 @@ module Aws::STS
     AssumeRoleWithSAMLResponse.add_member(:source_identity, Shapes::ShapeRef.new(shape: sourceIdentityType, location_name: "SourceIdentity"))
     AssumeRoleWithSAMLResponse.add_member(:session_token_utilization, Shapes::ShapeRef.new(shape: sessionTokenUtilizationType, location_name: "SessionTokenUtilization"))
     AssumeRoleWithSAMLResponse.add_member(:session_token_size, Shapes::ShapeRef.new(shape: sessionTokenSizeType, location_name: "SessionTokenSize"))
+    AssumeRoleWithSAMLResponse.add_member(:trusted_identity_propagation_context, Shapes::ShapeRef.new(shape: TrustedIdentityPropagationContext, location_name: "TrustedIdentityPropagationContext"))
     AssumeRoleWithSAMLResponse.struct_class = Types::AssumeRoleWithSAMLResponse
 
     AssumeRoleWithWebIdentityRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "RoleArn"))
-    AssumeRoleWithWebIdentityRequest.add_member(:role_session_name, Shapes::ShapeRef.new(shape: roleSessionNameType, required: true, location_name: "RoleSessionName"))
+    AssumeRoleWithWebIdentityRequest.add_member(:role_session_name, Shapes::ShapeRef.new(shape: roleSessionNameType, location_name: "RoleSessionName"))
     AssumeRoleWithWebIdentityRequest.add_member(:web_identity_token, Shapes::ShapeRef.new(shape: clientTokenType, required: true, location_name: "WebIdentityToken"))
     AssumeRoleWithWebIdentityRequest.add_member(:provider_id, Shapes::ShapeRef.new(shape: urlType, location_name: "ProviderId"))
     AssumeRoleWithWebIdentityRequest.add_member(:policy_arns, Shapes::ShapeRef.new(shape: policyDescriptorListType, location_name: "PolicyArns"))
@@ -180,6 +241,7 @@ module Aws::STS
     AssumeRoleWithWebIdentityResponse.add_member(:source_identity, Shapes::ShapeRef.new(shape: sourceIdentityType, location_name: "SourceIdentity"))
     AssumeRoleWithWebIdentityResponse.add_member(:session_token_utilization, Shapes::ShapeRef.new(shape: sessionTokenUtilizationType, location_name: "SessionTokenUtilization"))
     AssumeRoleWithWebIdentityResponse.add_member(:session_token_size, Shapes::ShapeRef.new(shape: sessionTokenSizeType, location_name: "SessionTokenSize"))
+    AssumeRoleWithWebIdentityResponse.add_member(:trusted_identity_propagation_context, Shapes::ShapeRef.new(shape: TrustedIdentityPropagationContext, location_name: "TrustedIdentityPropagationContext"))
     AssumeRoleWithWebIdentityResponse.struct_class = Types::AssumeRoleWithWebIdentityResponse
 
     AssumeRootRequest.add_member(:target_principal, Shapes::ShapeRef.new(shape: TargetPrincipalType, required: true, location_name: "TargetPrincipal"))
@@ -233,6 +295,17 @@ module Aws::STS
     GetCallerIdentityResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, location_name: "Arn"))
     GetCallerIdentityResponse.struct_class = Types::GetCallerIdentityResponse
 
+    GetCertificateRequest.add_member(:certificate_signing_request, Shapes::ShapeRef.new(shape: certificateSigningRequestType, required: true, location_name: "CertificateSigningRequest"))
+    GetCertificateRequest.add_member(:max_duration_seconds, Shapes::ShapeRef.new(shape: workloadIdentityCertificateMaxDurationSecondsType, location_name: "MaxDurationSeconds"))
+    GetCertificateRequest.struct_class = Types::GetCertificateRequest
+
+    GetCertificateResponse.add_member(:certificate, Shapes::ShapeRef.new(shape: certificateBodyType, location_name: "Certificate"))
+    GetCertificateResponse.add_member(:certificate_chain, Shapes::ShapeRef.new(shape: certificateBodyType, location_name: "CertificateChain"))
+    GetCertificateResponse.add_member(:not_before, Shapes::ShapeRef.new(shape: dateType, location_name: "NotBefore"))
+    GetCertificateResponse.add_member(:not_after, Shapes::ShapeRef.new(shape: dateType, location_name: "NotAfter"))
+    GetCertificateResponse.add_member(:subject, Shapes::ShapeRef.new(shape: workloadIdentitySubjectType, location_name: "Subject"))
+    GetCertificateResponse.struct_class = Types::GetCertificateResponse
+
     GetDelegatedAccessTokenRequest.add_member(:trade_in_token, Shapes::ShapeRef.new(shape: tradeInTokenType, required: true, location_name: "TradeInToken"))
     GetDelegatedAccessTokenRequest.struct_class = Types::GetDelegatedAccessTokenRequest
 
@@ -256,6 +329,20 @@ module Aws::STS
     GetFederationTokenResponse.add_member(:session_token_size, Shapes::ShapeRef.new(shape: sessionTokenSizeType, location_name: "SessionTokenSize"))
     GetFederationTokenResponse.struct_class = Types::GetFederationTokenResponse
 
+    GetScopedCredentialsRequest.add_member(:policy, Shapes::ShapeRef.new(shape: sessionPolicyDocumentType, location_name: "Policy"))
+    GetScopedCredentialsRequest.add_member(:duration_seconds, Shapes::ShapeRef.new(shape: scopedCredentialDurationSecondsType, location_name: "DurationSeconds"))
+    GetScopedCredentialsRequest.add_member(:minimum_session_token_size, Shapes::ShapeRef.new(shape: minimumSessionTokenSizeType, location_name: "MinimumSessionTokenSize"))
+    GetScopedCredentialsRequest.add_member(:scoped_session_description, Shapes::ShapeRef.new(shape: scopedSessionDescriptionType, location_name: "ScopedSessionDescription"))
+    GetScopedCredentialsRequest.struct_class = Types::GetScopedCredentialsRequest
+
+    GetScopedCredentialsResponse.add_member(:credentials, Shapes::ShapeRef.new(shape: Credentials, location_name: "Credentials"))
+    GetScopedCredentialsResponse.add_member(:session_info, Shapes::ShapeRef.new(shape: ScopedSession, location_name: "SessionInfo"))
+    GetScopedCredentialsResponse.add_member(:session_token_utilization, Shapes::ShapeRef.new(shape: sessionTokenUtilizationType, location_name: "SessionTokenUtilization"))
+    GetScopedCredentialsResponse.add_member(:session_token_size, Shapes::ShapeRef.new(shape: sessionTokenSizeType, location_name: "SessionTokenSize"))
+    GetScopedCredentialsResponse.add_member(:scoped_policies_count, Shapes::ShapeRef.new(shape: scopedPoliciesCountType, location_name: "ScopedPoliciesCount"))
+    GetScopedCredentialsResponse.add_member(:source_identity, Shapes::ShapeRef.new(shape: sourceIdentityType, location_name: "SourceIdentity"))
+    GetScopedCredentialsResponse.struct_class = Types::GetScopedCredentialsResponse
+
     GetSessionTokenRequest.add_member(:duration_seconds, Shapes::ShapeRef.new(shape: durationSecondsType, location_name: "DurationSeconds"))
     GetSessionTokenRequest.add_member(:serial_number, Shapes::ShapeRef.new(shape: serialNumberType, location_name: "SerialNumber"))
     GetSessionTokenRequest.add_member(:token_code, Shapes::ShapeRef.new(shape: tokenCodeType, location_name: "TokenCode"))
@@ -267,10 +354,19 @@ module Aws::STS
     GetSessionTokenResponse.add_member(:session_token_size, Shapes::ShapeRef.new(shape: sessionTokenSizeType, location_name: "SessionTokenSize"))
     GetSessionTokenResponse.struct_class = Types::GetSessionTokenResponse
 
+    GetTrustBundlesRequest.add_member(:provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "ProviderArn"))
+    GetTrustBundlesRequest.struct_class = Types::GetTrustBundlesRequest
+
+    GetTrustBundlesResponse.add_member(:trust_bundles, Shapes::ShapeRef.new(shape: trustBundleListType, location_name: "TrustBundles"))
+    GetTrustBundlesResponse.struct_class = Types::GetTrustBundlesResponse
+
     GetWebIdentityTokenRequest.add_member(:audience, Shapes::ShapeRef.new(shape: webIdentityTokenAudienceListType, required: true, location_name: "Audience"))
     GetWebIdentityTokenRequest.add_member(:duration_seconds, Shapes::ShapeRef.new(shape: webIdentityTokenDurationSecondsType, location_name: "DurationSeconds"))
     GetWebIdentityTokenRequest.add_member(:signing_algorithm, Shapes::ShapeRef.new(shape: jwtAlgorithmType, required: true, location_name: "SigningAlgorithm"))
+    GetWebIdentityTokenRequest.add_member(:scope, Shapes::ShapeRef.new(shape: webIdentityTokenScopeType, location_name: "Scope"))
+    GetWebIdentityTokenRequest.add_member(:subject_mode, Shapes::ShapeRef.new(shape: webIdentityTokenSubjectModeType, location_name: "SubjectMode"))
     GetWebIdentityTokenRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    GetWebIdentityTokenRequest.add_member(:token_type, Shapes::ShapeRef.new(shape: webIdentityTokenTypeType, location_name: "TokenType"))
     GetWebIdentityTokenRequest.struct_class = Types::GetWebIdentityTokenRequest
 
     GetWebIdentityTokenResponse.add_member(:web_identity_token, Shapes::ShapeRef.new(shape: webIdentityTokenType, location_name: "WebIdentityToken"))
@@ -283,17 +379,57 @@ module Aws::STS
     IDPRejectedClaimException.add_member(:message, Shapes::ShapeRef.new(shape: idpRejectedClaimMessage, location_name: "message"))
     IDPRejectedClaimException.struct_class = Types::IDPRejectedClaimException
 
+    InsufficientSessionLifetimeException.add_member(:message, Shapes::ShapeRef.new(shape: insufficientSessionLifetimeMessage, location_name: "message"))
+    InsufficientSessionLifetimeException.struct_class = Types::InsufficientSessionLifetimeException
+
+    InvalidAttestationDocumentException.add_member(:message, Shapes::ShapeRef.new(shape: invalidAttestationDocumentMessage, required: true, location_name: "Message"))
+    InvalidAttestationDocumentException.add_member(:reason, Shapes::ShapeRef.new(shape: invalidAttestationDocumentReason, required: true, location_name: "reason"))
+    InvalidAttestationDocumentException.struct_class = Types::InvalidAttestationDocumentException
+
     InvalidAuthorizationMessageException.add_member(:message, Shapes::ShapeRef.new(shape: invalidAuthorizationMessage, location_name: "message"))
     InvalidAuthorizationMessageException.struct_class = Types::InvalidAuthorizationMessageException
+
+    InvalidContextAssertionException.add_member(:message, Shapes::ShapeRef.new(shape: InvalidContextAssertionMessage, location_name: "message"))
+    InvalidContextAssertionException.struct_class = Types::InvalidContextAssertionException
 
     InvalidIdentityTokenException.add_member(:message, Shapes::ShapeRef.new(shape: invalidIdentityTokenMessage, location_name: "message"))
     InvalidIdentityTokenException.struct_class = Types::InvalidIdentityTokenException
 
+    InvalidSubjectCredentialsException.add_member(:message, Shapes::ShapeRef.new(shape: InvalidSubjectCredentialsMessage, location_name: "message"))
+    InvalidSubjectCredentialsException.struct_class = Types::InvalidSubjectCredentialsException
+
+    InvalidWorkloadIdentityConfigurationException.add_member(:message, Shapes::ShapeRef.new(shape: invalidWorkloadIdentityConfigurationMessage, required: true, location_name: "Message"))
+    InvalidWorkloadIdentityConfigurationException.add_member(:reason, Shapes::ShapeRef.new(shape: invalidWorkloadIdentityConfigurationReason, required: true, location_name: "reason"))
+    InvalidWorkloadIdentityConfigurationException.struct_class = Types::InvalidWorkloadIdentityConfigurationException
+
+    IssueWorkloadIdentityContextRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: workloadIdentityTemplateArnType, location_name: "WorkloadIdentityTemplateArn"))
+    IssueWorkloadIdentityContextRequest.add_member(:attestation_document, Shapes::ShapeRef.new(shape: attestationDocumentType, required: true, location_name: "AttestationDocument"))
+    IssueWorkloadIdentityContextRequest.add_member(:target_role_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "TargetRoleArn"))
+    IssueWorkloadIdentityContextRequest.add_member(:duration_seconds, Shapes::ShapeRef.new(shape: workloadIdentityContextDurationSecondsType, location_name: "DurationSeconds"))
+    IssueWorkloadIdentityContextRequest.add_member(:session_duration_seconds, Shapes::ShapeRef.new(shape: workloadIdentitySessionDurationSecondsType, location_name: "SessionDurationSeconds"))
+    IssueWorkloadIdentityContextRequest.struct_class = Types::IssueWorkloadIdentityContextRequest
+
+    IssueWorkloadIdentityContextResponse.add_member(:provided_context, Shapes::ShapeRef.new(shape: ProvidedContext, required: true, location_name: "ProvidedContext"))
+    IssueWorkloadIdentityContextResponse.add_member(:subject, Shapes::ShapeRef.new(shape: Subject, required: true, location_name: "Subject"))
+    IssueWorkloadIdentityContextResponse.add_member(:audience, Shapes::ShapeRef.new(shape: assertionAudienceType, location_name: "Audience"))
+    IssueWorkloadIdentityContextResponse.add_member(:expiration, Shapes::ShapeRef.new(shape: dateType, location_name: "Expiration"))
+    IssueWorkloadIdentityContextResponse.add_member(:session_expiration, Shapes::ShapeRef.new(shape: dateType, location_name: "SessionExpiration"))
+    IssueWorkloadIdentityContextResponse.struct_class = Types::IssueWorkloadIdentityContextResponse
+
     JWTPayloadSizeExceededException.add_member(:message, Shapes::ShapeRef.new(shape: jwtPayloadSizeExceededException, location_name: "message"))
     JWTPayloadSizeExceededException.struct_class = Types::JWTPayloadSizeExceededException
 
+    MalformedCertificateSigningRequestException.add_member(:message, Shapes::ShapeRef.new(shape: malformedCertificateSigningRequestMessage, location_name: "message"))
+    MalformedCertificateSigningRequestException.struct_class = Types::MalformedCertificateSigningRequestException
+
     MalformedPolicyDocumentException.add_member(:message, Shapes::ShapeRef.new(shape: malformedPolicyDocumentMessage, location_name: "message"))
     MalformedPolicyDocumentException.struct_class = Types::MalformedPolicyDocumentException
+
+    OriginIdentity.add_member(:subject, Shapes::ShapeRef.new(shape: originIdentitySubjectType, location_name: "Subject"))
+    OriginIdentity.add_member(:subject_type, Shapes::ShapeRef.new(shape: originIdentitySubjectTypeType, location_name: "SubjectType"))
+    OriginIdentity.add_member(:issuer, Shapes::ShapeRef.new(shape: originIdentityIssuerType, location_name: "Issuer"))
+    OriginIdentity.add_member(:federated_provider_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "FederatedProviderArn"))
+    OriginIdentity.struct_class = Types::OriginIdentity
 
     OutboundWebIdentityFederationDisabledException.add_member(:message, Shapes::ShapeRef.new(shape: outboundWebIdentityFederationDisabledException, location_name: "message"))
     OutboundWebIdentityFederationDisabledException.struct_class = Types::OutboundWebIdentityFederationDisabledException
@@ -313,18 +449,49 @@ module Aws::STS
     RegionDisabledException.add_member(:message, Shapes::ShapeRef.new(shape: regionDisabledMessage, location_name: "message"))
     RegionDisabledException.struct_class = Types::RegionDisabledException
 
+    RegionalSignerUnavailableException.add_member(:message, Shapes::ShapeRef.new(shape: regionalSignerUnavailableMessage, location_name: "message"))
+    RegionalSignerUnavailableException.struct_class = Types::RegionalSignerUnavailableException
+
+    ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: resourceNotFoundMessage, location_name: "message"))
+    ResourceNotFoundException.add_member(:resource_id, Shapes::ShapeRef.new(shape: resourceIdType, location_name: "ResourceId"))
+    ResourceNotFoundException.add_member(:resource_type, Shapes::ShapeRef.new(shape: resourceTypeType, location_name: "ResourceType"))
+    ResourceNotFoundException.struct_class = Types::ResourceNotFoundException
+
+    ScopedSession.add_member(:scoped_session_id, Shapes::ShapeRef.new(shape: scopedSessionIdType, required: true, location_name: "ScopedSessionId"))
+    ScopedSession.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    ScopedSession.struct_class = Types::ScopedSession
+
     SessionDurationEscalationException.add_member(:message, Shapes::ShapeRef.new(shape: sessionDurationEscalationException, location_name: "message"))
     SessionDurationEscalationException.struct_class = Types::SessionDurationEscalationException
+
+    SignerNotConfiguredException.add_member(:message, Shapes::ShapeRef.new(shape: signerNotConfiguredMessage, location_name: "message"))
+    SignerNotConfiguredException.struct_class = Types::SignerNotConfiguredException
 
     Tag.add_member(:key, Shapes::ShapeRef.new(shape: tagKeyType, required: true, location_name: "Key"))
     Tag.add_member(:value, Shapes::ShapeRef.new(shape: tagValueType, required: true, location_name: "Value"))
     Tag.struct_class = Types::Tag
+
+    TransactionContext.add_member(:identity_provider, Shapes::ShapeRef.new(shape: transactionContextIdentityProviderMapType, location_name: "IdentityProvider"))
+    TransactionContext.struct_class = Types::TransactionContext
+
+    TrustBundleEntry.add_member(:trust_domain, Shapes::ShapeRef.new(shape: trustDomainType, required: true, location_name: "TrustDomain"))
+    TrustBundleEntry.add_member(:bundle, Shapes::ShapeRef.new(shape: trustBundleDocumentType, required: true, location_name: "Bundle"))
+    TrustBundleEntry.struct_class = Types::TrustBundleEntry
+
+    TrustedIdentityPropagationContext.add_member(:origin_identity, Shapes::ShapeRef.new(shape: OriginIdentity, location_name: "OriginIdentity"))
+    TrustedIdentityPropagationContext.add_member(:transaction_context, Shapes::ShapeRef.new(shape: TransactionContext, location_name: "TransactionContext"))
+    TrustedIdentityPropagationContext.struct_class = Types::TrustedIdentityPropagationContext
 
     policyDescriptorListType.member = Shapes::ShapeRef.new(shape: PolicyDescriptorType)
 
     tagKeyListType.member = Shapes::ShapeRef.new(shape: tagKeyType)
 
     tagListType.member = Shapes::ShapeRef.new(shape: Tag)
+
+    transactionContextIdentityProviderMapType.key = Shapes::ShapeRef.new(shape: transactionContextKeyType)
+    transactionContextIdentityProviderMapType.value = Shapes::ShapeRef.new(shape: transactionContextValueType)
+
+    trustBundleListType.member = Shapes::ShapeRef.new(shape: TrustBundleEntry)
 
     webIdentityTokenAudienceListType.member = Shapes::ShapeRef.new(shape: webIdentityTokenAudienceStringType)
 
@@ -359,6 +526,7 @@ module Aws::STS
         o.errors << Shapes::ShapeRef.new(shape: PackedPolicyTooLargeException)
         o.errors << Shapes::ShapeRef.new(shape: RegionDisabledException)
         o.errors << Shapes::ShapeRef.new(shape: ExpiredTokenException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidContextAssertionException)
       end)
 
       api.add_operation(:assume_role_with_saml, Seahorse::Model::Operation.new.tap do |o|
@@ -429,6 +597,17 @@ module Aws::STS
         o.output = Shapes::ShapeRef.new(shape: GetCallerIdentityResponse)
       end)
 
+      api.add_operation(:get_certificate, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetCertificate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetCertificateRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetCertificateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: MalformedCertificateSigningRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: SignerNotConfiguredException)
+        o.errors << Shapes::ShapeRef.new(shape: RegionalSignerUnavailableException)
+      end)
+
       api.add_operation(:get_delegated_access_token, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetDelegatedAccessToken"
         o.http_method = "POST"
@@ -451,6 +630,18 @@ module Aws::STS
         o.errors << Shapes::ShapeRef.new(shape: RegionDisabledException)
       end)
 
+      api.add_operation(:get_scoped_credentials, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetScopedCredentials"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetScopedCredentialsRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetScopedCredentialsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: MalformedPolicyDocumentException)
+        o.errors << Shapes::ShapeRef.new(shape: PackedPolicyTooLargeException)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientSessionLifetimeException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidSubjectCredentialsException)
+      end)
+
       api.add_operation(:get_session_token, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetSessionToken"
         o.http_method = "POST"
@@ -458,6 +649,15 @@ module Aws::STS
         o.input = Shapes::ShapeRef.new(shape: GetSessionTokenRequest)
         o.output = Shapes::ShapeRef.new(shape: GetSessionTokenResponse)
         o.errors << Shapes::ShapeRef.new(shape: RegionDisabledException)
+      end)
+
+      api.add_operation(:get_trust_bundles, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetTrustBundles"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetTrustBundlesRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetTrustBundlesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
       api.add_operation(:get_web_identity_token, Seahorse::Model::Operation.new.tap do |o|
@@ -469,6 +669,18 @@ module Aws::STS
         o.errors << Shapes::ShapeRef.new(shape: SessionDurationEscalationException)
         o.errors << Shapes::ShapeRef.new(shape: OutboundWebIdentityFederationDisabledException)
         o.errors << Shapes::ShapeRef.new(shape: JWTPayloadSizeExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: SignerNotConfiguredException)
+        o.errors << Shapes::ShapeRef.new(shape: RegionalSignerUnavailableException)
+      end)
+
+      api.add_operation(:issue_workload_identity_context, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "IssueWorkloadIdentityContext"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: IssueWorkloadIdentityContextRequest)
+        o.output = Shapes::ShapeRef.new(shape: IssueWorkloadIdentityContextResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidAttestationDocumentException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidWorkloadIdentityConfigurationException)
       end)
     end
 

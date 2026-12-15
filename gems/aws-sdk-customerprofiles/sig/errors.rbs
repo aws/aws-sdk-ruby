@@ -17,6 +17,11 @@ module Aws
       class BadRequestException < ServiceError
         def message: () -> ::String
       end
+      class ConflictException < ServiceError
+        def message: () -> ::String
+        def resource_id: () -> ::String
+        def resource_type: () -> ::String
+      end
       class InternalServerException < ServiceError
         def message: () -> ::String
       end

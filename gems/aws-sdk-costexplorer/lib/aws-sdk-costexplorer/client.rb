@@ -555,7 +555,7 @@ module Aws::CostExplorer
     #           # recursive Expression
     #         },
     #         dimensions: {
-    #           key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #           key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #           values: ["Value"],
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #         },
@@ -672,7 +672,7 @@ module Aws::CostExplorer
     #           # recursive Expression
     #         },
     #         dimensions: {
-    #           key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #           key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #           values: ["Value"],
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #         },
@@ -802,7 +802,7 @@ module Aws::CostExplorer
     #             # recursive Expression
     #           },
     #           dimensions: {
-    #             key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #             key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #             values: ["Value"],
     #             match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #           },
@@ -982,7 +982,7 @@ module Aws::CostExplorer
     #   resp.cost_category.rules[0].rule.and #=> Array
     #   resp.cost_category.rules[0].rule.and[0] #=> Types::Expression
     #   resp.cost_category.rules[0].rule.not #=> Types::Expression
-    #   resp.cost_category.rules[0].rule.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE"
+    #   resp.cost_category.rules[0].rule.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE", "IDENTITY_CENTER_USER", "IAM_PRINCIPAL", "IDENTITY_CENTER_GROUP"
     #   resp.cost_category.rules[0].rule.dimensions.values #=> Array
     #   resp.cost_category.rules[0].rule.dimensions.values[0] #=> String
     #   resp.cost_category.rules[0].rule.dimensions.match_options #=> Array
@@ -1161,7 +1161,7 @@ module Aws::CostExplorer
     #   resp.anomaly_monitors[0].monitor_specification.and #=> Array
     #   resp.anomaly_monitors[0].monitor_specification.and[0] #=> Types::Expression
     #   resp.anomaly_monitors[0].monitor_specification.not #=> Types::Expression
-    #   resp.anomaly_monitors[0].monitor_specification.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE"
+    #   resp.anomaly_monitors[0].monitor_specification.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE", "IDENTITY_CENTER_USER", "IAM_PRINCIPAL", "IDENTITY_CENTER_GROUP"
     #   resp.anomaly_monitors[0].monitor_specification.dimensions.values #=> Array
     #   resp.anomaly_monitors[0].monitor_specification.dimensions.values[0] #=> String
     #   resp.anomaly_monitors[0].monitor_specification.dimensions.match_options #=> Array
@@ -1246,7 +1246,7 @@ module Aws::CostExplorer
     #   resp.anomaly_subscriptions[0].threshold_expression.and #=> Array
     #   resp.anomaly_subscriptions[0].threshold_expression.and[0] #=> Types::Expression
     #   resp.anomaly_subscriptions[0].threshold_expression.not #=> Types::Expression
-    #   resp.anomaly_subscriptions[0].threshold_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE"
+    #   resp.anomaly_subscriptions[0].threshold_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE", "IDENTITY_CENTER_USER", "IAM_PRINCIPAL", "IDENTITY_CENTER_GROUP"
     #   resp.anomaly_subscriptions[0].threshold_expression.dimensions.values #=> Array
     #   resp.anomaly_subscriptions[0].threshold_expression.dimensions.values[0] #=> String
     #   resp.anomaly_subscriptions[0].threshold_expression.dimensions.match_options #=> Array
@@ -1473,8 +1473,21 @@ module Aws::CostExplorer
     #   appear on some line items in my bill?][1].
     #
     #   Valid values are `AmortizedCost`, `BlendedCost`, `NetAmortizedCost`,
-    #   `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`, and
-    #   `UsageQuantity`.
+    #   `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`,
+    #   `UsageQuantity`, `BilledCost`, `ContractedCost`, `ListCost`,
+    #   `PublicEquivalentBilledCost`, `PublicOnDemandCost`, and
+    #   `EstimatedContractedCost`.
+    #
+    #   `BilledCost`, `ContractedCost`, `ListCost`,
+    #   `PublicEquivalentBilledCost`, and `PublicOnDemandCost` are cost
+    #   analytics metrics. They use the same definitions as the cost analytics
+    #   columns in Cost and Usage Report (CUR) 2.0.
+    #
+    #   `EstimatedContractedCost` is supported only in requests that filter on
+    #   an artificial intelligence (AI) usage type group with the
+    #   `USAGE_TYPE_GROUP` dimension, such as `Bedrock: Inference Model
+    #   (Token)`. These requests can use only the `PublicOnDemandCost`,
+    #   `EstimatedContractedCost`, and `UsageQuantity` metrics.
     #
     #   <note markdown="1"> If you return the `UsageQuantity` metric, the service aggregates all
     #   usage numbers without taking into account the units. For example, if
@@ -1502,12 +1515,26 @@ module Aws::CostExplorer
     #   `OPERATION`, `PLATFORM`, `PURCHASE_TYPE`, `SERVICE`, `TENANCY`,
     #   `RECORD_TYPE`, and `USAGE_TYPE`.
     #
+    #   In requests that filter on an AI usage type group, the `DIMENSION`
+    #   type also accepts the following values:
+    #
+    #   * IAM\_PRINCIPAL – The IAM principal that made your AI requests.
+    #
+    #   * IDENTITY\_CENTER\_GROUP – The IAM Identity Center group ID on your
+    #     AI usage.
+    #
+    #   * IDENTITY\_CENTER\_USER – The IAM Identity Center user ID on your AI
+    #     usage.
+    #
+    #   These requests support only one group. For more information about
+    #   these values, see `Context` in [GetDimensionValues][1].
+    #
     #   When you group by the `TAG` type and include a valid tag key, you get
     #   all tag values, including empty strings.
     #
     #   To group by the `PRODUCT_ATTRIBUTE` type, set `Key` to a product
     #   attribute key, such as `model`. For the keys of each supported
-    #   service, see [ProductAttributeValues][1]. The results include only the
+    #   service, see [ProductAttributeValues][2]. The results include only the
     #   costs of supported services, and if you have no such costs, the
     #   response contains no groups.
     #
@@ -1521,7 +1548,8 @@ module Aws::CostExplorer
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html
+    #   [2]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
     #
     # @option params [String] :billing_view_arn
     #   The Amazon Resource Name (ARN) that uniquely identifies a specific
@@ -1566,7 +1594,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -1686,9 +1714,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -1804,7 +1833,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -1842,7 +1871,7 @@ module Aws::CostExplorer
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.and #=> Array
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.and[0] #=> Types::Expression
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.not #=> Types::Expression
-    #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE"
+    #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE", "IDENTITY_CENTER_USER", "IAM_PRINCIPAL", "IDENTITY_CENTER_GROUP"
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.dimensions.values #=> Array
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.dimensions.values[0] #=> String
     #   resp.cost_and_usage_comparisons[0].cost_and_usage_selector.dimensions.match_options #=> Array
@@ -1930,8 +1959,9 @@ module Aws::CostExplorer
     #   dimension filters. For more information, see [Expression][1].
     #
     #   The `GetCostAndUsageWithResources` operation requires that you either
-    #   group by or filter by a `ResourceId`. It requires the [Expression][1]
-    #   `"SERVICE = Amazon Elastic Compute Cloud - Compute"` in the filter.
+    #   group by or filter by a `ResourceId`. Resource-level data is available
+    #   for the services that you opt in to in Cost Management Console
+    #   preferences.
     #
     #   Valid values for `MatchOptions` for `Dimensions` are `EQUALS` and
     #   `CASE_SENSITIVE`.
@@ -1954,8 +1984,14 @@ module Aws::CostExplorer
     #   appear on some line items in my bill?][1].
     #
     #   Valid values are `AmortizedCost`, `BlendedCost`, `NetAmortizedCost`,
-    #   `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`, and
-    #   `UsageQuantity`.
+    #   `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`,
+    #   `UsageQuantity`, `BilledCost`, `ContractedCost`, `ListCost`,
+    #   `PublicEquivalentBilledCost`, and `PublicOnDemandCost`.
+    #
+    #   `BilledCost`, `ContractedCost`, `ListCost`,
+    #   `PublicEquivalentBilledCost`, and `PublicOnDemandCost` are cost
+    #   analytics metrics. They use the same definitions as the cost analytics
+    #   columns in Cost and Usage Report (CUR) 2.0.
     #
     #   <note markdown="1"> If you return the `UsageQuantity` metric, the service aggregates all
     #   usage numbers without taking the units into account. For example, if
@@ -2029,7 +2065,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -2140,9 +2176,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -2232,6 +2269,16 @@ module Aws::CostExplorer
     #
     #   * `NormalizedUsageAmount`
     #
+    #   * `BilledCost`
+    #
+    #   * `ContractedCost`
+    #
+    #   * `ListCost`
+    #
+    #   * `PublicEquivalentBilledCost`
+    #
+    #   * `PublicOnDemandCost`
+    #
     #   The supported key values for the `SortOrder` value are `ASCENDING` and
     #   `DESCENDING`.
     #
@@ -2247,12 +2294,13 @@ module Aws::CostExplorer
     #   ListBillingViews API.
     #
     # @option params [Integer] :max_results
-    #   This field is only used when the `SortBy` value is provided in the
-    #   request.
-    #
     #   The maximum number of objects that are returned for this request. If
     #   `MaxResults` isn't specified with the `SortBy` value, the request
     #   returns 1000 results as the default value for this parameter.
+    #
+    #   You can use this field only when you specify the `SortBy` value in the
+    #   request. If you specify a nonzero `MaxResults` without `SortBy`, the
+    #   request fails with a `ValidationException`.
     #
     #   For `GetCostCategories`, MaxResults has an upper quota of 1000.
     #
@@ -2294,7 +2342,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -2401,9 +2449,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -2519,7 +2568,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -2557,7 +2606,7 @@ module Aws::CostExplorer
     #   resp.cost_comparison_drivers[0].cost_selector.and #=> Array
     #   resp.cost_comparison_drivers[0].cost_selector.and[0] #=> Types::Expression
     #   resp.cost_comparison_drivers[0].cost_selector.not #=> Types::Expression
-    #   resp.cost_comparison_drivers[0].cost_selector.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE"
+    #   resp.cost_comparison_drivers[0].cost_selector.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "PAYER_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "AGREEMENT_END_DATE_TIME_AFTER", "AGREEMENT_END_DATE_TIME_BEFORE", "INVOICING_ENTITY", "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "PRODUCT_ATTRIBUTE", "IDENTITY_CENTER_USER", "IAM_PRINCIPAL", "IDENTITY_CENTER_GROUP"
     #   resp.cost_comparison_drivers[0].cost_selector.dimensions.values #=> Array
     #   resp.cost_comparison_drivers[0].cost_selector.dimensions.values[0] #=> String
     #   resp.cost_comparison_drivers[0].cost_selector.dimensions.match_options #=> Array
@@ -2714,7 +2763,7 @@ module Aws::CostExplorer
     #       start: "YearMonthDay", # required
     #       end: "YearMonthDay", # required
     #     },
-    #     metric: "BLENDED_COST", # required, accepts BLENDED_COST, UNBLENDED_COST, AMORTIZED_COST, NET_UNBLENDED_COST, NET_AMORTIZED_COST, USAGE_QUANTITY, NORMALIZED_USAGE_AMOUNT
+    #     metric: "BLENDED_COST", # required, accepts BLENDED_COST, UNBLENDED_COST, AMORTIZED_COST, NET_UNBLENDED_COST, NET_AMORTIZED_COST, USAGE_QUANTITY, NORMALIZED_USAGE_AMOUNT, LIST_COST, CONTRACTED_COST, BILLED_COST, PUBLIC_EQUIVALENT_BILLED_COST, PUBLIC_ON_DEMAND_COST, ESTIMATED_CONTRACTED_COST
     #     granularity: "DAILY", # required, accepts DAILY, MONTHLY, HOURLY
     #     filter: {
     #       or: [
@@ -2731,7 +2780,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -2800,6 +2849,9 @@ module Aws::CostExplorer
     #   key that you specify in `DimensionKey`. `PRODUCT_ATTRIBUTE` is
     #   supported only in the `COST_AND_USAGE` context.
     #
+    #   `IAM_PRINCIPAL`, `IDENTITY_CENTER_GROUP`, and `IDENTITY_CENTER_USER`
+    #   return values from your artificial intelligence (AI) usage only.
+    #
     #
     #
     #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html
@@ -2827,11 +2879,15 @@ module Aws::CostExplorer
     #
     # @option params [String] :context
     #   The context for the call to `GetDimensionValues`. This can be
-    #   `RESERVATIONS` or `COST_AND_USAGE`. The default value is
-    #   `COST_AND_USAGE`. If the context is set to `RESERVATIONS`, the
-    #   resulting dimension values can be used in the
-    #   `GetReservationUtilization` operation. If the context is set to
-    #   `COST_AND_USAGE`, the resulting dimension values can be used in the
+    #   `COST_AND_USAGE`, `RESERVATIONS`, or `SAVINGS_PLANS`. The default
+    #   value is `COST_AND_USAGE`. If the context is set to `RESERVATIONS`,
+    #   the resulting dimension values can be used in the
+    #   `GetReservationUtilization` operation. `GetReservationCoverage`
+    #   filters match cost and usage data, so use `COST_AND_USAGE` values for
+    #   them. If the context is set to `SAVINGS_PLANS`, the resulting
+    #   dimension values can be used in the `GetSavingsPlansUtilization` and
+    #   `GetSavingsPlansUtilizationDetails` operations. If the context is set
+    #   to `COST_AND_USAGE`, the resulting dimension values can be used in the
     #   `GetCostAndUsage` operation.
     #
     #   If you set the context to `COST_AND_USAGE`, you can use the following
@@ -2853,22 +2909,24 @@ module Aws::CostExplorer
     #     of solutions that are built on Amazon Web Services by third-party
     #     software providers.
     #
-    #   * CACHE\_ENGINE - The Amazon ElastiCache operating system. Examples
-    #     are Windows or Linux.
+    #   * CACHE\_ENGINE - The Amazon ElastiCache engine. Examples are `Redis`,
+    #     `Valkey`, and `Memcached`.
     #
     #   * DEPLOYMENT\_OPTION - The scope of Amazon Relational Database Service
-    #     deployments. Valid values are `SingleAZ` and `MultiAZ`.
+    #     deployments. Examples are `Single-AZ` and `Multi-AZ`.
     #
-    #   * DATABASE\_ENGINE - The Amazon Relational Database Service database.
-    #     Examples are Aurora or MySQL.
+    #   * DATABASE\_ENGINE - The Amazon Relational Database Service database
+    #     engine. Examples are `Aurora MySQL`, `Aurora PostgreSQL`, and
+    #     `MySQL`.
     #
     #   * INSTANCE\_TYPE - The type of Amazon EC2 instance. An example is
     #     `m4.xlarge`.
     #
     #   * INSTANCE\_TYPE\_FAMILY - A family of instance types optimized to fit
-    #     different use cases. Examples are `Compute Optimized` (for example,
-    #     `C4`, `C5`, `C6g`, and `C7g`), `Memory Optimization` (for example,
-    #     `R4`, `R5n`, `R5b`, and `R6g`).
+    #     different use cases. The value is the family code, such as `m5` or
+    #     `c6g` for Amazon EC2. The casing of the code follows each service's
+    #     product catalog, for example `R6G` for Amazon Relational Database
+    #     Service.
     #
     #   * INVOICING\_ENTITY - The name of the entity that issues the Amazon
     #     Web Services invoice.
@@ -2880,34 +2938,36 @@ module Aws::CostExplorer
     #     the full name of the member account. The value field contains the
     #     Amazon Web Services ID of the member account.
     #
-    #   * OPERATING\_SYSTEM - The operating system. Examples are Windows or
-    #     Linux.
+    #   * OPERATING\_SYSTEM - The operating system. Examples are `Linux/UNIX`,
+    #     `Windows (Amazon VPC)`, and `Red Hat Enterprise Linux`.
     #
     #   * OPERATION - The action performed. Examples include `RunInstance` and
     #     `CreateBucket`.
     #
-    #   * PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-    #     Linux.
+    #   * PLATFORM - The operating system or platform of the usage. Examples
+    #     are `Linux/UNIX`, `Windows (Amazon VPC)`, and `Red Hat Enterprise
+    #     Linux`.
     #
     #   * PRODUCT\_ATTRIBUTE - The product attributes of supported services,
     #     such as the model provider or the model for Amazon Bedrock.
     #
     #   * PURCHASE\_TYPE - The reservation type of the purchase that this
-    #     usage is related to. Examples include On-Demand Instances and
-    #     Standard Reserved Instances.
+    #     usage is related to. Examples include `On Demand Instances`,
+    #     `Standard Reserved Instances`, `Spot Instances`, and `Savings
+    #     Plans`.
     #
     #   * RESERVATION\_ID - The unique identifier for an Amazon Web Services
     #     Reservation Instance.
     #
     #   * SAVINGS\_PLAN\_ARN - The unique identifier for your Savings Plans.
     #
-    #   * SAVINGS\_PLANS\_TYPE - Type of Savings Plans (EC2 Instance or
-    #     Compute).
+    #   * SAVINGS\_PLANS\_TYPE - Type of Savings Plans. Examples are
+    #     `ComputeSavingsPlans` and `EC2InstanceSavingsPlans`.
     #
     #   * SERVICE - The Amazon Web Services service such as Amazon DynamoDB.
     #
-    #   * TENANCY - The tenancy of a resource. Examples are shared or
-    #     dedicated.
+    #   * TENANCY - The tenancy of a resource. Examples are `Shared`,
+    #     `Dedicated`, and `Host`.
     #
     #   * USAGE\_TYPE - The type of usage. An example is
     #     DataTransfer-In-Bytes. The response for the `GetDimensionValues`
@@ -2920,49 +2980,67 @@ module Aws::CostExplorer
     #   * REGION - The Amazon Web Services Region.
     #
     #   * RECORD\_TYPE - The different types of charges such as Reserved
-    #     Instance (RI) fees, usage costs, tax refunds, and credits.
+    #     Instance (RI) fees, usage costs, tax refunds, and credits. Examples
+    #     include `Usage`, `Credit`, `Tax`, `Recurring`, `Upfront`, and
+    #     `Support`.
     #
     #   * RESOURCE\_ID - The unique identifier of the resource. ResourceId is
-    #     an opt-in feature only available for last 14 days for EC2-Compute
-    #     Service.
+    #     an opt-in feature that is available for the last 14 days, for the
+    #     services that you opt in to in Cost Management Console preferences.
+    #
+    #   * IAM\_PRINCIPAL – The IAM principal that made your AI requests. Cost
+    #     Explorer removes the session name from an assumed role, and keeps it
+    #     for an IAM Identity Center session.
+    #
+    #   * IDENTITY\_CENTER\_GROUP – The IAM Identity Center group ID on your
+    #     AI usage. Your usage counts under every group that its IAM Identity
+    #     Center user belongs to.
+    #
+    #   * IDENTITY\_CENTER\_USER – The IAM Identity Center user ID on your AI
+    #     usage.
+    #
+    #   Dimension values are case-sensitive and must match exactly when you
+    #   use them in a filter. Use `GetDimensionValues` to list the values that
+    #   are available for your account.
     #
     #   If you set the context to `RESERVATIONS`, you can use the following
     #   dimensions for searching:
     #
     #   * AZ - The Availability Zone. An example is `us-east-1a`.
     #
-    #   * CACHE\_ENGINE - The Amazon ElastiCache operating system. Examples
-    #     are Windows or Linux.
-    #
-    #   * DEPLOYMENT\_OPTION - The scope of Amazon Relational Database Service
-    #     deployments. Valid values are `SingleAZ` and `MultiAZ`.
-    #
     #   * INSTANCE\_TYPE - The type of Amazon EC2 instance. An example is
     #     `m4.xlarge`.
     #
-    #   * LINKED\_ACCOUNT - The description in the attribute map that includes
-    #     the full name of the member account. The value field contains the
-    #     Amazon Web Services ID of the member account.
+    #   * INSTANCE\_TYPE\_FAMILY - The family of the instance type. An example
+    #     is `m5`.
     #
-    #   * PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-    #     Linux.
+    #   * LINKED\_ACCOUNT - The Amazon Web Services ID of the member account.
+    #     The `name` attribute contains the full name of the member account.
+    #
+    #   * PLATFORM - The platform of the reservation. For Amazon EC2, examples
+    #     are `Linux/UNIX`, `Windows`, and `Red Hat Enterprise Linux`. For
+    #     Amazon Relational Database Service and Amazon ElastiCache, the value
+    #     is the engine, such as `MySQL` or `Redis`. These values can differ
+    #     from the `COST_AND_USAGE` values, for example `Windows` instead of
+    #     `Windows (Amazon VPC)`.
     #
     #   * REGION - The Amazon Web Services Region.
     #
     #   * SCOPE (Utilization only) - The scope of a Reserved Instance (RI).
-    #     Values are regional or a single Availability Zone.
+    #     Values are `Region` and `Availability Zone`.
     #
-    #   * TAG (Coverage only) - The tags that are associated with a Reserved
-    #     Instance (RI).
+    #   * SERVICE - The Amazon Web Services service of the reservation, such
+    #     as Amazon Relational Database Service.
     #
-    #   * TENANCY - The tenancy of a resource. Examples are shared or
-    #     dedicated.
+    #   * TENANCY - The tenancy of the reservation. Values are `Shared` and
+    #     `Dedicated`.
     #
     #   If you set the context to `SAVINGS_PLANS`, you can use the following
     #   dimensions for searching:
     #
-    #   * SAVINGS\_PLANS\_TYPE - Type of Savings Plans (EC2 Instance or
-    #     Compute)
+    #   * SAVINGS\_PLANS\_TYPE - Type of Savings Plans. Examples are
+    #     `ComputeSavingsPlans`, `EC2InstanceSavingsPlans`,
+    #     `SageMakerSavingsPlans`, and `DatabaseSavingsPlans`.
     #
     #   * PAYMENT\_OPTION - The payment option for the given Savings Plans
     #     (for example, All Upfront)
@@ -2971,109 +3049,36 @@ module Aws::CostExplorer
     #
     #   * INSTANCE\_TYPE\_FAMILY - The family of instances (For example, `m5`)
     #
-    #   * LINKED\_ACCOUNT - The description in the attribute map that includes
-    #     the full name of the member account. The value field contains the
-    #     Amazon Web Services ID of the member account.
+    #   * LINKED\_ACCOUNT - The Amazon Web Services ID of the member account.
+    #     The `name` attribute contains the full name of the member account.
     #
     #   * SAVINGS\_PLAN\_ARN - The unique identifier for your Savings Plans.
     #
     # @option params [Types::Expression] :filter
-    #   Use `Expression` to filter in various Cost Explorer APIs.
+    #   To filter your results, use an [Expression][1] object.
     #
-    #   Not all `Expression` types are supported in each API. Refer to the
-    #   documentation for each specific API to see what is supported.
+    #   The supported filter shapes depend on `Context` and on whether you
+    #   specify `SortBy`:
     #
-    #   There are two patterns:
+    #   * `COST_AND_USAGE` without `SortBy`: a single `Dimensions`, `Tags`, or
+    #     `CostCategories` expression, or one `And` of such expressions. `Or`,
+    #     `Not`, and an `And` inside another `And` aren't supported.
     #
-    #   * Simple dimension values.
+    #   * `COST_AND_USAGE` with `SortBy`: `And`, `Or`, and `Not` are
+    #     supported, nested up to four levels.
     #
-    #     * There are four types of simple dimension values: `CostCategories`,
-    #       `Tags`, `Dimensions`, and `ProductAttributes`.
-    #
-    #       * Specify the `CostCategories` field to define a filter that acts
-    #         on Cost Categories.
-    #
-    #       * Specify the `Tags` field to define a filter that acts on Cost
-    #         Allocation Tags.
-    #
-    #       * Specify the `Dimensions` field to define a filter that acts on
-    #         the [ `DimensionValues` ][1].
-    #
-    #       * Specify the `ProductAttributes` field to define a filter that
-    #         acts on the product attributes of supported services, such as
-    #         Amazon Bedrock. Only `GetCostAndUsage`,
-    #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
-    #     * For each filter type, you can set the dimension name and values
-    #       for the filters that you plan to use.
-    #
-    #       * For example, you can filter for `REGION==us-east-1 OR
-    #         REGION==us-west-1`. For `GetRightsizingRecommendation`, the
-    #         Region is a full name (for example, `REGION==US East (N.
-    #         Virginia)`.
-    #
-    #       * The corresponding `Expression` for this example is as follows:
-    #         `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
-    #         "us-west-1" ] } }`
-    #
-    #       * As shown in the previous example, lists of dimension values are
-    #         combined with `OR` when applying the filter.
-    #     * You can also set different match options to further control how
-    #       the filter behaves. Not all APIs support match options. Refer to
-    #       the documentation for each specific API to see what is supported.
-    #
-    #       * For example, you can filter for linked account names that start
-    #         with "a".
-    #
-    #       * The corresponding `Expression` for this example is as follows:
-    #         `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions":
-    #         [ "STARTS_WITH" ], "Values": [ "a" ] } }`
-    #   * Compound `Expression` types with logical operations.
-    #
-    #     * You can use multiple `Expression` types and the logical operators
-    #       `AND/OR/NOT` to create a list of one or more `Expression` objects.
-    #       By doing this, you can filter by more advanced options.
-    #
-    #     * For example, you can filter by `((REGION == us-east-1 OR REGION ==
-    #       us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE !=
-    #       DataTransfer)`.
-    #
-    #     * The corresponding `Expression` for this example is as follows: `{
-    #       "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
-    #       "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName",
-    #       "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key":
-    #       "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
-    #     <note markdown="1"> Because each `Expression` can have only one operator, the service
-    #     returns an error if more than one is specified. The following
-    #     example shows an `Expression` object that creates an error: ` {
-    #     "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [
-    #     "DataTransfer" ] } } `
-    #
-    #      The following is an example of the corresponding error message:
-    #     `"Expression has more than one roots. Only one root operator is
-    #     allowed for each expression: And, Or, Not, Dimensions, Tags,
-    #     CostCategories"`
-    #
-    #      </note>
-    #
-    #   <note markdown="1"> For the `GetRightsizingRecommendation` action, a combination of OR and
-    #   NOT isn't supported. OR isn't supported between different
-    #   dimensions, or dimensions and tags. NOT operators aren't supported.
-    #   Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
-    #   `RIGHTSIZING_TYPE`.
-    #
-    #    For the `GetReservationPurchaseRecommendation` action, only NOT is
-    #   supported. AND and OR aren't supported. Dimensions are limited to
-    #   `LINKED_ACCOUNT`.
-    #
-    #    </note>
+    #   * `RESERVATIONS` and `SAVINGS_PLANS`: a single `Dimensions`
+    #     expression, a `Not` expression that contains one `Dimensions`
+    #     expression, or one `And` of such expressions. Each dimension can
+    #     appear only once. `Or`, `Tags`, `CostCategories`, and an `And`
+    #     inside another `And` aren't supported. For `RESERVATIONS`, don't
+    #     specify `MatchOptions`. For `SAVINGS_PLANS`, `MatchOptions` can be
+    #     only `EQUALS`, or `EQUALS` and `CASE_SENSITIVE`. `SortBy` isn't
+    #     supported in these contexts.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
-    #   [2]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
     #
     # @option params [Array<Types::SortDefinition>] :sort_by
     #   The value that you want to sort the data by.
@@ -3095,6 +3100,16 @@ module Aws::CostExplorer
     #
     #   * `NormalizedUsageAmount`
     #
+    #   * `BilledCost`
+    #
+    #   * `ContractedCost`
+    #
+    #   * `ListCost`
+    #
+    #   * `PublicEquivalentBilledCost`
+    #
+    #   * `PublicOnDemandCost`
+    #
     #   The supported values for the `SortOrder` key are `ASCENDING` or
     #   `DESCENDING`.
     #
@@ -3111,10 +3126,11 @@ module Aws::CostExplorer
     #   ListBillingViews API.
     #
     # @option params [Integer] :max_results
-    #   This field is only used when SortBy is provided in the request. The
-    #   maximum number of objects that are returned for this request. If
+    #   The maximum number of objects that are returned for this request. If
     #   MaxResults isn't specified with SortBy, the request returns 1000
-    #   results as the default value for this parameter.
+    #   results as the default value for this parameter. This field takes
+    #   effect only when you specify SortBy in the request. If you don't
+    #   specify SortBy, Cost Explorer ignores MaxResults.
     #
     #   For `GetDimensionValues`, MaxResults has an upper limit of 1000.
     #
@@ -3138,7 +3154,7 @@ module Aws::CostExplorer
     #       start: "YearMonthDay", # required
     #       end: "YearMonthDay", # required
     #     },
-    #     dimension: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #     dimension: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #     dimension_key: "DimensionKey",
     #     context: "COST_AND_USAGE", # accepts COST_AND_USAGE, RESERVATIONS, SAVINGS_PLANS
     #     filter: {
@@ -3156,7 +3172,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -3208,12 +3224,13 @@ module Aws::CostExplorer
 
     # Retrieves the reservation coverage for your account, which you can use
     # to see how much of your Amazon Elastic Compute Cloud, Amazon
-    # ElastiCache, Amazon Relational Database Service, or Amazon Redshift
-    # usage is covered by a reservation. An organization's management
-    # account can see the coverage of the associated member accounts. This
-    # supports dimensions, cost categories, and nested expressions. For any
-    # time period, you can filter data about reservation usage by the
-    # following dimensions:
+    # Relational Database Service, Amazon ElastiCache, Amazon MemoryDB,
+    # Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch
+    # Service usage a reservation covers. An organization's management
+    # account can see the coverage of the associated member accounts. The
+    # filter supports dimensions, tags, and cost categories, combined with
+    # one level of `And` or `Not`. For any time period, you can filter data
+    # about reservation usage by the following dimensions:
     #
     # * AZ
     #
@@ -3225,9 +3242,9 @@ module Aws::CostExplorer
     #
     # * INSTANCE\_TYPE
     #
-    # * LINKED\_ACCOUNT
+    # * INSTANCE\_TYPE\_FAMILY
     #
-    # * OPERATING\_SYSTEM
+    # * LINKED\_ACCOUNT
     #
     # * PLATFORM
     #
@@ -3239,8 +3256,15 @@ module Aws::CostExplorer
     #
     # * TENANCY
     #
+    # The dimensions that you can use depend on the service in the `SERVICE`
+    # filter. For details, see `Filter`.
+    #
     # To determine valid values for a dimension, use the
-    # `GetDimensionValues` operation.
+    # `GetDimensionValues` operation with `Context` set to `COST_AND_USAGE`.
+    # Coverage filters apply to cost and usage data, so `RESERVATIONS`
+    # values such as `Windows` or `Aurora` don't match any coverage data.
+    # Use the `COST_AND_USAGE` spelling, such as `Windows (Amazon VPC)` or
+    # `Aurora MySQL`.
     #
     # @option params [required, Types::DateInterval] :time_period
     #   The start and end dates of the period that you want to retrieve data
@@ -3252,29 +3276,27 @@ module Aws::CostExplorer
     #   not including `2017-05-01`.
     #
     # @option params [Array<Types::GroupDefinition>] :group_by
-    #   You can group the data by the following attributes:
+    #   You can group the data by the following attributes. The attributes
+    #   that you can use depend on the service in the `SERVICE` filter. If you
+    #   don't provide a `SERVICE` filter, Cost Explorer uses Amazon Elastic
+    #   Compute Cloud - Compute.
     #
-    #   * AZ
+    #   * Amazon Elastic Compute Cloud - Compute: `AZ`, `INSTANCE_TYPE`,
+    #     `INSTANCE_TYPE_FAMILY`, `LINKED_ACCOUNT`, `PLATFORM`, `REGION`, and
+    #     `TENANCY`
     #
-    #   * CACHE\_ENGINE
+    #   * Amazon Relational Database Service: `AZ`, `DATABASE_ENGINE`,
+    #     `DEPLOYMENT_OPTION`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
     #
-    #   * DATABASE\_ENGINE
+    #   * Amazon ElastiCache and Amazon MemoryDB: `AZ`, `CACHE_ENGINE`,
+    #     `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
     #
-    #   * DEPLOYMENT\_OPTION
+    #   * Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
+    #     Service: `AZ`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
     #
-    #   * INSTANCE\_TYPE
-    #
-    #   * INVOICING\_ENTITY
-    #
-    #   * LINKED\_ACCOUNT
-    #
-    #   * OPERATING\_SYSTEM
-    #
-    #   * PLATFORM
-    #
-    #   * REGION
-    #
-    #   * TENANCY
+    #   If you specify two `SERVICE` values, use only attributes that both
+    #   services support. You can specify up to four attributes, and only the
+    #   `DIMENSION` type is supported.
     #
     # @option params [String] :granularity
     #   The granularity of the Amazon Web Services cost data for the
@@ -3288,8 +3310,8 @@ module Aws::CostExplorer
     #   `MONTHLY` granularities.
     #
     # @option params [Types::Expression] :filter
-    #   Filters utilization data by dimensions. You can filter by the
-    #   following dimensions:
+    #   Filters coverage data by dimensions. You can filter by the following
+    #   dimensions:
     #
     #   * AZ
     #
@@ -3301,9 +3323,9 @@ module Aws::CostExplorer
     #
     #   * INSTANCE\_TYPE
     #
-    #   * LINKED\_ACCOUNT
+    #   * INSTANCE\_TYPE\_FAMILY
     #
-    #   * OPERATING\_SYSTEM
+    #   * LINKED\_ACCOUNT
     #
     #   * PLATFORM
     #
@@ -3311,19 +3333,41 @@ module Aws::CostExplorer
     #
     #   * SERVICE
     #
+    #     <note markdown="1"> Supported values for `SERVICE` are Amazon Elastic Compute Cloud -
+    #     Compute, Amazon Relational Database Service, Amazon ElastiCache,
+    #     Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and
+    #     Amazon OpenSearch Service. You can specify up to two `SERVICE`
+    #     values.
+    #
+    #      </note>
+    #
     #   * TAG
     #
     #   * TENANCY
     #
+    #   The dimensions that you can use depend on the service in the `SERVICE`
+    #   filter. `CACHE_ENGINE` applies only to Amazon ElastiCache and Amazon
+    #   MemoryDB. `DATABASE_ENGINE` and `DEPLOYMENT_OPTION` apply only to
+    #   Amazon Relational Database Service. `INSTANCE_TYPE_FAMILY`,
+    #   `PLATFORM`, and `TENANCY` apply only to Amazon Elastic Compute Cloud -
+    #   Compute. If you specify two `SERVICE` values, use only dimensions that
+    #   both services support.
+    #
     #   `GetReservationCoverage` uses the same [Expression][1] object as the
-    #   other operations, but only `AND` is supported among each dimension.
-    #   You can nest only one level deep. If there are multiple values for a
-    #   dimension, they are OR'd together.
+    #   other operations, with the following limits. `Filter` accepts one
+    #   `Dimensions`, `Tags`, or `CostCategories` expression, a `Not` of one
+    #   of these expressions, or one `And` of two or more of these. The
+    #   operation doesn't support `Or`, an `And` inside an `And`, or a `Not`
+    #   around any other expression.
+    #
+    #   Each dimension can appear only once in a filter, including inside a
+    #   `Not`. `Tags` is the only exception: you can filter on more than one
+    #   tag key. You can use only one `CostCategories` expression. To filter
+    #   on several values of a dimension, put them in one expression. The
+    #   operation ORs multiple values for a dimension together.
     #
     #   If you don't provide a `SERVICE` filter, Cost Explorer defaults to
     #   EC2.
-    #
-    #   Cost category is also supported.
     #
     #
     #
@@ -3333,7 +3377,10 @@ module Aws::CostExplorer
     #   The measurement that you want your reservation coverage reported in.
     #
     #   Valid values are `Hour`, `Unit`, and `Cost`. You can use multiple
-    #   values in a request.
+    #   values in a request. `Hour` returns `CoverageHours`, `Unit` returns
+    #   `CoverageNormalizedUnits`, and `Cost` returns `CoverageCost`. `Unit`
+    #   is supported only for Amazon Elastic Compute Cloud - Compute. If you
+    #   don't specify `Metrics`, the response includes only `CoverageHours`.
     #
     # @option params [String] :next_page_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -3365,7 +3412,9 @@ module Aws::CostExplorer
     #
     #   * `Time`
     #
-    #   Supported values for `SortOrder` are `ASCENDING` or `DESCENDING`.
+    #   If you specify `SortBy`, you must also specify `SortOrder`. There is
+    #   no default. Supported values for `SortOrder` are `ASCENDING` or
+    #   `DESCENDING`.
     #
     # @option params [Integer] :max_results
     #   The maximum number of objects that you returned for this request. If
@@ -3408,7 +3457,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -3538,9 +3587,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -3668,7 +3718,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -3822,15 +3872,11 @@ module Aws::CostExplorer
     #
     #   * AZ
     #
-    #   * CACHE\_ENGINE
-    #
-    #   * DEPLOYMENT\_OPTION
-    #
     #   * INSTANCE\_TYPE
     #
-    #   * LINKED\_ACCOUNT
+    #   * INSTANCE\_TYPE\_FAMILY
     #
-    #   * OPERATING\_SYSTEM
+    #   * LINKED\_ACCOUNT
     #
     #   * PLATFORM
     #
@@ -3841,19 +3887,40 @@ module Aws::CostExplorer
     #     <note markdown="1"> If not specified, the `SERVICE` filter defaults to Amazon Elastic
     #     Compute Cloud - Compute. Supported values for `SERVICE` are Amazon
     #     Elastic Compute Cloud - Compute, Amazon Relational Database Service,
-    #     Amazon ElastiCache, Amazon Redshift, and Amazon Elasticsearch
-    #     Service. The value for the `SERVICE` filter should not exceed "1".
+    #     Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
+    #     Elasticsearch Service, and Amazon OpenSearch Service.
     #
     #      </note>
     #
     #   * SCOPE
     #
+    #     The valid values for `SCOPE` are the following. Use them exactly as
+    #     shown, including capitalization.
+    #
+    #     * `Region` - Matches reservations that aren't tied to an
+    #       Availability Zone.
+    #
+    #     * `Availability Zone` - Matches reservations for a specific
+    #       Availability Zone.
+    #   * SUBSCRIPTION\_ID
+    #
+    #     <note markdown="1"> Values for `SUBSCRIPTION_ID` must contain only digits.
+    #
+    #      </note>
+    #
     #   * TENANCY
     #
     #   `GetReservationUtilization` uses the same [Expression][1] object as
-    #   the other operations, but only `AND` is supported among each
-    #   dimension, and nesting is supported up to only one level deep. If
-    #   there are multiple values for a dimension, they are OR'd together.
+    #   the other operations, with the following limits. `Filter` accepts one
+    #   `Dimensions` expression, a `Not` of one `Dimensions` expression, or
+    #   one `And` of two or more of these. The operation doesn't support
+    #   `Or`, an `And` inside an `And`, a `Not` around any other expression,
+    #   `Tags`, or `CostCategories`.
+    #
+    #   Each dimension can appear only once in a filter, including inside a
+    #   `Not`. To filter on several values of a dimension, put them in one
+    #   expression. The operation ORs multiple values for a dimension
+    #   together.
     #
     #
     #
@@ -3898,7 +3965,12 @@ module Aws::CostExplorer
     #
     #   * `UnrealizedSavings`
     #
-    #   The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
+    #   `SortBy` applies only when you set `GroupBy`. If you don't set
+    #   `GroupBy`, the operation ignores `SortBy`, including its `Key`.
+    #
+    #   If you specify `SortBy` with `GroupBy`, you must also specify
+    #   `SortOrder`. There is no default. The supported values for `SortOrder`
+    #   are `ASCENDING` and `DESCENDING`.
     #
     # @option params [String] :next_page_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -3946,7 +4018,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -4085,9 +4157,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -4205,7 +4278,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -4401,9 +4474,10 @@ module Aws::CostExplorer
     # Retrieves the Savings Plans covered for your account. This enables you
     # to see how much of your cost is covered by a Savings Plan. An
     # organization’s management account can see the coverage of the
-    # associated member accounts. This supports dimensions, cost categories,
-    # and nested expressions. For any time period, you can filter data for
-    # Savings Plans usage with the following dimensions:
+    # associated member accounts. The filter supports dimensions and cost
+    # categories, combined with one level of `And` or `Not`. For details,
+    # see `Filter`. For any time period, you can filter data for Savings
+    # Plans usage with the following dimensions:
     #
     # * `LINKED_ACCOUNT`
     #
@@ -4411,7 +4485,7 @@ module Aws::CostExplorer
     #
     # * `SERVICE`
     #
-    # * `INSTANCE_FAMILY`
+    # * `INSTANCE_TYPE_FAMILY`
     #
     # To determine valid values for a dimension, use the
     # `GetDimensionValues` operation.
@@ -4423,7 +4497,7 @@ module Aws::CostExplorer
     #   as an `End` date.
     #
     # @option params [Array<Types::GroupDefinition>] :group_by
-    #   You can group the data using the attributes `INSTANCE_FAMILY`,
+    #   You can group the data using the attributes `INSTANCE_TYPE_FAMILY`,
     #   `REGION`, or `SERVICE`.
     #
     # @option params [String] :granularity
@@ -4443,13 +4517,28 @@ module Aws::CostExplorer
     #
     #   * `SERVICE`
     #
-    #   * `INSTANCE_FAMILY`
+    #   * `INSTANCE_TYPE_FAMILY`
     #
     #   `GetSavingsPlansCoverage` uses the same [Expression][1] object as the
-    #   other operations, but only `AND` is supported among each dimension. If
-    #   there are multiple values for a dimension, they are OR'd together.
+    #   other operations. The filter must have one of the following shapes:
     #
-    #   Cost category is also supported.
+    #   * A `Dimensions` or `CostCategories` expression.
+    #
+    #   * A `Not` expression that contains one `Dimensions` or
+    #     `CostCategories` expression.
+    #
+    #   * An `And` expression with two or more operands, where each operand
+    #     has one of the two shapes above.
+    #
+    #   `Or` and `Tags` expressions aren't supported. An `And` expression
+    #   can't contain another `And`, and a `Not` expression can't contain an
+    #   `And` or another `Not`.
+    #
+    #   Each dimension can appear only once in the filter, including inside
+    #   `Not`, and you can use only one `CostCategories` expression. To filter
+    #   on several values of a dimension, put all of the values in one
+    #   expression. Cost Explorer combines the values in one expression with
+    #   OR.
     #
     #
     #
@@ -4525,7 +4614,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -4655,7 +4744,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -4747,11 +4836,19 @@ module Aws::CostExplorer
     #   as an `End` date.
     #
     # @option params [String] :granularity
-    #   The granularity of the Amazon Web Services utillization data for your
+    #   The granularity of the Amazon Web Services utilization data for your
     #   Savings Plans.
     #
     #   The `GetSavingsPlansUtilization` operation supports only `DAILY` and
     #   `MONTHLY` granularities.
+    #
+    #   With `MONTHLY`, each result's `TimePeriod` shows a full calendar
+    #   month, but its amounts include only the days inside the requested
+    #   `TimePeriod`. If `TimePeriod` doesn't start on the first day of a
+    #   month, the first result covers only part of that month. The same
+    #   applies to the last result if `TimePeriod` doesn't end on the first
+    #   day of a month. For the current month, the result's `End` is the
+    #   first day without complete data.
     #
     # @option params [Types::Expression] :filter
     #   Filters Savings Plans utilization coverage data for active Savings
@@ -4770,8 +4867,24 @@ module Aws::CostExplorer
     #   * `INSTANCE_TYPE_FAMILY`
     #
     #   `GetSavingsPlansUtilization` uses the same [Expression][1] object as
-    #   the other operations, but only `AND` is supported among each
-    #   dimension.
+    #   the other operations. The filter must have one of the following
+    #   shapes:
+    #
+    #   * A `Dimensions` expression.
+    #
+    #   * A `Not` expression that contains one `Dimensions` expression.
+    #
+    #   * An `And` expression with two or more operands, where each operand
+    #     has one of the two shapes above.
+    #
+    #   `Or`, `Tags`, and `CostCategories` expressions aren't supported. An
+    #   `And` expression can't contain another `And`, and a `Not` expression
+    #   can't contain an `And` or another `Not`.
+    #
+    #   Each dimension can appear only once in the filter, including inside
+    #   `Not`. To filter on several values of a dimension, put all of the
+    #   values in one expression. Cost Explorer combines the values in one
+    #   expression with OR.
     #
     #
     #
@@ -4822,7 +4935,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -4898,8 +5011,12 @@ module Aws::CostExplorer
     # @option params [required, Types::DateInterval] :time_period
     #   The time period that you want the usage and costs for. The `Start`
     #   date must be within 13 months. The `End` date must be after the
-    #   `Start` date, and before the current date. Future dates can't be used
-    #   as an `End` date.
+    #   `Start` date.
+    #
+    #   The `End` date is exclusive. If utilization data isn't complete for
+    #   the whole period, Cost Explorer moves `End` earlier to the first day
+    #   without complete data, unless `DataType` is only `ATTRIBUTES`. The
+    #   response `TimePeriod` shows the period used.
     #
     # @option params [Types::Expression] :filter
     #   Filters Savings Plans utilization coverage data for active Savings
@@ -4909,6 +5026,8 @@ module Aws::CostExplorer
     #
     #   * `SAVINGS_PLAN_ARN`
     #
+    #   * `SAVINGS_PLANS_TYPE`
+    #
     #   * `REGION`
     #
     #   * `PAYMENT_OPTION`
@@ -4916,8 +5035,24 @@ module Aws::CostExplorer
     #   * `INSTANCE_TYPE_FAMILY`
     #
     #   `GetSavingsPlansUtilizationDetails` uses the same [Expression][1]
-    #   object as the other operations, but only `AND` is supported among each
-    #   dimension.
+    #   object as the other operations. The filter must have one of the
+    #   following shapes:
+    #
+    #   * A `Dimensions` expression.
+    #
+    #   * A `Not` expression that contains one `Dimensions` expression.
+    #
+    #   * An `And` expression with two or more operands, where each operand
+    #     has one of the two shapes above.
+    #
+    #   `Or`, `Tags`, and `CostCategories` expressions aren't supported. An
+    #   `And` expression can't contain another `And`, and a `Not` expression
+    #   can't contain an `And` or another `Not`.
+    #
+    #   Each dimension can appear only once in the filter, including inside
+    #   `Not`. To filter on several values of a dimension, put all of the
+    #   values in one expression. Cost Explorer combines the values in one
+    #   expression with OR.
     #
     #
     #
@@ -4987,7 +5122,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -5095,9 +5230,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -5187,6 +5323,16 @@ module Aws::CostExplorer
     #
     #   * `NormalizedUsageAmount`
     #
+    #   * `BilledCost`
+    #
+    #   * `ContractedCost`
+    #
+    #   * `ListCost`
+    #
+    #   * `PublicEquivalentBilledCost`
+    #
+    #   * `PublicOnDemandCost`
+    #
     #   The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
     #
     #   When you use `SortBy`, `NextPageToken` and `SearchString` aren't
@@ -5201,10 +5347,12 @@ module Aws::CostExplorer
     #   ListBillingViews API.
     #
     # @option params [Integer] :max_results
-    #   This field is only used when SortBy is provided in the request. The
-    #   maximum number of objects that are returned for this request. If
+    #   The maximum number of objects that are returned for this request. If
     #   MaxResults isn't specified with SortBy, the request returns 1000
-    #   results as the default value for this parameter.
+    #   results as the default value for this parameter. You can use this
+    #   field only when you specify SortBy in the request. If you specify a
+    #   nonzero MaxResults without SortBy, the request fails with a
+    #   `ValidationException`.
     #
     #   For `GetTags`, MaxResults has an upper quota of 1000.
     #
@@ -5244,7 +5392,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -5399,7 +5547,7 @@ module Aws::CostExplorer
     #       start: "YearMonthDay", # required
     #       end: "YearMonthDay", # required
     #     },
-    #     metric: "BLENDED_COST", # required, accepts BLENDED_COST, UNBLENDED_COST, AMORTIZED_COST, NET_UNBLENDED_COST, NET_AMORTIZED_COST, USAGE_QUANTITY, NORMALIZED_USAGE_AMOUNT
+    #     metric: "BLENDED_COST", # required, accepts BLENDED_COST, UNBLENDED_COST, AMORTIZED_COST, NET_UNBLENDED_COST, NET_AMORTIZED_COST, USAGE_QUANTITY, NORMALIZED_USAGE_AMOUNT, LIST_COST, CONTRACTED_COST, BILLED_COST, PUBLIC_EQUIVALENT_BILLED_COST, PUBLIC_ON_DEMAND_COST, ESTIMATED_CONTRACTED_COST
     #     granularity: "DAILY", # required, accepts DAILY, MONTHLY, HOURLY
     #     filter: {
     #       or: [
@@ -5416,7 +5564,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -5528,7 +5676,7 @@ module Aws::CostExplorer
     end
 
     # Retrieves a list of your historical cost allocation tag backfill
-    # requests.
+    # requests, starting with the most recent request.
     #
     # @option params [String] :next_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -5571,24 +5719,33 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Get a list of cost allocation tags. All inputs in the API are optional
-    # and serve as filters. By default, all cost allocation tags are
-    # returned.
+    # Lists cost allocation tags. All inputs in the API are optional and
+    # serve as filters. By default, the operation returns all cost
+    # allocation tags.
     #
     # @option params [String] :status
     #   The status of cost allocation tag keys that are returned for this
     #   request.
     #
     # @option params [Array<String>] :tag_keys
-    #   The list of cost allocation tag keys that are returned for this
-    #   request.
+    #   The request returns only the cost allocation tag keys in this list.
+    #   Each key must match exactly, including case and any prefix. List each
+    #   key only once. Otherwise, the request fails with a
+    #   `ValidationException`.
     #
     # @option params [String] :type
-    #   The type of `CostAllocationTag` object that are returned for this
-    #   request. The `AWSGenerated` type tags are tags that Amazon Web
-    #   Services defines and applies to support Amazon Web Services resources
-    #   for cost allocation purposes. The `UserDefined` type tags are tags
-    #   that you define, create, and apply to resources.
+    #   The request returns only `CostAllocationTag` objects of this type. The
+    #   tag type depends on the key:
+    #
+    #   AWSGenerated
+    #
+    #   : The key starts with `aws:`. Amazon Web Services defines and applies
+    #     these tags to supported Amazon Web Services resources for cost
+    #     allocation purposes.
+    #
+    #   UserDefined
+    #
+    #   : The key doesn't start with `aws:`.
     #
     # @option params [String] :next_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -5654,7 +5811,8 @@ module Aws::CostExplorer
     #   results than the maximum page size.
     #
     # @option params [Integer] :max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #
     # @option params [Array<String>] :supported_resource_types
     #   Filter cost category definitions that are supported by given resource
@@ -5662,7 +5820,8 @@ module Aws::CostExplorer
     #   result only includes Cost Categories that supports input resource
     #   type. If the filter isn't provided, no filtering is applied. The
     #   valid values are `billing:rispgroupsharing`, `billing:billingview`,
-    #   and `billing:creditsharing`.
+    #   `billing:creditsharing`, `billing:benefitlevelsharing`, and
+    #   `billing:benefitgroupsharing`.
     #
     # @return [Types::ListCostCategoryDefinitionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -5709,7 +5868,15 @@ module Aws::CostExplorer
 
     # Returns resource associations of all cost categories defined in the
     # account. You have the option to use `CostCategoryArn` to get the
-    # association for a specific cost category.
+    # association for a specific cost category. For benefit level sharing,
+    # the resource ARN is
+    # `arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted>`
+    # or
+    # `arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId>`.
+    # For a Reserved Instance, `<accountId>` is the management account. For
+    # a Savings Plan, it's the account that owns the Savings Plan. For
+    # benefit group sharing, the resource ARN is
+    # `arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId>`.
     # `ListCostCategoryResourceAssociations` supports pagination. The
     # request can have a `MaxResults` range up to 100.
     #
@@ -5722,7 +5889,8 @@ module Aws::CostExplorer
     #   results than the maximum page size.
     #
     # @option params [Integer] :max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #
     # @return [Types::ListCostCategoryResourceAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -5933,16 +6101,18 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Request a cost allocation tag backfill. This will backfill the
-    # activation status (either `active` or `inactive`) for all tag keys
-    # from `para:BackfillFrom` up to the time this request is made.
-    #
-    # You can request a backfill once every 24 hours.
+    # Backfills the activation status (either `active` or `inactive`) of all
+    # tag keys from `BackfillFrom` up to the time that you make this
+    # request, so that cost data for those months uses each tag key's
+    # current status. You can request a backfill once every 24 hours, and
+    # only when no other backfill is in progress. Otherwise, the request
+    # fails with a `BackfillLimitExceededException`.
     #
     # @option params [required, String] :backfill_from
-    #   The date you want the backfill to start from. The date can only be a
-    #   first day of the month (a billing start date). Dates can't precede
-    #   the previous twelve months, or in the future.
+    #   The date you want the backfill to start from. The date must be the
+    #   first day of a month at 00:00:00 UTC, for example
+    #   `2024-02-01T00:00:00Z`. You can choose the current month or any of the
+    #   previous 12 months. You can't choose a future month.
     #
     # @return [Types::StartCostAllocationTagBackfillResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -6253,7 +6423,7 @@ module Aws::CostExplorer
     #         # recursive Expression
     #       },
     #       dimensions: {
-    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #         key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #         values: ["Value"],
     #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #       },
@@ -6291,8 +6461,16 @@ module Aws::CostExplorer
     # Updates status for cost allocation tags in bulk, with maximum batch
     # size of 20. If the tag status that's updated is the same as the
     # existing tag status, the request doesn't fail. Instead, it doesn't
-    # have any effect on the tag status (for example, activating the active
-    # tag).
+    # change the tag status (for example, activating the active tag). If
+    # some tag keys in the request don't exist, the operation updates the
+    # other tag keys and returns an entry in `Errors` for each missing key.
+    #
+    # If none of the tag keys exist, the request fails with a
+    # `ValidationException`. Check that the tag keys exist, then try again.
+    # If the update would take your account over its quota of active cost
+    # allocation tag keys, the request fails with a `ValidationException`.
+    # In that case, the request doesn't change the status of any tag key.
+    # You can't include the same tag key more than once in a request.
     #
     # @option params [required, Array<Types::CostAllocationTagStatusEntry>] :cost_allocation_tags_status
     #   The list of `CostAllocationTagStatusEntry` objects that are used to
@@ -6329,9 +6507,10 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Updates an existing cost category. Changes made to the cost category
-    # rules will be used to categorize the current month’s expenses and
-    # future expenses. This won’t change categorization for the previous
+    # Updates an existing cost category. Changes apply from
+    # `EffectiveStart`, or from the first day of the current month if you
+    # don't specify it. To apply changes to earlier months, set
+    # `EffectiveStart` to the first day of a month in the previous 12
     # months.
     #
     # @option params [required, String] :cost_category_arn
@@ -6390,7 +6569,7 @@ module Aws::CostExplorer
     #             # recursive Expression
     #           },
     #           dimensions: {
-    #             key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE
+    #             key: "AZ", # accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, PAYER_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, AGREEMENT_END_DATE_TIME_AFTER, AGREEMENT_END_DATE_TIME_BEFORE, INVOICING_ENTITY, ANOMALY_TOTAL_IMPACT_ABSOLUTE, ANOMALY_TOTAL_IMPACT_PERCENTAGE, PRODUCT_ATTRIBUTE, IDENTITY_CENTER_USER, IAM_PRINCIPAL, IDENTITY_CENTER_GROUP
     #             values: ["Value"],
     #             match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, CASE_SENSITIVE, CASE_INSENSITIVE, GREATER_THAN_OR_EQUAL
     #           },
@@ -6465,7 +6644,7 @@ module Aws::CostExplorer
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-costexplorer'
-      context[:gem_version] = '1.168.0'
+      context[:gem_version] = '1.173.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

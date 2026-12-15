@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.31.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.30.0 (2026-12-09)
+------------------
+
+* Feature - Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+
+1.29.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.28.0 (2026-11-20)
+------------------
+
+* Feature - Adds Arabic (ara) as a supported language for subtitling transcription and custom vocabulary dictionaries.
+
+1.27.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.26.0 (2026-11-17)
 ------------------
 

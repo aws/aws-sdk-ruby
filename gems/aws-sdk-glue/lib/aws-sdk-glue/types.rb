@@ -475,16 +475,39 @@ module Aws::Glue
       include Aws::Structure
     end
 
-    # A reference to a form type that is included in an asset type.
+    # A form to set on an asset, consisting of the form type identifier and
+    # its JSON content.
     #
     # @!attribute [rw] form_type_identifier
-    #   The identifier of the referenced form type.
+    #   The identifier of the form type that defines this form's schema.
+    #   This field is required.
     #   @return [String]
     #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetTypeFormReference AWS API Documentation
+    # @!attribute [rw] content
+    #   The JSON content of the form, conforming to the schema of the
+    #   specified form type.
+    #   @return [String]
     #
-    class AssetTypeFormReference < Struct.new(
-      :form_type_identifier)
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetFormInput AWS API Documentation
+    #
+    class AssetFormInput < Struct.new(
+      :form_type_identifier,
+      :content)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A form that is included in an asset type, identified by the form type
+    # that defines its schema.
+    #
+    # @!attribute [rw] form_type_id
+    #   The identifier of the form type that defines the form's schema.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetTypeFormOutput AWS API Documentation
+    #
+    class AssetTypeFormOutput < Struct.new(
+      :form_type_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -504,6 +527,66 @@ module Aws::Glue
     class AssetTypeItem < Struct.new(
       :id,
       :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The export setting for asset metadata.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether asset metadata is exported to S3 Tables. Valid values are
+    #   `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetsExport AWS API Documentation
+    #
+    class AssetsExport < Struct.new(
+      :s3_tables_export)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The export setting and current export state for asset metadata.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether asset metadata is exported to S3 Tables. Valid values are
+    #   `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_tables_export_state
+    #   The current state of the asset metadata export to S3 Tables.
+    #   @return [Types::S3TablesExportState]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetsExportResult AWS API Documentation
+    #
+    class AssetsExportResult < Struct.new(
+      :s3_tables_export,
+      :s3_tables_export_state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configuration for synchronizing assets from the external data source.
+    #
+    # @!attribute [rw] status
+    #   Whether assets synchronization is `ENABLED` or `DISABLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] refresh_interval_minutes
+    #   How often assets are synchronized, in minutes. The minimum is 1440
+    #   (one day) and the maximum is 10080 (seven days).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] managed_crawler_details
+    #   Details of the managed crawler that performs assets synchronization.
+    #   @return [Types::ManagedCrawlerDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssetsSyncConfiguration AWS API Documentation
+    #
+    class AssetsSyncConfiguration < Struct.new(
+      :status,
+      :refresh_interval_minutes,
+      :managed_crawler_details)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -547,7 +630,7 @@ module Aws::Glue
       include Aws::Structure
     end
 
-    # @!attribute [rw] asset_identifier
+    # @!attribute [rw] asset_id
     #   The unique identifier of the asset.
     #   @return [String]
     #
@@ -555,7 +638,7 @@ module Aws::Glue
     #   The name of the iterable form, if the association targets an item.
     #   @return [String]
     #
-    # @!attribute [rw] item_identifier
+    # @!attribute [rw] item_id
     #   The identifier of the item within the iterable form, if applicable.
     #   @return [String]
     #
@@ -566,9 +649,9 @@ module Aws::Glue
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/AssociateGlossaryTermsResponse AWS API Documentation
     #
     class AssociateGlossaryTermsResponse < Struct.new(
-      :asset_identifier,
+      :asset_id,
       :iterable_form_name,
-      :item_identifier,
+      :item_id,
       :glossary_terms)
       SENSITIVE = []
       include Aws::Structure
@@ -700,6 +783,11 @@ module Aws::Glue
     #   authentication configuration.
     #   @return [String]
     #
+    # @!attribute [rw] credential_broker_properties
+    #   Credential broker settings used to obtain OAuth tokens for this
+    #   connection.
+    #   @return [Types::CredentialBrokerProperties]
+    #
     # @!attribute [rw] o_auth_2_properties
     #   The properties for OAuth2 authentication.
     #   @return [Types::OAuth2Properties]
@@ -710,6 +798,7 @@ module Aws::Glue
       :authentication_type,
       :secret_arn,
       :kms_key_arn,
+      :credential_broker_properties,
       :o_auth_2_properties)
       SENSITIVE = []
       include Aws::Structure
@@ -738,6 +827,11 @@ module Aws::Glue
     #   as input in the request and stored in the Secret Manager.
     #   @return [String]
     #
+    # @!attribute [rw] credential_broker_properties
+    #   Credential broker settings used to obtain OAuth tokens for this
+    #   connection.
+    #   @return [Types::CredentialBrokerProperties]
+    #
     # @!attribute [rw] basic_authentication_credentials
     #   The credentials used when the authentication type is basic
     #   authentication.
@@ -755,6 +849,7 @@ module Aws::Glue
       :o_auth_2_properties,
       :secret_arn,
       :kms_key_arn,
+      :credential_broker_properties,
       :basic_authentication_credentials,
       :custom_authentication_credentials)
       SENSITIVE = [:custom_authentication_credentials]
@@ -2402,6 +2497,25 @@ module Aws::Glue
       :table,
       :additional_delta_options,
       :output_schemas)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A problem with a change to the catalog discovery mode.
+    #
+    # @!attribute [rw] error_code
+    #   The code that identifies the problem.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A description of the problem.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/CatalogDiscoveryError AWS API Documentation
+    #
+    class CatalogDiscoveryError < Struct.new(
+      :error_code,
+      :error_message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5431,6 +5545,18 @@ module Aws::Glue
     #   The number of tables deleted by this crawler.
     #   @return [Integer]
     #
+    # @!attribute [rw] assets_created
+    #   The number of assets created by this crawler.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] assets_updated
+    #   The number of assets updated by this crawler.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] assets_deleted
+    #   The number of assets deleted by this crawler.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/CrawlerMetrics AWS API Documentation
     #
     class CrawlerMetrics < Struct.new(
@@ -5441,7 +5567,10 @@ module Aws::Glue
       :median_runtime_seconds,
       :tables_created,
       :tables_updated,
-      :tables_deleted)
+      :tables_deleted,
+      :assets_created,
+      :assets_updated,
+      :assets_deleted)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5537,6 +5666,10 @@ module Aws::Glue
     #   Specifies Apache Hudi data store targets.
     #   @return [Array<Types::HudiTarget>]
     #
+    # @!attribute [rw] lineage_targets
+    #   Specifies lineage targets.
+    #   @return [Array<Types::LineageTarget>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/CrawlerTargets AWS API Documentation
     #
     class CrawlerTargets < Struct.new(
@@ -5547,7 +5680,8 @@ module Aws::Glue
       :catalog_targets,
       :delta_targets,
       :iceberg_targets,
-      :hudi_targets)
+      :hudi_targets,
+      :lineage_targets)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -8545,6 +8679,35 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # Credential broker settings used to obtain OAuth tokens for a
+    # connection.
+    #
+    # @!attribute [rw] credential_provider_arn
+    #   The Amazon Resource Name (ARN) of the credential broker OAuth
+    #   credential provider used to obtain credentials for this connection.
+    #   @return [String]
+    #
+    # @!attribute [rw] o_auth_2_grant_type
+    #   The OAuth2 grant type the credential broker uses to obtain tokens.
+    #   Must be one of `CLIENT_CREDENTIALS`, `TOKEN_EXCHANGE`, `JWT_BEARER`,
+    #   or `AUTHORIZATION_CODE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] scopes
+    #   The list of OAuth scopes requested from the credential broker. If
+    #   omitted, the credential provider's default scopes are used.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/CredentialBrokerProperties AWS API Documentation
+    #
+    class CredentialBrokerProperties < Struct.new(
+      :credential_provider_arn,
+      :o_auth_2_grant_type,
+      :scopes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A classifier for custom `CSV` content.
     #
     # @!attribute [rw] name
@@ -9431,6 +9594,43 @@ module Aws::Glue
       :observation_mode,
       :data_quality_rule_results,
       :observation_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The export setting for data quality results.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether data quality results are exported to S3 Tables. Valid values
+    #   are `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DataQualityExport AWS API Documentation
+    #
+    class DataQualityExport < Struct.new(
+      :s3_tables_export)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The export setting and current export state for data quality results.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether data quality results are exported to S3 Tables. Valid values
+    #   are `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_tables_export_state
+    #   The current state of the data quality results export to S3 Tables.
+    #   Data quality results are exported as they are produced, so this
+    #   export has no `ENABLING` state.
+    #   @return [Types::S3TablesExportState]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DataQualityExportResult AWS API Documentation
+    #
+    class DataQualityExportResult < Struct.new(
+      :s3_tables_export,
+      :s3_tables_export_state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10718,22 +10918,6 @@ module Aws::Glue
     #
     class DeleteAssetResponse < Aws::EmptyStructure; end
 
-    # @!attribute [rw] identifier
-    #   The identifier of the asset type to delete.
-    #   @return [String]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetTypeRequest AWS API Documentation
-    #
-    class DeleteAssetTypeRequest < Struct.new(
-      :identifier)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetTypeResponse AWS API Documentation
-    #
-    class DeleteAssetTypeResponse < Aws::EmptyStructure; end
-
     # @!attribute [rw] asset_identifier
     #   The unique identifier of the asset from which to delete the
     #   attachment.
@@ -10765,7 +10949,7 @@ module Aws::Glue
       include Aws::Structure
     end
 
-    # @!attribute [rw] asset_identifier
+    # @!attribute [rw] asset_id
     #   The unique identifier of the asset.
     #   @return [String]
     #
@@ -10773,16 +10957,21 @@ module Aws::Glue
     #   The name of the iterable form, if the deletion targets an item.
     #   @return [String]
     #
-    # @!attribute [rw] item_identifier
+    # @!attribute [rw] item_id
     #   The identifier of the item within the iterable form, if applicable.
+    #   @return [String]
+    #
+    # @!attribute [rw] attachment_name
+    #   The name of the attachment that was deleted.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAttachmentResponse AWS API Documentation
     #
     class DeleteAttachmentResponse < Struct.new(
-      :asset_identifier,
+      :asset_id,
       :iterable_form_name,
-      :item_identifier)
+      :item_id,
+      :attachment_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12485,7 +12674,7 @@ module Aws::Glue
       include Aws::Structure
     end
 
-    # @!attribute [rw] asset_identifier
+    # @!attribute [rw] asset_id
     #   The unique identifier of the asset.
     #   @return [String]
     #
@@ -12494,7 +12683,7 @@ module Aws::Glue
     #   item.
     #   @return [String]
     #
-    # @!attribute [rw] item_identifier
+    # @!attribute [rw] item_id
     #   The identifier of the item within the iterable form, if applicable.
     #   @return [String]
     #
@@ -12505,9 +12694,9 @@ module Aws::Glue
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DisassociateGlossaryTermsResponse AWS API Documentation
     #
     class DisassociateGlossaryTermsResponse < Struct.new(
-      :asset_identifier,
+      :asset_id,
       :iterable_form_name,
-      :item_identifier,
+      :item_id,
       :glossary_terms)
       SENSITIVE = []
       include Aws::Structure
@@ -13289,12 +13478,18 @@ module Aws::Glue
     #   data source.
     #   @return [String]
     #
+    # @!attribute [rw] sync_configuration
+    #   Configuration for synchronizing assets and lineage from the external
+    #   data source into the federated catalog.
+    #   @return [Types::SyncConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/FederatedCatalog AWS API Documentation
     #
     class FederatedCatalog < Struct.new(
       :identifier,
       :connection_name,
-      :connection_type)
+      :connection_type,
+      :sync_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -13985,11 +14180,17 @@ module Aws::Glue
     #   The name of the form type.
     #   @return [String]
     #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the form type was last updated. This value is
+    #   not returned for built-in form types.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/FormTypeItem AWS API Documentation
     #
     class FormTypeItem < Struct.new(
       :id,
-      :name)
+      :name,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -14090,7 +14291,7 @@ module Aws::Glue
     #
     # @!attribute [rw] forms
     #   The forms that make up the asset type, keyed by form name.
-    #   @return [Hash<String,Types::AssetTypeFormReference>]
+    #   @return [Hash<String,Types::AssetTypeFormOutput>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetAssetTypeResponse AWS API Documentation
     #
@@ -14200,6 +14401,35 @@ module Aws::Glue
     class GetBlueprintRunsResponse < Struct.new(
       :blueprint_runs,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscoveryInput AWS API Documentation
+    #
+    class GetCatalogDiscoveryInput < Aws::EmptyStructure; end
+
+    # The catalog discovery mode returned by the `GetCatalogDiscovery`
+    # operation.
+    #
+    # @!attribute [rw] mode
+    #   Whether business context and search is turned on for the Data
+    #   Catalog. Valid values are `OPTED_IN` and `OPTED_OUT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] errors
+    #   The problems with the last change to the catalog discovery mode.
+    #   This includes the work that Glue runs in the background after the
+    #   change. The list is empty when nothing failed.
+    #   @return [Array<Types::CatalogDiscoveryError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscoveryOutput AWS API Documentation
+    #
+    class GetCatalogDiscoveryOutput < Struct.new(
+      :mode,
+      :errors)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -14930,24 +15160,6 @@ module Aws::Glue
     # The export configuration returned by the
     # `GetDataCatalogExportConfiguration` operation.
     #
-    # @!attribute [rw] export_setting
-    #   The export setting for the data catalog. Valid values are `ENABLED`
-    #   and `DISABLED`.
-    #   @return [String]
-    #
-    # @!attribute [rw] status
-    #   The current status of the export. Valid values are `ENABLING`,
-    #   `ENABLED`, `DISABLING`, `DISABLED`, and `FAILED`.
-    #   @return [String]
-    #
-    # @!attribute [rw] encryption_configuration
-    #   The encryption configuration for the exported data.
-    #   @return [Types::ExportEncryptionConfiguration]
-    #
-    # @!attribute [rw] s3_table_bucket_arn
-    #   The ARN of the S3 Tables bucket where catalog metadata is exported.
-    #   @return [String]
-    #
     # @!attribute [rw] created_at
     #   The timestamp at which the export configuration was created.
     #   @return [Time]
@@ -14956,15 +15168,34 @@ module Aws::Glue
     #   The timestamp at which the export configuration was last updated.
     #   @return [Time]
     #
+    # @!attribute [rw] s3_tables_configuration
+    #   The S3 Tables configuration for the export, including the table
+    #   bucket that holds the exported catalog metadata and its encryption
+    #   configuration.
+    #   @return [Types::S3TablesConfigurationResult]
+    #
+    # @!attribute [rw] assets
+    #   The export setting and current export state for asset metadata.
+    #   @return [Types::AssetsExportResult]
+    #
+    # @!attribute [rw] lineage
+    #   The export setting and current export state for lineage events.
+    #   @return [Types::LineageExportResult]
+    #
+    # @!attribute [rw] data_quality
+    #   The export setting and current export state for data quality
+    #   results.
+    #   @return [Types::DataQualityExportResult]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetDataCatalogExportConfigurationOutput AWS API Documentation
     #
     class GetDataCatalogExportConfigurationOutput < Struct.new(
-      :export_setting,
-      :status,
-      :encryption_configuration,
-      :s3_table_bucket_arn,
       :created_at,
-      :updated_at)
+      :updated_at,
+      :s3_tables_configuration,
+      :assets,
+      :lineage,
+      :data_quality)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -15992,12 +16223,18 @@ module Aws::Glue
     #   The Smithy IDL schema of the form type.
     #   @return [String]
     #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the form type was last updated. This value is
+    #   not returned for built-in form types.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetFormTypeResponse AWS API Documentation
     #
     class GetFormTypeResponse < Struct.new(
       :id,
       :name,
-      :schema)
+      :schema,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16026,12 +16263,22 @@ module Aws::Glue
     #   The description of the glossary.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The timestamp at which the glossary was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the glossary was last updated.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetGlossaryResponse AWS API Documentation
     #
     class GetGlossaryResponse < Struct.new(
       :id,
       :name,
-      :description)
+      :description,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16068,6 +16315,14 @@ module Aws::Glue
     #   The long description of the glossary term.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The timestamp at which the glossary term was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the glossary term was last updated.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetGlossaryTermResponse AWS API Documentation
     #
     class GetGlossaryTermResponse < Struct.new(
@@ -16075,7 +16330,9 @@ module Aws::Glue
       :glossary_id,
       :name,
       :short_description,
-      :long_description)
+      :long_description,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16454,6 +16711,75 @@ module Aws::Glue
     class GetJobsResponse < Struct.new(
       :jobs,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] identifier
+    #   The identifier of the lineage node that you want to get. Both a
+    #   lineage node identifier and the `SourceIdentifier` of the lineage
+    #   node are supported.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNodeRequest AWS API Documentation
+    #
+    class GetLineageNodeRequest < Struct.new(
+      :identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The lineage node returned by the `GetLineageNode` operation.
+    #
+    # @!attribute [rw] id
+    #   The ID of the lineage node.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the type of the specified lineage node.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_identifier
+    #   The source identifier of the lineage node, such as the ARN of a Data
+    #   Catalog table.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_timestamp
+    #   The timestamp of the event described in the lineage node.
+    #   @return [Time]
+    #
+    # @!attribute [rw] name
+    #   The name of the lineage node.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the lineage node.
+    #   @return [String]
+    #
+    # @!attribute [rw] upstream_nodes
+    #   The upstream nodes of the specified lineage node.
+    #   @return [Array<Types::LineageNodeReference>]
+    #
+    # @!attribute [rw] downstream_nodes
+    #   The downstream nodes of the specified lineage node.
+    #   @return [Array<Types::LineageNodeReference>]
+    #
+    # @!attribute [rw] forms_output
+    #   The metadata of the specified lineage node, as a list of forms.
+    #   @return [Array<Types::LineageForm>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNodeResponse AWS API Documentation
+    #
+    class GetLineageNodeResponse < Struct.new(
+      :id,
+      :type_name,
+      :source_identifier,
+      :event_timestamp,
+      :name,
+      :description,
+      :upstream_nodes,
+      :downstream_nodes,
+      :forms_output)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -17793,6 +18119,71 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # @!attribute [rw] system_table_type
+    #   The type of the system table to retrieve. Valid values are
+    #   `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTableRequest AWS API Documentation
+    #
+    class GetSystemTableRequest < Struct.new(
+      :system_table_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] system_table_type
+    #   The type of the system table.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current status of the system table. Valid values are:
+    #
+    #   * `ENABLED` – The table has been enabled, but provisioning has not
+    #     yet started.
+    #
+    #   * `IN_PROGRESS` – The table is being provisioned.
+    #
+    #   * `ACTIVE` – The table is provisioned and data is being published to
+    #     it.
+    #
+    #   * `FAILED` – Provisioning failed. See `StatusDetails` for the
+    #     reason.
+    #
+    #   * `INACTIVE` – The table is no longer receiving data.
+    #   @return [String]
+    #
+    # @!attribute [rw] table_arn
+    #   The Amazon Resource Name (ARN) of the system table. This field is
+    #   not returned until the table has been provisioned.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_details
+    #   Additional details about the status of the system table, such as the
+    #   reason for a `FAILED` status.
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption configuration of the system table.
+    #   @return [Types::SystemTableEncryptionConfiguration]
+    #
+    # @!attribute [rw] additional_configuration
+    #   A map of additional configuration properties for the system table.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTableResponse AWS API Documentation
+    #
+    class GetSystemTableResponse < Struct.new(
+      :system_table_type,
+      :status,
+      :table_arn,
+      :status_details,
+      :encryption_configuration,
+      :additional_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] catalog_id
     #   The Catalog ID of the table.
     #   @return [String]
@@ -18955,12 +19346,22 @@ module Aws::Glue
     #   The description of the glossary.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The timestamp at which the glossary was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the glossary was last updated.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GlossaryItem AWS API Documentation
     #
     class GlossaryItem < Struct.new(
       :id,
       :name,
-      :description)
+      :description,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -18979,12 +19380,22 @@ module Aws::Glue
     #   The short description of the glossary term.
     #   @return [String]
     #
+    # @!attribute [rw] created_at
+    #   The timestamp at which the glossary term was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp at which the glossary term was last updated.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GlossaryTermItem AWS API Documentation
     #
     class GlossaryTermItem < Struct.new(
       :id,
       :name,
-      :short_description)
+      :short_description,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -22815,6 +23226,117 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # The export setting for lineage events.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether lineage events are exported to S3 Tables. Valid values are
+    #   `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageExport AWS API Documentation
+    #
+    class LineageExport < Struct.new(
+      :s3_tables_export)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The export setting and current export state for lineage events.
+    #
+    # @!attribute [rw] s3_tables_export
+    #   Whether lineage events are exported to S3 Tables. Valid values are
+    #   `ENABLED` and `DISABLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_tables_export_state
+    #   The current state of the lineage events export to S3 Tables.
+    #   @return [Types::S3TablesExportState]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageExportResult AWS API Documentation
+    #
+    class LineageExportResult < Struct.new(
+      :s3_tables_export,
+      :s3_tables_export_state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The details of a metadata form on a lineage node.
+    #
+    # @!attribute [rw] type_name
+    #   The name of the metadata form type.
+    #   @return [String]
+    #
+    # @!attribute [rw] content
+    #   The content of the metadata form, as a JSON string.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageForm AWS API Documentation
+    #
+    class LineageForm < Struct.new(
+      :type_name,
+      :content)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A reference to a lineage node, returned in the upstream and downstream
+    # node lists. Use its ID with `GetLineageNode` to retrieve the full
+    # node.
+    #
+    # @!attribute [rw] id
+    #   The ID of the referenced lineage node.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageNodeReference AWS API Documentation
+    #
+    class LineageNodeReference < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configuration for synchronizing lineage from the external data source.
+    #
+    # @!attribute [rw] status
+    #   Whether lineage synchronization is `ENABLED` or `DISABLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] refresh_interval_minutes
+    #   How often lineage is synchronized, in minutes. The minimum is 1440
+    #   (one day) and the maximum is 10080 (seven days).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] managed_crawler_details
+    #   Details of the managed crawler that performs lineage
+    #   synchronization.
+    #   @return [Types::ManagedCrawlerDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageSyncConfiguration AWS API Documentation
+    #
+    class LineageSyncConfiguration < Struct.new(
+      :status,
+      :refresh_interval_minutes,
+      :managed_crawler_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies a lineage source from which the crawler synchronizes
+    # lineage.
+    #
+    # @!attribute [rw] connection_name
+    #   The name of the connection to use to connect to the lineage source.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/LineageTarget AWS API Documentation
+    #
+    class LineageTarget < Struct.new(
+      :connection_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] max_results
     #   The maximum number of results to return in the response.
     #   @return [Integer]
@@ -24607,6 +25129,33 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # Details of a crawler that Glue creates and manages to synchronize a
+    # federated catalog.
+    #
+    # @!attribute [rw] crawler_arn
+    #   The ARN of the managed crawler.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The provisioning status of the managed crawler: `PROVISIONING`,
+    #   `PROVISIONED`, or `FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] error
+    #   The error that occurred when provisioning the managed crawler
+    #   failed.
+    #   @return [Types::ErrorDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/ManagedCrawlerDetails AWS API Documentation
+    #
+    class ManagedCrawlerDetails < Struct.new(
+      :crawler_arn,
+      :status,
+      :error)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies the mapping of data property keys.
     #
     # @!attribute [rw] to_key
@@ -26043,6 +26592,26 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # @!attribute [rw] event
+    #   The lineage event that you want to post, in OpenLineage format.
+    #   Supported event types are run events and dataset events.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEventRequest AWS API Documentation
+    #
+    class PostLineageEventRequest < Struct.new(
+      :event)
+      SENSITIVE = [:event]
+      include Aws::Structure
+    end
+
+    # The response of the `PostLineageEvent` operation. The operation
+    # returns no data.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEventResponse AWS API Documentation
+    #
+    class PostLineageEventResponse < Aws::EmptyStructure; end
+
     # Specifies a PostgresSQL data source in the Glue Data Catalog.
     #
     # @!attribute [rw] name
@@ -26387,8 +26956,9 @@ module Aws::Glue
       include Aws::Structure
     end
 
-    # @!attribute [rw] asset_type_id
-    #   The identifier of the asset type for the asset.
+    # @!attribute [rw] asset_type_identifier
+    #   The identifier of the asset type for the asset. This field is
+    #   required.
     #   @return [String]
     #
     # @!attribute [rw] identifier
@@ -26407,7 +26977,7 @@ module Aws::Glue
     # @!attribute [rw] forms
     #   The forms to set on the asset, keyed by form name. Each entry
     #   specifies the form type and its JSON content.
-    #   @return [Hash<String,Types::AssetFormEntry>]
+    #   @return [Hash<String,Types::AssetFormInput>]
     #
     # @!attribute [rw] client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -26420,7 +26990,7 @@ module Aws::Glue
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetRequest AWS API Documentation
     #
     class PutAssetRequest < Struct.new(
-      :asset_type_id,
+      :asset_type_identifier,
       :identifier,
       :name,
       :description,
@@ -26442,6 +27012,10 @@ module Aws::Glue
     #   The description of the asset.
     #   @return [String]
     #
+    # @!attribute [rw] asset_type_id
+    #   The identifier of the asset type for this asset.
+    #   @return [String]
+    #
     # @!attribute [rw] created_at
     #   The timestamp at which the asset was created.
     #   @return [Time]
@@ -26456,56 +27030,8 @@ module Aws::Glue
       :id,
       :name,
       :description,
+      :asset_type_id,
       :created_at,
-      :forms)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] name
-    #   The name of the asset type.
-    #   @return [String]
-    #
-    # @!attribute [rw] forms
-    #   The forms that make up the asset type, keyed by form name. Each
-    #   entry references the form type that defines the form's schema.
-    #   @return [Hash<String,Types::AssetTypeFormReference>]
-    #
-    # @!attribute [rw] client_token
-    #   A unique, case-sensitive identifier that you provide to ensure the
-    #   idempotency of the request.
-    #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.
-    #   @return [String]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetTypeRequest AWS API Documentation
-    #
-    class PutAssetTypeRequest < Struct.new(
-      :name,
-      :forms,
-      :client_token)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] id
-    #   The identifier of the asset type.
-    #   @return [String]
-    #
-    # @!attribute [rw] name
-    #   The name of the asset type.
-    #   @return [String]
-    #
-    # @!attribute [rw] forms
-    #   The forms that make up the asset type, keyed by form name.
-    #   @return [Hash<String,Types::AssetTypeFormReference>]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetTypeResponse AWS API Documentation
-    #
-    class PutAssetTypeResponse < Struct.new(
-      :id,
-      :name,
       :forms)
       SENSITIVE = []
       include Aws::Structure
@@ -26535,8 +27061,9 @@ module Aws::Glue
     #   specified form type.
     #   @return [String]
     #
-    # @!attribute [rw] form_type_id
-    #   The identifier of the form type for this attachment.
+    # @!attribute [rw] form_type_identifier
+    #   The identifier of the form type for this attachment. This field is
+    #   required.
     #   @return [String]
     #
     # @!attribute [rw] client_token
@@ -26555,13 +27082,13 @@ module Aws::Glue
       :item_identifier,
       :attachment_name,
       :content,
-      :form_type_id,
+      :form_type_identifier,
       :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] asset_identifier
+    # @!attribute [rw] asset_id
     #   The unique identifier of the asset.
     #   @return [String]
     #
@@ -26569,12 +27096,16 @@ module Aws::Glue
     #   The name of the iterable form, if the attachment targets an item.
     #   @return [String]
     #
-    # @!attribute [rw] item_identifier
+    # @!attribute [rw] item_id
     #   The identifier of the item within the iterable form, if applicable.
     #   @return [String]
     #
     # @!attribute [rw] attachment_name
     #   The name of the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] content
+    #   The JSON content of the form that was attached.
     #   @return [String]
     #
     # @!attribute [rw] form_type_id
@@ -26584,11 +27115,48 @@ module Aws::Glue
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAttachmentResponse AWS API Documentation
     #
     class PutAttachmentResponse < Struct.new(
-      :asset_identifier,
+      :asset_id,
       :iterable_form_name,
-      :item_identifier,
+      :item_id,
       :attachment_name,
+      :content,
       :form_type_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] mode
+    #   The catalog discovery mode to set. Valid values are `OPTED_IN` and
+    #   `OPTED_OUT`. This field is required.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscoveryInput AWS API Documentation
+    #
+    class PutCatalogDiscoveryInput < Struct.new(
+      :mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The catalog discovery mode returned by the `PutCatalogDiscovery`
+    # operation.
+    #
+    # @!attribute [rw] mode
+    #   The catalog discovery mode that is set.
+    #   @return [String]
+    #
+    # @!attribute [rw] errors
+    #   The problems that occurred while Glue set up the change and that you
+    #   can fix, such as a missing permission. The mode is still set. After
+    #   you fix a problem, call `PutCatalogDiscovery` again with the same
+    #   mode to run the setup again. The list is empty when nothing failed.
+    #   @return [Array<Types::CatalogDiscoveryError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscoveryOutput AWS API Documentation
+    #
+    class PutCatalogDiscoveryOutput < Struct.new(
+      :mode,
+      :errors)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -26616,17 +27184,6 @@ module Aws::Glue
     #
     class PutDataCatalogEncryptionSettingsResponse < Aws::EmptyStructure; end
 
-    # @!attribute [rw] export_setting
-    #   The export setting for the data catalog. Specify `ENABLED` to start
-    #   exporting catalog metadata to S3 Tables, or `DISABLED` to stop
-    #   exporting. This field is required.
-    #   @return [String]
-    #
-    # @!attribute [rw] encryption_configuration
-    #   The encryption configuration for the exported data. If not
-    #   specified, the default encryption settings are used.
-    #   @return [Types::ExportEncryptionConfiguration]
-    #
     # @!attribute [rw] client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request.
@@ -26635,12 +27192,44 @@ module Aws::Glue
     #   not need to pass this option.
     #   @return [String]
     #
+    # @!attribute [rw] s3_tables_configuration
+    #   The S3 Tables configuration for the export. The encryption
+    #   configuration applies only when Glue creates the table bucket that
+    #   holds the exported catalog metadata. If not specified, the default
+    #   encryption settings are used.
+    #   @return [Types::S3TablesConfiguration]
+    #
+    # @!attribute [rw] assets
+    #   The export setting for asset metadata. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting asset metadata to S3 Tables, or to
+    #   `DISABLED` to stop exporting.
+    #   @return [Types::AssetsExport]
+    #
+    # @!attribute [rw] lineage
+    #   The export setting for lineage events. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting lineage events to the `lineage.events`
+    #   table in the same `aws-catalog` table bucket and with the same
+    #   encryption configuration as the catalog metadata export, or to
+    #   `DISABLED` to stop exporting.
+    #   @return [Types::LineageExport]
+    #
+    # @!attribute [rw] data_quality
+    #   The export setting for data quality results. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting Glue Data Quality results to tables in
+    #   the same `aws-catalog` table bucket and with the same encryption
+    #   configuration as the catalog metadata export, or to `DISABLED` to
+    #   stop exporting. Results produced before the export is enabled are
+    #   not exported.
+    #   @return [Types::DataQualityExport]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutDataCatalogExportConfigurationInput AWS API Documentation
     #
     class PutDataCatalogExportConfigurationInput < Struct.new(
-      :export_setting,
-      :encryption_configuration,
-      :client_token)
+      :client_token,
+      :s3_tables_configuration,
+      :assets,
+      :lineage,
+      :data_quality)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -26648,19 +27237,29 @@ module Aws::Glue
     # The export configuration returned by the
     # `PutDataCatalogExportConfiguration` operation.
     #
-    # @!attribute [rw] export_setting
-    #   The export setting for the data catalog.
-    #   @return [String]
+    # @!attribute [rw] s3_tables_configuration
+    #   The S3 Tables configuration for the export.
+    #   @return [Types::S3TablesConfiguration]
     #
-    # @!attribute [rw] encryption_configuration
-    #   The encryption configuration for the exported data.
-    #   @return [Types::ExportEncryptionConfiguration]
+    # @!attribute [rw] assets
+    #   The export setting for asset metadata.
+    #   @return [Types::AssetsExport]
+    #
+    # @!attribute [rw] lineage
+    #   The export setting for lineage events.
+    #   @return [Types::LineageExport]
+    #
+    # @!attribute [rw] data_quality
+    #   The export setting for data quality results.
+    #   @return [Types::DataQualityExport]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutDataCatalogExportConfigurationOutput AWS API Documentation
     #
     class PutDataCatalogExportConfigurationOutput < Struct.new(
-      :export_setting,
-      :encryption_configuration)
+      :s3_tables_configuration,
+      :assets,
+      :lineage,
+      :data_quality)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -29177,6 +29776,59 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # The S3 Tables configuration for a data catalog export.
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption configuration for the table bucket that holds the
+    #   exported catalog metadata. It applies only when Glue creates the
+    #   table bucket.
+    #   @return [Types::ExportEncryptionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/S3TablesConfiguration AWS API Documentation
+    #
+    class S3TablesConfiguration < Struct.new(
+      :encryption_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The S3 Tables configuration for a data catalog export, including the
+    # table bucket that holds the exported catalog metadata.
+    #
+    # @!attribute [rw] table_bucket_arn
+    #   The ARN of the S3 table bucket that holds the exported catalog
+    #   metadata.
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption configuration for the table bucket that holds the
+    #   exported catalog metadata.
+    #   @return [Types::ExportEncryptionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/S3TablesConfigurationResult AWS API Documentation
+    #
+    class S3TablesConfigurationResult < Struct.new(
+      :table_bucket_arn,
+      :encryption_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The state of an export to S3 Tables. Glue sets this state.
+    #
+    # @!attribute [rw] status
+    #   The current status of the export. Valid values are `ENABLING`,
+    #   `ENABLED`, `DISABLING`, `DISABLED`, and `FAILED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/S3TablesExportState AWS API Documentation
+    #
+    class S3TablesExportState < Struct.new(
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies a data store in Amazon Simple Storage Service (Amazon S3).
     #
     # @!attribute [rw] path
@@ -29563,10 +30215,10 @@ module Aws::Glue
     #   The attribute name to filter on.
     #   @return [String]
     #
-    # @!attribute [rw] operator
-    #   The comparison operator. Valid values are `equals`, `greaterThan`,
-    #   `greaterThanOrEquals`, `lessThan`, `lessThanOrEquals`, and
-    #   `notExists`.
+    # @!attribute [rw] comparator
+    #   The comparison operator. Valid values are `EQUALS`, `GREATER_THAN`,
+    #   `GREATER_THAN_OR_EQUALS`, `LESS_THAN`, `LESS_THAN_OR_EQUALS`, and
+    #   `NOT_EXISTS`. This field is required.
     #   @return [String]
     #
     # @!attribute [rw] value
@@ -29577,7 +30229,7 @@ module Aws::Glue
     #
     class SearchAttributeFilter < Struct.new(
       :attribute,
-      :operator,
+      :comparator,
       :value)
       SENSITIVE = []
       include Aws::Structure
@@ -29703,13 +30355,17 @@ module Aws::Glue
     #   The unique identifier of the matched asset.
     #   @return [String]
     #
-    # @!attribute [rw] asset_name
+    # @!attribute [rw] name
     #   The name of the matched asset.
     #   @return [String]
     #
-    # @!attribute [rw] asset_description
+    # @!attribute [rw] description
     #   The description of the matched asset.
     #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp at which the matched asset was created.
+    #   @return [Time]
     #
     # @!attribute [rw] updated_at
     #   The timestamp at which the matched asset was last updated.
@@ -29723,8 +30379,9 @@ module Aws::Glue
     #
     class SearchResultItem < Struct.new(
       :id,
-      :asset_name,
-      :asset_description,
+      :name,
+      :description,
+      :created_at,
       :updated_at,
       :asset_type_id)
       SENSITIVE = []
@@ -32282,6 +32939,56 @@ module Aws::Glue
       include Aws::Structure
     end
 
+    # Configures how a federated catalog is kept in sync with its external
+    # data source.
+    #
+    # @!attribute [rw] role_arn
+    #   The ARN of the IAM role that Glue assumes to synchronize the
+    #   federated catalog.
+    #   @return [String]
+    #
+    # @!attribute [rw] assets_sync_configuration
+    #   Configuration for synchronizing assets, such as databases and
+    #   tables.
+    #   @return [Types::AssetsSyncConfiguration]
+    #
+    # @!attribute [rw] lineage_sync_configuration
+    #   Configuration for synchronizing lineage.
+    #   @return [Types::LineageSyncConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/SyncConfiguration AWS API Documentation
+    #
+    class SyncConfiguration < Struct.new(
+      :role_arn,
+      :assets_sync_configuration,
+      :lineage_sync_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the encryption configuration for an Glue system table.
+    #
+    # @!attribute [rw] encryption_type
+    #   The type of encryption to use for the system table. Valid values are
+    #   `SSE_S3` and `SSE_KMS`.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_arn
+    #   The Amazon Resource Name (ARN) of the KMS key used to encrypt the
+    #   system table. This field is required when `EncryptionType` is
+    #   `SSE_KMS`, and must not be specified when `EncryptionType` is
+    #   `SSE_S3`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/SystemTableEncryptionConfiguration AWS API Documentation
+    #
+    class SystemTableEncryptionConfiguration < Struct.new(
+      :encryption_type,
+      :kms_key_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a collection of related data organized in columns and rows.
     #
     # @!attribute [rw] name
@@ -34644,7 +35351,8 @@ module Aws::Glue
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   The updated description of the glossary.
+    #   The new description. Omit it to keep the current description; set it
+    #   to an empty string to clear it.
     #   @return [String]
     #
     # @!attribute [rw] client_token
@@ -34697,11 +35405,13 @@ module Aws::Glue
     #   @return [String]
     #
     # @!attribute [rw] short_description
-    #   The updated short description of the glossary term.
+    #   The new short description. Omit it to keep the current one; set it
+    #   to an empty string to clear it.
     #   @return [String]
     #
     # @!attribute [rw] long_description
-    #   The updated long description of the glossary term.
+    #   The new long description. Omit it to keep the current one; set it to
+    #   an empty string to clear it.
     #   @return [String]
     #
     # @!attribute [rw] client_token
@@ -35392,6 +36102,42 @@ module Aws::Glue
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] system_table_type
+    #   The type of the system table to update. Valid values are
+    #   `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
+    #   @return [String]
+    #
+    # @!attribute [rw] action
+    #   The action to perform on the system table. Valid values are `ENABLE`
+    #   and `DISABLE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption_configuration
+    #   The encryption configuration to apply to the system table. This
+    #   field is valid only when `Action` is `ENABLE`. If you don't specify
+    #   it, the table is encrypted using `SSE_S3`.
+    #   @return [Types::SystemTableEncryptionConfiguration]
+    #
+    # @!attribute [rw] additional_configuration
+    #   A map of additional configuration properties to apply to the system
+    #   table.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTableRequest AWS API Documentation
+    #
+    class UpdateSystemTableRequest < Struct.new(
+      :system_table_type,
+      :action,
+      :encryption_configuration,
+      :additional_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTableResponse AWS API Documentation
+    #
+    class UpdateSystemTableResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] catalog_id
     #   The Catalog ID of the table.

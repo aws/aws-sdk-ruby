@@ -102,6 +102,29 @@ module Aws
       ]
     }
 
+      type intent_filter_definition = {
+      groups: Array[
+        Params::intent_filter_group
+      ],
+      logical_operator: ("ANY" | "ALL" | "NONE")
+    }
+
+      type intent_filter_group = {
+      conditions: Array[
+        Params::intent_filter_condition
+      ],
+      logical_operator: ("ANY" | "ALL" | "NONE")
+    }
+
+      type intent_filter_condition = {
+      intent: {
+        intent_domain: ("DEFAULT"),
+        type: ("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")
+      },
+      comparison_operator: ("INCLUSIVE" | "EXCLUSIVE" | "CONTAINS" | "GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL" | "LESS_THAN_OR_EQUAL" | "EQUAL"),
+      values: Array[::String]
+    }
+
       type event_trigger_limits = {
       event_expiration: ::Integer?,
       periods: Array[

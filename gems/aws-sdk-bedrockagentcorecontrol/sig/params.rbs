@@ -175,6 +175,22 @@ module Aws
       capacity_provider_volume: {
         volume_name: ::String,
         mount_path: ::String
+      }?,
+      s3_bucket_mount: {
+        bucket: ::String,
+        mount_path: ::String,
+        prefix: ::String?,
+        s3_bucket_owner: ::String?,
+        s3_bucket_region: ::String?
+      }?
+    }
+
+      type capacity_provider_configuration = {
+      capacity_provider_arn: ::String,
+      operating_system_configuration: {
+        linux: {
+          privilege_mode: ("STANDARD" | "PRIVILEGED")?
+        }?
       }?
     }
 
@@ -316,7 +332,11 @@ module Aws
         }?
       },
       interception_points: Array[("REQUEST" | "RESPONSE")],
-      input_configuration: Params::interceptor_input_configuration?
+      input_configuration: Params::interceptor_input_configuration?,
+      response_interception_mode: ("BUFFERED" | "STREAM")?,
+      response_streaming_configuration: {
+        max_events_per_invocation: ::Integer?
+      }?
     }
 
       type match_principals = {
@@ -643,11 +663,15 @@ module Aws
       iam_credential_provider: {
         service: ::String,
         region: ::String?
+      }?,
+      svid_credential_provider: {
+        audiences: Array[::String]?,
+        signing_algorithm: ("RS256" | "ES384")?
       }?
     }
 
       type credential_provider_configuration = {
-      credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH"),
+      credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH" | "JWT_SVID"),
       credential_provider: Params::credential_provider?
     }
 
@@ -1260,6 +1284,18 @@ module Aws
       }?,
       stripe_privy: {
         credential_provider_arn: ::String
+      }?,
+      stripe: {
+        credential_provider_arn: ::String
+      }?,
+      pay_pal: {
+        credential_provider_arn: ::String
+      }?,
+      amazon_pay: {
+        credential_provider_arn: ::String
+      }?,
+      aws_billing: {
+        iam_role_arn: ::String
       }?
     }
 
@@ -1296,9 +1332,46 @@ module Aws
       authorization_id: ::String
     }
 
+      type stripe_configuration_input = {
+      restricted_key: ::String?,
+      restricted_key_source: ("MANAGED" | "EXTERNAL")?,
+      restricted_key_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      publishable_key: ::String?
+    }
+
+      type pay_pal_configuration_input = {
+      client_id: ::String,
+      client_secret: ::String?,
+      client_secret_source: ("MANAGED" | "EXTERNAL")?,
+      client_secret_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      environment: ("LIVE" | "SANDBOX")
+    }
+
+      type amazon_pay_configuration_input = {
+      merchant_id: ::String,
+      store_id: ::String,
+      authorization_token: ::String?,
+      authorization_token_source: ("MANAGED" | "EXTERNAL")?,
+      authorization_token_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      environment: ("LIVE" | "SANDBOX"),
+      amazon_pay_region: ("NA" | "EU")
+    }
+
       type payment_provider_configuration_input = {
       coinbase_cdp_configuration: Params::coinbase_cdp_configuration_input?,
-      stripe_privy_configuration: Params::stripe_privy_configuration_input?
+      stripe_privy_configuration: Params::stripe_privy_configuration_input?,
+      stripe_configuration: Params::stripe_configuration_input?,
+      pay_pal_configuration: Params::pay_pal_configuration_input?,
+      amazon_pay_configuration: Params::amazon_pay_configuration_input?
     }
 
       type policy_definition = {

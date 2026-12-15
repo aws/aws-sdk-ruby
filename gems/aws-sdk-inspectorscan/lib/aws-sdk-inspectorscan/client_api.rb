@@ -20,10 +20,13 @@ module Aws::InspectorScan
     InternalServerExceptionReason = Shapes::StringShape.new(name: 'InternalServerExceptionReason')
     OutputFormat = Shapes::StringShape.new(name: 'OutputFormat')
     Sbom = Shapes::DocumentShape.new(name: 'Sbom', document: true)
+    ScanDuplicates = Shapes::BooleanShape.new(name: 'ScanDuplicates')
     ScanSbomRequest = Shapes::StructureShape.new(name: 'ScanSbomRequest')
     ScanSbomResponse = Shapes::StructureShape.new(name: 'ScanSbomResponse')
     String = Shapes::StringShape.new(name: 'String')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
+    Truncated = Shapes::BooleanShape.new(name: 'Truncated')
+    UseVendorAdvisories = Shapes::BooleanShape.new(name: 'UseVendorAdvisories')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
     ValidationExceptionField = Shapes::StructureShape.new(name: 'ValidationExceptionField')
     ValidationExceptionFields = Shapes::ListShape.new(name: 'ValidationExceptionFields')
@@ -39,6 +42,9 @@ module Aws::InspectorScan
 
     ScanSbomRequest.add_member(:sbom, Shapes::ShapeRef.new(shape: Sbom, required: true, location_name: "sbom"))
     ScanSbomRequest.add_member(:output_format, Shapes::ShapeRef.new(shape: OutputFormat, location_name: "outputFormat"))
+    ScanSbomRequest.add_member(:truncated, Shapes::ShapeRef.new(shape: Truncated, location_name: "truncated"))
+    ScanSbomRequest.add_member(:scan_duplicates, Shapes::ShapeRef.new(shape: ScanDuplicates, location_name: "scanDuplicates"))
+    ScanSbomRequest.add_member(:use_vendor_advisories, Shapes::ShapeRef.new(shape: UseVendorAdvisories, location_name: "useVendorAdvisories"))
     ScanSbomRequest.struct_class = Types::ScanSbomRequest
 
     ScanSbomResponse.add_member(:sbom, Shapes::ShapeRef.new(shape: Sbom, location_name: "sbom"))

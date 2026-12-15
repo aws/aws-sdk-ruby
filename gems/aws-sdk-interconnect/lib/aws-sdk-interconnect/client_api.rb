@@ -18,6 +18,13 @@ module Aws::Interconnect
     AcceptConnectionProposalResponse = Shapes::StructureShape.new(name: 'AcceptConnectionProposalResponse')
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     ActivationKey = Shapes::StringShape.new(name: 'ActivationKey')
+    Address = Shapes::StructureShape.new(name: 'Address')
+    AddressAddressNumberString = Shapes::StringShape.new(name: 'AddressAddressNumberString')
+    AddressCountryString = Shapes::StringShape.new(name: 'AddressCountryString')
+    AddressLocalityString = Shapes::StringShape.new(name: 'AddressLocalityString')
+    AddressPostalCodeString = Shapes::StringShape.new(name: 'AddressPostalCodeString')
+    AddressRegionString = Shapes::StringShape.new(name: 'AddressRegionString')
+    AddressStreetString = Shapes::StringShape.new(name: 'AddressStreetString')
     AmazonResourceName = Shapes::StringShape.new(name: 'AmazonResourceName')
     AttachPoint = Shapes::UnionShape.new(name: 'AttachPoint')
     AttachPointDescriptor = Shapes::StructureShape.new(name: 'AttachPointDescriptor')
@@ -27,6 +34,7 @@ module Aws::Interconnect
     Bandwidths = Shapes::StructureShape.new(name: 'Bandwidths')
     BillingTier = Shapes::IntegerShape.new(name: 'BillingTier')
     CloudServiceProvider = Shapes::StringShape.new(name: 'CloudServiceProvider')
+    ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     Connection = Shapes::StructureShape.new(name: 'Connection')
     ConnectionBandwidth = Shapes::StringShape.new(name: 'ConnectionBandwidth')
     ConnectionDescription = Shapes::StringShape.new(name: 'ConnectionDescription')
@@ -46,10 +54,16 @@ module Aws::Interconnect
     EnvironmentId = Shapes::StringShape.new(name: 'EnvironmentId')
     EnvironmentList = Shapes::ListShape.new(name: 'EnvironmentList')
     EnvironmentState = Shapes::StringShape.new(name: 'EnvironmentState')
+    EstimatedInstallationTime = Shapes::StructureShape.new(name: 'EstimatedInstallationTime')
+    EstimatedInstallationTimeMaxInteger = Shapes::IntegerShape.new(name: 'EstimatedInstallationTimeMaxInteger')
+    EstimatedInstallationTimeMinInteger = Shapes::IntegerShape.new(name: 'EstimatedInstallationTimeMinInteger')
+    EstimatedInstallationTimeUnit = Shapes::StringShape.new(name: 'EstimatedInstallationTimeUnit')
     GetConnectionRequest = Shapes::StructureShape.new(name: 'GetConnectionRequest')
     GetConnectionResponse = Shapes::StructureShape.new(name: 'GetConnectionResponse')
     GetEnvironmentRequest = Shapes::StructureShape.new(name: 'GetEnvironmentRequest')
     GetEnvironmentResponse = Shapes::StructureShape.new(name: 'GetEnvironmentResponse')
+    GetPartnerAvailabilitySearchRequest = Shapes::StructureShape.new(name: 'GetPartnerAvailabilitySearchRequest')
+    GetPartnerAvailabilitySearchResponse = Shapes::StructureShape.new(name: 'GetPartnerAvailabilitySearchResponse')
     InterconnectClientException = Shapes::StructureShape.new(name: 'InterconnectClientException')
     InterconnectServerException = Shapes::StructureShape.new(name: 'InterconnectServerException')
     InterconnectValidationException = Shapes::StructureShape.new(name: 'InterconnectValidationException')
@@ -60,19 +74,36 @@ module Aws::Interconnect
     ListConnectionsResponse = Shapes::StructureShape.new(name: 'ListConnectionsResponse')
     ListEnvironmentsRequest = Shapes::StructureShape.new(name: 'ListEnvironmentsRequest')
     ListEnvironmentsResponse = Shapes::StructureShape.new(name: 'ListEnvironmentsResponse')
+    ListPartnerAvailabilitySearchesRequest = Shapes::StructureShape.new(name: 'ListPartnerAvailabilitySearchesRequest')
+    ListPartnerAvailabilitySearchesResponse = Shapes::StructureShape.new(name: 'ListPartnerAvailabilitySearchesResponse')
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     Location = Shapes::StringShape.new(name: 'Location')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     OwnerAccountId = Shapes::StringShape.new(name: 'OwnerAccountId')
+    PartnerAvailabilitySearchMetadata = Shapes::StructureShape.new(name: 'PartnerAvailabilitySearchMetadata')
+    PartnerAvailabilitySearchResult = Shapes::StructureShape.new(name: 'PartnerAvailabilitySearchResult')
+    PartnerAvailabilitySearchResultList = Shapes::ListShape.new(name: 'PartnerAvailabilitySearchResultList')
+    PartnerAvailabilitySearchResultMoreInformationUriString = Shapes::StringShape.new(name: 'PartnerAvailabilitySearchResultMoreInformationUriString')
+    PartnerAvailabilitySearchResultPartnerPortalString = Shapes::StringShape.new(name: 'PartnerAvailabilitySearchResultPartnerPortalString')
+    PartnerAvailabilitySearchResultSlaDouble = Shapes::FloatShape.new(name: 'PartnerAvailabilitySearchResultSlaDouble')
+    PartnerAvailabilitySearchSummary = Shapes::StructureShape.new(name: 'PartnerAvailabilitySearchSummary')
+    PartnerAvailabilitySearchSummaryList = Shapes::ListShape.new(name: 'PartnerAvailabilitySearchSummaryList')
+    PortType = Shapes::StringShape.new(name: 'PortType')
+    PortTypeList = Shapes::ListShape.new(name: 'PortTypeList')
     ProductType = Shapes::StringShape.new(name: 'ProductType')
     Provider = Shapes::UnionShape.new(name: 'Provider')
     RemoteAccountIdentifier = Shapes::UnionShape.new(name: 'RemoteAccountIdentifier')
     RemoteAccountIdentifierType = Shapes::StringShape.new(name: 'RemoteAccountIdentifierType')
     RemoteOwnerAccount = Shapes::StringShape.new(name: 'RemoteOwnerAccount')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
+    SearchIdentifier = Shapes::StringShape.new(name: 'SearchIdentifier')
+    SearchStatus = Shapes::StringShape.new(name: 'SearchStatus')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
+    StartPartnerAvailabilitySearchRequest = Shapes::StructureShape.new(name: 'StartPartnerAvailabilitySearchRequest')
+    StartPartnerAvailabilitySearchRequestClientTokenString = Shapes::StringShape.new(name: 'StartPartnerAvailabilitySearchRequestClientTokenString')
+    StartPartnerAvailabilitySearchResponse = Shapes::StructureShape.new(name: 'StartPartnerAvailabilitySearchResponse')
     String = Shapes::StringShape.new(name: 'String')
     TagKey = Shapes::StringShape.new(name: 'TagKey')
     TagKeyList = Shapes::ListShape.new(name: 'TagKeyList')
@@ -81,6 +112,7 @@ module Aws::Interconnect
     TagResourceResponse = Shapes::StructureShape.new(name: 'TagResourceResponse')
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
+    Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UntagResourceResponse = Shapes::StructureShape.new(name: 'UntagResourceResponse')
     UpdateConnectionRequest = Shapes::StructureShape.new(name: 'UpdateConnectionRequest')
@@ -98,6 +130,14 @@ module Aws::Interconnect
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
+
+    Address.add_member(:street, Shapes::ShapeRef.new(shape: AddressStreetString, required: true, location_name: "street"))
+    Address.add_member(:address_number, Shapes::ShapeRef.new(shape: AddressAddressNumberString, location_name: "addressNumber"))
+    Address.add_member(:locality, Shapes::ShapeRef.new(shape: AddressLocalityString, required: true, location_name: "locality"))
+    Address.add_member(:region, Shapes::ShapeRef.new(shape: AddressRegionString, required: true, location_name: "region"))
+    Address.add_member(:postal_code, Shapes::ShapeRef.new(shape: AddressPostalCodeString, required: true, location_name: "postalCode"))
+    Address.add_member(:country, Shapes::ShapeRef.new(shape: AddressCountryString, required: true, location_name: "country"))
+    Address.struct_class = Types::Address
 
     AttachPoint.add_member(:direct_connect_gateway, Shapes::ShapeRef.new(shape: DirectConnectGatewayAttachPoint, location_name: "directConnectGateway"))
     AttachPoint.add_member(:arn, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "arn"))
@@ -119,6 +159,9 @@ module Aws::Interconnect
     Bandwidths.add_member(:available, Shapes::ShapeRef.new(shape: BandwidthList, location_name: "available"))
     Bandwidths.add_member(:supported, Shapes::ShapeRef.new(shape: BandwidthList, location_name: "supported"))
     Bandwidths.struct_class = Types::Bandwidths
+
+    ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
+    ConflictException.struct_class = Types::ConflictException
 
     Connection.add_member(:id, Shapes::ShapeRef.new(shape: ConnectionId, required: true, location_name: "id"))
     Connection.add_member(:arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "arn"))
@@ -193,6 +236,11 @@ module Aws::Interconnect
 
     EnvironmentList.member = Shapes::ShapeRef.new(shape: Environment)
 
+    EstimatedInstallationTime.add_member(:min, Shapes::ShapeRef.new(shape: EstimatedInstallationTimeMinInteger, required: true, location_name: "min"))
+    EstimatedInstallationTime.add_member(:max, Shapes::ShapeRef.new(shape: EstimatedInstallationTimeMaxInteger, required: true, location_name: "max"))
+    EstimatedInstallationTime.add_member(:unit, Shapes::ShapeRef.new(shape: EstimatedInstallationTimeUnit, required: true, location_name: "unit"))
+    EstimatedInstallationTime.struct_class = Types::EstimatedInstallationTime
+
     GetConnectionRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: ConnectionId, required: true, location_name: "identifier"))
     GetConnectionRequest.struct_class = Types::GetConnectionRequest
 
@@ -204,6 +252,13 @@ module Aws::Interconnect
 
     GetEnvironmentResponse.add_member(:environment, Shapes::ShapeRef.new(shape: Environment, required: true, location_name: "environment"))
     GetEnvironmentResponse.struct_class = Types::GetEnvironmentResponse
+
+    GetPartnerAvailabilitySearchRequest.add_member(:search_identifier, Shapes::ShapeRef.new(shape: SearchIdentifier, required: true, location_name: "searchIdentifier"))
+    GetPartnerAvailabilitySearchRequest.struct_class = Types::GetPartnerAvailabilitySearchRequest
+
+    GetPartnerAvailabilitySearchResponse.add_member(:metadata, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchMetadata, required: true, location_name: "metadata"))
+    GetPartnerAvailabilitySearchResponse.add_member(:results, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchResultList, required: true, location_name: "results"))
+    GetPartnerAvailabilitySearchResponse.struct_class = Types::GetPartnerAvailabilitySearchResponse
 
     InterconnectClientException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     InterconnectClientException.struct_class = Types::InterconnectClientException
@@ -245,11 +300,50 @@ module Aws::Interconnect
     ListEnvironmentsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
     ListEnvironmentsResponse.struct_class = Types::ListEnvironmentsResponse
 
+    ListPartnerAvailabilitySearchesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "maxResults"))
+    ListPartnerAvailabilitySearchesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListPartnerAvailabilitySearchesRequest.struct_class = Types::ListPartnerAvailabilitySearchesRequest
+
+    ListPartnerAvailabilitySearchesResponse.add_member(:items, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchSummaryList, required: true, location_name: "items"))
+    ListPartnerAvailabilitySearchesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListPartnerAvailabilitySearchesResponse.struct_class = Types::ListPartnerAvailabilitySearchesResponse
+
     ListTagsForResourceRequest.add_member(:arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "arn"))
     ListTagsForResourceRequest.struct_class = Types::ListTagsForResourceRequest
 
     ListTagsForResourceResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     ListTagsForResourceResponse.struct_class = Types::ListTagsForResourceResponse
+
+    PartnerAvailabilitySearchMetadata.add_member(:id, Shapes::ShapeRef.new(shape: SearchIdentifier, required: true, location_name: "id"))
+    PartnerAvailabilitySearchMetadata.add_member(:status, Shapes::ShapeRef.new(shape: SearchStatus, required: true, location_name: "status"))
+    PartnerAvailabilitySearchMetadata.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
+    PartnerAvailabilitySearchMetadata.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "updatedAt"))
+    PartnerAvailabilitySearchMetadata.add_member(:address, Shapes::ShapeRef.new(shape: Address, required: true, location_name: "address"))
+    PartnerAvailabilitySearchMetadata.struct_class = Types::PartnerAvailabilitySearchMetadata
+
+    PartnerAvailabilitySearchResult.add_member(:partner_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "partnerId"))
+    PartnerAvailabilitySearchResult.add_member(:partner_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "partnerName"))
+    PartnerAvailabilitySearchResult.add_member(:canonical_address, Shapes::ShapeRef.new(shape: Address, required: true, location_name: "canonicalAddress"))
+    PartnerAvailabilitySearchResult.add_member(:available_bandwidths, Shapes::ShapeRef.new(shape: BandwidthList, required: true, location_name: "availableBandwidths"))
+    PartnerAvailabilitySearchResult.add_member(:status, Shapes::ShapeRef.new(shape: String, required: true, location_name: "status"))
+    PartnerAvailabilitySearchResult.add_member(:estimated_installation_time, Shapes::ShapeRef.new(shape: EstimatedInstallationTime, location_name: "estimatedInstallationTime"))
+    PartnerAvailabilitySearchResult.add_member(:port_types, Shapes::ShapeRef.new(shape: PortTypeList, location_name: "portTypes"))
+    PartnerAvailabilitySearchResult.add_member(:sla, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchResultSlaDouble, location_name: "sla"))
+    PartnerAvailabilitySearchResult.add_member(:partner_portal, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchResultPartnerPortalString, location_name: "partnerPortal"))
+    PartnerAvailabilitySearchResult.add_member(:more_information_uri, Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchResultMoreInformationUriString, location_name: "moreInformationUri"))
+    PartnerAvailabilitySearchResult.struct_class = Types::PartnerAvailabilitySearchResult
+
+    PartnerAvailabilitySearchResultList.member = Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchResult)
+
+    PartnerAvailabilitySearchSummary.add_member(:id, Shapes::ShapeRef.new(shape: SearchIdentifier, required: true, location_name: "id"))
+    PartnerAvailabilitySearchSummary.add_member(:status, Shapes::ShapeRef.new(shape: SearchStatus, required: true, location_name: "status"))
+    PartnerAvailabilitySearchSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
+    PartnerAvailabilitySearchSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "updatedAt"))
+    PartnerAvailabilitySearchSummary.struct_class = Types::PartnerAvailabilitySearchSummary
+
+    PartnerAvailabilitySearchSummaryList.member = Shapes::ShapeRef.new(shape: PartnerAvailabilitySearchSummary)
+
+    PortTypeList.member = Shapes::ShapeRef.new(shape: PortType)
 
     Provider.add_member(:cloud_service_provider, Shapes::ShapeRef.new(shape: CloudServiceProvider, location_name: "cloudServiceProvider"))
     Provider.add_member(:last_mile_provider, Shapes::ShapeRef.new(shape: LastMileProvider, location_name: "lastMileProvider"))
@@ -270,6 +364,15 @@ module Aws::Interconnect
 
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
+
+    StartPartnerAvailabilitySearchRequest.add_member(:address, Shapes::ShapeRef.new(shape: Address, required: true, location_name: "address"))
+    StartPartnerAvailabilitySearchRequest.add_member(:bandwidth, Shapes::ShapeRef.new(shape: ConnectionBandwidth, location_name: "bandwidth"))
+    StartPartnerAvailabilitySearchRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: StartPartnerAvailabilitySearchRequestClientTokenString, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    StartPartnerAvailabilitySearchRequest.struct_class = Types::StartPartnerAvailabilitySearchRequest
+
+    StartPartnerAvailabilitySearchResponse.add_member(:id, Shapes::ShapeRef.new(shape: SearchIdentifier, required: true, location_name: "id"))
+    StartPartnerAvailabilitySearchResponse.add_member(:canonical_address, Shapes::ShapeRef.new(shape: Address, required: true, location_name: "canonicalAddress"))
+    StartPartnerAvailabilitySearchResponse.struct_class = Types::StartPartnerAvailabilitySearchResponse
 
     TagKeyList.member = Shapes::ShapeRef.new(shape: TagKey)
 
@@ -333,6 +436,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -348,6 +452,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -363,6 +468,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -378,6 +484,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -393,6 +500,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -408,6 +516,23 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
+      end)
+
+      api.add_operation(:get_partner_availability_search, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPartnerAvailabilitySearch"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetPartnerAvailabilitySearchRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetPartnerAvailabilitySearchResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectClientException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -423,6 +548,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
@@ -444,6 +570,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
@@ -465,6 +592,29 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_partner_availability_searches, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListPartnerAvailabilitySearches"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListPartnerAvailabilitySearchesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListPartnerAvailabilitySearchesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectClientException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
@@ -486,6 +636,23 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
+      end)
+
+      api.add_operation(:start_partner_availability_search, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartPartnerAvailabilitySearch"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: StartPartnerAvailabilitySearchRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartPartnerAvailabilitySearchResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectClientException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -501,6 +668,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -516,6 +684,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
 
@@ -531,6 +700,7 @@ module Aws::Interconnect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InterconnectServerException)
       end)
     end

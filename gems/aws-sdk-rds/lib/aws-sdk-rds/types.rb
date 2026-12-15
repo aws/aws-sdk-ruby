@@ -143,6 +143,35 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group to add the DB cluster to.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster to add to the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_upgrade_wave
+    #   The upgrade wave to assign to the DB cluster in the DB cluster
+    #   group. When the DB cluster group is upgraded, Amazon RDS upgrades
+    #   its member DB clusters in waves, in ascending order of wave number.
+    #   To change the wave later, use `ModifyDBCluster`.
+    #
+    #   Default: `1`
+    #
+    #   Constraints: Must be a value from 1 to 10.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddDBClusterToDBClusterGroupMessage AWS API Documentation
+    #
+    class AddDBClusterToDBClusterGroupMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_identifier,
+      :db_cluster_group_upgrade_wave)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_cluster_identifier
     #   The name of the DB cluster to associate the IAM role with.
     #   @return [String]
@@ -424,6 +453,8 @@ module Aws::RDS
     #   * `hardware-maintenance`
     #
     #   * `os-upgrade`
+    #
+    #   * `serverless-platform-version-update`
     #
     #   * `system-update`
     #
@@ -971,6 +1002,216 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+    #
+    # This data type is used as a response element in the `CreateBranch`,
+    # `DeleteBranch`, and `DescribeBranches` actions.
+    #
+    # @!attribute [rw] branch_arn
+    #   The Amazon Resource Name (ARN) of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] branch_create_time
+    #   The time when the branch was created, in Universal Coordinated Time
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] branch_expiry_time
+    #   The time when the branch expires, in Universal Coordinated Time
+    #   (UTC). Amazon RDS deletes the branch at this time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] branch_name
+    #   The name of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] branch_resource_id
+    #   The Amazon Web Services Region-unique, immutable identifier of the
+    #   branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_parameter_group
+    #   The name of the DB cluster parameter group of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_subnet_group
+    #   The name of the DB subnet group of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint
+    #   The DNS address of the branch. Connect to the branch at this
+    #   address.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine
+    #   The database engine of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine_version
+    #   The version of the database engine of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] http_endpoint_enabled
+    #   Indicates whether you can use the RDS Data API through the HTTP
+    #   endpoint of the branch.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] iam_database_authentication_enabled
+    #   Indicates whether mapping of Amazon Web Services Identity and Access
+    #   Management (IAM) accounts to database accounts is enabled for the
+    #   branch.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] internet_access_gateway_enabled
+    #   Indicates whether the branch has internet-based connectivity enabled
+    #   through an internet access gateway. With an internet access gateway,
+    #   you connect to the branch over the internet without a VPC.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] port
+    #   The port that the branch listens on.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] root_arn
+    #   The Amazon Resource Name (ARN) of the root DB cluster of the branch.
+    #   @return [String]
+    #
+    # @!attribute [rw] scaling_configuration
+    #   The capacity settings of the branch.
+    #   @return [Types::BranchScalingConfiguration]
+    #
+    # @!attribute [rw] source_arn
+    #   The Amazon Resource Name (ARN) of the source of the branch: the root
+    #   DB cluster, or the branch that the branch was created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the branch.
+    #
+    #   The branch status can be one of the following values:
+    #
+    #   creating
+    #
+    #   : The branch is being created.
+    #
+    #   available
+    #
+    #   : The branch is ready for use.
+    #
+    #   deleting
+    #
+    #   : The branch is being deleted.
+    #
+    #   failed
+    #
+    #   : The branch couldn't be created.
+    #
+    #   insufficient-capacity
+    #
+    #   : The branch couldn't be created because there wasn't enough
+    #     capacity. Delete the branch and try again later.
+    #
+    #   incompatible-network
+    #
+    #   : The branch couldn't be created because of the network
+    #     configuration of the source DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_list
+    #   The tags assigned to the branch.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] ttl_seconds
+    #   The time to live (TTL) of the branch, in seconds after the branch
+    #   was created.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] vpc_security_groups
+    #   The VPC security groups of the branch.
+    #   @return [Array<Types::VpcSecurityGroupMembership>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/Branch AWS API Documentation
+    #
+    class Branch < Struct.new(
+      :branch_arn,
+      :branch_create_time,
+      :branch_expiry_time,
+      :branch_name,
+      :branch_resource_id,
+      :db_cluster_parameter_group,
+      :db_subnet_group,
+      :endpoint,
+      :engine,
+      :engine_version,
+      :http_endpoint_enabled,
+      :iam_database_authentication_enabled,
+      :internet_access_gateway_enabled,
+      :port,
+      :root_arn,
+      :scaling_configuration,
+      :source_arn,
+      :status,
+      :tag_list,
+      :ttl_seconds,
+      :vpc_security_groups)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The DB cluster already has a branch with the specified name.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/BranchAlreadyExistsFault AWS API Documentation
+    #
+    class BranchAlreadyExistsFault < Aws::EmptyStructure; end
+
+    # The specified branch doesn't exist.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/BranchNotFoundFault AWS API Documentation
+    #
+    class BranchNotFoundFault < Aws::EmptyStructure; end
+
+    # You can't create the branch because the quota for branches of the DB
+    # cluster, or for branches of the account, has been reached.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/BranchQuotaExceededFault AWS API Documentation
+    #
+    class BranchQuotaExceededFault < Aws::EmptyStructure; end
+
+    # Specifies the capacity settings of a branch: its maximum capacity in
+    # Aurora capacity units (ACUs), and how long it can be idle before it
+    # pauses. The minimum capacity of a branch is always 0 ACUs.
+    #
+    # @!attribute [rw] max_capacity
+    #   The maximum capacity of the branch, in Aurora capacity units (ACUs).
+    #
+    #   Default: 16
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must be a value from 1 to 64, in steps of 0.5.
+    #
+    #   * For a free plan account, must be a value from 1 to 4. The default
+    #     is 4.
+    #   @return [Float]
+    #
+    # @!attribute [rw] seconds_until_auto_pause
+    #   The number of seconds the branch can be idle before it pauses.
+    #
+    #   Default: 300 (5 minutes)
+    #
+    #   Constraints: Must be a value from 300 (5 minutes) to 86400 (24
+    #   hours).
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/BranchScalingConfiguration AWS API Documentation
+    #
+    class BranchScalingConfiguration < Struct.new(
+      :max_capacity,
+      :seconds_until_auto_pause)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_capacity_reservation_identifier
     #   The identifier or the name of the DB capacity reservation to cancel.
     #   You can specify the identifier, which has the prefix `dbcr-`, or the
@@ -1280,6 +1521,21 @@ module Aws::RDS
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html
     #   @return [Types::CertificateDetails]
     #
+    # @!attribute [rw] vpc_networking_enabled
+    #   Indicates whether the DB cluster will use VPC networking after a
+    #   pending networking change completes. For a pending move to a
+    #   different DB subnet group, the value is `true`.
+    #
+    #   Valid for Cluster Type: Aurora DB clusters only
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] internet_access_gateway_enabled
+    #   Indicates whether the DB cluster will use an internet access gateway
+    #   after a pending networking change completes.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ClusterPendingModifiedValues AWS API Documentation
     #
     class ClusterPendingModifiedValues < Struct.new(
@@ -1293,7 +1549,9 @@ module Aws::RDS
       :allocated_storage,
       :rds_custom_cluster_configuration,
       :iops,
-      :certificate_details)
+      :certificate_details,
+      :vpc_networking_enabled,
+      :internet_access_gateway_enabled)
       SENSITIVE = [:master_user_password]
       include Aws::Structure
     end
@@ -2319,6 +2577,121 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] branch_name
+    #   The name of the branch. The name must be unique among the branches
+    #   of the root DB cluster.
+    #
+    #   Branch names aren't case-sensitive. Amazon RDS keeps the name in
+    #   the case that you specify, but a DB cluster can't have two branches
+    #   whose names differ only in case.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must contain from 1 to 63 alphanumeric characters or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   Example: `my-feature-branch`
+    #   @return [String]
+    #
+    # @!attribute [rw] scaling_configuration
+    #   The capacity settings of the branch.
+    #   @return [Types::BranchScalingConfiguration]
+    #
+    # @!attribute [rw] source_branch_name
+    #   The name or Amazon Resource Name (ARN) of the branch to create the
+    #   branch from. The source branch must belong to the DB cluster that
+    #   you specify in `SourceDBClusterIdentifier`.
+    #
+    #   If you don't specify this parameter, Amazon RDS creates the branch
+    #   from the DB cluster.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web
+    #     Services account and Amazon Web Services Region.
+    #
+    #   * The source branch must be available.
+    #
+    #   * The source branch can't itself have been created from a branch.
+    #
+    #   * The source branch must expire in at least 3600 seconds (1 hour).
+    #
+    #   * Can't be specified with `TtlSeconds`.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_db_cluster_identifier
+    #   The identifier of the DB cluster to create the branch from. If you
+    #   specify `SourceBranchName`, this is the root DB cluster of the
+    #   source branch.
+    #
+    #   You can specify either of the following:
+    #
+    #   * The name of the DB cluster.
+    #
+    #   * The Amazon Resource Name (ARN) of the DB cluster.
+    #
+    #   You can't specify the DB cluster of a branch.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must match the identifier of an existing DB cluster.
+    #
+    #   * The DB cluster and its writer DB instance must be available.
+    #
+    #   * A DB cluster ARN must be the ARN of a DB cluster in your Amazon
+    #     Web Services account and Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the branch.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] ttl_seconds
+    #   The number of seconds after the branch is created that Amazon RDS
+    #   deletes it.
+    #
+    #   Default: 86400 (24 hours)
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must be a value from 3600 (1 hour) to 7776000 (90 days).
+    #
+    #   * Can't be specified with `SourceBranchName`. A branch created from
+    #     a branch expires when its source branch expires.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranchMessage AWS API Documentation
+    #
+    class CreateBranchMessage < Struct.new(
+      :branch_name,
+      :scaling_configuration,
+      :source_branch_name,
+      :source_db_cluster_identifier,
+      :tags,
+      :ttl_seconds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] branch
+    #   Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+    #
+    #   This data type is used as a response element in the `CreateBranch`,
+    #   `DeleteBranch`, and `DescribeBranches` actions.
+    #   @return [Types::Branch]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranchResult AWS API Documentation
+    #
+    class CreateBranchResult < Struct.new(
+      :branch)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # An error occurred while trying to create the CEV.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateCustomDBEngineVersionFault AWS API Documentation
@@ -2844,6 +3217,207 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is
+    #   stored as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine
+    #   The database engine to use for the DB cluster group. All member DB
+    #   clusters must use this engine.
+    #
+    #   Valid Values:
+    #
+    #   * `aurora-mysql` - Aurora MySQL-Compatible Edition
+    #
+    #   * `aurora-postgresql` - Aurora PostgreSQL-Compatible Edition
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block
+    #   of time for each Amazon Web Services Region, occurring on a random
+    #   day of the week, which doesn't overlap the preferred backup window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #   @return [String]
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block
+    #   of time for each Amazon Web Services Region, which doesn't overlap
+    #   the preferred maintenance window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which automated backups of the DB cluster
+    #   group are retained.
+    #
+    #   Default: 1
+    #
+    #   Constraints: Must be a value from 1 to 35.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't
+    #   enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only
+    #   when `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #   @return [Types::RoutingEndpointConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the DB cluster group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   If you specify `AdminUsername`, you must also specify
+    #   `AdminUserPassword`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_user_password
+    #   The password for the admin user that the routing endpoint uses to
+    #   connect to the member DB clusters.
+    #
+    #   If you specify `AdminUserPassword`, you must also specify
+    #   `AdminUsername`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupMessage AWS API Documentation
+    #
+    class CreateDBClusterGroupMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :engine,
+      :preferred_maintenance_window,
+      :copy_tags_to_snapshot,
+      :preferred_backup_window,
+      :backup_retention_period,
+      :deletion_protection,
+      :enable_routing,
+      :routing_endpoint_configuration,
+      :tags,
+      :tag_specifications,
+      :admin_username,
+      :admin_user_password)
+      SENSITIVE = [:admin_user_password]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group
+    #   Describes a DB cluster group, including its settings, status, member
+    #   DB clusters, and routing endpoint.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    #   `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    #   `RestoreDBClusterGroupFromSnapshot`, and
+    #   `RestoreDBClusterGroupToPointInTime` actions.
+    #   @return [Types::DBClusterGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupResult AWS API Documentation
+    #
+    class CreateDBClusterGroupResult < Struct.new(
+      :db_cluster_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group to create a snapshot of.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot. This parameter is
+    #   stored as a lowercase string.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the DB cluster group snapshot.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshotMessage AWS API Documentation
+    #
+    class CreateDBClusterGroupSnapshotMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_group_snapshot_identifier,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_snapshot
+    #   The DB cluster group snapshot.
+    #   @return [Types::DBClusterGroupSnapshot]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshotResult AWS API Documentation
+    #
+    class CreateDBClusterGroupSnapshotResult < Struct.new(
+      :db_cluster_group_snapshot)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] availability_zones
     #   A list of Availability Zones (AZs) where you specifically want to
     #   create DB instances in the DB cluster.
@@ -2940,6 +3514,9 @@ module Aws::RDS
     # @!attribute [rw] vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
     #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #   @return [Array<String>]
     #
@@ -2947,6 +3524,9 @@ module Aws::RDS
     #   A DB subnet group to associate with this DB cluster.
     #
     #   This setting is required to create a Multi-AZ DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #
@@ -3571,6 +4151,8 @@ module Aws::RDS
     #   For more information, see [ Working with a DB instance in a VPC][1]
     #   in the *Amazon Aurora User Guide.*
     #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters only
     #
     #   Valid Values: `IPV4 | DUAL`
@@ -3852,13 +4434,58 @@ module Aws::RDS
     #   PostgreSQL engines.
     #   @return [String]
     #
+    # @!attribute [rw] enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set
+    #   to `false` to create a DB cluster without VPC networking.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway`
+    #   and `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Default: `true`. With `WithExpressConfiguration`, the default is
+    #   `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #   @return [Boolean]
+    #
     # @!attribute [rw] with_express_configuration
     #   Specifies to create an Aurora DB Cluster with express configuration
     #   in seconds. Express configuration provides a cluster with a writer
     #   instance and feature specific values set to all other input
     #   parameters of this API.
     #
+    #   By default, a DB cluster with express configuration doesn't use VPC
+    #   networking. You connect to it over the internet through an internet
+    #   access gateway.
+    #
+    #   To create the DB cluster in a VPC instead, set `EnableVPCNetworking`
+    #   to `true` and `EnableInternetAccessGateway` to `false`. You can also
+    #   specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and
+    #   `NetworkType`. If you don't specify `DBSubnetGroupName`, the DB
+    #   cluster uses the default DB subnet group for your Amazon Web
+    #   Services account, in your default VPC.
+    #
+    #   A DB cluster with express configuration in a VPC takes longer to
+    #   become available than one without VPC networking.
+    #
     #   Valid for Cluster Type: Aurora DB clusters
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway.
+    #   With an internet access gateway, you connect to the DB cluster over
+    #   the internet without a VPC.
+    #
+    #   Set to `true` only when you set `EnableVPCNetworking` to `false`. A
+    #   DB cluster can't use VPC networking and an internet access gateway
+    #   at the same time.
+    #
+    #   Default: `false`. With `WithExpressConfiguration`, the default is
+    #   `true`. To create a DB cluster with express configuration in a VPC,
+    #   set this parameter to `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     #   @return [Boolean]
     #
     # @!attribute [rw] associated_roles
@@ -3937,7 +4564,9 @@ module Aws::RDS
       :engine_lifecycle_support,
       :tag_specifications,
       :master_user_authentication_type,
+      :enable_vpc_networking,
       :with_express_configuration,
+      :enable_internet_access_gateway,
       :associated_roles,
       :source_region)
       SENSITIVE = [:master_user_password, :pre_signed_url]
@@ -7240,6 +7869,99 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster to create the data group in.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_name
+    #   The name of the data group. The name must be unique within the DB
+    #   cluster.
+    #
+    #   Constraints:
+    #
+    #   * For Aurora PostgreSQL, must contain from 1 to 36 letters or
+    #     numbers.
+    #
+    #   * First character must be a letter.
+    #
+    #   * The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key identifier for the key to use to
+    #   encrypt the data group. The Amazon Web Services KMS key identifier
+    #   is the key ARN, key ID, alias ARN, or alias name for the KMS key.
+    #
+    #   If you don't specify a KMS key, the data group uses the same
+    #   encryption as the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] additional_encryption_context
+    #   An optional set of non-secret key-value pairs that contains
+    #   additional contextual information about the data. For more
+    #   information, see [Encryption context][1] in the *Amazon Web Services
+    #   Key Management Service Developer Guide*.
+    #
+    #   You can only include this parameter if you specify the `KmsKeyId`
+    #   parameter.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] enable_endpoint
+    #   Specifies whether to create an endpoint for the data group. The data
+    #   group endpoint stays the same when the data group moves to another
+    #   DB cluster.
+    #
+    #   If you enable the endpoint, you must also specify
+    #   `DataGroupEndpointName`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] data_group_endpoint_name
+    #   The name of the data group endpoint. The name must be unique in your
+    #   Amazon Web Services account in the current Amazon Web Services
+    #   Region.
+    #
+    #   Specify this parameter only when `EnableEndpoint` is `true`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the data group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroupMessage AWS API Documentation
+    #
+    class CreateDataGroupMessage < Struct.new(
+      :db_cluster_identifier,
+      :data_group_name,
+      :kms_key_id,
+      :additional_encryption_context,
+      :enable_endpoint,
+      :data_group_endpoint_name,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group
+    #   Describes a data group. A data group is a container for one or more
+    #   databases in an Aurora DB cluster that you manage as a single unit.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDataGroup`, `DeleteDataGroup`, `DescribeDataGroups`,
+    #   `ModifyDataGroup`, and `MoveDataGroup` actions.
+    #   @return [Types::DataGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroupResult AWS API Documentation
+    #
+    class CreateDataGroupResult < Struct.new(
+      :data_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] subscription_name
     #   The name of the subscription.
     #
@@ -7577,6 +8299,11 @@ module Aws::RDS
     #   A description of the integration.
     #   @return [String]
     #
+    # @!attribute [rw] data_rules
+    #   Data rules for the integration, provided as a JSON string. Data
+    #   rules define how data is processed for the integration.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateIntegrationMessage AWS API Documentation
     #
     class CreateIntegrationMessage < Struct.new(
@@ -7587,7 +8314,8 @@ module Aws::RDS
       :additional_encryption_context,
       :tags,
       :data_filter,
-      :description)
+      :description,
+      :data_rules)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -8756,19 +9484,47 @@ module Aws::RDS
     #   @return [String]
     #
     # @!attribute [rw] vpc_networking_enabled
-    #   Indicates whether the DB cluster uses VPC-based networking.
+    #   Indicates whether the DB cluster uses VPC-based networking. The
+    #   value is `false` only for an Aurora PostgreSQL DB cluster without
+    #   VPC networking.
     #
-    #   This setting is applicable only for Aurora PostgreSQL clusters
-    #   created through express configuration.
+    #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #   @return [Boolean]
     #
     # @!attribute [rw] internet_access_gateway_enabled
     #   Indicates whether the DB cluster has internet-based connectivity
     #   enabled through an internet access gateway.
     #
-    #   This setting is applicable only for Aurora PostgreSQL clusters
-    #   created through express configuration.
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     #   @return [Boolean]
+    #
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group that the DB cluster belongs
+    #   to.
+    #
+    #   This value is returned only for a DB cluster that belongs to a DB
+    #   cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_upgrade_wave
+    #   The upgrade wave of the DB cluster in its DB cluster group. When the
+    #   DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    #   clusters in waves, in ascending order of wave number.
+    #
+    #   This value is returned only for a DB cluster that belongs to a DB
+    #   cluster group.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] custom_data_group_present
+    #   Specifies whether the DB cluster contains data groups that you
+    #   created.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] data_group_domain_identifier
+    #   The identifier of the data group domain of the DB cluster. You can
+    #   move data groups only between DB clusters in the same data group
+    #   domain.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBCluster AWS API Documentation
     #
@@ -8860,7 +9616,11 @@ module Aws::RDS
       :certificate_details,
       :engine_lifecycle_support,
       :vpc_networking_enabled,
-      :internet_access_gateway_enabled)
+      :internet_access_gateway_enabled,
+      :db_cluster_group_identifier,
+      :db_cluster_group_upgrade_wave,
+      :custom_data_group_present,
+      :data_group_domain_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9066,6 +9826,11 @@ module Aws::RDS
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] custom_data_group_present
+    #   Specifies whether the automated backup contains data groups that you
+    #   created.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterAutomatedBackup AWS API Documentation
     #
     class DBClusterAutomatedBackup < Struct.new(
@@ -9096,7 +9861,8 @@ module Aws::RDS
       :iops,
       :storage_throughput,
       :aws_backup_recovery_point_arn,
-      :tag_list)
+      :tag_list,
+      :custom_data_group_present)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9374,6 +10140,525 @@ module Aws::RDS
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterEndpointQuotaExceededFault AWS API Documentation
     #
     class DBClusterEndpointQuotaExceededFault < Aws::EmptyStructure; end
+
+    # Describes a DB cluster group, including its settings, status, member
+    # DB clusters, and routing endpoint.
+    #
+    # This data type is used as a response element in the
+    # `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    # `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    # `RestoreDBClusterGroupFromSnapshot`, and
+    # `RestoreDBClusterGroupToPointInTime` actions.
+    #
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The Amazon Web Services Region-unique, immutable identifier for the
+    #   DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_arn
+    #   The Amazon Resource Name (ARN) for the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the DB cluster group.
+    #
+    #   Valid Values:
+    #
+    #   * `creating` - Amazon RDS is creating the DB cluster group.
+    #
+    #   * `available` - The DB cluster group is ready to use.
+    #
+    #   * `modifying` - Amazon RDS is applying a change to the DB cluster
+    #     group.
+    #
+    #   * `deleting` - Amazon RDS is deleting the DB cluster group.
+    #
+    #   * `incompatible-restore` - Amazon RDS couldn't restore the DB
+    #     cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine
+    #   The database engine used by the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] min_engine_version
+    #   The lowest engine version among the member DB clusters of the DB
+    #   cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_engine_version
+    #   The highest engine version among the member DB clusters of the DB
+    #   cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] pending_modified_values
+    #   Changes to the DB cluster group that are pending.
+    #   @return [Types::DBClusterGroupPendingModifiedValues]
+    #
+    # @!attribute [rw] preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur, in
+    #   Universal Coordinated Time (UTC).
+    #   @return [String]
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether tags are copied from the DB cluster group to
+    #   snapshots of the DB cluster group.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created, in
+    #   Universal Coordinated Time (UTC).
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which automated backups of the DB cluster
+    #   group are retained.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] earliest_restorable_time
+    #   The earliest time to which the DB cluster group can be restored with
+    #   point-in-time restore.
+    #   @return [Time]
+    #
+    # @!attribute [rw] latest_restorable_time
+    #   The latest time to which the DB cluster group can be restored with
+    #   point-in-time restore.
+    #   @return [Time]
+    #
+    # @!attribute [rw] db_cluster_group_create_time
+    #   The time when the DB cluster group was created, in Universal
+    #   Coordinated Time (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_enabled
+    #   Specifies whether routing is enabled for the DB cluster group.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_endpoint_configuration_info
+    #   The details of the routing endpoint of the DB cluster group. This
+    #   element is returned only when routing is enabled.
+    #   @return [Types::RoutingEndpointConfigurationInfo]
+    #
+    # @!attribute [rw] tag_list
+    #   The tags assigned to the DB cluster group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] db_cluster_group_members
+    #   The DB clusters that are members of the DB cluster group.
+    #   @return [Array<Types::DBClusterGroupMember>]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroup AWS API Documentation
+    #
+    class DBClusterGroup < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_group_resource_id,
+      :db_cluster_group_arn,
+      :status,
+      :engine,
+      :min_engine_version,
+      :max_engine_version,
+      :pending_modified_values,
+      :preferred_maintenance_window,
+      :copy_tags_to_snapshot,
+      :preferred_backup_window,
+      :backup_retention_period,
+      :earliest_restorable_time,
+      :latest_restorable_time,
+      :db_cluster_group_create_time,
+      :deletion_protection,
+      :routing_enabled,
+      :routing_endpoint_configuration_info,
+      :tag_list,
+      :db_cluster_group_members,
+      :admin_username)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The specified DB cluster group identifier is already in use in your
+    # Amazon Web Services account in the current Amazon Web Services Region.
+    # Specify a different identifier.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupAlreadyExistsFault AWS API Documentation
+    #
+    class DBClusterGroupAlreadyExistsFault < Aws::EmptyStructure; end
+
+    # Contains the details of the automated backups of a DB cluster group,
+    # including the restore window, retention period, and status.
+    #
+    # @!attribute [rw] engine
+    #   The database engine used by the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_automated_backup_arn
+    #   The Amazon Resource Name (ARN) for the automated backups of the DB
+    #   cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_arn
+    #   The Amazon Resource Name (ARN) for the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] restore_window
+    #   The earliest and latest times to which you can restore the DB
+    #   cluster group from these automated backups.
+    #   @return [Types::RestoreWindow]
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region of the automated backups.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the automated backups.
+    #
+    #   Valid Values:
+    #
+    #   * `creating` - Amazon RDS is creating the automated backups.
+    #
+    #   * `active` - Amazon RDS is backing up the DB cluster group.
+    #
+    #   * `retained` - The DB cluster group was deleted and Amazon RDS kept
+    #     its automated backups.
+    #
+    #   * `deleting` - Amazon RDS is deleting the automated backups.
+    #
+    #   The status is `retained` for the automated backups of a deleted DB
+    #   cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which the automated backups are retained.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created, in
+    #   Universal Coordinated Time (UTC).
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_create_time
+    #   The time when the DB cluster group was created, in Universal
+    #   Coordinated Time (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] tag_list
+    #   The tags assigned to the automated backups of the DB cluster group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupAutomatedBackup AWS API Documentation
+    #
+    class DBClusterGroupAutomatedBackup < Struct.new(
+      :engine,
+      :db_cluster_group_automated_backup_arn,
+      :db_cluster_group_arn,
+      :db_cluster_group_identifier,
+      :db_cluster_group_resource_id,
+      :restore_window,
+      :region,
+      :status,
+      :backup_retention_period,
+      :preferred_backup_window,
+      :db_cluster_group_create_time,
+      :tag_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the details of a DB cluster that is covered by the automated
+    # backups of a DB cluster group.
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_resource_id
+    #   The resource ID of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services Key Management Service (Amazon Web Services
+    #   KMS) key identifier for the encrypted DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_encryption_type
+    #   The type of encryption used to protect the storage of the DB
+    #   cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] enable_iam_database_authentication
+    #   Specifies whether mapping of Identity and Access Management (IAM)
+    #   accounts to database accounts is enabled for the DB cluster.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] engine_version
+    #   The engine version of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] membership_interval
+    #   The time interval during which the DB cluster was a member of the DB
+    #   cluster group.
+    #   @return [Types::MembershipInterval]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupAutomatedBackupMember AWS API Documentation
+    #
+    class DBClusterGroupAutomatedBackupMember < Struct.new(
+      :db_cluster_identifier,
+      :db_cluster_resource_id,
+      :kms_key_id,
+      :storage_encryption_type,
+      :enable_iam_database_authentication,
+      :engine_version,
+      :membership_interval)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The specified automated backup of the DB cluster group wasn't found.
+    # Verify that the DB cluster group identifier or resource ID is correct.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupAutomatedBackupNotFoundFault AWS API Documentation
+    #
+    class DBClusterGroupAutomatedBackupNotFoundFault < Aws::EmptyStructure; end
+
+    # Contains the details of a DB cluster that is a member of a DB cluster
+    # group.
+    #
+    # @!attribute [rw] db_cluster_arn
+    #   The Amazon Resource Name (ARN) for the DB cluster.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupMember AWS API Documentation
+    #
+    class DBClusterGroupMember < Struct.new(
+      :db_cluster_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The DB cluster group already has the maximum number of member DB
+    # clusters.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupMemberQuotaExceededFault AWS API Documentation
+    #
+    class DBClusterGroupMemberQuotaExceededFault < Aws::EmptyStructure; end
+
+    # Contains the details of the snapshot of a member DB cluster in a DB
+    # cluster group snapshot.
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_resource_id
+    #   The resource ID of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key identifier for the encrypted DB
+    #   cluster snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine_version
+    #   The engine version of the DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_encryption_type
+    #   The type of encryption used to protect the storage of the DB cluster
+    #   snapshot.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupMemberSnapshot AWS API Documentation
+    #
+    class DBClusterGroupMemberSnapshot < Struct.new(
+      :db_cluster_identifier,
+      :db_cluster_resource_id,
+      :kms_key_id,
+      :engine_version,
+      :storage_encryption_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The specified DB cluster group wasn't found. Verify that the DB
+    # cluster group identifier is correct.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupNotFoundFault AWS API Documentation
+    #
+    class DBClusterGroupNotFoundFault < Aws::EmptyStructure; end
+
+    # Contains changes to a DB cluster group that are pending.
+    #
+    # @!attribute [rw] engine_version
+    #   The engine version that the member DB clusters of the DB cluster
+    #   group will be upgraded to.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupPendingModifiedValues AWS API Documentation
+    #
+    class DBClusterGroupPendingModifiedValues < Struct.new(
+      :engine_version)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The request would result in you exceeding the allowed number of DB
+    # cluster groups. Delete DB cluster groups that you no longer need, or
+    # request a quota increase.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupQuotaExceededFault AWS API Documentation
+    #
+    class DBClusterGroupQuotaExceededFault < Aws::EmptyStructure; end
+
+    # Contains the details of a DB cluster group snapshot, including its
+    # type, status, and the snapshots of its member DB clusters.
+    #
+    # @!attribute [rw] db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group that the snapshot was created
+    #   from.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group that the snapshot was
+    #   created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_snapshot_arn
+    #   The Amazon Resource Name (ARN) for the DB cluster group snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_type
+    #   The type of the DB cluster group snapshot.
+    #
+    #   Valid Values:
+    #
+    #   * `manual` - You created the snapshot.
+    #
+    #   * `automated` - Amazon RDS created the snapshot as an automated
+    #     backup.
+    #
+    #   * `awsbackup` - Amazon Web Services Backup created the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_create_time
+    #   The time when the snapshot was taken, in Universal Coordinated Time
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] engine
+    #   The database engine of the DB cluster group that the snapshot was
+    #   created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the DB cluster group snapshot.
+    #
+    #   Valid Values:
+    #
+    #   * `creating` - Amazon RDS is creating the snapshot.
+    #
+    #   * `available` - The snapshot is ready to use.
+    #
+    #   * `deleting` - Amazon RDS is deleting the snapshot.
+    #
+    #   * `failed` - Amazon RDS couldn't create the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_database_time
+    #   The point in time that the data in the snapshot reflects, in
+    #   Universal Coordinated Time (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] db_cluster_group_member_snapshots
+    #   The snapshots of the member DB clusters.
+    #   @return [Array<Types::DBClusterGroupMemberSnapshot>]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The backup retention period of the DB cluster group when the
+    #   snapshot was taken.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The preferred backup window of the DB cluster group when the
+    #   snapshot was taken.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user of the DB cluster group when the snapshot
+    #   was taken.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_list
+    #   The tags assigned to the DB cluster group snapshot.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupSnapshot AWS API Documentation
+    #
+    class DBClusterGroupSnapshot < Struct.new(
+      :db_cluster_group_snapshot_identifier,
+      :db_cluster_group_identifier,
+      :db_cluster_group_resource_id,
+      :db_cluster_group_snapshot_arn,
+      :snapshot_type,
+      :snapshot_create_time,
+      :engine,
+      :status,
+      :snapshot_database_time,
+      :db_cluster_group_member_snapshots,
+      :backup_retention_period,
+      :preferred_backup_window,
+      :admin_username,
+      :tag_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A DB cluster group snapshot with the specified identifier already
+    # exists.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupSnapshotAlreadyExistsFault AWS API Documentation
+    #
+    class DBClusterGroupSnapshotAlreadyExistsFault < Aws::EmptyStructure; end
+
+    # The specified DB cluster group snapshot wasn't found. Verify that the
+    # DB cluster group snapshot identifier is correct.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupSnapshotNotFoundFault AWS API Documentation
+    #
+    class DBClusterGroupSnapshotNotFoundFault < Aws::EmptyStructure; end
+
+    # The request would result in you exceeding the allowed number of DB
+    # cluster group snapshots. Delete DB cluster group snapshots that you no
+    # longer need, or request a quota increase.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterGroupSnapshotQuotaExceededFault AWS API Documentation
+    #
+    class DBClusterGroupSnapshotQuotaExceededFault < Aws::EmptyStructure; end
 
     # Contains information about an instance that is part of a DB cluster.
     #
@@ -9680,6 +10965,10 @@ module Aws::RDS
     #   * `copying`
     #
     #   * `creating`
+    #
+    #   * `deleted`
+    #
+    #   * `failed`
     #   @return [String]
     #
     # @!attribute [rw] port
@@ -9809,6 +11098,11 @@ module Aws::RDS
     #   Reserved for future use.
     #   @return [String]
     #
+    # @!attribute [rw] custom_data_group_present
+    #   Specifies whether the DB cluster snapshot contains data groups that
+    #   you created.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterSnapshot AWS API Documentation
     #
     class DBClusterSnapshot < Struct.new(
@@ -9840,7 +11134,8 @@ module Aws::RDS
       :storage_type,
       :storage_throughput,
       :db_cluster_resource_id,
-      :db_system_id)
+      :db_system_id,
+      :custom_data_group_present)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9914,6 +11209,76 @@ module Aws::RDS
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # Describes a data group in a DB cluster snapshot.
+    #
+    # This data type is used as a response element in the
+    # `DescribeDBClusterSnapshotDataGroups` action.
+    #
+    # @!attribute [rw] db_cluster_snapshot_identifier
+    #   The identifier of the DB cluster snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster that the snapshot was created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_name
+    #   The name of the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_identifier
+    #   The identifier of the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_snapshot_create_time
+    #   The time when the DB cluster snapshot was created, in Universal
+    #   Coordinated Time (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key ARN for the key used to encrypt the
+    #   data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] additional_encryption_context
+    #   The encryption context for the data group.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] storage_encryption_type
+    #   The type of encryption used to protect data at rest in the data
+    #   group. Possible values:
+    #
+    #   * `none` – The data group isn't encrypted.
+    #
+    #   * `sse-rds` – The data group is encrypted using an Amazon Web
+    #     Services owned KMS key.
+    #
+    #   * `sse-kms` – The data group is encrypted using a customer managed
+    #     KMS key or Amazon Web Services managed KMS key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterSnapshotDataGroup AWS API Documentation
+    #
+    class DBClusterSnapshotDataGroup < Struct.new(
+      :db_cluster_snapshot_identifier,
+      :db_cluster_identifier,
+      :data_group_name,
+      :data_group_identifier,
+      :db_cluster_snapshot_create_time,
+      :kms_key_id,
+      :additional_encryption_context,
+      :storage_encryption_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Amazon RDS couldn't find the specified data group in the DB cluster
+    # snapshot.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBClusterSnapshotDataGroupNotFoundFault AWS API Documentation
+    #
+    class DBClusterSnapshotDataGroupNotFoundFault < Aws::EmptyStructure; end
 
     # Provides a list of DB cluster snapshots for the user as the result of
     # a call to the `DescribeDBClusterSnapshots` action.
@@ -10206,6 +11571,10 @@ module Aws::RDS
     #   integrations with Amazon Redshift.
     #   @return [Boolean]
     #
+    # @!attribute [rw] supports_data_groups
+    #   Specifies whether the DB engine version supports data groups.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] serverless_v2_features_support
     #   Specifies any Aurora Serverless v2 properties or limits that differ
     #   between Aurora engine versions. You can test the values of this
@@ -10215,6 +11584,11 @@ module Aws::RDS
     #   Aurora Serverless v2 features before you attempt to use those
     #   features.
     #   @return [Types::ServerlessV2FeaturesSupport]
+    #
+    # @!attribute [rw] supports_db_cluster_group
+    #   Indicates whether you can add DB clusters that run this DB engine
+    #   version to a DB cluster group.
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBEngineVersion AWS API Documentation
     #
@@ -10255,7 +11629,9 @@ module Aws::RDS
       :supported_ca_certificate_identifiers,
       :supports_local_write_forwarding,
       :supports_integrations,
-      :serverless_v2_features_support)
+      :supports_data_groups,
+      :serverless_v2_features_support,
+      :supports_db_cluster_group)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10335,6 +11711,18 @@ module Aws::RDS
     #
     #    </note>
     #   @return [Types::Endpoint]
+    #
+    # @!attribute [rw] primary_endpoint
+    #   Specifies the connection endpoint for the DB instance that currently
+    #   has the primary role.
+    #
+    #   This endpoint points to the new primary DB instance after a
+    #   switchover, so you don't have to connect to a different DNS name.
+    #
+    #   A read replica reports the same primary endpoint as the DB instance
+    #   it replicates from. When you promote a read replica, it reports its
+    #   own primary endpoint.
+    #   @return [Types::PrimaryEndpoint]
     #
     # @!attribute [rw] allocated_storage
     #   The amount of storage in gibibytes (GiB) allocated for the DB
@@ -10975,6 +12363,12 @@ module Aws::RDS
     #   instance doesn't use a DB capacity reservation.
     #   @return [String]
     #
+    # @!attribute [rw] vpc_networking_enabled
+    #   Indicates whether the DB instance uses VPC networking. For a DB
+    #   instance in an Aurora PostgreSQL DB cluster without VPC networking,
+    #   the value is `false`.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DBInstance AWS API Documentation
     #
     class DBInstance < Struct.new(
@@ -10985,6 +12379,7 @@ module Aws::RDS
       :master_username,
       :db_name,
       :endpoint,
+      :primary_endpoint,
       :allocated_storage,
       :instance_create_time,
       :preferred_backup_window,
@@ -11071,7 +12466,8 @@ module Aws::RDS
       :storage_volume_status,
       :storage_operation_status,
       :storage_operation_percent_progress,
-      :db_capacity_reservation_identifier)
+      :db_capacity_reservation_identifier,
+      :vpc_networking_enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12599,7 +13995,32 @@ module Aws::RDS
     #   @return [Integer]
     #
     # @!attribute [rw] status
-    #   Specifies the status of this DB snapshot.
+    #   The status of this DB snapshot. Valid statuses are the following:
+    #
+    #   * `available` - The DB snapshot is complete. You can restore from
+    #     it, copy it, or share it.
+    #
+    #   * `creating` - Amazon RDS is creating the DB snapshot or copying
+    #     data into it.
+    #
+    #   * `pending` - A cross-Region copy of the DB snapshot is scheduled
+    #     but hasn't started yet.
+    #
+    #   * `upgrading` - Amazon RDS is upgrading the engine version of the DB
+    #     snapshot.
+    #
+    #   * `sharing` - Amazon RDS is modifying the accounts that the RDS
+    #     Custom DB snapshot is shared with.
+    #
+    #   * `deleted` - Amazon RDS is deleting the DB snapshot. The
+    #     `DeleteDBSnapshot` operation returns this status.
+    #
+    #   * `failed` - The DB snapshot couldn't be created, copied, or
+    #     upgraded. You can delete the DB snapshot.
+    #
+    #   * `unavailable` - The DB snapshot can't be used, for example
+    #     because the snapshot is corrupted. You can't recover the DB
+    #     snapshot from this state.
     #   @return [String]
     #
     # @!attribute [rw] port
@@ -13198,6 +14619,297 @@ module Aws::RDS
     #
     class DBUpgradeDependencyFailureFault < Aws::EmptyStructure; end
 
+    # Describes a data group. A data group is a container for one or more
+    # databases in an Aurora DB cluster that you manage as a single unit.
+    #
+    # This data type is used as a response element in the `CreateDataGroup`,
+    # `DeleteDataGroup`, `DescribeDataGroups`, `ModifyDataGroup`, and
+    # `MoveDataGroup` actions.
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster that contains the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_db_cluster_identifier
+    #   The identifier of the DB cluster that the data group is moving to.
+    #   This value is returned only while a move is pending.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_name
+    #   The name of the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_identifier
+    #   The identifier of the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_arn
+    #   The Amazon Resource Name (ARN) for the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key identifier for the key used to
+    #   encrypt the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] additional_encryption_context
+    #   The encryption context for the data group. For more information, see
+    #   [Encryption context][1] in the *Amazon Web Services Key Management
+    #   Service Developer Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] status
+    #   The status of the data group.
+    #
+    #   Valid Values:
+    #
+    #   * `creating` – Amazon RDS is creating the data group.
+    #
+    #   * `create-failed` – Amazon RDS couldn't create the data group. This
+    #     status is final. Delete the data group and create it again.
+    #
+    #   * `active` – The data group is ready to use.
+    #
+    #   * `modifying` – Amazon RDS is modifying the data group.
+    #
+    #   * `preparing-for-move` – Amazon RDS is preparing to move the data
+    #     group to the target DB cluster. Schema changes (DDL) are refused
+    #     until the move ends or is canceled. You can run `cancel-move`.
+    #
+    #   * `ready-to-move` – The data group is ready to move. You can run
+    #     `execute-move` or `cancel-move`.
+    #
+    #   * `move-in-progress` – Amazon RDS is moving the data group to the
+    #     target DB cluster. Writes to the data group are refused. You
+    #     can't cancel the move.
+    #
+    #   * `cancelling-move` – Amazon RDS is canceling the move.
+    #
+    #   * `restoring` – Amazon RDS is restoring the data group in a restored
+    #     DB cluster. The data group becomes `active` after the DB cluster
+    #     has an available writer DB instance.
+    #
+    #   * `inaccessible-encryption-credentials` – Amazon RDS can't access
+    #     the KMS key for the data group. This status is final. Enabling the
+    #     KMS key again doesn't recover the data group. You can delete the
+    #     data group, or restore the DB cluster from a backup.
+    #
+    #   * `deleting` – Amazon RDS is deleting the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint
+    #   The writer endpoint of the data group. This value is returned only
+    #   when the data group endpoint is enabled.
+    #   @return [String]
+    #
+    # @!attribute [rw] reader_endpoint
+    #   The reader endpoint of the data group. This value is returned only
+    #   when the data group endpoint is enabled.
+    #   @return [String]
+    #
+    # @!attribute [rw] hosted_zone_id
+    #   The ID of the Amazon Route 53 hosted zone of the data group
+    #   endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_list
+    #   The tags assigned to the data group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] data_group_create_time
+    #   The time when the data group was created, in Universal Coordinated
+    #   Time (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] storage_encryption_type
+    #   The type of encryption used to protect data at rest in the data
+    #   group. Possible values:
+    #
+    #   * `none` – The data group isn't encrypted.
+    #
+    #   * `sse-rds` – The data group is encrypted using an Amazon Web
+    #     Services owned KMS key.
+    #
+    #   * `sse-kms` – The data group is encrypted using a customer managed
+    #     KMS key or Amazon Web Services managed KMS key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroup AWS API Documentation
+    #
+    class DataGroup < Struct.new(
+      :db_cluster_identifier,
+      :target_db_cluster_identifier,
+      :data_group_name,
+      :data_group_identifier,
+      :data_group_arn,
+      :kms_key_id,
+      :additional_encryption_context,
+      :status,
+      :endpoint,
+      :reader_endpoint,
+      :hosted_zone_id,
+      :tag_list,
+      :data_group_create_time,
+      :storage_encryption_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The specified data group endpoint name is already in use in your
+    # Amazon Web Services account in the current Amazon Web Services Region.
+    # Specify a different name.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupEndpointAlreadyExistsFault AWS API Documentation
+    #
+    class DataGroupEndpointAlreadyExistsFault < Aws::EmptyStructure; end
+
+    # You must specify `DataGroupEndpointName` when you enable the data
+    # group endpoint.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupEndpointNameRequiredFault AWS API Documentation
+    #
+    class DataGroupEndpointNameRequiredFault < Aws::EmptyStructure; end
+
+    # The request would result in you exceeding the allowed number of data
+    # group endpoints.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupEndpointQuotaExceededFault AWS API Documentation
+    #
+    class DataGroupEndpointQuotaExceededFault < Aws::EmptyStructure; end
+
+    # The specified data group name is already in use on the DB cluster. For
+    # a move, the name is in use on the target DB cluster.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupNameInUseFault AWS API Documentation
+    #
+    class DataGroupNameInUseFault < Aws::EmptyStructure; end
+
+    # Amazon RDS couldn't find the specified data group. Verify that the
+    # data group identifier is correct.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupNotFoundFault AWS API Documentation
+    #
+    class DataGroupNotFoundFault < Aws::EmptyStructure; end
+
+    # The DB cluster already has the maximum number of data groups. For a
+    # move, the target DB cluster already has the maximum number of data
+    # groups.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupQuotaExceededFault AWS API Documentation
+    #
+    class DataGroupQuotaExceededFault < Aws::EmptyStructure; end
+
+    # Specifies a data group to restore with a DB cluster, and its
+    # encryption settings.
+    #
+    # This data type is used as a request parameter in the
+    # `RestoreDBClusterFromSnapshot` and `RestoreDBClusterToPointInTime`
+    # actions.
+    #
+    # @!attribute [rw] data_group_identifier
+    #   The identifier of the data group in the source DB cluster snapshot
+    #   or automated backup.
+    #   @return [String]
+    #
+    # @!attribute [rw] additional_encryption_context
+    #   An optional set of non-secret key-value pairs that contains
+    #   additional contextual information about the data. For more
+    #   information, see [Encryption context][1] in the *Amazon Web Services
+    #   Key Management Service Developer Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key identifier for the key to use to
+    #   encrypt the restored data group. The Amazon Web Services KMS key
+    #   identifier is the key ARN, key ID, alias ARN, or alias name for the
+    #   KMS key.
+    #
+    #   If you don't specify a KMS key, a data group that has its own KMS
+    #   key keeps that key, and a data group that uses the KMS key of the DB
+    #   cluster uses the KMS key of the restored DB cluster.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupRestoreConfiguration AWS API Documentation
+    #
+    class DataGroupRestoreConfiguration < Struct.new(
+      :data_group_identifier,
+      :additional_encryption_context,
+      :kms_key_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a time range to which you can restore a data group from an
+    # automated backup of a DB cluster.
+    #
+    # This data type is used as a response element in the
+    # `DescribeDataGroupRestoreWindows` action.
+    #
+    # @!attribute [rw] data_group_identifier
+    #   The identifier of the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_automated_backups_arn
+    #   The Amazon Resource Name (ARN) of the automated backup that contains
+    #   the data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key ARN for the key used to encrypt the
+    #   data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_encryption_type
+    #   The type of encryption used to protect data at rest in the data
+    #   group. Possible values:
+    #
+    #   * `none` – The data group isn't encrypted.
+    #
+    #   * `sse-rds` – The data group is encrypted using an Amazon Web
+    #     Services owned KMS key.
+    #
+    #   * `sse-kms` – The data group is encrypted using a customer managed
+    #     KMS key or Amazon Web Services managed KMS key.
+    #   @return [String]
+    #
+    # @!attribute [rw] additional_encryption_context
+    #   The encryption context for the data group.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] restore_window
+    #   The earliest and latest times to which you can restore the data
+    #   group from the automated backup.
+    #   @return [Types::RestoreWindow]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupRestoreWindow AWS API Documentation
+    #
+    class DataGroupRestoreWindow < Struct.new(
+      :data_group_identifier,
+      :db_cluster_automated_backups_arn,
+      :kms_key_id,
+      :storage_encryption_type,
+      :additional_encryption_context,
+      :restore_window)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Amazon RDS didn't find a restore window for the specified data group
+    # or automated backup. If you specified `RestoreToTime`, no restore
+    # window contains that time.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DataGroupRestoreWindowNotFoundFault AWS API Documentation
+    #
+    class DataGroupRestoreWindowNotFoundFault < Aws::EmptyStructure; end
+
     # @!attribute [rw] blue_green_deployment_identifier
     #   The unique identifier of the blue/green deployment to delete. This
     #   parameter isn't case-sensitive.
@@ -13246,6 +14958,50 @@ module Aws::RDS
     #
     class DeleteBlueGreenDeploymentResponse < Struct.new(
       :blue_green_deployment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] branch_name
+    #   The name or Amazon Resource Name (ARN) of the branch to delete. The
+    #   branch must belong to the DB cluster that you specify in
+    #   `DBClusterIdentifier`.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web
+    #     Services account and Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The name of the root DB cluster of the branch.
+    #
+    #   Constraints: Must match the name of an existing DB cluster.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranchMessage AWS API Documentation
+    #
+    class DeleteBranchMessage < Struct.new(
+      :branch_name,
+      :db_cluster_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] branch
+    #   Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+    #
+    #   This data type is used as a response element in the `CreateBranch`,
+    #   `DeleteBranch`, and `DescribeBranches` actions.
+    #   @return [Types::Branch]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranchResult AWS API Documentation
+    #
+    class DeleteBranchResult < Struct.new(
+      :branch)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -13338,6 +15094,98 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group whose automated backups you
+    #   want to delete. The resource ID identifies the backups even after
+    #   the DB cluster group is deleted.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackupMessage AWS API Documentation
+    #
+    class DeleteDBClusterGroupAutomatedBackupMessage < Struct.new(
+      :db_cluster_group_resource_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_automated_backup
+    #   The automated backup of the DB cluster group.
+    #   @return [Types::DBClusterGroupAutomatedBackup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackupResult AWS API Documentation
+    #
+    class DeleteDBClusterGroupAutomatedBackupResult < Struct.new(
+      :db_cluster_group_automated_backup)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] delete_automated_backups
+    #   Specifies whether to remove the automated backups of the DB cluster
+    #   group immediately after you delete the DB cluster group. If you keep
+    #   them, Amazon RDS retains them and you can restore from them with
+    #   `RestoreDBClusterGroupToPointInTime`.
+    #
+    #   The default is to remove the automated backups immediately after the
+    #   DB cluster group is deleted.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupMessage AWS API Documentation
+    #
+    class DeleteDBClusterGroupMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :delete_automated_backups)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group
+    #   Describes a DB cluster group, including its settings, status, member
+    #   DB clusters, and routing endpoint.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    #   `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    #   `RestoreDBClusterGroupFromSnapshot`, and
+    #   `RestoreDBClusterGroupToPointInTime` actions.
+    #   @return [Types::DBClusterGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupResult AWS API Documentation
+    #
+    class DeleteDBClusterGroupResult < Struct.new(
+      :db_cluster_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshotMessage AWS API Documentation
+    #
+    class DeleteDBClusterGroupSnapshotMessage < Struct.new(
+      :db_cluster_group_snapshot_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_snapshot
+    #   The DB cluster group snapshot.
+    #   @return [Types::DBClusterGroupSnapshot]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshotResult AWS API Documentation
+    #
+    class DeleteDBClusterGroupSnapshotResult < Struct.new(
+      :db_cluster_group_snapshot)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_cluster_identifier
     #   The DB cluster identifier for the DB cluster to be deleted. This
     #   parameter isn't case-sensitive.
@@ -13390,13 +15238,58 @@ module Aws::RDS
     #   specifies a point-in-time restore rule.
     #   @return [Boolean]
     #
+    # @!attribute [rw] delete_db_instances
+    #   Specifies whether to delete all DB instances in the DB cluster
+    #   together with the DB cluster. If you set this value to `true`, RDS
+    #   deletes every DB instance in the DB cluster and then deletes the DB
+    #   cluster. You don't need to call `DeleteDBInstance` for each DB
+    #   instance first. If you set this value to `false` or don't specify
+    #   it, RDS deletes the DB cluster only after you delete each of its DB
+    #   instances.
+    #
+    #   You must have permission to call `DeleteDBInstance` on every DB
+    #   instance in the DB cluster. If RDS can't delete a DB instance in
+    #   the DB cluster, the request fails and RDS doesn't delete the DB
+    #   cluster or any of its DB instances.
+    #
+    #   Constraints:
+    #
+    #   * You can't specify this parameter for a DB cluster that is a
+    #     member of an Aurora global database. Remove the DB cluster from
+    #     the global database first.
+    #
+    #   * You can't specify this parameter for an Aurora Limitless Database
+    #     DB cluster.
+    #
+    #   * Deletion protection must be turned off for the DB cluster.
+    #
+    #   * No DB instance in the DB cluster can be in the `deleting` state or
+    #     be switching over, be the blue DB instance of an active blue/green
+    #     deployment, or have an active zero-ETL integration.
+    #
+    #   * No DB instance in the DB cluster can be the source of an Aurora
+    #     read replica DB cluster, or have a read replica that is being
+    #     created or a cross-Region read replica that is being restored.
+    #
+    #   * The DB cluster can't be in the `stopping` state.
+    #
+    #   If the DB cluster doesn't contain any DB instances, RDS deletes the
+    #   DB cluster the same way as when you don't specify this parameter.
+    #
+    #   Default: `false`
+    #
+    #   Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB
+    #   clusters only
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterMessage AWS API Documentation
     #
     class DeleteDBClusterMessage < Struct.new(
       :db_cluster_identifier,
       :skip_final_snapshot,
       :final_db_snapshot_identifier,
-      :delete_automated_backups)
+      :delete_automated_backups,
+      :delete_db_instances)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -13780,6 +15673,39 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] data_group_identifier
+    #   The data group to delete. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroupMessage AWS API Documentation
+    #
+    class DeleteDataGroupMessage < Struct.new(
+      :data_group_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group
+    #   Describes a data group. A data group is a container for one or more
+    #   databases in an Aurora DB cluster that you manage as a single unit.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDataGroup`, `DeleteDataGroup`, `DescribeDataGroups`,
+    #   `ModifyDataGroup`, and `MoveDataGroup` actions.
+    #   @return [Types::DataGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroupResult AWS API Documentation
+    #
+    class DeleteDataGroupResult < Struct.new(
+      :data_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] subscription_name
     #   The name of the RDS event notification subscription you want to
     #   delete.
@@ -14034,6 +15960,96 @@ module Aws::RDS
     #
     class DescribeBlueGreenDeploymentsResponse < Struct.new(
       :blue_green_deployments,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] branch_name
+    #   The branch to describe. If you specify it, the response includes
+    #   only that branch.
+    #
+    #   Specify either the Amazon Resource Name (ARN) of the branch, or the
+    #   name of the branch together with `DBClusterIdentifier`.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web
+    #     Services account and Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The name or Amazon Resource Name (ARN) of a root DB cluster. If you
+    #   specify it, the response includes only branches of that DB cluster.
+    #
+    #   Constraints: A DB cluster ARN must be the ARN of a DB cluster in
+    #   your Amazon Web Services account and Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that specifies one or more branches to describe.
+    #
+    #   Supported Filters:
+    #
+    #   * `root-db-cluster-identifier` – Accepts DB cluster names and DB
+    #     cluster Amazon Resource Names (ARNs). The results list only
+    #     includes branches of these DB clusters.
+    #
+    #   * `source-branch` – Accepts branch names and branch ARNs. The
+    #     results list only includes branches created from these branches.
+    #
+    #   * `status` – Accepts branch statuses. The results list only includes
+    #     branches with these statuses. For the valid values, see `Status`
+    #     in `Branch`.
+    #
+    #   Each filter accepts up to 100 values.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token from a previous `DescribeBranches`
+    #   response. If you specify it, the response includes only records
+    #   beyond the marker, up to the value that you specify in `MaxRecords`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the `MaxRecords` value that you specify, the
+    #   response includes a pagination token called a marker that you can
+    #   use to retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranchesMessage AWS API Documentation
+    #
+    class DescribeBranchesMessage < Struct.new(
+      :branch_name,
+      :db_cluster_identifier,
+      :filters,
+      :marker,
+      :max_records)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] branches
+    #   A list of branches.
+    #   @return [Array<Types::Branch>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token. To get the next page of results, specify it as
+    #   `Marker` in your next `DescribeBranches` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranchesResponse AWS API Documentation
+    #
+    class DescribeBranchesResponse < Struct.new(
+      :branches,
       :marker)
       SENSITIVE = []
       include Aws::Structure
@@ -14383,6 +16399,285 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group. Use the resource ID for a
+    #   DB cluster group that was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_resource_id
+    #   The resource ID of a DB cluster. If you specify it, Amazon RDS
+    #   returns only the backup members for that DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] restore_to_time
+    #   The point in time for which to list the member DB clusters, in
+    #   Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters
+    #   that were members of the DB cluster group at that time.
+    #
+    #   This parameter is required.
+    #
+    #   Constraints: Must be within the restore window of the automated
+    #   backups of the DB cluster group.
+    #   @return [Time]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupAutomatedBackupMembers` request. If this
+    #   parameter is specified, the response includes only records beyond
+    #   the marker, up to the value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembersMessage AWS API Documentation
+    #
+    class DescribeDBClusterGroupAutomatedBackupMembersMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_group_resource_id,
+      :db_cluster_resource_id,
+      :restore_to_time,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_automated_backup_members
+    #   A list of the DB clusters that are covered by the automated backups
+    #   of the DB cluster group.
+    #   @return [Array<Types::DBClusterGroupAutomatedBackupMember>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDBClusterGroupAutomatedBackupMembers` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembersResponse AWS API Documentation
+    #
+    class DescribeDBClusterGroupAutomatedBackupMembersResponse < Struct.new(
+      :db_cluster_group_automated_backup_members,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The user-supplied identifier of the DB cluster group. If you specify
+    #   it, Amazon RDS returns the automated backups of DB cluster groups
+    #   with this identifier, including retained automated backups of
+    #   deleted DB cluster groups.
+    #
+    #   You can't specify both `DBClusterGroupIdentifier` and
+    #   `DBClusterGroupResourceId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group. Use the resource ID for a
+    #   DB cluster group that was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that specifies one or more automated backups to describe.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupAutomatedBackups` request. If this parameter
+    #   is specified, the response includes only records beyond the marker,
+    #   up to the value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupsMessage AWS API Documentation
+    #
+    class DescribeDBClusterGroupAutomatedBackupsMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_group_resource_id,
+      :filters,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_automated_backups
+    #   A list of automated backups of DB cluster groups.
+    #   @return [Array<Types::DBClusterGroupAutomatedBackup>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDBClusterGroupAutomatedBackups` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupsResponse AWS API Documentation
+    #
+    class DescribeDBClusterGroupAutomatedBackupsResponse < Struct.new(
+      :db_cluster_group_automated_backups,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of a DB cluster group. If you specify it, Amazon RDS
+    #   returns only snapshots of that DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_snapshot_identifier
+    #   The identifier of a DB cluster group snapshot. If you specify it,
+    #   Amazon RDS returns only information about that snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_type
+    #   The type of DB cluster group snapshots to return.
+    #
+    #   Valid Values:
+    #
+    #   * `manual` - Snapshots that you created.
+    #
+    #   * `automated` - Snapshots that Amazon RDS created as automated
+    #     backups.
+    #
+    #   * `awsbackup` - Snapshots that Amazon Web Services Backup created.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupSnapshots` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up
+    #   to the value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that specifies one or more DB cluster group snapshots to
+    #   describe.
+    #   @return [Array<Types::Filter>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshotsMessage AWS API Documentation
+    #
+    class DescribeDBClusterGroupSnapshotsMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_group_snapshot_identifier,
+      :snapshot_type,
+      :max_records,
+      :marker,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_snapshots
+    #   A list of DB cluster group snapshots.
+    #   @return [Array<Types::DBClusterGroupSnapshot>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDBClusterGroupSnapshots` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshotsResponse AWS API Documentation
+    #
+    class DescribeDBClusterGroupSnapshotsResponse < Struct.new(
+      :db_cluster_group_snapshots,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of a DB cluster group. If you specify it, Amazon RDS
+    #   returns only information about that DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that specifies one or more DB cluster groups to describe.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroups` request. If this parameter is specified,
+    #   the response includes only records beyond the marker, up to the
+    #   value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupsMessage AWS API Documentation
+    #
+    class DescribeDBClusterGroupsMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :filters,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_groups
+    #   A list of DB cluster groups.
+    #   @return [Array<Types::DBClusterGroup>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDBClusterGroups` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupsResponse AWS API Documentation
+    #
+    class DescribeDBClusterGroupsResponse < Struct.new(
+      :db_cluster_groups,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_cluster_parameter_group_name
     #   The name of a specific DB cluster parameter group to return details
     #   for.
@@ -14518,6 +16813,65 @@ module Aws::RDS
     #
     class DescribeDBClusterSnapshotAttributesResult < Struct.new(
       :db_cluster_snapshot_attributes_result)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_snapshot_identifier
+    #   The identifier of a DB cluster snapshot. If you specify this
+    #   parameter, Amazon RDS returns only the data groups in that DB
+    #   cluster snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_group_identifier
+    #   The identifier of a data group. If you specify this parameter,
+    #   Amazon RDS returns only the DB cluster snapshots that contain that
+    #   data group.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterSnapshotDataGroups` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up
+    #   to the value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroupsMessage AWS API Documentation
+    #
+    class DescribeDBClusterSnapshotDataGroupsMessage < Struct.new(
+      :db_cluster_snapshot_identifier,
+      :data_group_identifier,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_snapshot_data_groups
+    #   A list of the data groups in DB cluster snapshots.
+    #   @return [Array<Types::DBClusterSnapshotDataGroup>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDBClusterSnapshotDataGroups` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroupsResponse AWS API Documentation
+    #
+    class DescribeDBClusterSnapshotDataGroupsResponse < Struct.new(
+      :db_cluster_snapshot_data_groups,
+      :marker)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16122,6 +18476,171 @@ module Aws::RDS
       :db_subnet_group_name,
       :filters,
       :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group_identifier
+    #   The data group to return restore windows for. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_automated_backups_arn
+    #   The Amazon Resource Name (ARN) of the automated backup of the DB
+    #   cluster to return data group restore windows for.
+    #
+    #   If you specify this parameter, you must also specify
+    #   `RestoreToTime`.
+    #   @return [String]
+    #
+    # @!attribute [rw] restore_to_time
+    #   The time to return restore windows for, in Universal Coordinated
+    #   Time (UTC).
+    #
+    #   If you specify `DataGroupIdentifier`, Amazon RDS returns the restore
+    #   window of the data group that contains this time. If you specify
+    #   `DBClusterAutomatedBackupsArn`, Amazon RDS returns the data groups
+    #   that the automated backup contains at this time.
+    #
+    #   Required if you specify `DBClusterAutomatedBackupsArn`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDataGroupRestoreWindows` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up
+    #   to the value specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindowsMessage AWS API Documentation
+    #
+    class DescribeDataGroupRestoreWindowsMessage < Struct.new(
+      :data_group_identifier,
+      :db_cluster_automated_backups_arn,
+      :restore_to_time,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group_restore_windows
+    #   A list of data group restore windows.
+    #   @return [Array<Types::DataGroupRestoreWindow>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later
+    #   `DescribeDataGroupRestoreWindows` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindowsResponse AWS API Documentation
+    #
+    class DescribeDataGroupRestoreWindowsResponse < Struct.new(
+      :data_group_restore_windows,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group_identifier
+    #   The data group to describe. If you specify this parameter, Amazon
+    #   RDS returns only information about that data group. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of a DB cluster. If you specify this parameter,
+    #   Amazon RDS returns only the data groups in that DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that specifies one or more data groups to describe.
+    #
+    #   Supported Filters:
+    #
+    #   * `datagroup-id` – Accepts data group identifiers. The results list
+    #     only includes information about the data groups identified by
+    #     these identifiers.
+    #
+    #   * `datagroup-name` – Accepts data group names. The results list only
+    #     includes information about the data groups with these names.
+    #
+    #   * `db-cluster-id` – Accepts DB cluster identifiers and DB cluster
+    #     Amazon Resource Names (ARNs). The results list only includes
+    #     information about the data groups in the DB clusters identified by
+    #     these ARNs or identifiers.
+    #
+    #   * `target-db-cluster-id` – Accepts DB cluster identifiers and DB
+    #     cluster ARNs. The results list only includes information about the
+    #     data groups that are being moved to the DB clusters identified by
+    #     these ARNs or identifiers.
+    #
+    #   * `datagroup-status` – Accepts data group statuses. The results list
+    #     only includes information about the data groups with these
+    #     statuses.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDataGroups` request. If this parameter is specified, the
+    #   response includes only records beyond the marker, up to the value
+    #   specified by `MaxRecords`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupsMessage AWS API Documentation
+    #
+    class DescribeDataGroupsMessage < Struct.new(
+      :data_group_identifier,
+      :db_cluster_identifier,
+      :filters,
+      :max_records,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_groups
+    #   A list of data groups.
+    #   @return [Array<Types::DataGroup>]
+    #
+    # @!attribute [rw] marker
+    #   A pagination token that can be used in a later `DescribeDataGroups`
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupsResponse AWS API Documentation
+    #
+    class DescribeDataGroupsResponse < Struct.new(
+      :data_groups,
       :marker)
       SENSITIVE = []
       include Aws::Structure
@@ -18579,6 +21098,12 @@ module Aws::RDS
     #
     class InsufficientAvailableIPsInSubnetFault < Aws::EmptyStructure; end
 
+    # There isn't enough capacity to create the branch. Try again later.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InsufficientCapacityFault AWS API Documentation
+    #
+    class InsufficientCapacityFault < Aws::EmptyStructure; end
+
     # The DB cluster doesn't have enough capacity for the current
     # operation.
     #
@@ -18653,6 +21178,15 @@ module Aws::RDS
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] error_message
+    #   A message describing any error that occurred for the integration.
+    #   @return [String]
+    #
+    # @!attribute [rw] integration_create_time
+    #   The time when the integration was created, in Universal Coordinated
+    #   Time (UTC).
+    #   @return [Time]
+    #
     # @!attribute [rw] data_filter
     #   Data filters for the integration. These filters determine which
     #   tables from the source database are sent to the target Amazon
@@ -18663,6 +21197,10 @@ module Aws::RDS
     #   A description of the integration.
     #   @return [String]
     #
+    # @!attribute [rw] data_rules
+    #   Data rules for the integration, provided as a JSON string.
+    #   @return [String]
+    #
     # @!attribute [rw] create_time
     #   The time when the integration was created, in Universal Coordinated
     #   Time (UTC).
@@ -18671,6 +21209,12 @@ module Aws::RDS
     # @!attribute [rw] errors
     #   Any errors associated with the integration.
     #   @return [Array<Types::IntegrationError>]
+    #
+    # @!attribute [rw] statistics
+    #   Replication statistics for the integration. The service returns this
+    #   field only for integrations with an Amazon S3 Tables target, and
+    #   only when you describe a single integration.
+    #   @return [Types::IntegrationStatistics]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/Integration AWS API Documentation
     #
@@ -18683,10 +21227,14 @@ module Aws::RDS
       :additional_encryption_context,
       :status,
       :tags,
+      :error_message,
+      :integration_create_time,
       :data_filter,
       :description,
+      :data_rules,
       :create_time,
-      :errors)
+      :errors,
+      :statistics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -18738,12 +21286,58 @@ module Aws::RDS
     #
     class IntegrationQuotaExceededFault < Aws::EmptyStructure; end
 
+    # Statistics for an integration with an Amazon S3 Tables target, such as
+    # replication lag and table counts. The service returns them only when
+    # you describe a single integration.
+    #
+    # @!attribute [rw] replication_lag_milliseconds
+    #   The replication lag, in milliseconds, between the source and the
+    #   Amazon S3 Tables target.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tables_replicating
+    #   The number of tables that the integration is currently replicating.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tables_errored
+    #   The number of tables that are in an error state.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tables_dropped
+    #   The number of tables that the integration has dropped from
+    #   replication.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/IntegrationStatistics AWS API Documentation
+    #
+    class IntegrationStatistics < Struct.new(
+      :replication_lag_milliseconds,
+      :tables_replicating,
+      :tables_errored,
+      :tables_dropped)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The blue/green deployment can't be switched over or deleted because
     # there is an invalid configuration in the green environment.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidBlueGreenDeploymentStateFault AWS API Documentation
     #
     class InvalidBlueGreenDeploymentStateFault < Aws::EmptyStructure; end
+
+    # You can't create a branch from the specified source because its
+    # configuration doesn't support branches.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidBranchSourceFault AWS API Documentation
+    #
+    class InvalidBranchSourceFault < Aws::EmptyStructure; end
+
+    # The branch isn't in a valid state for the operation.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidBranchStateFault AWS API Documentation
+    #
+    class InvalidBranchStateFault < Aws::EmptyStructure; end
 
     # You can't delete the CEV.
     #
@@ -18777,6 +21371,24 @@ module Aws::RDS
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDBClusterEndpointStateFault AWS API Documentation
     #
     class InvalidDBClusterEndpointStateFault < Aws::EmptyStructure; end
+
+    # The automated backup of the DB cluster group isn't in a valid state.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDBClusterGroupAutomatedBackupStateFault AWS API Documentation
+    #
+    class InvalidDBClusterGroupAutomatedBackupStateFault < Aws::EmptyStructure; end
+
+    # The DB cluster group snapshot isn't in a valid state.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDBClusterGroupSnapshotStateFault AWS API Documentation
+    #
+    class InvalidDBClusterGroupSnapshotStateFault < Aws::EmptyStructure; end
+
+    # The DB cluster group isn't in a valid state.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDBClusterGroupStateFault AWS API Documentation
+    #
+    class InvalidDBClusterGroupStateFault < Aws::EmptyStructure; end
 
     # The supplied value isn't a valid DB cluster snapshot state.
     #
@@ -18862,6 +21474,13 @@ module Aws::RDS
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDBSubnetStateFault AWS API Documentation
     #
     class InvalidDBSubnetStateFault < Aws::EmptyStructure; end
+
+    # The data group isn't in a valid state for the requested operation.
+    # Wait until the data group is in a valid state and try again.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/InvalidDataGroupStateFault AWS API Documentation
+    #
+    class InvalidDataGroupStateFault < Aws::EmptyStructure; end
 
     # This error can occur if someone else is modifying a subscription. You
     # should retry the action.
@@ -19072,6 +21691,138 @@ module Aws::RDS
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MaxDBShardGroupLimitReached AWS API Documentation
     #
     class MaxDBShardGroupLimitReached < Aws::EmptyStructure; end
+
+    # Settings for a specific DB cluster that is created when you restore a
+    # DB cluster group.
+    #
+    # @!attribute [rw] source_db_cluster_resource_id
+    #   The resource ID of the source DB cluster that these settings apply
+    #   to.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster that is created from the source DB
+    #   cluster.
+    #
+    #   Default: The identifier of the source DB cluster, followed by a
+    #   hyphen and the last five characters of the identifier of the
+    #   restored DB cluster group, in lowercase. If that identifier is
+    #   already in use, Amazon RDS appends `-1`, `-2`, and so on.
+    #   @return [String]
+    #
+    # @!attribute [rw] provisioning_configuration
+    #   The settings to use for this DB cluster instead of
+    #   `MemberClusterProvisioningConfiguration`.
+    #   @return [Types::MemberClusterProvisioningConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MemberClusterOverride AWS API Documentation
+    #
+    class MemberClusterOverride < Struct.new(
+      :source_db_cluster_resource_id,
+      :db_cluster_identifier,
+      :provisioning_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Settings for the DB clusters that are created when you restore a DB
+    # cluster group.
+    #
+    # A setting in `MemberClusterOverride` takes precedence over the same
+    # setting in `MemberClusterProvisioningConfiguration`. A setting that
+    # you specify in neither has the default that Amazon RDS uses when it
+    # restores a single DB cluster from the source.
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster to snapshots
+    #   of the DB cluster.
+    #
+    #   Default: `false`
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] db_subnet_group_name
+    #   The name of the DB subnet group to use for the DB cluster.
+    #
+    #   Constraints: If supplied, must match the name of an existing DB
+    #   subnet group.
+    #
+    #   Example: `mydbsubnetgroup`
+    #   @return [String]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster has deletion protection enabled.
+    #   The DB cluster can't be deleted when deletion protection is
+    #   enabled.
+    #
+    #   Default: `false`
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] engine_lifecycle_support
+    #   The life cycle type for the DB cluster.
+    #
+    #   Valid Values:
+    #
+    #   * `open-source-rds-extended-support` - The DB cluster is enrolled in
+    #     Amazon RDS Extended Support.
+    #
+    #   * `open-source-rds-extended-support-disabled` - The DB cluster
+    #     isn't enrolled in Amazon RDS Extended Support.
+    #
+    #   Default: `open-source-rds-extended-support`
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the DB
+    #   cluster.
+    #
+    #   Default: The KMS key that encrypts the source. For
+    #   `RestoreDBClusterGroupFromSnapshot`, that's the key of the member
+    #   DB cluster snapshot. For `RestoreDBClusterGroupToPointInTime`, it's
+    #   the key of the source DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the DB cluster.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] tag_specifications
+    #   Tags to assign to resources associated with the DB cluster.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MemberClusterProvisioningConfiguration AWS API Documentation
+    #
+    class MemberClusterProvisioningConfiguration < Struct.new(
+      :copy_tags_to_snapshot,
+      :db_subnet_group_name,
+      :deletion_protection,
+      :engine_lifecycle_support,
+      :kms_key_id,
+      :tags,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The time interval during which a DB cluster was a member of a DB
+    # cluster group.
+    #
+    # @!attribute [rw] start
+    #   The time when the DB cluster joined the DB cluster group.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end
+    #   The time when the DB cluster left the DB cluster group. This element
+    #   is absent if the DB cluster is still a member.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MembershipInterval AWS API Documentation
+    #
+    class MembershipInterval < Struct.new(
+      :start,
+      :end)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # The representation of a metric.
     #
@@ -19574,6 +22325,143 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group to modify.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group or the
+    #   preferred maintenance window of any member DB cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which automated backups of the DB cluster
+    #   group are retained.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than
+    #   the backup retention period of any member DB cluster.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't
+    #   enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_routing
+    #   Specifies whether to enable or disable routing for the DB cluster
+    #   group.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter with
+    #   `EnableRouting` set to `true`, including `VpcSubnetIds`, or to
+    #   change `Parameters` while routing is enabled.
+    #   @return [Types::RoutingEndpointConfiguration]
+    #
+    # @!attribute [rw] engine_version
+    #   The engine version to upgrade the member DB clusters of the DB
+    #   cluster group to. Until the upgrade is applied, the version is shown
+    #   in the `PendingModifiedValues` of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] apply_immediately
+    #   Specifies whether to apply the engine version upgrade as soon as
+    #   possible, regardless of the `PreferredMaintenanceWindow` setting for
+    #   the DB cluster group. If this parameter is disabled, the upgrade is
+    #   applied during the next maintenance window.
+    #
+    #   Default: `false`
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   If you specify `AdminUsername`, you must also specify
+    #   `AdminUserPassword`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_user_password
+    #   The password for the admin user that the routing endpoint uses to
+    #   connect to the member DB clusters.
+    #
+    #   If you specify `AdminUserPassword`, you must also specify
+    #   `AdminUsername`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroupMessage AWS API Documentation
+    #
+    class ModifyDBClusterGroupMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :preferred_maintenance_window,
+      :preferred_backup_window,
+      :backup_retention_period,
+      :copy_tags_to_snapshot,
+      :deletion_protection,
+      :enable_routing,
+      :routing_endpoint_configuration,
+      :engine_version,
+      :apply_immediately,
+      :admin_username,
+      :admin_user_password)
+      SENSITIVE = [:admin_user_password]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group
+    #   Describes a DB cluster group, including its settings, status, member
+    #   DB clusters, and routing endpoint.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    #   `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    #   `RestoreDBClusterGroupFromSnapshot`, and
+    #   `RestoreDBClusterGroupToPointInTime` actions.
+    #   @return [Types::DBClusterGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroupResult AWS API Documentation
+    #
+    class ModifyDBClusterGroupResult < Struct.new(
+      :db_cluster_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_cluster_identifier
     #   The DB cluster identifier for the cluster being modified. This
     #   parameter isn't case-sensitive.
@@ -19645,6 +22533,19 @@ module Aws::RDS
     #
     # @!attribute [rw] vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. For a DB cluster that uses
+    #   an internet access gateway, specify this parameter only when you
+    #   re-enable VPC networking. Set `EnableVPCNetworking` to `true` and
+    #   `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move the DB cluster to a different DB subnet group with
+    #   `DBSubnetGroupName`, or re-enable VPC networking, the security
+    #   groups must belong to the VPC of the DB subnet group. If you leave
+    #   out this parameter in those requests, the DB cluster uses the
+    #   default security group of that VPC, even for a move within the same
+    #   VPC. To keep the current security groups, specify their IDs. If the
+    #   VPC is a shared VPC, you must specify this parameter.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #   @return [Array<String>]
@@ -20061,6 +22962,17 @@ module Aws::RDS
     #   the DB cluster. A `DBSubnetGroup` can support only the IPv4 protocol
     #   or the IPv4 and the IPv6 protocols (`DUAL`).
     #
+    #   If the subnets in the DB subnet group support only the IPv4
+    #   protocol, you can't set this parameter to `DUAL`.
+    #
+    #   If you don't specify this parameter when you move the DB cluster to
+    #   a different DB subnet group with `DBSubnetGroupName`, the DB cluster
+    #   uses `IPV4`, even if it currently uses `DUAL`. To keep dual-stack
+    #   mode, specify `DUAL`. The new DB subnet group must support the
+    #   network type.
+    #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   For more information, see [ Working with a DB instance in a VPC][1]
     #   in the *Amazon Aurora User Guide.*
     #
@@ -20393,6 +23305,133 @@ module Aws::RDS
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
     #   @return [String]
     #
+    # @!attribute [rw] enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway.
+    #   With an internet access gateway, you connect to the DB cluster over
+    #   the internet without a VPC.
+    #
+    #   Set to `true` together with `EnableVPCNetworking` set to `false` to
+    #   move the DB cluster out of its VPC. Set to `false` together with
+    #   `EnableVPCNetworking` set to `true` to move the DB cluster into a
+    #   VPC. A DB cluster can't use VPC networking and an internet access
+    #   gateway at the same time.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set
+    #   to `false` to disable VPC networking for the DB cluster.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway`
+    #   and `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Set to `true` to re-enable VPC networking for a DB cluster that uses
+    #   an internet access gateway. You can also specify
+    #   `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.
+    #
+    #   The change is applied during the next maintenance window unless
+    #   `ApplyImmediately` is enabled.
+    #
+    #   To move a DB cluster that already uses VPC networking to a different
+    #   DB subnet group, you don't need to set this parameter. Specify
+    #   `DBSubnetGroupName` instead.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] db_subnet_group_name
+    #   The DB subnet group for the DB cluster.
+    #
+    #   Specify this parameter for one of these purposes:
+    #
+    #   * To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses
+    #     VPC networking to a different DB subnet group. The new DB subnet
+    #     group can be in the same VPC or in a different VPC.
+    #
+    #   * To enable VPC networking for an Aurora PostgreSQL DB cluster that
+    #     uses an internet access gateway. Set `EnableVPCNetworking` to
+    #     `true` and `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move a DB cluster to a different DB subnet group, you
+    #   don't need to set `EnableVPCNetworking`. If you set it to `false`,
+    #   Aurora rejects the request. Security groups in `VpcSecurityGroupIds`
+    #   must belong to the VPC of the new DB subnet group. If you don't
+    #   specify `VpcSecurityGroupIds`, the DB cluster uses the default
+    #   security group of that VPC. If you don't specify `NetworkType`, the
+    #   DB cluster uses `IPV4`. Both defaults apply even if the DB cluster
+    #   stays in the same VPC.
+    #
+    #   An outage occurs during the move. The DB cluster uses VPC networking
+    #   before, during, and after the move, and the move doesn't turn on an
+    #   internet access gateway. If you specify the DB subnet group that the
+    #   DB cluster already uses, the DB cluster isn't moved. The change is
+    #   applied during the next maintenance window unless `ApplyImmediately`
+    #   is enabled.
+    #
+    #   Aurora rejects the move if the DB cluster:
+    #
+    #   * Is a member of an Aurora global database.
+    #
+    #   * Uses Aurora Limitless Database.
+    #
+    #   * Is a cross-Region or in-Region read replica, or is the source of
+    #     one. Aurora Replicas in the DB cluster don't block the move.
+    #
+    #   * Has enhanced binlog (Aurora MySQL), enhanced logical replication
+    #     (Aurora PostgreSQL), or Babelfish turned on.
+    #
+    #   * Is a target of an RDS Proxy.
+    #
+    #   * Is part of a blue/green deployment.
+    #
+    #   * Is the source of a zero-ETL integration.
+    #
+    #   * Has a database activity stream that isn't stopped.
+    #
+    #   The move also fails if the DB cluster is switching to a different DB
+    #   cluster parameter group, or if a change to enhanced binlog, enhanced
+    #   logical replication, or Babelfish is pending in its DB cluster
+    #   parameter group. Apply the change, and reboot if required, before
+    #   you move the DB cluster.
+    #
+    #   If the move fails, Aurora returns the DB cluster to its original DB
+    #   subnet group and cancels the change. To try again, call
+    #   `ModifyDBCluster` again.
+    #
+    #   Aurora can't always return the DB cluster. If the move fails after
+    #   Aurora starts to update the DB cluster endpoints, or if the rollback
+    #   fails, the change doesn't complete. If Aurora can't restore the
+    #   original network configuration, the DB instances in the DB cluster
+    #   enter the `incompatible-network` state. In these cases, contact
+    #   Amazon Web Services Support.
+    #
+    #   Valid for Cluster Type: Aurora DB clusters only
+    #
+    #   Default: If you don't specify this parameter when you enable VPC
+    #   networking, the DB cluster uses the default DB subnet group for your
+    #   Amazon Web Services account.
+    #
+    #   Constraints: The DB subnet group must contain a subnet in each
+    #   Availability Zone that the DB instances in the DB cluster are
+    #   located in.
+    #
+    #   Example: `mydbsubnetgroup`
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_upgrade_wave
+    #   The upgrade wave of the DB cluster in its DB cluster group. When the
+    #   DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    #   clusters in waves, in ascending order of wave number.
+    #
+    #   You can set this only for a DB cluster that belongs to a DB cluster
+    #   group.
+    #
+    #   Constraints: Must be a value from 1 to 10.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterMessage AWS API Documentation
     #
     class ModifyDBClusterMessage < Struct.new(
@@ -20443,7 +23482,11 @@ module Aws::RDS
       :enable_limitless_database,
       :ca_certificate_identifier,
       :master_user_authentication_type,
-      :engine_lifecycle_support)
+      :engine_lifecycle_support,
+      :enable_internet_access_gateway,
+      :enable_vpc_networking,
+      :db_subnet_group_name,
+      :db_cluster_group_upgrade_wave)
       SENSITIVE = [:master_user_password]
       include Aws::Structure
     end
@@ -22615,6 +25658,56 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] data_group_identifier
+    #   The data group to modify. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] enable_endpoint
+    #   Specifies whether to enable the data group endpoint. To enable the
+    #   endpoint, specify `true` and `DataGroupEndpointName`. To disable it,
+    #   specify `false`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] data_group_endpoint_name
+    #   The name of the data group endpoint. The name must be unique in your
+    #   Amazon Web Services account in the current Amazon Web Services
+    #   Region.
+    #
+    #   To rename an existing endpoint, specify the new name without
+    #   `EnableEndpoint`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroupMessage AWS API Documentation
+    #
+    class ModifyDataGroupMessage < Struct.new(
+      :data_group_identifier,
+      :enable_endpoint,
+      :data_group_endpoint_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group
+    #   Describes a data group. A data group is a container for one or more
+    #   databases in an Aurora DB cluster that you manage as a single unit.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDataGroup`, `DeleteDataGroup`, `DescribeDataGroups`,
+    #   `ModifyDataGroup`, and `MoveDataGroup` actions.
+    #   @return [Types::DataGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroupResult AWS API Documentation
+    #
+    class ModifyDataGroupResult < Struct.new(
+      :data_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] subscription_name
     #   The name of the RDS event notification subscription.
     #   @return [String]
@@ -22789,13 +25882,19 @@ module Aws::RDS
     #   A new description for the integration.
     #   @return [String]
     #
+    # @!attribute [rw] data_rules
+    #   New data rules for the integration, provided as a JSON string. Data
+    #   rules define how data is processed for the integration.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyIntegrationMessage AWS API Documentation
     #
     class ModifyIntegrationMessage < Struct.new(
       :integration_identifier,
       :integration_name,
       :data_filter,
-      :description)
+      :description,
+      :data_rules)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23024,6 +26123,67 @@ module Aws::RDS
     #
     class ModifyTenantDatabaseResult < Struct.new(
       :tenant_database)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group_identifier
+    #   The data group to move. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] move_operation
+    #   The move step to run.
+    #
+    #   Valid Values:
+    #
+    #   * `prepare-move` – Prepares the target DB cluster for the data
+    #     group. The data group status changes to `preparing-for-move`, and
+    #     then to `ready-to-move`.
+    #
+    #   * `execute-move` – Moves the data group to the target DB cluster.
+    #     Specify the same `TargetDBClusterIdentifier` that you specified
+    #     for `prepare-move`.
+    #
+    #   * `cancel-move` – Cancels a move before you execute it, when the
+    #     data group status is `preparing-for-move` or `ready-to-move`. The
+    #     data group returns to `active` on its current DB cluster. You
+    #     can't cancel a move after the status is `move-in-progress`.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_db_cluster_identifier
+    #   The identifier of the DB cluster to move the data group to.
+    #
+    #   Required for `prepare-move` and `execute-move`. For `execute-move`,
+    #   specify the same DB cluster that you specified for `prepare-move`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroupMessage AWS API Documentation
+    #
+    class MoveDataGroupMessage < Struct.new(
+      :data_group_identifier,
+      :move_operation,
+      :target_db_cluster_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] data_group
+    #   Describes a data group. A data group is a container for one or more
+    #   databases in an Aurora DB cluster that you manage as a single unit.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDataGroup`, `DeleteDataGroup`, `DescribeDataGroups`,
+    #   `ModifyDataGroup`, and `MoveDataGroup` actions.
+    #   @return [Types::DataGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroupResult AWS API Documentation
+    #
+    class MoveDataGroupResult < Struct.new(
+      :data_group)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23738,6 +26898,11 @@ module Aws::RDS
     #   instance class.
     #   @return [Array<Types::AvailableAdditionalStorageVolumesOption>]
     #
+    # @!attribute [rw] supports_db_cluster_group
+    #   Indicates whether you can use this DB instance class with this DB
+    #   engine version in a DB cluster that belongs to a DB cluster group.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/OrderableDBInstanceOption AWS API Documentation
     #
     class OrderableDBInstanceOption < Struct.new(
@@ -23779,7 +26944,8 @@ module Aws::RDS
       :supports_dedicated_log_volume,
       :supports_additional_storage_volumes,
       :supports_http_endpoint,
-      :available_additional_storage_volumes_options)
+      :available_additional_storage_volumes_options,
+      :supports_db_cluster_group)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -24328,6 +27494,31 @@ module Aws::RDS
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/PointInTimeRestoreNotEnabledFault AWS API Documentation
     #
     class PointInTimeRestoreNotEnabledFault < Aws::EmptyStructure; end
+
+    # Contains the information you need to connect to the DB instance that
+    # currently has the primary role. The endpoint stays the same when the
+    # primary role moves to another DB instance, so you don't have to
+    # connect to a different DNS name after a switchover.
+    #
+    # @!attribute [rw] address
+    #   Specifies the DNS address of the DB instance that currently has the
+    #   primary role. This address doesn't change when the DB instance is
+    #   renamed.
+    #   @return [String]
+    #
+    # @!attribute [rw] hosted_zone_id
+    #   Specifies the ID that Amazon Route 53 assigns when you create a
+    #   hosted zone.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/PrimaryEndpoint AWS API Documentation
+    #
+    class PrimaryEndpoint < Struct.new(
+      :address,
+      :hosted_zone_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # Contains the processor features of a DB instance class.
     #
@@ -24980,6 +28171,25 @@ module Aws::RDS
     #
     class RegisterDBProxyTargetsResponse < Struct.new(
       :db_proxy_targets)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier of the DB cluster group to remove the DB cluster
+    #   from.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_identifier
+    #   The identifier of the DB cluster to remove from the DB cluster
+    #   group.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RemoveDBClusterFromDBClusterGroupMessage AWS API Documentation
+    #
+    class RemoveDBClusterFromDBClusterGroupMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :db_cluster_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -26667,6 +29877,15 @@ module Aws::RDS
     #   Valid for Cluster Type: Aurora DB clusters only
     #   @return [Array<Types::DBClusterAssociatedRole>]
     #
+    # @!attribute [rw] data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
+    #   @return [Array<Types::DataGroupRestoreConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterFromSnapshotMessage AWS API Documentation
     #
     class RestoreDBClusterFromSnapshotMessage < Struct.new(
@@ -26710,7 +29929,8 @@ module Aws::RDS
       :tag_specifications,
       :enable_vpc_networking,
       :enable_internet_access_gateway,
-      :associated_roles)
+      :associated_roles,
+      :data_group_restore_configurations)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -26750,6 +29970,370 @@ module Aws::RDS
     #
     class RestoreDBClusterFromSnapshotResult < Struct.new(
       :db_cluster)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is
+    #   stored as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] member_cluster_provisioning_configuration
+    #   The settings to use for every DB cluster that Amazon RDS creates in
+    #   the restored DB cluster group. To use different settings for
+    #   specific DB clusters, use `MemberClusterOverrides`.
+    #   @return [Types::MemberClusterProvisioningConfiguration]
+    #
+    # @!attribute [rw] member_cluster_overrides
+    #   A list of per-DB cluster settings that override
+    #   `MemberClusterProvisioningConfiguration` for specific source DB
+    #   clusters.
+    #   @return [Array<Types::MemberClusterOverride>]
+    #
+    # @!attribute [rw] preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block
+    #   of time for each Amazon Web Services Region, occurring on a random
+    #   day of the week, which doesn't overlap the preferred backup window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #   @return [String]
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: The preferred backup window stored in the DB cluster group
+    #   snapshot.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which automated backups of the restored DB
+    #   cluster group are retained.
+    #
+    #   Default: The backup retention period stored in the DB cluster group
+    #   snapshot.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than
+    #   the backup retention period of any member DB cluster.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't
+    #   enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`, even when routing is enabled on the source DB
+    #   cluster group.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only
+    #   when `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #   @return [Types::RoutingEndpointConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the restored DB cluster group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   You can specify this parameter only when the source has no admin
+    #   user. Otherwise, the restored DB cluster group uses the admin user
+    #   of the source.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_user_password
+    #   The password for the admin user. If you specify this parameter
+    #   without `AdminUsername`, it changes the password of the admin user
+    #   that the restored DB cluster group inherits from the source.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot to restore from.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshotMessage AWS API Documentation
+    #
+    class RestoreDBClusterGroupFromSnapshotMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :member_cluster_provisioning_configuration,
+      :member_cluster_overrides,
+      :preferred_maintenance_window,
+      :copy_tags_to_snapshot,
+      :preferred_backup_window,
+      :backup_retention_period,
+      :deletion_protection,
+      :enable_routing,
+      :routing_endpoint_configuration,
+      :tags,
+      :tag_specifications,
+      :admin_username,
+      :admin_user_password,
+      :db_cluster_group_snapshot_identifier)
+      SENSITIVE = [:admin_user_password]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group
+    #   Describes a DB cluster group, including its settings, status, member
+    #   DB clusters, and routing endpoint.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    #   `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    #   `RestoreDBClusterGroupFromSnapshot`, and
+    #   `RestoreDBClusterGroupToPointInTime` actions.
+    #   @return [Types::DBClusterGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshotResult AWS API Documentation
+    #
+    class RestoreDBClusterGroupFromSnapshotResult < Struct.new(
+      :db_cluster_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is
+    #   stored as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] member_cluster_provisioning_configuration
+    #   The settings to use for every DB cluster that Amazon RDS creates in
+    #   the restored DB cluster group. To use different settings for
+    #   specific DB clusters, use `MemberClusterOverrides`.
+    #   @return [Types::MemberClusterProvisioningConfiguration]
+    #
+    # @!attribute [rw] member_cluster_overrides
+    #   A list of per-DB cluster settings that override
+    #   `MemberClusterProvisioningConfiguration` for specific source DB
+    #   clusters.
+    #   @return [Array<Types::MemberClusterOverride>]
+    #
+    # @!attribute [rw] preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: The preferred maintenance window of the source DB cluster
+    #   group.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #   @return [String]
+    #
+    # @!attribute [rw] copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: The preferred backup window of the source DB cluster group.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_retention_period
+    #   The number of days for which automated backups of the restored DB
+    #   cluster group are retained.
+    #
+    #   Default: The backup retention period of the source DB cluster group.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than
+    #   the backup retention period of any member DB cluster.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't
+    #   enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`, even when routing is enabled on the source DB
+    #   cluster group.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only
+    #   when `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #   @return [Types::RoutingEndpointConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   Tags to assign to the restored DB cluster group.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @!attribute [rw] admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   You can specify this parameter only when the source has no admin
+    #   user. Otherwise, the restored DB cluster group uses the admin user
+    #   of the source.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_user_password
+    #   The password for the admin user. If you specify this parameter
+    #   without `AdminUsername`, it changes the password of the admin user
+    #   that the restored DB cluster group inherits from the source.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_db_cluster_group_identifier
+    #   The identifier of the source DB cluster group. Specify either
+    #   `SourceDBClusterGroupIdentifier` or
+    #   `SourceDBClusterGroupResourceId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_db_cluster_group_resource_id
+    #   The resource ID of the source DB cluster group. Use the resource ID
+    #   to restore from the retained automated backups of a deleted DB
+    #   cluster group. Specify either `SourceDBClusterGroupIdentifier` or
+    #   `SourceDBClusterGroupResourceId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] restore_to_time
+    #   The date and time to restore the DB cluster group to, in Universal
+    #   Coordinated Time (UTC).
+    #
+    #   Constraints: Must be within the restore window of the source DB
+    #   cluster group. Can't be specified if `UseLatestRestorableTime` is
+    #   enabled.
+    #   @return [Time]
+    #
+    # @!attribute [rw] use_latest_restorable_time
+    #   Specifies whether to restore the DB cluster group to the latest
+    #   restorable backup time. Can't be specified if `RestoreToTime` is
+    #   specified.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTimeMessage AWS API Documentation
+    #
+    class RestoreDBClusterGroupToPointInTimeMessage < Struct.new(
+      :db_cluster_group_identifier,
+      :member_cluster_provisioning_configuration,
+      :member_cluster_overrides,
+      :preferred_maintenance_window,
+      :copy_tags_to_snapshot,
+      :preferred_backup_window,
+      :backup_retention_period,
+      :deletion_protection,
+      :enable_routing,
+      :routing_endpoint_configuration,
+      :tags,
+      :tag_specifications,
+      :admin_username,
+      :admin_user_password,
+      :source_db_cluster_group_identifier,
+      :source_db_cluster_group_resource_id,
+      :restore_to_time,
+      :use_latest_restorable_time)
+      SENSITIVE = [:admin_user_password]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] db_cluster_group
+    #   Describes a DB cluster group, including its settings, status, member
+    #   DB clusters, and routing endpoint.
+    #
+    #   This data type is used as a response element in the
+    #   `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    #   `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    #   `RestoreDBClusterGroupFromSnapshot`, and
+    #   `RestoreDBClusterGroupToPointInTime` actions.
+    #   @return [Types::DBClusterGroup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTimeResult AWS API Documentation
+    #
+    class RestoreDBClusterGroupToPointInTimeResult < Struct.new(
+      :db_cluster_group)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -27379,6 +30963,15 @@ module Aws::RDS
     #   Valid for Cluster Type: Aurora DB clusters only
     #   @return [Array<Types::DBClusterAssociatedRole>]
     #
+    # @!attribute [rw] data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
+    #   @return [Array<Types::DataGroupRestoreConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterToPointInTimeMessage AWS API Documentation
     #
     class RestoreDBClusterToPointInTimeMessage < Struct.new(
@@ -27422,7 +31015,8 @@ module Aws::RDS
       :tag_specifications,
       :enable_vpc_networking,
       :enable_internet_access_gateway,
-      :associated_roles)
+      :associated_roles,
+      :data_group_restore_configurations)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -30025,6 +33619,31 @@ module Aws::RDS
       include Aws::Structure
     end
 
+    # @!attribute [rw] integration_identifier
+    #   The unique identifier of the integration to resynchronize.
+    #   @return [String]
+    #
+    # @!attribute [rw] tables
+    #   The tables to resynchronize. Each entry is `database.schema.table`,
+    #   `database.schema.*`, or `database.*.*`. You can specify up to 99
+    #   entries. Specify either `Tables` or `FullResync`, but not both.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] full_resync
+    #   Specifies whether to resynchronize all tables in the integration.
+    #   Specify either `FullResync` or `Tables`, but not both.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ResyncIntegrationMessage AWS API Documentation
+    #
+    class ResyncIntegrationMessage < Struct.new(
+      :integration_identifier,
+      :tables,
+      :full_resync)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_security_group_name
     #   The name of the DB security group to revoke ingress from.
     #   @return [String]
@@ -30081,6 +33700,117 @@ module Aws::RDS
     #
     class RevokeDBSecurityGroupIngressResult < Struct.new(
       :db_security_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The settings of the routing endpoint of a DB cluster group.
+    #
+    # @!attribute [rw] vpc_subnet_ids
+    #   The IDs of the subnets in which to create the routing endpoint.
+    #   Specify subnets in at least two Availability Zones of the same VPC.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] vpc_security_group_ids
+    #   The IDs of the VPC security groups to associate with the routing
+    #   endpoint. The default is the default security group for the VPC.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] network_type
+    #   The network type of the routing endpoint.
+    #
+    #   Default: `IPV4`
+    #   @return [String]
+    #
+    # @!attribute [rw] parameters
+    #   The routing parameters to set, as name-value pairs. The valid names
+    #   depend on the database engine of the DB cluster group. For any
+    #   parameter that you don't specify, Amazon RDS uses the default value
+    #   for the engine.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RoutingEndpointConfiguration AWS API Documentation
+    #
+    class RoutingEndpointConfiguration < Struct.new(
+      :vpc_subnet_ids,
+      :vpc_security_group_ids,
+      :network_type,
+      :parameters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the details of the routing endpoint of a DB cluster group.
+    #
+    # @!attribute [rw] vpc_subnet_ids
+    #   The IDs of the subnets in which the routing endpoint is created.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] vpc_security_group_ids
+    #   The IDs of the VPC security groups that are associated with the
+    #   routing endpoint.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] network_type
+    #   The network type of the routing endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the routing endpoint.
+    #
+    #   Valid Values:
+    #
+    #   * `creating` - Amazon RDS is creating the routing endpoint.
+    #
+    #   * `available` - The routing endpoint is ready to use.
+    #
+    #   * `modifying` - Amazon RDS is applying a change to the routing
+    #     endpoint.
+    #
+    #   * `deleting` - Amazon RDS is deleting the routing endpoint.
+    #
+    #   * `incompatible-network` - Amazon RDS can't use the network
+    #     settings of the routing endpoint, for example because a subnet or
+    #     security group no longer exists.
+    #
+    #   * `insufficient-resource-limits` - Amazon RDS can't create or
+    #     update the routing endpoint because an Amazon Web Services account
+    #     quota was reached.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint
+    #   The DNS address of the router endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] reader_endpoint
+    #   The DNS address of the reader router endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] port
+    #   The port on which the routing endpoint accepts connections.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] vpc_id
+    #   The ID of the VPC of the routing endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] parameters
+    #   The routing parameters of the routing endpoint, as name-value pairs.
+    #   Includes parameters set to their default values.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RoutingEndpointConfigurationInfo AWS API Documentation
+    #
+    class RoutingEndpointConfigurationInfo < Struct.new(
+      :vpc_subnet_ids,
+      :vpc_security_group_ids,
+      :network_type,
+      :status,
+      :endpoint,
+      :reader_endpoint,
+      :port,
+      :vpc_id,
+      :parameters)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -31910,6 +35640,10 @@ module Aws::RDS
     #   integrations with Amazon Redshift.
     #   @return [Boolean]
     #
+    # @!attribute [rw] supports_data_groups
+    #   Specifies whether the target engine version supports data groups.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/UpgradeTarget AWS API Documentation
     #
     class UpgradeTarget < Struct.new(
@@ -31924,7 +35658,8 @@ module Aws::RDS
       :supports_babelfish,
       :supports_limitless_database,
       :supports_local_write_forwarding,
-      :supports_integrations)
+      :supports_integrations,
+      :supports_data_groups)
       SENSITIVE = []
       include Aws::Structure
     end

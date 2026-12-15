@@ -1,0 +1,113 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::Startups
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class GetSpendSummaryOutput
+      attr_accessor currency_unit: ("USD")
+      attr_accessor as_of_date: ::String
+      attr_accessor credits: Types::SpendSummaryCredits
+      attr_accessor cost: Types::SpendSummaryCost
+      attr_accessor forecast: Types::SpendSummaryForecast
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class SpendSummaryCost
+      attr_accessor result: Types::SpendSummaryCostResult
+      attr_accessor error: Types::SpendSummaryError
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Result < SpendSummaryCost
+      end
+      class Error < SpendSummaryCost
+      end
+      class Unknown < SpendSummaryCost
+      end
+    end
+
+    class SpendSummaryCostBreakdownEntry
+      attr_accessor start: ::String
+      attr_accessor end: ::String
+      attr_accessor services: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class SpendSummaryCostResult
+      attr_accessor last_month: ::String
+      attr_accessor last_thirty_day_average: ::String
+      attr_accessor last_thirty_day_service_breakdown: ::Hash[::String, ::String]
+      attr_accessor month_to_date: ::String
+      attr_accessor weekly_breakdown: ::Array[Types::SpendSummaryCostBreakdownEntry]
+      SENSITIVE: []
+    end
+
+    class SpendSummaryCredits
+      attr_accessor result: Types::SpendSummaryCreditsResult
+      attr_accessor error: Types::SpendSummaryError
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Result < SpendSummaryCredits
+      end
+      class Error < SpendSummaryCredits
+      end
+      class Unknown < SpendSummaryCredits
+      end
+    end
+
+    class SpendSummaryCreditsResult
+      attr_accessor balance: ::String
+      attr_accessor estimated_exhaustion_date: ::String
+      SENSITIVE: []
+    end
+
+    class SpendSummaryError
+      attr_accessor code: ("ACCESS_DENIED" | "DATA_UNAVAILABLE" | "INTERNAL_ERROR" | "THROTTLED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SpendSummaryForecast
+      attr_accessor result: Types::SpendSummaryForecastResult
+      attr_accessor error: Types::SpendSummaryError
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Result < SpendSummaryForecast
+      end
+      class Error < SpendSummaryForecast
+      end
+      class Unknown < SpendSummaryForecast
+      end
+    end
+
+    class SpendSummaryForecastResult
+      attr_accessor current_month: ::String
+      attr_accessor next_month: ::String
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+  end
+end

@@ -127,6 +127,23 @@ Aws.config[:credentials] = Aws::Credentials.new(
 For more information on how to configure credentials, see the developer guide
 for [configuring AWS SDK for Ruby](https://docs.aws.amazon.com/sdk-for-ruby/v3/developer-guide/setup-config.html).
 
+## Eager loading
+
+The SDK normally loads service constants when your application first uses them.
+Applications that want to load SDK constants during startup can opt in after
+requiring their service gems:
+
+```ruby
+require 'aws-sdk-s3'
+require 'aws-sdk-sqs'
+
+Aws.eager_load!
+```
+
+`Aws.eager_load!` loads SDK constants from gems that were required before the
+call. It does not make any AWS service requests. Requiring only the service
+gems your application uses limits the code loaded into memory.
+
 ## API Clients
 
 Construct a service client to make API calls. Each client provides a 1-to-1
@@ -308,23 +325,30 @@ RubyGems.org page under "LINKS" section.
 
 | Service Name                                          | Service Module                           | gem_name                                    | API Version |
 | ----------------------------------------------------- | ---------------------------------------- | ------------------------------------------- | ----------- |
+| APIPortal                                             | Aws::APIPortal                           | aws-sdk-apiportal                           | 2026-04-30  |
 | ARC - Region switch                                   | Aws::ARCRegionswitch                     | aws-sdk-arcregionswitch                     | 2022-07-26  |
 | AWS AI Ops                                            | Aws::AIOps                               | aws-sdk-aiops                               | 2018-05-10  |
 | AWS ARC - Zonal Shift                                 | Aws::ARCZonalShift                       | aws-sdk-arczonalshift                       | 2022-10-30  |
+| AWS Abuse Signal API                                  | Aws::AbuseSignal                         | aws-sdk-abusesignal                         | 2026-01-12  |
 | AWS Account                                           | Aws::Account                             | aws-sdk-account                             | 2021-02-01  |
 | AWS Amplify                                           | Aws::Amplify                             | aws-sdk-amplify                             | 2017-07-25  |
+| AWS Amplify Gen 3                                     | Aws::AmplifyGen3                         | aws-sdk-amplifygen3                         | 2025-09-18  |
 | AWS Amplify UI Builder                                | Aws::AmplifyUIBuilder                    | aws-sdk-amplifyuibuilder                    | 2021-08-11  |
 | AWS App Mesh                                          | Aws::AppMesh                             | aws-sdk-appmesh                             | 2019-01-25  |
+| AWS App Monetization                                  | Aws::AppMonetization                     | aws-sdk-appmonetization                     | 2022-07-26  |
 | AWS App Runner                                        | Aws::AppRunner                           | aws-sdk-apprunner                           | 2020-05-15  |
+| AWS AppConfig Cloud Extension                         | Aws::AppConfigCloudExtension             | aws-sdk-appconfigcloudextension             | 2024-10-09  |
 | AWS AppConfig Data                                    | Aws::AppConfigData                       | aws-sdk-appconfigdata                       | 2021-11-11  |
 | AWS AppSync                                           | Aws::AppSync                             | aws-sdk-appsync                             | 2017-07-25  |
 | AWS Application Cost Profiler                         | Aws::ApplicationCostProfiler             | aws-sdk-applicationcostprofiler             | 2020-09-10  |
 | AWS Application Discovery Service                     | Aws::ApplicationDiscoveryService         | aws-sdk-applicationdiscoveryservice         | 2015-11-01  |
 | AWS Artifact                                          | Aws::Artifact                            | aws-sdk-artifact                            | 2018-05-10  |
+| AWS Assurance                                         | Aws::Assurance                           | aws-sdk-assurance                           | 2022-07-26  |
 | AWS Audit Manager                                     | Aws::AuditManager                        | aws-sdk-auditmanager                        | 2017-07-25  |
 | AWS Auto Scaling Plans                                | Aws::AutoScalingPlans                    | aws-sdk-autoscalingplans                    | 2018-01-06  |
 | AWS B2B Data Interchange                              | Aws::B2bi                                | aws-sdk-b2bi                                | 2022-06-23  |
 | AWS Backup                                            | Aws::Backup                              | aws-sdk-backup                              | 2018-11-15  |
+| AWS Backup External                                   | Aws::BackupExternal                      | aws-sdk-backupexternal                      | 2026-01-01  |
 | AWS Backup Gateway                                    | Aws::BackupGateway                       | aws-sdk-backupgateway                       | 2021-01-01  |
 | AWS Backup Search                                     | Aws::BackupSearch                        | aws-sdk-backupsearch                        | 2018-05-10  |
 | AWS Batch                                             | Aws::Batch                               | aws-sdk-batch                               | 2016-08-10  |
@@ -340,6 +364,7 @@ RubyGems.org page under "LINKS" section.
 | AWS Clean Rooms ML                                    | Aws::CleanRoomsML                        | aws-sdk-cleanroomsml                        | 2023-09-06  |
 | AWS Clean Rooms Service                               | Aws::CleanRooms                          | aws-sdk-cleanrooms                          | 2022-02-17  |
 | AWS Cloud Control API                                 | Aws::CloudControlApi                     | aws-sdk-cloudcontrolapi                     | 2021-09-30  |
+| AWS Cloud Extensions                                  | Aws::CloudExtensions                     | aws-sdk-cloudextensions                     | 2026-11-29  |
 | AWS Cloud Map                                         | Aws::ServiceDiscovery                    | aws-sdk-servicediscovery                    | 2017-03-14  |
 | AWS Cloud9                                            | Aws::Cloud9                              | aws-sdk-cloud9                              | 2017-09-23  |
 | AWS CloudFormation                                    | Aws::CloudFormation                      | aws-sdk-cloudformation                      | 2010-05-15  |
@@ -356,6 +381,7 @@ RubyGems.org page under "LINKS" section.
 | AWS Comprehend Medical                                | Aws::ComprehendMedical                   | aws-sdk-comprehendmedical                   | 2018-10-30  |
 | AWS Compute Optimizer                                 | Aws::ComputeOptimizer                    | aws-sdk-computeoptimizer                    | 2019-11-01  |
 | AWS Config                                            | Aws::ConfigService                       | aws-sdk-configservice                       | 2014-11-12  |
+| AWS Context                                           | Aws::Context                             | aws-sdk-context                             | 2022-07-26  |
 | AWS Continuum                                         | Aws::Continuum                           | aws-sdk-continuum                           | 2022-07-26  |
 | AWS Control Catalog                                   | Aws::ControlCatalog                      | aws-sdk-controlcatalog                      | 2018-05-10  |
 | AWS Control Tower                                     | Aws::ControlTower                        | aws-sdk-controltower                        | 2018-05-10  |
@@ -392,6 +418,8 @@ RubyGems.org page under "LINKS" section.
 | AWS Ground Station                                    | Aws::GroundStation                       | aws-sdk-groundstation                       | 2019-05-23  |
 | AWS Health APIs and Notifications                     | Aws::Health                              | aws-sdk-health                              | 2016-08-04  |
 | AWS Health Imaging                                    | Aws::MedicalImaging                      | aws-sdk-medicalimaging                      | 2023-07-19  |
+| AWS IAM CredentialBroker                              | Aws::CredentialBroker                    | aws-sdk-credentialbroker                    | 2026-07-01  |
+| AWS IAM CredentialBroker Control                      | Aws::CredentialBrokerControl             | aws-sdk-credentialbrokercontrol             | 2026-09-30  |
 | AWS Identity and Access Management                    | Aws::IAM                                 | aws-sdk-iam                                 | 2010-05-08  |
 | AWS Import/Export                                     | Aws::ImportExport                        | aws-sdk-importexport                        | 2010-06-01  |
 | AWS Invoicing                                         | Aws::Invoicing                           | aws-sdk-invoicing                           | 2024-12-01  |
@@ -434,9 +462,9 @@ RubyGems.org page under "LINKS" section.
 | AWS Organizations                                     | Aws::Organizations                       | aws-sdk-organizations                       | 2016-11-28  |
 | AWS Outposts                                          | Aws::Outposts                            | aws-sdk-outposts                            | 2019-12-03  |
 | AWS Parallel Computing Service                        | Aws::PCS                                 | aws-sdk-pcs                                 | 2023-02-10  |
+| AWS Payments                                          | Aws::Payments                            | aws-sdk-payments                            | 2026-09-23  |
 | AWS Performance Insights                              | Aws::PI                                  | aws-sdk-pi                                  | 2018-02-27  |
 | AWS Price List Service                                | Aws::Pricing                             | aws-sdk-pricing                             | 2017-10-15  |
-| AWS Proton                                            | Aws::Proton                              | aws-sdk-proton                              | 2020-07-20  |
 | AWS RDS DataService                                   | Aws::RDSDataService                      | aws-sdk-rdsdataservice                      | 2018-08-01  |
 | AWS Resilience Hub                                    | Aws::ResilienceHub                       | aws-sdk-resiliencehub                       | 2020-04-30  |
 | AWS Resilience Hub V2                                 | Aws::Resiliencehubv2                     | aws-sdk-resiliencehubv2                     | 2026-02-17  |
@@ -494,6 +522,7 @@ RubyGems.org page under "LINKS" section.
 | Access Analyzer                                       | Aws::AccessAnalyzer                      | aws-sdk-accessanalyzer                      | 2019-11-01  |
 | Account Access                                        | Aws::AccountAccess                       | aws-sdk-accountaccess                       | 2018-05-10  |
 | Account Access Runtime                                | Aws::AccountAccessRuntime                | aws-sdk-accountaccessruntime                | 2018-05-10  |
+| Agent Discovery                                       | Aws::AgentDiscovery                      | aws-sdk-agentdiscovery                      | 2022-07-26  |
 | Agent Registry                                        | Aws::AgentRegistry                       | aws-sdk-agentregistry                       | 2025-12-01  |
 | Agent Registry Control                                | Aws::AgentRegistryControl                | aws-sdk-agentregistrycontrol                | 2025-12-01  |
 | Agents for Amazon Bedrock                             | Aws::BedrockAgent                        | aws-sdk-bedrockagent                        | 2023-06-05  |
@@ -605,7 +634,6 @@ RubyGems.org page under "LINKS" section.
 | Amazon Location Service Maps V2                       | Aws::GeoMaps                             | aws-sdk-geomaps                             | 2020-11-19  |
 | Amazon Location Service Places V2                     | Aws::GeoPlaces                           | aws-sdk-geoplaces                           | 2020-11-19  |
 | Amazon Location Service Routes V2                     | Aws::GeoRoutes                           | aws-sdk-georoutes                           | 2020-11-19  |
-| Amazon Lookout for Equipment                          | Aws::LookoutEquipment                    | aws-sdk-lookoutequipment                    | 2020-12-15  |
 | Amazon Machine Learning                               | Aws::MachineLearning                     | aws-sdk-machinelearning                     | 2014-12-12  |
 | Amazon Macie 2                                        | Aws::Macie2                              | aws-sdk-macie2                              | 2020-01-01  |
 | Amazon Managed Blockchain                             | Aws::ManagedBlockchain                   | aws-sdk-managedblockchain                   | 2018-09-24  |
@@ -644,6 +672,7 @@ RubyGems.org page under "LINKS" section.
 | Amazon S3 Vectors                                     | Aws::S3Vectors                           | aws-sdk-s3vectors                           | 2025-07-15  |
 | Amazon S3 on Outposts                                 | Aws::S3Outposts                          | aws-sdk-s3outposts                          | 2017-07-25  |
 | Amazon SageMaker Feature Store Runtime                | Aws::SageMakerFeatureStoreRuntime        | aws-sdk-sagemakerfeaturestoreruntime        | 2020-07-01  |
+| Amazon SageMaker Gateway Runtime                      | Aws::SageMakerGatewayRuntime             | aws-sdk-sagemakergatewayruntime             | 2026-10-01  |
 | Amazon SageMaker Inference Router Runtime             | Aws::SageMakerInferenceRouterRuntime     | aws-sdk-sagemakerinferencerouterruntime     | 2026-01-01  |
 | Amazon SageMaker Metrics Service                      | Aws::SageMakerMetrics                    | aws-sdk-sagemakermetrics                    | 2022-09-30  |
 | Amazon SageMaker Runtime                              | Aws::SageMakerRuntime                    | aws-sdk-sagemakerruntime                    | 2017-05-13  |
@@ -704,6 +733,7 @@ RubyGems.org page under "LINKS" section.
 | Elastic Disaster Recovery Service                     | Aws::Drs                                 | aws-sdk-drs                                 | 2020-02-26  |
 | Elastic Load Balancing                                | Aws::ElasticLoadBalancing                | aws-sdk-elasticloadbalancing                | 2012-06-01  |
 | Elastic Load Balancing                                | Aws::ElasticLoadBalancingV2              | aws-sdk-elasticloadbalancingv2              | 2015-12-01  |
+| Elastic Load Balancing for Envoy                      | Aws::ELBProxy                            | aws-sdk-elbproxy                            | 2026-11-20  |
 | Firewall Management Service                           | Aws::FMS                                 | aws-sdk-fms                                 | 2018-01-01  |
 | IAM Roles Anywhere                                    | Aws::RolesAnywhere                       | aws-sdk-rolesanywhere                       | 2018-05-10  |
 | IAM Toolbox (Preview)                                 | Aws::IAMToolbox                          | aws-sdk-iamtoolbox                          | 2018-05-10  |
@@ -721,8 +751,10 @@ RubyGems.org page under "LINKS" section.
 | Nova Act Service                                      | Aws::NovaAct                             | aws-sdk-novaact                             | 2025-08-22  |
 | OpenSearch Service Serverless                         | Aws::OpenSearchServerless                | aws-sdk-opensearchserverless                | 2021-11-01  |
 | Partner Central Account API                           | Aws::PartnerCentralAccount               | aws-sdk-partnercentralaccount               | 2025-04-04  |
+| Partner Central Analytics API                         | Aws::PartnerCentralAnalytics             | aws-sdk-partnercentralanalytics             | 2018-05-10  |
 | Partner Central Benefits API                          | Aws::PartnerCentralBenefits              | aws-sdk-partnercentralbenefits              | 2018-05-10  |
 | Partner Central Channel API                           | Aws::PartnerCentralChannel               | aws-sdk-partnercentralchannel               | 2024-03-18  |
+| Partner Central Marketing API                         | Aws::PartnerCentralMarketing             | aws-sdk-partnercentralmarketing             | 2026-05-31  |
 | Partner Central Revenue Measurement API               | Aws::PartnerCentralRevenueMeasurement    | aws-sdk-partnercentralrevenuemeasurement    | 2022-07-26  |
 | Partner Central Selling API                           | Aws::PartnerCentralSelling               | aws-sdk-partnercentralselling               | 2022-07-26  |
 | Payment Cryptography Control Plane                    | Aws::PaymentCryptography                 | aws-sdk-paymentcryptography                 | 2021-09-14  |
@@ -743,6 +775,7 @@ RubyGems.org page under "LINKS" section.
 | Schemas                                               | Aws::Schemas                             | aws-sdk-schemas                             | 2019-12-02  |
 | Security Incident Response                            | Aws::SecurityIR                          | aws-sdk-securityir                          | 2018-05-10  |
 | Service Quotas                                        | Aws::ServiceQuotas                       | aws-sdk-servicequotas                       | 2019-06-24  |
+| Startups                                              | Aws::Startups                            | aws-sdk-startups                            | 2026-05-15  |
 | SupportAuthZ                                          | Aws::SupportAuthZ                        | aws-sdk-supportauthz                        | 2026-06-30  |
 | Synthetics                                            | Aws::Synthetics                          | aws-sdk-synthetics                          | 2017-10-11  |
 | Tax Settings                                          | Aws::TaxSettings                         | aws-sdk-taxsettings                         | 2018-05-10  |

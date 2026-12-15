@@ -81,6 +81,8 @@ module Aws::DataZone
     AssetListingItemAdditionalAttributes = Shapes::StructureShape.new(name: 'AssetListingItemAdditionalAttributes')
     AssetListingItemGovernedGlossaryTermsList = Shapes::ListShape.new(name: 'AssetListingItemGovernedGlossaryTermsList')
     AssetName = Shapes::StringShape.new(name: 'AssetName')
+    AssetOwnershipTransfer = Shapes::StructureShape.new(name: 'AssetOwnershipTransfer')
+    AssetOwnershipTransferStatus = Shapes::StringShape.new(name: 'AssetOwnershipTransferStatus')
     AssetPermission = Shapes::StructureShape.new(name: 'AssetPermission')
     AssetPermissions = Shapes::ListShape.new(name: 'AssetPermissions')
     AssetRevision = Shapes::StructureShape.new(name: 'AssetRevision')
@@ -949,6 +951,7 @@ module Aws::DataZone
     ProjectMembershipAssignments = Shapes::ListShape.new(name: 'ProjectMembershipAssignments')
     ProjectName = Shapes::StringShape.new(name: 'ProjectName')
     ProjectPolicyGrantPrincipal = Shapes::StructureShape.new(name: 'ProjectPolicyGrantPrincipal')
+    ProjectProfileAction = Shapes::StringShape.new(name: 'ProjectProfileAction')
     ProjectProfileId = Shapes::StringShape.new(name: 'ProjectProfileId')
     ProjectProfileList = Shapes::ListShape.new(name: 'ProjectProfileList')
     ProjectProfileName = Shapes::StringShape.new(name: 'ProjectProfileName')
@@ -1203,6 +1206,7 @@ module Aws::DataZone
     SubscribedListingInput = Shapes::StructureShape.new(name: 'SubscribedListingInput')
     SubscribedListingInputs = Shapes::ListShape.new(name: 'SubscribedListingInputs')
     SubscribedListingItem = Shapes::UnionShape.new(name: 'SubscribedListingItem')
+    SubscribedLocation = Shapes::StructureShape.new(name: 'SubscribedLocation')
     SubscribedPrincipal = Shapes::UnionShape.new(name: 'SubscribedPrincipal')
     SubscribedPrincipalInput = Shapes::UnionShape.new(name: 'SubscribedPrincipalInput')
     SubscribedPrincipalInputs = Shapes::ListShape.new(name: 'SubscribedPrincipalInputs')
@@ -1284,6 +1288,8 @@ module Aws::DataZone
     UpdateAccountPoolOutput = Shapes::StructureShape.new(name: 'UpdateAccountPoolOutput')
     UpdateAssetFilterInput = Shapes::StructureShape.new(name: 'UpdateAssetFilterInput')
     UpdateAssetFilterOutput = Shapes::StructureShape.new(name: 'UpdateAssetFilterOutput')
+    UpdateAssetOwnerInput = Shapes::StructureShape.new(name: 'UpdateAssetOwnerInput')
+    UpdateAssetOwnerOutput = Shapes::StructureShape.new(name: 'UpdateAssetOwnerOutput')
     UpdateConnectionInput = Shapes::StructureShape.new(name: 'UpdateConnectionInput')
     UpdateConnectionInputDescriptionString = Shapes::StringShape.new(name: 'UpdateConnectionInputDescriptionString')
     UpdateConnectionOutput = Shapes::StructureShape.new(name: 'UpdateConnectionOutput')
@@ -1407,6 +1413,7 @@ module Aws::DataZone
     AcceptSubscriptionRequestOutput.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     AcceptSubscriptionRequestOutput.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     AcceptSubscriptionRequestOutput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataForms, location_name: "metadataForms"))
+    AcceptSubscriptionRequestOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     AcceptSubscriptionRequestOutput.struct_class = Types::AcceptSubscriptionRequestOutput
 
     AcceptSubscriptionRequestOutputSubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -1618,6 +1625,13 @@ module Aws::DataZone
 
     AssetListingItemGovernedGlossaryTermsList.member = Shapes::ShapeRef.new(shape: DetailedGlossaryTerm)
 
+    AssetOwnershipTransfer.add_member(:status, Shapes::ShapeRef.new(shape: AssetOwnershipTransferStatus, required: true, location_name: "status"))
+    AssetOwnershipTransfer.add_member(:source_project_id, Shapes::ShapeRef.new(shape: ProjectId, required: true, location_name: "sourceProjectId"))
+    AssetOwnershipTransfer.add_member(:target_project_id, Shapes::ShapeRef.new(shape: ProjectId, required: true, location_name: "targetProjectId"))
+    AssetOwnershipTransfer.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "startedAt"))
+    AssetOwnershipTransfer.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
+    AssetOwnershipTransfer.struct_class = Types::AssetOwnershipTransfer
+
     AssetPermission.add_member(:asset_id, Shapes::ShapeRef.new(shape: AssetId, required: true, location_name: "assetId"))
     AssetPermission.add_member(:permissions, Shapes::ShapeRef.new(shape: Permissions, required: true, location_name: "permissions"))
     AssetPermission.struct_class = Types::AssetPermission
@@ -1811,6 +1825,7 @@ module Aws::DataZone
     CancelSubscriptionOutput.add_member(:subscribed_listing, Shapes::ShapeRef.new(shape: SubscribedListing, required: true, location_name: "subscribedListing"))
     CancelSubscriptionOutput.add_member(:subscription_request_id, Shapes::ShapeRef.new(shape: SubscriptionRequestId, location_name: "subscriptionRequestId"))
     CancelSubscriptionOutput.add_member(:retain_permissions, Shapes::ShapeRef.new(shape: Boolean, location_name: "retainPermissions"))
+    CancelSubscriptionOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     CancelSubscriptionOutput.struct_class = Types::CancelSubscriptionOutput
 
     CellInformation.struct_class = Types::CellInformation
@@ -2642,6 +2657,8 @@ module Aws::DataZone
     CreateSubscriptionGrantInput.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntityInput, required: true, location_name: "grantedEntity"))
     CreateSubscriptionGrantInput.add_member(:asset_target_names, Shapes::ShapeRef.new(shape: AssetTargetNames, location_name: "assetTargetNames"))
     CreateSubscriptionGrantInput.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateSubscriptionGrantInput.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipalInput, location_name: "subscribedPrincipal"))
+    CreateSubscriptionGrantInput.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     CreateSubscriptionGrantInput.struct_class = Types::CreateSubscriptionGrantInput
 
     CreateSubscriptionGrantOutput.add_member(:id, Shapes::ShapeRef.new(shape: SubscriptionGrantId, required: true, location_name: "id"))
@@ -2655,6 +2672,8 @@ module Aws::DataZone
     CreateSubscriptionGrantOutput.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntity, required: true, location_name: "grantedEntity"))
     CreateSubscriptionGrantOutput.add_member(:status, Shapes::ShapeRef.new(shape: SubscriptionGrantOverallStatus, required: true, location_name: "status"))
     CreateSubscriptionGrantOutput.add_member(:assets, Shapes::ShapeRef.new(shape: SubscribedAssets, location_name: "assets"))
+    CreateSubscriptionGrantOutput.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipal, location_name: "subscribedPrincipal"))
+    CreateSubscriptionGrantOutput.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     CreateSubscriptionGrantOutput.add_member(:subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, deprecated: true, location_name: "subscriptionId", metadata: {"deprecatedMessage" => "Multiple subscriptions can exist for a single grant"}))
     CreateSubscriptionGrantOutput.struct_class = Types::CreateSubscriptionGrantOutput
 
@@ -2666,6 +2685,7 @@ module Aws::DataZone
     CreateSubscriptionRequestInput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataFormInputs, location_name: "metadataForms"))
     CreateSubscriptionRequestInput.add_member(:asset_permissions, Shapes::ShapeRef.new(shape: AssetPermissions, location_name: "assetPermissions"))
     CreateSubscriptionRequestInput.add_member(:asset_scopes, Shapes::ShapeRef.new(shape: AcceptedAssetScopes, location_name: "assetScopes"))
+    CreateSubscriptionRequestInput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     CreateSubscriptionRequestInput.struct_class = Types::CreateSubscriptionRequestInput
 
     CreateSubscriptionRequestOutput.add_member(:id, Shapes::ShapeRef.new(shape: SubscriptionRequestId, required: true, location_name: "id"))
@@ -2682,6 +2702,7 @@ module Aws::DataZone
     CreateSubscriptionRequestOutput.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     CreateSubscriptionRequestOutput.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     CreateSubscriptionRequestOutput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataForms, location_name: "metadataForms"))
+    CreateSubscriptionRequestOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     CreateSubscriptionRequestOutput.struct_class = Types::CreateSubscriptionRequestOutput
 
     CreateSubscriptionRequestOutputSubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -3088,6 +3109,8 @@ module Aws::DataZone
     DeleteSubscriptionGrantOutput.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntity, required: true, location_name: "grantedEntity"))
     DeleteSubscriptionGrantOutput.add_member(:status, Shapes::ShapeRef.new(shape: SubscriptionGrantOverallStatus, required: true, location_name: "status"))
     DeleteSubscriptionGrantOutput.add_member(:assets, Shapes::ShapeRef.new(shape: SubscribedAssets, location_name: "assets"))
+    DeleteSubscriptionGrantOutput.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipal, location_name: "subscribedPrincipal"))
+    DeleteSubscriptionGrantOutput.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     DeleteSubscriptionGrantOutput.add_member(:subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, deprecated: true, location_name: "subscriptionId", metadata: {"deprecatedMessage" => "Multiple subscriptions can exist for a single grant"}))
     DeleteSubscriptionGrantOutput.struct_class = Types::DeleteSubscriptionGrantOutput
 
@@ -3296,6 +3319,7 @@ module Aws::DataZone
     EnvironmentConfigurationParametersList.member = Shapes::ShapeRef.new(shape: EnvironmentConfigurationParameter)
 
     EnvironmentConfigurationUserParameter.add_member(:environment_id, Shapes::ShapeRef.new(shape: EnvironmentId, location_name: "environmentId"))
+    EnvironmentConfigurationUserParameter.add_member(:environment_blueprint_id, Shapes::ShapeRef.new(shape: EnvironmentBlueprintId, location_name: "environmentBlueprintId"))
     EnvironmentConfigurationUserParameter.add_member(:environment_resolved_account, Shapes::ShapeRef.new(shape: EnvironmentResolvedAccount, location_name: "environmentResolvedAccount"))
     EnvironmentConfigurationUserParameter.add_member(:environment_configuration_name, Shapes::ShapeRef.new(shape: EnvironmentConfigurationName, location_name: "environmentConfigurationName"))
     EnvironmentConfigurationUserParameter.add_member(:environment_parameters, Shapes::ShapeRef.new(shape: EnvironmentParametersList, location_name: "environmentParameters"))
@@ -3519,6 +3543,7 @@ module Aws::DataZone
     GetAssetOutput.add_member(:forms_output, Shapes::ShapeRef.new(shape: FormOutputList, required: true, location_name: "formsOutput"))
     GetAssetOutput.add_member(:read_only_forms_output, Shapes::ShapeRef.new(shape: FormOutputList, location_name: "readOnlyFormsOutput"))
     GetAssetOutput.add_member(:latest_time_series_data_point_forms_output, Shapes::ShapeRef.new(shape: TimeSeriesDataPointSummaryFormOutputList, location_name: "latestTimeSeriesDataPointFormsOutput"))
+    GetAssetOutput.add_member(:ownership_transfer, Shapes::ShapeRef.new(shape: AssetOwnershipTransfer, location_name: "ownershipTransfer"))
     GetAssetOutput.struct_class = Types::GetAssetOutput
 
     GetAssetOutputGovernedGlossaryTermsList.member = Shapes::ShapeRef.new(shape: GlossaryTermId)
@@ -4117,6 +4142,8 @@ module Aws::DataZone
     GetSubscriptionGrantOutput.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntity, required: true, location_name: "grantedEntity"))
     GetSubscriptionGrantOutput.add_member(:status, Shapes::ShapeRef.new(shape: SubscriptionGrantOverallStatus, required: true, location_name: "status"))
     GetSubscriptionGrantOutput.add_member(:assets, Shapes::ShapeRef.new(shape: SubscribedAssets, location_name: "assets"))
+    GetSubscriptionGrantOutput.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipal, location_name: "subscribedPrincipal"))
+    GetSubscriptionGrantOutput.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     GetSubscriptionGrantOutput.add_member(:subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, deprecated: true, location_name: "subscriptionId", metadata: {"deprecatedMessage" => "Multiple subscriptions can exist for a single grant"}))
     GetSubscriptionGrantOutput.struct_class = Types::GetSubscriptionGrantOutput
 
@@ -4135,6 +4162,7 @@ module Aws::DataZone
     GetSubscriptionOutput.add_member(:subscribed_listing, Shapes::ShapeRef.new(shape: SubscribedListing, required: true, location_name: "subscribedListing"))
     GetSubscriptionOutput.add_member(:subscription_request_id, Shapes::ShapeRef.new(shape: SubscriptionRequestId, location_name: "subscriptionRequestId"))
     GetSubscriptionOutput.add_member(:retain_permissions, Shapes::ShapeRef.new(shape: Boolean, location_name: "retainPermissions"))
+    GetSubscriptionOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     GetSubscriptionOutput.struct_class = Types::GetSubscriptionOutput
 
     GetSubscriptionRequestDetailsInput.add_member(:domain_identifier, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainIdentifier"))
@@ -4155,6 +4183,7 @@ module Aws::DataZone
     GetSubscriptionRequestDetailsOutput.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     GetSubscriptionRequestDetailsOutput.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     GetSubscriptionRequestDetailsOutput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataForms, location_name: "metadataForms"))
+    GetSubscriptionRequestDetailsOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     GetSubscriptionRequestDetailsOutput.struct_class = Types::GetSubscriptionRequestDetailsOutput
 
     GetSubscriptionRequestDetailsOutputSubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -4964,6 +4993,7 @@ module Aws::DataZone
     ListSubscriptionGrantsInput.add_member(:owning_iam_principal_arn, Shapes::ShapeRef.new(shape: IamPrincipalArn, location: "querystring", location_name: "owningIamPrincipalArn"))
     ListSubscriptionGrantsInput.add_member(:owning_user_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "owningUserId"))
     ListSubscriptionGrantsInput.add_member(:owning_group_id, Shapes::ShapeRef.new(shape: GroupProfileId, location: "querystring", location_name: "owningGroupId"))
+    ListSubscriptionGrantsInput.add_member(:requester_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "requesterId"))
     ListSubscriptionGrantsInput.add_member(:sort_by, Shapes::ShapeRef.new(shape: SortKey, deprecated: true, location: "querystring", location_name: "sortBy", metadata: {"deprecatedMessage" => "Results are always sorted by updatedAt", "deprecatedSince" => "Jan 31 2026"}))
     ListSubscriptionGrantsInput.add_member(:sort_order, Shapes::ShapeRef.new(shape: SortOrder, location: "querystring", location_name: "sortOrder"))
     ListSubscriptionGrantsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
@@ -4982,6 +5012,7 @@ module Aws::DataZone
     ListSubscriptionRequestsInput.add_member(:approver_project_id, Shapes::ShapeRef.new(shape: ProjectId, location: "querystring", location_name: "approverProjectId"))
     ListSubscriptionRequestsInput.add_member(:owning_user_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "owningUserId"))
     ListSubscriptionRequestsInput.add_member(:owning_group_id, Shapes::ShapeRef.new(shape: GroupProfileId, location: "querystring", location_name: "owningGroupId"))
+    ListSubscriptionRequestsInput.add_member(:requester_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "requesterId"))
     ListSubscriptionRequestsInput.add_member(:sort_by, Shapes::ShapeRef.new(shape: SortKey, deprecated: true, location: "querystring", location_name: "sortBy", metadata: {"deprecatedMessage" => "Results are always sorted by updatedAt", "deprecatedSince" => "Jan 31 2026"}))
     ListSubscriptionRequestsInput.add_member(:sort_order, Shapes::ShapeRef.new(shape: SortOrder, location: "querystring", location_name: "sortOrder"))
     ListSubscriptionRequestsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
@@ -5013,6 +5044,7 @@ module Aws::DataZone
     ListSubscriptionsInput.add_member(:owning_user_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "owningUserId"))
     ListSubscriptionsInput.add_member(:owning_group_id, Shapes::ShapeRef.new(shape: GroupProfileId, location: "querystring", location_name: "owningGroupId"))
     ListSubscriptionsInput.add_member(:approver_project_id, Shapes::ShapeRef.new(shape: ProjectId, location: "querystring", location_name: "approverProjectId"))
+    ListSubscriptionsInput.add_member(:requester_id, Shapes::ShapeRef.new(shape: UserProfileId, location: "querystring", location_name: "requesterId"))
     ListSubscriptionsInput.add_member(:sort_by, Shapes::ShapeRef.new(shape: SortKey, deprecated: true, location: "querystring", location_name: "sortBy", metadata: {"deprecatedMessage" => "Results are always sorted by updatedAt", "deprecatedSince" => "Jan 31 2026"}))
     ListSubscriptionsInput.add_member(:sort_order, Shapes::ShapeRef.new(shape: SortOrder, location: "querystring", location_name: "sortOrder"))
     ListSubscriptionsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
@@ -5740,6 +5772,7 @@ module Aws::DataZone
     RejectSubscriptionRequestOutput.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     RejectSubscriptionRequestOutput.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     RejectSubscriptionRequestOutput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataForms, location_name: "metadataForms"))
+    RejectSubscriptionRequestOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     RejectSubscriptionRequestOutput.struct_class = Types::RejectSubscriptionRequestOutput
 
     RejectSubscriptionRequestOutputSubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -5839,6 +5872,7 @@ module Aws::DataZone
     RevokeSubscriptionOutput.add_member(:subscribed_listing, Shapes::ShapeRef.new(shape: SubscribedListing, required: true, location_name: "subscribedListing"))
     RevokeSubscriptionOutput.add_member(:subscription_request_id, Shapes::ShapeRef.new(shape: SubscriptionRequestId, location_name: "subscriptionRequestId"))
     RevokeSubscriptionOutput.add_member(:retain_permissions, Shapes::ShapeRef.new(shape: Boolean, location_name: "retainPermissions"))
+    RevokeSubscriptionOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     RevokeSubscriptionOutput.struct_class = Types::RevokeSubscriptionOutput
 
     RowFilter.add_member(:expression, Shapes::ShapeRef.new(shape: RowFilterExpression, location_name: "expression"))
@@ -6428,6 +6462,10 @@ module Aws::DataZone
     SubscribedListingItem.add_member_subclass(:unknown, Types::SubscribedListingItem::Unknown)
     SubscribedListingItem.struct_class = Types::SubscribedListingItem
 
+    SubscribedLocation.add_member(:account_id, Shapes::ShapeRef.new(shape: AwsAccountId, required: true, location_name: "accountId"))
+    SubscribedLocation.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, required: true, location_name: "region"))
+    SubscribedLocation.struct_class = Types::SubscribedLocation
+
     SubscribedPrincipal.add_member(:project, Shapes::ShapeRef.new(shape: SubscribedProject, location_name: "project"))
     SubscribedPrincipal.add_member(:user, Shapes::ShapeRef.new(shape: SubscribedUser, location_name: "user"))
     SubscribedPrincipal.add_member(:group, Shapes::ShapeRef.new(shape: SubscribedGroup, location_name: "group"))
@@ -6487,6 +6525,8 @@ module Aws::DataZone
     SubscriptionGrantSummary.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntity, required: true, location_name: "grantedEntity"))
     SubscriptionGrantSummary.add_member(:status, Shapes::ShapeRef.new(shape: SubscriptionGrantOverallStatus, required: true, location_name: "status"))
     SubscriptionGrantSummary.add_member(:assets, Shapes::ShapeRef.new(shape: SubscribedAssets, location_name: "assets"))
+    SubscriptionGrantSummary.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipal, location_name: "subscribedPrincipal"))
+    SubscriptionGrantSummary.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     SubscriptionGrantSummary.add_member(:subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, deprecated: true, location_name: "subscriptionId", metadata: {"deprecatedMessage" => "Multiple subscriptions can exist for a single grant"}))
     SubscriptionGrantSummary.struct_class = Types::SubscriptionGrantSummary
 
@@ -6506,6 +6546,7 @@ module Aws::DataZone
     SubscriptionRequestSummary.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     SubscriptionRequestSummary.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     SubscriptionRequestSummary.add_member(:metadata_forms_summary, Shapes::ShapeRef.new(shape: MetadataFormsSummary, location_name: "metadataFormsSummary"))
+    SubscriptionRequestSummary.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     SubscriptionRequestSummary.struct_class = Types::SubscriptionRequestSummary
 
     SubscriptionRequestSummarySubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -6525,6 +6566,7 @@ module Aws::DataZone
     SubscriptionSummary.add_member(:subscribed_listing, Shapes::ShapeRef.new(shape: SubscribedListing, required: true, location_name: "subscribedListing"))
     SubscriptionSummary.add_member(:subscription_request_id, Shapes::ShapeRef.new(shape: SubscriptionRequestId, location_name: "subscriptionRequestId"))
     SubscriptionSummary.add_member(:retain_permissions, Shapes::ShapeRef.new(shape: Boolean, location_name: "retainPermissions"))
+    SubscriptionSummary.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     SubscriptionSummary.struct_class = Types::SubscriptionSummary
 
     SubscriptionTargetForm.add_member(:form_name, Shapes::ShapeRef.new(shape: FormName, required: true, location_name: "formName"))
@@ -6685,6 +6727,17 @@ module Aws::DataZone
     UpdateAssetFilterOutput.add_member(:effective_column_names, Shapes::ShapeRef.new(shape: ColumnNameList, location_name: "effectiveColumnNames"))
     UpdateAssetFilterOutput.add_member(:effective_row_filter, Shapes::ShapeRef.new(shape: String, location_name: "effectiveRowFilter"))
     UpdateAssetFilterOutput.struct_class = Types::UpdateAssetFilterOutput
+
+    UpdateAssetOwnerInput.add_member(:domain_identifier, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainIdentifier"))
+    UpdateAssetOwnerInput.add_member(:identifier, Shapes::ShapeRef.new(shape: AssetIdentifier, required: true, location: "uri", location_name: "identifier"))
+    UpdateAssetOwnerInput.add_member(:target_project_identifier, Shapes::ShapeRef.new(shape: ProjectId, required: true, location_name: "targetProjectIdentifier"))
+    UpdateAssetOwnerInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    UpdateAssetOwnerInput.struct_class = Types::UpdateAssetOwnerInput
+
+    UpdateAssetOwnerOutput.add_member(:id, Shapes::ShapeRef.new(shape: AssetId, required: true, location_name: "id"))
+    UpdateAssetOwnerOutput.add_member(:revision, Shapes::ShapeRef.new(shape: Revision, required: true, location_name: "revision"))
+    UpdateAssetOwnerOutput.add_member(:ownership_transfer, Shapes::ShapeRef.new(shape: AssetOwnershipTransfer, required: true, location_name: "ownershipTransfer"))
+    UpdateAssetOwnerOutput.struct_class = Types::UpdateAssetOwnerOutput
 
     UpdateConnectionInput.add_member(:configurations, Shapes::ShapeRef.new(shape: Configurations, location_name: "configurations"))
     UpdateConnectionInput.add_member(:domain_identifier, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainIdentifier"))
@@ -6995,6 +7048,7 @@ module Aws::DataZone
     UpdateProjectInput.add_member(:environment_deployment_details, Shapes::ShapeRef.new(shape: EnvironmentDeploymentDetails, location_name: "environmentDeploymentDetails"))
     UpdateProjectInput.add_member(:user_parameters, Shapes::ShapeRef.new(shape: EnvironmentConfigurationUserParametersList, location_name: "userParameters"))
     UpdateProjectInput.add_member(:project_profile_version, Shapes::ShapeRef.new(shape: String, location_name: "projectProfileVersion"))
+    UpdateProjectInput.add_member(:project_profile_action, Shapes::ShapeRef.new(shape: ProjectProfileAction, location_name: "projectProfileAction"))
     UpdateProjectInput.struct_class = Types::UpdateProjectInput
 
     UpdateProjectInputResourceTagsMap.key = Shapes::ShapeRef.new(shape: TagKey)
@@ -7096,6 +7150,8 @@ module Aws::DataZone
     UpdateSubscriptionGrantStatusOutput.add_member(:granted_entity, Shapes::ShapeRef.new(shape: GrantedEntity, required: true, location_name: "grantedEntity"))
     UpdateSubscriptionGrantStatusOutput.add_member(:status, Shapes::ShapeRef.new(shape: SubscriptionGrantOverallStatus, required: true, location_name: "status"))
     UpdateSubscriptionGrantStatusOutput.add_member(:assets, Shapes::ShapeRef.new(shape: SubscribedAssets, location_name: "assets"))
+    UpdateSubscriptionGrantStatusOutput.add_member(:subscribed_principal, Shapes::ShapeRef.new(shape: SubscribedPrincipal, location_name: "subscribedPrincipal"))
+    UpdateSubscriptionGrantStatusOutput.add_member(:subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "subscribedLocation"))
     UpdateSubscriptionGrantStatusOutput.add_member(:subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, deprecated: true, location_name: "subscriptionId", metadata: {"deprecatedMessage" => "Multiple subscriptions can exist for a single grant"}))
     UpdateSubscriptionGrantStatusOutput.struct_class = Types::UpdateSubscriptionGrantStatusOutput
 
@@ -7118,6 +7174,7 @@ module Aws::DataZone
     UpdateSubscriptionRequestOutput.add_member(:decision_comment, Shapes::ShapeRef.new(shape: DecisionComment, location_name: "decisionComment"))
     UpdateSubscriptionRequestOutput.add_member(:existing_subscription_id, Shapes::ShapeRef.new(shape: SubscriptionId, location_name: "existingSubscriptionId"))
     UpdateSubscriptionRequestOutput.add_member(:metadata_forms, Shapes::ShapeRef.new(shape: MetadataForms, location_name: "metadataForms"))
+    UpdateSubscriptionRequestOutput.add_member(:default_subscribed_location, Shapes::ShapeRef.new(shape: SubscribedLocation, location_name: "defaultSubscribedLocation"))
     UpdateSubscriptionRequestOutput.struct_class = Types::UpdateSubscriptionRequestOutput
 
     UpdateSubscriptionRequestOutputSubscribedListingsList.member = Shapes::ShapeRef.new(shape: SubscribedListing)
@@ -10029,6 +10086,22 @@ module Aws::DataZone
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedException)
+      end)
+
+      api.add_operation(:update_asset_owner, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAssetOwner"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/v2/domains/{domainIdentifier}/assets/{identifier}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAssetOwnerInput)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAssetOwnerOutput)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: UnauthorizedException)
