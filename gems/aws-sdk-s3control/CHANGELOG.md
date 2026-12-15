@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Reject a custom `:endpoint` that cannot be parsed, and validate `:region` where it is used to build the request host, before resolving request endpoints.
+
 1.153.0 (2026-12-14)
 ------------------
 

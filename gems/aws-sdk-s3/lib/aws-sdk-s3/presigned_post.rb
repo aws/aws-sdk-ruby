@@ -687,6 +687,10 @@ module Aws
       end
 
       def bucket_url
+        unless Aws::Endpoints::Matchers.valid_host_label?(@bucket_region.to_s)
+          raise Aws::Errors::InvalidRegionError
+        end
+
         # Taken from Aws::S3::Endpoints module
         params = Aws::S3::EndpointParameters.new(
           bucket: @bucket_name,
