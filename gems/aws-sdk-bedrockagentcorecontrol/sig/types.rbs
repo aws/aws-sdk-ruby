@@ -4583,6 +4583,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor session_configuration: Types::SessionConfiguration
       attr_accessor streaming_configuration: Types::StreamingConfiguration
       attr_accessor disable_mcp_list_tools_pagination: bool
+      attr_accessor listing_failure_mode: ("FAIL_FAST" | "SKIP_FAILED")
       SENSITIVE: [:instructions]
     end
 
@@ -4937,6 +4938,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor custom_parameters: ::Hash[::String, ::String]
       attr_accessor grant_type: ("CLIENT_CREDENTIALS" | "AUTHORIZATION_CODE" | "TOKEN_EXCHANGE")
       attr_accessor default_return_url: ::String
+      attr_accessor enable_scope_discovery: bool
       SENSITIVE: [:custom_parameters]
     end
 

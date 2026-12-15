@@ -368,6 +368,48 @@ module Aws
                                  value_list: Array[("Seller" | "AwsMarketplace")]?
                                }?
                              }?,
+                             principal_offer_filters: {
+                               entity_id: {
+                                 value_list: Array[::String]?
+                               }?,
+                               name: {
+                                 value_list: Array[::String]?,
+                                 wild_card_value: ::String?
+                               }?,
+                               release_date: {
+                                 date_range: {
+                                   after_value: ::String?,
+                                   before_value: ::String?
+                                 }?
+                               }?,
+                               availability_end_date: {
+                                 date_range: {
+                                   after_value: ::String?,
+                                   before_value: ::String?
+                                 }?
+                               }?,
+                               buyer_accounts: {
+                                 wild_card_value: ::String?
+                               }?,
+                               state: {
+                                 value_list: Array[("Draft" | "Released")]?
+                               }?,
+                               last_modified_date: {
+                                 date_range: {
+                                   after_value: ::String?,
+                                   before_value: ::String?
+                                 }?
+                               }?,
+                               target_agreement_id: {
+                                 value_list: Array[::String]?
+                               }?,
+                               target_agreement_intent: {
+                                 value_list: Array[("Amend")]?
+                               }?,
+                               acceptance_strategy: {
+                                 value_list: Array[("AutoAcceptance")]?
+                               }?
+                             }?,
                              container_product_filters: {
                                entity_id: {
                                  value_list: Array[::String]?
@@ -562,6 +604,10 @@ module Aws
                              }?,
                              offer_sort: {
                                sort_by: ("EntityId" | "Name" | "ProductId" | "ResaleAuthorizationId" | "SubsidiaryAuthorizationId" | "ReleaseDate" | "AvailabilityEndDate" | "BuyerAccounts" | "State" | "Targeting" | "LastModifiedDate" | "OfferSetId" | "TargetAgreementId" | "TargetAgreementIntent" | "CreatedBySource")?,
+                               sort_order: ("ASCENDING" | "DESCENDING")?
+                             }?,
+                             principal_offer_sort: {
+                               sort_by: ("EntityId" | "Name" | "ReleaseDate" | "AvailabilityEndDate" | "BuyerAccounts" | "State" | "LastModifiedDate" | "TargetAgreementId" | "TargetAgreementIntent" | "AcceptanceStrategy")?,
                                sort_order: ("ASCENDING" | "DESCENDING")?
                              }?,
                              container_product_sort: {

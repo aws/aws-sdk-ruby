@@ -3265,11 +3265,17 @@ module Aws::Connect
     #   to be unique.
     #   @return [String]
     #
+    # @!attribute [rw] case_reference_id
+    #   The unique identifier of the case. Use this field to reference the
+    #   case; it is stable and unique.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CaseEntry AWS API Documentation
     #
     class CaseEntry < Struct.new(
       :case_id,
-      :case_reference_number)
+      :case_reference_number,
+      :case_reference_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3354,6 +3360,60 @@ module Aws::Connect
       :or_conditions,
       :and_condition,
       :tag_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The distribution of all channels, including queued callbacks, across
+    # the Amazon Web Services Regions of the default traffic distribution
+    # group. Each Region is marked enabled or disabled.
+    #
+    # <note markdown="1"> The `ChannelsConfig` distribution is available only on a default
+    # `TrafficDistributionGroup`.
+    #
+    #  </note>
+    #
+    # @!attribute [rw] distributions
+    #   The two Amazon Web Services Regions of the traffic distribution
+    #   group and whether each one is enabled. The list must include each
+    #   Region exactly once, and at least one Region must be enabled.
+    #   @return [Array<Types::ChannelsDistribution>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ChannelsConfig AWS API Documentation
+    #
+    class ChannelsConfig < Struct.new(
+      :distributions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies whether an Amazon Web Services Region receives traffic for
+    # all channels, including queued callbacks.
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region that this channels distribution
+    #   applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether the Region is enabled. At least one Region must be
+    #   enabled. The result depends on how many Regions you enable:
+    #
+    #   * If you enable only one Region, that Region receives all telephony
+    #     and agent traffic, and agent sign-in uses only that Region. That
+    #     Region also handles customer first callbacks that haven't been
+    #     dialed yet, and new ones.
+    #
+    #   * If you enable both Regions, telephony and agent traffic are split
+    #     evenly, and agent sign-in uses both Regions. Queued callbacks
+    #     don't shift. Each one stays in the Region that's handling it.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ChannelsDistribution AWS API Documentation
+    #
+    class ChannelsDistribution < Struct.new(
+      :region,
+      :enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -21158,6 +21218,11 @@ module Aws::Connect
     #   The distribution of agents between the instance and its replica(s).
     #   @return [Types::AgentConfig]
     #
+    # @!attribute [rw] channels_config
+    #   The Amazon Web Services Regions that are enabled for all channels,
+    #   including queued callbacks.
+    #   @return [Types::ChannelsConfig]
+    #
     # @!attribute [rw] last_failover_time
     #   The timestamp of the most recent failover for the traffic
     #   distribution group. This value is updated each time
@@ -21173,6 +21238,7 @@ module Aws::Connect
       :arn,
       :sign_in_config,
       :agent_config,
+      :channels_config,
       :last_failover_time)
       SENSITIVE = []
       include Aws::Structure
@@ -41910,13 +41976,28 @@ module Aws::Connect
     #   The distribution of agents between the instance and its replica(s).
     #   @return [Types::AgentConfig]
     #
+    # @!attribute [rw] channels_config
+    #   Specifies the distribution of every channel, including queued
+    #   callbacks, in one request. If you also include `TelephonyConfig`,
+    #   `AgentConfig`, or `SignInConfig`, Amazon Connect uses that
+    #   distribution for its channel and applies `ChannelsConfig` to the
+    #   remaining channels.
+    #
+    #   Use `ChannelsConfig` to shift customer first callbacks between
+    #   Regions. It doesn't affect agent first callbacks. You can use it
+    #   only on a default `TrafficDistributionGroup`. If you call
+    #   `UpdateTrafficDistribution` with `ChannelsConfig` on a non-default
+    #   `TrafficDistributionGroup`, you get an `InvalidRequestException`.
+    #   @return [Types::ChannelsConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateTrafficDistributionRequest AWS API Documentation
     #
     class UpdateTrafficDistributionRequest < Struct.new(
       :id,
       :telephony_config,
       :sign_in_config,
-      :agent_config)
+      :agent_config,
+      :channels_config)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -31,10 +31,54 @@ module Aws::MarketplaceDiscovery
     AmazonMachineImageRecommendation = Shapes::StructureShape.new(name: 'AmazonMachineImageRecommendation')
     AmazonMachineImageSecurityGroup = Shapes::StructureShape.new(name: 'AmazonMachineImageSecurityGroup')
     AmazonMachineImageSecurityGroupList = Shapes::ListShape.new(name: 'AmazonMachineImageSecurityGroupList')
+    ApiAccessConfiguration = Shapes::UnionShape.new(name: 'ApiAccessConfiguration')
+    ApiAccessConfigurationList = Shapes::ListShape.new(name: 'ApiAccessConfigurationList')
+    ApiAgenticCommerceConfiguration = Shapes::StructureShape.new(name: 'ApiAgenticCommerceConfiguration')
+    ApiAuthorizationType = Shapes::StringShape.new(name: 'ApiAuthorizationType')
+    ApiAuthorizationTypeList = Shapes::ListShape.new(name: 'ApiAuthorizationTypeList')
+    ApiEndpoint = Shapes::StructureShape.new(name: 'ApiEndpoint')
+    ApiEndpointDescriptionString = Shapes::StringShape.new(name: 'ApiEndpointDescriptionString')
+    ApiEndpointEstimatedCostDescriptionString = Shapes::StringShape.new(name: 'ApiEndpointEstimatedCostDescriptionString')
+    ApiEndpointList = Shapes::ListShape.new(name: 'ApiEndpointList')
+    ApiEndpointNameString = Shapes::StringShape.new(name: 'ApiEndpointNameString')
+    ApiEndpointSchema = Shapes::StructureShape.new(name: 'ApiEndpointSchema')
+    ApiEndpointSchemaList = Shapes::ListShape.new(name: 'ApiEndpointSchemaList')
+    ApiEndpointSchemaType = Shapes::StringShape.new(name: 'ApiEndpointSchemaType')
+    ApiEndpointType = Shapes::StringShape.new(name: 'ApiEndpointType')
+    ApiEndpointUrlParameter = Shapes::StructureShape.new(name: 'ApiEndpointUrlParameter')
+    ApiEndpointUrlParameterDefaultValueString = Shapes::StringShape.new(name: 'ApiEndpointUrlParameterDefaultValueString')
+    ApiEndpointUrlParameterDescriptionString = Shapes::StringShape.new(name: 'ApiEndpointUrlParameterDescriptionString')
+    ApiEndpointUrlParameterList = Shapes::ListShape.new(name: 'ApiEndpointUrlParameterList')
+    ApiEndpointUrlParameterNameString = Shapes::StringShape.new(name: 'ApiEndpointUrlParameterNameString')
     ApiFulfillmentOption = Shapes::StructureShape.new(name: 'ApiFulfillmentOption')
+    ApiIntegrationProtocol = Shapes::StructureShape.new(name: 'ApiIntegrationProtocol')
+    ApiIntegrationProtocolList = Shapes::ListShape.new(name: 'ApiIntegrationProtocolList')
+    ApiIntegrationProtocolType = Shapes::StringShape.new(name: 'ApiIntegrationProtocolType')
+    ApiIntegrationProtocolUsageInstructionsString = Shapes::StringShape.new(name: 'ApiIntegrationProtocolUsageInstructionsString')
+    ApiJwksKeySource = Shapes::StructureShape.new(name: 'ApiJwksKeySource')
+    ApiKmsKeySource = Shapes::StructureShape.new(name: 'ApiKmsKeySource')
+    ApiPaymentProtocol = Shapes::StringShape.new(name: 'ApiPaymentProtocol')
+    ApiPaymentProtocolList = Shapes::ListShape.new(name: 'ApiPaymentProtocolList')
+    ApiPublicKeySource = Shapes::UnionShape.new(name: 'ApiPublicKeySource')
+    ApiQuickLaunchStatus = Shapes::StringShape.new(name: 'ApiQuickLaunchStatus')
+    ApiRegistrationWithSellerConfiguration = Shapes::StructureShape.new(name: 'ApiRegistrationWithSellerConfiguration')
+    ApiType = Shapes::StringShape.new(name: 'ApiType')
     AwsSupportedService = Shapes::StructureShape.new(name: 'AwsSupportedService')
     AwsSupportedServiceList = Shapes::ListShape.new(name: 'AwsSupportedServiceList')
     AwsVpcSseConnectFulfillmentOption = Shapes::StructureShape.new(name: 'AwsVpcSseConnectFulfillmentOption')
+    BatchGetError = Shapes::StructureShape.new(name: 'BatchGetError')
+    BatchGetErrorCode = Shapes::StringShape.new(name: 'BatchGetErrorCode')
+    BatchGetErrorList = Shapes::ListShape.new(name: 'BatchGetErrorList')
+    BatchGetOfferInput = Shapes::StructureShape.new(name: 'BatchGetOfferInput')
+    BatchGetOfferOutput = Shapes::StructureShape.new(name: 'BatchGetOfferOutput')
+    BatchGetOfferRequestEntry = Shapes::StructureShape.new(name: 'BatchGetOfferRequestEntry')
+    BatchGetOfferRequestEntryList = Shapes::ListShape.new(name: 'BatchGetOfferRequestEntryList')
+    BatchGetOfferResultList = Shapes::ListShape.new(name: 'BatchGetOfferResultList')
+    BatchGetProductInput = Shapes::StructureShape.new(name: 'BatchGetProductInput')
+    BatchGetProductOutput = Shapes::StructureShape.new(name: 'BatchGetProductOutput')
+    BatchGetProductRequestEntry = Shapes::StructureShape.new(name: 'BatchGetProductRequestEntry')
+    BatchGetProductRequestEntryList = Shapes::ListShape.new(name: 'BatchGetProductRequestEntryList')
+    BatchGetProductResultList = Shapes::ListShape.new(name: 'BatchGetProductResultList')
     BillingPeriodType = Shapes::StringShape.new(name: 'BillingPeriodType')
     BoundedString = Shapes::StringShape.new(name: 'BoundedString')
     ByolPricingTerm = Shapes::StructureShape.new(name: 'ByolPricingTerm')
@@ -57,6 +101,7 @@ module Aws::MarketplaceDiscovery
     CloudFormationFulfillmentOption = Shapes::StructureShape.new(name: 'CloudFormationFulfillmentOption')
     CloudFormationFulfillmentOptionLongDescriptionString = Shapes::StringShape.new(name: 'CloudFormationFulfillmentOptionLongDescriptionString')
     CloudFormationFulfillmentOptionShortDescriptionString = Shapes::StringShape.new(name: 'CloudFormationFulfillmentOptionShortDescriptionString')
+    CommitmentTerm = Shapes::StructureShape.new(name: 'CommitmentTerm')
     ConfigurableUpfrontPricingTerm = Shapes::StructureShape.new(name: 'ConfigurableUpfrontPricingTerm')
     ConfigurableUpfrontRateCardItem = Shapes::StructureShape.new(name: 'ConfigurableUpfrontRateCardItem')
     ConfigurableUpfrontRateCardList = Shapes::ListShape.new(name: 'ConfigurableUpfrontRateCardList')
@@ -71,9 +116,16 @@ module Aws::MarketplaceDiscovery
     DataAsAServiceFulfillmentOption = Shapes::StructureShape.new(name: 'DataAsAServiceFulfillmentOption')
     DataExchangeFulfillmentOption = Shapes::StructureShape.new(name: 'DataExchangeFulfillmentOption')
     DeployedOnAwsStatus = Shapes::StringShape.new(name: 'DeployedOnAwsStatus')
+    DimensionDiscount = Shapes::StructureShape.new(name: 'DimensionDiscount')
+    DimensionDiscountList = Shapes::ListShape.new(name: 'DimensionDiscountList')
     DimensionLabel = Shapes::StructureShape.new(name: 'DimensionLabel')
     DimensionLabelList = Shapes::ListShape.new(name: 'DimensionLabelList')
     DimensionLabelType = Shapes::StringShape.new(name: 'DimensionLabelType')
+    DiscountAppliesTo = Shapes::StructureShape.new(name: 'DiscountAppliesTo')
+    DiscountPricingTerm = Shapes::StructureShape.new(name: 'DiscountPricingTerm')
+    DiscountProduct = Shapes::StructureShape.new(name: 'DiscountProduct')
+    DiscountRule = Shapes::StructureShape.new(name: 'DiscountRule')
+    DiscountRuleList = Shapes::ListShape.new(name: 'DiscountRuleList')
     DocumentItem = Shapes::StructureShape.new(name: 'DocumentItem')
     DocumentList = Shapes::ListShape.new(name: 'DocumentList')
     Ec2ImageBuilderComponentFulfillmentOption = Shapes::StructureShape.new(name: 'Ec2ImageBuilderComponentFulfillmentOption')
@@ -97,22 +149,32 @@ module Aws::MarketplaceDiscovery
     GetListingOutputLongDescriptionString = Shapes::StringShape.new(name: 'GetListingOutputLongDescriptionString')
     GetOfferInput = Shapes::StructureShape.new(name: 'GetOfferInput')
     GetOfferOutput = Shapes::StructureShape.new(name: 'GetOfferOutput')
+    GetOfferResult = Shapes::StructureShape.new(name: 'GetOfferResult')
     GetOfferSetInput = Shapes::StructureShape.new(name: 'GetOfferSetInput')
     GetOfferSetOutput = Shapes::StructureShape.new(name: 'GetOfferSetOutput')
     GetOfferTermsInput = Shapes::StructureShape.new(name: 'GetOfferTermsInput')
     GetOfferTermsInputMaxResultsInteger = Shapes::IntegerShape.new(name: 'GetOfferTermsInputMaxResultsInteger')
     GetOfferTermsOutput = Shapes::StructureShape.new(name: 'GetOfferTermsOutput')
+    GetPrincipalOfferInput = Shapes::StructureShape.new(name: 'GetPrincipalOfferInput')
+    GetPrincipalOfferOutput = Shapes::StructureShape.new(name: 'GetPrincipalOfferOutput')
+    GetPrincipalOfferTermsInput = Shapes::StructureShape.new(name: 'GetPrincipalOfferTermsInput')
+    GetPrincipalOfferTermsInputMaxResultsInteger = Shapes::IntegerShape.new(name: 'GetPrincipalOfferTermsInputMaxResultsInteger')
+    GetPrincipalOfferTermsOutput = Shapes::StructureShape.new(name: 'GetPrincipalOfferTermsOutput')
     GetProductInput = Shapes::StructureShape.new(name: 'GetProductInput')
     GetProductOutput = Shapes::StructureShape.new(name: 'GetProductOutput')
     GetProductOutputLongDescriptionString = Shapes::StringShape.new(name: 'GetProductOutputLongDescriptionString')
+    GetProductResult = Shapes::StructureShape.new(name: 'GetProductResult')
+    GetProductResultLongDescriptionString = Shapes::StringShape.new(name: 'GetProductResultLongDescriptionString')
     GrantItem = Shapes::StructureShape.new(name: 'GrantItem')
     GrantList = Shapes::ListShape.new(name: 'GrantList')
     HelmFulfillmentOption = Shapes::StructureShape.new(name: 'HelmFulfillmentOption')
     HelmOperatingSystem = Shapes::StructureShape.new(name: 'HelmOperatingSystem')
     HelmOperatingSystemList = Shapes::ListShape.new(name: 'HelmOperatingSystemList')
     HighlightList = Shapes::ListShape.new(name: 'HighlightList')
+    IamRoleArn = Shapes::StringShape.new(name: 'IamRoleArn')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
+    KmsAliasArn = Shapes::StringShape.new(name: 'KmsAliasArn')
     LegalDocumentType = Shapes::StringShape.new(name: 'LegalDocumentType')
     LegalTerm = Shapes::StructureShape.new(name: 'LegalTerm')
     ListFulfillmentOptionsInput = Shapes::StructureShape.new(name: 'ListFulfillmentOptionsInput')
@@ -156,6 +218,9 @@ module Aws::MarketplaceDiscovery
     OfferSetInformation = Shapes::StructureShape.new(name: 'OfferSetInformation')
     OfferTerm = Shapes::UnionShape.new(name: 'OfferTerm')
     OfferTermsList = Shapes::ListShape.new(name: 'OfferTermsList')
+    PaymentProtocol = Shapes::StructureShape.new(name: 'PaymentProtocol')
+    PaymentProtocolList = Shapes::ListShape.new(name: 'PaymentProtocolList')
+    PaymentProtocolType = Shapes::StringShape.new(name: 'PaymentProtocolType')
     PaymentScheduleEntry = Shapes::StructureShape.new(name: 'PaymentScheduleEntry')
     PaymentScheduleEntryDayOfMonthInteger = Shapes::IntegerShape.new(name: 'PaymentScheduleEntryDayOfMonthInteger')
     PaymentScheduleEntryList = Shapes::ListShape.new(name: 'PaymentScheduleEntryList')
@@ -163,14 +228,19 @@ module Aws::MarketplaceDiscovery
     PaymentScheduleTermTemplate = Shapes::StructureShape.new(name: 'PaymentScheduleTermTemplate')
     PercentageRange = Shapes::StructureShape.new(name: 'PercentageRange')
     PriceIncrease = Shapes::UnionShape.new(name: 'PriceIncrease')
+    PriceProtection = Shapes::StringShape.new(name: 'PriceProtection')
     PricingModel = Shapes::StructureShape.new(name: 'PricingModel')
     PricingModelList = Shapes::ListShape.new(name: 'PricingModelList')
     PricingModelType = Shapes::StringShape.new(name: 'PricingModelType')
     PricingUnit = Shapes::StructureShape.new(name: 'PricingUnit')
     PricingUnitList = Shapes::ListShape.new(name: 'PricingUnitList')
     PricingUnitType = Shapes::StringShape.new(name: 'PricingUnitType')
+    PrincipalOfferId = Shapes::StringShape.new(name: 'PrincipalOfferId')
+    PrincipalOfferTerm = Shapes::UnionShape.new(name: 'PrincipalOfferTerm')
+    PrincipalOfferTermsList = Shapes::ListShape.new(name: 'PrincipalOfferTermsList')
     ProductId = Shapes::StringShape.new(name: 'ProductId')
     ProductInformation = Shapes::StructureShape.new(name: 'ProductInformation')
+    ProductList = Shapes::ListShape.new(name: 'ProductList')
     ProfessionalServicesFulfillmentOption = Shapes::StructureShape.new(name: 'ProfessionalServicesFulfillmentOption')
     PromotionalEmbeddedImage = Shapes::StructureShape.new(name: 'PromotionalEmbeddedImage')
     PromotionalEmbeddedVideo = Shapes::StructureShape.new(name: 'PromotionalEmbeddedVideo')
@@ -360,12 +430,85 @@ module Aws::MarketplaceDiscovery
 
     AmazonMachineImageSecurityGroupList.member = Shapes::ShapeRef.new(shape: AmazonMachineImageSecurityGroup)
 
+    ApiAccessConfiguration.add_member(:registration_with_seller, Shapes::ShapeRef.new(shape: ApiRegistrationWithSellerConfiguration, location_name: "registrationWithSeller"))
+    ApiAccessConfiguration.add_member(:agentic_commerce, Shapes::ShapeRef.new(shape: ApiAgenticCommerceConfiguration, location_name: "agenticCommerce"))
+    ApiAccessConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ApiAccessConfiguration.add_member_subclass(:registration_with_seller, Types::ApiAccessConfiguration::RegistrationWithSeller)
+    ApiAccessConfiguration.add_member_subclass(:agentic_commerce, Types::ApiAccessConfiguration::AgenticCommerce)
+    ApiAccessConfiguration.add_member_subclass(:unknown, Types::ApiAccessConfiguration::Unknown)
+    ApiAccessConfiguration.struct_class = Types::ApiAccessConfiguration
+
+    ApiAccessConfigurationList.member = Shapes::ShapeRef.new(shape: ApiAccessConfiguration)
+
+    ApiAgenticCommerceConfiguration.add_member(:payment_protocols, Shapes::ShapeRef.new(shape: ApiPaymentProtocolList, required: true, location_name: "paymentProtocols"))
+    ApiAgenticCommerceConfiguration.add_member(:public_key_source, Shapes::ShapeRef.new(shape: ApiPublicKeySource, required: true, location_name: "publicKeySource"))
+    ApiAgenticCommerceConfiguration.struct_class = Types::ApiAgenticCommerceConfiguration
+
+    ApiAuthorizationTypeList.member = Shapes::ShapeRef.new(shape: ApiAuthorizationType)
+
+    ApiEndpoint.add_member(:name, Shapes::ShapeRef.new(shape: ApiEndpointNameString, location_name: "name"))
+    ApiEndpoint.add_member(:endpoint_type, Shapes::ShapeRef.new(shape: ApiEndpointType, location_name: "endpointType"))
+    ApiEndpoint.add_member(:endpoint_url, Shapes::ShapeRef.new(shape: URL, location_name: "endpointUrl"))
+    ApiEndpoint.add_member(:description, Shapes::ShapeRef.new(shape: ApiEndpointDescriptionString, location_name: "description"))
+    ApiEndpoint.add_member(:authorization_types, Shapes::ShapeRef.new(shape: ApiAuthorizationTypeList, location_name: "authorizationTypes"))
+    ApiEndpoint.add_member(:integration_protocols, Shapes::ShapeRef.new(shape: ApiIntegrationProtocolList, location_name: "integrationProtocols"))
+    ApiEndpoint.add_member(:schemas, Shapes::ShapeRef.new(shape: ApiEndpointSchemaList, location_name: "schemas"))
+    ApiEndpoint.add_member(:endpoint_url_parameters, Shapes::ShapeRef.new(shape: ApiEndpointUrlParameterList, location_name: "endpointUrlParameters"))
+    ApiEndpoint.add_member(:estimated_cost_description, Shapes::ShapeRef.new(shape: ApiEndpointEstimatedCostDescriptionString, location_name: "estimatedCostDescription"))
+    ApiEndpoint.struct_class = Types::ApiEndpoint
+
+    ApiEndpointList.member = Shapes::ShapeRef.new(shape: ApiEndpoint)
+
+    ApiEndpointSchema.add_member(:endpoint_schema_type, Shapes::ShapeRef.new(shape: ApiEndpointSchemaType, required: true, location_name: "endpointSchemaType"))
+    ApiEndpointSchema.add_member(:schema_url, Shapes::ShapeRef.new(shape: URL, required: true, location_name: "schemaUrl"))
+    ApiEndpointSchema.struct_class = Types::ApiEndpointSchema
+
+    ApiEndpointSchemaList.member = Shapes::ShapeRef.new(shape: ApiEndpointSchema)
+
+    ApiEndpointUrlParameter.add_member(:name, Shapes::ShapeRef.new(shape: ApiEndpointUrlParameterNameString, required: true, location_name: "name"))
+    ApiEndpointUrlParameter.add_member(:description, Shapes::ShapeRef.new(shape: ApiEndpointUrlParameterDescriptionString, location_name: "description"))
+    ApiEndpointUrlParameter.add_member(:default_value, Shapes::ShapeRef.new(shape: ApiEndpointUrlParameterDefaultValueString, location_name: "defaultValue"))
+    ApiEndpointUrlParameter.struct_class = Types::ApiEndpointUrlParameter
+
+    ApiEndpointUrlParameterList.member = Shapes::ShapeRef.new(shape: ApiEndpointUrlParameter)
+
     ApiFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
     ApiFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
     ApiFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
     ApiFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
     ApiFulfillmentOption.add_member(:aws_supported_services, Shapes::ShapeRef.new(shape: AwsSupportedServiceList, required: true, location_name: "awsSupportedServices"))
+    ApiFulfillmentOption.add_member(:available_from_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "availableFromTime"))
+    ApiFulfillmentOption.add_member(:api_type, Shapes::ShapeRef.new(shape: ApiType, location_name: "apiType"))
+    ApiFulfillmentOption.add_member(:quick_launch, Shapes::ShapeRef.new(shape: ApiQuickLaunchStatus, location_name: "quickLaunch"))
+    ApiFulfillmentOption.add_member(:endpoints, Shapes::ShapeRef.new(shape: ApiEndpointList, required: true, location_name: "endpoints"))
+    ApiFulfillmentOption.add_member(:access_models, Shapes::ShapeRef.new(shape: ApiAccessConfigurationList, required: true, location_name: "accessModels"))
     ApiFulfillmentOption.struct_class = Types::ApiFulfillmentOption
+
+    ApiIntegrationProtocol.add_member(:integration_protocol_type, Shapes::ShapeRef.new(shape: ApiIntegrationProtocolType, required: true, location_name: "integrationProtocolType"))
+    ApiIntegrationProtocol.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: ApiIntegrationProtocolUsageInstructionsString, required: true, location_name: "usageInstructions"))
+    ApiIntegrationProtocol.struct_class = Types::ApiIntegrationProtocol
+
+    ApiIntegrationProtocolList.member = Shapes::ShapeRef.new(shape: ApiIntegrationProtocol)
+
+    ApiJwksKeySource.add_member(:jwks_uri, Shapes::ShapeRef.new(shape: URL, required: true, location_name: "jwksUri"))
+    ApiJwksKeySource.struct_class = Types::ApiJwksKeySource
+
+    ApiKmsKeySource.add_member(:alias_arn, Shapes::ShapeRef.new(shape: KmsAliasArn, required: true, location_name: "aliasArn"))
+    ApiKmsKeySource.add_member(:role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "roleArn"))
+    ApiKmsKeySource.struct_class = Types::ApiKmsKeySource
+
+    ApiPaymentProtocolList.member = Shapes::ShapeRef.new(shape: ApiPaymentProtocol)
+
+    ApiPublicKeySource.add_member(:jwks_key_source, Shapes::ShapeRef.new(shape: ApiJwksKeySource, location_name: "jwksKeySource"))
+    ApiPublicKeySource.add_member(:kms_key_source, Shapes::ShapeRef.new(shape: ApiKmsKeySource, location_name: "kmsKeySource"))
+    ApiPublicKeySource.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ApiPublicKeySource.add_member_subclass(:jwks_key_source, Types::ApiPublicKeySource::JwksKeySource)
+    ApiPublicKeySource.add_member_subclass(:kms_key_source, Types::ApiPublicKeySource::KmsKeySource)
+    ApiPublicKeySource.add_member_subclass(:unknown, Types::ApiPublicKeySource::Unknown)
+    ApiPublicKeySource.struct_class = Types::ApiPublicKeySource
+
+    ApiRegistrationWithSellerConfiguration.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: URL, required: true, location_name: "fulfillmentUrl"))
+    ApiRegistrationWithSellerConfiguration.struct_class = Types::ApiRegistrationWithSellerConfiguration
 
     AwsSupportedService.add_member(:supported_service_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "supportedServiceType"))
     AwsSupportedService.add_member(:display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "displayName"))
@@ -380,6 +523,43 @@ module Aws::MarketplaceDiscovery
     AwsVpcSseConnectFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
     AwsVpcSseConnectFulfillmentOption.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: String, location_name: "fulfillmentUrl"))
     AwsVpcSseConnectFulfillmentOption.struct_class = Types::AwsVpcSseConnectFulfillmentOption
+
+    BatchGetError.add_member(:identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "identifier"))
+    BatchGetError.add_member(:code, Shapes::ShapeRef.new(shape: BatchGetErrorCode, required: true, location_name: "code"))
+    BatchGetError.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
+    BatchGetError.struct_class = Types::BatchGetError
+
+    BatchGetErrorList.member = Shapes::ShapeRef.new(shape: BatchGetError)
+
+    BatchGetOfferInput.add_member(:requests, Shapes::ShapeRef.new(shape: BatchGetOfferRequestEntryList, required: true, location_name: "requests"))
+    BatchGetOfferInput.struct_class = Types::BatchGetOfferInput
+
+    BatchGetOfferOutput.add_member(:offers, Shapes::ShapeRef.new(shape: BatchGetOfferResultList, required: true, location_name: "offers"))
+    BatchGetOfferOutput.add_member(:errors, Shapes::ShapeRef.new(shape: BatchGetErrorList, required: true, location_name: "errors"))
+    BatchGetOfferOutput.struct_class = Types::BatchGetOfferOutput
+
+    BatchGetOfferRequestEntry.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    BatchGetOfferRequestEntry.add_member(:offer_id, Shapes::ShapeRef.new(shape: OfferId, required: true, location_name: "offerId"))
+    BatchGetOfferRequestEntry.struct_class = Types::BatchGetOfferRequestEntry
+
+    BatchGetOfferRequestEntryList.member = Shapes::ShapeRef.new(shape: BatchGetOfferRequestEntry)
+
+    BatchGetOfferResultList.member = Shapes::ShapeRef.new(shape: GetOfferResult)
+
+    BatchGetProductInput.add_member(:requests, Shapes::ShapeRef.new(shape: BatchGetProductRequestEntryList, required: true, location_name: "requests"))
+    BatchGetProductInput.struct_class = Types::BatchGetProductInput
+
+    BatchGetProductOutput.add_member(:products, Shapes::ShapeRef.new(shape: BatchGetProductResultList, required: true, location_name: "products"))
+    BatchGetProductOutput.add_member(:errors, Shapes::ShapeRef.new(shape: BatchGetErrorList, required: true, location_name: "errors"))
+    BatchGetProductOutput.struct_class = Types::BatchGetProductOutput
+
+    BatchGetProductRequestEntry.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    BatchGetProductRequestEntry.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "productId"))
+    BatchGetProductRequestEntry.struct_class = Types::BatchGetProductRequestEntry
+
+    BatchGetProductRequestEntryList.member = Shapes::ShapeRef.new(shape: BatchGetProductRequestEntry)
+
+    BatchGetProductResultList.member = Shapes::ShapeRef.new(shape: GetProductResult)
 
     ByolPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
     ByolPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
@@ -428,6 +608,12 @@ module Aws::MarketplaceDiscovery
     CloudFormationFulfillmentOption.add_member(:short_description, Shapes::ShapeRef.new(shape: CloudFormationFulfillmentOptionShortDescriptionString, location_name: "shortDescription"))
     CloudFormationFulfillmentOption.add_member(:long_description, Shapes::ShapeRef.new(shape: CloudFormationFulfillmentOptionLongDescriptionString, location_name: "longDescription"))
     CloudFormationFulfillmentOption.struct_class = Types::CloudFormationFulfillmentOption
+
+    CommitmentTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
+    CommitmentTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
+    CommitmentTerm.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, required: true, location_name: "currencyCode"))
+    CommitmentTerm.add_member(:total_amount, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "totalAmount"))
+    CommitmentTerm.struct_class = Types::CommitmentTerm
 
     ConfigurableUpfrontPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
     ConfigurableUpfrontPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
@@ -484,12 +670,38 @@ module Aws::MarketplaceDiscovery
     DataExchangeFulfillmentOption.add_member(:data_artifacts, Shapes::ShapeRef.new(shape: DataArtifactList, location_name: "dataArtifacts"))
     DataExchangeFulfillmentOption.struct_class = Types::DataExchangeFulfillmentOption
 
+    DimensionDiscount.add_member(:dimension_key, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "dimensionKey"))
+    DimensionDiscount.add_member(:display_name, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "displayName"))
+    DimensionDiscount.add_member(:discount_percentage, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "discountPercentage"))
+    DimensionDiscount.struct_class = Types::DimensionDiscount
+
+    DimensionDiscountList.member = Shapes::ShapeRef.new(shape: DimensionDiscount)
+
     DimensionLabel.add_member(:label_type, Shapes::ShapeRef.new(shape: DimensionLabelType, required: true, location_name: "labelType"))
     DimensionLabel.add_member(:label_value, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "labelValue"))
     DimensionLabel.add_member(:display_name, Shapes::ShapeRef.new(shape: BoundedString, location_name: "displayName"))
     DimensionLabel.struct_class = Types::DimensionLabel
 
     DimensionLabelList.member = Shapes::ShapeRef.new(shape: DimensionLabel)
+
+    DiscountAppliesTo.add_member(:products, Shapes::ShapeRef.new(shape: ProductList, required: true, location_name: "products"))
+    DiscountAppliesTo.struct_class = Types::DiscountAppliesTo
+
+    DiscountPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
+    DiscountPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
+    DiscountPricingTerm.add_member(:discounts, Shapes::ShapeRef.new(shape: DiscountRuleList, required: true, location_name: "discounts"))
+    DiscountPricingTerm.struct_class = Types::DiscountPricingTerm
+
+    DiscountProduct.add_member(:id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "id"))
+    DiscountProduct.add_member(:product_name, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "productName"))
+    DiscountProduct.struct_class = Types::DiscountProduct
+
+    DiscountRule.add_member(:applies_to, Shapes::ShapeRef.new(shape: DiscountAppliesTo, required: true, location_name: "appliesTo"))
+    DiscountRule.add_member(:dimension_discounts, Shapes::ShapeRef.new(shape: DimensionDiscountList, required: true, location_name: "dimensionDiscounts"))
+    DiscountRule.add_member(:price_protection, Shapes::ShapeRef.new(shape: PriceProtection, required: true, location_name: "priceProtection"))
+    DiscountRule.struct_class = Types::DiscountRule
+
+    DiscountRuleList.member = Shapes::ShapeRef.new(shape: DiscountRule)
 
     DocumentItem.add_member(:type, Shapes::ShapeRef.new(shape: LegalDocumentType, required: true, location_name: "type"))
     DocumentItem.add_member(:url, Shapes::ShapeRef.new(shape: URL, required: true, location_name: "url"))
@@ -648,6 +860,22 @@ module Aws::MarketplaceDiscovery
     GetOfferOutput.add_member(:seller_compliance_documents, Shapes::ShapeRef.new(shape: SellerComplianceDocumentMap, location_name: "sellerComplianceDocuments"))
     GetOfferOutput.struct_class = Types::GetOfferOutput
 
+    GetOfferResult.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetOfferResult.add_member(:offer_id, Shapes::ShapeRef.new(shape: OfferId, required: true, location_name: "offerId"))
+    GetOfferResult.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "catalog"))
+    GetOfferResult.add_member(:offer_name, Shapes::ShapeRef.new(shape: NullableString, location_name: "offerName"))
+    GetOfferResult.add_member(:expiration_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "expirationTime"))
+    GetOfferResult.add_member(:available_from_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "availableFromTime"))
+    GetOfferResult.add_member(:seller_of_record, Shapes::ShapeRef.new(shape: SellerInformation, required: true, location_name: "sellerOfRecord"))
+    GetOfferResult.add_member(:associated_entities, Shapes::ShapeRef.new(shape: OfferAssociatedEntityList, required: true, location_name: "associatedEntities"))
+    GetOfferResult.add_member(:agreement_proposal_id, Shapes::ShapeRef.new(shape: AgreementResourceId, required: true, location_name: "agreementProposalId"))
+    GetOfferResult.add_member(:replacement_agreement_id, Shapes::ShapeRef.new(shape: AgreementResourceId, location_name: "replacementAgreementId"))
+    GetOfferResult.add_member(:amendment_agreement_id, Shapes::ShapeRef.new(shape: AgreementResourceId, location_name: "amendmentAgreementId"))
+    GetOfferResult.add_member(:pricing_model, Shapes::ShapeRef.new(shape: PricingModel, required: true, location_name: "pricingModel"))
+    GetOfferResult.add_member(:badges, Shapes::ShapeRef.new(shape: PurchaseOptionBadgeList, required: true, location_name: "badges"))
+    GetOfferResult.add_member(:seller_compliance_documents, Shapes::ShapeRef.new(shape: SellerComplianceDocumentMap, location_name: "sellerComplianceDocuments"))
+    GetOfferResult.struct_class = Types::GetOfferResult
+
     GetOfferSetInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
     GetOfferSetInput.add_member(:offer_set_id, Shapes::ShapeRef.new(shape: OfferSetId, required: true, location_name: "offerSetId"))
     GetOfferSetInput.struct_class = Types::GetOfferSetInput
@@ -675,6 +903,32 @@ module Aws::MarketplaceDiscovery
     GetOfferTermsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     GetOfferTermsOutput.struct_class = Types::GetOfferTermsOutput
 
+    GetPrincipalOfferInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetPrincipalOfferInput.add_member(:principal_offer_id, Shapes::ShapeRef.new(shape: PrincipalOfferId, required: true, location_name: "principalOfferId"))
+    GetPrincipalOfferInput.struct_class = Types::GetPrincipalOfferInput
+
+    GetPrincipalOfferOutput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetPrincipalOfferOutput.add_member(:principal_offer_id, Shapes::ShapeRef.new(shape: PrincipalOfferId, required: true, location_name: "principalOfferId"))
+    GetPrincipalOfferOutput.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "catalog"))
+    GetPrincipalOfferOutput.add_member(:principal_offer_name, Shapes::ShapeRef.new(shape: NullableString, location_name: "principalOfferName"))
+    GetPrincipalOfferOutput.add_member(:available_from_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "availableFromTime"))
+    GetPrincipalOfferOutput.add_member(:expiration_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "expirationTime"))
+    GetPrincipalOfferOutput.add_member(:seller_of_record, Shapes::ShapeRef.new(shape: SellerInformation, required: true, location_name: "sellerOfRecord"))
+    GetPrincipalOfferOutput.add_member(:agreement_proposal_id, Shapes::ShapeRef.new(shape: AgreementResourceId, required: true, location_name: "agreementProposalId"))
+    GetPrincipalOfferOutput.add_member(:badges, Shapes::ShapeRef.new(shape: PurchaseOptionBadgeList, required: true, location_name: "badges"))
+    GetPrincipalOfferOutput.struct_class = Types::GetPrincipalOfferOutput
+
+    GetPrincipalOfferTermsInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetPrincipalOfferTermsInput.add_member(:principal_offer_id, Shapes::ShapeRef.new(shape: PrincipalOfferId, required: true, location_name: "principalOfferId"))
+    GetPrincipalOfferTermsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: GetPrincipalOfferTermsInputMaxResultsInteger, location_name: "maxResults"))
+    GetPrincipalOfferTermsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    GetPrincipalOfferTermsInput.struct_class = Types::GetPrincipalOfferTermsInput
+
+    GetPrincipalOfferTermsOutput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetPrincipalOfferTermsOutput.add_member(:terms, Shapes::ShapeRef.new(shape: PrincipalOfferTermsList, required: true, location_name: "terms"))
+    GetPrincipalOfferTermsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    GetPrincipalOfferTermsOutput.struct_class = Types::GetPrincipalOfferTermsOutput
+
     GetProductInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
     GetProductInput.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "productId"))
     GetProductInput.struct_class = Types::GetProductInput
@@ -697,6 +951,25 @@ module Aws::MarketplaceDiscovery
     GetProductOutput.add_member(:listing_id, Shapes::ShapeRef.new(shape: ListingId, required: true, location_name: "listingId"))
     GetProductOutput.add_member(:purchase_indicators, Shapes::ShapeRef.new(shape: PurchaseIndicatorList, required: true, location_name: "purchaseIndicators"))
     GetProductOutput.struct_class = Types::GetProductOutput
+
+    GetProductResult.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
+    GetProductResult.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "productId"))
+    GetProductResult.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "catalog"))
+    GetProductResult.add_member(:product_name, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "productName"))
+    GetProductResult.add_member(:manufacturer, Shapes::ShapeRef.new(shape: SellerInformation, required: true, location_name: "manufacturer"))
+    GetProductResult.add_member(:deployed_on_aws, Shapes::ShapeRef.new(shape: DeployedOnAwsStatus, required: true, location_name: "deployedOnAws"))
+    GetProductResult.add_member(:short_description, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "shortDescription"))
+    GetProductResult.add_member(:long_description, Shapes::ShapeRef.new(shape: GetProductResultLongDescriptionString, required: true, location_name: "longDescription"))
+    GetProductResult.add_member(:logo_thumbnail_url, Shapes::ShapeRef.new(shape: URL, required: true, location_name: "logoThumbnailUrl"))
+    GetProductResult.add_member(:fulfillment_option_summaries, Shapes::ShapeRef.new(shape: FulfillmentOptionSummaryList, required: true, location_name: "fulfillmentOptionSummaries"))
+    GetProductResult.add_member(:categories, Shapes::ShapeRef.new(shape: CategoryList, required: true, location_name: "categories"))
+    GetProductResult.add_member(:highlights, Shapes::ShapeRef.new(shape: HighlightList, required: true, location_name: "highlights"))
+    GetProductResult.add_member(:promotional_media, Shapes::ShapeRef.new(shape: PromotionalMediaList, required: true, location_name: "promotionalMedia"))
+    GetProductResult.add_member(:resources, Shapes::ShapeRef.new(shape: ResourceList, required: true, location_name: "resources"))
+    GetProductResult.add_member(:seller_engagements, Shapes::ShapeRef.new(shape: SellerEngagementList, required: true, location_name: "sellerEngagements"))
+    GetProductResult.add_member(:listing_id, Shapes::ShapeRef.new(shape: ListingId, required: true, location_name: "listingId"))
+    GetProductResult.add_member(:purchase_indicators, Shapes::ShapeRef.new(shape: PurchaseIndicatorList, required: true, location_name: "purchaseIndicators"))
+    GetProductResult.struct_class = Types::GetProductResult
 
     GrantItem.add_member(:dimension_key, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "dimensionKey"))
     GrantItem.add_member(:display_name, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "displayName"))
@@ -829,6 +1102,7 @@ module Aws::MarketplaceDiscovery
     ListingSummary.add_member(:case_studies_summary, Shapes::ShapeRef.new(shape: CaseStudiesSummary, location_name: "caseStudiesSummary"))
     ListingSummary.add_member(:use_case_summary, Shapes::ShapeRef.new(shape: UseCaseSummary, location_name: "useCaseSummary"))
     ListingSummary.add_member(:seller_engagements, Shapes::ShapeRef.new(shape: SellerEngagementList, location_name: "sellerEngagements"))
+    ListingSummary.add_member(:payment_protocols, Shapes::ShapeRef.new(shape: PaymentProtocolList, location_name: "paymentProtocols"))
     ListingSummary.struct_class = Types::ListingSummary
 
     ListingSummaryAssociatedEntity.add_member(:product, Shapes::ShapeRef.new(shape: ProductInformation, location_name: "product"))
@@ -877,6 +1151,7 @@ module Aws::MarketplaceDiscovery
     OfferTerm.add_member(:validity_term, Shapes::ShapeRef.new(shape: ValidityTerm, location_name: "validityTerm"))
     OfferTerm.add_member(:variable_payment_term, Shapes::ShapeRef.new(shape: VariablePaymentTerm, location_name: "variablePaymentTerm"))
     OfferTerm.add_member(:net_payment_term, Shapes::ShapeRef.new(shape: NetPaymentTerm, location_name: "netPaymentTerm"))
+    OfferTerm.add_member(:commitment_term, Shapes::ShapeRef.new(shape: CommitmentTerm, location_name: "commitmentTerm"))
     OfferTerm.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     OfferTerm.add_member_subclass(:byol_pricing_term, Types::OfferTerm::ByolPricingTerm)
     OfferTerm.add_member_subclass(:configurable_upfront_pricing_term, Types::OfferTerm::ConfigurableUpfrontPricingTerm)
@@ -891,10 +1166,17 @@ module Aws::MarketplaceDiscovery
     OfferTerm.add_member_subclass(:validity_term, Types::OfferTerm::ValidityTerm)
     OfferTerm.add_member_subclass(:variable_payment_term, Types::OfferTerm::VariablePaymentTerm)
     OfferTerm.add_member_subclass(:net_payment_term, Types::OfferTerm::NetPaymentTerm)
+    OfferTerm.add_member_subclass(:commitment_term, Types::OfferTerm::CommitmentTerm)
     OfferTerm.add_member_subclass(:unknown, Types::OfferTerm::Unknown)
     OfferTerm.struct_class = Types::OfferTerm
 
     OfferTermsList.member = Shapes::ShapeRef.new(shape: OfferTerm)
+
+    PaymentProtocol.add_member(:payment_protocol_type, Shapes::ShapeRef.new(shape: PaymentProtocolType, required: true, location_name: "paymentProtocolType"))
+    PaymentProtocol.add_member(:display_name, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "displayName"))
+    PaymentProtocol.struct_class = Types::PaymentProtocol
+
+    PaymentProtocolList.member = Shapes::ShapeRef.new(shape: PaymentProtocol)
 
     PaymentScheduleEntry.add_member(:charge_date_offset, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "chargeDateOffset"))
     PaymentScheduleEntry.add_member(:charge_percentage, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "chargePercentage"))
@@ -937,10 +1219,24 @@ module Aws::MarketplaceDiscovery
 
     PricingUnitList.member = Shapes::ShapeRef.new(shape: PricingUnit)
 
+    PrincipalOfferTerm.add_member(:discount_pricing_term, Shapes::ShapeRef.new(shape: DiscountPricingTerm, location_name: "discountPricingTerm"))
+    PrincipalOfferTerm.add_member(:validity_term, Shapes::ShapeRef.new(shape: ValidityTerm, location_name: "validityTerm"))
+    PrincipalOfferTerm.add_member(:legal_term, Shapes::ShapeRef.new(shape: LegalTerm, location_name: "legalTerm"))
+    PrincipalOfferTerm.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PrincipalOfferTerm.add_member_subclass(:discount_pricing_term, Types::PrincipalOfferTerm::DiscountPricingTerm)
+    PrincipalOfferTerm.add_member_subclass(:validity_term, Types::PrincipalOfferTerm::ValidityTerm)
+    PrincipalOfferTerm.add_member_subclass(:legal_term, Types::PrincipalOfferTerm::LegalTerm)
+    PrincipalOfferTerm.add_member_subclass(:unknown, Types::PrincipalOfferTerm::Unknown)
+    PrincipalOfferTerm.struct_class = Types::PrincipalOfferTerm
+
+    PrincipalOfferTermsList.member = Shapes::ShapeRef.new(shape: PrincipalOfferTerm)
+
     ProductInformation.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "productId"))
     ProductInformation.add_member(:product_name, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "productName"))
     ProductInformation.add_member(:manufacturer, Shapes::ShapeRef.new(shape: SellerInformation, required: true, location_name: "manufacturer"))
     ProductInformation.struct_class = Types::ProductInformation
+
+    ProductList.member = Shapes::ShapeRef.new(shape: DiscountProduct)
 
     ProfessionalServicesFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
     ProfessionalServicesFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
@@ -1370,6 +1666,30 @@ module Aws::MarketplaceDiscovery
         "uid" => "marketplace-discovery-2026-02-05",
       }
 
+      api.add_operation(:batch_get_offer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetOffer"
+        o.http_method = "POST"
+        o.http_request_uri = "/2026-02-05/batchGetOffer"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetOfferInput)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetOfferOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:batch_get_product, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetProduct"
+        o.http_method = "POST"
+        o.http_request_uri = "/2026-02-05/batchGetProduct"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetProductInput)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetProductOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_listing, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetListing"
         o.http_method = "POST"
@@ -1415,6 +1735,38 @@ module Aws::MarketplaceDiscovery
         o.http_request_uri = "/2026-02-05/getOfferTerms"
         o.input = Shapes::ShapeRef.new(shape: GetOfferTermsInput)
         o.output = Shapes::ShapeRef.new(shape: GetOfferTermsOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:get_principal_offer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPrincipalOffer"
+        o.http_method = "POST"
+        o.http_request_uri = "/2026-02-05/getPrincipalOffer"
+        o.input = Shapes::ShapeRef.new(shape: GetPrincipalOfferInput)
+        o.output = Shapes::ShapeRef.new(shape: GetPrincipalOfferOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_principal_offer_terms, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPrincipalOfferTerms"
+        o.http_method = "POST"
+        o.http_request_uri = "/2026-02-05/getPrincipalOfferTerms"
+        o.input = Shapes::ShapeRef.new(shape: GetPrincipalOfferTermsInput)
+        o.output = Shapes::ShapeRef.new(shape: GetPrincipalOfferTermsOutput)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)

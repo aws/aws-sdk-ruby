@@ -258,6 +258,7 @@ module Aws::Connect
     CaseEntries = Shapes::ListShape.new(name: 'CaseEntries')
     CaseEntry = Shapes::StructureShape.new(name: 'CaseEntry')
     CaseId = Shapes::StringShape.new(name: 'CaseId')
+    CaseReferenceId = Shapes::StringShape.new(name: 'CaseReferenceId')
     CaseReferenceNumber = Shapes::StringShape.new(name: 'CaseReferenceNumber')
     CaseSlaConfiguration = Shapes::StructureShape.new(name: 'CaseSlaConfiguration')
     CategoriesAttributeAndCondition = Shapes::StructureShape.new(name: 'CategoriesAttributeAndCondition')
@@ -268,6 +269,9 @@ module Aws::Connect
     ChannelToCountMap = Shapes::MapShape.new(name: 'ChannelToCountMap')
     ChannelWorkloadBehaviorType = Shapes::StringShape.new(name: 'ChannelWorkloadBehaviorType')
     Channels = Shapes::ListShape.new(name: 'Channels')
+    ChannelsConfig = Shapes::StructureShape.new(name: 'ChannelsConfig')
+    ChannelsDistribution = Shapes::StructureShape.new(name: 'ChannelsDistribution')
+    ChannelsDistributionList = Shapes::ListShape.new(name: 'ChannelsDistributionList')
     ChatContactMetrics = Shapes::StructureShape.new(name: 'ChatContactMetrics')
     ChatContent = Shapes::StringShape.new(name: 'ChatContent')
     ChatContentType = Shapes::StringShape.new(name: 'ChatContentType')
@@ -3192,6 +3196,7 @@ module Aws::Connect
 
     CaseEntry.add_member(:case_id, Shapes::ShapeRef.new(shape: CaseId, location_name: "CaseId"))
     CaseEntry.add_member(:case_reference_number, Shapes::ShapeRef.new(shape: CaseReferenceNumber, location_name: "CaseReferenceNumber"))
+    CaseEntry.add_member(:case_reference_id, Shapes::ShapeRef.new(shape: CaseReferenceId, location_name: "CaseReferenceId"))
     CaseEntry.struct_class = Types::CaseEntry
 
     CaseSlaConfiguration.add_member(:name, Shapes::ShapeRef.new(shape: SlaName, required: true, location_name: "Name"))
@@ -3217,6 +3222,15 @@ module Aws::Connect
     ChannelToCountMap.value = Shapes::ShapeRef.new(shape: IntegerCount)
 
     Channels.member = Shapes::ShapeRef.new(shape: Channel)
+
+    ChannelsConfig.add_member(:distributions, Shapes::ShapeRef.new(shape: ChannelsDistributionList, required: true, location_name: "Distributions"))
+    ChannelsConfig.struct_class = Types::ChannelsConfig
+
+    ChannelsDistribution.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, required: true, location_name: "Region"))
+    ChannelsDistribution.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "Enabled"))
+    ChannelsDistribution.struct_class = Types::ChannelsDistribution
+
+    ChannelsDistributionList.member = Shapes::ShapeRef.new(shape: ChannelsDistribution)
 
     ChatContactMetrics.add_member(:multi_party, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "MultiParty"))
     ChatContactMetrics.add_member(:total_messages, Shapes::ShapeRef.new(shape: Count, location_name: "TotalMessages"))
@@ -6180,6 +6194,7 @@ module Aws::Connect
     GetTrafficDistributionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: ACGRTrafficDistributionGroupArn, location_name: "Arn"))
     GetTrafficDistributionResponse.add_member(:sign_in_config, Shapes::ShapeRef.new(shape: SignInConfig, location_name: "SignInConfig"))
     GetTrafficDistributionResponse.add_member(:agent_config, Shapes::ShapeRef.new(shape: AgentConfig, location_name: "AgentConfig"))
+    GetTrafficDistributionResponse.add_member(:channels_config, Shapes::ShapeRef.new(shape: ChannelsConfig, location_name: "ChannelsConfig"))
     GetTrafficDistributionResponse.add_member(:last_failover_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastFailoverTime"))
     GetTrafficDistributionResponse.struct_class = Types::GetTrafficDistributionResponse
 
@@ -10254,6 +10269,7 @@ module Aws::Connect
     UpdateTrafficDistributionRequest.add_member(:telephony_config, Shapes::ShapeRef.new(shape: TelephonyConfig, location_name: "TelephonyConfig"))
     UpdateTrafficDistributionRequest.add_member(:sign_in_config, Shapes::ShapeRef.new(shape: SignInConfig, location_name: "SignInConfig"))
     UpdateTrafficDistributionRequest.add_member(:agent_config, Shapes::ShapeRef.new(shape: AgentConfig, location_name: "AgentConfig"))
+    UpdateTrafficDistributionRequest.add_member(:channels_config, Shapes::ShapeRef.new(shape: ChannelsConfig, location_name: "ChannelsConfig"))
     UpdateTrafficDistributionRequest.struct_class = Types::UpdateTrafficDistributionRequest
 
     UpdateTrafficDistributionResponse.struct_class = Types::UpdateTrafficDistributionResponse

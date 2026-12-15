@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.27.0 (2026-12-15)
+------------------
+
+* Feature - Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+
 1.26.0 (2026-12-14)
 ------------------
 

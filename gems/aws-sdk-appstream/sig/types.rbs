@@ -403,8 +403,8 @@ module Aws::AppStream
       attr_accessor usb_device_filter_strings: ::Array[::String]
       attr_accessor session_script_s3_location: Types::S3Location
       attr_accessor max_sessions_per_instance: ::Integer
-      attr_accessor root_volume_config: Types::VolumeConfig
       attr_accessor disable_imdsv1: bool
+      attr_accessor root_volume_config: Types::VolumeConfig
       SENSITIVE: []
     end
 
@@ -428,9 +428,9 @@ module Aws::AppStream
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor access_endpoints: ::Array[Types::AccessEndpoint]
       attr_accessor root_volume_config: Types::VolumeConfig
+      attr_accessor disable_imdsv1: bool
       attr_accessor softwares_to_install: ::Array[::String]
       attr_accessor softwares_to_uninstall: ::Array[::String]
-      attr_accessor disable_imdsv1: bool
       attr_accessor agent_access_config: Types::ImageBuilderAgentAccessConfig
       SENSITIVE: []
     end
@@ -489,6 +489,7 @@ module Aws::AppStream
       attr_accessor web_authn_redirection: Types::WebAuthnRedirection
       attr_accessor agent_access_config: Types::AgentAccessConfig
       attr_accessor storage_connector_authentication: ("FORCE_REAUTHENTICATION" | "REUSE_CREDENTIALS")
+      attr_accessor network_optimizer_configuration: Types::NetworkOptimizerConfiguration
       SENSITIVE: []
     end
 
@@ -1112,13 +1113,13 @@ module Aws::AppStream
       attr_accessor usb_device_filter_strings: ::Array[::String]
       attr_accessor session_script_s3_location: Types::S3Location
       attr_accessor max_sessions_per_instance: ::Integer
-      attr_accessor root_volume_config: Types::VolumeConfig
       attr_accessor disable_imdsv1: bool
+      attr_accessor root_volume_config: Types::VolumeConfig
       SENSITIVE: []
     end
 
     class FleetError
-      attr_accessor error_code: ("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION" | "NETWORK_INTERFACE_LIMIT_EXCEEDED" | "INTERNAL_SERVICE_ERROR" | "IAM_SERVICE_ROLE_IS_MISSING" | "MACHINE_ROLE_IS_MISSING" | "STS_DISABLED_IN_REGION" | "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION" | "SUBNET_NOT_FOUND" | "IMAGE_NOT_FOUND" | "INVALID_SUBNET_CONFIGURATION" | "SECURITY_GROUPS_NOT_FOUND" | "IGW_NOT_ATTACHED" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION" | "FLEET_STOPPED" | "FLEET_INSTANCE_PROVISIONING_FAILURE" | "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND" | "DOMAIN_JOIN_ERROR_ACCESS_DENIED" | "DOMAIN_JOIN_ERROR_LOGON_FAILURE" | "DOMAIN_JOIN_ERROR_INVALID_PARAMETER" | "DOMAIN_JOIN_ERROR_MORE_DATA" | "DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN" | "DOMAIN_JOIN_ERROR_NOT_SUPPORTED" | "DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME" | "DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED" | "DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED" | "DOMAIN_JOIN_NERR_PASSWORD_EXPIRED" | "DOMAIN_JOIN_INTERNAL_SERVICE_ERROR" | "VALIDATION_ERROR")
+      attr_accessor error_code: ("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION" | "NETWORK_INTERFACE_LIMIT_EXCEEDED" | "INTERNAL_SERVICE_ERROR" | "IAM_SERVICE_ROLE_IS_MISSING" | "MACHINE_ROLE_IS_MISSING" | "STS_DISABLED_IN_REGION" | "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION" | "SUBNET_NOT_FOUND" | "IMAGE_NOT_FOUND" | "INVALID_SUBNET_CONFIGURATION" | "SECURITY_GROUPS_NOT_FOUND" | "IGW_NOT_ATTACHED" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION" | "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ" | "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR" | "FLEET_STOPPED" | "FLEET_INSTANCE_PROVISIONING_FAILURE" | "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND" | "DOMAIN_JOIN_ERROR_ACCESS_DENIED" | "DOMAIN_JOIN_ERROR_LOGON_FAILURE" | "DOMAIN_JOIN_ERROR_INVALID_PARAMETER" | "DOMAIN_JOIN_ERROR_MORE_DATA" | "DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN" | "DOMAIN_JOIN_ERROR_NOT_SUPPORTED" | "DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME" | "DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED" | "DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED" | "DOMAIN_JOIN_NERR_PASSWORD_EXPIRED" | "DOMAIN_JOIN_INTERNAL_SERVICE_ERROR" | "VALIDATION_ERROR")
       attr_accessor error_message: ::String
       SENSITIVE: []
     end
@@ -1150,14 +1151,15 @@ module Aws::AppStream
       attr_accessor public_base_image_released_date: ::Time
       attr_accessor appstream_agent_version: ::String
       attr_accessor image_permissions: Types::ImagePermissions
+      attr_accessor root_volume_config: Types::VolumeConfig
       attr_accessor image_errors: ::Array[Types::ResourceError]
       attr_accessor latest_appstream_agent_version: ("TRUE" | "FALSE")
       attr_accessor supported_instance_families: ::Array[::String]
       attr_accessor dynamic_app_providers_enabled: ("ENABLED" | "DISABLED")
       attr_accessor image_shared_with_others: ("TRUE" | "FALSE")
-      attr_accessor managed_software_included: bool
       attr_accessor image_type: ("CUSTOM" | "NATIVE" | "BYOL")
       attr_accessor image_software_metadata: Types::ImageSoftwareMetadata
+      attr_accessor managed_software_included: bool
       SENSITIVE: []
     end
 
@@ -1181,8 +1183,8 @@ module Aws::AppStream
       attr_accessor appstream_agent_version: ::String
       attr_accessor access_endpoints: ::Array[Types::AccessEndpoint]
       attr_accessor root_volume_config: Types::VolumeConfig
-      attr_accessor latest_appstream_agent_version: ("TRUE" | "FALSE")
       attr_accessor disable_imdsv1: bool
+      attr_accessor latest_appstream_agent_version: ("TRUE" | "FALSE")
       attr_accessor agent_access_config: Types::ImageBuilderAgentAccessConfig
       SENSITIVE: []
     end
@@ -1329,6 +1331,11 @@ module Aws::AppStream
       SENSITIVE: []
     end
 
+    class NetworkOptimizerConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
     class OperationNotPermittedException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1345,7 +1352,7 @@ module Aws::AppStream
     end
 
     class ResourceError
-      attr_accessor error_code: ("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION" | "NETWORK_INTERFACE_LIMIT_EXCEEDED" | "INTERNAL_SERVICE_ERROR" | "IAM_SERVICE_ROLE_IS_MISSING" | "MACHINE_ROLE_IS_MISSING" | "STS_DISABLED_IN_REGION" | "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION" | "SUBNET_NOT_FOUND" | "IMAGE_NOT_FOUND" | "INVALID_SUBNET_CONFIGURATION" | "SECURITY_GROUPS_NOT_FOUND" | "IGW_NOT_ATTACHED" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION" | "FLEET_STOPPED" | "FLEET_INSTANCE_PROVISIONING_FAILURE" | "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND" | "DOMAIN_JOIN_ERROR_ACCESS_DENIED" | "DOMAIN_JOIN_ERROR_LOGON_FAILURE" | "DOMAIN_JOIN_ERROR_INVALID_PARAMETER" | "DOMAIN_JOIN_ERROR_MORE_DATA" | "DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN" | "DOMAIN_JOIN_ERROR_NOT_SUPPORTED" | "DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME" | "DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED" | "DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED" | "DOMAIN_JOIN_NERR_PASSWORD_EXPIRED" | "DOMAIN_JOIN_INTERNAL_SERVICE_ERROR" | "VALIDATION_ERROR")
+      attr_accessor error_code: ("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION" | "IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION" | "NETWORK_INTERFACE_LIMIT_EXCEEDED" | "INTERNAL_SERVICE_ERROR" | "IAM_SERVICE_ROLE_IS_MISSING" | "MACHINE_ROLE_IS_MISSING" | "STS_DISABLED_IN_REGION" | "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION" | "SUBNET_NOT_FOUND" | "IMAGE_NOT_FOUND" | "INVALID_SUBNET_CONFIGURATION" | "SECURITY_GROUPS_NOT_FOUND" | "IGW_NOT_ATTACHED" | "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION" | "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ" | "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR" | "FLEET_STOPPED" | "FLEET_INSTANCE_PROVISIONING_FAILURE" | "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND" | "DOMAIN_JOIN_ERROR_ACCESS_DENIED" | "DOMAIN_JOIN_ERROR_LOGON_FAILURE" | "DOMAIN_JOIN_ERROR_INVALID_PARAMETER" | "DOMAIN_JOIN_ERROR_MORE_DATA" | "DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN" | "DOMAIN_JOIN_ERROR_NOT_SUPPORTED" | "DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME" | "DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED" | "DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED" | "DOMAIN_JOIN_NERR_PASSWORD_EXPIRED" | "DOMAIN_JOIN_INTERNAL_SERVICE_ERROR" | "VALIDATION_ERROR")
       attr_accessor error_message: ::String
       attr_accessor error_timestamp: ::Time
       SENSITIVE: []
@@ -1439,6 +1446,7 @@ module Aws::AppStream
       attr_accessor web_authn_redirection: Types::WebAuthnRedirection
       attr_accessor agent_access_config: Types::AgentAccessConfig
       attr_accessor storage_connector_authentication: ("FORCE_REAUTHENTICATION" | "REUSE_CREDENTIALS")
+      attr_accessor network_optimizer_configuration: Types::NetworkOptimizerConfiguration
       SENSITIVE: []
     end
 
@@ -1651,8 +1659,8 @@ module Aws::AppStream
       attr_accessor usb_device_filter_strings: ::Array[::String]
       attr_accessor session_script_s3_location: Types::S3Location
       attr_accessor max_sessions_per_instance: ::Integer
-      attr_accessor root_volume_config: Types::VolumeConfig
       attr_accessor disable_imdsv1: bool
+      attr_accessor root_volume_config: Types::VolumeConfig
       SENSITIVE: []
     end
 
@@ -1693,7 +1701,7 @@ module Aws::AppStream
       attr_accessor delete_storage_connectors: bool
       attr_accessor redirect_url: ::String
       attr_accessor feedback_url: ::String
-      attr_accessor attributes_to_delete: ::Array[("STORAGE_CONNECTORS" | "STORAGE_CONNECTOR_HOMEFOLDERS" | "STORAGE_CONNECTOR_GOOGLE_DRIVE" | "STORAGE_CONNECTOR_ONE_DRIVE" | "REDIRECT_URL" | "FEEDBACK_URL" | "THEME_NAME" | "USER_SETTINGS" | "EMBED_HOST_DOMAINS" | "IAM_ROLE_ARN" | "ACCESS_ENDPOINTS" | "STREAMING_EXPERIENCE_SETTINGS" | "CONTENT_REDIRECTION" | "WEB_AUTHN_REDIRECTION" | "AGENT_ACCESS_CONFIG" | "STORAGE_CONNECTOR_AUTHENTICATION" | "AGENT_ACCESS_CONFIG_KMS_KEY_ARN")]
+      attr_accessor attributes_to_delete: ::Array[("STORAGE_CONNECTORS" | "STORAGE_CONNECTOR_HOMEFOLDERS" | "STORAGE_CONNECTOR_GOOGLE_DRIVE" | "STORAGE_CONNECTOR_ONE_DRIVE" | "REDIRECT_URL" | "FEEDBACK_URL" | "THEME_NAME" | "USER_SETTINGS" | "EMBED_HOST_DOMAINS" | "IAM_ROLE_ARN" | "ACCESS_ENDPOINTS" | "STREAMING_EXPERIENCE_SETTINGS" | "CONTENT_REDIRECTION" | "WEB_AUTHN_REDIRECTION" | "AGENT_ACCESS_CONFIG" | "AGENT_ACCESS_CONFIG_KMS_KEY_ARN" | "STORAGE_CONNECTOR_AUTHENTICATION" | "NETWORK_OPTIMIZER_CONFIGURATION")]
       attr_accessor user_settings: ::Array[Types::UserSetting]
       attr_accessor application_settings: Types::ApplicationSettings
       attr_accessor access_endpoints: ::Array[Types::AccessEndpoint]
@@ -1703,6 +1711,7 @@ module Aws::AppStream
       attr_accessor web_authn_redirection: Types::WebAuthnRedirection
       attr_accessor agent_access_config: Types::AgentAccessConfigForUpdate
       attr_accessor storage_connector_authentication: ("FORCE_REAUTHENTICATION" | "REUSE_CREDENTIALS")
+      attr_accessor network_optimizer_configuration: Types::NetworkOptimizerConfiguration
       SENSITIVE: []
     end
 

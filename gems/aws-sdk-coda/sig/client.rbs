@@ -1,0 +1,641 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module CODA
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?simple_json: bool,
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _AcceptDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AcceptDelegationOutput]
+        def delegation: () -> Types::DelegationTransition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#accept_delegation-instance_method
+      def accept_delegation: (
+                               ?client_token: ::String,
+                               delegation_arn: ::String,
+                               acknowledgments: Array[("POLICY_AND_SCOPE_REVIEWED")],
+                               ?capability_parameters: Array[
+                                 Params::delegation_capability_parameter
+                               ]
+                             ) -> _AcceptDelegationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptDelegationResponseSuccess
+
+      interface _AcceptDelegationRenewalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AcceptDelegationRenewalOutput]
+        def delegation: () -> Types::DelegationTransition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#accept_delegation_renewal-instance_method
+      def accept_delegation_renewal: (
+                                       ?client_token: ::String,
+                                       delegation_arn: ::String
+                                     ) -> _AcceptDelegationRenewalResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptDelegationRenewalResponseSuccess
+
+      interface _AssociateCapabilityGrantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateCapabilityGrantOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#associate_capability_grant-instance_method
+      def associate_capability_grant: (
+                                        ?client_token: ::String,
+                                        access_group_arn: ::String,
+                                        capability_grant_arn: ::String
+                                      ) -> _AssociateCapabilityGrantResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateCapabilityGrantResponseSuccess
+
+      interface _CancelDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelDelegationOutput]
+        def delegation: () -> Types::DelegationDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#cancel_delegation-instance_method
+      def cancel_delegation: (
+                               ?client_token: ::String,
+                               delegation_arn: ::String
+                             ) -> _CancelDelegationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelDelegationResponseSuccess
+
+      interface _CreateAccessGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAccessGroupOutput]
+        def access_group: () -> Types::AccessGroupDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#create_access_group-instance_method
+      def create_access_group: (
+                                 ?client_token: ::String,
+                                 name: ::String,
+                                 ?description: ::String,
+                                 ?tags: Hash[::String, ::String]
+                               ) -> _CreateAccessGroupResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAccessGroupResponseSuccess
+
+      interface _CreateCapabilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCapabilityOutput]
+        def capability: () -> Types::CapabilityDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#create_capability-instance_method
+      def create_capability: (
+                               ?client_token: ::String,
+                               name: ::String,
+                               type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY"),
+                               ?description: ::String,
+                               ?default_role_name: ::String,
+                               ?managed_policy_arns: Array[::String],
+                               ?policy_document: ::String,
+                               ?parameter_definitions: Array[
+                                 {
+                                   name: ::String,
+                                   type: ("STRING" | "NUMBER" | "BOOLEAN"),
+                                   description: ::String,
+                                   is_required: bool,
+                                   source: ("SERVICE_PROVIDER")
+                                 }
+                               ],
+                               ?tags: Hash[::String, ::String]
+                             ) -> _CreateCapabilityResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCapabilityResponseSuccess
+
+      interface _CreateDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDelegationOutput]
+        def delegation: () -> Types::DelegationDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#create_delegation-instance_method
+      def create_delegation: (
+                               ?client_token: ::String,
+                               package_arn: ::String,
+                               default_access_group_arn: ::String,
+                               target: {
+                                 account: ::String?,
+                                 organization: {
+                                   management_account_id: ::String
+                                 }?,
+                                 organizational_units: {
+                                   management_account_id: ::String,
+                                   organizational_unit_ids: Array[::String]
+                                 }?
+                               },
+                               ?target_name: ::String,
+                               expires_at: ::Time,
+                               ?message: ::String,
+                               ?description: ::String,
+                               ?capability_parameters: Array[
+                                 Params::delegation_capability_parameter
+                               ],
+                               ?role_tags: Hash[::String, ::String],
+                               ?tags: Hash[::String, ::String]
+                             ) -> _CreateDelegationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDelegationResponseSuccess
+
+      interface _CreateDelegationRenewalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDelegationRenewalOutput]
+        def delegation: () -> Types::DelegationDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#create_delegation_renewal-instance_method
+      def create_delegation_renewal: (
+                                       ?client_token: ::String,
+                                       delegation_arn: ::String,
+                                       proposed_expires_at: ::Time,
+                                       ?message: ::String
+                                     ) -> _CreateDelegationRenewalResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDelegationRenewalResponseSuccess
+
+      interface _CreatePackageResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePackageOutput]
+        def package: () -> Types::PackageDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#create_package-instance_method
+      def create_package: (
+                            ?client_token: ::String,
+                            name: ::String,
+                            capability_arns: Array[::String],
+                            ?description: ::String,
+                            ?tags: Hash[::String, ::String]
+                          ) -> _CreatePackageResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePackageResponseSuccess
+
+      interface _DeleteAccessGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAccessGroupOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#delete_access_group-instance_method
+      def delete_access_group: (
+                                 ?client_token: ::String,
+                                 access_group_arn: ::String
+                               ) -> _DeleteAccessGroupResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAccessGroupResponseSuccess
+
+      interface _DeleteCapabilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteCapabilityOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#delete_capability-instance_method
+      def delete_capability: (
+                               ?client_token: ::String,
+                               capability_arn: ::String
+                             ) -> _DeleteCapabilityResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCapabilityResponseSuccess
+
+      interface _DeletePackageResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeletePackageOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#delete_package-instance_method
+      def delete_package: (
+                            ?client_token: ::String,
+                            package_arn: ::String
+                          ) -> _DeletePackageResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePackageResponseSuccess
+
+      interface _DisassociateCapabilityGrantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateCapabilityGrantOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#disassociate_capability_grant-instance_method
+      def disassociate_capability_grant: (
+                                           ?client_token: ::String,
+                                           access_group_arn: ::String,
+                                           capability_grant_arn: ::String
+                                         ) -> _DisassociateCapabilityGrantResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateCapabilityGrantResponseSuccess
+
+      interface _GetAccessGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAccessGroupOutput]
+        def access_group: () -> Types::AccessGroupDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_access_group-instance_method
+      def get_access_group: (
+                              access_group_arn: ::String
+                            ) -> _GetAccessGroupResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAccessGroupResponseSuccess
+
+      interface _GetAccessGroupPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAccessGroupPolicyOutput]
+        def policy_document: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_access_group_policy-instance_method
+      def get_access_group_policy: (
+                                     access_group_arn: ::String
+                                   ) -> _GetAccessGroupPolicyResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAccessGroupPolicyResponseSuccess
+
+      interface _GetCapabilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCapabilityOutput]
+        def capability: () -> Types::CapabilityDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_capability-instance_method
+      def get_capability: (
+                            capability_arn: ::String
+                          ) -> _GetCapabilityResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCapabilityResponseSuccess
+
+      interface _GetCapabilityGrantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCapabilityGrantOutput]
+        def capability_grant: () -> Types::CapabilityGrantDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_capability_grant-instance_method
+      def get_capability_grant: (
+                                  capability_grant_arn: ::String
+                                ) -> _GetCapabilityGrantResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCapabilityGrantResponseSuccess
+
+      interface _GetDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDelegationOutput]
+        def delegation: () -> Types::DelegationDetail
+        def capabilities: () -> ::Array[Types::DelegationCapability]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_delegation-instance_method
+      def get_delegation: (
+                            delegation_arn: ::String
+                          ) -> _GetDelegationResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDelegationResponseSuccess
+
+      interface _GetLinkedAccountResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLinkedAccountOutput]
+        def linked_account: () -> Types::LinkedAccountDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_linked_account-instance_method
+      def get_linked_account: (
+                                linked_account_arn: ::String
+                              ) -> _GetLinkedAccountResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLinkedAccountResponseSuccess
+
+      interface _GetPackageResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPackageOutput]
+        def package: () -> Types::PackageDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_package-instance_method
+      def get_package: (
+                         package_arn: ::String
+                       ) -> _GetPackageResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPackageResponseSuccess
+
+      interface _GetSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSettingsOutput]
+        def settings: () -> Types::SettingsDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#get_settings-instance_method
+      def get_settings: (
+                        ) -> _GetSettingsResponseSuccess
+                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSettingsResponseSuccess
+
+      interface _ListAccessGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAccessGroupsOutput]
+        def next_token: () -> ::String
+        def access_groups: () -> ::Array[Types::AccessGroupSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_access_groups-instance_method
+      def list_access_groups: (
+                                ?max_results: ::Integer,
+                                ?next_token: ::String,
+                                ?name: Array[
+                                  {
+                                    comparison: ("EQUALS" | "CONTAINS"),
+                                    value: ::String?
+                                  }
+                                ],
+                                ?capability_grant_arn: Array[
+                                  {
+                                    comparison: ("EQUALS" | "CONTAINS"),
+                                    value: ::String?
+                                  }
+                                ],
+                                ?linked_account_arn: Array[
+                                  {
+                                    comparison: ("EQUALS" | "CONTAINS"),
+                                    value: ::String?
+                                  }
+                                ]
+                              ) -> _ListAccessGroupsResponseSuccess
+                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAccessGroupsResponseSuccess
+
+      interface _ListCapabilitiesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCapabilitiesOutput]
+        def next_token: () -> ::String
+        def capabilities: () -> ::Array[Types::CapabilitySummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_capabilities-instance_method
+      def list_capabilities: (
+                               ?max_results: ::Integer,
+                               ?next_token: ::String,
+                               owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED"),
+                               ?name: Array[
+                                 {
+                                   comparison: ("EQUALS" | "CONTAINS"),
+                                   value: ::String?
+                                 }
+                               ],
+                               ?type: Array[
+                                 {
+                                   comparison: ("EQUALS" | "CONTAINS"),
+                                   value: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")?
+                                 }
+                               ]
+                             ) -> _ListCapabilitiesResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCapabilitiesResponseSuccess
+
+      interface _ListCapabilityGrantsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCapabilityGrantsOutput]
+        def next_token: () -> ::String
+        def capability_grants: () -> ::Array[Types::CapabilityGrantSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_capability_grants-instance_method
+      def list_capability_grants: (
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String,
+                                    ?access_group_arn: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ::String?
+                                      }
+                                    ],
+                                    ?capability_arn: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ::String?
+                                      }
+                                    ],
+                                    ?delegation_arn: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ::String?
+                                      }
+                                    ],
+                                    ?linked_account_arn: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ::String?
+                                      }
+                                    ],
+                                    ?status: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")?
+                                      }
+                                    ],
+                                    ?type: Array[
+                                      {
+                                        comparison: ("EQUALS" | "CONTAINS"),
+                                        value: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")?
+                                      }
+                                    ]
+                                  ) -> _ListCapabilityGrantsResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCapabilityGrantsResponseSuccess
+
+      interface _ListDelegationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDelegationsOutput]
+        def next_token: () -> ::String
+        def delegations: () -> ::Array[Types::DelegationSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_delegations-instance_method
+      def list_delegations: (
+                              ?max_results: ::Integer,
+                              ?next_token: ::String,
+                              ?direction: ("INCOMING" | "OUTGOING"),
+                              ?status: Array[
+                                {
+                                  comparison: ("EQUALS" | "CONTAINS"),
+                                  value: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")?
+                                }
+                              ],
+                              ?renewal_status: Array[
+                                {
+                                  comparison: ("EQUALS" | "CONTAINS"),
+                                  value: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")?
+                                }
+                              ],
+                              ?target_account_id: Array[
+                                {
+                                  comparison: ("EQUALS" | "CONTAINS"),
+                                  value: ::String?
+                                }
+                              ]
+                            ) -> _ListDelegationsResponseSuccess
+                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDelegationsResponseSuccess
+
+      interface _ListLinkedAccountsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListLinkedAccountsOutput]
+        def next_token: () -> ::String
+        def linked_accounts: () -> ::Array[Types::LinkedAccountSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_linked_accounts-instance_method
+      def list_linked_accounts: (
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String,
+                                  ?display_name: Array[
+                                    {
+                                      comparison: ("EQUALS" | "CONTAINS"),
+                                      value: ::String?
+                                    }
+                                  ]
+                                ) -> _ListLinkedAccountsResponseSuccess
+                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListLinkedAccountsResponseSuccess
+
+      interface _ListPackagesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPackagesOutput]
+        def next_token: () -> ::String
+        def packages: () -> ::Array[Types::PackageSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_packages-instance_method
+      def list_packages: (
+                           ?max_results: ::Integer,
+                           ?next_token: ::String,
+                           ?name: Array[
+                             {
+                               comparison: ("EQUALS" | "CONTAINS"),
+                               value: ::String?
+                             }
+                           ]
+                         ) -> _ListPackagesResponseSuccess
+                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPackagesResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _PutAccessGroupPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutAccessGroupPolicyOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#put_access_group_policy-instance_method
+      def put_access_group_policy: (
+                                     ?client_token: ::String,
+                                     access_group_arn: ::String,
+                                     policy_document: ::String
+                                   ) -> _PutAccessGroupPolicyResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAccessGroupPolicyResponseSuccess
+
+      interface _RejectDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RejectDelegationOutput]
+        def delegation: () -> Types::DelegationTransition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#reject_delegation-instance_method
+      def reject_delegation: (
+                               ?client_token: ::String,
+                               delegation_arn: ::String,
+                               ?status_reason: ::String
+                             ) -> _RejectDelegationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RejectDelegationResponseSuccess
+
+      interface _RejectDelegationRenewalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RejectDelegationRenewalOutput]
+        def delegation: () -> Types::DelegationTransition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#reject_delegation_renewal-instance_method
+      def reject_delegation_renewal: (
+                                       ?client_token: ::String,
+                                       delegation_arn: ::String,
+                                       ?status_reason: ::String
+                                     ) -> _RejectDelegationRenewalResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RejectDelegationRenewalResponseSuccess
+
+      interface _RevokeDelegationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RevokeDelegationOutput]
+        def delegation: () -> Types::DelegationTransition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#revoke_delegation-instance_method
+      def revoke_delegation: (
+                               ?client_token: ::String,
+                               delegation_arn: ::String,
+                               ?status_reason: ::String
+                             ) -> _RevokeDelegationResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeDelegationResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          ?client_token: ::String,
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            ?client_token: ::String,
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateAccessGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAccessGroupOutput]
+        def access_group: () -> Types::AccessGroupDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#update_access_group-instance_method
+      def update_access_group: (
+                                 ?client_token: ::String,
+                                 access_group_arn: ::String,
+                                 ?name: ::String,
+                                 ?description: ::String
+                               ) -> _UpdateAccessGroupResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAccessGroupResponseSuccess
+
+      interface _UpdateLinkedAccountResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateLinkedAccountOutput]
+        def linked_account: () -> Types::LinkedAccountDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#update_linked_account-instance_method
+      def update_linked_account: (
+                                   ?client_token: ::String,
+                                   linked_account_arn: ::String,
+                                   ?display_name: ::String
+                                 ) -> _UpdateLinkedAccountResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLinkedAccountResponseSuccess
+
+      interface _UpdateSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSettingsOutput]
+        def settings: () -> Types::SettingsDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CODA/Client.html#update_settings-instance_method
+      def update_settings: (
+                             ?client_token: ::String,
+                             session_context_mapping: {
+                               operator_entity: ::String,
+                               operator_department: ::String?,
+                               operator_team: ::String?,
+                               operator: ::String
+                             }
+                           ) -> _UpdateSettingsResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSettingsResponseSuccess
+    end
+  end
+end
+

@@ -318,6 +318,8 @@ module Aws
             'BillingConductor' => 'billingconductor',
             'Braket' => 'braket',
             'Budgets' => 'budgets',
+            'CODA' => 'coda',
+            'CODAAccess' => 'coda-access',
             'Chatbot' => 'chatbot',
             'Chime' => 'chime',
             'ChimeSDKIdentity' => 'identity-chime',

@@ -180,7 +180,7 @@ module Aws::SsmSap
     Application.add_member(:id, Shapes::ShapeRef.new(shape: ApplicationId, location_name: "Id"))
     Application.add_member(:type, Shapes::ShapeRef.new(shape: ApplicationType, location_name: "Type"))
     Application.add_member(:arn, Shapes::ShapeRef.new(shape: SsmSapArn, location_name: "Arn"))
-    Application.add_member(:app_registry_arn, Shapes::ShapeRef.new(shape: AppRegistryArn, location_name: "AppRegistryArn"))
+    Application.add_member(:app_registry_arn, Shapes::ShapeRef.new(shape: AppRegistryArn, deprecated: true, location_name: "AppRegistryArn", metadata: {"deprecatedMessage" => "Use Id or Arn instead.", "deprecatedSince" => "2026-12-09"}))
     Application.add_member(:status, Shapes::ShapeRef.new(shape: ApplicationStatus, location_name: "Status"))
     Application.add_member(:discovery_status, Shapes::ShapeRef.new(shape: ApplicationDiscoveryStatus, location_name: "DiscoveryStatus"))
     Application.add_member(:components, Shapes::ShapeRef.new(shape: ComponentIdList, location_name: "Components"))
@@ -341,7 +341,7 @@ module Aws::SsmSap
 
     GetApplicationInput.add_member(:application_id, Shapes::ShapeRef.new(shape: ApplicationId, location_name: "ApplicationId"))
     GetApplicationInput.add_member(:application_arn, Shapes::ShapeRef.new(shape: SsmSapArn, location_name: "ApplicationArn"))
-    GetApplicationInput.add_member(:app_registry_arn, Shapes::ShapeRef.new(shape: AppRegistryArn, location_name: "AppRegistryArn"))
+    GetApplicationInput.add_member(:app_registry_arn, Shapes::ShapeRef.new(shape: AppRegistryArn, deprecated: true, location_name: "AppRegistryArn", metadata: {"deprecatedMessage" => "Use ApplicationId or ApplicationArn instead.", "deprecatedSince" => "2026-12-09"}))
     GetApplicationInput.struct_class = Types::GetApplicationInput
 
     GetApplicationOutput.add_member(:application, Shapes::ShapeRef.new(shape: Application, location_name: "Application"))

@@ -1,0 +1,20 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "IssueGrantContextAccessDenied",
+    "operationName" : "IssueGrantContext",
+    "input" : {
+      "AccessGroupArn" : "arn:aws:coda::111122223333:access-group/aaaaaaaaaaaa",
+      "CapabilityGrantArn" : "arn:aws:coda::111122223333:capability-grant/bbbbbbbbbbbb"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

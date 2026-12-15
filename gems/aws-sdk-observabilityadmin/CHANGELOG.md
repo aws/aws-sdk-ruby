@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.59.0 (2026-12-15)
+------------------
+
+* Feature - Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+
 1.58.0 (2026-12-14)
 ------------------
 

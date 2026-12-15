@@ -1179,7 +1179,10 @@ module Aws
           role_name: ::String,
           group_patterns: Array[::String]
         }
-      ]?
+      ]?,
+      event_bridge_configuration: {
+        event_bus_name: ::String
+      }?
     }
 
       type space_code_editor_app_settings = {

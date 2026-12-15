@@ -216,6 +216,165 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
+    # Describes one way that you can access the endpoints of an API
+    # fulfillment option: by registering with the seller, or by paying per
+    # request.
+    #
+    # @note ApiAccessConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ApiAccessConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] registration_with_seller
+    #   You register with the seller and call the endpoints with credentials
+    #   that the seller issues.
+    #   @return [Types::ApiRegistrationWithSellerConfiguration]
+    #
+    # @!attribute [rw] agentic_commerce
+    #   Your agent pays for each request through a supported payment
+    #   protocol. You don't register with the seller or use credentials
+    #   that the seller issues.
+    #   @return [Types::ApiAgenticCommerceConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiAccessConfiguration AWS API Documentation
+    #
+    class ApiAccessConfiguration < Struct.new(
+      :registration_with_seller,
+      :agentic_commerce,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class RegistrationWithSeller < ApiAccessConfiguration; end
+      class AgenticCommerce < ApiAccessConfiguration; end
+      class Unknown < ApiAccessConfiguration; end
+    end
+
+    # Describes how your agent interacts with the endpoints of this
+    # fulfillment option.
+    #
+    # @!attribute [rw] payment_protocols
+    #   The payment protocols that the endpoints of this fulfillment option
+    #   accept.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] public_key_source
+    #   The public key that verifies the seller's signed payment quotes.
+    #   @return [Types::ApiPublicKeySource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiAgenticCommerceConfiguration AWS API Documentation
+    #
+    class ApiAgenticCommerceConfiguration < Struct.new(
+      :payment_protocols,
+      :public_key_source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about an endpoint through which you access an API
+    # fulfillment option, including its URL, authorization types,
+    # integration protocols, and schemas.
+    #
+    # @!attribute [rw] name
+    #   The name of this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_type
+    #   The behavior of this endpoint, which determines whether the URL is
+    #   static or contains placeholder variables.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_url
+    #   The URL of this endpoint. It can include Request for Comments (RFC)
+    #   6570 Level 1 placeholders when `endpointType` is `DYNAMIC`.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_types
+    #   The authorization types supported by this endpoint.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] integration_protocols
+    #   The integration protocols supported by this endpoint.
+    #   @return [Array<Types::ApiIntegrationProtocol>]
+    #
+    # @!attribute [rw] schemas
+    #   The schemas describing this endpoint.
+    #   @return [Array<Types::ApiEndpointSchema>]
+    #
+    # @!attribute [rw] endpoint_url_parameters
+    #   The parameters that define placeholder variables in a dynamic
+    #   endpoint URL. Required when `endpointType` is `DYNAMIC`.
+    #   @return [Array<Types::ApiEndpointUrlParameter>]
+    #
+    # @!attribute [rw] estimated_cost_description
+    #   A seller-provided, free-form description of the estimated cost of a
+    #   request to this endpoint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiEndpoint AWS API Documentation
+    #
+    class ApiEndpoint < Struct.new(
+      :name,
+      :endpoint_type,
+      :endpoint_url,
+      :description,
+      :authorization_types,
+      :integration_protocols,
+      :schemas,
+      :endpoint_url_parameters,
+      :estimated_cost_description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about a schema, such as its type and URL, that
+    # describes the shape of data exchanged with an endpoint.
+    #
+    # @!attribute [rw] endpoint_schema_type
+    #   The schema type.
+    #   @return [String]
+    #
+    # @!attribute [rw] schema_url
+    #   The URL of the schema.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiEndpointSchema AWS API Documentation
+    #
+    class ApiEndpointSchema < Struct.new(
+      :endpoint_schema_type,
+      :schema_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A parameter that defines a placeholder variable in a dynamic endpoint
+    # URL.
+    #
+    # @!attribute [rw] name
+    #   The name of the parameter. Must match a placeholder in the endpoint
+    #   URL.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A human-readable description of the parameter.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_value
+    #   The default value for the parameter if you do not provide one.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiEndpointUrlParameter AWS API Documentation
+    #
+    class ApiEndpointUrlParameter < Struct.new(
+      :name,
+      :description,
+      :default_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes an API-based fulfillment option, where you access the
     # product through an API integration.
     #
@@ -239,6 +398,27 @@ module Aws::MarketplaceDiscovery
     #   The AWS services supported by this API integration.
     #   @return [Array<Types::AwsSupportedService>]
     #
+    # @!attribute [rw] available_from_time
+    #   The date and time when the fulfillment option became available.
+    #   @return [Time]
+    #
+    # @!attribute [rw] api_type
+    #   The type of API, such as an agent, an MCP server, or a knowledge
+    #   base.
+    #   @return [String]
+    #
+    # @!attribute [rw] quick_launch
+    #   Specifies whether the fulfillment option supports Quick Launch.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoints
+    #   The endpoints for this API fulfillment option.
+    #   @return [Array<Types::ApiEndpoint>]
+    #
+    # @!attribute [rw] access_models
+    #   The ways that you can access this fulfillment option.
+    #   @return [Array<Types::ApiAccessConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiFulfillmentOption AWS API Documentation
     #
     class ApiFulfillmentOption < Struct.new(
@@ -246,7 +426,112 @@ module Aws::MarketplaceDiscovery
       :fulfillment_option_type,
       :fulfillment_option_display_name,
       :usage_instructions,
-      :aws_supported_services)
+      :aws_supported_services,
+      :available_from_time,
+      :api_type,
+      :quick_launch,
+      :endpoints,
+      :access_models)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An integration protocol supported by an endpoint.
+    #
+    # @!attribute [rw] integration_protocol_type
+    #   The protocol type.
+    #   @return [String]
+    #
+    # @!attribute [rw] usage_instructions
+    #   The instructions for using this protocol with the endpoint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiIntegrationProtocol AWS API Documentation
+    #
+    class ApiIntegrationProtocol < Struct.new(
+      :integration_protocol_type,
+      :usage_instructions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a JSON Web Key Set (JWKS) that the seller hosts to publish
+    # the public key for its signed payment quotes.
+    #
+    # @!attribute [rw] jwks_uri
+    #   The HTTPS URL of the seller's JSON Web Key Set.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiJwksKeySource AWS API Documentation
+    #
+    class ApiJwksKeySource < Struct.new(
+      :jwks_uri)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an AWS KMS key in the seller's AWS account that signs the
+    # seller's payment quotes.
+    #
+    # @!attribute [rw] alias_arn
+    #   The ARN of the AWS KMS alias that identifies the seller's signing
+    #   key.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_arn
+    #   The ARN of the IAM role in the seller's AWS account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiKmsKeySource AWS API Documentation
+    #
+    class ApiKmsKeySource < Struct.new(
+      :alias_arn,
+      :role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Identifies the seller's public key that verifies the seller's signed
+    # payment quotes.
+    #
+    # @note ApiPublicKeySource is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ApiPublicKeySource corresponding to the set member.
+    #
+    # @!attribute [rw] jwks_key_source
+    #   The public key is published in a JSON Web Key Set (JWKS) that the
+    #   seller hosts.
+    #   @return [Types::ApiJwksKeySource]
+    #
+    # @!attribute [rw] kms_key_source
+    #   The key pair is held in AWS Key Management Service (AWS KMS) in the
+    #   seller's AWS account.
+    #   @return [Types::ApiKmsKeySource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiPublicKeySource AWS API Documentation
+    #
+    class ApiPublicKeySource < Struct.new(
+      :jwks_key_source,
+      :kms_key_source,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class JwksKeySource < ApiPublicKeySource; end
+      class KmsKeySource < ApiPublicKeySource; end
+      class Unknown < ApiPublicKeySource; end
+    end
+
+    # Describes how you register with the seller to access the endpoints of
+    # an API fulfillment option.
+    #
+    # @!attribute [rw] fulfillment_url
+    #   The URL of the seller's software registration landing page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ApiRegistrationWithSellerConfiguration AWS API Documentation
+    #
+    class ApiRegistrationWithSellerConfiguration < Struct.new(
+      :fulfillment_url)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -306,6 +591,145 @@ module Aws::MarketplaceDiscovery
       :fulfillment_option_display_name,
       :usage_instructions,
       :fulfillment_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A failure for one ID requested in a batch operation. Match each error
+    # to its request entry by `identifier`, not by position in the list.
+    #
+    # @!attribute [rw] identifier
+    #   The ID from the request entry that failed.
+    #   @return [String]
+    #
+    # @!attribute [rw] code
+    #   The category of the failure.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable description of the failure.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetError AWS API Documentation
+    #
+    class BatchGetError < Struct.new(
+      :identifier,
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] requests
+    #   The offers to retrieve. Each entry contains an offer ID and its own
+    #   locale. Offer IDs must be unique within a request.
+    #   @return [Array<Types::BatchGetOfferRequestEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOfferInput AWS API Documentation
+    #
+    class BatchGetOfferInput < Struct.new(
+      :requests)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] offers
+    #   The offers that were found. Each item matches the `GetOffer` output
+    #   for that offer and includes its own locale.
+    #   @return [Array<Types::GetOfferResult>]
+    #
+    # @!attribute [rw] errors
+    #   Failures for individual offer IDs. The list is empty when every
+    #   requested offer was returned. Each requested offer ID appears either
+    #   in `offers` or in `errors`, never both.
+    #   @return [Array<Types::BatchGetError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOfferOutput AWS API Documentation
+    #
+    class BatchGetOfferOutput < Struct.new(
+      :offers,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A request to retrieve one offer. It takes the same fields as the
+    # `GetOffer` input.
+    #
+    # @!attribute [rw] locale
+    #   The preferred locale for response content, as a Best Current
+    #   Practice 47 (BCP 47) language tag or a comma-separated priority list
+    #   of language tags. See `Locale` for supported values, constraints,
+    #   fallback behavior, and the default locale. If you omit this field,
+    #   the service returns content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] offer_id
+    #   The unique identifier of the offer to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOfferRequestEntry AWS API Documentation
+    #
+    class BatchGetOfferRequestEntry < Struct.new(
+      :locale,
+      :offer_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] requests
+    #   The products to retrieve. Each entry contains a product ID and its
+    #   own locale. Product IDs must be unique within a request.
+    #   @return [Array<Types::BatchGetProductRequestEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProductInput AWS API Documentation
+    #
+    class BatchGetProductInput < Struct.new(
+      :requests)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] products
+    #   The products that were found. Each item matches the `GetProduct`
+    #   output for that product and includes its own locale.
+    #   @return [Array<Types::GetProductResult>]
+    #
+    # @!attribute [rw] errors
+    #   Failures for individual product IDs. The list is empty when every
+    #   requested product was returned. Each requested product ID appears
+    #   either in `products` or in `errors`, never both.
+    #   @return [Array<Types::BatchGetError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProductOutput AWS API Documentation
+    #
+    class BatchGetProductOutput < Struct.new(
+      :products,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A request to retrieve one product. It takes the same fields as the
+    # `GetProduct` input.
+    #
+    # @!attribute [rw] locale
+    #   The preferred locale for response content, as a Best Current
+    #   Practice 47 (BCP 47) language tag or a comma-separated priority list
+    #   of language tags. See `Locale` for supported values, constraints,
+    #   fallback behavior, and the default locale. If you omit this field,
+    #   the service returns content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The unique identifier of the product to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProductRequestEntry AWS API Documentation
+    #
+    class BatchGetProductRequestEntry < Struct.new(
+      :locale,
+      :product_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -515,6 +939,37 @@ module Aws::MarketplaceDiscovery
       :deployment_template_url,
       :short_description,
       :long_description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a commitment term that provides the total pre-tax amount
+    # that the buyer commits to spend over the duration of the agreement.
+    #
+    # @!attribute [rw] id
+    #   The unique identifier of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The category of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] currency_code
+    #   Defines the currency for the prices in this term.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_amount
+    #   The total amount committed for the duration of the agreement, before
+    #   tax, in the currency given by `currencyCode`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/CommitmentTerm AWS API Documentation
+    #
+    class CommitmentTerm < Struct.new(
+      :id,
+      :type,
+      :currency_code,
+      :total_amount)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -785,6 +1240,31 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
+    # The discount for one dimension.
+    #
+    # @!attribute [rw] dimension_key
+    #   The key of the dimension that the discount applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The human-readable name of the dimension.
+    #   @return [String]
+    #
+    # @!attribute [rw] discount_percentage
+    #   The discount percentage, from `0.00` to `100.00`, with up to two
+    #   decimal places.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DimensionDiscount AWS API Documentation
+    #
+    class DimensionDiscount < Struct.new(
+      :dimension_key,
+      :display_name,
+      :discount_percentage)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A label that groups or categorizes pricing dimensions, such as by
     # region or SageMaker option.
     #
@@ -815,6 +1295,89 @@ module Aws::MarketplaceDiscovery
       :label_type,
       :label_value,
       :display_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The scope of a discount rule.
+    #
+    # @!attribute [rw] products
+    #   The products that the discount rule applies to.
+    #   @return [Array<Types::DiscountProduct>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DiscountAppliesTo AWS API Documentation
+    #
+    class DiscountAppliesTo < Struct.new(
+      :products)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines a discount pricing term.
+    #
+    # @!attribute [rw] id
+    #   The unique identifier of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The category of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] discounts
+    #   The discount rules for this term.
+    #   @return [Array<Types::DiscountRule>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DiscountPricingTerm AWS API Documentation
+    #
+    class DiscountPricingTerm < Struct.new(
+      :id,
+      :type,
+      :discounts)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A product that a discount rule applies to.
+    #
+    # @!attribute [rw] id
+    #   The unique identifier of the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_name
+    #   The display name of the product.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DiscountProduct AWS API Documentation
+    #
+    class DiscountProduct < Struct.new(
+      :id,
+      :product_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A discount rule that applies per-dimension discounts to a set of
+    # products.
+    #
+    # @!attribute [rw] applies_to
+    #   The products that the discount rule applies to.
+    #   @return [Types::DiscountAppliesTo]
+    #
+    # @!attribute [rw] dimension_discounts
+    #   The discount percentage for each dimension that the rule covers.
+    #   @return [Array<Types::DimensionDiscount>]
+    #
+    # @!attribute [rw] price_protection
+    #   Indicates whether price protection is enabled for this discount
+    #   rule.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DiscountRule AWS API Documentation
+    #
+    class DiscountRule < Struct.new(
+      :applies_to,
+      :dimension_discounts,
+      :price_protection)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1522,6 +2085,95 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
+    # Information about an offer. It has the same fields as the `GetOffer`
+    # output.
+    #
+    # @!attribute [rw] locale
+    #   The locale of the returned content. This value indicates whether the
+    #   response contains content in the requested locale or fell back to
+    #   the default locale. See `Locale` for details.
+    #   @return [String]
+    #
+    # @!attribute [rw] offer_id
+    #   The unique identifier of the offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The name of the catalog that the offer belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] offer_name
+    #   The display name of the offer. The seller provides this free-form
+    #   text.
+    #   @return [String]
+    #
+    # @!attribute [rw] expiration_time
+    #   The date and time until which you can procure the offer. This value
+    #   is null for offers that never expire.
+    #   @return [Time]
+    #
+    # @!attribute [rw] available_from_time
+    #   The date and time when the offer became available to you.
+    #   @return [Time]
+    #
+    # @!attribute [rw] seller_of_record
+    #   The entity responsible for selling the product under this offer.
+    #   @return [Types::SellerInformation]
+    #
+    # @!attribute [rw] associated_entities
+    #   The products and offer sets associated with this offer.
+    #   @return [Array<Types::OfferAssociatedEntity>]
+    #
+    # @!attribute [rw] agreement_proposal_id
+    #   An encoded string that you pass when you accept the terms and create
+    #   an agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] replacement_agreement_id
+    #   The identifier of the existing agreement that this offer would
+    #   replace.
+    #   @return [String]
+    #
+    # @!attribute [rw] amendment_agreement_id
+    #   The identifier of the existing agreement that this offer would
+    #   amend.
+    #   @return [String]
+    #
+    # @!attribute [rw] pricing_model
+    #   The pricing model that determines how you are charged, such as
+    #   usage-based, contract, Bring Your Own License (BYOL), or free.
+    #   @return [Types::PricingModel]
+    #
+    # @!attribute [rw] badges
+    #   Badges indicating special attributes of the offer, such as private
+    #   pricing, future-dated, or replacement offer.
+    #   @return [Array<Types::PurchaseOptionBadge>]
+    #
+    # @!attribute [rw] seller_compliance_documents
+    #   Compliance documents provided by the seller.
+    #   @return [Hash<String,Array<Types::SellerComplianceDocument>>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetOfferResult AWS API Documentation
+    #
+    class GetOfferResult < Struct.new(
+      :locale,
+      :offer_id,
+      :catalog,
+      :offer_name,
+      :expiration_time,
+      :available_from_time,
+      :seller_of_record,
+      :associated_entities,
+      :agreement_proposal_id,
+      :replacement_agreement_id,
+      :amendment_agreement_id,
+      :pricing_model,
+      :badges,
+      :seller_compliance_documents)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] locale
     #   The preferred locale for response content, as a Best Current
     #   Practice 47 (BCP 47) language tag or a comma-separated priority list
@@ -1674,6 +2326,421 @@ module Aws::MarketplaceDiscovery
     end
 
     # @!attribute [rw] locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale
+    #   for response content. The field accepts a maximum of two language
+    #   tags.
+    #
+    #   The service resolves a locale string to the nearest supported
+    #   locale. A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this
+    #     locale when translated content for the preferred locale is
+    #     unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content
+    #     in the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_offer_id
+    #   The unique identifier of the principal offer to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferInput AWS API Documentation
+    #
+    class GetPrincipalOfferInput < Struct.new(
+      :locale,
+      :principal_offer_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale
+    #   for response content. The field accepts a maximum of two language
+    #   tags.
+    #
+    #   The service resolves a locale string to the nearest supported
+    #   locale. A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this
+    #     locale when translated content for the preferred locale is
+    #     unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content
+    #     in the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_offer_id
+    #   The unique identifier of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The name of the catalog that the principal offer belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_offer_name
+    #   The display name of the principal offer. The seller provides this
+    #   free-form text.
+    #   @return [String]
+    #
+    # @!attribute [rw] available_from_time
+    #   The date and time when the principal offer became available to you.
+    #   @return [Time]
+    #
+    # @!attribute [rw] expiration_time
+    #   The date and time until which you can accept the principal offer.
+    #   This value is null for principal offers that never expire.
+    #   @return [Time]
+    #
+    # @!attribute [rw] seller_of_record
+    #   The entity responsible for selling this principal offer.
+    #   @return [Types::SellerInformation]
+    #
+    # @!attribute [rw] agreement_proposal_id
+    #   An encoded string that you pass when you accept the terms and create
+    #   an agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] badges
+    #   Badges indicating special attributes of the principal offer, such as
+    #   private pricing.
+    #   @return [Array<Types::PurchaseOptionBadge>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferOutput AWS API Documentation
+    #
+    class GetPrincipalOfferOutput < Struct.new(
+      :locale,
+      :principal_offer_id,
+      :catalog,
+      :principal_offer_name,
+      :available_from_time,
+      :expiration_time,
+      :seller_of_record,
+      :agreement_proposal_id,
+      :badges)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale
+    #   for response content. The field accepts a maximum of two language
+    #   tags.
+    #
+    #   The service resolves a locale string to the nearest supported
+    #   locale. A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this
+    #     locale when translated content for the preferred locale is
+    #     unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content
+    #     in the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_offer_id
+    #   The unique identifier of the principal offer whose terms to
+    #   retrieve.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of terms to return in each call. If you omit this
+    #   field, the default is 10. Use `nextToken` to retrieve the next page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the service returns `nextToken`, more results are available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again with the returned token to retrieve the next
+    #   page. Keep all other arguments unchanged. Each pagination token
+    #   expires after 24 hours. An expired pagination token returns a
+    #   `ValidationException`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTermsInput AWS API Documentation
+    #
+    class GetPrincipalOfferTermsInput < Struct.new(
+      :locale,
+      :principal_offer_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale
+    #   for response content. The field accepts a maximum of two language
+    #   tags.
+    #
+    #   The service resolves a locale string to the nearest supported
+    #   locale. A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this
+    #     locale when translated content for the preferred locale is
+    #     unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content
+    #     in the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #   @return [String]
+    #
+    # @!attribute [rw] terms
+    #   The terms attached to the principal offer. Each element contains
+    #   exactly one term type.
+    #   @return [Array<Types::PrincipalOfferTerm>]
+    #
+    # @!attribute [rw] next_token
+    #   If the service returns `nextToken`, more results are available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again with the returned token to retrieve the next
+    #   page. Keep all other arguments unchanged. Each pagination token
+    #   expires after 24 hours. An expired pagination token returns a
+    #   `ValidationException`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTermsOutput AWS API Documentation
+    #
+    class GetPrincipalOfferTermsOutput < Struct.new(
+      :locale,
+      :terms,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] locale
     #   The preferred locale for response content, as a Best Current
     #   Practice 47 (BCP 47) language tag or a comma-separated priority list
     #   of language tags. See `Locale` for supported values, constraints,
@@ -1776,6 +2843,112 @@ module Aws::MarketplaceDiscovery
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetProductOutput AWS API Documentation
     #
     class GetProductOutput < Struct.new(
+      :locale,
+      :product_id,
+      :catalog,
+      :product_name,
+      :manufacturer,
+      :deployed_on_aws,
+      :short_description,
+      :long_description,
+      :logo_thumbnail_url,
+      :fulfillment_option_summaries,
+      :categories,
+      :highlights,
+      :promotional_media,
+      :resources,
+      :seller_engagements,
+      :listing_id,
+      :purchase_indicators)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about a product. It has the same fields as the
+    # `GetProduct` output.
+    #
+    # @!attribute [rw] locale
+    #   The locale of the returned content. This value indicates whether the
+    #   response contains content in the requested locale or fell back to
+    #   the default locale. See `Locale` for details.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The unique identifier of the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The name of the catalog that the product belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_name
+    #   The human-readable display name of the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] manufacturer
+    #   The entity who manufactured the product.
+    #   @return [Types::SellerInformation]
+    #
+    # @!attribute [rw] deployed_on_aws
+    #   Specifies whether the product is deployed on AWS infrastructure.
+    #   @return [String]
+    #
+    # @!attribute [rw] short_description
+    #   A 1–3 sentence summary describing the key aspects of the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] long_description
+    #   A detailed description of what the product does, in paragraph
+    #   format.
+    #   @return [String]
+    #
+    # @!attribute [rw] logo_thumbnail_url
+    #   The URL of the logo thumbnail image for the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_summaries
+    #   A summary of fulfillment options available for deploying or
+    #   accessing the product, such as Amazon Machine Image (AMI), Software
+    #   as a Service (SaaS), or Container.
+    #   @return [Array<Types::FulfillmentOptionSummary>]
+    #
+    # @!attribute [rw] categories
+    #   The categories that classify this product into logical groups.
+    #   @return [Array<Types::Category>]
+    #
+    # @!attribute [rw] highlights
+    #   A list of key features that the product offers to customers.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] promotional_media
+    #   Embedded promotional media provided by the creator of the product,
+    #   such as images and videos.
+    #   @return [Array<Types::PromotionalMedia>]
+    #
+    # @!attribute [rw] resources
+    #   Resources that provide further information about using the product
+    #   or requesting support, such as documentation links, support
+    #   contacts, and usage instructions.
+    #   @return [Array<Types::Resource>]
+    #
+    # @!attribute [rw] seller_engagements
+    #   The engagement options available to you, such as buying now,
+    #   requesting a private offer, or requesting a demo.
+    #   @return [Array<Types::SellerEngagement>]
+    #
+    # @!attribute [rw] listing_id
+    #   The default listing identifier associated with the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] purchase_indicators
+    #   Indicators describing purchase characteristics of this product, such
+    #   as whether you can subscribe to it or use it without a subscription.
+    #   The list is empty when no special purchase conditions apply.
+    #   @return [Array<Types::PurchaseIndicator>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetProductResult AWS API Documentation
+    #
+    class GetProductResult < Struct.new(
       :locale,
       :product_id,
       :catalog,
@@ -2238,9 +3411,9 @@ module Aws::MarketplaceDiscovery
     end
 
     # @!attribute [rw] purchase_options
-    #   The purchase options available to you. Each option is either an
-    #   offer for a single product or an offer set spanning multiple
-    #   products.
+    #   The purchase options available to you. Each option is an offer for a
+    #   single product, an offer set spanning multiple products, or a
+    #   principal offer whose terms apply across multiple products.
     #   @return [Array<Types::PurchaseOptionSummary>]
     #
     # @!attribute [rw] next_token
@@ -2478,6 +3651,10 @@ module Aws::MarketplaceDiscovery
     #   buying now, requesting a private offer, or requesting a demo.
     #   @return [Array<Types::SellerEngagement>]
     #
+    # @!attribute [rw] payment_protocols
+    #   The payment protocols that the listing supports.
+    #   @return [Array<Types::PaymentProtocol>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ListingSummary AWS API Documentation
     #
     class ListingSummary < Struct.new(
@@ -2497,7 +3674,8 @@ module Aws::MarketplaceDiscovery
       :trust_center_summary,
       :case_studies_summary,
       :use_case_summary,
-      :seller_engagements)
+      :seller_engagements,
+      :payment_protocols)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2695,6 +3873,11 @@ module Aws::MarketplaceDiscovery
     #   A net payment term.
     #   @return [Types::NetPaymentTerm]
     #
+    # @!attribute [rw] commitment_term
+    #   Describes a commitment term that provides the total pre-tax amount
+    #   that the buyer commits to spend over the duration of the agreement.
+    #   @return [Types::CommitmentTerm]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/OfferTerm AWS API Documentation
     #
     class OfferTerm < Struct.new(
@@ -2711,6 +3894,7 @@ module Aws::MarketplaceDiscovery
       :validity_term,
       :variable_payment_term,
       :net_payment_term,
+      :commitment_term,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -2729,7 +3913,27 @@ module Aws::MarketplaceDiscovery
       class ValidityTerm < OfferTerm; end
       class VariablePaymentTerm < OfferTerm; end
       class NetPaymentTerm < OfferTerm; end
+      class CommitmentTerm < OfferTerm; end
       class Unknown < OfferTerm; end
+    end
+
+    # A payment protocol that a listing supports.
+    #
+    # @!attribute [rw] payment_protocol_type
+    #   The machine-readable value of the payment protocol.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The human-readable name of the payment protocol.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/PaymentProtocol AWS API Documentation
+    #
+    class PaymentProtocol < Struct.new(
+      :payment_protocol_type,
+      :display_name)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # A single installment entry in the renewal payment schedule.
@@ -2916,6 +4120,43 @@ module Aws::MarketplaceDiscovery
       :display_name)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # A term attached to a principal offer. Each element contains exactly
+    # one term type, such as a discount pricing term, validity term, or
+    # legal term.
+    #
+    # @note PrincipalOfferTerm is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PrincipalOfferTerm corresponding to the set member.
+    #
+    # @!attribute [rw] discount_pricing_term
+    #   A discount pricing term defining per-product, per-dimension discount
+    #   percentages.
+    #   @return [Types::DiscountPricingTerm]
+    #
+    # @!attribute [rw] validity_term
+    #   A validity term specifying the duration or date range of the
+    #   agreement.
+    #   @return [Types::ValidityTerm]
+    #
+    # @!attribute [rw] legal_term
+    #   A legal term containing documents proposed to you.
+    #   @return [Types::LegalTerm]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/PrincipalOfferTerm AWS API Documentation
+    #
+    class PrincipalOfferTerm < Struct.new(
+      :discount_pricing_term,
+      :validity_term,
+      :legal_term,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class DiscountPricingTerm < PrincipalOfferTerm; end
+      class ValidityTerm < PrincipalOfferTerm; end
+      class LegalTerm < PrincipalOfferTerm; end
+      class Unknown < PrincipalOfferTerm; end
     end
 
     # Summary information about a product, including the identifier, name,
@@ -3132,7 +4373,7 @@ module Aws::MarketplaceDiscovery
     #
     #   PURCHASE\_OPTION\_TYPE
     #
-    #   : Filters by offer or offer set.
+    #   : Filters by offer, offer set, or principal offer.
     #
     #   SELLER\_OF\_RECORD\_PROFILE\_ID
     #
@@ -3159,8 +4400,8 @@ module Aws::MarketplaceDiscovery
     #
     #   PURCHASE\_OPTION\_TYPE
     #
-    #   : One or more purchase option types to filter by: `OFFER` or
-    #     `OFFERSET`.
+    #   : One or more purchase option types to filter by: `OFFER`,
+    #     `OFFERSET`, or `PRINCIPAL_OFFER`.
     #
     #   SELLER\_OF\_RECORD\_PROFILE\_ID
     #
@@ -3184,9 +4425,8 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
-    # Summary information about a purchase option (offer or offer set)
-    # available to you, including the seller, badges, and associated
-    # products.
+    # Summary information about a purchase option (offer, offer set, or
+    # principal offer) available to you, including the seller and badges.
     #
     # @!attribute [rw] purchase_option_id
     #   The unique identifier of the purchase option.
@@ -3207,6 +4447,10 @@ module Aws::MarketplaceDiscovery
     #   OFFERSET
     #
     #   : An offer set that bundles offers for several products.
+    #
+    #   PRINCIPAL\_OFFER
+    #
+    #   : An offer whose terms apply across multiple products.
     #   @return [String]
     #
     # @!attribute [rw] purchase_option_name
@@ -3234,7 +4478,7 @@ module Aws::MarketplaceDiscovery
     #
     # @!attribute [rw] associated_entities
     #   The products, offers, and offer sets associated with this purchase
-    #   option.
+    #   option. For `PRINCIPAL_OFFER` purchase options, this list is empty.
     #   @return [Array<Types::PurchaseOptionAssociatedEntity>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/PurchaseOptionSummary AWS API Documentation
@@ -3936,6 +5180,10 @@ module Aws::MarketplaceDiscovery
     #   : `SINGLE_PRODUCT` for single-product listings and `MULTI_PRODUCT`
     #     for multi-product solutions.
     #
+    #   PAYMENT\_PROTOCOL
+    #
+    #   : `PaymentProtocolType` values, such as `X402`.
+    #
     #   PRICING\_MODEL
     #
     #   : Pricing models, such as `BYOL` or `USAGE`.
@@ -4067,6 +5315,11 @@ module Aws::MarketplaceDiscovery
     #
     #   : `SINGLE_PRODUCT` or `MULTI_PRODUCT`. Matches single-product
     #     listings or multi-product solutions.
+    #
+    #   PAYMENT\_PROTOCOL
+    #
+    #   : One or more `PaymentProtocolType` values, such as `X402`. Matches
+    #     listings that support those payment protocols.
     #
     #   PRICING\_MODEL
     #

@@ -210,6 +210,12 @@
   "Budgets": {
     "models": "budgets/2016-10-20"
   },
+  "CODA": {
+    "models": "coda/2026-10-07"
+  },
+  "CODAAccess": {
+    "models": "coda-access/2026-10-07"
+  },
   "Chatbot": {
     "models": "chatbot/2017-10-11"
   },

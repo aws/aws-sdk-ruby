@@ -10982,6 +10982,12 @@ module Aws::SageMaker
       attr_accessor arguments: ::Hash[::String, ::String]
       attr_accessor assigned_group_patterns: ::Array[::String]
       attr_accessor role_group_assignments: ::Array[Types::RoleGroupAssignment]
+      attr_accessor event_bridge_configuration: Types::PartnerAppEventBridgeConfiguration
+      SENSITIVE: []
+    end
+
+    class PartnerAppEventBridgeConfiguration
+      attr_accessor event_bus_name: ::String
       SENSITIVE: []
     end
 

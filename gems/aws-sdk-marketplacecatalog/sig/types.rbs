@@ -442,6 +442,7 @@ module Aws::MarketplaceCatalog
       attr_accessor data_product_summary: Types::DataProductSummary
       attr_accessor saa_s_product_summary: Types::SaaSProductSummary
       attr_accessor offer_summary: Types::OfferSummary
+      attr_accessor principal_offer_summary: Types::PrincipalOfferSummary
       attr_accessor resale_authorization_summary: Types::ResaleAuthorizationSummary
       attr_accessor machine_learning_product_summary: Types::MachineLearningProductSummary
       attr_accessor offer_set_summary: Types::OfferSetSummary
@@ -455,6 +456,7 @@ module Aws::MarketplaceCatalog
       attr_accessor saa_s_product_filters: Types::SaaSProductFilters
       attr_accessor ami_product_filters: Types::AmiProductFilters
       attr_accessor offer_filters: Types::OfferFilters
+      attr_accessor principal_offer_filters: Types::PrincipalOfferFilters
       attr_accessor container_product_filters: Types::ContainerProductFilters
       attr_accessor resale_authorization_filters: Types::ResaleAuthorizationFilters
       attr_accessor machine_learning_product_filters: Types::MachineLearningProductFilters
@@ -471,6 +473,8 @@ module Aws::MarketplaceCatalog
       class AmiProductFilters < EntityTypeFilters
       end
       class OfferFilters < EntityTypeFilters
+      end
+      class PrincipalOfferFilters < EntityTypeFilters
       end
       class ContainerProductFilters < EntityTypeFilters
       end
@@ -493,6 +497,7 @@ module Aws::MarketplaceCatalog
       attr_accessor saa_s_product_sort: Types::SaaSProductSort
       attr_accessor ami_product_sort: Types::AmiProductSort
       attr_accessor offer_sort: Types::OfferSort
+      attr_accessor principal_offer_sort: Types::PrincipalOfferSort
       attr_accessor container_product_sort: Types::ContainerProductSort
       attr_accessor resale_authorization_sort: Types::ResaleAuthorizationSort
       attr_accessor machine_learning_product_sort: Types::MachineLearningProductSort
@@ -509,6 +514,8 @@ module Aws::MarketplaceCatalog
       class AmiProductSort < EntityTypeSort
       end
       class OfferSort < EntityTypeSort
+      end
+      class PrincipalOfferSort < EntityTypeSort
       end
       class ContainerProductSort < EntityTypeSort
       end
@@ -1016,6 +1023,107 @@ module Aws::MarketplaceCatalog
 
     class OfferTargetingFilter
       attr_accessor value_list: ::Array[("BuyerAccounts" | "ParticipatingPrograms" | "CountryCodes" | "None")]
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferAcceptanceStrategyFilter
+      attr_accessor value_list: ::Array[("AutoAcceptance")]
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferAvailabilityEndDateFilter
+      attr_accessor date_range: Types::PrincipalOfferAvailabilityEndDateFilterDateRange
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferAvailabilityEndDateFilterDateRange
+      attr_accessor after_value: ::String
+      attr_accessor before_value: ::String
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferBuyerAccountsFilter
+      attr_accessor wild_card_value: ::String
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferEntityIdFilter
+      attr_accessor value_list: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferFilters
+      attr_accessor entity_id: Types::PrincipalOfferEntityIdFilter
+      attr_accessor name: Types::PrincipalOfferNameFilter
+      attr_accessor release_date: Types::PrincipalOfferReleaseDateFilter
+      attr_accessor availability_end_date: Types::PrincipalOfferAvailabilityEndDateFilter
+      attr_accessor buyer_accounts: Types::PrincipalOfferBuyerAccountsFilter
+      attr_accessor state: Types::PrincipalOfferStateFilter
+      attr_accessor last_modified_date: Types::PrincipalOfferLastModifiedDateFilter
+      attr_accessor target_agreement_id: Types::PrincipalOfferTargetAgreementIdFilter
+      attr_accessor target_agreement_intent: Types::PrincipalOfferTargetAgreementIntentFilter
+      attr_accessor acceptance_strategy: Types::PrincipalOfferAcceptanceStrategyFilter
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferLastModifiedDateFilter
+      attr_accessor date_range: Types::PrincipalOfferLastModifiedDateFilterDateRange
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferLastModifiedDateFilterDateRange
+      attr_accessor after_value: ::String
+      attr_accessor before_value: ::String
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferNameFilter
+      attr_accessor value_list: ::Array[::String]
+      attr_accessor wild_card_value: ::String
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferReleaseDateFilter
+      attr_accessor date_range: Types::PrincipalOfferReleaseDateFilterDateRange
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferReleaseDateFilterDateRange
+      attr_accessor after_value: ::String
+      attr_accessor before_value: ::String
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferSort
+      attr_accessor sort_by: ("EntityId" | "Name" | "ReleaseDate" | "AvailabilityEndDate" | "BuyerAccounts" | "State" | "LastModifiedDate" | "TargetAgreementId" | "TargetAgreementIntent" | "AcceptanceStrategy")
+      attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferStateFilter
+      attr_accessor value_list: ::Array[("Draft" | "Released")]
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferSummary
+      attr_accessor name: ::String
+      attr_accessor release_date: ::String
+      attr_accessor availability_end_date: ::String
+      attr_accessor buyer_accounts: ::Array[::String]
+      attr_accessor state: ("Draft" | "Released")
+      attr_accessor target_agreement_id: ::String
+      attr_accessor target_agreement_intent: ("Amend")
+      attr_accessor acceptance_strategy: ("AutoAcceptance")
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferTargetAgreementIdFilter
+      attr_accessor value_list: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PrincipalOfferTargetAgreementIntentFilter
+      attr_accessor value_list: ::Array[("Amend")]
       SENSITIVE: []
     end
 

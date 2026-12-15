@@ -490,7 +490,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for authorizing a payment intent
+    # Request structure for authorizing a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -505,18 +505,26 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_id
-    #   The ID of the payment intent to authorize (must be in INITIATED
-    #   status).
+    #   The ID of the payment intent to authorize. The payment intent must
+    #   be in the `INITIATED` status.
     #   @return [String]
     #
     # @!attribute [rw] partner_callback_result
-    #   Optional callback result returned by the payment partner after
-    #   browser interaction. Stripe and PayPal do not require it in the
-    #   current flow; Amazon Pay uses it.
+    #   The result that the payment provider returns after the buyer
+    #   completes the provider's checkout. The content depends on the
+    #   payment provider:
+    #
+    #   * Amazon Pay - Required. The Amazon Pay checkout session ID.
+    #
+    #   * PayPal - Not required.
+    #
+    #   * Stripe - Not required. The buyer confirms the payment in the
+    #     browser.
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -535,20 +543,23 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for authorizing a payment intent
+    # Response structure for authorizing a payment intent.
     #
     # @!attribute [rw] payment_intent
-    #   The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED
-    #   for INSTANT). For INSTANT, if the provider accepted the capture but
-    #   has not settled it (capture status CAPTURE\_PENDING), the intent
-    #   stays INITIATED; call AuthorizePaymentIntent again to refresh it.
-    #   Its partnerAuthorizationReference carries the provider authorization
-    #   reference.
+    #   The updated payment intent. Its status is `AUTHORIZED` for the
+    #   `FUTURE` capture strategy and `CAPTURED` for the `INSTANT` capture
+    #   strategy. Its `partnerAuthorizationReference` contains the payment
+    #   provider's authorization reference.
+    #
+    #   For the `INSTANT` capture strategy, if the payment provider accepted
+    #   the capture but hasn't settled it (capture status
+    #   `CAPTURE_PENDING`), the payment intent stays `INITIATED`. Call
+    #   `AuthorizePaymentIntent` again to refresh it.
     #   @return [Types::PaymentIntent]
     #
     # @!attribute [rw] capture
-    #   The capture created when captureStrategy=INSTANT (funds captured at
-    #   authorization).
+    #   The capture created at authorization, for the `INSTANT` capture
+    #   strategy.
     #   @return [Types::Capture]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntentResponse AWS API Documentation
@@ -1275,7 +1286,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for cancelling a payment intent
+    # Request structure for cancelling a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -1294,7 +1305,8 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -1312,10 +1324,10 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for cancelling a payment intent
+    # Response structure for cancelling a payment intent.
     #
     # @!attribute [rw] payment_intent
-    #   The updated payment intent (status CANCELLED).
+    #   The updated payment intent, with the status `CANCELLED`.
     #   @return [Types::PaymentIntent]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntentResponse AWS API Documentation
@@ -1326,11 +1338,12 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # A capture of previously-authorized funds against a payment intent.
-    # Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+    # A capture of funds for a payment intent. `CapturePaymentIntent`
+    # creates a capture, and so does `AuthorizePaymentIntent` for the
+    # `INSTANT` capture strategy.
     #
     # @!attribute [rw] capture_id
-    #   The AgentCore identifier for this capture.
+    #   The ID of the capture.
     #   @return [String]
     #
     # @!attribute [rw] capture_amount
@@ -1338,20 +1351,31 @@ module Aws::BedrockAgentCore
     #   @return [Types::PaymentIntentAmount]
     #
     # @!attribute [rw] status
-    #   The status of this capture.
+    #   The status of the capture. Valid values:
+    #
+    #   * `CAPTURE_PENDING` - The payment provider accepted the capture but
+    #     hasn't confirmed it yet, for example a PayPal capture with the
+    #     status `PENDING` or an Amazon Pay capture with the status
+    #     `Pending`. A pending capture isn't counted in the payment
+    #     intent's `capturedAmount` until it settles.
+    #
+    #   * `CAPTURED` - The funds were captured.
+    #
+    #   * `FAILED` - The capture failed.
     #   @return [String]
     #
     # @!attribute [rw] partner_capture_reference
-    #   The provider capture reference (Stripe the pi/charge, PayPal/Amazon
-    #   Pay capture id).
+    #   The payment provider's reference for the capture, such as the
+    #   Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay
+    #   capture ID.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when this capture was created.
+    #   The time when the capture was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when this capture was last updated.
+    #   The time when the capture was last updated.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/Capture AWS API Documentation
@@ -1367,7 +1391,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for capturing a payment intent
+    # Request structure for capturing a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -1382,25 +1406,27 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_id
-    #   The ID of the payment intent to capture (must be in AUTHORIZED or
-    #   PARTIALLY\_CAPTURED status).
+    #   The ID of the payment intent to capture. The payment intent must be
+    #   in the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the
+    #   `SETUP` capture strategy, in the `SAVED` status.
     #   @return [String]
     #
     # @!attribute [rw] capture_amount
-    #   The amount to capture. Omit to capture the remaining authorized
-    #   amount.
+    #   The amount to capture. If you omit it, the service captures the
+    #   remaining authorized amount, or, for the `SETUP` capture strategy,
+    #   charges the rest of the total amount.
     #   @return [Types::PaymentIntentAmount]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token identifying this capture. AWS SDKs and the CLI
-    #   generate one automatically.
+    #   A unique, case-sensitive identifier for this capture. The Amazon Web
+    #   Services SDKs and the Amazon Web Services CLI generate one
+    #   automatically.
     #
-    #   An intent can be captured more than once (partial captures), so the
-    #   service cannot tell a retry from a new capture on its own: the token
-    #   is what makes them distinguishable. Reuse the same clientToken when
-    #   retrying the same capture (the original result is returned and the
-    #   provider is not charged again); a new clientToken always requests a
-    #   new capture.
+    #   Because you can capture a payment intent more than once, the token
+    #   is what distinguishes a retry from a new capture. To retry a
+    #   capture, use the same `clientToken`: the original result is
+    #   returned, and the payment provider doesn't charge the buyer again.
+    #   A new `clientToken` always requests a new capture.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -1419,11 +1445,11 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for capturing a payment intent
+    # Response structure for capturing a payment intent.
     #
     # @!attribute [rw] payment_intent
-    #   The updated payment intent (status CAPTURED or PARTIALLY\_CAPTURED;
-    #   capturedAmount rolled up).
+    #   The updated payment intent, with the status `CAPTURED` or
+    #   `PARTIALLY_CAPTURED` and the updated `capturedAmount`.
     #   @return [Types::PaymentIntent]
     #
     # @!attribute [rw] capture
@@ -2275,7 +2301,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for creating a Buyer Approval URL.
+    # Request structure for creating a buyer approval URL.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -2290,17 +2316,19 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_id
-    #   The ID of the payment intent whose current version requires
-    #   approval.
+    #   The ID of the payment intent whose current version the buyer
+    #   approves.
     #   @return [String]
     #
     # @!attribute [rw] parent_origin
-    #   The exact origin that is permitted to embed the Buyer Approval
-    #   widget.
+    #   The exact origin of the web page that is permitted to embed the
+    #   buyer approval widget.
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token used to replay the original created URL response.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. A retry with the same token returns the
+    #   original URL.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -2319,10 +2347,10 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure containing the opaque Buyer Approval URL.
+    # Response structure for creating a buyer approval URL.
     #
     # @!attribute [rw] payment_intent_id
-    #   The ID of the payment intent the buyer approval URL is for.
+    #   The ID of the payment intent that the buyer approval URL is for.
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_version
@@ -2335,7 +2363,7 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] expires_at
-    #   Deadline for the first redemption of this URL.
+    #   The time by which the URL must first be opened.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrlResponse AWS API Documentation
@@ -2498,7 +2526,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for creating a payment intent
+    # Request structure for creating a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -2513,20 +2541,34 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] payment_connector_id
-    #   The connector used for this payment intent.
+    #   The ID of the payment connector that processes this payment intent.
     #   @return [String]
     #
     # @!attribute [rw] checkout_details
-    #   The checkout details for this payment intent including line items
-    #   and total amount.
+    #   The checkout details for this payment intent, including the line
+    #   items and the total amount.
     #   @return [Types::PaymentIntentCheckoutDetails]
     #
     # @!attribute [rw] capture_strategy
-    #   The capture timing strategy (INSTANT \| FUTURE).
+    #   When the funds are captured. Valid values:
+    #
+    #   * `INSTANT` - Captures the funds when the payment intent is
+    #     authorized.
+    #
+    #   * `FUTURE` - Holds the funds when the payment intent is authorized,
+    #     so that you can capture them later with `CapturePaymentIntent`.
+    #
+    #   * `SETUP` - Saves a payment method without charging it. The service
+    #     starts a Stripe-hosted Checkout Session in setup mode. Later
+    #     `CapturePaymentIntent` calls charge the saved payment method
+    #     off-session, one or more times, until the charges reach the total
+    #     amount. Use it with the `UPTO` amount mode. Supported for Stripe
+    #     payment connectors only.
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -2546,7 +2588,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for creating a payment intent
+    # Response structure for creating a payment intent.
     #
     # @!attribute [rw] payment_intent
     #   The payment intent that you created.
@@ -5586,7 +5628,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Request structure for getting a payment intent
+    # Request structure for getting a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -5601,7 +5643,7 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_id
-    #   The ID of the payment intent to retrieve.
+    #   The ID of the payment intent to get.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntentRequest AWS API Documentation
@@ -5615,7 +5657,7 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for getting a payment intent
+    # Response structure for getting a payment intent.
     #
     # @!attribute [rw] payment_intent
     #   The requested payment intent.
@@ -6371,6 +6413,9 @@ module Aws::BedrockAgentCore
     #   The `AUTHORIZATION_CODE` grant type is not supported for outbound
     #   authentication from a harness to an AgentCore Gateway, even when
     #   `defaultReturnUrl` is specified.
+    #
+    #   Scope discovery (`enableScopeDiscovery`) is not supported for
+    #   outbound authentication from a harness to an AgentCore Gateway.
     #   @return [Types::OAuthCredentialProvider]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/HarnessGatewayOutboundAuth AWS API Documentation
@@ -7411,7 +7456,7 @@ module Aws::BedrockAgentCore
       class Unknown < IngestPayloadType; end
     end
 
-    # Request structure for initiating a payment intent with a connector
+    # Request structure for initiating a payment intent.
     #
     # @!attribute [rw] user_id
     #   The user ID associated with this payment intent.
@@ -7430,7 +7475,8 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -7448,14 +7494,15 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Response structure for initiating a payment intent
+    # Response structure for initiating a payment intent.
     #
     # @!attribute [rw] payment_manager_arn
     #   The ARN of the payment manager.
     #   @return [String]
     #
     # @!attribute [rw] payment_connector_id
-    #   The ID of the payment connector that was initiated.
+    #   The ID of the payment connector that the payment intent was
+    #   initiated with.
     #   @return [String]
     #
     # @!attribute [rw] payment_intent_id
@@ -7463,16 +7510,18 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] partner_intent_reference
-    #   The partner reference identifier needed for frontend rendering.
+    #   The payment provider's reference for the payment session, which
+    #   your checkout page uses to show the provider's payment experience.
     #   @return [String]
     #
     # @!attribute [rw] partner_intent_data
-    #   Partner intent data needed for frontend rendering (stringified JSON
-    #   or encrypted string). For the SETUP capture strategy
-    #   (save-and-reuse), this carries the Stripe-hosted Checkout Session
-    #   URL the buyer opens to save a payment method with no charge — the
-    #   setup Checkout Session is created here, during
-    #   InitiatePaymentIntent, not at CreatePaymentIntent.
+    #   The data that your checkout page needs to show the payment
+    #   provider's payment experience.
+    #
+    #   For the `SETUP` capture strategy, this contains the URL of the
+    #   Stripe-hosted Checkout Session where the buyer saves a payment
+    #   method without being charged. `InitiatePaymentIntent` creates this
+    #   Checkout Session; `CreatePaymentIntent` doesn't.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntentResponse AWS API Documentation
@@ -9814,18 +9863,16 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # A merchant (payee) that receives the payment. Copied into the Payment
-    # Mandate `payee` from trusted server state when the buyer confirms; the
-    # agent does not supply it at authorization.
+    # The merchant (payee) that receives a payment.
     #
     # @!attribute [rw] name
-    #   The merchant name. The widget shows it to the buyer on the Trusted
-    #   Surface.
+    #   The name of the merchant. The buyer approval widget shows it to the
+    #   buyer.
     #   @return [String]
     #
     # @!attribute [rw] website
-    #   The optional website URL. The widget shows it so the buyer can
-    #   confirm the payee.
+    #   The website URL of the merchant. The buyer approval widget shows it
+    #   so that the buyer can confirm who they are paying.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/Merchant AWS API Documentation
@@ -10191,6 +10238,11 @@ module Aws::BedrockAgentCore
     #   The default return URL for the OAuth 2.0 authorization flow.
     #   @return [String]
     #
+    # @!attribute [rw] enable_scope_discovery
+    #   Scope discovery is not supported for outbound authentication from a
+    #   harness to an AgentCore Gateway.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/OAuthCredentialProvider AWS API Documentation
     #
     class OAuthCredentialProvider < Struct.new(
@@ -10198,7 +10250,8 @@ module Aws::BedrockAgentCore
       :scopes,
       :custom_parameters,
       :grant_type,
-      :default_return_url)
+      :default_return_url,
+      :enable_scope_discovery)
       SENSITIVE = [:custom_parameters]
       include Aws::Structure
     end
@@ -10305,9 +10358,10 @@ module Aws::BedrockAgentCore
       class Unknown < OutputConfig; end
     end
 
-    # PayPal token request. Takes no parameters. The service mints a
-    # short-lived OAuth2 bearer from the credential provider's PayPal
-    # client ID and client secret.
+    # PayPal token request parameters. This structure has no members. Set it
+    # to request a short-lived PayPal OAuth 2.0 access token, which the
+    # service creates from the client ID and client secret that the payment
+    # credential provider stores.
     #
     # @api private
     #
@@ -10315,28 +10369,34 @@ module Aws::BedrockAgentCore
     #
     class PayPalTokenRequestInput < Aws::EmptyStructure; end
 
-    # PayPal token response carrying the short-lived OAuth2 bearer and the
-    # environment it is valid in.
+    # PayPal token response, containing a short-lived OAuth 2.0 access token
+    # and the PayPal environment that the token is valid in.
     #
     # @!attribute [rw] bearer_token
-    #   Bearer credential for the Authorization header. A short-lived OAuth2
-    #   access token minted from the merchant's clientId/clientSecret. The
-    #   caller applies it as `Authorization: Bearer <bearerToken>`.
+    #   A short-lived PayPal OAuth 2.0 access token, created from the client
+    #   ID and client secret that the payment credential provider stores.
+    #   Send it in the `Authorization` header of PayPal API requests as a
+    #   bearer token.
     #   @return [String]
     #
     # @!attribute [rw] token_expiry
-    #   Unix timestamp (seconds) when the bearer token expires.
+    #   The time when the access token expires, as a Unix timestamp in
+    #   seconds.
     #   @return [Integer]
     #
     # @!attribute [rw] scope
-    #   Space-delimited OAuth2 scopes granted to the token, when PayPal
-    #   returns them.
+    #   The OAuth 2.0 scopes granted to the access token, separated by
+    #   spaces. Returned when PayPal provides them.
     #   @return [String]
     #
     # @!attribute [rw] environment
-    #   The provider's PayPal environment. The bearer is valid only against
-    #   this environment's API: https://api-m.paypal.com for LIVE,
-    #   https://api-m.sandbox.paypal.com for SANDBOX.
+    #   The PayPal environment that the access token is valid in. Use the
+    #   token only with that environment's API. Valid values:
+    #
+    #   * `LIVE` - The PayPal live environment (`https://api-m.paypal.com`).
+    #
+    #   * `SANDBOX` - The PayPal sandbox environment
+    #     (`https://api-m.sandbox.paypal.com`).
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PayPalTokenResponseOutput AWS API Documentation
@@ -10551,10 +10611,11 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Represents a payment intent
+    # A payment intent, which represents a buyer's intention to pay a
+    # merchant.
     #
     # @!attribute [rw] payment_intent_id
-    #   The unique identifier for this payment intent.
+    #   The ID of the payment intent.
     #   @return [String]
     #
     # @!attribute [rw] payment_manager_arn
@@ -10562,15 +10623,33 @@ module Aws::BedrockAgentCore
     #   @return [String]
     #
     # @!attribute [rw] version
-    #   The immutable version represented by this response.
+    #   The version of the payment intent that this response represents.
+    #   Buyer approval applies to a specific version.
     #   @return [Integer]
     #
     # @!attribute [rw] buyer_approval_status
-    #   Buyer Approval state for the current PaymentIntent version.
+    #   The buyer approval status of the current version of the payment
+    #   intent. Valid values:
+    #
+    #   * `BUYER_APPROVAL_REQUIRED` - The buyer hasn't started approving
+    #     the current version of the payment intent.
+    #
+    #   * `BUYER_APPROVAL_IN_PROGRESS` - The buyer opened the buyer approval
+    #     URL and hasn't decided yet.
+    #
+    #   * `BUYER_APPROVAL_CONFIRMED` - The buyer approved the current
+    #     version of the payment intent.
+    #
+    #   * `BUYER_APPROVAL_REJECTED` - The buyer declined the current version
+    #     of the payment intent.
+    #
+    #   * `BUYER_APPROVAL_EXPIRED` - The buyer approval expired before the
+    #     buyer decided.
     #   @return [String]
     #
     # @!attribute [rw] payment_connector_id
-    #   The single connector selected when this payment intent was created.
+    #   The ID of the payment connector that you specified when you created
+    #   the payment intent.
     #   @return [String]
     #
     # @!attribute [rw] checkout_details
@@ -10578,45 +10657,100 @@ module Aws::BedrockAgentCore
     #   @return [Types::PaymentIntentCheckoutDetails]
     #
     # @!attribute [rw] status
-    #   The current status of this payment intent.
+    #   The status of the payment intent. Valid values:
+    #
+    #   * `CREATED` - The payment intent was created.
+    #
+    #   * `INITIATED` - The payment intent was initiated with the payment
+    #     provider.
+    #
+    #   * `AUTHORIZED` - The funds are authorized (held) but not yet
+    #     captured. Applies to the `FUTURE` capture strategy.
+    #
+    #   * `PARTIALLY_CAPTURED` - Part of the authorized funds was captured,
+    #     and more captures can follow. For the `SETUP` capture strategy,
+    #     part of the total amount was charged off-session, and more charges
+    #     can follow until the total amount is reached.
+    #
+    #   * `CAPTURED` - The funds were captured.
+    #
+    #   * `FAILED` - The payment failed, for example because it was
+    #     declined, the authorization expired, or a terminal error occurred.
+    #
+    #   * `CANCELLED` - The payment intent was cancelled before
+    #     authorization, or its authorization was voided.
+    #
+    #   * `SAVE_PENDING` - For the `SETUP` capture strategy, the
+    #     Stripe-hosted setup Checkout Session was created and is waiting
+    #     for the buyer to save a payment method.
+    #
+    #   * `SAVED` - For the `SETUP` capture strategy, a payment method was
+    #     saved and can be charged off-session.
+    #
+    #   * `SAVE_FAILED` - For the `SETUP` capture strategy, the buyer
+    #     abandoned or failed to save a payment method. This status is
+    #     terminal.
+    #
+    #   * `REAUTH_REQUIRED` - For the `SETUP` capture strategy, the first
+    #     off-session charge requires the buyer to authenticate again. This
+    #     status is terminal. A later charge that requires authentication
+    #     fails without changing a `PARTIALLY_CAPTURED` payment intent.
+    #
+    #   * `PAYMENT_DECLINED` - For the `SETUP` capture strategy, the first
+    #     off-session charge against the saved payment method was declined.
+    #     This status is terminal. A later declined charge fails without
+    #     changing a `PARTIALLY_CAPTURED` payment intent.
     #   @return [String]
     #
     # @!attribute [rw] capture_strategy
-    #   The capture timing strategy for this intent (INSTANT \| FUTURE). Set
-    #   at CreatePaymentIntent.
+    #   When the funds are captured. You set it when you create the payment
+    #   intent. Valid values:
+    #
+    #   * `INSTANT` - Captures the funds when the payment intent is
+    #     authorized.
+    #
+    #   * `FUTURE` - Holds the funds when the payment intent is authorized,
+    #     so that you can capture them later with `CapturePaymentIntent`.
+    #
+    #   * `SETUP` - Saves a payment method without charging it. The service
+    #     starts a Stripe-hosted Checkout Session in setup mode. Later
+    #     `CapturePaymentIntent` calls charge the saved payment method
+    #     off-session, one or more times, until the charges reach the total
+    #     amount. Use it with the `UPTO` amount mode. Supported for Stripe
+    #     payment connectors only.
     #   @return [String]
     #
     # @!attribute [rw] authorized_amount
-    #   The amount held at Authorize (for FUTURE); normally equal to
-    #   checkoutDetails.totalAmount.
+    #   The amount held at authorization, for the `FUTURE` capture strategy.
+    #   It is normally equal to `checkoutDetails.totalAmount`.
     #   @return [Types::PaymentIntentAmount]
     #
     # @!attribute [rw] captured_amount
-    #   The cumulative amount captured across all captures (aggregate
-    #   roll-up).
+    #   The total amount captured across all captures.
     #   @return [Types::PaymentIntentAmount]
     #
     # @!attribute [rw] partner_intent_reference
-    #   The PSP session reference created by InitiatePaymentIntent.
+    #   The payment provider's reference for the payment session that
+    #   `InitiatePaymentIntent` created.
     #   @return [String]
     #
     # @!attribute [rw] partner_authorization_reference
-    #   The provider authorization reference produced at Authorize (Stripe
-    #   pi\_, PayPal authorization\_id, Amazon Pay chargeId). Consumed by
-    #   CapturePaymentIntent and CancelPaymentIntent.
+    #   The payment provider's authorization reference, such as the Stripe
+    #   PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay
+    #   charge ID. It is used to capture or cancel the payment intent.
     #   @return [String]
     #
     # @!attribute [rw] captures
-    #   The captures created against this intent (populated on Get). Empty
-    #   until first capture.
+    #   The captures of this payment intent, returned by `GetPaymentIntent`.
+    #   The list is empty until the first capture.
     #   @return [Array<Types::Capture>]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when this payment intent was created.
+    #   The time when the payment intent was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when this payment intent was last updated.
+    #   The time when the payment intent was last updated.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntent AWS API Documentation
@@ -10641,17 +10775,18 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Money amount with currency for payment intents, captures, and the
-    # mandates and buyer approvals that bind to them. Separate from
-    # `Amount`, which payment sessions use, so the currencies supported for
-    # traditional commerce can grow without widening session budgets.
+    # A monetary amount and its currency, for a payment intent or a capture.
     #
     # @!attribute [rw] value
     #   The numeric value of the amount.
     #   @return [String]
     #
     # @!attribute [rw] currency
-    #   The currency code for this amount.
+    #   The currency of the amount. Valid values:
+    #
+    #   * `USD` - US dollar.
+    #
+    #   * `EUR` - Euro.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntentAmount AWS API Documentation
@@ -10663,9 +10798,9 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # The non-item parts of a payment intent's total. Each amount is
-    # optional, must be zero or more, and must be in the same currency as
-    # `totalAmount`.
+    # The parts of a payment intent's total that aren't line items. Each
+    # amount is optional, must be zero or more, and must be in the same
+    # currency as `totalAmount`.
     #
     # @!attribute [rw] shipping
     #   The shipping charge for the order.
@@ -10690,47 +10825,52 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Checkout details for a payment intent
+    # The checkout details for a payment intent.
     #
     # @!attribute [rw] line_items
-    #   The line items included in this payment intent. When present, the
-    #   service requires the sum of `amount` × `quantity` across them, plus
+    #   The line items in this payment intent. When you provide line items,
+    #   the sum of `amount` × `quantity` across them, plus
     #   `amountBreakdown.shipping` and `amountBreakdown.tax`, minus
-    #   `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP
-    #   intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+    #   `amountBreakdown.discount`, must equal `totalAmount`. For a payment
+    #   intent that uses the `UPTO` amount mode, where `totalAmount` is a
+    #   maximum, the sum must not exceed it.
     #   @return [Array<Types::PaymentLineItem>]
     #
     # @!attribute [rw] total_amount
-    #   The total amount for this payment intent.
+    #   The total amount of this payment intent.
     #   @return [Types::PaymentIntentAmount]
     #
     # @!attribute [rw] amount_breakdown
-    #   The shipping, tax and discount that make up `totalAmount` alongside
-    #   the line items. Optional; absent means none of them apply.
+    #   The shipping, tax, and discount that make up `totalAmount` together
+    #   with the line items. If you omit it, none of them apply.
     #   @return [Types::PaymentIntentAmountBreakdown]
     #
     # @!attribute [rw] amount_mode
-    #   How to interpret totalAmount. EXACT (default) charges totalAmount
-    #   exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
-    #   flow: off-session charges accumulate up to it, and the service
-    #   rejects any charge that would take the total above it. Optional;
-    #   absent means EXACT, so existing callers are unaffected.
+    #   How the service interprets `totalAmount`. If you omit it, the
+    #   default is `EXACT`. Valid values:
+    #
+    #   * `EXACT` - Charges exactly the total amount. This is the default,
+    #     for a purchase that the buyer completes now.
+    #
+    #   * `UPTO` - Treats the total amount as a maximum. Off-session charges
+    #     can add up to this amount, and the service rejects any charge that
+    #     would take the total above it. Use it with the `SETUP` capture
+    #     strategy.
     #   @return [String]
     #
     # @!attribute [rw] return_url
-    #   The URL to redirect to after payment selection.
+    #   The URL to redirect the buyer to after they select a payment method.
     #   @return [String]
     #
     # @!attribute [rw] reference_id
-    #   The merchant's reference identifier. The service sends it to the
-    #   payment provider. Optional.
+    #   Your reference for this payment intent, such as an order number. The
+    #   service sends it to the payment provider.
     #   @return [String]
     #
     # @!attribute [rw] merchant
-    #   The merchant (payee) that receives this payment. The service copies
-    #   it into the Payment Mandate `payee` when the buyer confirms, so the
-    #   payee is trusted server state — the agent does not supply it at
-    #   authorization.
+    #   The merchant (payee) that receives this payment. The service records
+    #   the merchant when the buyer approves the payment intent, so the
+    #   agent doesn't provide it at authorization.
     #   @return [Types::Merchant]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentIntentCheckoutDetails AWS API Documentation
@@ -10747,14 +10887,14 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # A line item in a payment intent
+    # A line item in a payment intent.
     #
     # @!attribute [rw] sku
-    #   The SKU identifier for this line item.
+    #   The SKU of this line item.
     #   @return [String]
     #
     # @!attribute [rw] quantity
-    #   The quantity of this line item. Defaults to 1 if not specified.
+    #   The quantity of this line item. Must be at least 1.
     #   @return [Integer]
     #
     # @!attribute [rw] amount
@@ -10905,12 +11045,13 @@ module Aws::BedrockAgentCore
     #   @return [Types::StripePrivyTokenRequestInput]
     #
     # @!attribute [rw] stripe_token_request
-    #   Request for the Stripe restricted key that the credential provider
-    #   stores.
+    #   The Stripe token request. Returns the Stripe restricted key that the
+    #   payment credential provider stores.
     #   @return [Types::StripeTokenRequestInput]
     #
     # @!attribute [rw] pay_pal_token_request
-    #   Request for a short-lived PayPal OAuth2 access token.
+    #   The PayPal token request. Returns a short-lived PayPal OAuth 2.0
+    #   access token.
     #   @return [Types::PayPalTokenRequestInput]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentTokenRequestInput AWS API Documentation
@@ -10945,12 +11086,12 @@ module Aws::BedrockAgentCore
     #   @return [Types::StripePrivyTokenResponseOutput]
     #
     # @!attribute [rw] stripe_token_response
-    #   The Stripe restricted key that the credential provider stores.
+    #   The Stripe token response, containing the Stripe restricted key.
     #   @return [Types::StripeTokenResponseOutput]
     #
     # @!attribute [rw] pay_pal_token_response
-    #   The short-lived PayPal OAuth2 access token and the environment it is
-    #   valid in.
+    #   The PayPal token response, containing a short-lived OAuth 2.0 access
+    #   token and its PayPal environment.
     #   @return [Types::PayPalTokenResponseOutput]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/PaymentTokenResponseOutput AWS API Documentation
@@ -13270,23 +13411,12 @@ module Aws::BedrockAgentCore
       include Aws::Structure
     end
 
-    # Stripe token request. Intentionally empty: the vend takes no
-    # parameters.
+    # Stripe token request parameters. This structure has no members. Set it
+    # to request the Stripe restricted key that the payment credential
+    # provider stores.
     #
-    # The member exists because paymentTokenRequest is @required and a union
-    # needs exactly one member set, so a Stripe caller has to select this
-    # one. Nothing about the request varies the result.
-    #
-    # No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner,
-    # so the declared path cannot constrain anything. A signature is valid
-    # only over the call it was computed for; a restricted key is not, and
-    # the caller can send it to any path Stripe accepts. What limits a
-    # restricted key is the scope the merchant set on it in the Stripe
-    # Dashboard.
-    #
-    # No requestHost: there is a single Stripe host, api.stripe.com, in live
-    # and test mode alike, and the mode comes from the key rather than from
-    # the caller.
+    # A Stripe restricted key can access only the resources that the
+    # merchant granted it in the Stripe Dashboard.
     #
     # @api private
     #
@@ -13294,26 +13424,20 @@ module Aws::BedrockAgentCore
     #
     class StripeTokenRequestInput < Aws::EmptyStructure; end
 
-    # Stripe token response carrying the bearer credential for the
-    # Authorization header.
-    #
-    # One member, because that is all a bearer partner needs. A MANUAL
-    # restricted key does not expire and only the merchant can revoke it, so
-    # there is no expiry to report. Task 06's QUICK\_CREATE tokens do
-    # expire; adding an optional expiry member then is additive and breaks
-    # no client.
+    # Stripe token response, containing the restricted key and, when the
+    # payment credential provider stores one, the publishable key.
     #
     # @!attribute [rw] bearer_token
-    #   Bearer credential for the Authorization header. A merchant-created
-    #   restricted key (rk\_live\_* or rk\_test\_*) for a MANUAL
-    #   connector. The caller applies it as `Authorization: Bearer
-    #   <bearerToken>`.
+    #   The Stripe restricted key that the payment credential provider
+    #   stores, with the `rk_live_` or `rk_test_` prefix. Send it in the
+    #   `Authorization` header of Stripe API requests as a bearer token.
     #   @return [String]
     #
     # @!attribute [rw] publishable_key
-    #   Stripe publishable key (pk\_live\_* or pk\_test\_*). Present only
-    #   when one is stored on the provider. Public by design, so the caller
-    #   returns it to the browser for the Payment Element.
+    #   The Stripe publishable key, with the `pk_live_` or `pk_test_`
+    #   prefix. Returned only when the payment credential provider stores
+    #   one. A publishable key is meant for browser code, such as the Stripe
+    #   Payment Element.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/StripeTokenResponseOutput AWS API Documentation

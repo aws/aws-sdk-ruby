@@ -2237,6 +2237,7 @@ module Aws::BedrockAgentCoreControl
     #           enable_response_streaming: false,
     #         },
     #         disable_mcp_list_tools_pagination: false,
+    #         listing_failure_mode: "FAIL_FAST", # accepts FAIL_FAST, SKIP_FAILED
     #       },
     #     },
     #     authorizer_type: "CUSTOM_JWT", # required, accepts CUSTOM_JWT, AWS_IAM, NONE, AUTHENTICATE_ONLY
@@ -2379,6 +2380,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -3095,6 +3097,7 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #             default_return_url: "OAuthDefaultReturnUrl",
+    #             enable_scope_discovery: false,
     #           },
     #           api_key_credential_provider: {
     #             provider_arn: "ApiKeyCredentialProviderArn", # required
@@ -3249,6 +3252,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
@@ -3598,6 +3602,7 @@ module Aws::BedrockAgentCoreControl
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -3796,6 +3801,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -6918,6 +6924,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -8580,6 +8587,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -8960,6 +8968,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
@@ -9080,6 +9089,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -13332,6 +13342,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
@@ -14604,6 +14615,7 @@ module Aws::BedrockAgentCoreControl
     #           enable_response_streaming: false,
     #         },
     #         disable_mcp_list_tools_pagination: false,
+    #         listing_failure_mode: "FAIL_FAST", # accepts FAIL_FAST, SKIP_FAILED
     #       },
     #     },
     #     authorizer_type: "CUSTOM_JWT", # required, accepts CUSTOM_JWT, AWS_IAM, NONE, AUTHENTICATE_ONLY
@@ -14751,6 +14763,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -15422,6 +15435,7 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #             default_return_url: "OAuthDefaultReturnUrl",
+    #             enable_scope_discovery: false,
     #           },
     #           api_key_credential_provider: {
     #             provider_arn: "ApiKeyCredentialProviderArn", # required
@@ -15576,6 +15590,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
@@ -15934,6 +15949,7 @@ module Aws::BedrockAgentCoreControl
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -16131,6 +16147,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -18678,7 +18695,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.101.0'
+      context[:gem_version] = '1.102.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

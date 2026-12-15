@@ -10559,6 +10559,9 @@ module Aws::SageMaker
     #           group_patterns: ["GroupNamePattern"], # required
     #         },
     #       ],
+    #       event_bridge_configuration: {
+    #         event_bus_name: "EventBusName", # required
+    #       },
     #     },
     #     idc_config: {
     #       instance_arn: "InstanceArn", # required
@@ -21328,6 +21331,7 @@ module Aws::SageMaker
     #   resp.application_config.role_group_assignments[0].role_name #=> String
     #   resp.application_config.role_group_assignments[0].group_patterns #=> Array
     #   resp.application_config.role_group_assignments[0].group_patterns[0] #=> String
+    #   resp.application_config.event_bridge_configuration.event_bus_name #=> String
     #   resp.auth_type #=> String, one of "IAM", "IDC"
     #   resp.enable_iam_session_based_identity #=> Boolean
     #   resp.error.code #=> String
@@ -37224,6 +37228,9 @@ module Aws::SageMaker
     #           group_patterns: ["GroupNamePattern"], # required
     #         },
     #       ],
+    #       event_bridge_configuration: {
+    #         event_bus_name: "EventBusName", # required
+    #       },
     #     },
     #     idc_config: {
     #       instance_arn: "InstanceArn", # required
@@ -38465,7 +38472,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.424.0'
+      context[:gem_version] = '1.425.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

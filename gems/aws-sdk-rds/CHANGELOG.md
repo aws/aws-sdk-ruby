@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.342.0 (2026-12-15)
+------------------
+
+* Feature - Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+
 1.341.0 (2026-12-14)
 ------------------
 

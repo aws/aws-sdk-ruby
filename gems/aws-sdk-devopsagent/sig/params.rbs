@@ -216,6 +216,15 @@ module Aws
       ]?
     }
 
+      type notification_policy = {
+      delivery: ("ENABLED" | "DISABLED")?,
+      filter: {
+        priorities: Array[("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "MINIMAL")]?,
+        source_association_ids: Array[::String]?,
+        excluded_triage_outcomes: Array[("LINKED" | "SKIPPED")]?
+      }?
+    }
+
       type asset_file_content = {
       path: ::String,
       body: {

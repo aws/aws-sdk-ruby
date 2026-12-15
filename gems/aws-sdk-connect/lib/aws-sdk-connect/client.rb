@@ -8629,6 +8629,7 @@ module Aws::Connect
     #   resp.contact.cases #=> Array
     #   resp.contact.cases[0].case_id #=> String
     #   resp.contact.cases[0].case_reference_number #=> String
+    #   resp.contact.cases[0].case_reference_id #=> String
     #   resp.contact.contact_details.name #=> String
     #   resp.contact.contact_details.description #=> String
     #   resp.contact.outbound_strategy.type #=> String, one of "AGENT_FIRST"
@@ -16248,6 +16249,7 @@ module Aws::Connect
     #   * {Types::GetTrafficDistributionResponse#arn #arn} => String
     #   * {Types::GetTrafficDistributionResponse#sign_in_config #sign_in_config} => Types::SignInConfig
     #   * {Types::GetTrafficDistributionResponse#agent_config #agent_config} => Types::AgentConfig
+    #   * {Types::GetTrafficDistributionResponse#channels_config #channels_config} => Types::ChannelsConfig
     #   * {Types::GetTrafficDistributionResponse#last_failover_time #last_failover_time} => Time
     #
     # @example Request syntax with placeholder values
@@ -16269,6 +16271,9 @@ module Aws::Connect
     #   resp.agent_config.distributions #=> Array
     #   resp.agent_config.distributions[0].region #=> String
     #   resp.agent_config.distributions[0].percentage #=> Integer
+    #   resp.channels_config.distributions #=> Array
+    #   resp.channels_config.distributions[0].region #=> String
+    #   resp.channels_config.distributions[0].enabled #=> Boolean
     #   resp.last_failover_time #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/GetTrafficDistribution AWS API Documentation
@@ -32103,6 +32108,19 @@ module Aws::Connect
     # @option params [Types::AgentConfig] :agent_config
     #   The distribution of agents between the instance and its replica(s).
     #
+    # @option params [Types::ChannelsConfig] :channels_config
+    #   Specifies the distribution of every channel, including queued
+    #   callbacks, in one request. If you also include `TelephonyConfig`,
+    #   `AgentConfig`, or `SignInConfig`, Amazon Connect uses that
+    #   distribution for its channel and applies `ChannelsConfig` to the
+    #   remaining channels.
+    #
+    #   Use `ChannelsConfig` to shift customer first callbacks between
+    #   Regions. It doesn't affect agent first callbacks. You can use it only
+    #   on a default `TrafficDistributionGroup`. If you call
+    #   `UpdateTrafficDistribution` with `ChannelsConfig` on a non-default
+    #   `TrafficDistributionGroup`, you get an `InvalidRequestException`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -32130,6 +32148,14 @@ module Aws::Connect
     #         {
     #           region: "AwsRegion", # required
     #           percentage: 1, # required
+    #         },
+    #       ],
+    #     },
+    #     channels_config: {
+    #       distributions: [ # required
+    #         {
+    #           region: "AwsRegion", # required
+    #           enabled: false, # required
     #         },
     #       ],
     #     },
@@ -33013,7 +33039,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.308.0'
+      context[:gem_version] = '1.309.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

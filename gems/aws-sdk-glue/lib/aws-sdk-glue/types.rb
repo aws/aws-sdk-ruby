@@ -12716,12 +12716,25 @@ module Aws::Glue
     #   The data type of the column for the distribution.
     #   @return [String]
     #
+    # @!attribute [rw] null_count
+    #   The number of rows with a null value in the column. Null values are
+    #   not included in any bin.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tail_count
+    #   The number of rows in values that are not included in the bins
+    #   because they are less frequent than the values returned. Applies
+    #   only to value distributions.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DistributionData AWS API Documentation
     #
     class DistributionData < Struct.new(
       :bin_edges,
       :count,
-      :data_type)
+      :data_type,
+      :null_count,
+      :tail_count)
       SENSITIVE = []
       include Aws::Structure
     end

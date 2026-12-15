@@ -4925,6 +4925,7 @@ module Aws::RDS
     #         ],
     #       },
     #     ],
+    #     kms_key_id: "String",
     #     manage_master_user_password: false,
     #     master_user_secret_kms_key_id: "String",
     #   })
@@ -5593,6 +5594,32 @@ module Aws::RDS
     #   * `auto-backup` - The DB instance's automated backup.
     #
     #   ^
+    # @option options [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the
+    #   restored DB instance.
+    #
+    #   The Amazon Web Services KMS key identifier is the key ARN, key ID,
+    #   alias ARN, or alias name for the KMS key.
+    #
+    #   If you specify a value for the `KmsKeyId` parameter, Amazon RDS
+    #   encrypts the restored DB instance with the specified KMS key. You can
+    #   use this parameter to do the following:
+    #
+    #   * Encrypt a DB instance that you restore from an unencrypted source DB
+    #     instance or automated backup.
+    #
+    #   * Re-encrypt the restored DB instance with a different KMS key from
+    #     the one that encrypts the source DB instance or automated backup.
+    #
+    #   If you don't specify a value for the `KmsKeyId` parameter, the
+    #   following occurs:
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` is
+    #     encrypted, then Amazon RDS encrypts the restored DB instance with
+    #     the KMS key that was used to encrypt the source DB instance.
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` isn't
+    #     encrypted, then the restored DB instance isn't encrypted.
     # @option options [Boolean] :manage_master_user_password
     #   Specifies whether to manage the master user password with Amazon Web
     #   Services Secrets Manager in the restored DB instance.

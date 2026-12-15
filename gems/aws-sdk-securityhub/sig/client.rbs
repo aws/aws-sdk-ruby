@@ -4487,6 +4487,7 @@ module Aws
         def hub_v2_arn: () -> ::String
         def subscribed_at: () -> ::String
         def features: () -> ::Hash[::String, Types::FeatureDetail]
+        def security_hub_plan: () -> ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#describe_security_hub_v2-instance_method
       def describe_security_hub_v2: (
@@ -4636,7 +4637,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#enable_security_hub_v2-instance_method
       def enable_security_hub_v2: (
-                                    ?tags: Hash[::String, ::String]
+                                    ?tags: Hash[::String, ::String],
+                                    ?security_hub_plan: ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
                                   ) -> _EnableSecurityHubV2ResponseSuccess
                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableSecurityHubV2ResponseSuccess
 
@@ -5736,6 +5738,16 @@ module Aws
                                                ?control_finding_generator: ("STANDARD_CONTROL" | "SECURITY_CONTROL")
                                              ) -> _UpdateSecurityHubConfigurationResponseSuccess
                                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSecurityHubConfigurationResponseSuccess
+
+      interface _UpdateSecurityHubV2ResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSecurityHubV2Response]
+        def hub_v2_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#update_security_hub_v2-instance_method
+      def update_security_hub_v2: (
+                                    security_hub_plan: ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
+                                  ) -> _UpdateSecurityHubV2ResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSecurityHubV2ResponseSuccess
 
       interface _UpdateStandardsControlResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateStandardsControlResponse]

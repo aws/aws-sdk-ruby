@@ -354,6 +354,14 @@ module Aws::DevOpsAgent
     NewRelicServiceAuthorizationConfig = Shapes::UnionShape.new(name: 'NewRelicServiceAuthorizationConfig')
     NewRelicServiceDetails = Shapes::StructureShape.new(name: 'NewRelicServiceDetails')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
+    NotificationDeliveryStatus = Shapes::StringShape.new(name: 'NotificationDeliveryStatus')
+    NotificationFilter = Shapes::StructureShape.new(name: 'NotificationFilter')
+    NotificationFilterAssociationIdList = Shapes::ListShape.new(name: 'NotificationFilterAssociationIdList')
+    NotificationFilterPriority = Shapes::StringShape.new(name: 'NotificationFilterPriority')
+    NotificationFilterPriorityList = Shapes::ListShape.new(name: 'NotificationFilterPriorityList')
+    NotificationFilterTriageOutcome = Shapes::StringShape.new(name: 'NotificationFilterTriageOutcome')
+    NotificationFilterTriageOutcomeList = Shapes::ListShape.new(name: 'NotificationFilterTriageOutcomeList')
+    NotificationPolicy = Shapes::StructureShape.new(name: 'NotificationPolicy')
     OAuthAdditionalStepDetails = Shapes::StructureShape.new(name: 'OAuthAdditionalStepDetails')
     OAuthScope = Shapes::StringShape.new(name: 'OAuthScope')
     OperatorAppUrl = Shapes::StringShape.new(name: 'OperatorAppUrl')
@@ -781,6 +789,7 @@ module Aws::DevOpsAgent
     AssociateServiceInput.add_member(:service_id, Shapes::ShapeRef.new(shape: ServiceId, required: true, location_name: "serviceId"))
     AssociateServiceInput.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     AssociateServiceInput.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    AssociateServiceInput.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     AssociateServiceInput.struct_class = Types::AssociateServiceInput
 
     AssociateServiceOutput.add_member(:association, Shapes::ShapeRef.new(shape: Association, required: true, location_name: "association"))
@@ -795,6 +804,7 @@ module Aws::DevOpsAgent
     Association.add_member(:service_id, Shapes::ShapeRef.new(shape: ServiceId, required: true, location_name: "serviceId"))
     Association.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     Association.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    Association.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     Association.struct_class = Types::Association
 
     AssociationCapabilities.key = Shapes::ShapeRef.new(shape: CapabilityType)
@@ -1608,6 +1618,21 @@ module Aws::DevOpsAgent
     NewRelicServiceDetails.add_member(:authorization_config, Shapes::ShapeRef.new(shape: NewRelicServiceAuthorizationConfig, required: true, location_name: "authorizationConfig"))
     NewRelicServiceDetails.struct_class = Types::NewRelicServiceDetails
 
+    NotificationFilter.add_member(:priorities, Shapes::ShapeRef.new(shape: NotificationFilterPriorityList, location_name: "priorities"))
+    NotificationFilter.add_member(:source_association_ids, Shapes::ShapeRef.new(shape: NotificationFilterAssociationIdList, location_name: "sourceAssociationIds"))
+    NotificationFilter.add_member(:excluded_triage_outcomes, Shapes::ShapeRef.new(shape: NotificationFilterTriageOutcomeList, location_name: "excludedTriageOutcomes"))
+    NotificationFilter.struct_class = Types::NotificationFilter
+
+    NotificationFilterAssociationIdList.member = Shapes::ShapeRef.new(shape: AssociationId)
+
+    NotificationFilterPriorityList.member = Shapes::ShapeRef.new(shape: NotificationFilterPriority)
+
+    NotificationFilterTriageOutcomeList.member = Shapes::ShapeRef.new(shape: NotificationFilterTriageOutcome)
+
+    NotificationPolicy.add_member(:delivery, Shapes::ShapeRef.new(shape: NotificationDeliveryStatus, location_name: "delivery"))
+    NotificationPolicy.add_member(:filter, Shapes::ShapeRef.new(shape: NotificationFilter, location_name: "filter"))
+    NotificationPolicy.struct_class = Types::NotificationPolicy
+
     OAuthAdditionalStepDetails.add_member(:authorization_url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "authorizationUrl"))
     OAuthAdditionalStepDetails.struct_class = Types::OAuthAdditionalStepDetails
 
@@ -2298,6 +2323,7 @@ module Aws::DevOpsAgent
     UpdateAssociationInput.add_member(:association_id, Shapes::ShapeRef.new(shape: AssociationId, required: true, location: "uri", location_name: "associationId"))
     UpdateAssociationInput.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     UpdateAssociationInput.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    UpdateAssociationInput.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     UpdateAssociationInput.struct_class = Types::UpdateAssociationInput
 
     UpdateAssociationOutput.add_member(:association, Shapes::ShapeRef.new(shape: Association, required: true, location_name: "association"))

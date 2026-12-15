@@ -1,8 +1,8 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "ListFulfillmentOptionsFailure",
-    "operationName" : "ListFulfillmentOptions",
+    "id" : "GetProductFailure",
+    "operationName" : "GetProduct",
     "input" : {
       "productId" : "non-existent-product-id"
     },
@@ -18,45 +18,28 @@
       "useAccountIdRouting" : true
     }
   }, {
+    "id" : "BatchGetOfferSuccess",
+    "operationName" : "BatchGetOffer",
+    "input" : {
+      "requests" : [ {
+        "offerId" : "non-existent-offer-id"
+      } ]
+    },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
     "id" : "ListListingAttributesFailure",
     "operationName" : "ListListingAttributes",
     "input" : {
       "listingId" : "non-existent-listing-id",
       "attributeTypes" : [ "CASE_STUDY" ]
-    },
-    "expectation" : {
-      "failure" : {
-        "errorId" : "ResourceNotFoundException"
-      }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetOfferFailure",
-    "operationName" : "GetOffer",
-    "input" : {
-      "offerId" : "non-existent-offer-id"
-    },
-    "expectation" : {
-      "failure" : {
-        "errorId" : "ResourceNotFoundException"
-      }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetOfferSetFailure",
-    "operationName" : "GetOfferSet",
-    "input" : {
-      "offerSetId" : "non-existent-offerset-id"
     },
     "expectation" : {
       "failure" : {
@@ -87,11 +70,66 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "SearchListingsSuccess",
-    "operationName" : "SearchListings",
-    "input" : { },
+    "id" : "BatchGetProductSuccess",
+    "operationName" : "BatchGetProduct",
+    "input" : {
+      "requests" : [ {
+        "productId" : "non-existent-product-id"
+      } ]
+    },
     "expectation" : {
       "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOfferSetFailure",
+    "operationName" : "GetOfferSet",
+    "input" : {
+      "offerSetId" : "non-existent-offerset-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetPrincipalOfferFailure",
+    "operationName" : "GetPrincipalOffer",
+    "input" : {
+      "principalOfferId" : "non-existent-principal-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOfferFailure",
+    "operationName" : "GetOffer",
+    "input" : {
+      "offerId" : "non-existent-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
     },
     "config" : {
       "region" : "us-east-1",
@@ -117,8 +155,8 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetProductFailure",
-    "operationName" : "GetProduct",
+    "id" : "ListFulfillmentOptionsFailure",
+    "operationName" : "ListFulfillmentOptions",
     "input" : {
       "productId" : "non-existent-product-id"
     },
@@ -136,6 +174,36 @@
   }, {
     "id" : "SearchFacetsSuccess",
     "operationName" : "SearchFacets",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetPrincipalOfferTermsFailure",
+    "operationName" : "GetPrincipalOfferTerms",
+    "input" : {
+      "principalOfferId" : "non-existent-principal-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "SearchListingsSuccess",
+    "operationName" : "SearchListings",
     "input" : { },
     "expectation" : {
       "success" : { }

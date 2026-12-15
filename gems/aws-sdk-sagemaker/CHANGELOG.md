@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.425.0 (2026-12-15)
+------------------
+
+* Feature - Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+
 1.424.0 (2026-12-14)
 ------------------
 

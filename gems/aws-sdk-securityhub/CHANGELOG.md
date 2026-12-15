@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.185.0 (2026-12-15)
+------------------
+
+* Feature - This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+
 1.184.0 (2026-12-14)
 ------------------
 

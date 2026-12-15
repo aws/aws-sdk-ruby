@@ -280,6 +280,7 @@ module Aws
                          ]?
                        }
                      ],
+                     ?kms_key_id: ::String,
                      ?manage_master_user_password: bool,
                      ?master_user_secret_kms_key_id: ::String
                    ) -> DBInstance

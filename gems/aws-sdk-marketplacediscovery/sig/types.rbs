@@ -59,12 +59,99 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class ApiAccessConfiguration
+      attr_accessor registration_with_seller: Types::ApiRegistrationWithSellerConfiguration
+      attr_accessor agentic_commerce: Types::ApiAgenticCommerceConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class RegistrationWithSeller < ApiAccessConfiguration
+      end
+      class AgenticCommerce < ApiAccessConfiguration
+      end
+      class Unknown < ApiAccessConfiguration
+      end
+    end
+
+    class ApiAgenticCommerceConfiguration
+      attr_accessor payment_protocols: ::Array[("X402")]
+      attr_accessor public_key_source: Types::ApiPublicKeySource
+      SENSITIVE: []
+    end
+
+    class ApiEndpoint
+      attr_accessor name: ::String
+      attr_accessor endpoint_type: ("STATIC" | "DYNAMIC")
+      attr_accessor endpoint_url: ::String
+      attr_accessor description: ::String
+      attr_accessor authorization_types: ::Array[("API_KEY" | "OAUTH2" | "PAYMENT_TOKEN")]
+      attr_accessor integration_protocols: ::Array[Types::ApiIntegrationProtocol]
+      attr_accessor schemas: ::Array[Types::ApiEndpointSchema]
+      attr_accessor endpoint_url_parameters: ::Array[Types::ApiEndpointUrlParameter]
+      attr_accessor estimated_cost_description: ::String
+      SENSITIVE: []
+    end
+
+    class ApiEndpointSchema
+      attr_accessor endpoint_schema_type: ("OPEN_API" | "SMITHY_AST")
+      attr_accessor schema_url: ::String
+      SENSITIVE: []
+    end
+
+    class ApiEndpointUrlParameter
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor default_value: ::String
+      SENSITIVE: []
+    end
+
     class ApiFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor usage_instructions: ::String
       attr_accessor aws_supported_services: ::Array[Types::AwsSupportedService]
+      attr_accessor available_from_time: ::Time
+      attr_accessor api_type: ("AGENT" | "GUARDRAIL" | "KNOWLEDGE_BASE" | "MCP_SERVER" | "OTHER")
+      attr_accessor quick_launch: ("ENABLED" | "DISABLED")
+      attr_accessor endpoints: ::Array[Types::ApiEndpoint]
+      attr_accessor access_models: ::Array[Types::ApiAccessConfiguration]
+      SENSITIVE: []
+    end
+
+    class ApiIntegrationProtocol
+      attr_accessor integration_protocol_type: ("A2A" | "MCP")
+      attr_accessor usage_instructions: ::String
+      SENSITIVE: []
+    end
+
+    class ApiJwksKeySource
+      attr_accessor jwks_uri: ::String
+      SENSITIVE: []
+    end
+
+    class ApiKmsKeySource
+      attr_accessor alias_arn: ::String
+      attr_accessor role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ApiPublicKeySource
+      attr_accessor jwks_key_source: Types::ApiJwksKeySource
+      attr_accessor kms_key_source: Types::ApiKmsKeySource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class JwksKeySource < ApiPublicKeySource
+      end
+      class KmsKeySource < ApiPublicKeySource
+      end
+      class Unknown < ApiPublicKeySource
+      end
+    end
+
+    class ApiRegistrationWithSellerConfiguration
+      attr_accessor fulfillment_url: ::String
       SENSITIVE: []
     end
 
@@ -84,9 +171,50 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class BatchGetError
+      attr_accessor identifier: ::String
+      attr_accessor code: ("RESOURCE_NOT_FOUND" | "INTERNAL_SERVICE_ERROR")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferInput
+      attr_accessor requests: ::Array[Types::BatchGetOfferRequestEntry]
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferOutput
+      attr_accessor offers: ::Array[Types::GetOfferResult]
+      attr_accessor errors: ::Array[Types::BatchGetError]
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferRequestEntry
+      attr_accessor locale: ::String
+      attr_accessor offer_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetProductInput
+      attr_accessor requests: ::Array[Types::BatchGetProductRequestEntry]
+      SENSITIVE: []
+    end
+
+    class BatchGetProductOutput
+      attr_accessor products: ::Array[Types::GetProductResult]
+      attr_accessor errors: ::Array[Types::BatchGetError]
+      SENSITIVE: []
+    end
+
+    class BatchGetProductRequestEntry
+      attr_accessor locale: ::String
+      attr_accessor product_id: ::String
+      SENSITIVE: []
+    end
+
     class ByolPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       SENSITIVE: []
     end
 
@@ -138,9 +266,17 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class CommitmentTerm
+      attr_accessor id: ::String
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
+      attr_accessor currency_code: ::String
+      attr_accessor total_amount: ::String
+      SENSITIVE: []
+    end
+
     class ConfigurableUpfrontPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor rate_cards: ::Array[Types::ConfigurableUpfrontRateCardItem]
       SENSITIVE: []
@@ -203,10 +339,42 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class DimensionDiscount
+      attr_accessor dimension_key: ::String
+      attr_accessor display_name: ::String
+      attr_accessor discount_percentage: ::String
+      SENSITIVE: []
+    end
+
     class DimensionLabel
       attr_accessor label_type: ("Region" | "SagemakerOption")
       attr_accessor label_value: ::String
       attr_accessor display_name: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountAppliesTo
+      attr_accessor products: ::Array[Types::DiscountProduct]
+      SENSITIVE: []
+    end
+
+    class DiscountPricingTerm
+      attr_accessor id: ::String
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
+      attr_accessor discounts: ::Array[Types::DiscountRule]
+      SENSITIVE: []
+    end
+
+    class DiscountProduct
+      attr_accessor id: ::String
+      attr_accessor product_name: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountRule
+      attr_accessor applies_to: Types::DiscountAppliesTo
+      attr_accessor dimension_discounts: ::Array[Types::DimensionDiscount]
+      attr_accessor price_protection: ("Enabled" | "Disabled")
       SENSITIVE: []
     end
 
@@ -271,7 +439,7 @@ module Aws::MarketplaceDiscovery
 
     class FixedUpfrontPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor duration: ::String
       attr_accessor price: ::String
@@ -281,7 +449,7 @@ module Aws::MarketplaceDiscovery
 
     class FreeTrialPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor duration: ::String
       attr_accessor grants: ::Array[Types::GrantItem]
       SENSITIVE: []
@@ -405,6 +573,24 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class GetOfferResult
+      attr_accessor locale: ::String
+      attr_accessor offer_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor offer_name: ::String
+      attr_accessor expiration_time: ::Time
+      attr_accessor available_from_time: ::Time
+      attr_accessor seller_of_record: Types::SellerInformation
+      attr_accessor associated_entities: ::Array[Types::OfferAssociatedEntity]
+      attr_accessor agreement_proposal_id: ::String
+      attr_accessor replacement_agreement_id: ::String
+      attr_accessor amendment_agreement_id: ::String
+      attr_accessor pricing_model: Types::PricingModel
+      attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      attr_accessor seller_compliance_documents: ::Hash[::String, ::Array[Types::SellerComplianceDocument]]
+      SENSITIVE: []
+    end
+
     class GetOfferSetInput
       attr_accessor locale: ::String
       attr_accessor offer_set_id: ::String
@@ -440,6 +626,40 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class GetPrincipalOfferInput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferOutput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor principal_offer_name: ::String
+      attr_accessor available_from_time: ::Time
+      attr_accessor expiration_time: ::Time
+      attr_accessor seller_of_record: Types::SellerInformation
+      attr_accessor agreement_proposal_id: ::String
+      attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferTermsInput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferTermsOutput
+      attr_accessor locale: ::String
+      attr_accessor terms: ::Array[Types::PrincipalOfferTerm]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class GetProductInput
       attr_accessor locale: ::String
       attr_accessor product_id: ::String
@@ -447,6 +667,27 @@ module Aws::MarketplaceDiscovery
     end
 
     class GetProductOutput
+      attr_accessor locale: ::String
+      attr_accessor product_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor product_name: ::String
+      attr_accessor manufacturer: Types::SellerInformation
+      attr_accessor deployed_on_aws: ("DEPLOYED" | "NOT_DEPLOYED" | "NOT_APPLICABLE")
+      attr_accessor short_description: ::String
+      attr_accessor long_description: ::String
+      attr_accessor logo_thumbnail_url: ::String
+      attr_accessor fulfillment_option_summaries: ::Array[Types::FulfillmentOptionSummary]
+      attr_accessor categories: ::Array[Types::Category]
+      attr_accessor highlights: ::Array[::String]
+      attr_accessor promotional_media: ::Array[Types::PromotionalMedia]
+      attr_accessor resources: ::Array[Types::Resource]
+      attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
+      attr_accessor listing_id: ::String
+      attr_accessor purchase_indicators: ::Array[Types::PurchaseIndicator]
+      SENSITIVE: []
+    end
+
+    class GetProductResult
       attr_accessor locale: ::String
       attr_accessor product_id: ::String
       attr_accessor catalog: ::String
@@ -503,7 +744,7 @@ module Aws::MarketplaceDiscovery
 
     class LegalTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor documents: ::Array[Types::DocumentItem]
       SENSITIVE: []
     end
@@ -623,6 +864,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor case_studies_summary: Types::CaseStudiesSummary
       attr_accessor use_case_summary: Types::UseCaseSummary
       attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
+      attr_accessor payment_protocols: ::Array[Types::PaymentProtocol]
       SENSITIVE: []
     end
 
@@ -633,7 +875,7 @@ module Aws::MarketplaceDiscovery
 
     class NetPaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor payment_due_period: ::String
       SENSITIVE: []
     end
@@ -677,6 +919,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor validity_term: Types::ValidityTerm
       attr_accessor variable_payment_term: Types::VariablePaymentTerm
       attr_accessor net_payment_term: Types::NetPaymentTerm
+      attr_accessor commitment_term: Types::CommitmentTerm
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -706,8 +949,16 @@ module Aws::MarketplaceDiscovery
       end
       class NetPaymentTerm < OfferTerm
       end
+      class CommitmentTerm < OfferTerm
+      end
       class Unknown < OfferTerm
       end
+    end
+
+    class PaymentProtocol
+      attr_accessor payment_protocol_type: ("X402")
+      attr_accessor display_name: ::String
+      SENSITIVE: []
     end
 
     class PaymentScheduleEntry
@@ -719,7 +970,7 @@ module Aws::MarketplaceDiscovery
 
     class PaymentScheduleTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor schedule: ::Array[Types::ScheduleItem]
       SENSITIVE: []
@@ -761,6 +1012,23 @@ module Aws::MarketplaceDiscovery
       attr_accessor pricing_unit_type: ("USERS" | "HOSTS" | "BANDWIDTH" | "DATA" | "TIERS" | "REQUESTS" | "UNITS")
       attr_accessor display_name: ::String
       SENSITIVE: []
+    end
+
+    class PrincipalOfferTerm
+      attr_accessor discount_pricing_term: Types::DiscountPricingTerm
+      attr_accessor validity_term: Types::ValidityTerm
+      attr_accessor legal_term: Types::LegalTerm
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class DiscountPricingTerm < PrincipalOfferTerm
+      end
+      class ValidityTerm < PrincipalOfferTerm
+      end
+      class LegalTerm < PrincipalOfferTerm
+      end
+      class Unknown < PrincipalOfferTerm
+      end
     end
 
     class ProductInformation
@@ -834,7 +1102,7 @@ module Aws::MarketplaceDiscovery
     class PurchaseOptionSummary
       attr_accessor purchase_option_id: ::String
       attr_accessor catalog: ::String
-      attr_accessor purchase_option_type: ("OFFER" | "OFFERSET")
+      attr_accessor purchase_option_type: ("OFFER" | "OFFERSET" | "PRINCIPAL_OFFER")
       attr_accessor purchase_option_name: ::String
       attr_accessor available_from_time: ::Time
       attr_accessor expiration_time: ::Time
@@ -857,7 +1125,7 @@ module Aws::MarketplaceDiscovery
 
     class RecurringPaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor billing_period: ("Monthly")
       attr_accessor price: ::String
@@ -873,7 +1141,7 @@ module Aws::MarketplaceDiscovery
 
     class RenewalTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor max_renewals: ::Integer
       attr_accessor lockout_period: ::String
       attr_accessor adjustment_deadline: ::String
@@ -998,20 +1266,20 @@ module Aws::MarketplaceDiscovery
       attr_accessor locale: ::String
       attr_accessor search_text: ::String
       attr_accessor filters: ::Array[Types::SearchFilter]
-      attr_accessor facet_types: ::Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER")]
+      attr_accessor facet_types: ::Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER")]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class SearchFacetsOutput
       attr_accessor total_results: ::Integer
-      attr_accessor listing_facets: ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER"), ::Array[Types::ListingFacet]]
+      attr_accessor listing_facets: ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER"), ::Array[Types::ListingFacet]]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class SearchFilter
-      attr_accessor filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER")
+      attr_accessor filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER")
       attr_accessor filter_values: ::Array[::String]
       SENSITIVE: []
     end
@@ -1099,7 +1367,7 @@ module Aws::MarketplaceDiscovery
 
     class SupportTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor refund_policy: ::String
       SENSITIVE: []
     end
@@ -1189,7 +1457,7 @@ module Aws::MarketplaceDiscovery
 
     class UsageBasedPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor rate_cards: ::Array[Types::UsageBasedRateCardItem]
       SENSITIVE: []
@@ -1236,7 +1504,7 @@ module Aws::MarketplaceDiscovery
 
     class ValidityTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor agreement_duration: ::String
       attr_accessor agreement_end_date: ::Time
       attr_accessor agreement_start_date: ::Time
@@ -1245,7 +1513,7 @@ module Aws::MarketplaceDiscovery
 
     class VariablePaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor max_total_charge_amount: ::String
       attr_accessor payment_request_approval_strategies: ::Array[("AUTO_APPROVE_ON_CREATION" | "AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL")]

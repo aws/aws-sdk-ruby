@@ -78,6 +78,8 @@ module Aws::MarketplaceAgreement
       attr_accessor fixed_upfront_pricing_term: Types::FixedUpfrontPricingTerm
       attr_accessor variable_payment_term: Types::VariablePaymentTerm
       attr_accessor net_payment_term: Types::NetPaymentTerm
+      attr_accessor discount_pricing_term: Types::DiscountPricingTerm
+      attr_accessor commitment_term: Types::CommitmentTerm
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -106,6 +108,10 @@ module Aws::MarketplaceAgreement
       class VariablePaymentTerm < AcceptedTerm
       end
       class NetPaymentTerm < AcceptedTerm
+      end
+      class DiscountPricingTerm < AcceptedTerm
+      end
+      class CommitmentTerm < AcceptedTerm
       end
       class Unknown < AcceptedTerm
       end
@@ -218,7 +224,7 @@ module Aws::MarketplaceAgreement
       attr_accessor type: ::String
       attr_accessor registration_token: ::String
       attr_accessor status: ("PROVISIONED" | "SCHEDULED" | "PENDING" | "FAILED" | "DEPROVISIONED")
-      attr_accessor status_reason_code: ("PROVISIONING_IN_PROGRESS" | "FUTURE_START_DATE" | "INVALID_PAYMENT_INSTRUMENT" | "INCOMPATIBLE_CURRENCY" | "ACCOUNT_SUSPENDED" | "UNSUPPORTED_OPERATION" | "AGREEMENT_INACTIVE" | "AGREEMENT_ACTIVE" | "PRODUCT_RESTRICTED")
+      attr_accessor status_reason_code: ("PROVISIONING_IN_PROGRESS" | "FUTURE_START_DATE" | "INVALID_PAYMENT_INSTRUMENT" | "INCOMPATIBLE_CURRENCY" | "ACCOUNT_SUSPENDED" | "UNSUPPORTED_OPERATION" | "AGREEMENT_INACTIVE" | "AGREEMENT_ACTIVE" | "PRODUCT_RESTRICTED" | "DEPROVISIONING_IN_PROGRESS")
       attr_accessor license_arn: ::String
       SENSITIVE: [:registration_token]
     end
@@ -257,6 +263,8 @@ module Aws::MarketplaceAgreement
       attr_accessor fixed_upfront_pricing_term: Types::FixedUpfrontPricingTerm
       attr_accessor variable_payment_term: Types::VariablePaymentTerm
       attr_accessor net_payment_term: Types::NetPaymentTerm
+      attr_accessor discount_pricing_term: Types::DiscountPricingTerm
+      attr_accessor commitment_term: Types::CommitmentTerm
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -285,6 +293,10 @@ module Aws::MarketplaceAgreement
       class VariablePaymentTerm < AgreementRequestTerm
       end
       class NetPaymentTerm < AgreementRequestTerm
+      end
+      class DiscountPricingTerm < AgreementRequestTerm
+      end
+      class CommitmentTerm < AgreementRequestTerm
       end
       class Unknown < AgreementRequestTerm
       end
@@ -584,6 +596,14 @@ module Aws::MarketplaceAgreement
       SENSITIVE: []
     end
 
+    class CommitmentTerm
+      attr_accessor type: ::String
+      attr_accessor id: ::String
+      attr_accessor total_amount: ::String
+      attr_accessor currency_code: ::String
+      SENSITIVE: []
+    end
+
     class ConfigurableUpfrontPricingTerm
       attr_accessor type: ::String
       attr_accessor id: ::String
@@ -666,6 +686,36 @@ module Aws::MarketplaceAgreement
     class Dimension
       attr_accessor dimension_key: ::String
       attr_accessor dimension_value: ::Integer
+      SENSITIVE: []
+    end
+
+    class DimensionDiscount
+      attr_accessor dimension_key: ::String
+      attr_accessor discount_percentage: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountAppliesTo
+      attr_accessor products: ::Array[Types::DiscountProduct]
+      SENSITIVE: []
+    end
+
+    class DiscountPricingTerm
+      attr_accessor type: ::String
+      attr_accessor id: ::String
+      attr_accessor discounts: ::Array[Types::DiscountRule]
+      SENSITIVE: []
+    end
+
+    class DiscountProduct
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountRule
+      attr_accessor applies_to: Types::DiscountAppliesTo
+      attr_accessor dimension_discounts: ::Array[Types::DimensionDiscount]
+      attr_accessor price_protection: ("Enabled" | "Disabled")
       SENSITIVE: []
     end
 
@@ -1163,6 +1213,7 @@ module Aws::MarketplaceAgreement
       attr_accessor resources: ::Array[Types::Resource]
       attr_accessor offer_id: ::String
       attr_accessor offer_set_id: ::String
+      attr_accessor principal_offer_id: ::String
       SENSITIVE: []
     end
 

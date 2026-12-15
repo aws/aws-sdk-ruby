@@ -79,6 +79,38 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _BatchGetOfferResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetOfferOutput]
+        def offers: () -> ::Array[Types::GetOfferResult]
+        def errors: () -> ::Array[Types::BatchGetError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#batch_get_offer-instance_method
+      def batch_get_offer: (
+                             requests: Array[
+                               {
+                                 locale: ::String?,
+                                 offer_id: ::String
+                               }
+                             ]
+                           ) -> _BatchGetOfferResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetOfferResponseSuccess
+
+      interface _BatchGetProductResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetProductOutput]
+        def products: () -> ::Array[Types::GetProductResult]
+        def errors: () -> ::Array[Types::BatchGetError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#batch_get_product-instance_method
+      def batch_get_product: (
+                               requests: Array[
+                                 {
+                                   locale: ::String?,
+                                   product_id: ::String
+                                 }
+                               ]
+                             ) -> _BatchGetProductResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetProductResponseSuccess
+
       interface _GetListingResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetListingOutput]
         def locale: () -> ::String
@@ -170,6 +202,40 @@ module Aws
                            ) -> _GetOfferTermsResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOfferTermsResponseSuccess
 
+      interface _GetPrincipalOfferResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPrincipalOfferOutput]
+        def locale: () -> ::String
+        def principal_offer_id: () -> ::String
+        def catalog: () -> ::String
+        def principal_offer_name: () -> ::String
+        def available_from_time: () -> ::Time
+        def expiration_time: () -> ::Time
+        def seller_of_record: () -> Types::SellerInformation
+        def agreement_proposal_id: () -> ::String
+        def badges: () -> ::Array[Types::PurchaseOptionBadge]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#get_principal_offer-instance_method
+      def get_principal_offer: (
+                                 ?locale: ::String,
+                                 principal_offer_id: ::String
+                               ) -> _GetPrincipalOfferResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPrincipalOfferResponseSuccess
+
+      interface _GetPrincipalOfferTermsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPrincipalOfferTermsOutput]
+        def locale: () -> ::String
+        def terms: () -> ::Array[Types::PrincipalOfferTerm]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#get_principal_offer_terms-instance_method
+      def get_principal_offer_terms: (
+                                       ?locale: ::String,
+                                       principal_offer_id: ::String,
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _GetPrincipalOfferTermsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPrincipalOfferTermsResponseSuccess
+
       interface _GetProductResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetProductOutput]
         def locale: () -> ::String
@@ -250,7 +316,7 @@ module Aws
       interface _SearchFacetsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SearchFacetsOutput]
         def total_results: () -> ::Integer
-        def listing_facets: () -> ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER"), ::Array[Types::ListingFacet]]
+        def listing_facets: () -> ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER"), ::Array[Types::ListingFacet]]
         def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#search_facets-instance_method
@@ -259,11 +325,11 @@ module Aws
                            ?search_text: ::String,
                            ?filters: Array[
                              {
-                               filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER"),
+                               filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER"),
                                filter_values: Array[::String]
                              }
                            ],
-                           ?facet_types: Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER")],
+                           ?facet_types: Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER")],
                            ?next_token: ::String
                          ) -> _SearchFacetsResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchFacetsResponseSuccess
@@ -280,7 +346,7 @@ module Aws
                              ?search_text: ::String,
                              ?filters: Array[
                                {
-                                 filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "TRUST_CENTER"),
+                                 filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER"),
                                  filter_values: Array[::String]
                                }
                              ],

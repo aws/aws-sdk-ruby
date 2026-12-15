@@ -3812,7 +3812,9 @@ module Aws
                                                 evaluated_distributions: Hash[::String, {
                                                     bin_edges: Array[::String]?,
                                                     count: Array[::Integer]?,
-                                                    data_type: ::String?
+                                                    data_type: ::String?,
+                                                    null_count: ::Integer?,
+                                                    tail_count: ::Integer?
                                                   }]?
                                               }
                                             ],
@@ -3853,7 +3855,9 @@ module Aws
                                                 distribution_value: {
                                                   bin_edges: Array[::String]?,
                                                   count: Array[::Integer]?,
-                                                  data_type: ::String?
+                                                  data_type: ::String?,
+                                                  null_count: ::Integer?,
+                                                  tail_count: ::Integer?
                                                 }?,
                                                 evaluation_level: ("Dataset" | "Column" | "Multicolumn")?,
                                                 columns_referenced: Array[::String]?,

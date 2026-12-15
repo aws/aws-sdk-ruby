@@ -292,6 +292,38 @@ module Aws::MarketplaceCatalog
     OfferTargetingList = Shapes::ListShape.new(name: 'OfferTargetingList')
     OfferTargetingString = Shapes::StringShape.new(name: 'OfferTargetingString')
     OwnershipType = Shapes::StringShape.new(name: 'OwnershipType')
+    PrincipalOfferAcceptanceStrategyFilter = Shapes::StructureShape.new(name: 'PrincipalOfferAcceptanceStrategyFilter')
+    PrincipalOfferAcceptanceStrategyFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferAcceptanceStrategyFilterValueList')
+    PrincipalOfferAcceptanceStrategyString = Shapes::StringShape.new(name: 'PrincipalOfferAcceptanceStrategyString')
+    PrincipalOfferAvailabilityEndDateFilter = Shapes::StructureShape.new(name: 'PrincipalOfferAvailabilityEndDateFilter')
+    PrincipalOfferAvailabilityEndDateFilterDateRange = Shapes::StructureShape.new(name: 'PrincipalOfferAvailabilityEndDateFilterDateRange')
+    PrincipalOfferBuyerAccountsFilter = Shapes::StructureShape.new(name: 'PrincipalOfferBuyerAccountsFilter')
+    PrincipalOfferBuyerAccountsFilterWildcard = Shapes::StringShape.new(name: 'PrincipalOfferBuyerAccountsFilterWildcard')
+    PrincipalOfferBuyerAccountsList = Shapes::ListShape.new(name: 'PrincipalOfferBuyerAccountsList')
+    PrincipalOfferBuyerAccountsString = Shapes::StringShape.new(name: 'PrincipalOfferBuyerAccountsString')
+    PrincipalOfferEntityIdFilter = Shapes::StructureShape.new(name: 'PrincipalOfferEntityIdFilter')
+    PrincipalOfferEntityIdFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferEntityIdFilterValueList')
+    PrincipalOfferEntityIdString = Shapes::StringShape.new(name: 'PrincipalOfferEntityIdString')
+    PrincipalOfferFilters = Shapes::StructureShape.new(name: 'PrincipalOfferFilters')
+    PrincipalOfferLastModifiedDateFilter = Shapes::StructureShape.new(name: 'PrincipalOfferLastModifiedDateFilter')
+    PrincipalOfferLastModifiedDateFilterDateRange = Shapes::StructureShape.new(name: 'PrincipalOfferLastModifiedDateFilterDateRange')
+    PrincipalOfferNameFilter = Shapes::StructureShape.new(name: 'PrincipalOfferNameFilter')
+    PrincipalOfferNameFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferNameFilterValueList')
+    PrincipalOfferNameString = Shapes::StringShape.new(name: 'PrincipalOfferNameString')
+    PrincipalOfferReleaseDateFilter = Shapes::StructureShape.new(name: 'PrincipalOfferReleaseDateFilter')
+    PrincipalOfferReleaseDateFilterDateRange = Shapes::StructureShape.new(name: 'PrincipalOfferReleaseDateFilterDateRange')
+    PrincipalOfferSort = Shapes::StructureShape.new(name: 'PrincipalOfferSort')
+    PrincipalOfferSortBy = Shapes::StringShape.new(name: 'PrincipalOfferSortBy')
+    PrincipalOfferStateFilter = Shapes::StructureShape.new(name: 'PrincipalOfferStateFilter')
+    PrincipalOfferStateFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferStateFilterValueList')
+    PrincipalOfferStateString = Shapes::StringShape.new(name: 'PrincipalOfferStateString')
+    PrincipalOfferSummary = Shapes::StructureShape.new(name: 'PrincipalOfferSummary')
+    PrincipalOfferTargetAgreementIdFilter = Shapes::StructureShape.new(name: 'PrincipalOfferTargetAgreementIdFilter')
+    PrincipalOfferTargetAgreementIdFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferTargetAgreementIdFilterValueList')
+    PrincipalOfferTargetAgreementIdString = Shapes::StringShape.new(name: 'PrincipalOfferTargetAgreementIdString')
+    PrincipalOfferTargetAgreementIntentFilter = Shapes::StructureShape.new(name: 'PrincipalOfferTargetAgreementIntentFilter')
+    PrincipalOfferTargetAgreementIntentFilterValueList = Shapes::ListShape.new(name: 'PrincipalOfferTargetAgreementIntentFilterValueList')
+    PrincipalOfferTargetAgreementIntentString = Shapes::StringShape.new(name: 'PrincipalOfferTargetAgreementIntentString')
     ProductContentRecommendations = Shapes::StructureShape.new(name: 'ProductContentRecommendations')
     PutResourcePolicyRequest = Shapes::StructureShape.new(name: 'PutResourcePolicyRequest')
     PutResourcePolicyResponse = Shapes::StructureShape.new(name: 'PutResourcePolicyResponse')
@@ -811,6 +843,7 @@ module Aws::MarketplaceCatalog
     EntitySummary.add_member(:data_product_summary, Shapes::ShapeRef.new(shape: DataProductSummary, location_name: "DataProductSummary"))
     EntitySummary.add_member(:saa_s_product_summary, Shapes::ShapeRef.new(shape: SaaSProductSummary, location_name: "SaaSProductSummary"))
     EntitySummary.add_member(:offer_summary, Shapes::ShapeRef.new(shape: OfferSummary, location_name: "OfferSummary"))
+    EntitySummary.add_member(:principal_offer_summary, Shapes::ShapeRef.new(shape: PrincipalOfferSummary, location_name: "PrincipalOfferSummary"))
     EntitySummary.add_member(:resale_authorization_summary, Shapes::ShapeRef.new(shape: ResaleAuthorizationSummary, location_name: "ResaleAuthorizationSummary"))
     EntitySummary.add_member(:machine_learning_product_summary, Shapes::ShapeRef.new(shape: MachineLearningProductSummary, location_name: "MachineLearningProductSummary"))
     EntitySummary.add_member(:offer_set_summary, Shapes::ShapeRef.new(shape: OfferSetSummary, location_name: "OfferSetSummary"))
@@ -824,6 +857,7 @@ module Aws::MarketplaceCatalog
     EntityTypeFilters.add_member(:saa_s_product_filters, Shapes::ShapeRef.new(shape: SaaSProductFilters, location_name: "SaaSProductFilters"))
     EntityTypeFilters.add_member(:ami_product_filters, Shapes::ShapeRef.new(shape: AmiProductFilters, location_name: "AmiProductFilters"))
     EntityTypeFilters.add_member(:offer_filters, Shapes::ShapeRef.new(shape: OfferFilters, location_name: "OfferFilters"))
+    EntityTypeFilters.add_member(:principal_offer_filters, Shapes::ShapeRef.new(shape: PrincipalOfferFilters, location_name: "PrincipalOfferFilters"))
     EntityTypeFilters.add_member(:container_product_filters, Shapes::ShapeRef.new(shape: ContainerProductFilters, location_name: "ContainerProductFilters"))
     EntityTypeFilters.add_member(:resale_authorization_filters, Shapes::ShapeRef.new(shape: ResaleAuthorizationFilters, location_name: "ResaleAuthorizationFilters"))
     EntityTypeFilters.add_member(:machine_learning_product_filters, Shapes::ShapeRef.new(shape: MachineLearningProductFilters, location_name: "MachineLearningProductFilters"))
@@ -835,6 +869,7 @@ module Aws::MarketplaceCatalog
     EntityTypeFilters.add_member_subclass(:saa_s_product_filters, Types::EntityTypeFilters::SaaSProductFilters)
     EntityTypeFilters.add_member_subclass(:ami_product_filters, Types::EntityTypeFilters::AmiProductFilters)
     EntityTypeFilters.add_member_subclass(:offer_filters, Types::EntityTypeFilters::OfferFilters)
+    EntityTypeFilters.add_member_subclass(:principal_offer_filters, Types::EntityTypeFilters::PrincipalOfferFilters)
     EntityTypeFilters.add_member_subclass(:container_product_filters, Types::EntityTypeFilters::ContainerProductFilters)
     EntityTypeFilters.add_member_subclass(:resale_authorization_filters, Types::EntityTypeFilters::ResaleAuthorizationFilters)
     EntityTypeFilters.add_member_subclass(:machine_learning_product_filters, Types::EntityTypeFilters::MachineLearningProductFilters)
@@ -848,6 +883,7 @@ module Aws::MarketplaceCatalog
     EntityTypeSort.add_member(:saa_s_product_sort, Shapes::ShapeRef.new(shape: SaaSProductSort, location_name: "SaaSProductSort"))
     EntityTypeSort.add_member(:ami_product_sort, Shapes::ShapeRef.new(shape: AmiProductSort, location_name: "AmiProductSort"))
     EntityTypeSort.add_member(:offer_sort, Shapes::ShapeRef.new(shape: OfferSort, location_name: "OfferSort"))
+    EntityTypeSort.add_member(:principal_offer_sort, Shapes::ShapeRef.new(shape: PrincipalOfferSort, location_name: "PrincipalOfferSort"))
     EntityTypeSort.add_member(:container_product_sort, Shapes::ShapeRef.new(shape: ContainerProductSort, location_name: "ContainerProductSort"))
     EntityTypeSort.add_member(:resale_authorization_sort, Shapes::ShapeRef.new(shape: ResaleAuthorizationSort, location_name: "ResaleAuthorizationSort"))
     EntityTypeSort.add_member(:machine_learning_product_sort, Shapes::ShapeRef.new(shape: MachineLearningProductSort, location_name: "MachineLearningProductSort"))
@@ -859,6 +895,7 @@ module Aws::MarketplaceCatalog
     EntityTypeSort.add_member_subclass(:saa_s_product_sort, Types::EntityTypeSort::SaaSProductSort)
     EntityTypeSort.add_member_subclass(:ami_product_sort, Types::EntityTypeSort::AmiProductSort)
     EntityTypeSort.add_member_subclass(:offer_sort, Types::EntityTypeSort::OfferSort)
+    EntityTypeSort.add_member_subclass(:principal_offer_sort, Types::EntityTypeSort::PrincipalOfferSort)
     EntityTypeSort.add_member_subclass(:container_product_sort, Types::EntityTypeSort::ContainerProductSort)
     EntityTypeSort.add_member_subclass(:resale_authorization_sort, Types::EntityTypeSort::ResaleAuthorizationSort)
     EntityTypeSort.add_member_subclass(:machine_learning_product_sort, Types::EntityTypeSort::MachineLearningProductSort)
@@ -1268,6 +1305,89 @@ module Aws::MarketplaceCatalog
     OfferTargetingFilterValueList.member = Shapes::ShapeRef.new(shape: OfferTargetingString)
 
     OfferTargetingList.member = Shapes::ShapeRef.new(shape: OfferTargetingString)
+
+    PrincipalOfferAcceptanceStrategyFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferAcceptanceStrategyFilterValueList, location_name: "ValueList"))
+    PrincipalOfferAcceptanceStrategyFilter.struct_class = Types::PrincipalOfferAcceptanceStrategyFilter
+
+    PrincipalOfferAcceptanceStrategyFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferAcceptanceStrategyString)
+
+    PrincipalOfferAvailabilityEndDateFilter.add_member(:date_range, Shapes::ShapeRef.new(shape: PrincipalOfferAvailabilityEndDateFilterDateRange, location_name: "DateRange"))
+    PrincipalOfferAvailabilityEndDateFilter.struct_class = Types::PrincipalOfferAvailabilityEndDateFilter
+
+    PrincipalOfferAvailabilityEndDateFilterDateRange.add_member(:after_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "AfterValue"))
+    PrincipalOfferAvailabilityEndDateFilterDateRange.add_member(:before_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "BeforeValue"))
+    PrincipalOfferAvailabilityEndDateFilterDateRange.struct_class = Types::PrincipalOfferAvailabilityEndDateFilterDateRange
+
+    PrincipalOfferBuyerAccountsFilter.add_member(:wild_card_value, Shapes::ShapeRef.new(shape: PrincipalOfferBuyerAccountsFilterWildcard, location_name: "WildCardValue"))
+    PrincipalOfferBuyerAccountsFilter.struct_class = Types::PrincipalOfferBuyerAccountsFilter
+
+    PrincipalOfferBuyerAccountsList.member = Shapes::ShapeRef.new(shape: PrincipalOfferBuyerAccountsString)
+
+    PrincipalOfferEntityIdFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferEntityIdFilterValueList, location_name: "ValueList"))
+    PrincipalOfferEntityIdFilter.struct_class = Types::PrincipalOfferEntityIdFilter
+
+    PrincipalOfferEntityIdFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferEntityIdString)
+
+    PrincipalOfferFilters.add_member(:entity_id, Shapes::ShapeRef.new(shape: PrincipalOfferEntityIdFilter, location_name: "EntityId"))
+    PrincipalOfferFilters.add_member(:name, Shapes::ShapeRef.new(shape: PrincipalOfferNameFilter, location_name: "Name"))
+    PrincipalOfferFilters.add_member(:release_date, Shapes::ShapeRef.new(shape: PrincipalOfferReleaseDateFilter, location_name: "ReleaseDate"))
+    PrincipalOfferFilters.add_member(:availability_end_date, Shapes::ShapeRef.new(shape: PrincipalOfferAvailabilityEndDateFilter, location_name: "AvailabilityEndDate"))
+    PrincipalOfferFilters.add_member(:buyer_accounts, Shapes::ShapeRef.new(shape: PrincipalOfferBuyerAccountsFilter, location_name: "BuyerAccounts"))
+    PrincipalOfferFilters.add_member(:state, Shapes::ShapeRef.new(shape: PrincipalOfferStateFilter, location_name: "State"))
+    PrincipalOfferFilters.add_member(:last_modified_date, Shapes::ShapeRef.new(shape: PrincipalOfferLastModifiedDateFilter, location_name: "LastModifiedDate"))
+    PrincipalOfferFilters.add_member(:target_agreement_id, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIdFilter, location_name: "TargetAgreementId"))
+    PrincipalOfferFilters.add_member(:target_agreement_intent, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIntentFilter, location_name: "TargetAgreementIntent"))
+    PrincipalOfferFilters.add_member(:acceptance_strategy, Shapes::ShapeRef.new(shape: PrincipalOfferAcceptanceStrategyFilter, location_name: "AcceptanceStrategy"))
+    PrincipalOfferFilters.struct_class = Types::PrincipalOfferFilters
+
+    PrincipalOfferLastModifiedDateFilter.add_member(:date_range, Shapes::ShapeRef.new(shape: PrincipalOfferLastModifiedDateFilterDateRange, location_name: "DateRange"))
+    PrincipalOfferLastModifiedDateFilter.struct_class = Types::PrincipalOfferLastModifiedDateFilter
+
+    PrincipalOfferLastModifiedDateFilterDateRange.add_member(:after_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "AfterValue"))
+    PrincipalOfferLastModifiedDateFilterDateRange.add_member(:before_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "BeforeValue"))
+    PrincipalOfferLastModifiedDateFilterDateRange.struct_class = Types::PrincipalOfferLastModifiedDateFilterDateRange
+
+    PrincipalOfferNameFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferNameFilterValueList, location_name: "ValueList"))
+    PrincipalOfferNameFilter.add_member(:wild_card_value, Shapes::ShapeRef.new(shape: PrincipalOfferNameString, location_name: "WildCardValue"))
+    PrincipalOfferNameFilter.struct_class = Types::PrincipalOfferNameFilter
+
+    PrincipalOfferNameFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferNameString)
+
+    PrincipalOfferReleaseDateFilter.add_member(:date_range, Shapes::ShapeRef.new(shape: PrincipalOfferReleaseDateFilterDateRange, location_name: "DateRange"))
+    PrincipalOfferReleaseDateFilter.struct_class = Types::PrincipalOfferReleaseDateFilter
+
+    PrincipalOfferReleaseDateFilterDateRange.add_member(:after_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "AfterValue"))
+    PrincipalOfferReleaseDateFilterDateRange.add_member(:before_value, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "BeforeValue"))
+    PrincipalOfferReleaseDateFilterDateRange.struct_class = Types::PrincipalOfferReleaseDateFilterDateRange
+
+    PrincipalOfferSort.add_member(:sort_by, Shapes::ShapeRef.new(shape: PrincipalOfferSortBy, location_name: "SortBy"))
+    PrincipalOfferSort.add_member(:sort_order, Shapes::ShapeRef.new(shape: SortOrder, location_name: "SortOrder"))
+    PrincipalOfferSort.struct_class = Types::PrincipalOfferSort
+
+    PrincipalOfferStateFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferStateFilterValueList, location_name: "ValueList"))
+    PrincipalOfferStateFilter.struct_class = Types::PrincipalOfferStateFilter
+
+    PrincipalOfferStateFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferStateString)
+
+    PrincipalOfferSummary.add_member(:name, Shapes::ShapeRef.new(shape: PrincipalOfferNameString, location_name: "Name"))
+    PrincipalOfferSummary.add_member(:release_date, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "ReleaseDate"))
+    PrincipalOfferSummary.add_member(:availability_end_date, Shapes::ShapeRef.new(shape: DateTimeISO8601, location_name: "AvailabilityEndDate"))
+    PrincipalOfferSummary.add_member(:buyer_accounts, Shapes::ShapeRef.new(shape: PrincipalOfferBuyerAccountsList, location_name: "BuyerAccounts"))
+    PrincipalOfferSummary.add_member(:state, Shapes::ShapeRef.new(shape: PrincipalOfferStateString, location_name: "State"))
+    PrincipalOfferSummary.add_member(:target_agreement_id, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIdString, location_name: "TargetAgreementId"))
+    PrincipalOfferSummary.add_member(:target_agreement_intent, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIntentString, location_name: "TargetAgreementIntent"))
+    PrincipalOfferSummary.add_member(:acceptance_strategy, Shapes::ShapeRef.new(shape: PrincipalOfferAcceptanceStrategyString, location_name: "AcceptanceStrategy"))
+    PrincipalOfferSummary.struct_class = Types::PrincipalOfferSummary
+
+    PrincipalOfferTargetAgreementIdFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIdFilterValueList, location_name: "ValueList"))
+    PrincipalOfferTargetAgreementIdFilter.struct_class = Types::PrincipalOfferTargetAgreementIdFilter
+
+    PrincipalOfferTargetAgreementIdFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIdString)
+
+    PrincipalOfferTargetAgreementIntentFilter.add_member(:value_list, Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIntentFilterValueList, location_name: "ValueList"))
+    PrincipalOfferTargetAgreementIntentFilter.struct_class = Types::PrincipalOfferTargetAgreementIntentFilter
+
+    PrincipalOfferTargetAgreementIntentFilterValueList.member = Shapes::ShapeRef.new(shape: PrincipalOfferTargetAgreementIntentString)
 
     ProductContentRecommendations.add_member(:product_title, Shapes::ShapeRef.new(shape: ContentRecommendation, location_name: "ProductTitle"))
     ProductContentRecommendations.add_member(:short_description, Shapes::ShapeRef.new(shape: ContentRecommendation, location_name: "ShortDescription"))

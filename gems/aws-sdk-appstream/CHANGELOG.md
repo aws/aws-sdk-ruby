@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.163.0 (2026-12-15)
+------------------
+
+* Feature - Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+
 1.162.0 (2026-12-14)
 ------------------
 

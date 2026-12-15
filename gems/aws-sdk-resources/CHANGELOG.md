@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+3.291.0 (2026-12-15)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-codaaccess` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-coda` gem.
+
 3.290.0 (2026-12-14)
 ------------------
 

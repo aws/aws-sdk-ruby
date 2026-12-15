@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.65.0 (2026-12-15)
+------------------
+
+* Feature - Support for PrincipalPurchaseAgreement type and Commitment term
+
 1.64.0 (2026-12-14)
 ------------------
 

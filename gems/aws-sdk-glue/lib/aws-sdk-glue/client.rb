@@ -1128,6 +1128,8 @@ module Aws::Glue
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].count #=> Array
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].count[0] #=> Integer
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].data_type #=> String
+    #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].null_count #=> Integer
+    #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].tail_count #=> Integer
     #   resp.results[0].observations #=> Array
     #   resp.results[0].observations[0].description #=> String
     #   resp.results[0].observations[0].metric_based_observation.metric_name #=> String
@@ -1224,6 +1226,8 @@ module Aws::Glue
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].count #=> Array
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].count[0] #=> Integer
     #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].data_type #=> String
+    #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].null_count #=> Integer
+    #   resp.results[0].analyzer_results[0].evaluated_distributions["NameString"].tail_count #=> Integer
     #   resp.results[0].observations #=> Array
     #   resp.results[0].observations[0].description #=> String
     #   resp.results[0].observations[0].metric_based_observation.metric_name #=> String
@@ -9477,6 +9481,8 @@ module Aws::Glue
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].count #=> Array
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].count[0] #=> Integer
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].data_type #=> String
+    #   resp.analyzer_results[0].evaluated_distributions["NameString"].null_count #=> Integer
+    #   resp.analyzer_results[0].evaluated_distributions["NameString"].tail_count #=> Integer
     #   resp.observations #=> Array
     #   resp.observations[0].description #=> String
     #   resp.observations[0].metric_based_observation.metric_name #=> String
@@ -9587,6 +9593,8 @@ module Aws::Glue
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].count #=> Array
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].count[0] #=> Integer
     #   resp.analyzer_results[0].evaluated_distributions["NameString"].data_type #=> String
+    #   resp.analyzer_results[0].evaluated_distributions["NameString"].null_count #=> Integer
+    #   resp.analyzer_results[0].evaluated_distributions["NameString"].tail_count #=> Integer
     #   resp.observations #=> Array
     #   resp.observations[0].description #=> String
     #   resp.observations[0].metric_based_observation.metric_name #=> String
@@ -15858,6 +15866,8 @@ module Aws::Glue
     #   resp.statistics[0].distribution_value.count #=> Array
     #   resp.statistics[0].distribution_value.count[0] #=> Integer
     #   resp.statistics[0].distribution_value.data_type #=> String
+    #   resp.statistics[0].distribution_value.null_count #=> Integer
+    #   resp.statistics[0].distribution_value.tail_count #=> Integer
     #   resp.statistics[0].evaluation_level #=> String, one of "Dataset", "Column", "Multicolumn"
     #   resp.statistics[0].columns_referenced #=> Array
     #   resp.statistics[0].columns_referenced[0] #=> String
@@ -17192,6 +17202,8 @@ module Aws::Glue
     #             bin_edges: ["GenericString"],
     #             count: [1],
     #             data_type: "NameString",
+    #             null_count: 1,
+    #             tail_count: 1,
     #           },
     #         },
     #       },
@@ -17234,6 +17246,8 @@ module Aws::Glue
     #           bin_edges: ["GenericString"],
     #           count: [1],
     #           data_type: "NameString",
+    #           null_count: 1,
+    #           tail_count: 1,
     #         },
     #         evaluation_level: "Dataset", # accepts Dataset, Column, Multicolumn
     #         columns_referenced: ["NameString"],
@@ -23287,7 +23301,7 @@ module Aws::Glue
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-glue'
-      context[:gem_version] = '1.302.0'
+      context[:gem_version] = '1.303.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

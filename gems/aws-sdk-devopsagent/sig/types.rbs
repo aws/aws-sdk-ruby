@@ -240,6 +240,7 @@ module Aws::DevOpsAgent
       attr_accessor service_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
       attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor notification_policy: Types::NotificationPolicy
       SENSITIVE: []
     end
 
@@ -258,6 +259,7 @@ module Aws::DevOpsAgent
       attr_accessor service_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
       attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor notification_policy: Types::NotificationPolicy
       SENSITIVE: []
     end
 
@@ -1349,6 +1351,19 @@ module Aws::DevOpsAgent
       SENSITIVE: []
     end
 
+    class NotificationFilter
+      attr_accessor priorities: ::Array[("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "MINIMAL")]
+      attr_accessor source_association_ids: ::Array[::String]
+      attr_accessor excluded_triage_outcomes: ::Array[("LINKED" | "SKIPPED")]
+      SENSITIVE: []
+    end
+
+    class NotificationPolicy
+      attr_accessor delivery: ("ENABLED" | "DISABLED")
+      attr_accessor filter: Types::NotificationFilter
+      SENSITIVE: []
+    end
+
     class OAuthAdditionalStepDetails
       attr_accessor authorization_url: ::String
       SENSITIVE: []
@@ -2258,6 +2273,7 @@ module Aws::DevOpsAgent
       attr_accessor association_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
       attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor notification_policy: Types::NotificationPolicy
       SENSITIVE: []
     end
 

@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+1.1321.0 (2026-12-15)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::CODAAccess`.
+
+* Feature - Added support for enumerating regions for `Aws::CODA`.
+
 1.1320.0 (2026-12-10)
 ------------------
 

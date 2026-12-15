@@ -4564,6 +4564,8 @@ module Aws::Glue
     DistributionData.add_member(:bin_edges, Shapes::ShapeRef.new(shape: BinEdges, location_name: "BinEdges"))
     DistributionData.add_member(:count, Shapes::ShapeRef.new(shape: Count, location_name: "Count"))
     DistributionData.add_member(:data_type, Shapes::ShapeRef.new(shape: NameString, location_name: "DataType"))
+    DistributionData.add_member(:null_count, Shapes::ShapeRef.new(shape: NullableInteger, location_name: "NullCount"))
+    DistributionData.add_member(:tail_count, Shapes::ShapeRef.new(shape: NullableInteger, location_name: "TailCount"))
     DistributionData.struct_class = Types::DistributionData
 
     DistributionResultsOptions.add_member(:write_distribution_results_enabled, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "WriteDistributionResultsEnabled"))

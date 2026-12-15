@@ -552,7 +552,9 @@ module Aws::SsmSap
     #   The Amazon Resource Name (ARN) of the application.
     #
     # @option params [String] :app_registry_arn
-    #   The Amazon Resource Name (ARN) of the application registry.
+    #   The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry
+    #   application. This member is deprecated. Use ApplicationId or
+    #   ApplicationArn instead.
     #
     # @return [Types::GetApplicationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1803,7 +1805,7 @@ module Aws::SsmSap
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ssmsap'
-      context[:gem_version] = '1.72.0'
+      context[:gem_version] = '1.73.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

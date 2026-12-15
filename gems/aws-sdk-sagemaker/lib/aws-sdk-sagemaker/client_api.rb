@@ -1344,6 +1344,7 @@ module Aws::SageMaker
     EvaluationConfig = Shapes::UnionShape.new(name: 'EvaluationConfig')
     EvaluationType = Shapes::StringShape.new(name: 'EvaluationType')
     EvaluatorArn = Shapes::StringShape.new(name: 'EvaluatorArn')
+    EventBusName = Shapes::StringShape.new(name: 'EventBusName')
     EventDetails = Shapes::StructureShape.new(name: 'EventDetails')
     EventId = Shapes::StringShape.new(name: 'EventId')
     EventMetadata = Shapes::UnionShape.new(name: 'EventMetadata')
@@ -2549,6 +2550,7 @@ module Aws::SageMaker
     PartnerAppArn = Shapes::StringShape.new(name: 'PartnerAppArn')
     PartnerAppAuthType = Shapes::StringShape.new(name: 'PartnerAppAuthType')
     PartnerAppConfig = Shapes::StructureShape.new(name: 'PartnerAppConfig')
+    PartnerAppEventBridgeConfiguration = Shapes::StructureShape.new(name: 'PartnerAppEventBridgeConfiguration')
     PartnerAppMaintenanceConfig = Shapes::StructureShape.new(name: 'PartnerAppMaintenanceConfig')
     PartnerAppName = Shapes::StringShape.new(name: 'PartnerAppName')
     PartnerAppStatus = Shapes::StringShape.new(name: 'PartnerAppStatus')
@@ -12389,7 +12391,11 @@ module Aws::SageMaker
     PartnerAppConfig.add_member(:arguments, Shapes::ShapeRef.new(shape: PartnerAppArguments, location_name: "Arguments"))
     PartnerAppConfig.add_member(:assigned_group_patterns, Shapes::ShapeRef.new(shape: AssignedGroupPatternsList, location_name: "AssignedGroupPatterns"))
     PartnerAppConfig.add_member(:role_group_assignments, Shapes::ShapeRef.new(shape: RoleGroupAssignmentsList, location_name: "RoleGroupAssignments"))
+    PartnerAppConfig.add_member(:event_bridge_configuration, Shapes::ShapeRef.new(shape: PartnerAppEventBridgeConfiguration, location_name: "EventBridgeConfiguration"))
     PartnerAppConfig.struct_class = Types::PartnerAppConfig
+
+    PartnerAppEventBridgeConfiguration.add_member(:event_bus_name, Shapes::ShapeRef.new(shape: EventBusName, required: true, location_name: "EventBusName"))
+    PartnerAppEventBridgeConfiguration.struct_class = Types::PartnerAppEventBridgeConfiguration
 
     PartnerAppMaintenanceConfig.add_member(:maintenance_window_start, Shapes::ShapeRef.new(shape: WeeklyScheduleTimeFormat, location_name: "MaintenanceWindowStart"))
     PartnerAppMaintenanceConfig.struct_class = Types::PartnerAppMaintenanceConfig

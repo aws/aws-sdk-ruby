@@ -72,6 +72,8 @@ module Aws
   autoload :BillingConductor, 'aws-sdk-billingconductor'
   autoload :Braket, 'aws-sdk-braket'
   autoload :Budgets, 'aws-sdk-budgets'
+  autoload :CODA, 'aws-sdk-coda'
+  autoload :CODAAccess, 'aws-sdk-codaaccess'
   autoload :Chatbot, 'aws-sdk-chatbot'
   autoload :Chime, 'aws-sdk-chime'
   autoload :ChimeSDKIdentity, 'aws-sdk-chimesdkidentity'

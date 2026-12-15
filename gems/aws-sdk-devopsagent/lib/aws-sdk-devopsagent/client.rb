@@ -510,6 +510,10 @@ module Aws::DevOpsAgent
     # @option params [Hash<String,Types::CapabilityConfiguration>] :capabilities
     #   Enabled capabilities for this association.
     #
+    # @option params [Types::NotificationPolicy] :notification_policy
+    #   The notification policy to set on the new association. If you omit it,
+    #   the association receives every notification.
+    #
     # @return [Types::AssociateServiceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::AssociateServiceOutput#association #association} => Types::Association
@@ -706,6 +710,14 @@ module Aws::DevOpsAgent
     #         ],
     #       },
     #     },
+    #     notification_policy: {
+    #       delivery: "ENABLED", # accepts ENABLED, DISABLED
+    #       filter: {
+    #         priorities: ["CRITICAL"], # accepts CRITICAL, HIGH, MEDIUM, LOW, MINIMAL
+    #         source_association_ids: ["AssociationId"],
+    #         excluded_triage_outcomes: ["LINKED"], # accepts LINKED, SKIPPED
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
@@ -817,6 +829,13 @@ module Aws::DevOpsAgent
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].events[0] #=> String, one of "PULL_REQUEST_READY_FOR_REVIEW", "PULL_REQUEST_DRAFT"
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns #=> Array
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns[0] #=> String
+    #   resp.association.notification_policy.delivery #=> String, one of "ENABLED", "DISABLED"
+    #   resp.association.notification_policy.filter.priorities #=> Array
+    #   resp.association.notification_policy.filter.priorities[0] #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "MINIMAL"
+    #   resp.association.notification_policy.filter.source_association_ids #=> Array
+    #   resp.association.notification_policy.filter.source_association_ids[0] #=> String
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes #=> Array
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes[0] #=> String, one of "LINKED", "SKIPPED"
     #   resp.webhook.webhook_url #=> String
     #   resp.webhook.webhook_id #=> String
     #   resp.webhook.webhook_type #=> String, one of "hmac", "apikey", "gitlab", "pagerduty"
@@ -2018,6 +2037,13 @@ module Aws::DevOpsAgent
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].events[0] #=> String, one of "PULL_REQUEST_READY_FOR_REVIEW", "PULL_REQUEST_DRAFT"
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns #=> Array
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns[0] #=> String
+    #   resp.association.notification_policy.delivery #=> String, one of "ENABLED", "DISABLED"
+    #   resp.association.notification_policy.filter.priorities #=> Array
+    #   resp.association.notification_policy.filter.priorities[0] #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "MINIMAL"
+    #   resp.association.notification_policy.filter.source_association_ids #=> Array
+    #   resp.association.notification_policy.filter.source_association_ids[0] #=> String
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes #=> Array
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes[0] #=> String, one of "LINKED", "SKIPPED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/GetAssociation AWS API Documentation
     #
@@ -2755,6 +2781,13 @@ module Aws::DevOpsAgent
     #   resp.associations[0].capabilities["CapabilityType"].trigger_filter_groups[0].events[0] #=> String, one of "PULL_REQUEST_READY_FOR_REVIEW", "PULL_REQUEST_DRAFT"
     #   resp.associations[0].capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns #=> Array
     #   resp.associations[0].capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns[0] #=> String
+    #   resp.associations[0].notification_policy.delivery #=> String, one of "ENABLED", "DISABLED"
+    #   resp.associations[0].notification_policy.filter.priorities #=> Array
+    #   resp.associations[0].notification_policy.filter.priorities[0] #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "MINIMAL"
+    #   resp.associations[0].notification_policy.filter.source_association_ids #=> Array
+    #   resp.associations[0].notification_policy.filter.source_association_ids[0] #=> String
+    #   resp.associations[0].notification_policy.filter.excluded_triage_outcomes #=> Array
+    #   resp.associations[0].notification_policy.filter.excluded_triage_outcomes[0] #=> String, one of "LINKED", "SKIPPED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/ListAssociations AWS API Documentation
     #
@@ -4461,6 +4494,12 @@ module Aws::DevOpsAgent
     # @option params [Hash<String,Types::CapabilityConfiguration>] :capabilities
     #   Enabled capabilities for this association.
     #
+    # @option params [Types::NotificationPolicy] :notification_policy
+    #   The notification policy to set on the association. It replaces the
+    #   stored policy: a policy without `delivery` turns notifications on, and
+    #   one without `filter` removes the filter. If you omit this field, the
+    #   stored policy doesn't change.
+    #
     # @return [Types::UpdateAssociationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateAssociationOutput#association #association} => Types::Association
@@ -4657,6 +4696,14 @@ module Aws::DevOpsAgent
     #         ],
     #       },
     #     },
+    #     notification_policy: {
+    #       delivery: "ENABLED", # accepts ENABLED, DISABLED
+    #       filter: {
+    #         priorities: ["CRITICAL"], # accepts CRITICAL, HIGH, MEDIUM, LOW, MINIMAL
+    #         source_association_ids: ["AssociationId"],
+    #         excluded_triage_outcomes: ["LINKED"], # accepts LINKED, SKIPPED
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
@@ -4768,6 +4815,13 @@ module Aws::DevOpsAgent
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].events[0] #=> String, one of "PULL_REQUEST_READY_FOR_REVIEW", "PULL_REQUEST_DRAFT"
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns #=> Array
     #   resp.association.capabilities["CapabilityType"].trigger_filter_groups[0].target_branches.patterns[0] #=> String
+    #   resp.association.notification_policy.delivery #=> String, one of "ENABLED", "DISABLED"
+    #   resp.association.notification_policy.filter.priorities #=> Array
+    #   resp.association.notification_policy.filter.priorities[0] #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "MINIMAL"
+    #   resp.association.notification_policy.filter.source_association_ids #=> Array
+    #   resp.association.notification_policy.filter.source_association_ids[0] #=> String
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes #=> Array
+    #   resp.association.notification_policy.filter.excluded_triage_outcomes[0] #=> String, one of "LINKED", "SKIPPED"
     #   resp.webhook.webhook_url #=> String
     #   resp.webhook.webhook_id #=> String
     #   resp.webhook.webhook_type #=> String, one of "hmac", "apikey", "gitlab", "pagerduty"
@@ -5215,7 +5269,7 @@ module Aws::DevOpsAgent
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-devopsagent'
-      context[:gem_version] = '1.36.0'
+      context[:gem_version] = '1.37.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

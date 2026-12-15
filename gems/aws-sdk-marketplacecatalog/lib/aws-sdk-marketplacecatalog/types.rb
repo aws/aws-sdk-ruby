@@ -1582,6 +1582,11 @@ module Aws::MarketplaceCatalog
     #   An object that contains summary information about the offer.
     #   @return [Types::OfferSummary]
     #
+    # @!attribute [rw] principal_offer_summary
+    #   An object that contains summary information about the principal
+    #   offer.
+    #   @return [Types::PrincipalOfferSummary]
+    #
     # @!attribute [rw] resale_authorization_summary
     #   An object that contains summary information about the Resale
     #   Authorization.
@@ -1620,6 +1625,7 @@ module Aws::MarketplaceCatalog
       :data_product_summary,
       :saa_s_product_summary,
       :offer_summary,
+      :principal_offer_summary,
       :resale_authorization_summary,
       :machine_learning_product_summary,
       :offer_set_summary,
@@ -1648,6 +1654,10 @@ module Aws::MarketplaceCatalog
     # @!attribute [rw] offer_filters
     #   A filter for offers.
     #   @return [Types::OfferFilters]
+    #
+    # @!attribute [rw] principal_offer_filters
+    #   A filter for principal offers.
+    #   @return [Types::PrincipalOfferFilters]
     #
     # @!attribute [rw] container_product_filters
     #   A filter for container products.
@@ -1682,6 +1692,7 @@ module Aws::MarketplaceCatalog
       :saa_s_product_filters,
       :ami_product_filters,
       :offer_filters,
+      :principal_offer_filters,
       :container_product_filters,
       :resale_authorization_filters,
       :machine_learning_product_filters,
@@ -1697,6 +1708,7 @@ module Aws::MarketplaceCatalog
       class SaaSProductFilters < EntityTypeFilters; end
       class AmiProductFilters < EntityTypeFilters; end
       class OfferFilters < EntityTypeFilters; end
+      class PrincipalOfferFilters < EntityTypeFilters; end
       class ContainerProductFilters < EntityTypeFilters; end
       class ResaleAuthorizationFilters < EntityTypeFilters; end
       class MachineLearningProductFilters < EntityTypeFilters; end
@@ -1725,6 +1737,10 @@ module Aws::MarketplaceCatalog
     # @!attribute [rw] offer_sort
     #   A sort for offers.
     #   @return [Types::OfferSort]
+    #
+    # @!attribute [rw] principal_offer_sort
+    #   A sort for principal offers.
+    #   @return [Types::PrincipalOfferSort]
     #
     # @!attribute [rw] container_product_sort
     #   A sort for container products.
@@ -1757,6 +1773,7 @@ module Aws::MarketplaceCatalog
       :saa_s_product_sort,
       :ami_product_sort,
       :offer_sort,
+      :principal_offer_sort,
       :container_product_sort,
       :resale_authorization_sort,
       :machine_learning_product_sort,
@@ -1772,6 +1789,7 @@ module Aws::MarketplaceCatalog
       class SaaSProductSort < EntityTypeSort; end
       class AmiProductSort < EntityTypeSort; end
       class OfferSort < EntityTypeSort; end
+      class PrincipalOfferSort < EntityTypeSort; end
       class ContainerProductSort < EntityTypeSort; end
       class ResaleAuthorizationSort < EntityTypeSort; end
       class MachineLearningProductSort < EntityTypeSort; end
@@ -3503,6 +3521,356 @@ module Aws::MarketplaceCatalog
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/OfferTargetingFilter AWS API Documentation
     #
     class OfferTargetingFilter < Struct.new(
+      :value_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `AcceptanceStrategy` of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on the `AcceptanceStrategy` of a principal offer
+    #   with list input.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferAcceptanceStrategyFilter AWS API Documentation
+    #
+    class PrincipalOfferAcceptanceStrategyFilter < Struct.new(
+      :value_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `AvailabilityEndDate` of a principal offer.
+    #
+    # @!attribute [rw] date_range
+    #   Allows filtering on the `AvailabilityEndDate` of a principal offer
+    #   with date range as input.
+    #   @return [Types::PrincipalOfferAvailabilityEndDateFilterDateRange]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferAvailabilityEndDateFilter AWS API Documentation
+    #
+    class PrincipalOfferAvailabilityEndDateFilter < Struct.new(
+      :date_range)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `AvailabilityEndDate` of a principal offer
+    # with date range as input.
+    #
+    # @!attribute [rw] after_value
+    #   Allows filtering on the `AvailabilityEndDate` of a principal offer
+    #   after a date.
+    #   @return [String]
+    #
+    # @!attribute [rw] before_value
+    #   Allows filtering on the `AvailabilityEndDate` of a principal offer
+    #   before a date.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferAvailabilityEndDateFilterDateRange AWS API Documentation
+    #
+    class PrincipalOfferAvailabilityEndDateFilterDateRange < Struct.new(
+      :after_value,
+      :before_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `BuyerAccounts` of a principal offer.
+    #
+    # @!attribute [rw] wild_card_value
+    #   Allows filtering on the `BuyerAccounts` of a principal offer with
+    #   wild card input.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferBuyerAccountsFilter AWS API Documentation
+    #
+    class PrincipalOfferBuyerAccountsFilter < Struct.new(
+      :wild_card_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the entity id of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on entity id of a principal offer with list input.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferEntityIdFilter AWS API Documentation
+    #
+    class PrincipalOfferEntityIdFilter < Struct.new(
+      :value_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Object containing all the filter fields for principal offers entity.
+    # Client can add only one wildcard filter and a maximum of 8 filters in
+    # a single `ListEntities` request.
+    #
+    # @!attribute [rw] entity_id
+    #   Allows filtering on `EntityId` of a principal offer.
+    #   @return [Types::PrincipalOfferEntityIdFilter]
+    #
+    # @!attribute [rw] name
+    #   Allows filtering on the `Name` of a principal offer.
+    #   @return [Types::PrincipalOfferNameFilter]
+    #
+    # @!attribute [rw] release_date
+    #   Allows filtering on the `ReleaseDate` of a principal offer.
+    #   @return [Types::PrincipalOfferReleaseDateFilter]
+    #
+    # @!attribute [rw] availability_end_date
+    #   Allows filtering on the `AvailabilityEndDate` of a principal offer.
+    #   @return [Types::PrincipalOfferAvailabilityEndDateFilter]
+    #
+    # @!attribute [rw] buyer_accounts
+    #   Allows filtering on the `BuyerAccounts` of a principal offer.
+    #   @return [Types::PrincipalOfferBuyerAccountsFilter]
+    #
+    # @!attribute [rw] state
+    #   Allows filtering on the `State` of a principal offer.
+    #   @return [Types::PrincipalOfferStateFilter]
+    #
+    # @!attribute [rw] last_modified_date
+    #   Allows filtering on the `LastModifiedDate` of a principal offer.
+    #   @return [Types::PrincipalOfferLastModifiedDateFilter]
+    #
+    # @!attribute [rw] target_agreement_id
+    #   Allows filtering on the `TargetAgreementId` of a principal offer.
+    #   @return [Types::PrincipalOfferTargetAgreementIdFilter]
+    #
+    # @!attribute [rw] target_agreement_intent
+    #   Allows filtering on the `TargetAgreementIntent` of a principal
+    #   offer.
+    #   @return [Types::PrincipalOfferTargetAgreementIntentFilter]
+    #
+    # @!attribute [rw] acceptance_strategy
+    #   Allows filtering on the `AcceptanceStrategy` of a principal offer.
+    #   @return [Types::PrincipalOfferAcceptanceStrategyFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferFilters AWS API Documentation
+    #
+    class PrincipalOfferFilters < Struct.new(
+      :entity_id,
+      :name,
+      :release_date,
+      :availability_end_date,
+      :buyer_accounts,
+      :state,
+      :last_modified_date,
+      :target_agreement_id,
+      :target_agreement_intent,
+      :acceptance_strategy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `LastModifiedDate` of a principal offer.
+    #
+    # @!attribute [rw] date_range
+    #   Allows filtering on the `LastModifiedDate` of a principal offer with
+    #   date range as input.
+    #   @return [Types::PrincipalOfferLastModifiedDateFilterDateRange]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferLastModifiedDateFilter AWS API Documentation
+    #
+    class PrincipalOfferLastModifiedDateFilter < Struct.new(
+      :date_range)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `LastModifiedDate` of a principal offer with
+    # date range as input.
+    #
+    # @!attribute [rw] after_value
+    #   Allows filtering on the `LastModifiedDate` of a principal offer
+    #   after a date.
+    #   @return [String]
+    #
+    # @!attribute [rw] before_value
+    #   Allows filtering on the `LastModifiedDate` of a principal offer
+    #   before a date.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferLastModifiedDateFilterDateRange AWS API Documentation
+    #
+    class PrincipalOfferLastModifiedDateFilterDateRange < Struct.new(
+      :after_value,
+      :before_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `Name` of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on the `Name` of a principal offer with list input.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] wild_card_value
+    #   Allows filtering on the `Name` of a principal offer with wild card
+    #   input.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferNameFilter AWS API Documentation
+    #
+    class PrincipalOfferNameFilter < Struct.new(
+      :value_list,
+      :wild_card_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `ReleaseDate` of a principal offer.
+    #
+    # @!attribute [rw] date_range
+    #   Allows filtering on the `ReleaseDate` of a principal offer with date
+    #   range as input.
+    #   @return [Types::PrincipalOfferReleaseDateFilterDateRange]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferReleaseDateFilter AWS API Documentation
+    #
+    class PrincipalOfferReleaseDateFilter < Struct.new(
+      :date_range)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `ReleaseDate` of a principal offer with date
+    # range as input.
+    #
+    # @!attribute [rw] after_value
+    #   Allows filtering on the `ReleaseDate` of principal offers after a
+    #   date.
+    #   @return [String]
+    #
+    # @!attribute [rw] before_value
+    #   Allows filtering on the `ReleaseDate` of principal offers before a
+    #   date.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferReleaseDateFilterDateRange AWS API Documentation
+    #
+    class PrincipalOfferReleaseDateFilterDateRange < Struct.new(
+      :after_value,
+      :before_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows to sort principal offers.
+    #
+    # @!attribute [rw] sort_by
+    #   Allows to sort principal offers.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_order
+    #   Allows to sort principal offers.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferSort AWS API Documentation
+    #
+    class PrincipalOfferSort < Struct.new(
+      :sort_by,
+      :sort_order)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `State` of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on the `State` of a principal offer with list
+    #   input.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferStateFilter AWS API Documentation
+    #
+    class PrincipalOfferStateFilter < Struct.new(
+      :value_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summarized information about a principal offer.
+    #
+    # @!attribute [rw] name
+    #   The name of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] release_date
+    #   The release date of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_end_date
+    #   The availability end date of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] buyer_accounts
+    #   The buyer accounts in the principal offer.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The status of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_agreement_id
+    #   The target agreement ID of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_agreement_intent
+    #   The target agreement intent of the principal offer.
+    #   @return [String]
+    #
+    # @!attribute [rw] acceptance_strategy
+    #   The acceptance strategy of the principal offer.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferSummary AWS API Documentation
+    #
+    class PrincipalOfferSummary < Struct.new(
+      :name,
+      :release_date,
+      :availability_end_date,
+      :buyer_accounts,
+      :state,
+      :target_agreement_id,
+      :target_agreement_intent,
+      :acceptance_strategy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `TargetAgreementId` of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on the `TargetAgreementId` of a principal offer
+    #   with list input.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferTargetAgreementIdFilter AWS API Documentation
+    #
+    class PrincipalOfferTargetAgreementIdFilter < Struct.new(
+      :value_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Allows filtering on the `TargetAgreementIntent` of a principal offer.
+    #
+    # @!attribute [rw] value_list
+    #   Allows filtering on the `TargetAgreementIntent` of a principal offer
+    #   with list input.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-catalog-2018-09-17/PrincipalOfferTargetAgreementIntentFilter AWS API Documentation
+    #
+    class PrincipalOfferTargetAgreementIntentFilter < Struct.new(
       :value_list)
       SENSITIVE = []
       include Aws::Structure

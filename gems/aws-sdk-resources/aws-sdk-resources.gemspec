@@ -82,6 +82,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency('aws-sdk-billingconductor', '~> 1')
   spec.add_dependency('aws-sdk-braket', '~> 1')
   spec.add_dependency('aws-sdk-budgets', '~> 1')
+  spec.add_dependency('aws-sdk-coda', '~> 1')
+  spec.add_dependency('aws-sdk-codaaccess', '~> 1')
   spec.add_dependency('aws-sdk-chatbot', '~> 1')
   spec.add_dependency('aws-sdk-chime', '~> 1')
   spec.add_dependency('aws-sdk-chimesdkidentity', '~> 1')

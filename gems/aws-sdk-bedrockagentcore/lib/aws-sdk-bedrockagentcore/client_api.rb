@@ -699,6 +699,7 @@ module Aws::BedrockAgentCore
     OAuthCustomParametersKey = Shapes::StringShape.new(name: 'OAuthCustomParametersKey')
     OAuthCustomParametersValue = Shapes::StringShape.new(name: 'OAuthCustomParametersValue')
     OAuthDefaultReturnUrl = Shapes::StringShape.new(name: 'OAuthDefaultReturnUrl')
+    OAuthEnableScopeDiscovery = Shapes::BooleanShape.new(name: 'OAuthEnableScopeDiscovery')
     OAuthGrantType = Shapes::StringShape.new(name: 'OAuthGrantType')
     OAuthScope = Shapes::StringShape.new(name: 'OAuthScope')
     OAuthScopes = Shapes::ListShape.new(name: 'OAuthScopes')
@@ -3320,6 +3321,7 @@ module Aws::BedrockAgentCore
     OAuthCredentialProvider.add_member(:custom_parameters, Shapes::ShapeRef.new(shape: OAuthCustomParameters, location_name: "customParameters"))
     OAuthCredentialProvider.add_member(:grant_type, Shapes::ShapeRef.new(shape: OAuthGrantType, location_name: "grantType"))
     OAuthCredentialProvider.add_member(:default_return_url, Shapes::ShapeRef.new(shape: OAuthDefaultReturnUrl, location_name: "defaultReturnUrl"))
+    OAuthCredentialProvider.add_member(:enable_scope_discovery, Shapes::ShapeRef.new(shape: OAuthEnableScopeDiscovery, location_name: "enableScopeDiscovery"))
     OAuthCredentialProvider.struct_class = Types::OAuthCredentialProvider
 
     OAuthCustomParameters.key = Shapes::ShapeRef.new(shape: OAuthCustomParametersKey)

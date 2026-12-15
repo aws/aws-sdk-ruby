@@ -348,7 +348,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor registration_type: ::String
-      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "CLOSED" | "DELETED")
+      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "ARCHIVED" | "CLOSED" | "DELETED")
       attr_accessor current_version_number: ::Integer
       attr_accessor additional_attributes: ::Hash[::String, ::String]
       attr_accessor tags: ::Array[Types::Tag]
@@ -365,7 +365,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor version_number: ::Integer
-      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW")
+      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW" | "PARTIALLY_APPROVED")
       attr_accessor registration_version_status_history: Types::RegistrationVersionStatusHistory
       SENSITIVE: []
     end
@@ -651,7 +651,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor registration_type: ::String
-      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "CLOSED" | "DELETED")
+      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "ARCHIVED" | "CLOSED" | "DELETED")
       attr_accessor current_version_number: ::Integer
       attr_accessor approved_version_number: ::Integer
       attr_accessor latest_denied_version_number: ::Integer
@@ -1082,7 +1082,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor version_number: ::Integer
-      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW")
+      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW" | "PARTIALLY_APPROVED")
       attr_accessor registration_version_status_history: Types::RegistrationVersionStatusHistory
       SENSITIVE: []
     end
@@ -1807,7 +1807,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor registration_type: ::String
-      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "CLOSED" | "DELETED")
+      attr_accessor registration_status: ("CREATED" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "PROVISIONING" | "COMPLETE" | "REQUIRES_UPDATES" | "ARCHIVED" | "CLOSED" | "DELETED")
       attr_accessor current_version_number: ::Integer
       attr_accessor approved_version_number: ::Integer
       attr_accessor latest_denied_version_number: ::Integer
@@ -1861,7 +1861,7 @@ module Aws::PinpointSMSVoiceV2
 
     class RegistrationVersionInformation
       attr_accessor version_number: ::Integer
-      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW")
+      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW" | "PARTIALLY_APPROVED")
       attr_accessor registration_version_status_history: Types::RegistrationVersionStatusHistory
       attr_accessor denied_reasons: ::Array[Types::RegistrationDeniedReasonInformation]
       attr_accessor feedback: ::String
@@ -2303,7 +2303,7 @@ module Aws::PinpointSMSVoiceV2
       attr_accessor registration_arn: ::String
       attr_accessor registration_id: ::String
       attr_accessor version_number: ::Integer
-      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW")
+      attr_accessor registration_version_status: ("DRAFT" | "SUBMITTED" | "AWS_REVIEWING" | "REVIEWING" | "REQUIRES_AUTHENTICATION" | "APPROVED" | "DISCARDED" | "DENIED" | "REVOKED" | "ARCHIVED" | "REQUIRES_OFFLINE_REVIEW" | "PARTIALLY_APPROVED")
       attr_accessor registration_version_status_history: Types::RegistrationVersionStatusHistory
       attr_accessor aws_review: bool
       SENSITIVE: []

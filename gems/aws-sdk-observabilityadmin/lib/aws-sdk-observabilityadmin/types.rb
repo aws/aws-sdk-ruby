@@ -3214,7 +3214,8 @@ module Aws::ObservabilityAdmin
     # settings. Applies to resource types that support configurable log
     # delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock
     # AgentCore payment managers, Amazon Web Services Network Firewall
-    # firewalls, and Elastic Load Balancing Application Load Balancers.
+    # firewalls, Amazon Web Services Config configuration recorders, and
+    # Elastic Load Balancing Application Load Balancers.
     #
     # @!attribute [rw] log_types
     #   The types of logs to collect from the resource.
@@ -4221,8 +4222,9 @@ module Aws::ObservabilityAdmin
     #   The configuration parameters for log delivery when the resource type
     #   supports configurable log types, such as Amazon Bedrock Knowledge
     #   Bases, Amazon Bedrock AgentCore payment managers, Amazon Web
-    #   Services Network Firewall firewalls, or Elastic Load Balancing
-    #   Application Load Balancers.
+    #   Services Network Firewall firewalls, Amazon Web Services Config
+    #   configuration recorders, or Elastic Load Balancing Application Load
+    #   Balancers.
     #   @return [Types::LogDeliveryParameters]
     #
     # @!attribute [rw] msk_monitoring_parameters
@@ -4515,8 +4517,9 @@ module Aws::ObservabilityAdmin
     #   `AWS::ElasticLoadBalancingV2::LoadBalancer`,
     #   `AWS::Bedrock::KnowledgeBase`,
     #   `AWS::BedrockAgentCore::PaymentManager`,
-    #   `AWS::XRay::TransactionSearchConfig`, `AWS::CloudWatchOmni`, or
-    #   `AWS::NetworkFirewall::Firewall`).
+    #   `AWS::XRay::TransactionSearchConfig`, `AWS::CloudWatchOmni`,
+    #   `AWS::NetworkFirewall::Firewall`, or
+    #   `AWS::Config::ConfigurationRecorder`).
     #   @return [String]
     #
     # @!attribute [rw] telemetry_type

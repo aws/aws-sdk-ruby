@@ -1738,6 +1738,48 @@ module Aws::MarketplaceCatalog
     #           value_list: ["Seller"], # accepts Seller, AwsMarketplace
     #         },
     #       },
+    #       principal_offer_filters: {
+    #         entity_id: {
+    #           value_list: ["PrincipalOfferEntityIdString"],
+    #         },
+    #         name: {
+    #           value_list: ["PrincipalOfferNameString"],
+    #           wild_card_value: "PrincipalOfferNameString",
+    #         },
+    #         release_date: {
+    #           date_range: {
+    #             after_value: "DateTimeISO8601",
+    #             before_value: "DateTimeISO8601",
+    #           },
+    #         },
+    #         availability_end_date: {
+    #           date_range: {
+    #             after_value: "DateTimeISO8601",
+    #             before_value: "DateTimeISO8601",
+    #           },
+    #         },
+    #         buyer_accounts: {
+    #           wild_card_value: "PrincipalOfferBuyerAccountsFilterWildcard",
+    #         },
+    #         state: {
+    #           value_list: ["Draft"], # accepts Draft, Released
+    #         },
+    #         last_modified_date: {
+    #           date_range: {
+    #             after_value: "DateTimeISO8601",
+    #             before_value: "DateTimeISO8601",
+    #           },
+    #         },
+    #         target_agreement_id: {
+    #           value_list: ["PrincipalOfferTargetAgreementIdString"],
+    #         },
+    #         target_agreement_intent: {
+    #           value_list: ["Amend"], # accepts Amend
+    #         },
+    #         acceptance_strategy: {
+    #           value_list: ["AutoAcceptance"], # accepts AutoAcceptance
+    #         },
+    #       },
     #       container_product_filters: {
     #         entity_id: {
     #           value_list: ["ContainerProductEntityIdString"],
@@ -1934,6 +1976,10 @@ module Aws::MarketplaceCatalog
     #         sort_by: "EntityId", # accepts EntityId, Name, ProductId, ResaleAuthorizationId, SubsidiaryAuthorizationId, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, Targeting, LastModifiedDate, OfferSetId, TargetAgreementId, TargetAgreementIntent, CreatedBySource
     #         sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
     #       },
+    #       principal_offer_sort: {
+    #         sort_by: "EntityId", # accepts EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy
+    #         sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
+    #       },
     #       container_product_sort: {
     #         sort_by: "EntityId", # accepts EntityId, LastModifiedDate, ProductTitle, Visibility, CompatibleAWSServices
     #         sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
@@ -1993,6 +2039,15 @@ module Aws::MarketplaceCatalog
     #   resp.entity_summary_list[0].offer_summary.target_agreement_id #=> String
     #   resp.entity_summary_list[0].offer_summary.target_agreement_intent #=> String, one of "Renew", "Amend"
     #   resp.entity_summary_list[0].offer_summary.created_by_source #=> String, one of "Seller", "AwsMarketplace"
+    #   resp.entity_summary_list[0].principal_offer_summary.name #=> String
+    #   resp.entity_summary_list[0].principal_offer_summary.release_date #=> String
+    #   resp.entity_summary_list[0].principal_offer_summary.availability_end_date #=> String
+    #   resp.entity_summary_list[0].principal_offer_summary.buyer_accounts #=> Array
+    #   resp.entity_summary_list[0].principal_offer_summary.buyer_accounts[0] #=> String
+    #   resp.entity_summary_list[0].principal_offer_summary.state #=> String, one of "Draft", "Released"
+    #   resp.entity_summary_list[0].principal_offer_summary.target_agreement_id #=> String
+    #   resp.entity_summary_list[0].principal_offer_summary.target_agreement_intent #=> String, one of "Amend"
+    #   resp.entity_summary_list[0].principal_offer_summary.acceptance_strategy #=> String, one of "AutoAcceptance"
     #   resp.entity_summary_list[0].resale_authorization_summary.name #=> String
     #   resp.entity_summary_list[0].resale_authorization_summary.product_id #=> String
     #   resp.entity_summary_list[0].resale_authorization_summary.product_name #=> String
@@ -2377,7 +2432,7 @@ module Aws::MarketplaceCatalog
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplacecatalog'
-      context[:gem_version] = '1.103.0'
+      context[:gem_version] = '1.104.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

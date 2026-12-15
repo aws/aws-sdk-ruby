@@ -416,6 +416,8 @@ RubyGems.org page under "LINKS" section.
 | AWS Ground Station                                    | Aws::GroundStation                       | aws-sdk-groundstation                       | 2019-05-23  |
 | AWS Health APIs and Notifications                     | Aws::Health                              | aws-sdk-health                              | 2016-08-04  |
 | AWS Health Imaging                                    | Aws::MedicalImaging                      | aws-sdk-medicalimaging                      | 2023-07-19  |
+| AWS IAM CODA                                          | Aws::CODA                                | aws-sdk-coda                                | 2026-10-07  |
+| AWS IAM CODA Access                                   | Aws::CODAAccess                          | aws-sdk-codaaccess                          | 2026-10-07  |
 | AWS IAM CredentialBroker                              | Aws::CredentialBroker                    | aws-sdk-credentialbroker                    | 2026-07-01  |
 | AWS IAM CredentialBroker Control                      | Aws::CredentialBrokerControl             | aws-sdk-credentialbrokercontrol             | 2026-09-30  |
 | AWS Identity and Access Management                    | Aws::IAM                                 | aws-sdk-iam                                 | 2010-05-08  |

@@ -3041,6 +3041,8 @@ module Aws::Glue
       attr_accessor bin_edges: ::Array[::String]
       attr_accessor count: ::Array[::Integer]
       attr_accessor data_type: ::String
+      attr_accessor null_count: ::Integer
+      attr_accessor tail_count: ::Integer
       SENSITIVE: []
     end
 

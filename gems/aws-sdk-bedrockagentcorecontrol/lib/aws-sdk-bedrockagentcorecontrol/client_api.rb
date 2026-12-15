@@ -953,6 +953,7 @@ module Aws::BedrockAgentCoreControl
     ListWorkloadIdentitiesRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentitiesRequest')
     ListWorkloadIdentitiesRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListWorkloadIdentitiesRequestMaxResultsInteger')
     ListWorkloadIdentitiesResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentitiesResponse')
+    ListingFailureMode = Shapes::StringShape.new(name: 'ListingFailureMode')
     ListingMode = Shapes::StringShape.new(name: 'ListingMode')
     LlmAsAJudgeEvaluatorConfig = Shapes::StructureShape.new(name: 'LlmAsAJudgeEvaluatorConfig')
     LlmExtractionConfig = Shapes::StructureShape.new(name: 'LlmExtractionConfig')
@@ -1065,6 +1066,7 @@ module Aws::BedrockAgentCoreControl
     OAuthCustomParametersKey = Shapes::StringShape.new(name: 'OAuthCustomParametersKey')
     OAuthCustomParametersValue = Shapes::StringShape.new(name: 'OAuthCustomParametersValue')
     OAuthDefaultReturnUrl = Shapes::StringShape.new(name: 'OAuthDefaultReturnUrl')
+    OAuthEnableScopeDiscovery = Shapes::BooleanShape.new(name: 'OAuthEnableScopeDiscovery')
     OAuthGrantType = Shapes::StringShape.new(name: 'OAuthGrantType')
     OAuthScope = Shapes::StringShape.new(name: 'OAuthScope')
     OAuthScopes = Shapes::ListShape.new(name: 'OAuthScopes')
@@ -5099,6 +5101,7 @@ module Aws::BedrockAgentCoreControl
     MCPGatewayConfiguration.add_member(:session_configuration, Shapes::ShapeRef.new(shape: SessionConfiguration, location_name: "sessionConfiguration"))
     MCPGatewayConfiguration.add_member(:streaming_configuration, Shapes::ShapeRef.new(shape: StreamingConfiguration, location_name: "streamingConfiguration"))
     MCPGatewayConfiguration.add_member(:disable_mcp_list_tools_pagination, Shapes::ShapeRef.new(shape: Boolean, location_name: "disableMcpListToolsPagination"))
+    MCPGatewayConfiguration.add_member(:listing_failure_mode, Shapes::ShapeRef.new(shape: ListingFailureMode, location_name: "listingFailureMode"))
     MCPGatewayConfiguration.struct_class = Types::MCPGatewayConfiguration
 
     ManagedResourceDetails.add_member(:domain, Shapes::ShapeRef.new(shape: DomainName, location_name: "domain"))
@@ -5371,6 +5374,7 @@ module Aws::BedrockAgentCoreControl
     OAuthCredentialProvider.add_member(:custom_parameters, Shapes::ShapeRef.new(shape: OAuthCustomParameters, location_name: "customParameters"))
     OAuthCredentialProvider.add_member(:grant_type, Shapes::ShapeRef.new(shape: OAuthGrantType, location_name: "grantType"))
     OAuthCredentialProvider.add_member(:default_return_url, Shapes::ShapeRef.new(shape: OAuthDefaultReturnUrl, location_name: "defaultReturnUrl"))
+    OAuthCredentialProvider.add_member(:enable_scope_discovery, Shapes::ShapeRef.new(shape: OAuthEnableScopeDiscovery, location_name: "enableScopeDiscovery"))
     OAuthCredentialProvider.struct_class = Types::OAuthCredentialProvider
 
     OAuthCustomParameters.key = Shapes::ShapeRef.new(shape: OAuthCustomParametersKey)

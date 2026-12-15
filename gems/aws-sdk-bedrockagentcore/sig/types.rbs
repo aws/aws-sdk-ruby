@@ -2982,6 +2982,7 @@ module Aws::BedrockAgentCore
       attr_accessor custom_parameters: ::Hash[::String, ::String]
       attr_accessor grant_type: ("CLIENT_CREDENTIALS" | "AUTHORIZATION_CODE" | "TOKEN_EXCHANGE")
       attr_accessor default_return_url: ::String
+      attr_accessor enable_scope_discovery: bool
       SENSITIVE: [:custom_parameters]
     end
 

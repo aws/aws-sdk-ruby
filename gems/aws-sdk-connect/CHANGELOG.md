@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.309.0 (2026-12-15)
+------------------
+
+* Feature - This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+
 1.308.0 (2026-12-14)
 ------------------
 

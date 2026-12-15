@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.303.0 (2026-12-15)
+------------------
+
+* Feature - Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+
 1.302.0 (2026-12-14)
 ------------------
 

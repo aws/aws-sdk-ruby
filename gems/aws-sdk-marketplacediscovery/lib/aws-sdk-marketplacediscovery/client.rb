@@ -482,6 +482,297 @@ module Aws::MarketplaceDiscovery
 
     # @!group API Operations
 
+    # Retrieves multiple offers in one call. The operation returns partial
+    # results: the offers that were found are in `offers`, and failures for
+    # individual offer IDs are in `errors`. An empty `errors` list means
+    # that every requested offer was returned.
+    #
+    # @option params [required, Array<Types::BatchGetOfferRequestEntry>] :requests
+    #   The offers to retrieve. Each entry contains an offer ID and its own
+    #   locale. Offer IDs must be unique within a request.
+    #
+    # @return [Types::BatchGetOfferOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetOfferOutput#offers #offers} => Array&lt;Types::GetOfferResult&gt;
+    #   * {Types::BatchGetOfferOutput#errors #errors} => Array&lt;Types::BatchGetError&gt;
+    #
+    #
+    # @example Example: Retrieve multiple offers with partial success (one id not found)
+    #
+    #   resp = client.batch_get_offer({
+    #     requests: [
+    #       {
+    #         locale: "en-US", 
+    #         offer_id: "offer-sampleContractId", 
+    #       }, 
+    #       {
+    #         locale: "en-US", 
+    #         offer_id: "offer-doesNotExist", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #       {
+    #         code: "RESOURCE_NOT_FOUND", 
+    #         identifier: "offer-doesNotExist", 
+    #         message: "No offer was found for the requested id.", 
+    #       }, 
+    #     ], 
+    #     offers: [
+    #       {
+    #         agreement_proposal_id: "at-sampleToken", 
+    #         associated_entities: [
+    #           {
+    #             product: {
+    #               manufacturer: {
+    #                 display_name: "sample contract seller", 
+    #                 seller_profile_id: "seller-sampleContractId", 
+    #               }, 
+    #               product_id: "prod-sampleContractId", 
+    #               product_name: "sample contract product", 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         available_from_time: Time.parse("2027-01-01T00:00:00.000Z"), 
+    #         badges: [
+    #         ], 
+    #         catalog: "AWSMarketplace", 
+    #         expiration_time: Time.parse("2030-10-08T21:40:43.644Z"), 
+    #         locale: "en-US", 
+    #         offer_id: "offer-sampleContractId", 
+    #         offer_name: "sample contract offer", 
+    #         pricing_model: {
+    #           display_name: "Contract", 
+    #           pricing_model_type: "CONTRACT", 
+    #         }, 
+    #         seller_of_record: {
+    #           display_name: "sample contract seller", 
+    #           seller_profile_id: "seller-sampleContractId", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_offer({
+    #     requests: [ # required
+    #       {
+    #         locale: "Locale",
+    #         offer_id: "OfferId", # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.offers #=> Array
+    #   resp.offers[0].locale #=> String
+    #   resp.offers[0].offer_id #=> String
+    #   resp.offers[0].catalog #=> String
+    #   resp.offers[0].offer_name #=> String
+    #   resp.offers[0].expiration_time #=> Time
+    #   resp.offers[0].available_from_time #=> Time
+    #   resp.offers[0].seller_of_record.seller_profile_id #=> String
+    #   resp.offers[0].seller_of_record.display_name #=> String
+    #   resp.offers[0].associated_entities #=> Array
+    #   resp.offers[0].associated_entities[0].product.product_id #=> String
+    #   resp.offers[0].associated_entities[0].product.product_name #=> String
+    #   resp.offers[0].associated_entities[0].product.manufacturer.seller_profile_id #=> String
+    #   resp.offers[0].associated_entities[0].product.manufacturer.display_name #=> String
+    #   resp.offers[0].associated_entities[0].offer_set.offer_set_id #=> String
+    #   resp.offers[0].associated_entities[0].offer_set.seller_of_record.seller_profile_id #=> String
+    #   resp.offers[0].associated_entities[0].offer_set.seller_of_record.display_name #=> String
+    #   resp.offers[0].agreement_proposal_id #=> String
+    #   resp.offers[0].replacement_agreement_id #=> String
+    #   resp.offers[0].amendment_agreement_id #=> String
+    #   resp.offers[0].pricing_model.pricing_model_type #=> String, one of "USAGE", "CONTRACT", "BYOL", "FREE"
+    #   resp.offers[0].pricing_model.display_name #=> String
+    #   resp.offers[0].badges #=> Array
+    #   resp.offers[0].badges[0].display_name #=> String
+    #   resp.offers[0].badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW", "AMENDMENT"
+    #   resp.offers[0].seller_compliance_documents #=> Hash
+    #   resp.offers[0].seller_compliance_documents["CountryCode"] #=> Array
+    #   resp.offers[0].seller_compliance_documents["CountryCode"][0].content_type #=> String, one of "EMAIL", "PHONE_NUMBER", "LINK", "OTHER"
+    #   resp.offers[0].seller_compliance_documents["CountryCode"][0].value #=> String
+    #   resp.offers[0].seller_compliance_documents["CountryCode"][0].display_name #=> String
+    #   resp.offers[0].seller_compliance_documents["CountryCode"][0].document_type #=> String, one of "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION", "IN_TAX_RESIDENCY_CERTIFICATE", "IN_FORM_41"
+    #   resp.errors #=> Array
+    #   resp.errors[0].identifier #=> String
+    #   resp.errors[0].code #=> String, one of "RESOURCE_NOT_FOUND", "INTERNAL_SERVICE_ERROR"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOffer AWS API Documentation
+    #
+    # @overload batch_get_offer(params = {})
+    # @param [Hash] params ({})
+    def batch_get_offer(params = {}, options = {})
+      req = build_request(:batch_get_offer, params)
+      req.send_request(options)
+    end
+
+    # Retrieves multiple products in one call. The operation returns partial
+    # results: the products that were found are in `products`, and failures
+    # for individual product IDs are in `errors`. An empty `errors` list
+    # means that every requested product was returned.
+    #
+    # @option params [required, Array<Types::BatchGetProductRequestEntry>] :requests
+    #   The products to retrieve. Each entry contains a product ID and its own
+    #   locale. Product IDs must be unique within a request.
+    #
+    # @return [Types::BatchGetProductOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetProductOutput#products #products} => Array&lt;Types::GetProductResult&gt;
+    #   * {Types::BatchGetProductOutput#errors #errors} => Array&lt;Types::BatchGetError&gt;
+    #
+    #
+    # @example Example: Retrieve multiple products with partial success (one id not found)
+    #
+    #   resp = client.batch_get_product({
+    #     requests: [
+    #       {
+    #         locale: "en-US", 
+    #         product_id: "prod-sampleSaasId", 
+    #       }, 
+    #       {
+    #         locale: "en-US", 
+    #         product_id: "prod-doesNotExist", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #       {
+    #         code: "RESOURCE_NOT_FOUND", 
+    #         identifier: "prod-doesNotExist", 
+    #         message: "No product was found for the requested id.", 
+    #       }, 
+    #     ], 
+    #     products: [
+    #       {
+    #         catalog: "AWSMarketplace", 
+    #         categories: [
+    #           {
+    #             category_id: "sample-category-id", 
+    #             display_name: "Security", 
+    #           }, 
+    #         ], 
+    #         deployed_on_aws: "DEPLOYED", 
+    #         fulfillment_option_summaries: [
+    #           {
+    #             display_name: "SaaS", 
+    #             fulfillment_option_type: "SAAS", 
+    #           }, 
+    #         ], 
+    #         highlights: [
+    #           "sample highlight", 
+    #         ], 
+    #         listing_id: "listing-sampleSaasId", 
+    #         locale: "en-US", 
+    #         logo_thumbnail_url: "https://example.com/logos/sample-logo.png", 
+    #         long_description: "sample long description", 
+    #         manufacturer: {
+    #           display_name: "sample SaaS seller", 
+    #           seller_profile_id: "seller-sampleSaasId", 
+    #         }, 
+    #         product_id: "prod-sampleSaasId", 
+    #         product_name: "sample SaaS product", 
+    #         promotional_media: [
+    #         ], 
+    #         purchase_indicators: [
+    #         ], 
+    #         resources: [
+    #           {
+    #             value: "support@example.com", 
+    #             content_type: "EMAIL", 
+    #             display_name: "Email Support", 
+    #             resource_type: "MANUFACTURER_SUPPORT", 
+    #           }, 
+    #         ], 
+    #         seller_engagements: [
+    #           {
+    #             value: "https://aws.amazon.com/marketplace/customer-connect/demo/prodview-sampleSaasId", 
+    #             content_type: "LINK", 
+    #             engagement_type: "REQUEST_FOR_DEMO", 
+    #           }, 
+    #         ], 
+    #         short_description: "sample short description", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_product({
+    #     requests: [ # required
+    #       {
+    #         locale: "Locale",
+    #         product_id: "ProductId", # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.products #=> Array
+    #   resp.products[0].locale #=> String
+    #   resp.products[0].product_id #=> String
+    #   resp.products[0].catalog #=> String
+    #   resp.products[0].product_name #=> String
+    #   resp.products[0].manufacturer.seller_profile_id #=> String
+    #   resp.products[0].manufacturer.display_name #=> String
+    #   resp.products[0].deployed_on_aws #=> String, one of "DEPLOYED", "NOT_DEPLOYED", "NOT_APPLICABLE"
+    #   resp.products[0].short_description #=> String
+    #   resp.products[0].long_description #=> String
+    #   resp.products[0].logo_thumbnail_url #=> String
+    #   resp.products[0].fulfillment_option_summaries #=> Array
+    #   resp.products[0].fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
+    #   resp.products[0].fulfillment_option_summaries[0].display_name #=> String
+    #   resp.products[0].categories #=> Array
+    #   resp.products[0].categories[0].category_id #=> String
+    #   resp.products[0].categories[0].display_name #=> String
+    #   resp.products[0].highlights #=> Array
+    #   resp.products[0].highlights[0] #=> String
+    #   resp.products[0].promotional_media #=> Array
+    #   resp.products[0].promotional_media[0].embedded_image.title #=> String
+    #   resp.products[0].promotional_media[0].embedded_image.url #=> String
+    #   resp.products[0].promotional_media[0].embedded_image.description #=> String
+    #   resp.products[0].promotional_media[0].embedded_video.title #=> String
+    #   resp.products[0].promotional_media[0].embedded_video.url #=> String
+    #   resp.products[0].promotional_media[0].embedded_video.preview #=> String
+    #   resp.products[0].promotional_media[0].embedded_video.thumbnail #=> String
+    #   resp.products[0].promotional_media[0].embedded_video.description #=> String
+    #   resp.products[0].resources #=> Array
+    #   resp.products[0].resources[0].resource_type #=> String, one of "MANUFACTURER_SUPPORT", "MANUFACTURER_INSTRUCTIONS"
+    #   resp.products[0].resources[0].content_type #=> String, one of "EMAIL", "PHONE_NUMBER", "LINK", "OTHER"
+    #   resp.products[0].resources[0].value #=> String
+    #   resp.products[0].resources[0].display_name #=> String
+    #   resp.products[0].seller_engagements #=> Array
+    #   resp.products[0].seller_engagements[0].engagement_type #=> String, one of "REQUEST_FOR_PRIVATE_OFFER", "REQUEST_FOR_DEMO", "EXPRESS_PRIVATE_OFFER", "BUY_NOW", "TRY_FOR_FREE"
+    #   resp.products[0].seller_engagements[0].content_type #=> String, one of "LINK"
+    #   resp.products[0].seller_engagements[0].value #=> String
+    #   resp.products[0].listing_id #=> String
+    #   resp.products[0].purchase_indicators #=> Array
+    #   resp.products[0].purchase_indicators[0].indicator_type #=> String, one of "NOT_AVAILABLE_FOR_SUBSCRIPTION", "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION"
+    #   resp.errors #=> Array
+    #   resp.errors[0].identifier #=> String
+    #   resp.errors[0].code #=> String, one of "RESOURCE_NOT_FOUND", "INTERNAL_SERVICE_ERROR"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProduct AWS API Documentation
+    #
+    # @overload batch_get_product(params = {})
+    # @param [Hash] params ({})
+    def batch_get_product(params = {}, options = {})
+      req = build_request(:batch_get_product, params)
+      req.send_request(options)
+    end
+
     # Provides details about a listing, such as descriptions, badges,
     # categories, pricing model summaries, reviews, and associated products
     # and offers.
@@ -2394,6 +2685,82 @@ module Aws::MarketplaceDiscovery
     #     ], 
     #   }
     #
+    # @example Example: GetOfferTerms for commitment term with usage-based and configurable upfront pricing
+    #
+    #   resp = client.get_offer_terms({
+    #     locale: "en-US", 
+    #     offer_id: "offer-sampleCommitmentId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     locale: "en-US", 
+    #     offer_terms: [
+    #       {
+    #         configurable_upfront_pricing_term: {
+    #           type: "ConfigurableUpfrontPricingTerm", 
+    #           currency_code: "USD", 
+    #           id: "term-commitment-cupt-001", 
+    #           rate_cards: [
+    #             {
+    #               constraints: {
+    #                 multiple_dimension_selection: "Allowed", 
+    #                 quantity_configuration: "Allowed", 
+    #               }, 
+    #               rate_card: [
+    #                 {
+    #                   dimension_key: "api_calls", 
+    #                   dimension_labels: [
+    #                   ], 
+    #                   display_name: "API Calls", 
+    #                   price: "3.00000000", 
+    #                   regional_prices: [
+    #                   ], 
+    #                   unit: "Requests", 
+    #                 }, 
+    #               ], 
+    #               selector: {
+    #                 type: "Duration", 
+    #                 value: "P12M", 
+    #               }, 
+    #             }, 
+    #           ], 
+    #         }, 
+    #       }, 
+    #       {
+    #         usage_based_pricing_term: {
+    #           type: "UsageBasedPricingTerm", 
+    #           currency_code: "USD", 
+    #           id: "term-commitment-ubpt-001", 
+    #           rate_cards: [
+    #             {
+    #               rate_card: [
+    #                 {
+    #                   dimension_key: "api_calls", 
+    #                   dimension_labels: [
+    #                   ], 
+    #                   display_name: "API Calls", 
+    #                   price: "4.00000000", 
+    #                   regional_prices: [
+    #                   ], 
+    #                   unit: "Requests", 
+    #                 }, 
+    #               ], 
+    #             }, 
+    #           ], 
+    #         }, 
+    #       }, 
+    #       {
+    #         commitment_term: {
+    #           type: "CommitmentTerm", 
+    #           currency_code: "USD", 
+    #           id: "term-commitment-001", 
+    #           total_amount: "1000000.00", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_offer_terms({
@@ -2408,9 +2775,9 @@ module Aws::MarketplaceDiscovery
     #   resp.locale #=> String
     #   resp.offer_terms #=> Array
     #   resp.offer_terms[0].byol_pricing_term.id #=> String
-    #   resp.offer_terms[0].byol_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].byol_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].configurable_upfront_pricing_term.id #=> String
-    #   resp.offer_terms[0].configurable_upfront_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].configurable_upfront_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].configurable_upfront_pricing_term.currency_code #=> String
     #   resp.offer_terms[0].configurable_upfront_pricing_term.rate_cards #=> Array
     #   resp.offer_terms[0].configurable_upfront_pricing_term.rate_cards[0].selector.type #=> String, one of "Duration"
@@ -2432,7 +2799,7 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].display_name #=> String
     #   resp.offer_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.offer_terms[0].fixed_upfront_pricing_term.id #=> String
-    #   resp.offer_terms[0].fixed_upfront_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].fixed_upfront_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].fixed_upfront_pricing_term.currency_code #=> String
     #   resp.offer_terms[0].fixed_upfront_pricing_term.duration #=> String
     #   resp.offer_terms[0].fixed_upfront_pricing_term.price #=> String
@@ -2447,7 +2814,7 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].fixed_upfront_pricing_term.grants[0].unit #=> String
     #   resp.offer_terms[0].fixed_upfront_pricing_term.grants[0].max_quantity #=> Integer
     #   resp.offer_terms[0].free_trial_pricing_term.id #=> String
-    #   resp.offer_terms[0].free_trial_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].free_trial_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].free_trial_pricing_term.duration #=> String
     #   resp.offer_terms[0].free_trial_pricing_term.grants #=> Array
     #   resp.offer_terms[0].free_trial_pricing_term.grants[0].dimension_key #=> String
@@ -2460,24 +2827,24 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].free_trial_pricing_term.grants[0].unit #=> String
     #   resp.offer_terms[0].free_trial_pricing_term.grants[0].max_quantity #=> Integer
     #   resp.offer_terms[0].legal_term.id #=> String
-    #   resp.offer_terms[0].legal_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].legal_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].legal_term.documents #=> Array
     #   resp.offer_terms[0].legal_term.documents[0].type #=> String, one of "CustomEula", "CustomDsa", "EnterpriseEula", "StandardEula", "StandardDsa"
     #   resp.offer_terms[0].legal_term.documents[0].url #=> String
     #   resp.offer_terms[0].legal_term.documents[0].version #=> String
     #   resp.offer_terms[0].payment_schedule_term.id #=> String
-    #   resp.offer_terms[0].payment_schedule_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].payment_schedule_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].payment_schedule_term.currency_code #=> String
     #   resp.offer_terms[0].payment_schedule_term.schedule #=> Array
     #   resp.offer_terms[0].payment_schedule_term.schedule[0].charge_date #=> Time
     #   resp.offer_terms[0].payment_schedule_term.schedule[0].charge_amount #=> String
     #   resp.offer_terms[0].recurring_payment_term.id #=> String
-    #   resp.offer_terms[0].recurring_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].recurring_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].recurring_payment_term.currency_code #=> String
     #   resp.offer_terms[0].recurring_payment_term.billing_period #=> String, one of "Monthly"
     #   resp.offer_terms[0].recurring_payment_term.price #=> String
     #   resp.offer_terms[0].renewal_term.id #=> String
-    #   resp.offer_terms[0].renewal_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].renewal_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].renewal_term.max_renewals #=> Integer
     #   resp.offer_terms[0].renewal_term.lockout_period #=> String
     #   resp.offer_terms[0].renewal_term.adjustment_deadline #=> String
@@ -2491,10 +2858,10 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].renewal_term.term_templates[0].payment_schedule_term_template.schedule[0].charge_percentage #=> String
     #   resp.offer_terms[0].renewal_term.term_templates[0].payment_schedule_term_template.schedule[0].day_of_month #=> Integer
     #   resp.offer_terms[0].support_term.id #=> String
-    #   resp.offer_terms[0].support_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].support_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].support_term.refund_policy #=> String
     #   resp.offer_terms[0].usage_based_pricing_term.id #=> String
-    #   resp.offer_terms[0].usage_based_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].usage_based_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].usage_based_pricing_term.currency_code #=> String
     #   resp.offer_terms[0].usage_based_pricing_term.rate_cards #=> Array
     #   resp.offer_terms[0].usage_based_pricing_term.rate_cards[0].rate_card #=> Array
@@ -2512,19 +2879,23 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].display_name #=> String
     #   resp.offer_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.offer_terms[0].validity_term.id #=> String
-    #   resp.offer_terms[0].validity_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].validity_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].validity_term.agreement_duration #=> String
     #   resp.offer_terms[0].validity_term.agreement_end_date #=> Time
     #   resp.offer_terms[0].validity_term.agreement_start_date #=> Time
     #   resp.offer_terms[0].variable_payment_term.id #=> String
-    #   resp.offer_terms[0].variable_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].variable_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].variable_payment_term.currency_code #=> String
     #   resp.offer_terms[0].variable_payment_term.max_total_charge_amount #=> String
     #   resp.offer_terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
     #   resp.offer_terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_CREATION", "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
     #   resp.offer_terms[0].net_payment_term.id #=> String
-    #   resp.offer_terms[0].net_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
+    #   resp.offer_terms[0].net_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
     #   resp.offer_terms[0].net_payment_term.payment_due_period #=> String
+    #   resp.offer_terms[0].commitment_term.id #=> String
+    #   resp.offer_terms[0].commitment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
+    #   resp.offer_terms[0].commitment_term.currency_code #=> String
+    #   resp.offer_terms[0].commitment_term.total_amount #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetOfferTerms AWS API Documentation
@@ -2533,6 +2904,365 @@ module Aws::MarketplaceDiscovery
     # @param [Hash] params ({})
     def get_offer_terms(params = {}, options = {})
       req = build_request(:get_offer_terms, params)
+      req.send_request(options)
+    end
+
+    # Provides details about a principal offer, such as the seller of
+    # record, availability dates, and badges.
+    #
+    # @option params [String] :locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale for
+    #   response content. The field accepts a maximum of two language tags.
+    #
+    #   The service resolves a locale string to the nearest supported locale.
+    #   A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this locale
+    #     when translated content for the preferred locale is unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content in
+    #     the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #
+    # @option params [required, String] :principal_offer_id
+    #   The unique identifier of the principal offer to retrieve.
+    #
+    # @return [Types::GetPrincipalOfferOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPrincipalOfferOutput#locale #locale} => String
+    #   * {Types::GetPrincipalOfferOutput#principal_offer_id #principal_offer_id} => String
+    #   * {Types::GetPrincipalOfferOutput#catalog #catalog} => String
+    #   * {Types::GetPrincipalOfferOutput#principal_offer_name #principal_offer_name} => String
+    #   * {Types::GetPrincipalOfferOutput#available_from_time #available_from_time} => Time
+    #   * {Types::GetPrincipalOfferOutput#expiration_time #expiration_time} => Time
+    #   * {Types::GetPrincipalOfferOutput#seller_of_record #seller_of_record} => Types::SellerInformation
+    #   * {Types::GetPrincipalOfferOutput#agreement_proposal_id #agreement_proposal_id} => String
+    #   * {Types::GetPrincipalOfferOutput#badges #badges} => Array&lt;Types::PurchaseOptionBadge&gt;
+    #
+    #
+    # @example Example: Invoke GetPrincipalOffer for a principal offer
+    #
+    #   resp = client.get_principal_offer({
+    #     locale: "en-US", 
+    #     principal_offer_id: "po-samplePrincipalOfferId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agreement_proposal_id: "at-sampleToken", 
+    #     available_from_time: Time.parse("2026-09-01T00:00:00.000Z"), 
+    #     badges: [
+    #       {
+    #         badge_type: "PRIVATE_PRICING", 
+    #         display_name: "Private Pricing", 
+    #       }, 
+    #     ], 
+    #     catalog: "AWSMarketplace", 
+    #     expiration_time: Time.parse("2027-08-31T23:59:59.000Z"), 
+    #     locale: "en-US", 
+    #     principal_offer_id: "po-samplePrincipalOfferId", 
+    #     principal_offer_name: "sample principal offer", 
+    #     seller_of_record: {
+    #       display_name: "sample seller", 
+    #       seller_profile_id: "seller-sampleSellerId", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_principal_offer({
+    #     locale: "Locale",
+    #     principal_offer_id: "PrincipalOfferId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.locale #=> String
+    #   resp.principal_offer_id #=> String
+    #   resp.catalog #=> String
+    #   resp.principal_offer_name #=> String
+    #   resp.available_from_time #=> Time
+    #   resp.expiration_time #=> Time
+    #   resp.seller_of_record.seller_profile_id #=> String
+    #   resp.seller_of_record.display_name #=> String
+    #   resp.agreement_proposal_id #=> String
+    #   resp.badges #=> Array
+    #   resp.badges[0].display_name #=> String
+    #   resp.badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW", "AMENDMENT"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOffer AWS API Documentation
+    #
+    # @overload get_principal_offer(params = {})
+    # @param [Hash] params ({})
+    def get_principal_offer(params = {}, options = {})
+      req = build_request(:get_principal_offer, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the terms attached to a principal offer, such as discount
+    # pricing terms, validity terms, and legal terms. The operation returns
+    # results in pages. Use `nextToken` to retrieve the next page.
+    #
+    # @option params [String] :locale
+    #   A Best Current Practice 47 (BCP 47) language tag or comma-separated
+    #   priority list of language tags that specifies the preferred locale for
+    #   response content. The field accepts a maximum of two language tags.
+    #
+    #   The service resolves a locale string to the nearest supported locale.
+    #   A locale string can contain the following tags:
+    #
+    #   * **Preferred locale** (first tag) – The locale you want the service
+    #     to return content in.
+    #
+    #   * **Fallback locale** (optional, second tag) – The service default
+    #     locale (`en-US` or `en`). The service returns content in this locale
+    #     when translated content for the preferred locale is unavailable.
+    #
+    #   The field is optional. If you omit this field or set it to null, the
+    #   service returns content in the default locale (`en-US`).
+    #
+    #   The service supports the following locales:
+    #
+    #   en-US
+    #
+    #   : English (service default, also resolves from `en`)
+    #
+    #   fr
+    #
+    #   : French
+    #
+    #   es
+    #
+    #   : Spanish
+    #
+    #   ko
+    #
+    #   : Korean
+    #
+    #   ja
+    #
+    #   : Japanese
+    #
+    #   The fallback behavior is as follows:
+    #
+    #   * If translated content for the preferred locale is unavailable, the
+    #     service returns content in the default locale.
+    #
+    #   * If the preferred locale is not supported and you provide no
+    #     fallback, the service returns a `ValidationException`.
+    #
+    #   * If you provide an unsupported locale with the default locale as
+    #     fallback (for example, `xx, en-US`), the service returns content in
+    #     the default locale.
+    #
+    #   The `locale` field in Get API responses indicates the locale of the
+    #   returned content. You can use this field to determine whether the
+    #   response contains content in the requested locale or the default
+    #   locale.
+    #
+    #   The following examples show how the field works:
+    #
+    #   fr
+    #
+    #   : Request French content. If unavailable, falls back to `en-US`.
+    #
+    #   fr, en-US
+    #
+    #   : Request French content with explicit fallback to English.
+    #
+    #   en-US
+    #
+    #   : Request content in the default locale.
+    #
+    # @option params [required, String] :principal_offer_id
+    #   The unique identifier of the principal offer whose terms to retrieve.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of terms to return in each call. If you omit this
+    #   field, the default is 10. Use `nextToken` to retrieve the next page.
+    #
+    # @option params [String] :next_token
+    #   If the service returns `nextToken`, more results are available. The
+    #   value of `nextToken` is a unique pagination token for each page. Make
+    #   the call again with the returned token to retrieve the next page. Keep
+    #   all other arguments unchanged. Each pagination token expires after 24
+    #   hours. An expired pagination token returns a `ValidationException`.
+    #
+    # @return [Types::GetPrincipalOfferTermsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPrincipalOfferTermsOutput#locale #locale} => String
+    #   * {Types::GetPrincipalOfferTermsOutput#terms #terms} => Array&lt;Types::PrincipalOfferTerm&gt;
+    #   * {Types::GetPrincipalOfferTermsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: GetPrincipalOfferTerms for a principal offer with discount, validity, and legal terms
+    #
+    #   resp = client.get_principal_offer_terms({
+    #     locale: "en-US", 
+    #     principal_offer_id: "po-samplePrincipalOfferId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     locale: "en-US", 
+    #     terms: [
+    #       {
+    #         discount_pricing_term: {
+    #           type: "DiscountPricingTerm", 
+    #           discounts: [
+    #             {
+    #               applies_to: {
+    #                 products: [
+    #                   {
+    #                     id: "prod-sampleId", 
+    #                     product_name: "sample product name", 
+    #                   }, 
+    #                 ], 
+    #               }, 
+    #               dimension_discounts: [
+    #                 {
+    #                   dimension_key: "sample-dimension-1", 
+    #                   discount_percentage: "20.00", 
+    #                   display_name: "sample dimension 1", 
+    #                 }, 
+    #                 {
+    #                   dimension_key: "sample-dimension-2", 
+    #                   discount_percentage: "15.00", 
+    #                   display_name: "sample dimension 2", 
+    #                 }, 
+    #               ], 
+    #               price_protection: "Enabled", 
+    #             }, 
+    #           ], 
+    #           id: "term-sampleDiscountPricingId", 
+    #         }, 
+    #       }, 
+    #       {
+    #         validity_term: {
+    #           type: "ValidityTerm", 
+    #           agreement_duration: "P1Y", 
+    #           agreement_end_date: Time.parse("2027-08-31T23:59:59.000Z"), 
+    #           agreement_start_date: Time.parse("2026-09-01T00:00:00.000Z"), 
+    #           id: "term-sampleValidityId", 
+    #         }, 
+    #       }, 
+    #       {
+    #         legal_term: {
+    #           type: "LegalTerm", 
+    #           documents: [
+    #             {
+    #               type: "CustomEula", 
+    #               url: "https://example.com/eula", 
+    #             }, 
+    #           ], 
+    #           id: "term-sampleLegalId", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_principal_offer_terms({
+    #     locale: "Locale",
+    #     principal_offer_id: "PrincipalOfferId", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.locale #=> String
+    #   resp.terms #=> Array
+    #   resp.terms[0].discount_pricing_term.id #=> String
+    #   resp.terms[0].discount_pricing_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
+    #   resp.terms[0].discount_pricing_term.discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products[0].id #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products[0].product_name #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].dimension_key #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].display_name #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].discount_percentage #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].price_protection #=> String, one of "Enabled", "Disabled"
+    #   resp.terms[0].validity_term.id #=> String
+    #   resp.terms[0].validity_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
+    #   resp.terms[0].validity_term.agreement_duration #=> String
+    #   resp.terms[0].validity_term.agreement_end_date #=> Time
+    #   resp.terms[0].validity_term.agreement_start_date #=> Time
+    #   resp.terms[0].legal_term.id #=> String
+    #   resp.terms[0].legal_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm", "DiscountPricingTerm", "CommitmentTerm"
+    #   resp.terms[0].legal_term.documents #=> Array
+    #   resp.terms[0].legal_term.documents[0].type #=> String, one of "CustomEula", "CustomDsa", "EnterpriseEula", "StandardEula", "StandardDsa"
+    #   resp.terms[0].legal_term.documents[0].url #=> String
+    #   resp.terms[0].legal_term.documents[0].version #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTerms AWS API Documentation
+    #
+    # @overload get_principal_offer_terms(params = {})
+    # @param [Hash] params ({})
+    def get_principal_offer_terms(params = {}, options = {})
+      req = build_request(:get_principal_offer_terms, params)
       req.send_request(options)
     end
 
@@ -2607,8 +3337,8 @@ module Aws::MarketplaceDiscovery
     #     ], 
     #     listing_id: "listing-sampleSaasId", 
     #     locale: "en-US", 
-    #     logo_thumbnail_url: "https://d7umqicpi7263.cloudfront.net/img/product/07afb7c8-32f1-4851-8289-7e200d817ab1.png", 
-    #     long_description: "Gitpod is a developer platform that provides on-demand, pre-configured cloud development environments (CDEs) that automatically integrate into any tool, library, or dependency required for creating software.", 
+    #     logo_thumbnail_url: "https://example.com/logos/sample-logo.png", 
+    #     long_description: "sample long description", 
     #     manufacturer: {
     #       display_name: "sample SaaS seller", 
     #       seller_profile_id: "seller-sampleSaasId", 
@@ -2628,13 +3358,13 @@ module Aws::MarketplaceDiscovery
     #     ], 
     #     resources: [
     #       {
-    #         value: "https://www.gitpod.io/blog", 
+    #         value: "https://example.com/blog", 
     #         content_type: "LINK", 
     #         display_name: "Blog", 
     #         resource_type: "MANUFACTURER_SUPPORT", 
     #       }, 
     #       {
-    #         value: "support@gitpod.io", 
+    #         value: "support@example.com", 
     #         content_type: "EMAIL", 
     #         display_name: "Email Support", 
     #         resource_type: "MANUFACTURER_SUPPORT", 
@@ -2647,7 +3377,7 @@ module Aws::MarketplaceDiscovery
     #         engagement_type: "REQUEST_FOR_DEMO", 
     #       }, 
     #     ], 
-    #     short_description: "Gitpod provides on-demand, secure cloud development environments or CDEs.", 
+    #     short_description: "sample short description", 
     #   }
     #
     # @example Example: GetProduct for AMI product with NOT_DEPLOYED status
@@ -3083,6 +3813,15 @@ module Aws::MarketplaceDiscovery
     #     fulfillment_options: [
     #       {
     #         api_fulfillment_option: {
+    #           access_models: [
+    #             {
+    #               registration_with_seller: {
+    #                 fulfillment_url: "https://example.com/register", 
+    #               }, 
+    #             }, 
+    #           ], 
+    #           api_type: "MCP_SERVER", 
+    #           available_from_time: Time.parse(1719792000), 
     #           aws_supported_services: [
     #             {
     #               description: "A managed service that enables you to develop, deploy, and maintain AI agents seamlessly.", 
@@ -3090,10 +3829,151 @@ module Aws::MarketplaceDiscovery
     #               supported_service_type: "BEDROCK_AGENTCORE", 
     #             }, 
     #           ], 
+    #           endpoints: [
+    #             {
+    #               name: "Primary MCP Endpoint", 
+    #               authorization_types: [
+    #                 "API_KEY", 
+    #               ], 
+    #               description: "Primary endpoint for MCP server interactions.", 
+    #               endpoint_type: "STATIC", 
+    #               endpoint_url: "https://api.example.com/mcp/v1", 
+    #               integration_protocols: [
+    #                 {
+    #                   integration_protocol_type: "MCP", 
+    #                   usage_instructions: "Use an API key in the Authorization header.", 
+    #                 }, 
+    #               ], 
+    #               schemas: [
+    #                 {
+    #                   endpoint_schema_type: "OPEN_API", 
+    #                   schema_url: "https://api.example.com/schemas/mcp-v1.json", 
+    #                 }, 
+    #               ], 
+    #             }, 
+    #           ], 
     #           fulfillment_option_display_name: "API-Based Agents & Tools", 
     #           fulfillment_option_id: "fo-sampleApiId", 
     #           fulfillment_option_type: "API", 
+    #           quick_launch: "ENABLED", 
     #           usage_instructions: "Please refer to the MCP usage instructions.", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #     locale: "en-US", 
+    #   }
+    #
+    # @example Example: List API Fulfillment Options with Agentic Commerce
+    #
+    #   resp = client.list_fulfillment_options({
+    #     locale: "en-US", 
+    #     product_id: "prod-sampleApiAgenticCommerceId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     fulfillment_options: [
+    #       {
+    #         api_fulfillment_option: {
+    #           access_models: [
+    #             {
+    #               agentic_commerce: {
+    #                 payment_protocols: [
+    #                   "X402", 
+    #                 ], 
+    #                 public_key_source: {
+    #                   jwks_key_source: {
+    #                     jwks_uri: "https://example.com/.well-known/x402-jwks.json", 
+    #                   }, 
+    #                 }, 
+    #               }, 
+    #             }, 
+    #           ], 
+    #           api_type: "AGENT", 
+    #           aws_supported_services: [
+    #           ], 
+    #           endpoints: [
+    #             {
+    #               name: "Search Endpoint", 
+    #               authorization_types: [
+    #                 "PAYMENT_TOKEN", 
+    #               ], 
+    #               description: "Pay-per-request search endpoint for AI agents.", 
+    #               endpoint_type: "STATIC", 
+    #               endpoint_url: "https://api.example.com/v1/search", 
+    #               estimated_cost_description: "About $0.01 per search request", 
+    #               integration_protocols: [
+    #                 {
+    #                   integration_protocol_type: "MCP", 
+    #                   usage_instructions: "Call the endpoint using the x402 protocol.", 
+    #                 }, 
+    #               ], 
+    #             }, 
+    #           ], 
+    #           fulfillment_option_display_name: "API-Based Agents & Tools", 
+    #           fulfillment_option_id: "fo-sampleApiAgenticCommerceId", 
+    #           fulfillment_option_type: "API", 
+    #           quick_launch: "DISABLED", 
+    #           usage_instructions: "Call the endpoints using the x402 protocol.", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #     locale: "en-US", 
+    #   }
+    #
+    # @example Example: List API Fulfillment Options with Agentic Commerce using an AWS KMS key
+    #
+    #   resp = client.list_fulfillment_options({
+    #     locale: "en-US", 
+    #     product_id: "prod-sampleApiAgenticCommerceKmsId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     fulfillment_options: [
+    #       {
+    #         api_fulfillment_option: {
+    #           access_models: [
+    #             {
+    #               agentic_commerce: {
+    #                 payment_protocols: [
+    #                   "X402", 
+    #                 ], 
+    #                 public_key_source: {
+    #                   kms_key_source: {
+    #                     alias_arn: "arn:aws:kms:us-east-1:111122223333:alias/example-quote-signing-key", 
+    #                     role_arn: "arn:aws:iam::111122223333:role/ExampleAgentPayKeyAccessRole", 
+    #                   }, 
+    #                 }, 
+    #               }, 
+    #             }, 
+    #           ], 
+    #           api_type: "AGENT", 
+    #           aws_supported_services: [
+    #           ], 
+    #           endpoints: [
+    #             {
+    #               name: "Search Endpoint", 
+    #               authorization_types: [
+    #                 "PAYMENT_TOKEN", 
+    #               ], 
+    #               description: "Pay-per-request search endpoint for AI agents.", 
+    #               endpoint_type: "STATIC", 
+    #               endpoint_url: "https://api.example.com/v1/search", 
+    #               estimated_cost_description: "About $0.01 per search request", 
+    #               integration_protocols: [
+    #                 {
+    #                   integration_protocol_type: "MCP", 
+    #                   usage_instructions: "Call the endpoint using the x402 protocol.", 
+    #                 }, 
+    #               ], 
+    #             }, 
+    #           ], 
+    #           fulfillment_option_display_name: "API-Based Agents & Tools", 
+    #           fulfillment_option_id: "fo-sampleApiAgenticCommerceKmsId", 
+    #           fulfillment_option_type: "API", 
+    #           quick_launch: "DISABLED", 
+    #           usage_instructions: "Call the endpoints using the x402 protocol.", 
     #         }, 
     #       }, 
     #     ], 
@@ -3503,6 +4383,34 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].api_fulfillment_option.aws_supported_services[0].supported_service_type #=> String
     #   resp.fulfillment_options[0].api_fulfillment_option.aws_supported_services[0].display_name #=> String
     #   resp.fulfillment_options[0].api_fulfillment_option.aws_supported_services[0].description #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.available_from_time #=> Time
+    #   resp.fulfillment_options[0].api_fulfillment_option.api_type #=> String, one of "AGENT", "GUARDRAIL", "KNOWLEDGE_BASE", "MCP_SERVER", "OTHER"
+    #   resp.fulfillment_options[0].api_fulfillment_option.quick_launch #=> String, one of "ENABLED", "DISABLED"
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].name #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_type #=> String, one of "STATIC", "DYNAMIC"
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_url #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].description #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].authorization_types #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].authorization_types[0] #=> String, one of "API_KEY", "OAUTH2", "PAYMENT_TOKEN"
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].integration_protocols #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].integration_protocols[0].integration_protocol_type #=> String, one of "A2A", "MCP"
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].integration_protocols[0].usage_instructions #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].schemas #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].schemas[0].endpoint_schema_type #=> String, one of "OPEN_API", "SMITHY_AST"
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].schemas[0].schema_url #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_url_parameters #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_url_parameters[0].name #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_url_parameters[0].description #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].endpoint_url_parameters[0].default_value #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.endpoints[0].estimated_cost_description #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].registration_with_seller.fulfillment_url #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].agentic_commerce.payment_protocols #=> Array
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].agentic_commerce.payment_protocols[0] #=> String, one of "X402"
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].agentic_commerce.public_key_source.jwks_key_source.jwks_uri #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].agentic_commerce.public_key_source.kms_key_source.alias_arn #=> String
+    #   resp.fulfillment_options[0].api_fulfillment_option.access_models[0].agentic_commerce.public_key_source.kms_key_source.role_arn #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_name #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
@@ -4208,10 +5116,11 @@ module Aws::MarketplaceDiscovery
       req.send_request(options)
     end
 
-    # Retrieves the purchase options (offers and offer sets) available to
-    # you. You can filter results by product, seller, purchase option type,
-    # visibility scope, and availability status. The operation returns
-    # results in pages. Use `nextToken` to retrieve the next page.
+    # Retrieves the purchase options (offers, offer sets, and principal
+    # offers) available to you. You can filter results by product, seller,
+    # purchase option type, visibility scope, and availability status. The
+    # operation returns results in pages. Use `nextToken` to retrieve the
+    # next page.
     #
     # <note markdown="1"> You must include at least one of the following filters in the request:
     # a `PRODUCT_ID` filter to specify the product for which to retrieve
@@ -4389,6 +5298,52 @@ module Aws::MarketplaceDiscovery
     #     ], 
     #   }
     #
+    # @example Example: Filter by Seller with Principal Offer
+    #
+    #   resp = client.list_purchase_options({
+    #     filters: [
+    #       {
+    #         filter_type: "SELLER_OF_RECORD_PROFILE_ID", 
+    #         filter_values: [
+    #           "seller-sampleSellerId", 
+    #         ], 
+    #       }, 
+    #       {
+    #         filter_type: "PURCHASE_OPTION_TYPE", 
+    #         filter_values: [
+    #           "PRINCIPAL_OFFER", 
+    #         ], 
+    #       }, 
+    #     ], 
+    #     locale: "en-US", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     purchase_options: [
+    #       {
+    #         associated_entities: [
+    #         ], 
+    #         available_from_time: Time.parse("2026-09-01T00:00:00.000Z"), 
+    #         badges: [
+    #           {
+    #             badge_type: "PRIVATE_PRICING", 
+    #             display_name: "Private Pricing", 
+    #           }, 
+    #         ], 
+    #         catalog: "AWS_MARKETPLACE", 
+    #         expiration_time: Time.parse("2027-08-31T23:59:59.000Z"), 
+    #         purchase_option_id: "po-samplePrincipalOfferId", 
+    #         purchase_option_name: "sample principal offer", 
+    #         purchase_option_type: "PRINCIPAL_OFFER", 
+    #         seller_of_record: {
+    #           display_name: "sample seller", 
+    #           seller_profile_id: "seller-sampleSellerId", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_purchase_options({
@@ -4408,7 +5363,7 @@ module Aws::MarketplaceDiscovery
     #   resp.purchase_options #=> Array
     #   resp.purchase_options[0].purchase_option_id #=> String
     #   resp.purchase_options[0].catalog #=> String
-    #   resp.purchase_options[0].purchase_option_type #=> String, one of "OFFER", "OFFERSET"
+    #   resp.purchase_options[0].purchase_option_type #=> String, one of "OFFER", "OFFERSET", "PRINCIPAL_OFFER"
     #   resp.purchase_options[0].purchase_option_name #=> String
     #   resp.purchase_options[0].available_from_time #=> Time
     #   resp.purchase_options[0].expiration_time #=> Time
@@ -4492,6 +5447,10 @@ module Aws::MarketplaceDiscovery
     #
     #   : `SINGLE_PRODUCT` for single-product listings and `MULTI_PRODUCT` for
     #     multi-product solutions.
+    #
+    #   PAYMENT\_PROTOCOL
+    #
+    #   : `PaymentProtocolType` values, such as `X402`.
     #
     #   PRICING\_MODEL
     #
@@ -4791,11 +5750,11 @@ module Aws::MarketplaceDiscovery
     #     search_text: "SearchText",
     #     filters: [
     #       {
-    #         filter_type: "MIN_AVERAGE_CUSTOMER_RATING", # required, accepts MIN_AVERAGE_CUSTOMER_RATING, MAX_AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, PRODUCT_ID, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, TRUST_CENTER
+    #         filter_type: "MIN_AVERAGE_CUSTOMER_RATING", # required, accepts MIN_AVERAGE_CUSTOMER_RATING, MAX_AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, PRODUCT_ID, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, PAYMENT_PROTOCOL, TRUST_CENTER
     #         filter_values: ["SearchFilterValue"], # required
     #       },
     #     ],
-    #     facet_types: ["AVERAGE_CUSTOMER_RATING"], # accepts AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, TRUST_CENTER
+    #     facet_types: ["AVERAGE_CUSTOMER_RATING"], # accepts AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, PAYMENT_PROTOCOL, TRUST_CENTER
     #     next_token: "NextToken",
     #   })
     #
@@ -4958,6 +5917,12 @@ module Aws::MarketplaceDiscovery
     #         listing_id: "prodview-sampleSearchId", 
     #         listing_name: "sample search listing", 
     #         logo_thumbnail_url: "https://awsmp-logos.s3.amazonaws.com/product-logos/ai-vision-pro.png", 
+    #         payment_protocols: [
+    #           {
+    #             display_name: "x402", 
+    #             payment_protocol_type: "X402", 
+    #           }, 
+    #         ], 
     #         pricing_models: [
     #           {
     #             display_name: "Usage", 
@@ -5142,7 +6107,7 @@ module Aws::MarketplaceDiscovery
     #     search_text: "SearchText",
     #     filters: [
     #       {
-    #         filter_type: "MIN_AVERAGE_CUSTOMER_RATING", # required, accepts MIN_AVERAGE_CUSTOMER_RATING, MAX_AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, PRODUCT_ID, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, TRUST_CENTER
+    #         filter_type: "MIN_AVERAGE_CUSTOMER_RATING", # required, accepts MIN_AVERAGE_CUSTOMER_RATING, MAX_AVERAGE_CUSTOMER_RATING, CATEGORY, PUBLISHER, FULFILLMENT_OPTION_TYPE, PRICING_MODEL, PRICING_UNIT, DEPLOYED_ON_AWS, NUMBER_OF_PRODUCTS, CERTIFICATES, PRODUCT_ID, SPECIALIZATION, SPECIALIZATION_CATEGORY, SELLER_ENGAGEMENT, PAYMENT_PROTOCOL, TRUST_CENTER
     #         filter_values: ["SearchFilterValue"], # required
     #       },
     #     ],
@@ -5207,6 +6172,9 @@ module Aws::MarketplaceDiscovery
     #   resp.listing_summaries[0].seller_engagements[0].engagement_type #=> String, one of "REQUEST_FOR_PRIVATE_OFFER", "REQUEST_FOR_DEMO", "EXPRESS_PRIVATE_OFFER", "BUY_NOW", "TRY_FOR_FREE"
     #   resp.listing_summaries[0].seller_engagements[0].content_type #=> String, one of "LINK"
     #   resp.listing_summaries[0].seller_engagements[0].value #=> String
+    #   resp.listing_summaries[0].payment_protocols #=> Array
+    #   resp.listing_summaries[0].payment_protocols[0].payment_protocol_type #=> String, one of "X402"
+    #   resp.listing_summaries[0].payment_protocols[0].display_name #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/SearchListings AWS API Documentation
@@ -5236,7 +6204,7 @@ module Aws::MarketplaceDiscovery
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplacediscovery'
-      context[:gem_version] = '1.26.0'
+      context[:gem_version] = '1.27.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

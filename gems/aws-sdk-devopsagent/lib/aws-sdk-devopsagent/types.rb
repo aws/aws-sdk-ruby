@@ -718,13 +718,19 @@ module Aws::DevOpsAgent
     #   Enabled capabilities for this association.
     #   @return [Hash<String,Types::CapabilityConfiguration>]
     #
+    # @!attribute [rw] notification_policy
+    #   The notification policy to set on the new association. If you omit
+    #   it, the association receives every notification.
+    #   @return [Types::NotificationPolicy]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/AssociateServiceInput AWS API Documentation
     #
     class AssociateServiceInput < Struct.new(
       :agent_space_id,
       :service_id,
       :configuration,
-      :capabilities)
+      :capabilities,
+      :notification_policy)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -786,6 +792,10 @@ module Aws::DevOpsAgent
     #   Enabled capabilities for this association.
     #   @return [Hash<String,Types::CapabilityConfiguration>]
     #
+    # @!attribute [rw] notification_policy
+    #   The notification policy stored on the association, if it has one.
+    #   @return [Types::NotificationPolicy]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/Association AWS API Documentation
     #
     class Association < Struct.new(
@@ -796,7 +806,8 @@ module Aws::DevOpsAgent
       :association_id,
       :service_id,
       :configuration,
-      :capabilities)
+      :capabilities,
+      :notification_policy)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4557,6 +4568,69 @@ module Aws::DevOpsAgent
       include Aws::Structure
     end
 
+    # Criteria that choose which investigations post to an integration, by
+    # priority, source integration and triage outcome. A field that you omit
+    # doesn't filter.
+    #
+    # @!attribute [rw] priorities
+    #   The investigation priorities that post to the integration. AWS
+    #   DevOps Agent doesn't post updates about an investigation whose
+    #   priority isn't in this list.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] source_association_ids
+    #   The IDs of the associations, in the same agent space, whose
+    #   investigations post to the integration. An investigation's source
+    #   is the integration that started it. An investigation without a
+    #   source always matches. Valid only on Slack and Microsoft Teams
+    #   associations.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] excluded_triage_outcomes
+    #   The triage outcomes whose notices AWS DevOps Agent leaves out.
+    #   `LINKED` leaves out notices that triage linked an incident to
+    #   another investigation, and `SKIPPED` leaves out notices that triage
+    #   skipped one. A left-out outcome also leaves out the later notice
+    #   when the incident is unlinked, unskipped or canceled.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/NotificationFilter AWS API Documentation
+    #
+    class NotificationFilter < Struct.new(
+      :priorities,
+      :source_association_ids,
+      :excluded_triage_outcomes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Controls the notifications that AWS DevOps Agent posts to an
+    # integration: whether it posts, and which investigations it posts. An
+    # association without a notification policy receives every notification.
+    #
+    # @!attribute [rw] delivery
+    #   Whether AWS DevOps Agent posts notifications to the integration.
+    #   `DISABLED` stops investigation updates, mitigation updates, custom
+    #   agent notifications and triage notices. If you omit this field,
+    #   notifications are on.
+    #   @return [String]
+    #
+    # @!attribute [rw] filter
+    #   Chooses which investigations post to the integration. A post goes to
+    #   the integration only when it matches every field that you set. If
+    #   you omit this field, every investigation posts. The filter doesn't
+    #   apply to custom agent notifications.
+    #   @return [Types::NotificationFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/NotificationPolicy AWS API Documentation
+    #
+    class NotificationPolicy < Struct.new(
+      :delivery,
+      :filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Details for completing OAuth authorization step.
     #
     # @!attribute [rw] authorization_url
@@ -7567,13 +7641,21 @@ module Aws::DevOpsAgent
     #   Enabled capabilities for this association.
     #   @return [Hash<String,Types::CapabilityConfiguration>]
     #
+    # @!attribute [rw] notification_policy
+    #   The notification policy to set on the association. It replaces the
+    #   stored policy: a policy without `delivery` turns notifications on,
+    #   and one without `filter` removes the filter. If you omit this field,
+    #   the stored policy doesn't change.
+    #   @return [Types::NotificationPolicy]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/UpdateAssociationInput AWS API Documentation
     #
     class UpdateAssociationInput < Struct.new(
       :agent_space_id,
       :association_id,
       :configuration,
-      :capabilities)
+      :capabilities,
+      :notification_policy)
       SENSITIVE = []
       include Aws::Structure
     end

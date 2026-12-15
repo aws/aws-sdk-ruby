@@ -50650,13 +50650,40 @@ module Aws::SageMaker
     #   `ORG_ADMIN`.
     #   @return [Array<Types::RoleGroupAssignment>]
     #
+    # @!attribute [rw] event_bridge_configuration
+    #   The Amazon EventBridge event bus that the SageMaker Partner AI App
+    #   publishes alert events to. Supported only for Comet apps. If you
+    #   don't specify this parameter, the app publishes to the default
+    #   event bus in your account.
+    #   @return [Types::PartnerAppEventBridgeConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/PartnerAppConfig AWS API Documentation
     #
     class PartnerAppConfig < Struct.new(
       :admin_users,
       :arguments,
       :assigned_group_patterns,
-      :role_group_assignments)
+      :role_group_assignments,
+      :event_bridge_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the Amazon EventBridge event bus that a SageMaker Partner AI
+    # App publishes alert events to.
+    #
+    # @!attribute [rw] event_bus_name
+    #   The name of an event bus in the same Amazon Web Services account and
+    #   Region as the SageMaker Partner AI App. Specify the name, not the
+    #   ARN. SageMaker doesn't check that the event bus exists, so create
+    #   the event bus and allow the app's execution role to call
+    #   `events:PutEvents` on it before you specify it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/PartnerAppEventBridgeConfiguration AWS API Documentation
+    #
+    class PartnerAppEventBridgeConfiguration < Struct.new(
+      :event_bus_name)
       SENSITIVE = []
       include Aws::Structure
     end

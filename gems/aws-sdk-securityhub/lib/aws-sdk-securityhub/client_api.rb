@@ -1397,6 +1397,7 @@ module Aws::SecurityHub
     SecurityControlsProviders = Shapes::ListShape.new(name: 'SecurityControlsProviders')
     SecurityGroups = Shapes::ListShape.new(name: 'SecurityGroups')
     SecurityHubFeature = Shapes::StringShape.new(name: 'SecurityHubFeature')
+    SecurityHubPlan = Shapes::StringShape.new(name: 'SecurityHubPlan')
     SecurityHubPolicy = Shapes::StructureShape.new(name: 'SecurityHubPolicy')
     SensitiveDataDetections = Shapes::StructureShape.new(name: 'SensitiveDataDetections')
     SensitiveDataDetectionsList = Shapes::ListShape.new(name: 'SensitiveDataDetectionsList')
@@ -1540,6 +1541,8 @@ module Aws::SecurityHub
     UpdateSecurityControlResponse = Shapes::StructureShape.new(name: 'UpdateSecurityControlResponse')
     UpdateSecurityHubConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateSecurityHubConfigurationRequest')
     UpdateSecurityHubConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateSecurityHubConfigurationResponse')
+    UpdateSecurityHubV2Request = Shapes::StructureShape.new(name: 'UpdateSecurityHubV2Request')
+    UpdateSecurityHubV2Response = Shapes::StructureShape.new(name: 'UpdateSecurityHubV2Response')
     UpdateStandardsControlRequest = Shapes::StructureShape.new(name: 'UpdateStandardsControlRequest')
     UpdateStandardsControlResponse = Shapes::StructureShape.new(name: 'UpdateStandardsControlResponse')
     UpdateStatus = Shapes::StringShape.new(name: 'UpdateStatus')
@@ -6192,6 +6195,7 @@ module Aws::SecurityHub
     DescribeSecurityHubV2Response.add_member(:hub_v2_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "HubV2Arn"))
     DescribeSecurityHubV2Response.add_member(:subscribed_at, Shapes::ShapeRef.new(shape: IsoString, location_name: "SubscribedAt"))
     DescribeSecurityHubV2Response.add_member(:features, Shapes::ShapeRef.new(shape: Features, location_name: "Features"))
+    DescribeSecurityHubV2Response.add_member(:security_hub_plan, Shapes::ShapeRef.new(shape: SecurityHubPlan, location_name: "SecurityHubPlan"))
     DescribeSecurityHubV2Response.struct_class = Types::DescribeSecurityHubV2Response
 
     DescribeStandardsControlsRequest.add_member(:standards_subscription_arn, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location: "uri", location_name: "StandardsSubscriptionArn"))
@@ -6291,6 +6295,7 @@ module Aws::SecurityHub
     EnableSecurityHubResponse.struct_class = Types::EnableSecurityHubResponse
 
     EnableSecurityHubV2Request.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    EnableSecurityHubV2Request.add_member(:security_hub_plan, Shapes::ShapeRef.new(shape: SecurityHubPlan, location_name: "SecurityHubPlan"))
     EnableSecurityHubV2Request.struct_class = Types::EnableSecurityHubV2Request
 
     EnableSecurityHubV2Response.add_member(:hub_v2_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "HubV2Arn"))
@@ -8651,6 +8656,12 @@ module Aws::SecurityHub
 
     UpdateSecurityHubConfigurationResponse.struct_class = Types::UpdateSecurityHubConfigurationResponse
 
+    UpdateSecurityHubV2Request.add_member(:security_hub_plan, Shapes::ShapeRef.new(shape: SecurityHubPlan, required: true, location_name: "SecurityHubPlan"))
+    UpdateSecurityHubV2Request.struct_class = Types::UpdateSecurityHubV2Request
+
+    UpdateSecurityHubV2Response.add_member(:hub_v2_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "HubV2Arn"))
+    UpdateSecurityHubV2Response.struct_class = Types::UpdateSecurityHubV2Response
+
     UpdateStandardsControlRequest.add_member(:standards_control_arn, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location: "uri", location_name: "StandardsControlArn"))
     UpdateStandardsControlRequest.add_member(:control_status, Shapes::ShapeRef.new(shape: ControlStatus, location_name: "ControlStatus"))
     UpdateStandardsControlRequest.add_member(:disabled_reason, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "DisabledReason"))
@@ -9545,6 +9556,7 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:generate_recommended_policy_v2, Seahorse::Model::Operation.new.tap do |o|
@@ -10602,6 +10614,20 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:update_security_hub_v2, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSecurityHubV2"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/hubv2"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSecurityHubV2Request)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSecurityHubV2Response)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:update_standards_control, Seahorse::Model::Operation.new.tap do |o|

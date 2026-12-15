@@ -1183,6 +1183,7 @@ module Aws::MarketplaceAgreement
     #   resp.proposal_summary.resources[0].type #=> String
     #   resp.proposal_summary.offer_id #=> String
     #   resp.proposal_summary.offer_set_id #=> String
+    #   resp.proposal_summary.principal_offer_id #=> String
     #   resp.status #=> String, one of "ACTIVE", "ARCHIVED", "CANCELLED", "EXPIRED", "RENEWED", "REPLACED", "ROLLED_BACK", "SUPERSEDED", "TERMINATED"
     #   resp.initial_agreement_id #=> String
     #   resp.end_time_behavior.type #=> String, one of "RENEW", "REPLACE", "EXPIRE"
@@ -1515,7 +1516,7 @@ module Aws::MarketplaceAgreement
     #   resp.agreement_entitlements[0].type #=> String
     #   resp.agreement_entitlements[0].registration_token #=> String
     #   resp.agreement_entitlements[0].status #=> String, one of "PROVISIONED", "SCHEDULED", "PENDING", "FAILED", "DEPROVISIONED"
-    #   resp.agreement_entitlements[0].status_reason_code #=> String, one of "PROVISIONING_IN_PROGRESS", "FUTURE_START_DATE", "INVALID_PAYMENT_INSTRUMENT", "INCOMPATIBLE_CURRENCY", "ACCOUNT_SUSPENDED", "UNSUPPORTED_OPERATION", "AGREEMENT_INACTIVE", "AGREEMENT_ACTIVE", "PRODUCT_RESTRICTED"
+    #   resp.agreement_entitlements[0].status_reason_code #=> String, one of "PROVISIONING_IN_PROGRESS", "FUTURE_START_DATE", "INVALID_PAYMENT_INSTRUMENT", "INCOMPATIBLE_CURRENCY", "ACCOUNT_SUSPENDED", "UNSUPPORTED_OPERATION", "AGREEMENT_INACTIVE", "AGREEMENT_ACTIVE", "PRODUCT_RESTRICTED", "DEPROVISIONING_IN_PROGRESS"
     #   resp.agreement_entitlements[0].license_arn #=> String
     #   resp.next_token #=> String
     #
@@ -1722,6 +1723,7 @@ module Aws::MarketplaceAgreement
     #   resp.proposal_summary.resources[0].type #=> String
     #   resp.proposal_summary.offer_id #=> String
     #   resp.proposal_summary.offer_set_id #=> String
+    #   resp.proposal_summary.principal_offer_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequest AWS API Documentation
     #
@@ -2037,6 +2039,19 @@ module Aws::MarketplaceAgreement
     #   resp.terms[0].net_payment_term.type #=> String
     #   resp.terms[0].net_payment_term.id #=> String
     #   resp.terms[0].net_payment_term.payment_due_period #=> String
+    #   resp.terms[0].discount_pricing_term.type #=> String
+    #   resp.terms[0].discount_pricing_term.id #=> String
+    #   resp.terms[0].discount_pricing_term.discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products[0].id #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].dimension_key #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].discount_percentage #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].price_protection #=> String, one of "Enabled", "Disabled"
+    #   resp.terms[0].commitment_term.type #=> String
+    #   resp.terms[0].commitment_term.id #=> String
+    #   resp.terms[0].commitment_term.total_amount #=> String
+    #   resp.terms[0].commitment_term.currency_code #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequestTerms AWS API Documentation
@@ -2193,6 +2208,19 @@ module Aws::MarketplaceAgreement
     #   resp.accepted_terms[0].net_payment_term.type #=> String
     #   resp.accepted_terms[0].net_payment_term.id #=> String
     #   resp.accepted_terms[0].net_payment_term.payment_due_period #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.type #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.id #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].applies_to.products #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].applies_to.products[0].id #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].dimension_key #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].discount_percentage #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].price_protection #=> String, one of "Enabled", "Disabled"
+    #   resp.accepted_terms[0].commitment_term.type #=> String
+    #   resp.accepted_terms[0].commitment_term.id #=> String
+    #   resp.accepted_terms[0].commitment_term.total_amount #=> String
+    #   resp.accepted_terms[0].commitment_term.currency_code #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementTerms AWS API Documentation
@@ -2835,6 +2863,7 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].proposal_summary.resources[0].type #=> String
     #   resp.items[0].proposal_summary.offer_id #=> String
     #   resp.items[0].proposal_summary.offer_set_id #=> String
+    #   resp.items[0].proposal_summary.principal_offer_id #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/ListAgreementRequests AWS API Documentation
@@ -3135,11 +3164,15 @@ module Aws::MarketplaceAgreement
     #
     #   The following filters are supported:
     #
-    #   * `ResourceIdentifier` – The unique identifier of the resource.
+    #   * `ResourceIdentifier` – The unique identifier of the resource. This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `ResourceType` – Type of the resource, which is the product
     #     (`AmiProduct`, `ContainerProduct`, `SaaSProduct`,
-    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`).
+    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`). This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `PartyType` – The party type of the caller. Use `Proposer` or
     #     `Acceptor`.
@@ -3172,8 +3205,8 @@ module Aws::MarketplaceAgreement
     #   * `AfterLastUpdateTime` – A date used to filter agreements with a date
     #     after the `lastUpdateTime` of an agreement.
     #
-    #   * `AgreementType` – The type of agreement. Supported value includes
-    #     `PurchaseAgreement`.
+    #   * `AgreementType` – The type of agreement. Supported values include
+    #     `PurchaseAgreement` and `PrincipalPurchaseAgreement`.
     #
     #   * `OfferSetId` – A unique identifier for the offer set containing this
     #     offer. All agreements created from offers in this set include this
@@ -3199,11 +3232,14 @@ module Aws::MarketplaceAgreement
     #   * `IncludesContactOfType` – The type of contact information on file
     #     for the agreement. Supported value includes `ACCEPTOR`.
     #
-    #   A proposer can use any combination of the preceding filters along with
-    #   `AgreementType`, which is required.
+    #   The `PartyType` filter is required. If you omit `AgreementType`, the
+    #   search returns `PurchaseAgreement` agreements.
+    #
+    #   When the `PartyType` is `Proposer`, you can use any combination of the
+    #   preceding filters that the requested agreement type supports.
     #
     #   The following filter combinations are supported when the `PartyType`
-    #   is `Acceptor`:
+    #   is `Acceptor` and the `AgreementType` is `PurchaseAgreement`:
     #
     #   * `AgreementType`
     #
@@ -3240,6 +3276,17 @@ module Aws::MarketplaceAgreement
     #   * `AgreementType` + `OfferSetId` + `Status`
     #
     #   * `AgreementType` + `OfferSetId` + `Status` + `EndTime`
+    #
+    #   The following filter combinations are supported when the `PartyType`
+    #   is `Acceptor` and the `AgreementType` is `PrincipalPurchaseAgreement`:
+    #
+    #   * `AgreementType`
+    #
+    #   * `AgreementType` + `Status`
+    #
+    #   * `AgreementType` + `EndTime`
+    #
+    #   * `AgreementType` + `Status` + `EndTime`
     #
     #   <note markdown="1"> To filter by `EndTime`, you can use `BeforeEndTime`, `AfterEndTime`,
     #   or both.
@@ -3299,6 +3346,7 @@ module Aws::MarketplaceAgreement
     #   resp.agreement_view_summaries[0].proposal_summary.resources[0].type #=> String
     #   resp.agreement_view_summaries[0].proposal_summary.offer_id #=> String
     #   resp.agreement_view_summaries[0].proposal_summary.offer_set_id #=> String
+    #   resp.agreement_view_summaries[0].proposal_summary.principal_offer_id #=> String
     #   resp.agreement_view_summaries[0].status #=> String, one of "ACTIVE", "ARCHIVED", "CANCELLED", "EXPIRED", "RENEWED", "REPLACED", "ROLLED_BACK", "SUPERSEDED", "TERMINATED"
     #   resp.agreement_view_summaries[0].entitlements #=> Array
     #   resp.agreement_view_summaries[0].entitlements[0].license_arn #=> String
@@ -3646,7 +3694,7 @@ module Aws::MarketplaceAgreement
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplaceagreement'
-      context[:gem_version] = '1.64.0'
+      context[:gem_version] = '1.65.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

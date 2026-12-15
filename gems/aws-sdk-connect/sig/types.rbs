@@ -826,6 +826,7 @@ module Aws::Connect
     class CaseEntry
       attr_accessor case_id: ::String
       attr_accessor case_reference_number: ::String
+      attr_accessor case_reference_id: ::String
       SENSITIVE: []
     end
 
@@ -847,6 +848,17 @@ module Aws::Connect
       attr_accessor or_conditions: ::Array[Types::CategoriesAttributeAndCondition]
       attr_accessor and_condition: Types::CategoriesAttributeAndCondition
       attr_accessor tag_condition: Types::TagCondition
+      SENSITIVE: []
+    end
+
+    class ChannelsConfig
+      attr_accessor distributions: ::Array[Types::ChannelsDistribution]
+      SENSITIVE: []
+    end
+
+    class ChannelsDistribution
+      attr_accessor region: ::String
+      attr_accessor enabled: bool
       SENSITIVE: []
     end
 
@@ -4613,6 +4625,7 @@ module Aws::Connect
       attr_accessor arn: ::String
       attr_accessor sign_in_config: Types::SignInConfig
       attr_accessor agent_config: Types::AgentConfig
+      attr_accessor channels_config: Types::ChannelsConfig
       attr_accessor last_failover_time: ::Time
       SENSITIVE: []
     end
@@ -9687,6 +9700,7 @@ module Aws::Connect
       attr_accessor telephony_config: Types::TelephonyConfig
       attr_accessor sign_in_config: Types::SignInConfig
       attr_accessor agent_config: Types::AgentConfig
+      attr_accessor channels_config: Types::ChannelsConfig
       SENSITIVE: []
     end
 

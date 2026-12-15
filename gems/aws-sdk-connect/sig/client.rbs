@@ -2745,6 +2745,7 @@ module Aws
         def arn: () -> ::String
         def sign_in_config: () -> Types::SignInConfig
         def agent_config: () -> Types::AgentConfig
+        def channels_config: () -> Types::ChannelsConfig
         def last_failover_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#get_traffic_distribution-instance_method
@@ -6150,6 +6151,14 @@ module Aws
                                              {
                                                region: ::String,
                                                percentage: ::Integer
+                                             }
+                                           ]
+                                         },
+                                         ?channels_config: {
+                                           distributions: Array[
+                                             {
+                                               region: ::String,
+                                               enabled: bool
                                              }
                                            ]
                                          }

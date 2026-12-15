@@ -493,22 +493,14 @@ module Aws::BedrockAgentCore
 
     # @!group API Operations
 
-    # Authorize a payment intent with its stored payment connector.
+    # Authorizes a payment intent with its payment connector. For the
+    # `FUTURE` capture strategy, the funds are held and the payment intent
+    # moves to `AUTHORIZED`. For the `INSTANT` capture strategy, the funds
+    # are captured and the payment intent moves to `CAPTURED`.
     #
-    # Completes provider authorization and transitions the intent to
-    # AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED
-    # (captureStrategy=INSTANT — funds captured). For Stripe this is a
-    # server-side verify of the browser-confirmed authorization; for
-    # PayPal/Amazon Pay it is a mandatory server call that produces the
-    # authorization/charge-permission.
-    #
-    # The partnerCallbackResult varies by partner:
-    #
-    # * Stripe: not required (confirmed client-side)
-    # * PayPal: not required
-    # * Amazon Pay: amazonCheckoutSessionId (required)
-    #
-    # Authentication: IAM or OAuth
+    # For Stripe, this operation verifies the authorization that the buyer
+    # confirmed in the browser. For PayPal and Amazon Pay, this operation
+    # creates the authorization with the payment provider.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -520,16 +512,23 @@ module Aws::BedrockAgentCore
     #   The ARN of the payment manager that owns this payment intent.
     #
     # @option params [required, String] :payment_intent_id
-    #   The ID of the payment intent to authorize (must be in INITIATED
-    #   status).
+    #   The ID of the payment intent to authorize. The payment intent must be
+    #   in the `INITIATED` status.
     #
     # @option params [String] :partner_callback_result
-    #   Optional callback result returned by the payment partner after browser
-    #   interaction. Stripe and PayPal do not require it in the current flow;
-    #   Amazon Pay uses it.
+    #   The result that the payment provider returns after the buyer completes
+    #   the provider's checkout. The content depends on the payment provider:
+    #
+    #   * Amazon Pay - Required. The Amazon Pay checkout session ID.
+    #
+    #   * PayPal - Not required.
+    #
+    #   * Stripe - Not required. The buyer confirms the payment in the
+    #     browser.
     #
     # @option params [String] :client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -837,14 +836,15 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Cancel a payment intent.
+    # Cancels a payment intent that hasn't been captured. You can cancel a
+    # payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status.
+    # A payment intent that the payment provider has authorized has its
+    # authorization released (voided). The payment intent moves to
+    # `CANCELLED`.
     #
-    # Cancels an intent that has not been captured: a pre-authorization
-    # intent is abandoned (CANCELLED), and an authorized (held) intent has
-    # its authorization released / voided. Terminal intents (CAPTURED,
-    # FAILED, already CANCELLED) cannot be cancelled.
-    #
-    # Authentication: IAM or OAuth
+    # Supported for Stripe, PayPal, and Amazon Pay payment connectors. For
+    # the `SETUP` capture strategy, cancellation is supported for Stripe
+    # only.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -859,7 +859,8 @@ module Aws::BedrockAgentCore
     #   The ID of the payment intent to cancel.
     #
     # @option params [String] :client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -931,23 +932,25 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Capture previously-authorized funds for a payment intent (FUTURE
-    # capture strategy).
+    # Captures funds for a payment intent. For the `FUTURE` capture
+    # strategy, this operation captures funds that were held at
+    # authorization. For the `SETUP` capture strategy, it charges the saved
+    # payment method off-session. You don't call this operation for the
+    # `INSTANT` capture strategy, which captures the funds at authorization.
     #
-    # Settles funds held at Authorize using the intent's
-    # partnerAuthorizationReference. Transitions the intent to CAPTURED
-    # (full/final) or PARTIALLY\_CAPTURED. Not used for INSTANT intents
-    # (already captured at Authorize). Supported for Stripe and PayPal.
+    # The payment intent moves to `CAPTURED` when the full amount is
+    # captured, or to `PARTIALLY_CAPTURED` when part of it is. Supported for
+    # Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports
+    # one capture per authorization.
     #
-    # If the provider accepts the capture but has not settled it yet (e.g.
-    # PayPal capture status PENDING), the capture is returned with status
-    # CAPTURE\_PENDING, it is not counted in the intent's capturedAmount,
-    # and the intent status is unchanged. Do not retry with a new
-    # clientToken: the capture already exists at the provider. Any later
-    # CapturePaymentIntent call first refreshes pending captures, and
-    # GetPaymentIntent lists them.
-    #
-    # Authentication: IAM or OAuth
+    # If the payment provider accepts the capture but hasn't settled it
+    # yet, for example a PayPal capture with the status `PENDING`, the
+    # capture is returned with the status `CAPTURE_PENDING`. A pending
+    # capture isn't counted in the payment intent's `capturedAmount`, and
+    # the payment intent status doesn't change. Don't retry with a new
+    # `clientToken`, because the capture already exists with the payment
+    # provider. Later `CapturePaymentIntent` calls refresh pending captures,
+    # and `GetPaymentIntent` lists them.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -959,23 +962,25 @@ module Aws::BedrockAgentCore
     #   The ARN of the payment manager that owns this payment intent.
     #
     # @option params [required, String] :payment_intent_id
-    #   The ID of the payment intent to capture (must be in AUTHORIZED or
-    #   PARTIALLY\_CAPTURED status).
+    #   The ID of the payment intent to capture. The payment intent must be in
+    #   the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the `SETUP`
+    #   capture strategy, in the `SAVED` status.
     #
     # @option params [Types::PaymentIntentAmount] :capture_amount
-    #   The amount to capture. Omit to capture the remaining authorized
-    #   amount.
+    #   The amount to capture. If you omit it, the service captures the
+    #   remaining authorized amount, or, for the `SETUP` capture strategy,
+    #   charges the rest of the total amount.
     #
     # @option params [String] :client_token
-    #   Idempotency token identifying this capture. AWS SDKs and the CLI
-    #   generate one automatically.
+    #   A unique, case-sensitive identifier for this capture. The Amazon Web
+    #   Services SDKs and the Amazon Web Services CLI generate one
+    #   automatically.
     #
-    #   An intent can be captured more than once (partial captures), so the
-    #   service cannot tell a retry from a new capture on its own: the token
-    #   is what makes them distinguishable. Reuse the same clientToken when
-    #   retrying the same capture (the original result is returned and the
-    #   provider is not charged again); a new clientToken always requests a
-    #   new capture.
+    #   Because you can capture a payment intent more than once, the token is
+    #   what distinguishes a retry from a new capture. To retry a capture, use
+    #   the same `clientToken`: the original result is returned, and the
+    #   payment provider doesn't charge the buyer again. A new `clientToken`
+    #   always requests a new capture.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -1210,10 +1215,9 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Create an opaque URL for collecting buyer approval of the current
-    # PaymentIntent version.
-    #
-    # Authentication: IAM or OAuth
+    # Creates a URL that the buyer opens to approve the current version of a
+    # payment intent. The URL is opaque, and it must first be opened before
+    # the time in `expiresAt`.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -1225,13 +1229,16 @@ module Aws::BedrockAgentCore
     #   The ARN of the payment manager that owns this payment intent.
     #
     # @option params [required, String] :payment_intent_id
-    #   The ID of the payment intent whose current version requires approval.
+    #   The ID of the payment intent whose current version the buyer approves.
     #
     # @option params [required, String] :parent_origin
-    #   The exact origin that is permitted to embed the Buyer Approval widget.
+    #   The exact origin of the web page that is permitted to embed the buyer
+    #   approval widget.
     #
     # @option params [String] :client_token
-    #   Idempotency token used to replay the original created URL response.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. A retry with the same token returns the
+    #   original URL.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -1538,14 +1545,15 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Create a new payment intent.
+    # Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create
+    # and manage payment intents, which represent a buyer's intention to
+    # pay a merchant. `CreatePaymentIntent` creates a payment intent that
+    # records the checkout details, such as the line items, the total
+    # amount, and the return URL, and the payment connector that processes
+    # the payment.
     #
-    # A payment intent represents a customer's intention to make a payment.
-    # It captures the checkout details (line items, total amount, return
-    # URL) and serves as the entry point for the traditional payment flow
-    # before a specific connector is selected.
-    #
-    # Authentication: IAM or OAuth
+    # Before the payment can proceed, the buyer approves the payment intent
+    # through the URL that `CreateBuyerApprovalUrl` returns.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -1557,17 +1565,31 @@ module Aws::BedrockAgentCore
     #   The ARN of the payment manager that owns this payment intent.
     #
     # @option params [required, String] :payment_connector_id
-    #   The connector used for this payment intent.
+    #   The ID of the payment connector that processes this payment intent.
     #
     # @option params [required, Types::PaymentIntentCheckoutDetails] :checkout_details
-    #   The checkout details for this payment intent including line items and
-    #   total amount.
+    #   The checkout details for this payment intent, including the line items
+    #   and the total amount.
     #
     # @option params [required, String] :capture_strategy
-    #   The capture timing strategy (INSTANT \| FUTURE).
+    #   When the funds are captured. Valid values:
+    #
+    #   * `INSTANT` - Captures the funds when the payment intent is
+    #     authorized.
+    #
+    #   * `FUTURE` - Holds the funds when the payment intent is authorized, so
+    #     that you can capture them later with `CapturePaymentIntent`.
+    #
+    #   * `SETUP` - Saves a payment method without charging it. The service
+    #     starts a Stripe-hosted Checkout Session in setup mode. Later
+    #     `CapturePaymentIntent` calls charge the saved payment method
+    #     off-session, one or more times, until the charges reach the total
+    #     amount. Use it with the `UPTO` amount mode. Supported for Stripe
+    #     payment connectors only.
     #
     # @option params [String] :client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -3129,11 +3151,8 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Get a payment intent by ID.
-    #
-    # Returns the full payment intent record from the database.
-    #
-    # Authentication: IAM or OAuth
+    # Gets a payment intent, including its checkout details, status, and
+    # captures.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -3145,7 +3164,7 @@ module Aws::BedrockAgentCore
     #   The ARN of the payment manager that owns this payment intent.
     #
     # @option params [required, String] :payment_intent_id
-    #   The ID of the payment intent to retrieve.
+    #   The ID of the payment intent to get.
     #
     # @return [Types::GetPaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3757,14 +3776,11 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
-    # Initiate the approved payment intent with its stored payment
-    # connector.
-    #
-    # Creates a partner-side payment session only after Buyer Approval is
-    # confirmed for the current PaymentIntent version. The connector is
-    # selected at CreatePaymentIntent and loaded by the service.
-    #
-    # Authentication: IAM or OAuth
+    # Initiates a payment intent with its payment connector after the buyer
+    # approves it. This operation creates a payment session with the payment
+    # provider, and it succeeds only after buyer approval is confirmed for
+    # the current version of the payment intent. The payment connector is
+    # the one that you specified when you created the payment intent.
     #
     # @option params [String] :user_id
     #   The user ID associated with this payment intent.
@@ -3779,7 +3795,8 @@ module Aws::BedrockAgentCore
     #   The ID of the payment intent to initiate.
     #
     # @option params [String] :client_token
-    #   Idempotency token to ensure request uniqueness.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -5108,6 +5125,7 @@ module Aws::BedrockAgentCore
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -8107,7 +8125,7 @@ module Aws::BedrockAgentCore
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcore'
-      context[:gem_version] = '1.77.0'
+      context[:gem_version] = '1.78.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

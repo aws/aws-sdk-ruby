@@ -3876,6 +3876,7 @@ module Aws
                                                       ]?
                                                     }
                                                   ],
+                                                  ?kms_key_id: ::String,
                                                   ?manage_master_user_password: bool,
                                                   ?master_user_secret_kms_key_id: ::String
                                                 ) -> _RestoreDBInstanceFromDBSnapshotResponseSuccess
@@ -4046,6 +4047,7 @@ module Aws
                                                       ]?
                                                     }
                                                   ],
+                                                  ?kms_key_id: ::String,
                                                   ?manage_master_user_password: bool,
                                                   ?master_user_secret_kms_key_id: ::String
                                                 ) -> _RestoreDBInstanceToPointInTimeResponseSuccess
@@ -4261,7 +4263,59 @@ module Aws
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SwitchoverReadReplicaResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#wait_until-instance_method
-      def wait_until: (:db_cluster_available waiter_name, 
+      def wait_until: (:branch_available waiter_name, 
+                    ?branch_name: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?marker: ::String,
+                    ?max_records: ::Integer
+                  ) -> Client::_DescribeBranchesResponseSuccess
+                    | (:branch_available waiter_name, ?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_DescribeBranchesResponseSuccess
+                    | (:branch_deleted waiter_name, 
+                    ?branch_name: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?marker: ::String,
+                    ?max_records: ::Integer
+                  ) -> Client::_DescribeBranchesResponseSuccess
+                    | (:branch_deleted waiter_name, ?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_DescribeBranchesResponseSuccess
+                    | (:data_group_active waiter_name, 
+                    ?data_group_identifier: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?max_records: ::Integer,
+                    ?marker: ::String
+                  ) -> Client::_DescribeDataGroupsResponseSuccess
+                    | (:data_group_active waiter_name, ?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_DescribeDataGroupsResponseSuccess
+                    | (:data_group_deleted waiter_name, 
+                    ?data_group_identifier: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?max_records: ::Integer,
+                    ?marker: ::String
+                  ) -> Client::_DescribeDataGroupsResponseSuccess
+                    | (:data_group_deleted waiter_name, ?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_DescribeDataGroupsResponseSuccess
+                    | (:db_cluster_available waiter_name, 
                     ?db_cluster_identifier: ::String,
                     ?filters: Array[
                       {

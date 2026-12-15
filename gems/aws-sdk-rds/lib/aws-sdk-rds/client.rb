@@ -5751,7 +5751,7 @@ module Aws::RDS
     #   resp.db_cluster_group.db_cluster_group_identifier #=> String
     #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
     #   resp.db_cluster_group.db_cluster_group_arn #=> String
-    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_group.engine #=> String
     #   resp.db_cluster_group.min_engine_version #=> String
     #   resp.db_cluster_group.max_engine_version #=> String
@@ -10145,6 +10145,55 @@ module Aws::RDS
     #
     #   * {Types::CreateDataGroupResult#data_group #data_group} => Types::DataGroup
     #
+    #
+    # @example Example: To create a data group in a DB cluster
+    #
+    #   # The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The
+    #   # data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.
+    #
+    #   resp = client.create_data_group({
+    #     additional_encryption_context: {
+    #       "team" => "dev", 
+    #     }, 
+    #     db_cluster_identifier: "my-cluster", 
+    #     data_group_endpoint_name: "tenantaep", 
+    #     data_group_name: "tenanta", 
+    #     enable_endpoint: true, 
+    #     kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     tags: [
+    #       {
+    #         key: "tenant", 
+    #         value: "a", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_group: {
+    #       additional_encryption_context: {
+    #         "team" => "dev", 
+    #       }, 
+    #       db_cluster_identifier: "my-cluster", 
+    #       data_group_arn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_name: "tenanta", 
+    #       endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       hosted_zone_id: "Z2R2ITUGPM61AM", 
+    #       kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       reader_endpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       status: "creating", 
+    #       storage_encryption_type: "sse-kms", 
+    #       tag_list: [
+    #         {
+    #           key: "tenant", 
+    #           value: "a", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_data_group({
@@ -12217,7 +12266,7 @@ module Aws::RDS
     #   resp.db_cluster_group.db_cluster_group_identifier #=> String
     #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
     #   resp.db_cluster_group.db_cluster_group_arn #=> String
-    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_group.engine #=> String
     #   resp.db_cluster_group.min_engine_version #=> String
     #   resp.db_cluster_group.max_engine_version #=> String
@@ -13478,6 +13527,41 @@ module Aws::RDS
     #
     #   * {Types::DeleteDataGroupResult#data_group #data_group} => Types::DataGroup
     #
+    #
+    # @example Example: To delete a data group
+    #
+    #   # The following AWS CLI example deletes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+    #
+    #   resp = client.delete_data_group({
+    #     data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_group: {
+    #       additional_encryption_context: {
+    #         "team" => "dev", 
+    #       }, 
+    #       db_cluster_identifier: "my-cluster", 
+    #       data_group_arn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_name: "tenanta", 
+    #       endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       hosted_zone_id: "Z2R2ITUGPM61AM", 
+    #       kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       reader_endpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       status: "deleting", 
+    #       storage_encryption_type: "sse-kms", 
+    #       tag_list: [
+    #         {
+    #           key: "tenant", 
+    #           value: "a", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_data_group({
@@ -14510,6 +14594,12 @@ module Aws::RDS
     #   resp.branches[0].vpc_security_groups[0].vpc_security_group_id #=> String
     #   resp.branches[0].vpc_security_groups[0].status #=> String
     #   resp.marker #=> String
+    #
+    #
+    # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
+    #
+    #   * branch_available
+    #   * branch_deleted
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranches AWS API Documentation
     #
@@ -15802,7 +15892,7 @@ module Aws::RDS
     #   resp.db_cluster_groups[0].db_cluster_group_identifier #=> String
     #   resp.db_cluster_groups[0].db_cluster_group_resource_id #=> String
     #   resp.db_cluster_groups[0].db_cluster_group_arn #=> String
-    #   resp.db_cluster_groups[0].status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_groups[0].status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_groups[0].engine #=> String
     #   resp.db_cluster_groups[0].min_engine_version #=> String
     #   resp.db_cluster_groups[0].max_engine_version #=> String
@@ -16227,6 +16317,33 @@ module Aws::RDS
     #   * {Types::DescribeDBClusterSnapshotDataGroupsResponse#marker #marker} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To describe the data groups in a DB cluster snapshot
+    #
+    #   # The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.
+    #
+    #   resp = client.describe_db_cluster_snapshot_data_groups({
+    #     db_cluster_snapshot_identifier: "my-cluster-snapshot", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_snapshot_data_groups: [
+    #       {
+    #         additional_encryption_context: {
+    #           "team" => "dev", 
+    #         }, 
+    #         db_cluster_identifier: "my-cluster", 
+    #         db_cluster_snapshot_create_time: Time.parse("2026-12-02T18:05:42.117Z"), 
+    #         db_cluster_snapshot_identifier: "my-cluster-snapshot", 
+    #         data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #         data_group_name: "tenanta", 
+    #         kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #         storage_encryption_type: "sse-kms", 
+    #       }, 
+    #     ], 
+    #   }
     #
     # @example Request syntax with placeholder values
     #
@@ -19574,6 +19691,35 @@ module Aws::RDS
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
+    #
+    # @example Example: To describe the restore window of a data group
+    #
+    #   # The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be
+    #   # restored to.
+    #
+    #   resp = client.describe_data_group_restore_windows({
+    #     data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_group_restore_windows: [
+    #       {
+    #         additional_encryption_context: {
+    #           "team" => "dev", 
+    #         }, 
+    #         db_cluster_automated_backups_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-auto-backup:cluster-backup-EXAMPLEa1b2c3d4e5f6a7b8c9d0", 
+    #         data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #         kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #         restore_window: {
+    #           earliest_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #           latest_time: Time.parse("2026-12-03T09:45:00.000Z"), 
+    #         }, 
+    #         storage_encryption_type: "sse-kms", 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_data_group_restore_windows({
@@ -19668,6 +19814,43 @@ module Aws::RDS
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
+    #
+    # @example Example: To describe a data group
+    #
+    #   # The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+    #
+    #   resp = client.describe_data_groups({
+    #     data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_groups: [
+    #       {
+    #         additional_encryption_context: {
+    #           "team" => "dev", 
+    #         }, 
+    #         db_cluster_identifier: "my-cluster", 
+    #         data_group_arn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #         data_group_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #         data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #         data_group_name: "tenanta", 
+    #         endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #         hosted_zone_id: "Z2R2ITUGPM61AM", 
+    #         kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #         reader_endpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #         status: "active", 
+    #         storage_encryption_type: "sse-kms", 
+    #         tag_list: [
+    #           {
+    #             key: "tenant", 
+    #             value: "a", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_data_groups({
@@ -19704,6 +19887,12 @@ module Aws::RDS
     #   resp.data_groups[0].data_group_create_time #=> Time
     #   resp.data_groups[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
     #   resp.marker #=> String
+    #
+    #
+    # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
+    #
+    #   * data_group_active
+    #   * data_group_deleted
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroups AWS API Documentation
     #
@@ -25497,7 +25686,7 @@ module Aws::RDS
     #   resp.db_cluster_group.db_cluster_group_identifier #=> String
     #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
     #   resp.db_cluster_group.db_cluster_group_arn #=> String
-    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_group.engine #=> String
     #   resp.db_cluster_group.min_engine_version #=> String
     #   resp.db_cluster_group.max_engine_version #=> String
@@ -28510,6 +28699,44 @@ module Aws::RDS
     #
     #   * {Types::ModifyDataGroupResult#data_group #data_group} => Types::DataGroup
     #
+    #
+    # @example Example: To enable the endpoint of a data group
+    #
+    #   # The following AWS CLI example enables an endpoint named tenantaep for the data group
+    #   # dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+    #
+    #   resp = client.modify_data_group({
+    #     data_group_endpoint_name: "tenantaep", 
+    #     data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #     enable_endpoint: true, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_group: {
+    #       additional_encryption_context: {
+    #         "team" => "dev", 
+    #       }, 
+    #       db_cluster_identifier: "my-cluster", 
+    #       data_group_arn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_name: "tenanta", 
+    #       endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       hosted_zone_id: "Z2R2ITUGPM61AM", 
+    #       kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       reader_endpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       status: "modifying", 
+    #       storage_encryption_type: "sse-kms", 
+    #       tag_list: [
+    #         {
+    #           key: "tenant", 
+    #           value: "a", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.modify_data_group({
@@ -29292,6 +29519,46 @@ module Aws::RDS
     # @return [Types::MoveDataGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::MoveDataGroupResult#data_group #data_group} => Types::DataGroup
+    #
+    #
+    # @example Example: To prepare to move a data group to another DB cluster
+    #
+    #   # The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB
+    #   # cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data
+    #   # group status is ready-to-move, run the command again with the execute-move operation to complete the move.
+    #
+    #   resp = client.move_data_group({
+    #     data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #     move_operation: "prepare-move", 
+    #     target_db_cluster_identifier: "my-target-cluster", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_group: {
+    #       additional_encryption_context: {
+    #         "team" => "dev", 
+    #       }, 
+    #       db_cluster_identifier: "my-cluster", 
+    #       data_group_arn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       data_group_identifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab", 
+    #       data_group_name: "tenanta", 
+    #       endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       hosted_zone_id: "Z2R2ITUGPM61AM", 
+    #       kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       reader_endpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com", 
+    #       status: "preparing-for-move", 
+    #       storage_encryption_type: "sse-kms", 
+    #       tag_list: [
+    #         {
+    #           key: "tenant", 
+    #           value: "a", 
+    #         }, 
+    #       ], 
+    #       target_db_cluster_identifier: "my-target-cluster", 
+    #     }, 
+    #   }
     #
     # @example Request syntax with placeholder values
     #
@@ -33217,7 +33484,7 @@ module Aws::RDS
     #   resp.db_cluster_group.db_cluster_group_identifier #=> String
     #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
     #   resp.db_cluster_group.db_cluster_group_arn #=> String
-    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_group.engine #=> String
     #   resp.db_cluster_group.min_engine_version #=> String
     #   resp.db_cluster_group.max_engine_version #=> String
@@ -33536,7 +33803,7 @@ module Aws::RDS
     #   resp.db_cluster_group.db_cluster_group_identifier #=> String
     #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
     #   resp.db_cluster_group.db_cluster_group_arn #=> String
-    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore", "upgrading"
     #   resp.db_cluster_group.engine #=> String
     #   resp.db_cluster_group.min_engine_version #=> String
     #   resp.db_cluster_group.max_engine_version #=> String
@@ -35331,6 +35598,41 @@ module Aws::RDS
     #
     #   ^
     #
+    # @option params [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the
+    #   restored DB instance.
+    #
+    #   The Amazon Web Services KMS key identifier is the key ARN, key ID,
+    #   alias ARN, or alias name for the KMS key. To use a KMS key in a
+    #   different Amazon Web Services account, specify the key ARN or alias
+    #   ARN.
+    #
+    #   If you specify a value for the `KmsKeyId` parameter, Amazon RDS
+    #   encrypts the restored DB instance with the specified KMS key. You can
+    #   use this parameter to do the following:
+    #
+    #   * Encrypt a DB instance that you restore from an unencrypted DB
+    #     snapshot.
+    #
+    #   * Re-encrypt the restored DB instance with a different KMS key from
+    #     the one that encrypts the DB snapshot.
+    #
+    #   If you don't specify a value for the `KmsKeyId` parameter, the
+    #   following occurs:
+    #
+    #   * If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then
+    #     Amazon RDS encrypts the restored DB instance with the KMS key that
+    #     was used to encrypt the DB snapshot.
+    #
+    #   * If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then
+    #     the restored DB instance isn't encrypted.
+    #
+    #   <note markdown="1"> If you restore from an encrypted DB snapshot that's shared from
+    #   another Amazon Web Services account, then you must specify a value for
+    #   this parameter.
+    #
+    #    </note>
+    #
     # @option params [Boolean] :manage_master_user_password
     #   Specifies whether to manage the master user password with Amazon Web
     #   Services Secrets Manager in the restored DB instance.
@@ -35492,6 +35794,7 @@ module Aws::RDS
     #         ],
     #       },
     #     ],
+    #     kms_key_id: "String",
     #     manage_master_user_password: false,
     #     master_user_secret_kms_key_id: "String",
     #   })
@@ -37360,6 +37663,33 @@ module Aws::RDS
     #
     #   ^
     #
+    # @option params [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the
+    #   restored DB instance.
+    #
+    #   The Amazon Web Services KMS key identifier is the key ARN, key ID,
+    #   alias ARN, or alias name for the KMS key.
+    #
+    #   If you specify a value for the `KmsKeyId` parameter, Amazon RDS
+    #   encrypts the restored DB instance with the specified KMS key. You can
+    #   use this parameter to do the following:
+    #
+    #   * Encrypt a DB instance that you restore from an unencrypted source DB
+    #     instance or automated backup.
+    #
+    #   * Re-encrypt the restored DB instance with a different KMS key from
+    #     the one that encrypts the source DB instance or automated backup.
+    #
+    #   If you don't specify a value for the `KmsKeyId` parameter, the
+    #   following occurs:
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` is
+    #     encrypted, then Amazon RDS encrypts the restored DB instance with
+    #     the KMS key that was used to encrypt the source DB instance.
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` isn't
+    #     encrypted, then the restored DB instance isn't encrypted.
+    #
     # @option params [Boolean] :manage_master_user_password
     #   Specifies whether to manage the master user password with Amazon Web
     #   Services Secrets Manager in the restored DB instance.
@@ -37584,6 +37914,7 @@ module Aws::RDS
     #         ],
     #       },
     #     ],
+    #     kms_key_id: "String",
     #     manage_master_user_password: false,
     #     master_user_secret_kms_key_id: "String",
     #   })
@@ -40184,7 +40515,7 @@ module Aws::RDS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-rds'
-      context[:gem_version] = '1.341.0'
+      context[:gem_version] = '1.342.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 
@@ -40252,6 +40583,10 @@ module Aws::RDS
     #
     # | waiter_name                   | params                                 | :delay   | :max_attempts |
     # | ----------------------------- | -------------------------------------- | -------- | ------------- |
+    # | branch_available              | {Client#describe_branches}             | 1        | 60            |
+    # | branch_deleted                | {Client#describe_branches}             | 1        | 60            |
+    # | data_group_active             | {Client#describe_data_groups}          | 15       | 120           |
+    # | data_group_deleted            | {Client#describe_data_groups}          | 15       | 120           |
     # | db_cluster_available          | {Client#describe_db_clusters}          | 30       | 60            |
     # | db_cluster_deleted            | {Client#describe_db_clusters}          | 30       | 60            |
     # | db_cluster_snapshot_available | {Client#describe_db_cluster_snapshots} | 30       | 60            |
@@ -40312,6 +40647,10 @@ module Aws::RDS
 
     def waiters
       {
+        branch_available: Waiters::BranchAvailable,
+        branch_deleted: Waiters::BranchDeleted,
+        data_group_active: Waiters::DataGroupActive,
+        data_group_deleted: Waiters::DataGroupDeleted,
         db_cluster_available: Waiters::DBClusterAvailable,
         db_cluster_deleted: Waiters::DBClusterDeleted,
         db_cluster_snapshot_available: Waiters::DBClusterSnapshotAvailable,
