@@ -39,9 +39,15 @@ module Aws
   #
   # Failures raise {Errors::CredentialDaemonError}, whose `code` is one of
   # the code constants of this class.
+  #
+  # Refresh follows {ResilientRefreshingCredentials}. `REAUTH_REQUIRED`,
+  # `CREDENTIAL_NOT_FOUND`, `UNSUPPORTED_MATERIAL`, `INVALID_CONFIG` and
+  # `UNSUPPORTED_PLATFORM` are non-recoverable and raised. After any other
+  # error the provider keeps its cached credentials and tries again after a
+  # backoff. A failed first fetch raises the daemon error, whatever its code.
   class CredentialDaemonCredentials
     include CredentialProvider
-    include RefreshingCredentials
+    include ResilientRefreshingCredentials
 
     CREDENTIAL_DAEMON_DOC = 'https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html'
 
@@ -56,6 +62,12 @@ module Aws
 
     # @api private
     DAEMON_ERROR_CODES = [REAUTH_REQUIRED, CREDENTIAL_NOT_FOUND, REQUEST_REJECTED].freeze
+
+    # @api private
+    # Errors that need the customer to act, so a refresh doesn't retry them.
+    NON_RECOVERABLE_CODES = [
+      REAUTH_REQUIRED, CREDENTIAL_NOT_FOUND, UNSUPPORTED_MATERIAL, INVALID_CONFIG, UNSUPPORTED_PLATFORM
+    ].freeze
 
     NAME_PATTERN = /\A[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\z/.freeze
 
@@ -109,7 +121,6 @@ module Aws
       @socket_path = socket_path_option(options)
       @connect_timeout = timeout_option(options, :connect_timeout, DEFAULT_CONNECT_TIMEOUT)
       @call_timeout = timeout_option(options, :call_timeout, DEFAULT_CALL_TIMEOUT)
-      @async_refresh = false
       @metrics = ['CREDENTIAL_DAEMON']
       super(options)
     end
@@ -136,6 +147,20 @@ module Aws
 
     def refresh
       @credentials, @expiration = fetch
+    end
+
+    def non_recoverable_error?(error)
+      error.is_a?(Errors::CredentialDaemonError) && NON_RECOVERABLE_CODES.include?(error.code)
+    end
+
+    # A recoverable error on the first fetch raises the daemon error rather
+    # than MissingCredentialsError, so its code stays exposed.
+    def fetch_initial_credentials
+      super
+    rescue Errors::MissingCredentialsError => e
+      raise e.cause if e.cause.is_a?(Errors::CredentialDaemonError)
+
+      raise
     end
 
     def fetch

@@ -320,6 +320,26 @@ module Aws
       end
     end
 
+    context 'with the unsupported daemon_credential key in the credentials file' do
+      let(:config_file) { '' }
+      let(:credentials_file) { "[dev]\ndaemon_credential = dev\n" }
+
+      it 'is not a credential daemon profile' do
+        expect(resolve).to be_nil
+        expect(daemon.requests).to be_empty
+      end
+    end
+
+    context 'with different credential_daemon values in the two files' do
+      let(:config_file) { "[profile dev]\ncredential_daemon = fromconfig\n" }
+      let(:credentials_file) { "[dev]\ncredential_daemon = fromcreds\n" }
+
+      it 'uses the credentials file value' do
+        expect(resolve.credentials.access_key_id).to eq('ASIADAEMON')
+        expect(JSON.parse(daemon.requests.first)['params']).to eq('credential' => 'fromcreds')
+      end
+    end
+
     it 'is not used when the shared config is disabled' do
       Aws.shared_config.fresh(config_enabled: false, config_path: config_path, credentials_path: credentials_path)
       expect(resolve).to be_nil
@@ -364,6 +384,31 @@ module Aws
         context = Seahorse::Client::RequestContext.new(config: double('config', token_provider: nil, profile: nil))
         context.http_request.endpoint = URI('https://example.com')
         expect { handler.call(context) }.to raise_error(Errors::MissingBearerTokenError, /credential daemon/)
+      end
+    end
+
+    context 'with an SSO profile whose credential_daemon is in the credentials file' do
+      let(:config_file) do
+        <<~CONFIG
+          [profile dev]
+          sso_session = my-sso
+          sso_account_id = 123456789012
+          sso_role_name = Admin
+
+          [sso-session my-sso]
+          sso_region = us-east-1
+          sso_start_url = https://example.awsapps.com/start
+        CONFIG
+      end
+      let(:credentials_file) { "[dev]\ncredential_daemon = dev\n" }
+
+      it 'resolves no SSO token provider' do
+        expect(SSOTokenProvider).not_to receive(:new)
+        expect(TokenProviderChain.new(config).resolve).to be_nil
+      end
+
+      it 'explains a missing bearer token in the signer' do
+        expect_bearer_signer_error('dev', /profile 'dev' keeps its SSO session in the credential daemon/)
       end
     end
 
