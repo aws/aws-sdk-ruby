@@ -281,11 +281,31 @@ module Aws
         expect(d.requests.size).to eq(1)
       end
 
-      it 'calls the daemon inside the refresh window and raises its error' do
-        d = reply_with(daemon_session_reply(expires_at: (Time.now.utc + 200).strftime('%Y-%m-%dT%H:%M:%SZ')))
+      it 'keeps the cached credentials when the daemon is not running inside the refresh window' do
+        d = reply_with(daemon_session_reply(expires_at: (Time.now.utc + 30).strftime('%Y-%m-%dT%H:%M:%SZ')))
         p = provider
+        allow(p).to receive(:warn)
         d.stop
-        expect_daemon_error('NOT_RUNNING') { p.credentials }
+        expect(p.credentials.access_key_id).to eq('ASIADAEMON')
+        expect(p).to have_received(:warn).with(/NOT_RUNNING/)
+        expect(p.rate_limited?).to be(true)
+      end
+
+      %w[REAUTH_REQUIRED CREDENTIAL_NOT_FOUND].each do |code|
+        it "raises #{code} inside the refresh window" do
+          replies = [
+            daemon_session_reply(expires_at: (Time.now.utc + 30).strftime('%Y-%m-%dT%H:%M:%SZ')),
+            daemon_error_reply(code)
+          ]
+          reply_with { replies.shift }
+          p = provider
+          expect_daemon_error(code) { p.credentials }
+        end
+      end
+
+      it 'raises a recoverable error from the first fetch as the daemon error' do
+        reply_with(daemon_error_reply('THROTTLED'))
+        expect_daemon_error('REQUEST_REJECTED') { provider }
       end
 
       it 'calls the daemon again after an expired token error and signs the retry with the new key' do
@@ -314,10 +334,6 @@ module Aws
       cases = JSON.load_file(
         File.expand_path('../fixtures/credentials/credential-daemon-provider-test-cases.json', __dir__)
       ).select { |c| c['appliesTo'].nil? || c['appliesTo'].include?('ruby') }
-
-      # Cases that need the Credential Refresh SEP and fail with today's
-      # RefreshingCredentials.
-      expected_failures = %w[expiry-past invalidated-same-key]
 
       let(:dir) { Dir.mktmpdir('cdsep', '/tmp') }
       let(:cwd) { File.join(dir, 'cwd') }
@@ -420,7 +436,8 @@ module Aws
         Dir.chdir(cwd) do
           client = STS::Client.new(region: 'us-east-1')
           provider = client.config.credentials
-          provider.refresh! if test_case['invalidatedAccessKeyId']
+          # A service rejected the cached credentials.
+          provider.invalidate(provider.credentials) if test_case['invalidatedAccessKeyId']
           client.get_caller_identity
           metrics = sts_requests.last.headers['User-Agent'][%r{ m/(\S+)}, 1].split(',')
           [provider, nil, metrics]
@@ -473,6 +490,18 @@ module Aws
         end
       end
 
+      # The seed fetch plus one call per scripted exchange reached the daemon.
+      # When the reply repeats the rejected key, the cached (seeded) secret
+      # is still in use.
+      def expect_invalidation(test_case, provider)
+        d = daemons[test_case['outcome']['dialed']]
+        expect(d.requests.size).to eq(Array(test_case['daemon']['exchanges']).size + 1)
+        return unless test_case['outcome']['accessKeyId'] == test_case['invalidatedAccessKeyId']
+
+        expect(provider.credentials.secret_access_key).to eq('daemon-secret')
+        expect(provider.rate_limited?).to be(true)
+      end
+
       def source(provider)
         case provider
         when CredentialDaemonCredentials then 'daemon'
@@ -484,7 +513,6 @@ module Aws
 
       cases.each do |test_case|
         it "#{test_case['id']}: #{test_case['documentation']}" do
-          pending 'needs the Credential Refresh SEP' if expected_failures.include?(test_case['id'])
           provider, error, metrics = run_case(test_case)
 
           case test_case['id']
@@ -496,11 +524,13 @@ module Aws
           when 'env-web-identity-and-daemon-profile'
             # Ruby checks the web identity environment variables first, so it
             # fails on the missing token file without dialing.
-            expect(error).to be_a(Errors::MissingWebIdentityTokenFile)
+            expect(error).to be_a(Errors::MissingCredentialsError)
+            expect(error.cause).to be_a(Errors::MissingWebIdentityTokenFile)
             expect(dialed).to be_empty
           else
             expect_outcome(test_case, provider, error, metrics)
             expect_requests(test_case)
+            expect_invalidation(test_case, provider) if test_case['invalidatedAccessKeyId']
           end
         end
       end
