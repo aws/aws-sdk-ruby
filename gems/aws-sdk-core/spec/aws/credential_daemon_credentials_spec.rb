@@ -291,6 +291,22 @@ module Aws
         expect(p.rate_limited?).to be(true)
       end
 
+      {
+        'PROTOCOL_ERROR' => "not json\n",
+        'REQUEST_REJECTED' => { 'jsonrpc' => '2.0', 'id' => 1, 'error' => { 'code' => -32_000, 'message' => 'busy' } }
+      }.each do |code, reply|
+        it "keeps the cached credentials after #{code} inside the refresh window" do
+          replies = [daemon_session_reply(expires_at: (Time.now.utc + 30).strftime('%Y-%m-%dT%H:%M:%SZ')), reply]
+          d = reply_with { replies.shift }
+          p = provider
+          allow(p).to receive(:warn)
+          expect(p.credentials.access_key_id).to eq('ASIADAEMON')
+          expect(p).to have_received(:warn).with(/#{code}/)
+          expect(p.rate_limited?).to be(true)
+          expect(d.requests.size).to eq(2)
+        end
+      end
+
       %w[REAUTH_REQUIRED CREDENTIAL_NOT_FOUND].each do |code|
         it "raises #{code} inside the refresh window" do
           replies = [
@@ -301,6 +317,14 @@ module Aws
           p = provider
           expect_daemon_error(code) { p.credentials }
         end
+      end
+
+      it 'raises UNSUPPORTED_PLATFORM inside the refresh window' do
+        d = reply_with(daemon_session_reply(expires_at: (Time.now.utc + 30).strftime('%Y-%m-%dT%H:%M:%SZ')))
+        p = provider
+        allow(p).to receive(:platform).and_return(nil)
+        expect_daemon_error('UNSUPPORTED_PLATFORM') { p.credentials }
+        expect(d.requests.size).to eq(1)
       end
 
       it 'raises a recoverable error from the first fetch as the daemon error' do
@@ -317,8 +341,10 @@ module Aws
                                '</GetCallerIdentityResult></GetCallerIdentityResponse>' }
         ]
         auth = []
+        user_agents = []
         stub_request(:post, /sts/).to_return do |request|
           auth << request.headers['Authorization']
+          user_agents << request.headers['User-Agent']
           responses.shift
         end
         replies = [daemon_session_reply, daemon_session_reply(material: { 'access_key_id' => 'ASIANEW' })]
@@ -326,6 +352,8 @@ module Aws
         STS::Client.new(region: 'us-east-1', credentials: provider).get_caller_identity
         expect(d.requests.size).to eq(2)
         expect(auth.map { |a| a[%r{Credential=([^/]+)/}, 1] }).to eq(%w[ASIADAEMON ASIANEW])
+        # The CREDENTIAL_DAEMON feature ID, for a provider constructed in code.
+        user_agents.each { |ua| expect(ua[%r{ m/(\S+)}, 1].split(',')).to include('Aq') }
       end
     end
 
@@ -339,6 +367,7 @@ module Aws
       let(:cwd) { File.join(dir, 'cwd') }
       let(:sts_requests) { [] }
       let(:daemons) { {} }
+      let(:daemon_log) { [] }
 
       before(:each) do
         FileUtils.mkdir_p(cwd)
@@ -383,14 +412,45 @@ module Aws
         end.join
       end
 
+      # Answers the scripted exchanges in order and logs each request with
+      # its kind. After an error reply it accepts one credential/list,
+      # answered with no credentials. Any other request is unexpected.
+      def daemon_handler(test_case, exchanges)
+        # The client refreshes the expired credentials, and the case doesn't
+        # script that refresh, so one more credential/get is allowed. The
+        # fake closes it: a recoverable refresh failure.
+        refreshes = test_case['id'] == 'expiry-past' ? 1 : 0
+        error_replied = false
+        list_accepted = false
+        log = daemon_log
+        proc do |request, _line|
+          method = request.is_a?(Hash) ? request['method'] : nil
+          if method == 'credential/list' && error_replied && !list_accepted
+            list_accepted = true
+            log << [:list, request]
+            { 'jsonrpc' => '2.0', 'id' => request['id'], 'result' => { 'credentials' => [] } }
+          elsif (exchange = exchanges.shift)
+            log << [exchange['seed'] ? :seed : :exchange, request]
+            lines = Array(exchange['replyLines'])
+            error_replied ||= method == 'credential/get' && lines.any? { |l| l.is_a?(Hash) && l['error'] }
+            reply_bytes(exchange, request)
+          elsif method == 'credential/get' && refreshes.positive?
+            refreshes -= 1
+            log << [:refresh, request]
+            nil
+          else
+            log << [:unexpected, request]
+            nil
+          end
+        end
+      end
+
       def start_daemons(test_case, exchanges)
         env = ENV['AWS_CREDENTIAL_DAEMON_SOCKET']
         home = ENV['HOME'].to_s
         link = File.join(home.start_with?('/') ? home : File.join(cwd, home), '.aws', 'credential-daemon.sock')
         FileUtils.mkdir_p(File.dirname(link))
-        handler = proc do |request, _line|
-          (exchange = exchanges.shift) ? reply_bytes(exchange, request) : nil
-        end
+        handler = daemon_handler(test_case, exchanges)
         ENV['AWS_CREDENTIAL_DAEMON_SOCKET'] = File.join(dir, 'missing-env.sock') if env == 'env'
         test_case['daemon']['sockets'].each do |role|
           case role
@@ -429,6 +489,7 @@ module Aws
         if (key = test_case['invalidatedAccessKeyId'])
           # The first fetch caches the credentials that a service then rejects.
           exchanges.unshift(
+            'seed' => true,
             'replyLines' => [daemon_session_reply(material: { 'access_key_id' => key })]
           )
         end
@@ -478,12 +539,14 @@ module Aws
         expect(dialed).to eq(daemons.key?(outcome['dialed']) ? [outcome['dialed']] : [])
       end
 
+      # Each scripted exchange got its expected request, in order.
       def expect_requests(test_case)
-        d = daemons[test_case['outcome']['dialed']]
-        return unless d
+        return unless daemons[test_case['outcome']['dialed']]
 
-        requests = d.requests.last(Array(test_case['daemon']['exchanges']).size).map { |l| JSON.parse(l) }
-        test_case['daemon']['exchanges'].zip(requests).each do |exchange, request|
+        exchanges = Array(test_case['daemon']['exchanges'])
+        requests = daemon_log.select { |kind, _| kind == :exchange }.map(&:last)
+        expect(requests.size).to eq(exchanges.size)
+        exchanges.zip(requests).each do |exchange, request|
           expect(request).to include('jsonrpc' => '2.0', 'id' => anything)
           expect(request['method']).to eq(exchange['expectedRequest']['method'])
           expect(request['params']).to eq(exchange['expectedRequest']['params'])
@@ -532,6 +595,8 @@ module Aws
             expect_requests(test_case)
             expect_invalidation(test_case, provider) if test_case['invalidatedAccessKeyId']
           end
+          # Any request the case doesn't expect fails it.
+          expect(daemon_log.select { |kind, _| kind == :unexpected }.map(&:last)).to be_empty
         end
       end
     end
