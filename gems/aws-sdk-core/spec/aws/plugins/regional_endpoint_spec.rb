@@ -56,6 +56,29 @@ module Aws
           }.to raise_error(Errors::InvalidRegionError)
         end
 
+        it 'raises when region is not a valid RFC host label and endpoint is nil' do
+          expect {
+            client_class.new(region: '@peccy.com', endpoint: nil)
+          }.to raise_error(Errors::InvalidRegionError)
+          expect {
+            client_class.new(region: 'bad.example#', endpoint: nil)
+          }.to raise_error(Errors::InvalidRegionError)
+        end
+
+        it 'raises when region is not a valid RFC host label and Aws.config endpoint is nil' do
+          Aws.config[:endpoint] = nil
+          expect {
+            client_class.new(region: 'bad.example#')
+          }.to raise_error(Errors::InvalidRegionError)
+        ensure
+          Aws.config.delete(:endpoint)
+        end
+
+        it 'resolves a default endpoint for a valid region and nil endpoint' do
+          client = client_class.new(region: 'us-west-2', endpoint: nil)
+          expect(client.config.endpoint.host).to include('us-west-2')
+        end
+
         it 'raises an argument error when not set' do
           client = Seahorse::Client::Base.define
           client.add_plugin(RegionalEndpoint)

@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Validate `:region` when `:endpoint` is explicitly set to `nil`.
+
 3.276.0 (2026-12-14)
 ------------------
 

@@ -84,7 +84,16 @@ to test or custom endpoints. This should be a valid HTTP(S) URI.
         raise Errors::MissingRegionError if region.nil? || region == ''
 
         # resolve a default endpoint to preserve legacy behavior
-        initialize_default_endpoint(client) if client.config.endpoint.nil?
+        if client.config.endpoint.nil?
+          # The :endpoint resolver validates the region only when :endpoint is
+          # not set. An explicit nil (passed directly or via Aws.config) skips
+          # the resolver, so validate the region here before building the
+          # default endpoint. When :endpoint is not set, this check repeats the
+          # resolver's.
+          raise Errors::InvalidRegionError unless Seahorse::Util.host_label?(region)
+
+          initialize_default_endpoint(client)
+        end
 
         region_set = client.config.sigv4a_signing_region_set
         return if region_set.nil?
