@@ -82,6 +82,43 @@ module Aws
           part.close
         end
       end
+
+      describe 'with an open file as the source' do
+        it 'reads the part from a source that has to_io and to_path but no stat' do
+          uploaded_file = double('uploaded-file', path: tempfile.path, to_path: tempfile.path, to_io: tempfile.to_io)
+          part = FilePart.new(source: uploaded_file, offset: 4, size: 5)
+          expect(part.read).to eq('quick')
+        end
+
+        it 'reads the part from a closed file' do
+          tempfile.close
+          part = FilePart.new(source: tempfile, offset: 4, size: 5)
+          expect(part.read).to eq('quick')
+        end
+
+        it 'raises when the path now names a different file' do
+          replacement = Tempfile.new('file-part-replacement')
+          replacement.write('SECRET')
+          replacement.close
+          File.rename(replacement.path, path)
+          part = FilePart.new(source: tempfile, offset: 0, size: 5)
+
+          expect { part.read }.to raise_error(IOError, /no longer refers to the file being uploaded/)
+        end
+
+        it 'raises without blocking when the path now names a FIFO', thread_report_on_exception: false do
+          tempfile.flush
+          File.delete(path)
+          File.mkfifo(path)
+          part = FilePart.new(source: tempfile, offset: 0, size: 5)
+
+          reader = Thread.new { part.read }
+          # join returns nil, without raising, if the reopen is still blocked after the timeout.
+          expect { reader.join(5) }.to raise_error(IOError, /no longer refers to the file being uploaded/)
+        ensure
+          reader&.kill
+        end
+      end
     end
   end
 end

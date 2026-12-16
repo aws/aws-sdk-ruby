@@ -328,7 +328,13 @@ module Aws
       # @option options [Boolean] :follow_symlinks (false)
       #   Whether to follow symbolic links when traversing the file tree:
       #
-      #   * `false` (default) - symbolic links are ignored and not uploaded.
+      #   * `false` (default) - symbolic links are ignored and not uploaded. When a file is opened for upload, it
+      #     must be inside the source directory with no symbolic link on the way; a file that fails this check, for
+      #     example because it or a directory above it was replaced with a symbolic link during the upload, fails
+      #     like any other file (see `:ignore_failure`). On JRuby, on Windows, and for hard-linked files on macOS,
+      #     the file must also be the one that was listed, and a narrow race remains: a directory swapped for a
+      #     symbolic link both while it is listed and just before the file is opened can still let an outside file
+      #     through.
       #   * `true` - symbolic links are followed and their target files/directories are uploaded. Symlink cycles
       #     are detected and skipped.
       #
