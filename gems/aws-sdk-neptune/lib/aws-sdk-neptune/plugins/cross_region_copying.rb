@@ -37,6 +37,7 @@ module Aws
             auth = Smithy::Client::Auth.resolve(context, endpoint.properties)
 
             auth.signer.presign_url(
+              signer_properties: auth.signer_properties,
               region: source_region,
               http_method: 'GET',
               url: "#{endpoint.url}?#{param_list}",

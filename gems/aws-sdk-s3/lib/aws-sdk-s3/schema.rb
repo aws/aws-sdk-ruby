@@ -3241,14 +3241,14 @@ module Aws::S3
         operation.input = AbortMultipartUploadRequest
         operation.output = AbortMultipartUploadOutput
         operation.errors << NoSuchUpload
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}/{Key+}?x-id=AbortMultipartUpload", "code" => 204}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Key+}?x-id=AbortMultipartUpload", "code" => 204}}
       end)
       service.add_operation(:complete_multipart_upload, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CompleteMultipartUpload"
         operation.name = "CompleteMultipartUpload"
         operation.input = CompleteMultipartUploadRequest
         operation.output = CompleteMultipartUploadOutput
-        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}/{Key+}", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Key+}", "code" => 200}}
       end)
       service.add_operation(:copy_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CopyObject"
@@ -3256,7 +3256,7 @@ module Aws::S3
         operation.input = CopyObjectRequest
         operation.output = CopyObjectOutput
         operation.errors << ObjectNotInActiveTierError
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?x-id=CopyObject", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?x-id=CopyObject", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
       end)
       service.add_operation(:create_bucket, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CreateBucket"
@@ -3265,28 +3265,28 @@ module Aws::S3
         operation.output = CreateBucketOutput
         operation.errors << BucketAlreadyExists
         operation.errors << BucketAlreadyOwnedByYou
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}, "DisableAccessPoints" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}, "DisableAccessPoints" => {"value" => true}}}
       end)
       service.add_operation(:create_bucket_metadata_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CreateBucketMetadataConfiguration"
         operation.name = "CreateBucketMetadataConfiguration"
         operation.input = CreateBucketMetadataConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}?metadataConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/?metadataConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:create_bucket_metadata_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CreateBucketMetadataTableConfiguration"
         operation.name = "CreateBucketMetadataTableConfiguration"
         operation.input = CreateBucketMetadataTableConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}?metadataTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/?metadataTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:create_multipart_upload, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CreateMultipartUpload"
         operation.name = "CreateMultipartUpload"
         operation.input = CreateMultipartUploadRequest
         operation.output = CreateMultipartUploadOutput
-        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}/{Key+}?uploads", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Key+}?uploads", "code" => 200}}
       end)
       service.add_operation(:create_session, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#CreateSession"
@@ -3294,119 +3294,119 @@ module Aws::S3
         operation.input = CreateSessionRequest
         operation.output = CreateSessionOutput
         operation.errors << NoSuchBucket
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?session", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?session", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucket"
         operation.name = "DeleteBucket"
         operation.input = DeleteBucketRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_analytics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketAnalyticsConfiguration"
         operation.name = "DeleteBucketAnalyticsConfiguration"
         operation.input = DeleteBucketAnalyticsConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?analytics", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?analytics", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_cors, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketCors"
         operation.name = "DeleteBucketCors"
         operation.input = DeleteBucketCorsRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?cors", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?cors", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_encryption, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketEncryption"
         operation.name = "DeleteBucketEncryption"
         operation.input = DeleteBucketEncryptionRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?encryption", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?encryption", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_intelligent_tiering_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketIntelligentTieringConfiguration"
         operation.name = "DeleteBucketIntelligentTieringConfiguration"
         operation.input = DeleteBucketIntelligentTieringConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?intelligent-tiering", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?intelligent-tiering", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_inventory_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketInventoryConfiguration"
         operation.name = "DeleteBucketInventoryConfiguration"
         operation.input = DeleteBucketInventoryConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?inventory", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?inventory", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_lifecycle, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketLifecycle"
         operation.name = "DeleteBucketLifecycle"
         operation.input = DeleteBucketLifecycleRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?lifecycle", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?lifecycle", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_metadata_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketMetadataConfiguration"
         operation.name = "DeleteBucketMetadataConfiguration"
         operation.input = DeleteBucketMetadataConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?metadataConfiguration", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?metadataConfiguration", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_metadata_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketMetadataTableConfiguration"
         operation.name = "DeleteBucketMetadataTableConfiguration"
         operation.input = DeleteBucketMetadataTableConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?metadataTable", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?metadataTable", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_metrics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketMetricsConfiguration"
         operation.name = "DeleteBucketMetricsConfiguration"
         operation.input = DeleteBucketMetricsConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?metrics", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?metrics", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_ownership_controls, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketOwnershipControls"
         operation.name = "DeleteBucketOwnershipControls"
         operation.input = DeleteBucketOwnershipControlsRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?ownershipControls", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?ownershipControls", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_policy, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketPolicy"
         operation.name = "DeleteBucketPolicy"
         operation.input = DeleteBucketPolicyRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?policy", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?policy", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_replication, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketReplication"
         operation.name = "DeleteBucketReplication"
         operation.input = DeleteBucketReplicationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?replication", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?replication", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketTagging"
         operation.name = "DeleteBucketTagging"
         operation.input = DeleteBucketTaggingRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?tagging", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?tagging", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_bucket_website, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteBucketWebsite"
         operation.name = "DeleteBucketWebsite"
         operation.input = DeleteBucketWebsiteRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?website", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?website", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:delete_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteObject"
         operation.name = "DeleteObject"
         operation.input = DeleteObjectRequest
         operation.output = DeleteObjectOutput
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}/{Key+}?x-id=DeleteObject", "code" => 204}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Key+}?x-id=DeleteObject", "code" => 204}}
       end)
       service.add_operation(:delete_object_annotation, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteObjectAnnotation"
@@ -3415,189 +3415,189 @@ module Aws::S3
         operation.output = DeleteObjectAnnotationOutput
         operation.errors << NoSuchBucket
         operation.errors << NoSuchKey
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}/{Key+}?annotation", "code" => 204}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Key+}?annotation", "code" => 204}}
       end)
       service.add_operation(:delete_object_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteObjectTagging"
         operation.name = "DeleteObjectTagging"
         operation.input = DeleteObjectTaggingRequest
         operation.output = DeleteObjectTaggingOutput
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}/{Key+}?tagging", "code" => 204}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Key+}?tagging", "code" => 204}}
       end)
       service.add_operation(:delete_objects, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeleteObjects"
         operation.name = "DeleteObjects"
         operation.input = DeleteObjectsRequest
         operation.output = DeleteObjectsOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}?delete", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "POST", "uri" => "/?delete", "code" => 200}}
       end)
       service.add_operation(:delete_public_access_block, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#DeletePublicAccessBlock"
         operation.name = "DeletePublicAccessBlock"
         operation.input = DeletePublicAccessBlockRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/{Bucket}?publicAccessBlock", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "DELETE", "uri" => "/?publicAccessBlock", "code" => 204}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_abac, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketAbac"
         operation.name = "GetBucketAbac"
         operation.input = GetBucketAbacRequest
         operation.output = GetBucketAbacOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?abac", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?abac", "code" => 200}}
       end)
       service.add_operation(:get_bucket_accelerate_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketAccelerateConfiguration"
         operation.name = "GetBucketAccelerateConfiguration"
         operation.input = GetBucketAccelerateConfigurationRequest
         operation.output = GetBucketAccelerateConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?accelerate", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?accelerate", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_acl, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketAcl"
         operation.name = "GetBucketAcl"
         operation.input = GetBucketAclRequest
         operation.output = GetBucketAclOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?acl", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?acl", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_analytics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketAnalyticsConfiguration"
         operation.name = "GetBucketAnalyticsConfiguration"
         operation.input = GetBucketAnalyticsConfigurationRequest
         operation.output = GetBucketAnalyticsConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?analytics&x-id=GetBucketAnalyticsConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?analytics&x-id=GetBucketAnalyticsConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_cors, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketCors"
         operation.name = "GetBucketCors"
         operation.input = GetBucketCorsRequest
         operation.output = GetBucketCorsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?cors", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?cors", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_encryption, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketEncryption"
         operation.name = "GetBucketEncryption"
         operation.input = GetBucketEncryptionRequest
         operation.output = GetBucketEncryptionOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?encryption", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?encryption", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_intelligent_tiering_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketIntelligentTieringConfiguration"
         operation.name = "GetBucketIntelligentTieringConfiguration"
         operation.input = GetBucketIntelligentTieringConfigurationRequest
         operation.output = GetBucketIntelligentTieringConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?intelligent-tiering&x-id=GetBucketIntelligentTieringConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?intelligent-tiering&x-id=GetBucketIntelligentTieringConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_inventory_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketInventoryConfiguration"
         operation.name = "GetBucketInventoryConfiguration"
         operation.input = GetBucketInventoryConfigurationRequest
         operation.output = GetBucketInventoryConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?inventory&x-id=GetBucketInventoryConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?inventory&x-id=GetBucketInventoryConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_lifecycle_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketLifecycleConfiguration"
         operation.name = "GetBucketLifecycleConfiguration"
         operation.input = GetBucketLifecycleConfigurationRequest
         operation.output = GetBucketLifecycleConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?lifecycle", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?lifecycle", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_location, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketLocation"
         operation.name = "GetBucketLocation"
         operation.input = GetBucketLocationRequest
         operation.output = GetBucketLocationOutput
-        operation.traits = {"aws.customizations#s3UnwrappedXmlOutput" => {}, "smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?location", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.customizations#s3UnwrappedXmlOutput" => {}, "smithy.api#http" => {"method" => "GET", "uri" => "/?location", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_logging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketLogging"
         operation.name = "GetBucketLogging"
         operation.input = GetBucketLoggingRequest
         operation.output = GetBucketLoggingOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?logging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?logging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_metadata_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketMetadataConfiguration"
         operation.name = "GetBucketMetadataConfiguration"
         operation.input = GetBucketMetadataConfigurationRequest
         operation.output = GetBucketMetadataConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?metadataConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?metadataConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_metadata_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketMetadataTableConfiguration"
         operation.name = "GetBucketMetadataTableConfiguration"
         operation.input = GetBucketMetadataTableConfigurationRequest
         operation.output = GetBucketMetadataTableConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?metadataTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?metadataTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_metrics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketMetricsConfiguration"
         operation.name = "GetBucketMetricsConfiguration"
         operation.input = GetBucketMetricsConfigurationRequest
         operation.output = GetBucketMetricsConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?metrics&x-id=GetBucketMetricsConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?metrics&x-id=GetBucketMetricsConfiguration", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_notification_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketNotificationConfiguration"
         operation.name = "GetBucketNotificationConfiguration"
         operation.input = GetBucketNotificationConfigurationRequest
         operation.output = GetBucketNotificationConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?notification", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?notification", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_ownership_controls, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketOwnershipControls"
         operation.name = "GetBucketOwnershipControls"
         operation.input = GetBucketOwnershipControlsRequest
         operation.output = GetBucketOwnershipControlsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?ownershipControls", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?ownershipControls", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_policy, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketPolicy"
         operation.name = "GetBucketPolicy"
         operation.input = GetBucketPolicyRequest
         operation.output = GetBucketPolicyOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?policy", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?policy", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_policy_status, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketPolicyStatus"
         operation.name = "GetBucketPolicyStatus"
         operation.input = GetBucketPolicyStatusRequest
         operation.output = GetBucketPolicyStatusOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?policyStatus", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?policyStatus", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_replication, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketReplication"
         operation.name = "GetBucketReplication"
         operation.input = GetBucketReplicationRequest
         operation.output = GetBucketReplicationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?replication", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?replication", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_request_payment, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketRequestPayment"
         operation.name = "GetBucketRequestPayment"
         operation.input = GetBucketRequestPaymentRequest
         operation.output = GetBucketRequestPaymentOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?requestPayment", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?requestPayment", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketTagging"
         operation.name = "GetBucketTagging"
         operation.input = GetBucketTaggingRequest
         operation.output = GetBucketTaggingOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?tagging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?tagging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_versioning, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketVersioning"
         operation.name = "GetBucketVersioning"
         operation.input = GetBucketVersioningRequest
         operation.output = GetBucketVersioningOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?versioning", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?versioning", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_bucket_website, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetBucketWebsite"
         operation.name = "GetBucketWebsite"
         operation.input = GetBucketWebsiteRequest
         operation.output = GetBucketWebsiteOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?website", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?website", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:get_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObject"
@@ -3606,7 +3606,7 @@ module Aws::S3
         operation.output = GetObjectOutput
         operation.errors << InvalidObjectState
         operation.errors << NoSuchKey
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestValidationModeMember" => "ChecksumMode", "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"]}, "smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?x-id=GetObject", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestValidationModeMember" => "ChecksumMode", "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"]}, "smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?x-id=GetObject", "code" => 200}}
       end)
       service.add_operation(:get_object_acl, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectAcl"
@@ -3614,7 +3614,7 @@ module Aws::S3
         operation.input = GetObjectAclRequest
         operation.output = GetObjectAclOutput
         operation.errors << NoSuchKey
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?acl", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?acl", "code" => 200}}
       end)
       service.add_operation(:get_object_annotation, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectAnnotation"
@@ -3624,7 +3624,7 @@ module Aws::S3
         operation.errors << NoSuchAnnotation
         operation.errors << NoSuchBucket
         operation.errors << NoSuchKey
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestValidationModeMember" => "ChecksumMode", "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"]}, "smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?annotation&x-id=GetObjectAnnotation", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestValidationModeMember" => "ChecksumMode", "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"]}, "smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?annotation&x-id=GetObjectAnnotation", "code" => 200}}
       end)
       service.add_operation(:get_object_attributes, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectAttributes"
@@ -3632,49 +3632,49 @@ module Aws::S3
         operation.input = GetObjectAttributesRequest
         operation.output = GetObjectAttributesOutput
         operation.errors << NoSuchKey
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?attributes", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?attributes", "code" => 200}}
       end)
       service.add_operation(:get_object_legal_hold, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectLegalHold"
         operation.name = "GetObjectLegalHold"
         operation.input = GetObjectLegalHoldRequest
         operation.output = GetObjectLegalHoldOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?legal-hold", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?legal-hold", "code" => 200}}
       end)
       service.add_operation(:get_object_lock_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectLockConfiguration"
         operation.name = "GetObjectLockConfiguration"
         operation.input = GetObjectLockConfigurationRequest
         operation.output = GetObjectLockConfigurationOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?object-lock", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?object-lock", "code" => 200}}
       end)
       service.add_operation(:get_object_retention, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectRetention"
         operation.name = "GetObjectRetention"
         operation.input = GetObjectRetentionRequest
         operation.output = GetObjectRetentionOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?retention", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?retention", "code" => 200}}
       end)
       service.add_operation(:get_object_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectTagging"
         operation.name = "GetObjectTagging"
         operation.input = GetObjectTaggingRequest
         operation.output = GetObjectTaggingOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?tagging", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?tagging", "code" => 200}}
       end)
       service.add_operation(:get_object_torrent, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetObjectTorrent"
         operation.name = "GetObjectTorrent"
         operation.input = GetObjectTorrentRequest
         operation.output = GetObjectTorrentOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?torrent", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?torrent", "code" => 200}}
       end)
       service.add_operation(:get_public_access_block, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#GetPublicAccessBlock"
         operation.name = "GetPublicAccessBlock"
         operation.input = GetPublicAccessBlockRequest
         operation.output = GetPublicAccessBlockOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?publicAccessBlock", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?publicAccessBlock", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:head_bucket, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#HeadBucket"
@@ -3682,7 +3682,7 @@ module Aws::S3
         operation.input = HeadBucketRequest
         operation.output = HeadBucketOutput
         operation.errors << NotFound
-        operation.traits = {"smithy.api#http" => {"method" => "HEAD", "uri" => "/{Bucket}", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "HEAD", "uri" => "/", "code" => 200}}
       end)
       service.add_operation(:head_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#HeadObject"
@@ -3690,35 +3690,35 @@ module Aws::S3
         operation.input = HeadObjectRequest
         operation.output = HeadObjectOutput
         operation.errors << NotFound
-        operation.traits = {"smithy.api#http" => {"method" => "HEAD", "uri" => "/{Bucket}/{Key+}", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "HEAD", "uri" => "/{Key+}", "code" => 200}}
       end)
       service.add_operation(:list_bucket_analytics_configurations, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListBucketAnalyticsConfigurations"
         operation.name = "ListBucketAnalyticsConfigurations"
         operation.input = ListBucketAnalyticsConfigurationsRequest
         operation.output = ListBucketAnalyticsConfigurationsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?analytics&x-id=ListBucketAnalyticsConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?analytics&x-id=ListBucketAnalyticsConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:list_bucket_intelligent_tiering_configurations, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListBucketIntelligentTieringConfigurations"
         operation.name = "ListBucketIntelligentTieringConfigurations"
         operation.input = ListBucketIntelligentTieringConfigurationsRequest
         operation.output = ListBucketIntelligentTieringConfigurationsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?intelligent-tiering&x-id=ListBucketIntelligentTieringConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?intelligent-tiering&x-id=ListBucketIntelligentTieringConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:list_bucket_inventory_configurations, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListBucketInventoryConfigurations"
         operation.name = "ListBucketInventoryConfigurations"
         operation.input = ListBucketInventoryConfigurationsRequest
         operation.output = ListBucketInventoryConfigurationsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?inventory&x-id=ListBucketInventoryConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?inventory&x-id=ListBucketInventoryConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:list_bucket_metrics_configurations, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListBucketMetricsConfigurations"
         operation.name = "ListBucketMetricsConfigurations"
         operation.input = ListBucketMetricsConfigurationsRequest
         operation.output = ListBucketMetricsConfigurationsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?metrics&x-id=ListBucketMetricsConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?metrics&x-id=ListBucketMetricsConfigurations", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:list_buckets, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListBuckets"
@@ -3741,7 +3741,7 @@ module Aws::S3
         operation.name = "ListMultipartUploads"
         operation.input = ListMultipartUploadsRequest
         operation.output = ListMultipartUploadsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?uploads", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?uploads", "code" => 200}}
       end)
       service.add_operation(:list_object_annotations, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListObjectAnnotations"
@@ -3751,7 +3751,7 @@ module Aws::S3
         operation.errors << InvalidPrefix
         operation.errors << NoSuchBucket
         operation.errors << NoSuchKey
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?annotation&x-id=ListObjectAnnotations", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?annotation&x-id=ListObjectAnnotations", "code" => 200}}
         operation[:paginator] = Paginators::ListObjectAnnotations.new
       end)
       service.add_operation(:list_object_versions, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
@@ -3759,7 +3759,7 @@ module Aws::S3
         operation.name = "ListObjectVersions"
         operation.input = ListObjectVersionsRequest
         operation.output = ListObjectVersionsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?versions", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?versions", "code" => 200}}
       end)
       service.add_operation(:list_objects, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListObjects"
@@ -3767,7 +3767,7 @@ module Aws::S3
         operation.input = ListObjectsRequest
         operation.output = ListObjectsOutput
         operation.errors << NoSuchBucket
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/", "code" => 200}}
       end)
       service.add_operation(:list_objects_v2, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#ListObjectsV2"
@@ -3775,7 +3775,7 @@ module Aws::S3
         operation.input = ListObjectsV2Request
         operation.output = ListObjectsV2Output
         operation.errors << NoSuchBucket
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}?list-type=2", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/?list-type=2", "code" => 200}}
         operation[:paginator] = Paginators::ListObjectsV2.new
       end)
       service.add_operation(:list_parts, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
@@ -3783,7 +3783,7 @@ module Aws::S3
         operation.name = "ListParts"
         operation.input = ListPartsRequest
         operation.output = ListPartsOutput
-        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Bucket}/{Key+}?x-id=ListParts", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "GET", "uri" => "/{Key+}?x-id=ListParts", "code" => 200}}
         operation[:paginator] = Paginators::ListParts.new
       end)
       service.add_operation(:put_bucket_abac, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
@@ -3791,133 +3791,133 @@ module Aws::S3
         operation.name = "PutBucketAbac"
         operation.input = PutBucketAbacRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?abac", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?abac", "code" => 200}}
       end)
       service.add_operation(:put_bucket_accelerate_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketAccelerateConfiguration"
         operation.name = "PutBucketAccelerateConfiguration"
         operation.input = PutBucketAccelerateConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?accelerate", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?accelerate", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_acl, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketAcl"
         operation.name = "PutBucketAcl"
         operation.input = PutBucketAclRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?acl", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?acl", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_analytics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketAnalyticsConfiguration"
         operation.name = "PutBucketAnalyticsConfiguration"
         operation.input = PutBucketAnalyticsConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?analytics", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/?analytics", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_cors, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketCors"
         operation.name = "PutBucketCors"
         operation.input = PutBucketCorsRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?cors", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?cors", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_encryption, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketEncryption"
         operation.name = "PutBucketEncryption"
         operation.input = PutBucketEncryptionRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?encryption", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?encryption", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_intelligent_tiering_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketIntelligentTieringConfiguration"
         operation.name = "PutBucketIntelligentTieringConfiguration"
         operation.input = PutBucketIntelligentTieringConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?intelligent-tiering", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/?intelligent-tiering", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_inventory_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketInventoryConfiguration"
         operation.name = "PutBucketInventoryConfiguration"
         operation.input = PutBucketInventoryConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?inventory", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/?inventory", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_lifecycle_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketLifecycleConfiguration"
         operation.name = "PutBucketLifecycleConfiguration"
         operation.input = PutBucketLifecycleConfigurationRequest
         operation.output = PutBucketLifecycleConfigurationOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?lifecycle", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?lifecycle", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_logging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketLogging"
         operation.name = "PutBucketLogging"
         operation.input = PutBucketLoggingRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?logging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?logging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_metrics_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketMetricsConfiguration"
         operation.name = "PutBucketMetricsConfiguration"
         operation.input = PutBucketMetricsConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?metrics", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/?metrics", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_notification_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketNotificationConfiguration"
         operation.name = "PutBucketNotificationConfiguration"
         operation.input = PutBucketNotificationConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?notification", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/?notification", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_ownership_controls, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketOwnershipControls"
         operation.name = "PutBucketOwnershipControls"
         operation.input = PutBucketOwnershipControlsRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?ownershipControls", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?ownershipControls", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_policy, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketPolicy"
         operation.name = "PutBucketPolicy"
         operation.input = PutBucketPolicyRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?policy", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?policy", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_replication, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketReplication"
         operation.name = "PutBucketReplication"
         operation.input = PutBucketReplicationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?replication", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?replication", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_request_payment, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketRequestPayment"
         operation.name = "PutBucketRequestPayment"
         operation.input = PutBucketRequestPaymentRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?requestPayment", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?requestPayment", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketTagging"
         operation.name = "PutBucketTagging"
         operation.input = PutBucketTaggingRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?tagging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?tagging", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_versioning, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketVersioning"
         operation.name = "PutBucketVersioning"
         operation.input = PutBucketVersioningRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?versioning", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?versioning", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_bucket_website, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutBucketWebsite"
         operation.name = "PutBucketWebsite"
         operation.input = PutBucketWebsiteRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?website", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?website", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:put_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObject"
@@ -3928,7 +3928,7 @@ module Aws::S3
         operation.errors << InvalidRequest
         operation.errors << InvalidWriteOffset
         operation.errors << TooManyParts
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?x-id=PutObject", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?x-id=PutObject", "code" => 200}}
       end)
       service.add_operation(:put_object_acl, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectAcl"
@@ -3936,7 +3936,7 @@ module Aws::S3
         operation.input = PutObjectAclRequest
         operation.output = PutObjectAclOutput
         operation.errors << NoSuchKey
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?acl", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?acl", "code" => 200}}
       end)
       service.add_operation(:put_object_annotation, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectAnnotation"
@@ -3950,42 +3950,42 @@ module Aws::S3
         operation.errors << NoSuchBucket
         operation.errors << NoSuchKey
         operation.errors << UnsupportedMediaType
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?annotation", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?annotation", "code" => 200}}
       end)
       service.add_operation(:put_object_legal_hold, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectLegalHold"
         operation.name = "PutObjectLegalHold"
         operation.input = PutObjectLegalHoldRequest
         operation.output = PutObjectLegalHoldOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?legal-hold", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?legal-hold", "code" => 200}}
       end)
       service.add_operation(:put_object_lock_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectLockConfiguration"
         operation.name = "PutObjectLockConfiguration"
         operation.input = PutObjectLockConfigurationRequest
         operation.output = PutObjectLockConfigurationOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?object-lock", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?object-lock", "code" => 200}}
       end)
       service.add_operation(:put_object_retention, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectRetention"
         operation.name = "PutObjectRetention"
         operation.input = PutObjectRetentionRequest
         operation.output = PutObjectRetentionOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?retention", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?retention", "code" => 200}}
       end)
       service.add_operation(:put_object_tagging, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutObjectTagging"
         operation.name = "PutObjectTagging"
         operation.input = PutObjectTaggingRequest
         operation.output = PutObjectTaggingOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?tagging", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?tagging", "code" => 200}}
       end)
       service.add_operation(:put_public_access_block, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#PutPublicAccessBlock"
         operation.name = "PutPublicAccessBlock"
         operation.input = PutPublicAccessBlockRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?publicAccessBlock", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?publicAccessBlock", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:rename_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#RenameObject"
@@ -3993,7 +3993,7 @@ module Aws::S3
         operation.input = RenameObjectRequest
         operation.output = RenameObjectOutput
         operation.errors << IdempotencyParameterMismatch
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?renameObject", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?renameObject", "code" => 200}}
       end)
       service.add_operation(:restore_object, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#RestoreObject"
@@ -4001,35 +4001,35 @@ module Aws::S3
         operation.input = RestoreObjectRequest
         operation.output = RestoreObjectOutput
         operation.errors << ObjectAlreadyInActiveTierError
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}/{Key+}?restore", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "POST", "uri" => "/{Key+}?restore", "code" => 200}}
       end)
       service.add_operation(:select_object_content, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#SelectObjectContent"
         operation.name = "SelectObjectContent"
         operation.input = SelectObjectContentRequest
         operation.output = SelectObjectContentOutput
-        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Bucket}/{Key+}?select&select-type=2", "code" => 200}}
+        operation.traits = {"smithy.api#http" => {"method" => "POST", "uri" => "/{Key+}?select&select-type=2", "code" => 200}}
       end)
       service.add_operation(:update_bucket_metadata_annotation_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UpdateBucketMetadataAnnotationTableConfiguration"
         operation.name = "UpdateBucketMetadataAnnotationTableConfiguration"
         operation.input = UpdateBucketMetadataAnnotationTableConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?metadataAnnotationTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?metadataAnnotationTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:update_bucket_metadata_inventory_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UpdateBucketMetadataInventoryTableConfiguration"
         operation.name = "UpdateBucketMetadataInventoryTableConfiguration"
         operation.input = UpdateBucketMetadataInventoryTableConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?metadataInventoryTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?metadataInventoryTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:update_bucket_metadata_journal_table_configuration, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UpdateBucketMetadataJournalTableConfiguration"
         operation.name = "UpdateBucketMetadataJournalTableConfiguration"
         operation.input = UpdateBucketMetadataJournalTableConfigurationRequest
         operation.output = ::Smithy::Schema::Shapes::Prelude::Unit
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}?metadataJournalTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/?metadataJournalTable", "code" => 200}, "smithy.rules#staticContextParams" => {"UseS3ExpressControlEndpoint" => {"value" => true}}}
       end)
       service.add_operation(:update_object_encryption, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UpdateObjectEncryption"
@@ -4039,21 +4039,21 @@ module Aws::S3
         operation.errors << AccessDenied
         operation.errors << InvalidRequest
         operation.errors << NoSuchKey
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?encryption", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm", "requestChecksumRequired" => true}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?encryption", "code" => 200}}
       end)
       service.add_operation(:upload_part, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UploadPart"
         operation.name = "UploadPart"
         operation.input = UploadPartRequest
         operation.output = UploadPartOutput
-        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?x-id=UploadPart", "code" => 200}}
+        operation.traits = {"aws.protocols#httpChecksum" => {"requestAlgorithmMember" => "ChecksumAlgorithm"}, "smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?x-id=UploadPart", "code" => 200}}
       end)
       service.add_operation(:upload_part_copy, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#UploadPartCopy"
         operation.name = "UploadPartCopy"
         operation.input = UploadPartCopyRequest
         operation.output = UploadPartCopyOutput
-        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Bucket}/{Key+}?x-id=UploadPartCopy", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
+        operation.traits = {"smithy.api#http" => {"method" => "PUT", "uri" => "/{Key+}?x-id=UploadPartCopy", "code" => 200}, "smithy.rules#staticContextParams" => {"DisableS3ExpressSessionAuth" => {"value" => true}}}
       end)
       service.add_operation(:write_get_object_response, ::Smithy::Schema::Shapes::OperationShape.new do |operation|
         operation.id = "com.amazonaws.s3#WriteGetObjectResponse"
