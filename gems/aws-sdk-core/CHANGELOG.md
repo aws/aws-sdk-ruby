@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Add `Aws::CredentialDaemonCredentials`, which sources credentials from a local credential daemon over a Unix domain socket for profiles that set `credential_daemon`.
+
 3.276.0 (2026-12-14)
 ------------------
 

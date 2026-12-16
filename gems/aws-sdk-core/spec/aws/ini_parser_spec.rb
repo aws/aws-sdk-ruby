@@ -75,5 +75,15 @@ s3 =
       expect(parsed['blank-property']['s3']['region']).to eq('ap-southeast-1')
       expect(parsed['blank-property']['s3']['blank_sub_property']).to eq(' ')
     end
+
+    it 'keeps an empty credential_daemon as an empty string' do
+      parsed = IniParser.ini_parse("[profile dev]\ncredential_daemon =\nregion =\n")
+      expect(parsed['dev']).to eq('credential_daemon' => '')
+    end
+
+    it 'parses nested lines under an empty credential_daemon as a nested section' do
+      parsed = IniParser.ini_parse("[profile dev]\ncredential_daemon =\n  a = b\n")
+      expect(parsed['dev']['credential_daemon']).to eq('a' => 'b')
+    end
   end
 end
