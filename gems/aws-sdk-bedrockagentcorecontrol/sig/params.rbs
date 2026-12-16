@@ -1147,6 +1147,9 @@ module Aws
       }?,
       client_secret_source: ("MANAGED" | "EXTERNAL")?,
       on_behalf_of_token_exchange_config: Params::on_behalf_of_token_exchange_config_type?,
+      token_refresh_config: {
+        refresh_before_expiry_seconds: ::Integer
+      }?,
       client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "AWS_IAM_ID_TOKEN_JWT" | "PRIVATE_KEY_JWT")?,
       private_key_jwt_config: Params::private_key_jwt_config?,
       private_endpoint: Params::private_endpoint?,

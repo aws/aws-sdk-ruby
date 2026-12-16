@@ -120,6 +120,19 @@ module Aws
                           ) -> _AddPermissionResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AddPermissionResponseSuccess
 
+      interface _CancelDurableExecutionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelDurableExecutionJobResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#cancel_durable_execution_job-instance_method
+      def cancel_durable_execution_job: (
+                                          function_name: ::String,
+                                          job_id: ::String
+                                        ) -> _CancelDurableExecutionJobResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelDurableExecutionJobResponseSuccess
+
       interface _CheckpointDurableExecutionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CheckpointDurableExecutionResponse]
         def checkpoint_token: () -> ::String
@@ -160,6 +173,7 @@ module Aws
                                               chained_invoke_options: {
                                                 function_name: ::String,
                                                 tenant_id: ::String?,
+                                                client_context: ::String?,
                                                 x_amzn_trace_id: ::String?
                                               }?
                                             }
@@ -748,6 +762,23 @@ module Aws
                                          ) -> _GetDurableExecutionHistoryResponseSuccess
                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDurableExecutionHistoryResponseSuccess
 
+      interface _GetDurableExecutionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDurableExecutionJobResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+        def start_timestamp: () -> ::Time
+        def end_timestamp: () -> ::Time
+        def failure_reason: () -> ::String
+        def stop_durable_executions_by_function_details: () -> Types::StopDurableExecutionsByFunctionDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#get_durable_execution_job-instance_method
+      def get_durable_execution_job: (
+                                       function_name: ::String,
+                                       job_id: ::String
+                                     ) -> _GetDurableExecutionJobResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDurableExecutionJobResponseSuccess
+
       interface _GetDurableExecutionStateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetDurableExecutionStateResponse]
         def operations: () -> ::Array[Types::Operation]
@@ -1157,6 +1188,23 @@ module Aws
                                        ?max_items: ::Integer
                                      ) -> _ListCodeSigningConfigsResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCodeSigningConfigsResponseSuccess
+
+      interface _ListDurableExecutionJobsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDurableExecutionJobsResponse]
+        def jobs: () -> ::Array[Types::DurableExecutionJob]
+        def next_marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#list_durable_execution_jobs-instance_method
+      def list_durable_execution_jobs: (
+                                         function_name: ::String,
+                                         ?qualifier: ::String,
+                                         ?job_statuses: Array[("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")],
+                                         ?job_type: ("StopDurableExecutionsByFunction"),
+                                         ?dry_run: bool,
+                                         ?marker: ::String,
+                                         ?max_items: ::Integer
+                                       ) -> _ListDurableExecutionJobsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDurableExecutionJobsResponseSuccess
 
       interface _ListDurableExecutionsByFunctionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDurableExecutionsByFunctionResponse]
@@ -1610,6 +1658,24 @@ module Aws
                                     }
                                   ) -> _StopDurableExecutionResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopDurableExecutionResponseSuccess
+
+      interface _StopDurableExecutionsByFunctionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopDurableExecutionsByFunctionResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+        def start_timestamp: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#stop_durable_executions_by_function-instance_method
+      def stop_durable_executions_by_function: (
+                                                 function_name: ::String,
+                                                 execution_statuses: Array[("RUNNING" | "PAUSED")],
+                                                 ?qualifier: ::String,
+                                                 ?started_before: ::Time,
+                                                 ?stop_reason: ::String,
+                                                 ?dry_run: bool
+                                               ) -> _StopDurableExecutionsByFunctionResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopDurableExecutionsByFunctionResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#tag_resource-instance_method
       def tag_resource: (

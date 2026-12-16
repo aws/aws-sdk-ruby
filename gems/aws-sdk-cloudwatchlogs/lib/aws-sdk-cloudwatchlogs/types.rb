@@ -69,7 +69,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
     #
     # @!attribute [rw] key
     #   The key of the new entry to be added to the log event
@@ -101,7 +101,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
     #
     # @!attribute [rw] entries
     #   An array of objects, where each object contains the information
@@ -358,6 +358,28 @@ module Aws::CloudWatchLogs
       include Aws::Structure
     end
 
+    # Sends the secret value in the header named by `headerName`, for
+    # example `x-api-key: secret-value`.
+    #
+    # @!attribute [rw] header_name
+    #   The name of the HTTP header that carries the API key. The name
+    #   can't start with `x-amz-` or `proxy-`.
+    #   @return [String]
+    #
+    # @!attribute [rw] secret_arn
+    #   The ARN of the Secrets Manager secret whose value is the API key,
+    #   exactly as the endpoint expects it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/ApiKeyAuthentication AWS API Documentation
+    #
+    class ApiKeyAuthentication < Struct.new(
+      :header_name,
+      :secret_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] log_group_name
     #   The name of the log group.
     #
@@ -447,6 +469,21 @@ module Aws::CloudWatchLogs
       include Aws::Structure
     end
 
+    # Sends `Authorization: Bearer secret-value`.
+    #
+    # @!attribute [rw] secret_arn
+    #   The ARN of the Secrets Manager secret whose value is the bearer
+    #   token.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/BearerTokenAuthentication AWS API Documentation
+    #
+    class BearerTokenAuthentication < Struct.new(
+      :secret_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The `CSV` processor parses comma-separated values (CSV) from the log
     # events into columns.
     #
@@ -455,7 +492,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv
     #
     # @!attribute [rw] quote_character
     #   The character used used as a text qualifier for a single column of
@@ -734,7 +771,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
     #
     # @!attribute [rw] entries
     #   An array of `CopyValueEntry` objects, where each object contains the
@@ -754,7 +791,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
     #
     # @!attribute [rw] source
     #   The key to copy.
@@ -1408,7 +1445,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter
     #
     # @!attribute [rw] source
     #   The key to apply the date conversion to.
@@ -1640,7 +1677,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys
     #
     # @!attribute [rw] with_keys
     #   The list of keys to delete.
@@ -4898,7 +4935,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/Grok AWS API Documentation
@@ -4929,6 +4966,79 @@ module Aws::CloudWatchLogs
     class GroupingIdentifier < Struct.new(
       :key,
       :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The credential that CloudWatch Logs sends to an OTLP endpoint. Specify
+    # exactly one of `apiKey`, `bearerToken`, and `httpBasic`.
+    #
+    # Each method references a secret in Secrets Manager in the same account
+    # and Region as the subscription filter. The entire secret string is
+    # sent as the credential, so store it as plain text, not as a JSON
+    # key-value pair.
+    #
+    # You must have `secretsmanager:GetSecretValue` permission on the secret
+    # and `kms:Decrypt` permission on its key. The secret's resource policy
+    # must allow the `logs.amazonaws.com` service principal to call
+    # `secretsmanager:GetSecretValue`. The key policy of the customer
+    # managed KMS key that encrypts the secret must allow the same principal
+    # to call `kms:Decrypt`. You can't use the Amazon Web Services managed
+    # key `aws/secretsmanager`. When you update the secret value, CloudWatch
+    # Logs uses the new value without any change to the subscription filter.
+    #
+    # @note HttpAuthentication is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note HttpAuthentication is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of HttpAuthentication corresponding to the set member.
+    #
+    # @!attribute [rw] api_key
+    #   Sends the secret value in a header that you name.
+    #   @return [Types::ApiKeyAuthentication]
+    #
+    # @!attribute [rw] bearer_token
+    #   Sends the secret value as a bearer token in the `Authorization`
+    #   header.
+    #   @return [Types::BearerTokenAuthentication]
+    #
+    # @!attribute [rw] http_basic
+    #   Sends HTTP Basic authentication, with a user name that you specify
+    #   and the secret value as the password.
+    #   @return [Types::HttpBasicAuthentication]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/HttpAuthentication AWS API Documentation
+    #
+    class HttpAuthentication < Struct.new(
+      :api_key,
+      :bearer_token,
+      :http_basic,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class ApiKey < HttpAuthentication; end
+      class BearerToken < HttpAuthentication; end
+      class HttpBasic < HttpAuthentication; end
+      class Unknown < HttpAuthentication; end
+    end
+
+    # Sends `Authorization: Basic` followed by the Base64 encoding of
+    # `username:secret-value`.
+    #
+    # @!attribute [rw] username
+    #   The user name for HTTP basic authentication. The user name can't
+    #   contain a colon (`:`).
+    #   @return [String]
+    #
+    # @!attribute [rw] secret_arn
+    #   The ARN of the Secrets Manager secret whose value is the password.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/HttpBasicAuthentication AWS API Documentation
+    #
+    class HttpBasicAuthentication < Struct.new(
+      :username,
+      :secret_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5836,7 +5946,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap
     #
     # @!attribute [rw] source
     #   The key in the log event that has a list of objects that will be
@@ -6512,7 +6622,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString
     #
     # @!attribute [rw] with_keys
     #   The array caontaining the keys of the fields to convert to
@@ -6720,7 +6830,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKey
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
     #
     # @!attribute [rw] source
     #   The key to move.
@@ -6753,7 +6863,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
     #
     # @!attribute [rw] entries
     #   An array of objects, where each object contains the information
@@ -7226,6 +7336,76 @@ module Aws::CloudWatchLogs
     #
     class OperationAbortedException < Aws::EmptyStructure; end
 
+    # The configuration for delivering log events to an HTTPS endpoint that
+    # accepts OpenTelemetry Protocol (OTLP) data over HTTP. CloudWatch Logs
+    # sends gzip-compressed protobuf payloads.
+    #
+    # Each signal that the subscription filter delivers needs a URL. Spans,
+    # which are log events whose `@data_format` is `AWS-OTEL-TRACE-V1`, go
+    # to `tracesEndpoint`, or to `endpoint` with `/v1/traces` appended. All
+    # other log events go to `logsEndpoint`, or to `endpoint` with
+    # `/v1/logs` appended. Unless `fieldSelectionCriteria` limits
+    # `@data_format`, the filter delivers both signals, so specify
+    # `endpoint` or both `logsEndpoint` and `tracesEndpoint`.
+    #
+    # Each URL must use HTTPS on port 443 or 4318, and must name a DNS host
+    # that resolves only to public IP addresses. A URL can't be an IP
+    # address, and can't contain user information, a query string, or a
+    # fragment. URLs can't point to CloudWatch Logs or X-Ray endpoints.
+    # CloudWatch Logs doesn't follow HTTP redirects.
+    #
+    # @!attribute [rw] endpoint
+    #   The base HTTPS URL of the OTLP endpoint. CloudWatch Logs appends
+    #   `/v1/logs` for logs and `/v1/traces` for traces. If you also specify
+    #   `logsEndpoint` or `tracesEndpoint`, that URL is used for its signal
+    #   instead.
+    #   @return [String]
+    #
+    # @!attribute [rw] logs_endpoint
+    #   The full HTTPS URL to send logs to. CloudWatch Logs uses this URL
+    #   exactly as given. If you specify both `endpoint` and `logsEndpoint`,
+    #   logs are sent to `logsEndpoint`.
+    #   @return [String]
+    #
+    # @!attribute [rw] traces_endpoint
+    #   The full HTTPS URL to send traces to. CloudWatch Logs uses this URL
+    #   exactly as given. If you specify both `endpoint` and
+    #   `tracesEndpoint`, traces are sent to `tracesEndpoint`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_payload_size_in_bytes
+    #   The maximum uncompressed size, in bytes, of the body of one request
+    #   to the endpoint. Valid values are from 65,536 to 4,194,304. The
+    #   default is 1,048,576.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] headers
+    #   Up to 20 additional HTTP headers to send with every request, for
+    #   example vendor-specific settings. Header names can't be standard
+    #   HTTP header names, can't start with `x-amz-` or `proxy-`, and
+    #   can't be the header that `authentication` sets. Don't use headers
+    #   for credentials. Use `authentication` instead.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] authentication
+    #   How CloudWatch Logs authenticates to the endpoint. The credential is
+    #   stored in Secrets Manager, and the subscription filter stores only
+    #   the ARN of the secret.
+    #   @return [Types::HttpAuthentication]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/OtlpDestinationConfiguration AWS API Documentation
+    #
+    class OtlpDestinationConfiguration < Struct.new(
+      :endpoint,
+      :logs_endpoint,
+      :traces_endpoint,
+      :max_payload_size_in_bytes,
+      :headers,
+      :authentication)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a log event.
     #
     # @!attribute [rw] timestamp
@@ -7266,7 +7446,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront
     # [2]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html
     #
     # @!attribute [rw] source
@@ -7297,7 +7477,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON
     #
     # @!attribute [rw] source
     #   Path to the field in the log event that will be parsed. Use dot
@@ -7326,7 +7506,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue
     #
     # @!attribute [rw] source
     #   Path to the field in the log event that will be parsed. Use dot
@@ -7392,7 +7572,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres
     # [2]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.html#USER_LogAccess.Concepts.PostgreSQL.Log_Format.log-line-prefix
     #
     # @!attribute [rw] source
@@ -7419,7 +7599,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53
     #
     # @!attribute [rw] source
     #   Omit this parameter and the whole log message will be processed by
@@ -7444,7 +7624,7 @@ module Aws::CloudWatchLogs
     #
     #
     # [1]: https://ocsf.io
-    # [2]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseToOCSF
+    # [2]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-parseToOCSF.html
     #
     # @!attribute [rw] source
     #   The path to the field in the log event that you want to parse. If
@@ -7491,7 +7671,7 @@ module Aws::CloudWatchLogs
     #
     #
     # [1]: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag
-    # [2]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC
+    # [2]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC
     #
     # @!attribute [rw] source
     #   Omit this parameter and the whole log message will be processed by
@@ -7520,7 +7700,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF
     # [2]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html
     #
     # @!attribute [rw] source
@@ -7618,7 +7798,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
     #   @return [Types::AddKeys]
     #
     # @!attribute [rw] copy_value
@@ -7627,7 +7807,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
     #   @return [Types::CopyValue]
     #
     # @!attribute [rw] csv
@@ -7636,7 +7816,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv
     #   @return [Types::CSV]
     #
     # @!attribute [rw] date_time_converter
@@ -7645,7 +7825,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter
     #   @return [Types::DateTimeConverter]
     #
     # @!attribute [rw] delete_keys
@@ -7654,7 +7834,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys
     #   @return [Types::DeleteKeys]
     #
     # @!attribute [rw] grok
@@ -7663,7 +7843,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok
     #   @return [Types::Grok]
     #
     # @!attribute [rw] list_to_map
@@ -7672,7 +7852,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap
     #   @return [Types::ListToMap]
     #
     # @!attribute [rw] lower_case_string
@@ -7681,7 +7861,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString
     #   @return [Types::LowerCaseString]
     #
     # @!attribute [rw] move_keys
@@ -7690,7 +7870,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
     #   @return [Types::MoveKeys]
     #
     # @!attribute [rw] parse_cloudfront
@@ -7702,7 +7882,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront
     #   @return [Types::ParseCloudfront]
     #
     # @!attribute [rw] parse_json
@@ -7711,7 +7891,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON
     #   @return [Types::ParseJSON]
     #
     # @!attribute [rw] parse_key_value
@@ -7720,7 +7900,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue
     #   @return [Types::ParseKeyValue]
     #
     # @!attribute [rw] parse_route_53
@@ -7732,7 +7912,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53
     #   @return [Types::ParseRoute53]
     #
     # @!attribute [rw] parse_to_ocsf
@@ -7749,7 +7929,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres
     #   @return [Types::ParsePostgres]
     #
     # @!attribute [rw] parse_vpc
@@ -7761,7 +7941,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC
     #   @return [Types::ParseVPC]
     #
     # @!attribute [rw] parse_waf
@@ -7773,7 +7953,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF
     #   @return [Types::ParseWAF]
     #
     # @!attribute [rw] rename_keys
@@ -7782,7 +7962,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
     #   @return [Types::RenameKeys]
     #
     # @!attribute [rw] split_string
@@ -7791,7 +7971,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
     #   @return [Types::SplitString]
     #
     # @!attribute [rw] substitute_string
@@ -7800,7 +7980,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
     #   @return [Types::SubstituteString]
     #
     # @!attribute [rw] trim_string
@@ -7809,7 +7989,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString
     #   @return [Types::TrimString]
     #
     # @!attribute [rw] type_converter
@@ -7818,7 +7998,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
     #   @return [Types::TypeConverter]
     #
     # @!attribute [rw] upper_case_string
@@ -7827,7 +8007,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString
+    #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString
     #   @return [Types::UpperCaseString]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/Processor AWS API Documentation
@@ -8006,7 +8186,7 @@ module Aws::CloudWatchLogs
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html
     #   [2]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     #   @return [String]
     #
     # @!attribute [rw] policy_type
@@ -8383,12 +8563,18 @@ module Aws::CloudWatchLogs
     #   * For Amazon Bedrock Knowledge Bases, the valid values are
     #     `APPLICATION_LOGS` and `TRACES`.
     #
+    #   * For Claude Managed Agents for Amazon Bedrock, the valid value is
+    #     `TRACES`.
+    #
     #   * For CloudFront, the valid value is `ACCESS_LOGS`.
     #
     #   * For query execution logs from CloudWatch Logs Insights, the valid
     #     value is `INSIGHTS_QUERY_LOGS`.
     #
     #   * For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
+    #
+    #   * For Config, the valid value is
+    #     `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
     #
     #   * For DevOps Agent, the valid value is `APPLICATION_LOGS`.
     #
@@ -8422,6 +8608,9 @@ module Aws::CloudWatchLogs
     #   * For Amazon EventBridge Event Bus (Custom), the valid values are
     #     `INFO_LOGS` and `ERROR_LOGS`.
     #
+    #   * For Amazon GameLift Servers, the valid value is
+    #     `QUEUE_PLACEMENT_LOGS`.
+    #
     #   * For IAM Identity Center, the valid value is `ERROR_LOGS`.
     #
     #   * For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
@@ -8440,8 +8629,8 @@ module Aws::CloudWatchLogs
     #     `EVENT_LOGS`.
     #
     #   * For Quick, the valid values are `AGENT_HOURS_LOGS`,
-    #     `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
-    #     `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
+    #     `AGENT_METADATA_LOGS`, `APPS_LOGS`, `CHAT_LOGS`, `DLP_LOGS`,
+    #     `FEEDBACK_LOGS`, `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
     #
     #   * For Route 53 Global Resolver, the valid value is
     #     `GLOBAL_RESOLVER_LOGS`.
@@ -8469,6 +8658,8 @@ module Aws::CloudWatchLogs
     #     `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
     #     `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
     #     `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
+    #
+    #   * For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -9119,8 +9310,9 @@ module Aws::CloudWatchLogs
     #   @return [String]
     #
     # @!attribute [rw] destination_arn
-    #   The ARN of the destination to deliver matching log events to.
-    #   Currently, the supported destinations are:
+    #   The ARN of the destination to deliver matching log events to. You
+    #   must specify exactly one of `destinationArn` and `otlpDestination`.
+    #   The supported destinations for `destinationArn` are:
     #
     #   * An Amazon Kinesis stream belonging to the same account as the
     #     subscription filter, for same-account delivery.
@@ -9148,14 +9340,16 @@ module Aws::CloudWatchLogs
     #   The ARN of an IAM role that grants CloudWatch Logs permissions to
     #   deliver ingested log events to the destination stream. You don't
     #   need to provide the ARN when you are working with a logical
-    #   destination for cross-account delivery.
+    #   destination for cross-account delivery. Don't specify `roleArn`
+    #   with `otlpDestination`.
     #   @return [String]
     #
     # @!attribute [rw] distribution
     #   The method used to distribute log data to the destination. By
     #   default, log data is grouped by log stream, but the grouping can be
     #   set to random for a more even distribution. This property is only
-    #   applicable when the destination is an Amazon Kinesis data stream.
+    #   applicable when the destination is an Amazon Kinesis data stream. It
+    #   is ignored with `otlpDestination`.
     #   @return [String]
     #
     # @!attribute [rw] apply_on_transformed_logs
@@ -9181,6 +9375,11 @@ module Aws::CloudWatchLogs
     #   `@aws.region NOT IN ["cn-north-1"]` or `@aws.account =
     #   "123456789012" AND @aws.region = "us-east-1"`. Maximum length: 2000
     #   characters.
+    #
+    #   With `otlpDestination`, you can also select on `@data_format`. For
+    #   example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans,
+    #   and `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events.
+    #   You can't use `@data_format` with `destinationArn`.
     #   @return [String]
     #
     # @!attribute [rw] emit_system_fields
@@ -9188,7 +9387,27 @@ module Aws::CloudWatchLogs
     #   subscription destination. Valid values are `@aws.account`,
     #   `@aws.region`, and `@source.log`. These fields provide source
     #   information for centralized log data in the forwarded payload.
+    #   Don't specify `emitSystemFields` with `otlpDestination`.
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] otlp_destination
+    #   The configuration for delivering matching log events to an HTTPS
+    #   endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+    #   third-party observability platform. You must specify exactly one of
+    #   `destinationArn` and `otlpDestination`.
+    #
+    #   When you specify `otlpDestination`, don't specify `roleArn` or
+    #   `emitSystemFields`. The request fails if you do. `distribution`
+    #   doesn't apply.
+    #
+    #   Each time you create or update the subscription filter, CloudWatch
+    #   Logs validates the configuration. It checks that both you and
+    #   CloudWatch Logs can read the secret referenced in `authentication`.
+    #   It then sends a small test record to the URL of each signal that the
+    #   filter delivers. Each URL must respond with a 2xx status. The
+    #   request succeeds only if all of these checks succeed. The test
+    #   record might appear in your observability platform.
+    #   @return [Types::OtlpDestinationConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilterRequest AWS API Documentation
     #
@@ -9201,7 +9420,8 @@ module Aws::CloudWatchLogs
       :distribution,
       :apply_on_transformed_logs,
       :field_selection_criteria,
-      :emit_system_fields)
+      :emit_system_fields,
+      :otlp_destination)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9596,7 +9816,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKey
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
     #
     # @!attribute [rw] key
     #   The key to rename
@@ -9628,7 +9848,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
     #
     # @!attribute [rw] entries
     #   An array of `RenameKeyEntry` objects, where each object contains the
@@ -10048,7 +10268,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
     #
     # @!attribute [rw] entries
     #   An array of `SplitStringEntry` objects, where each object contains
@@ -10068,7 +10288,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
     #
     # @!attribute [rw] source
     #   The key of the field to split.
@@ -10325,7 +10545,9 @@ module Aws::CloudWatchLogs
     #   @return [String]
     #
     # @!attribute [rw] destination_arn
-    #   The Amazon Resource Name (ARN) of the destination.
+    #   The Amazon Resource Name (ARN) of the destination. This is absent
+    #   for subscription filters that deliver to an OTLP endpoint. For
+    #   those, see `otlpDestination`.
     #   @return [String]
     #
     # @!attribute [rw] role_arn
@@ -10368,6 +10590,14 @@ module Aws::CloudWatchLogs
     #   value if it was specified when the subscription filter was created.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] otlp_destination
+    #   The configuration of the OTLP endpoint that this subscription filter
+    #   delivers log events to. This is present only for subscription
+    #   filters created with `otlpDestination`. For these filters,
+    #   `destinationArn`, `roleArn`, and `distribution` are absent. Secret
+    #   values are never returned, only the ARNs of the secrets.
+    #   @return [Types::OtlpDestinationConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/SubscriptionFilter AWS API Documentation
     #
     class SubscriptionFilter < Struct.new(
@@ -10380,7 +10610,8 @@ module Aws::CloudWatchLogs
       :apply_on_transformed_logs,
       :creation_time,
       :field_selection_criteria,
-      :emit_system_fields)
+      :emit_system_fields,
+      :otlp_destination)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10393,7 +10624,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
     #
     # @!attribute [rw] entries
     #   An array of objects, where each object contains the information
@@ -10413,7 +10644,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
     #
     # @!attribute [rw] source
     #   The key to modify
@@ -10738,7 +10969,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString
     #
     # @!attribute [rw] with_keys
     #   The array containing the keys of the fields to trim.
@@ -10759,11 +10990,11 @@ module Aws::CloudWatchLogs
     # `boolean`.
     #
     # For more information about this processor including examples, see [
-    # trimString][1] in the *CloudWatch Logs User Guide*.
+    # typeConverter][1] in the *CloudWatch Logs User Guide*.
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
     #
     # @!attribute [rw] entries
     #   An array of `TypeConverterEntry` objects, where each object contains
@@ -10783,7 +11014,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
     #
     # @!attribute [rw] key
     #   The key with the value that is to be converted to a different type.
@@ -11254,7 +11485,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString
     #
     # @!attribute [rw] with_keys
     #   The array of containing the keys of the field to convert to

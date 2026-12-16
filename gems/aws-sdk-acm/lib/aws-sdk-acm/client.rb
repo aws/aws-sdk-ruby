@@ -1074,7 +1074,7 @@ module Aws::ACM
     #   resp.acme_domain_validation.acme_domain_validation_arn #=> String
     #   resp.acme_domain_validation.acme_endpoint_arn #=> String
     #   resp.acme_domain_validation.domain_name #=> String
-    #   resp.acme_domain_validation.prevalidation_type #=> String, one of "DNS_PREVALIDATION"
+    #   resp.acme_domain_validation.prevalidation_type #=> String, one of "DNS_PREVALIDATION", "DNS"
     #   resp.acme_domain_validation.prevalidation_details.dns_prevalidation.domain_scope.exact_domain #=> String, one of "ENABLED", "DISABLED"
     #   resp.acme_domain_validation.prevalidation_details.dns_prevalidation.domain_scope.subdomains #=> String, one of "ENABLED", "DISABLED"
     #   resp.acme_domain_validation.prevalidation_details.dns_prevalidation.domain_scope.wildcards #=> String, one of "ENABLED", "DISABLED"
@@ -2315,7 +2315,7 @@ module Aws::ACM
     #   resp.acme_domain_validations[0].acme_domain_validation_arn #=> String
     #   resp.acme_domain_validations[0].acme_endpoint_arn #=> String
     #   resp.acme_domain_validations[0].domain_name #=> String
-    #   resp.acme_domain_validations[0].prevalidation_type #=> String, one of "DNS_PREVALIDATION"
+    #   resp.acme_domain_validations[0].prevalidation_type #=> String, one of "DNS_PREVALIDATION", "DNS"
     #   resp.acme_domain_validations[0].prevalidation_details.dns_prevalidation.domain_scope.exact_domain #=> String, one of "ENABLED", "DISABLED"
     #   resp.acme_domain_validations[0].prevalidation_details.dns_prevalidation.domain_scope.subdomains #=> String, one of "ENABLED", "DISABLED"
     #   resp.acme_domain_validations[0].prevalidation_details.dns_prevalidation.domain_scope.wildcards #=> String, one of "ENABLED", "DISABLED"
@@ -5441,7 +5441,7 @@ module Aws::ACM
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-acm'
-      context[:gem_version] = '1.127.0'
+      context[:gem_version] = '1.128.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -2982,7 +2982,7 @@ module Aws::Deadline
       attr_accessor job_id: ::String
       attr_accessor job_name: ::String
       attr_accessor user_id: ::String
-      attr_accessor usage_type: ("COMPUTE" | "LICENSE" | "PERSISTENT_VOLUME")
+      attr_accessor usage_type: ("COMPUTE" | "LICENSE" | "PERSISTENT_VOLUME" | "COMPUTE_IDLE")
       attr_accessor license_product: ::String
       attr_accessor instance_type: ::String
       attr_accessor count: ::Integer

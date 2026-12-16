@@ -761,6 +761,77 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Cancels a job. The job status changes to `CANCELLING`, and then to
+    # `CANCELLED`. If the job finishes before Lambda processes the
+    # cancellation, its status changes to `COMPLETED`, `FAILED`, or
+    # `TIMED_OUT` instead. Executions that the job already stopped stay
+    # stopped.
+    #
+    # If the job status is already `CANCELLING` or `CANCELLED`, this
+    # operation returns a successful response with the current status. If
+    # the job already finished with the status `COMPLETED`, `FAILED`, or
+    # `TIMED_OUT`, this operation returns a `ResourceConflictException`.
+    #
+    # For more information, see [Cancelling a job][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel
+    #
+    # @option params [required, String] :function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also append
+    #   `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    #   You don't need to specify a version. If you do, and the job wasn't
+    #   started for that version or covers all versions, this operation
+    #   returns a `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :job_id
+    #   The ID of the job. `StopDurableExecutionsByFunction` returns this ID
+    #   when it starts the job.
+    #
+    # @return [Types::CancelDurableExecutionJobResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CancelDurableExecutionJobResponse#job_id #job_id} => String
+    #   * {Types::CancelDurableExecutionJobResponse#job_status #job_status} => String
+    #   * {Types::CancelDurableExecutionJobResponse#job_type #job_type} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.cancel_durable_execution_job({
+    #     function_name: "NamespacedFunctionName", # required
+    #     job_id: "DurableExecutionJobId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.job_id #=> String
+    #   resp.job_status #=> String, one of "IN_PROGRESS", "CANCELLING", "CANCELLED", "COMPLETED", "FAILED", "TIMED_OUT"
+    #   resp.job_type #=> String, one of "StopDurableExecutionsByFunction"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob AWS API Documentation
+    #
+    # @overload cancel_durable_execution_job(params = {})
+    # @param [Hash] params ({})
+    def cancel_durable_execution_job(params = {}, options = {})
+      req = build_request(:cancel_durable_execution_job, params)
+      req.send_request(options)
+    end
+
     # Saves the progress of a [durable function][1] execution during
     # runtime. This API is used by the Lambda durable functions SDK to
     # checkpoint completed steps and schedule asynchronous operations. You
@@ -840,6 +911,7 @@ module Aws::Lambda
     #         chained_invoke_options: {
     #           function_name: "NamespacedFunctionName", # required
     #           tenant_id: "TenantId",
+    #           client_context: "ClientContext",
     #           x_amzn_trace_id: "XAmznTraceId",
     #         },
     #       },
@@ -1329,7 +1401,8 @@ module Aws::Lambda
     #   * **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     #
     #   * **Amazon Simple Queue Service** – Default 10. For standard queues
-    #     the max is 10,000. For FIFO queues the max is 10.
+    #     the max is 10,000. For FIFO queues, the max is 10,000 if the event
+    #     source mapping uses provisioned mode. Otherwise, the max is 10.
     #
     #   * **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
     #     10,000.
@@ -1403,6 +1476,9 @@ module Aws::Lambda
     #   Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     #   when you set `BatchSize` to a value greater than 10, you must set
     #   `MaximumBatchingWindowInSeconds` to at least 1.
+    #
+    #   For Amazon SQS FIFO queues, you can set a batching window greater than
+    #   0 seconds only if the event source mapping uses provisioned mode.
     #
     #   Not supported for Kafka event source mappings when `ConsumptionMode`
     #   is `Queue`.
@@ -2038,7 +2114,10 @@ module Aws::Lambda
     #   function uses.
     #
     # @option params [Types::AcceleratorConfig] :accelerator_config
-    #   The accelerator resource settings for a Lambda execution environment.
+    #   The accelerator resource settings for a Lambda execution environment,
+    #   including the amount of accelerator memory to allocate. To use an
+    #   accelerator, the function must also have a capacity provider
+    #   configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
     #
     # @return [Types::FunctionConfiguration] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2451,6 +2530,12 @@ module Aws::Lambda
     # more information, see [Define permissions based on attributes with
     # ABAC authorization][2]. To add a version to the layer, use
     # PublishLayerVersion.
+    #
+    # If the layer name has versions but no layer resource, those versions
+    # become versions of the new layer. Lambda uses the layer's tags for
+    # ABAC on requests for those versions. The versions and their
+    # permissions don't change. If a layer with this name already exists,
+    # `CreateLayer` returns `ResourceConflictException`.
     #
     # The layer's `State` is `Pending` until the layer is ready. Use
     # GetLayer to check when the `State` is `Active`.
@@ -3079,9 +3164,10 @@ module Aws::Lambda
     # layer.
     #
     # The layer enters the `Deleting` state and might not be deleted
-    # immediately. You can't recover a deleted layer. If the layer name has
-    # versions but no layer resource, `DeleteLayer` returns
-    # `ResourceNotFoundException`.
+    # immediately. You can't recover a deleted layer. After you delete a
+    # layer, it can take several minutes before you can create a layer with
+    # the same name. If the layer name has versions but no layer resource,
+    # `DeleteLayer` returns `ResourceNotFoundException`.
     #
     #
     #
@@ -3731,6 +3817,86 @@ module Aws::Lambda
     # @param [Hash] params ({})
     def get_durable_execution_history(params = {}, options = {})
       req = build_request(:get_durable_execution_history, params)
+      req.send_request(options)
+    end
+
+    # Returns details about a job, including its status. For a
+    # `StopDurableExecutionsByFunction` job, the response also includes the
+    # filters that you specified and how many executions the job has
+    # stopped. Lambda keeps a job for at least 90 days after it finishes.
+    #
+    # For more information, see [Tracking jobs][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track
+    #
+    # @option params [required, String] :function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also append
+    #   `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    #   You don't need to specify a version. If you do, and the job wasn't
+    #   started for that version or covers all versions, this operation
+    #   returns a `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :job_id
+    #   The ID of the job. `StopDurableExecutionsByFunction` returns this ID
+    #   when it starts the job.
+    #
+    # @return [Types::GetDurableExecutionJobResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetDurableExecutionJobResponse#job_id #job_id} => String
+    #   * {Types::GetDurableExecutionJobResponse#job_status #job_status} => String
+    #   * {Types::GetDurableExecutionJobResponse#job_type #job_type} => String
+    #   * {Types::GetDurableExecutionJobResponse#start_timestamp #start_timestamp} => Time
+    #   * {Types::GetDurableExecutionJobResponse#end_timestamp #end_timestamp} => Time
+    #   * {Types::GetDurableExecutionJobResponse#failure_reason #failure_reason} => String
+    #   * {Types::GetDurableExecutionJobResponse#stop_durable_executions_by_function_details #stop_durable_executions_by_function_details} => Types::StopDurableExecutionsByFunctionDetails
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_durable_execution_job({
+    #     function_name: "NamespacedFunctionName", # required
+    #     job_id: "DurableExecutionJobId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.job_id #=> String
+    #   resp.job_status #=> String, one of "IN_PROGRESS", "CANCELLING", "CANCELLED", "COMPLETED", "FAILED", "TIMED_OUT"
+    #   resp.job_type #=> String, one of "StopDurableExecutionsByFunction"
+    #   resp.start_timestamp #=> Time
+    #   resp.end_timestamp #=> Time
+    #   resp.failure_reason #=> String
+    #   resp.stop_durable_executions_by_function_details.qualifier #=> String
+    #   resp.stop_durable_executions_by_function_details.execution_statuses #=> Array
+    #   resp.stop_durable_executions_by_function_details.execution_statuses[0] #=> String, one of "RUNNING", "PAUSED"
+    #   resp.stop_durable_executions_by_function_details.started_before #=> Time
+    #   resp.stop_durable_executions_by_function_details.dry_run #=> Boolean
+    #   resp.stop_durable_executions_by_function_details.approximate_executions_to_stop_count #=> Integer
+    #   resp.stop_durable_executions_by_function_details.stopped_execution_count #=> Integer
+    #   resp.stop_durable_executions_by_function_details.stop_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob AWS API Documentation
+    #
+    # @overload get_durable_execution_job(params = {})
+    # @param [Hash] params ({})
+    def get_durable_execution_job(params = {}, options = {})
+      req = build_request(:get_durable_execution_job, params)
       req.send_request(options)
     end
 
@@ -5103,9 +5269,9 @@ module Aws::Lambda
     #   * {Types::GetProvisionedConcurrencyConfigResponse#last_modified #last_modified} => Time
     #
     #
-    # @example Example: To get a provisioned concurrency configuration
+    # @example Example: To view a provisioned concurrency configuration
     #
-    #   # The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified
+    #   # The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified
     #   # function.
     #
     #   resp = client.get_provisioned_concurrency_config({
@@ -5122,9 +5288,9 @@ module Aws::Lambda
     #     status: "READY", 
     #   }
     #
-    # @example Example: To view a provisioned concurrency configuration
+    # @example Example: To get a provisioned concurrency configuration
     #
-    #   # The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified
+    #   # The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified
     #   # function.
     #
     #   resp = client.get_provisioned_concurrency_config({
@@ -5992,6 +6158,128 @@ module Aws::Lambda
     # @param [Hash] params ({})
     def list_code_signing_configs(params = {}, options = {})
       req = build_request(:list_code_signing_configs, params)
+      req.send_request(options)
+    end
+
+    # Returns the jobs for a Lambda durable function, newest first. You can
+    # filter the results by job status, job type, and whether the job is a
+    # dry run.
+    #
+    # If you specify a version in `FunctionName` or `Qualifier`, this
+    # operation returns only the jobs that you started for that version, not
+    # jobs that cover all versions. If you don't specify a version, this
+    # operation returns every job for the function. A job that you just
+    # started might not appear right away. To get a job by ID, call
+    # `GetDurableExecutionJob`.
+    #
+    # For more information, see [Tracking jobs][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track
+    #
+    # @option params [required, String] :function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also append
+    #   `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    # @option params [String] :qualifier
+    #   Return only the jobs that you started for this function version.
+    #   Specify a version number or `$LATEST`. For a function that uses Lambda
+    #   Managed Instances, you can also specify `$LATEST.PUBLISHED`. You
+    #   can't specify an alias. If you also specify a version in
+    #   `FunctionName`, the two values must match.
+    #
+    # @option params [Array<String>] :job_statuses
+    #   Return only the jobs that have one of these statuses. Each status can
+    #   appear only once. Specify any of the following values:
+    #
+    #   * `IN_PROGRESS` – The job is running. A job is active while its status
+    #     is `IN_PROGRESS` or `CANCELLING`.
+    #
+    #   * `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling
+    #     the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+    #     `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the
+    #     cancellation.
+    #
+    #   * `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the
+    #     job.
+    #
+    #   * `COMPLETED` – The job processed every matching execution that it
+    #     found.
+    #
+    #   * `FAILED` – The job failed. For details, see `FailureReason` in the
+    #     `GetDurableExecutionJob` response.
+    #
+    #   * `TIMED_OUT` – The job didn't finish within 12 hours.
+    #
+    # @option params [String] :job_type
+    #   Return only the jobs of this type.
+    #
+    # @option params [Boolean] :dry_run
+    #   Specifies whether to return only dry-run jobs (`true`) or only jobs
+    #   that stop executions (`false`). If you don't specify this parameter,
+    #   the response includes both.
+    #
+    # @option params [String] :marker
+    #   Specify the pagination token that's returned by a previous request to
+    #   retrieve the next page of results. Use the same `FunctionName`,
+    #   `Qualifier`, and filters as the previous request. A pagination token
+    #   expires after 24 hours.
+    #
+    # @option params [Integer] :max_items
+    #   The maximum number of jobs to return (1-1000). The default is 100.
+    #
+    # @return [Types::ListDurableExecutionJobsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListDurableExecutionJobsResponse#jobs #jobs} => Array&lt;Types::DurableExecutionJob&gt;
+    #   * {Types::ListDurableExecutionJobsResponse#next_marker #next_marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_durable_execution_jobs({
+    #     function_name: "NamespacedFunctionName", # required
+    #     qualifier: "NumericLatestPublishedOrAliasQualifier",
+    #     job_statuses: ["IN_PROGRESS"], # accepts IN_PROGRESS, CANCELLING, CANCELLED, COMPLETED, FAILED, TIMED_OUT
+    #     job_type: "StopDurableExecutionsByFunction", # accepts StopDurableExecutionsByFunction
+    #     dry_run: false,
+    #     marker: "String",
+    #     max_items: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.jobs #=> Array
+    #   resp.jobs[0].job_id #=> String
+    #   resp.jobs[0].job_status #=> String, one of "IN_PROGRESS", "CANCELLING", "CANCELLED", "COMPLETED", "FAILED", "TIMED_OUT"
+    #   resp.jobs[0].job_type #=> String, one of "StopDurableExecutionsByFunction"
+    #   resp.jobs[0].start_timestamp #=> Time
+    #   resp.jobs[0].end_timestamp #=> Time
+    #   resp.jobs[0].qualifier #=> String
+    #   resp.jobs[0].dry_run #=> Boolean
+    #   resp.next_marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs AWS API Documentation
+    #
+    # @overload list_durable_execution_jobs(params = {})
+    # @param [Hash] params ({})
+    def list_durable_execution_jobs(params = {}, options = {})
+      req = build_request(:list_durable_execution_jobs, params)
       req.send_request(options)
     end
 
@@ -8696,6 +8984,132 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Starts a [durable execution job][1] that stops the durable executions
+    # of a Lambda durable function that match the filters. Stopped
+    # executions change to `STOPPED` and can't be resumed. You get a job ID
+    # back right away. To track the job, call `GetDurableExecutionJob`, and
+    # to stop it, call `CancelDurableExecutionJob`.
+    #
+    # To use this operation, you must also have permission for
+    # `lambda:StopDurableExecution` on the function's durable executions,
+    # because the job stops each execution by calling `StopDurableExecution`
+    # as you. If a stop request is denied or fails with an error that can't
+    # be retried, the job fails, and `FailureReason` says why. Executions
+    # that the job already stopped stay stopped. For more information, see
+    # [Permissions for durable execution jobs][2].
+    #
+    # The job can miss an execution that changes status while the job runs,
+    # or one that started shortly before the job and isn't listed yet. If
+    # matching executions remain after the job finishes, start another job.
+    #
+    # A function version can have one active job (status `IN_PROGRESS` or
+    # `CANCELLING`), and a job that covers all versions blocks every other
+    # job for the function. A conflicting request returns a
+    # `ResourceConflictException`. An account can have up to 5 active jobs
+    # in each Amazon Web Services Region. Beyond that, this operation
+    # returns a `TooManyRequestsException` with the reason
+    # `ConcurrentJobLimitExceeded`. Wait for a job to finish, or cancel one,
+    # before you start another. For more information, see [Stop job
+    # limits][3].
+    #
+    # For more information, see [Stopping executions in bulk][4].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html
+    # [2]: https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions
+    # [3]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits
+    # [4]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html
+    #
+    # @option params [required, String] :function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also append
+    #   `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    # @option params [required, Array<String>] :execution_statuses
+    #   The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`,
+    #   or both. Each status can appear only once. The job doesn't stop
+    #   executions in other statuses, including `PAUSING`.
+    #
+    # @option params [String] :qualifier
+    #   The function version whose executions to stop. Specify a version
+    #   number or `$LATEST`. For a function that uses Lambda Managed
+    #   Instances, you can also specify `$LATEST.PUBLISHED`. You can't
+    #   specify an alias. If you also specify a version in `FunctionName`, the
+    #   two values must match. If you don't specify a version, the job stops
+    #   the executions of all versions.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :started_before
+    #   Stop only executions that started before this time. The default is the
+    #   time when Lambda receives the request, so the job doesn't stop
+    #   executions that start after you call this operation. Specify the time
+    #   in Unix timestamp format. To allow for clock differences, the value
+    #   can be up to 15 minutes later than the current time.
+    #
+    # @option params [String] :stop_reason
+    #   A description of why you're stopping the executions.
+    #   `GetDurableExecutionJob` returns this value. Lambda doesn't add it to
+    #   the stopped executions. Don't include sensitive information.
+    #
+    # @option params [Boolean] :dry_run
+    #   Specifies whether to count the executions that match the filters
+    #   without stopping them. `GetDurableExecutionJob` returns the count in
+    #   `ApproximateExecutionsToStopCount`. A dry-run job counts toward the
+    #   same job limits as a job that stops executions. The default value is
+    #   `false`. For more information, see [Preview a stop job with a dry
+    #   run][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run
+    #
+    # @return [Types::StopDurableExecutionsByFunctionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StopDurableExecutionsByFunctionResponse#job_id #job_id} => String
+    #   * {Types::StopDurableExecutionsByFunctionResponse#job_status #job_status} => String
+    #   * {Types::StopDurableExecutionsByFunctionResponse#job_type #job_type} => String
+    #   * {Types::StopDurableExecutionsByFunctionResponse#start_timestamp #start_timestamp} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.stop_durable_executions_by_function({
+    #     function_name: "NamespacedFunctionName", # required
+    #     execution_statuses: ["RUNNING"], # required, accepts RUNNING, PAUSED
+    #     qualifier: "NumericLatestPublishedOrAliasQualifier",
+    #     started_before: Time.now,
+    #     stop_reason: "StopReason",
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.job_id #=> String
+    #   resp.job_status #=> String, one of "IN_PROGRESS", "CANCELLING", "CANCELLED", "COMPLETED", "FAILED", "TIMED_OUT"
+    #   resp.job_type #=> String, one of "StopDurableExecutionsByFunction"
+    #   resp.start_timestamp #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction AWS API Documentation
+    #
+    # @overload stop_durable_executions_by_function(params = {})
+    # @param [Hash] params ({})
+    def stop_durable_executions_by_function(params = {}, options = {})
+      req = build_request(:stop_durable_executions_by_function, params)
+      req.send_request(options)
+    end
+
     # Adds [tags][1] to a function, event source mapping, code signing
     # configuration, capacity provider, network connector, customer-managed
     # runtime, or layer.
@@ -9162,7 +9576,8 @@ module Aws::Lambda
     #   * **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     #
     #   * **Amazon Simple Queue Service** – Default 10. For standard queues
-    #     the max is 10,000. For FIFO queues the max is 10.
+    #     the max is 10,000. For FIFO queues, the max is 10,000 if the event
+    #     source mapping uses provisioned mode. Otherwise, the max is 10.
     #
     #   * **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
     #     10,000.
@@ -9232,6 +9647,9 @@ module Aws::Lambda
     #   Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources,
     #   when you set `BatchSize` to a value greater than 10, you must set
     #   `MaximumBatchingWindowInSeconds` to at least 1.
+    #
+    #   For Amazon SQS FIFO queues, you can set a batching window greater than
+    #   0 seconds only if the event source mapping uses provisioned mode.
     #
     #   Not supported for Kafka event source mappings when `ConsumptionMode`
     #   is `Queue`.
@@ -10044,7 +10462,10 @@ module Aws::Lambda
     #   function uses.
     #
     # @option params [Types::AcceleratorConfig] :accelerator_config
-    #   The accelerator resource settings for a Lambda execution environment.
+    #   The accelerator resource settings for a Lambda execution environment,
+    #   including the amount of accelerator memory to allocate. To use an
+    #   accelerator, the function must also have a capacity provider
+    #   configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
     #
     # @return [Types::FunctionConfiguration] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -10610,7 +11031,7 @@ module Aws::Lambda
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-lambda'
-      context[:gem_version] = '1.220.0'
+      context[:gem_version] = '1.221.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

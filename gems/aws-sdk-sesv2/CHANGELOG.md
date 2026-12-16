@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.129.0 (2026-12-16)
+------------------
+
+* Feature - Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.
+
 1.128.0 (2026-12-14)
 ------------------
 

@@ -59,6 +59,23 @@ module Aws::EC2
       data[:security_group_arn]
     end
 
+    # The maximum number of inbound or outbound rules for the security
+    # group.
+    # @return [Integer]
+    def max_rules
+      data[:max_rules]
+    end
+
+    # The status of the most recent update to `MaxRules` for the security
+    # group. This information is present while an update is in progress and
+    # for a limited time after it completes or fails. Setting `MaxRules`
+    # when you create a security group also counts as an update. To find the
+    # current value, check `maxRules`.
+    # @return [Types::MaxRulesUpdate]
+    def max_rules_update
+      data[:max_rules_update]
+    end
+
     # The Amazon Web Services account ID of the owner of the security group.
     # @return [String]
     def owner_id

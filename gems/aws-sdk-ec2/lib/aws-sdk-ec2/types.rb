@@ -16582,6 +16582,15 @@ module Aws::EC2
     #   The tags to assign to the security group.
     #   @return [Array<Types::TagSpecification>]
     #
+    # @!attribute [rw] max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group. Use this parameter to set a limit that differs from your
+    #   quota for inbound or outbound rules per security group. The value
+    #   applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and
+    #   IPv6 outbound rules. The value must be at least 1 and can't exceed
+    #   your quota for security group rules per network interface.
+    #   @return [Integer]
+    #
     # @!attribute [rw] dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -16596,6 +16605,7 @@ module Aws::EC2
       :group_name,
       :vpc_id,
       :tag_specifications,
+      :max_rules,
       :dry_run)
       SENSITIVE = []
       include Aws::Structure
@@ -16613,12 +16623,18 @@ module Aws::EC2
     #   The security group ARN.
     #   @return [String]
     #
+    # @!attribute [rw] max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecurityGroupResult AWS API Documentation
     #
     class CreateSecurityGroupResult < Struct.new(
       :group_id,
       :tags,
-      :security_group_arn)
+      :security_group_arn,
+      :max_rules)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -69278,6 +69294,40 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # Describes the status and requested value of an update to the maximum
+    # number of inbound or outbound rules (`MaxRules`) for a security group.
+    #
+    # @!attribute [rw] value
+    #   The requested `MaxRules` value. This value isn't present if the
+    #   update removes `MaxRules` from the security group, or if you set
+    #   `MaxRules` when you created the security group.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status
+    #   The status of the update can be one of the following:
+    #
+    #   * `modify-in-progress`: The update is in progress.
+    #
+    #   * `modify-complete`: The update succeeded.
+    #
+    #   * `modify-failed`: The update failed. For the reason, see `message`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   The reason that the update failed. This value is present only if the
+    #   status is `modify-failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/MaxRulesUpdate AWS API Documentation
+    #
+    class MaxRulesUpdate < Struct.new(
+      :value,
+      :status,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the media accelerators for the instance type.
     #
     # @!attribute [rw] accelerators
@@ -73208,6 +73258,51 @@ module Aws::EC2
     #
     class ModifyRouteServerResult < Struct.new(
       :route_server)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] group_id
+    #   The ID of the security group.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group. The value must be at least 1 and can't exceed your quota for
+    #   security group rules per network interface. If the security group
+    #   has a `MaxRules` value, the new value must differ from it.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttributeRequest AWS API Documentation
+    #
+    class ModifySecurityGroupAttributeRequest < Struct.new(
+      :group_id,
+      :max_rules,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] group_id
+    #   The ID of the security group.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_rules_update
+    #   The status and requested value of the update.
+    #   @return [Types::MaxRulesUpdate]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttributeResult AWS API Documentation
+    #
+    class ModifySecurityGroupAttributeResult < Struct.new(
+      :group_id,
+      :max_rules_update)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -84466,6 +84561,48 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # @!attribute [rw] group_id
+    #   The ID of the security group.
+    #   @return [String]
+    #
+    # @!attribute [rw] attribute
+    #   The name of the attribute to reset. Specify `maxRules`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttributeRequest AWS API Documentation
+    #
+    class ResetSecurityGroupAttributeRequest < Struct.new(
+      :group_id,
+      :attribute,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] group_id
+    #   The ID of the security group.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_rules_update
+    #   The status of the update.
+    #   @return [Types::MaxRulesUpdate]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttributeResult AWS API Documentation
+    #
+    class ResetSecurityGroupAttributeResult < Struct.new(
+      :group_id,
+      :max_rules_update)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] attribute
     #   The attribute to reset. Currently, only the attribute for permission
     #   to create volumes can be reset.
@@ -88956,6 +89093,19 @@ module Aws::EC2
     #   The ARN of the security group.
     #   @return [String]
     #
+    # @!attribute [rw] max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max_rules_update
+    #   The status of the most recent update to `MaxRules` for the security
+    #   group. This information is present while an update is in progress
+    #   and for a limited time after it completes or fails. Setting
+    #   `MaxRules` when you create a security group also counts as an
+    #   update. To find the current value, check `maxRules`.
+    #   @return [Types::MaxRulesUpdate]
+    #
     # @!attribute [rw] owner_id
     #   The Amazon Web Services account ID of the owner of the security
     #   group.
@@ -88981,6 +89131,8 @@ module Aws::EC2
       :tags,
       :vpc_id,
       :security_group_arn,
+      :max_rules,
+      :max_rules_update,
       :owner_id,
       :group_name,
       :description,
@@ -89015,6 +89167,11 @@ module Aws::EC2
     #   The VPC ID in which the security group was created.
     #   @return [String]
     #
+    # @!attribute [rw] max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecurityGroupForVpc AWS API Documentation
     #
     class SecurityGroupForVpc < Struct.new(
@@ -89023,7 +89180,8 @@ module Aws::EC2
       :owner_id,
       :group_id,
       :tags,
-      :primary_vpc_id)
+      :primary_vpc_id,
+      :max_rules)
       SENSITIVE = []
       include Aws::Structure
     end

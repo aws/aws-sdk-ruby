@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.97.0 (2026-12-16)
+------------------
+
+* Feature - This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+
 1.96.0 (2026-12-14)
 ------------------
 

@@ -674,6 +674,20 @@ module Aws::SESV2
     #   as the signing scheme used for messages that you send with the
     #   configuration set.
     #
+    # @option params [Types::ContactListOptions] :contact_list_options
+    #   An object that contains the contact list, and optionally the topic,
+    #   that Amazon SES applies to emails that you send using the
+    #   configuration set.
+    #
+    #   If the contact list or the topic that you specify doesn't exist, the
+    #   request fails with a `NotFoundException`.
+    #
+    #   When you specify a contact list, Amazon SES API v2 authorizes the
+    #   request against both the configuration set and the contact list. Your
+    #   IAM policy must allow `ses:CreateConfigurationSet` on the contact
+    #   list's ARN as well as on the configuration set's ARN. Otherwise, the
+    #   request fails with an `AccessDeniedException`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -739,6 +753,14 @@ module Aws::SESV2
     #         smime_scheme: {
     #           signature_format: "DETACHED", # accepts DETACHED
     #         },
+    #       },
+    #     },
+    #     contact_list_options: {
+    #       no_contact_list_options: {
+    #       },
+    #       list_management_options: {
+    #         contact_list_name: "ContactListName", # required
+    #         topic_name: "TopicName",
     #       },
     #     },
     #   })
@@ -833,7 +855,33 @@ module Aws::SESV2
     #   contact list topics.
     #
     # @option params [String] :attributes_data
-    #   The attribute data attached to a contact.
+    #   The attribute data attached to a contact. The value can have a maximum
+    #   of 1,000 characters.
+    #
+    #   If the contact list has a non-empty contact attributes schema, Amazon
+    #   SES API v2 rejects the request with a `BadRequestException` and
+    #   doesn't create the contact in any of the following cases:
+    #
+    #   * The attribute data isn't a single JSON object. Amazon SES API v2
+    #     rejects duplicate keys.
+    #
+    #   * The attribute data has a key, at any nesting level, that isn't in
+    #     the schema.
+    #
+    #   * A schema attribute's value isn't of its declared type. Attribute
+    #     values can't be arrays. To store several values, use separate
+    #     attributes.
+    #
+    #   * A nested schema attribute is sent as one dotted key, such as
+    #     `{"address.city": "Seattle"}` instead of `{"address": {"city":
+    #     "Seattle"}}`.
+    #
+    #   Schema attributes are optional, and a null value counts as an absent
+    #   attribute.
+    #
+    # @option params [String] :default_subscription_status
+    #   The default subscription status of the contact. If you don't specify
+    #   a value, the contact uses `INHERIT`.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -850,6 +898,7 @@ module Aws::SESV2
     #     ],
     #     unsubscribe_all: false,
     #     attributes_data: "AttributesData",
+    #     default_subscription_status: "INHERIT", # accepts INHERIT, OPT_OUT
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateContact AWS API Documentation
@@ -876,6 +925,30 @@ module Aws::SESV2
     # @option params [Array<Types::Tag>] :tags
     #   The tags associated with a contact list.
     #
+    # @option params [Hash<String,String>] :attributes_schema
+    #   The contact attributes schema of the contact list. The schema maps
+    #   each attribute name to its type. If you don't specify a schema, or
+    #   you specify an empty map, the contact list has no schema. Each
+    #   attribute that you declare is `ACTIVE` as soon as the contact list is
+    #   created.
+    #
+    #   The schema can have a maximum of 20 attributes. An attribute name can
+    #   have from 1 to 64 characters. It can't contain spaces or other
+    #   separator characters, control or format characters, private-use or
+    #   unassigned characters, or a dollar sign ($). It can't start with
+    #   `ses:`. An attribute can't be named `*`, because `ListContacts`
+    #   reserves that name in `AttributesToGet`. Each type must be `STRING`,
+    #   `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema
+    #   that doesn't meet these requirements with a `BadRequestException`.
+    #
+    #   In an attribute name, a period (.) separates nesting levels. For
+    #   example, `address.city` names the `city` value inside `address`,
+    #   written as `{"address": {"city": ...}}`. A name can have at most 5
+    #   levels, a level can't be empty or contain `[`, `]`, or ``, and a
+    #   level can't have whitespace at its start or end. In a schema, a name
+    #   can't also be the parent of another name, such as `address` together
+    #   with `address.city`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -888,6 +961,7 @@ module Aws::SESV2
     #         display_name: "DisplayName", # required
     #         description: "Description",
     #         default_subscription_status: "OPT_IN", # required, accepts OPT_IN, OPT_OUT
+    #         subscription_management: "ENABLED", # accepts ENABLED, DISABLED
     #       },
     #     ],
     #     description: "Description",
@@ -897,6 +971,9 @@ module Aws::SESV2
     #         value: "TagValue", # required
     #       },
     #     ],
+    #     attributes_schema: {
+    #       "ContactAttributeName" => "STRING", # accepts STRING, NUMBER, BOOLEAN, DATE
+    #     },
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateContactList AWS API Documentation
@@ -1139,6 +1216,136 @@ module Aws::SESV2
     # @param [Hash] params ({})
     def create_deliverability_test_report(params = {}, options = {})
       req = build_request(:create_deliverability_test_report, params)
+      req.send_request(options)
+    end
+
+    # Returns a DNS setup URL that you open at the DNS provider of a domain
+    # identity to review and approve the DNS records that Amazon SES
+    # recommends. Amazon SES doesn't write any DNS records itself. Your DNS
+    # provider publishes them only after you approve them there.
+    #
+    # To choose which record sets to request, supply the matching block in
+    # the request. You can request the following record sets:
+    #
+    # * `Dkim` – Easy DKIM.
+    #
+    # * `MailFrom` – A custom MAIL FROM domain.
+    #
+    # * `Dmarc` – Domain-based Message Authentication, Reporting, and
+    #   Conformance (DMARC).
+    #
+    # * `Tracking` – Open and click tracking.
+    #
+    # * `Bimi` – Brand Indicators for Message Identification (BIMI).
+    #
+    # You must supply at least one of these blocks. If you don't, the
+    # request returns a `BadRequestException`.
+    #
+    # For each record set that you request, the `SetupRecords` field in the
+    # response reports whether that set was `INCLUDED` in the URL or
+    # `SKIPPED`. When a set is skipped, the field also reports the reason.
+    #
+    # Amazon SES skips a record set for one of the following reasons:
+    #
+    # * The records already exist, and Amazon SES keeps them.
+    #
+    # * The records would conflict with records that Amazon SES manages, or
+    #   Amazon SES can't resolve the DNS name.
+    #
+    # * The identity has nothing to publish for the set.
+    #
+    # * The identity doesn't use Easy DKIM for signing.
+    #
+    # The response includes `SetupUrl` only when at least one requested
+    # record set is `INCLUDED`. When no record set is included, the response
+    # omits `SetupUrl` and reports the outcome for each requested set. For
+    # manual setup, get the DKIM tokens and MAIL FROM domain from
+    # `GetEmailIdentity`.
+    #
+    # The `EmailIdentity` that you specify must be a domain identity in your
+    # account. If you specify an email address identity, the request returns
+    # a `BadRequestException`. If the domain identity doesn't exist in your
+    # account, the request returns a `NotFoundException`.
+    #
+    # If the domain's DNS provider doesn't support automatic setup, the
+    # request returns a `DnsSetupNotSupportedException`.
+    #
+    # @option params [required, String] :email_identity
+    #   The domain identity that the DNS records apply to. This must be a
+    #   domain identity in your account.
+    #
+    # @option params [Types::DnsSetupDkim] :dkim
+    #   Include this block to request the Easy DKIM CNAME records for the
+    #   identity.
+    #
+    # @option params [Types::DnsSetupMailFrom] :mail_from
+    #   Include this block to request the MX and Sender Policy Framework (SPF)
+    #   records for the identity's custom MAIL FROM domain.
+    #
+    # @option params [Types::DnsSetupDmarc] :dmarc
+    #   Include this block to request a Domain-based Message Authentication,
+    #   Reporting, and Conformance (DMARC) record for the identity. Amazon SES
+    #   leaves this record out when a DMARC record already exists at the
+    #   identity, or at a parent domain whose DMARC policy a receiver would
+    #   apply.
+    #
+    # @option params [Types::DnsSetupTracking] :tracking
+    #   Include this block to request the open and click tracking CNAME record
+    #   for the identity, at the subdomain that you specify.
+    #
+    # @option params [Types::DnsSetupBimi] :bimi
+    #   Include this block to request a Brand Indicators for Message
+    #   Identification (BIMI) record for the identity, at `default._bimi`
+    #   below the domain identity. Amazon SES leaves this record out when a
+    #   BIMI record already exists there, or is inherited from the identity's
+    #   organizational domain.
+    #
+    # @return [Types::CreateDnsSetupUrlResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDnsSetupUrlResponse#setup_url #setup_url} => String
+    #   * {Types::CreateDnsSetupUrlResponse#setup_records #setup_records} => Types::DnsSetupRecords
+    #   * {Types::CreateDnsSetupUrlResponse#dns_provider #dns_provider} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_dns_setup_url({
+    #     email_identity: "Identity", # required
+    #     dkim: {
+    #     },
+    #     mail_from: {
+    #     },
+    #     dmarc: {
+    #     },
+    #     tracking: {
+    #       subdomain_prefix: "DnsSetupSubdomainPrefix", # required
+    #     },
+    #     bimi: {
+    #       logo_url: "DnsSetupBimiUrl", # required
+    #       certificate_url: "DnsSetupBimiUrl",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.setup_url #=> String
+    #   resp.setup_records.dkim.outcome #=> String, one of "INCLUDED", "SKIPPED"
+    #   resp.setup_records.dkim.reason #=> String, one of "EXISTING_RECORD", "CONFLICT", "NOT_CONFIGURED", "EXTERNAL_KEY"
+    #   resp.setup_records.mail_from.outcome #=> String, one of "INCLUDED", "SKIPPED"
+    #   resp.setup_records.mail_from.reason #=> String, one of "EXISTING_RECORD", "CONFLICT", "NOT_CONFIGURED", "EXTERNAL_KEY"
+    #   resp.setup_records.dmarc.outcome #=> String, one of "INCLUDED", "SKIPPED"
+    #   resp.setup_records.dmarc.reason #=> String, one of "EXISTING_RECORD", "CONFLICT", "NOT_CONFIGURED", "EXTERNAL_KEY"
+    #   resp.setup_records.tracking.outcome #=> String, one of "INCLUDED", "SKIPPED"
+    #   resp.setup_records.tracking.reason #=> String, one of "EXISTING_RECORD", "CONFLICT", "NOT_CONFIGURED", "EXTERNAL_KEY"
+    #   resp.setup_records.bimi.outcome #=> String, one of "INCLUDED", "SKIPPED"
+    #   resp.setup_records.bimi.reason #=> String, one of "EXISTING_RECORD", "CONFLICT", "NOT_CONFIGURED", "EXTERNAL_KEY"
+    #   resp.dns_provider #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrl AWS API Documentation
+    #
+    # @overload create_dns_setup_url(params = {})
+    # @param [Hash] params ({})
+    def create_dns_setup_url(params = {}, options = {})
+      req = build_request(:create_dns_setup_url, params)
       req.send_request(options)
     end
 
@@ -1542,6 +1749,10 @@ module Aws::SESV2
     #       contact_list_destination: {
     #         contact_list_name: "ContactListName", # required
     #         contact_list_import_action: "DELETE", # required, accepts DELETE, PUT
+    #         email_address_validation: {
+    #           status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #           confidence_verdict_threshold: "MEDIUM", # accepts MEDIUM, HIGH, MANAGED
+    #         },
     #       },
     #     },
     #     import_data_source: { # required
@@ -1822,6 +2033,9 @@ module Aws::SESV2
     end
 
     # Deletes a contact list and all of the contacts on that list.
+    #
+    # While a configuration set uses the contact list in its
+    # `ContactListOptions`, the request fails.
     #
     # @option params [required, String] :contact_list_name
     #   The name of the contact list.
@@ -2190,6 +2404,7 @@ module Aws::SESV2
     #   resp.vdm_attributes.vdm_enabled #=> String, one of "ENABLED", "DISABLED"
     #   resp.vdm_attributes.dashboard_attributes.engagement_metrics #=> String, one of "ENABLED", "DISABLED"
     #   resp.vdm_attributes.guardian_attributes.optimized_shared_delivery #=> String, one of "ENABLED", "DISABLED"
+    #   resp.vdm_attributes.guardian_attributes.action_mode #=> String, one of "MANUAL", "AUTO"
     #   resp.pricing_attributes.current_plan #=> String, one of "NONE", "ESSENTIALS", "PRO", "ENTERPRISE"
     #   resp.pricing_attributes.next_plan #=> String, one of "NONE", "ESSENTIALS", "PRO", "ENTERPRISE"
     #   resp.delivery_attributes.shared_pool_delivery_mode #=> String, one of "GLOBAL", "REGIONAL"
@@ -2263,6 +2478,7 @@ module Aws::SESV2
     #   * {Types::GetConfigurationSetResponse#vdm_options #vdm_options} => Types::VdmOptions
     #   * {Types::GetConfigurationSetResponse#archiving_options #archiving_options} => Types::ArchivingOptions
     #   * {Types::GetConfigurationSetResponse#message_security_options #message_security_options} => Types::MessageSecurityOptions
+    #   * {Types::GetConfigurationSetResponse#contact_list_options #contact_list_options} => Types::ContactListOptions
     #
     # @example Request syntax with placeholder values
     #
@@ -2298,6 +2514,8 @@ module Aws::SESV2
     #   resp.vdm_options.guardian_options.optimized_shared_delivery #=> String, one of "ENABLED", "DISABLED"
     #   resp.archiving_options.archive_arn #=> String
     #   resp.message_security_options.signing_scheme.smime_scheme.signature_format #=> String, one of "DETACHED"
+    #   resp.contact_list_options.list_management_options.contact_list_name #=> String
+    #   resp.contact_list_options.list_management_options.topic_name #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetConfigurationSet AWS API Documentation
     #
@@ -2374,6 +2592,8 @@ module Aws::SESV2
     #   * {Types::GetContactResponse#attributes_data #attributes_data} => String
     #   * {Types::GetContactResponse#created_timestamp #created_timestamp} => Time
     #   * {Types::GetContactResponse#last_updated_timestamp #last_updated_timestamp} => Time
+    #   * {Types::GetContactResponse#contact_expiry_time #contact_expiry_time} => Time
+    #   * {Types::GetContactResponse#default_subscription_status #default_subscription_status} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2396,6 +2616,8 @@ module Aws::SESV2
     #   resp.attributes_data #=> String
     #   resp.created_timestamp #=> Time
     #   resp.last_updated_timestamp #=> Time
+    #   resp.contact_expiry_time #=> Time
+    #   resp.default_subscription_status #=> String, one of "INHERIT", "OPT_OUT"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetContact AWS API Documentation
     #
@@ -2420,6 +2642,7 @@ module Aws::SESV2
     #   * {Types::GetContactListResponse#created_timestamp #created_timestamp} => Time
     #   * {Types::GetContactListResponse#last_updated_timestamp #last_updated_timestamp} => Time
     #   * {Types::GetContactListResponse#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::GetContactListResponse#attributes_schema_details #attributes_schema_details} => Hash&lt;String,Types::ContactAttributesSchemaDetail&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -2435,12 +2658,16 @@ module Aws::SESV2
     #   resp.topics[0].display_name #=> String
     #   resp.topics[0].description #=> String
     #   resp.topics[0].default_subscription_status #=> String, one of "OPT_IN", "OPT_OUT"
+    #   resp.topics[0].subscription_management #=> String, one of "ENABLED", "DISABLED"
     #   resp.description #=> String
     #   resp.created_timestamp #=> Time
     #   resp.last_updated_timestamp #=> Time
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
+    #   resp.attributes_schema_details #=> Hash
+    #   resp.attributes_schema_details["ContactAttributeName"].type #=> String, one of "STRING", "NUMBER", "BOOLEAN", "DATE"
+    #   resp.attributes_schema_details["ContactAttributeName"].status #=> String, one of "PENDING", "ACTIVE"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetContactList AWS API Documentation
     #
@@ -3234,6 +3461,44 @@ module Aws::SESV2
       req.send_request(options)
     end
 
+    # Retrieves the health of your Amazon SES account in the current Amazon
+    # Web Services Region: a score out of 100, its status, and the state of
+    # each vital. For each vital, the response lists the issues that lower
+    # its score and the recommendations that fix them.
+    #
+    # @return [Types::GetHealthResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetHealthResponse#score #score} => Integer
+    #   * {Types::GetHealthResponse#status #status} => String
+    #   * {Types::GetHealthResponse#last_updated_timestamp #last_updated_timestamp} => Time
+    #   * {Types::GetHealthResponse#vitals #vitals} => Array&lt;Types::HealthVital&gt;
+    #
+    # @example Response structure
+    #
+    #   resp.score #=> Integer
+    #   resp.status #=> String, one of "HEALTHY", "INFO", "WARNING", "INSUFFICIENT_DATA", "DISABLED"
+    #   resp.last_updated_timestamp #=> Time
+    #   resp.vitals #=> Array
+    #   resp.vitals[0].vital_name #=> String, one of "READINESS", "DELIVERY", "ENGAGEMENT"
+    #   resp.vitals[0].status #=> String, one of "HEALTHY", "INFO", "WARNING", "INSUFFICIENT_DATA", "DISABLED"
+    #   resp.vitals[0].reason #=> String, one of "PENDING", "STALE", "NOT_APPLICABLE", "PROBATION", "SHUTDOWN"
+    #   resp.vitals[0].score #=> Integer
+    #   resp.vitals[0].max_score #=> Integer
+    #   resp.vitals[0].issues #=> Array
+    #   resp.vitals[0].issues[0].title #=> String
+    #   resp.vitals[0].issues[0].points #=> Integer
+    #   resp.vitals[0].issues[0].recommendation_ids #=> Array
+    #   resp.vitals[0].issues[0].recommendation_ids[0] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealth AWS API Documentation
+    #
+    # @overload get_health(params = {})
+    # @param [Hash] params ({})
+    def get_health(params = {}, options = {})
+      req = build_request(:get_health, params)
+      req.send_request(options)
+    end
+
     # Provides information about an import job.
     #
     # @option params [required, String] :job_id
@@ -3263,6 +3528,8 @@ module Aws::SESV2
     #   resp.import_destination.suppression_list_destination.suppression_list_import_action #=> String, one of "DELETE", "PUT"
     #   resp.import_destination.contact_list_destination.contact_list_name #=> String
     #   resp.import_destination.contact_list_destination.contact_list_import_action #=> String, one of "DELETE", "PUT"
+    #   resp.import_destination.contact_list_destination.email_address_validation.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.import_destination.contact_list_destination.email_address_validation.confidence_verdict_threshold #=> String, one of "MEDIUM", "HIGH", "MANAGED"
     #   resp.import_data_source.s3_url #=> String
     #   resp.import_data_source.data_format #=> String, one of "CSV", "JSON"
     #   resp.failure_info.failed_records_s3_url #=> String
@@ -3435,6 +3702,49 @@ module Aws::SESV2
       req.send_request(options)
     end
 
+    # Retrieves details about a recommendation for your Amazon SES account
+    # in the current Amazon Web Services Region.
+    #
+    # @option params [required, String] :recommendation_id
+    #   The ID of the recommendation to retrieve.
+    #
+    # @return [Types::GetRecommendationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetRecommendationResponse#recommendation #recommendation} => Types::RecommendationDetails
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_recommendation({
+    #     recommendation_id: "RecommendationId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.recommendation.recommendation_id #=> String
+    #   resp.recommendation.title #=> String
+    #   resp.recommendation.resource_arn #=> String
+    #   resp.recommendation.type #=> String, one of "DKIM", "DMARC", "SPF", "BIMI", "COMPLAINT", "BOUNCE", "FEEDBACK_3P", "IP_LISTING"
+    #   resp.recommendation.description #=> String
+    #   resp.recommendation.status #=> String, one of "OPEN", "FIXED", "PENDING_REVIEW", "ACCEPTED", "REJECTED", "MONITORING", "REVERTED"
+    #   resp.recommendation.impact #=> String, one of "LOW", "HIGH", "NONE", "MEDIUM", "CRITICAL"
+    #   resp.recommendation.vital #=> String, one of "READINESS", "DELIVERY", "ENGAGEMENT"
+    #   resp.recommendation.success_condition #=> String
+    #   resp.recommendation.created_timestamp #=> Time
+    #   resp.recommendation.last_updated_timestamp #=> Time
+    #   resp.recommendation.action.description #=> String
+    #   resp.recommendation.action.action_type #=> String, one of "SES_MANAGED", "CUSTOMER_MANAGED"
+    #   resp.recommendation.action.status #=> String, one of "PENDING", "IN_PROGRESS", "SUCCESS", "FAILED"
+    #   resp.recommendation.action.reversibility #=> String, one of "REVERSIBLE", "NOT_REVERSIBLE"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendation AWS API Documentation
+    #
+    # @overload get_recommendation(params = {})
+    # @param [Hash] params ({})
+    def get_recommendation(params = {}, options = {})
+      req = build_request(:get_recommendation, params)
+      req.send_request(options)
+    end
+
     # Retrieve information about a specific reputation entity, including its
     # reputation management policy, customer-managed status, Amazon Web
     # Services Amazon SES-managed status, and aggregate sending status.
@@ -3476,7 +3786,7 @@ module Aws::SESV2
     #   resp.reputation_entity.aws_ses_managed_status.cause #=> String
     #   resp.reputation_entity.aws_ses_managed_status.last_updated_timestamp #=> Time
     #   resp.reputation_entity.sending_status_aggregate #=> String, one of "ENABLED", "REINSTATED", "DISABLED"
-    #   resp.reputation_entity.reputation_impact #=> String, one of "LOW", "HIGH"
+    #   resp.reputation_entity.reputation_impact #=> String, one of "LOW", "HIGH", "NONE", "MEDIUM", "CRITICAL"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetReputationEntity AWS API Documentation
     #
@@ -3697,6 +4007,38 @@ module Aws::SESV2
     #   in the subsequent call to ListContacts with the same parameters to
     #   retrieve the next page of contacts.
     #
+    # @option params [Array<String>] :attributes_to_get
+    #   The names of the contact attributes to return in the `AttributesData`
+    #   of each contact. You can specify up to 20 names. You can use this
+    #   parameter with any filter, or with no filter. If you don't specify
+    #   this parameter, or if you specify an empty list, `ListContacts`
+    #   doesn't return attribute data.
+    #
+    #   To return every attribute in the contact attributes schema of the
+    #   contact list, specify `*` as the only name in the list. If the list
+    #   contains `*` and any other name, Amazon SES API v2 rejects the request
+    #   with a `BadRequestException`.
+    #
+    #   If the contact list has a contact attributes schema, each name other
+    #   than `*` must be an attribute in the schema. Otherwise, Amazon SES API
+    #   v2 rejects the request with a `BadRequestException`.
+    #
+    #   If the contact list has no schema, each name other than `*` must still
+    #   be a valid attribute path, or Amazon SES API v2 rejects the request
+    #   with a `BadRequestException`. A period (.) separates nesting levels,
+    #   so `address.city` names the `city` value inside `address`, never a key
+    #   that contains a period. A name can have at most 5 levels, and a level
+    #   can't be empty, contain `[`, `]`, or ``, or have whitespace at its
+    #   start or end. Amazon SES API v2 returns the value at each listed path,
+    #   nested the same way in `AttributesData`, and `*` returns every
+    #   top-level key of each contact. A stored key that itself contains a
+    #   period can be returned only with `*`.
+    #
+    #   A request that specifies one or more names also requires permission
+    #   for `ses:GetContact` on the contact list, in addition to
+    #   `ses:ListContacts`. Without that permission, the request fails with an
+    #   `AccessDeniedException`.
+    #
     # @return [Types::ListContactsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListContactsResponse#contacts #contacts} => Array&lt;Types::Contact&gt;
@@ -3714,9 +4056,46 @@ module Aws::SESV2
     #         topic_name: "TopicName",
     #         use_default_if_preference_unavailable: false,
     #       },
+    #       attribute_filter: {
+    #         logical_operator: "AND", # required, accepts AND, OR
+    #         filter_groups: [ # required
+    #           {
+    #             logical_operator: "AND", # required, accepts AND, OR
+    #             expressions: [ # required
+    #               {
+    #                 string_expression: {
+    #                   attribute_name: "ContactAttributeName", # required
+    #                   operator: "EQUALS", # required, accepts EQUALS, NOT_EQUALS, CONTAINS, NOT_CONTAINS
+    #                   values: ["ContactAttributeStringValue"], # required
+    #                 },
+    #                 number_expression: {
+    #                   attribute_name: "ContactAttributeName", # required
+    #                   operator: "EQUALS", # required, accepts EQUALS, NOT_EQUALS, GREATER_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN, LESS_THAN_OR_EQUAL
+    #                   values: [1.0],
+    #                   value: 1.0,
+    #                 },
+    #                 boolean_expression: {
+    #                   attribute_name: "ContactAttributeName", # required
+    #                   operator: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #                 },
+    #                 date_expression: {
+    #                   attribute_name: "ContactAttributeName", # required
+    #                   operator: "BEFORE", # required, accepts BEFORE, AFTER
+    #                   value: Time.now, # required
+    #                 },
+    #                 existence_expression: {
+    #                   attribute_name: "ContactAttributeName", # required
+    #                   operator: "EXISTS", # required, accepts EXISTS, NOT_EXISTS
+    #                 },
+    #               },
+    #             ],
+    #           },
+    #         ],
+    #       },
     #     },
     #     page_size: 1,
     #     next_token: "NextToken",
+    #     attributes_to_get: ["ContactAttributeName"],
     #   })
     #
     # @example Response structure
@@ -3730,7 +4109,10 @@ module Aws::SESV2
     #   resp.contacts[0].topic_default_preferences[0].topic_name #=> String
     #   resp.contacts[0].topic_default_preferences[0].subscription_status #=> String, one of "OPT_IN", "OPT_OUT"
     #   resp.contacts[0].unsubscribe_all #=> Boolean
+    #   resp.contacts[0].attributes_data #=> String
     #   resp.contacts[0].last_updated_timestamp #=> Time
+    #   resp.contacts[0].contact_expiry_time #=> Time
+    #   resp.contacts[0].default_subscription_status #=> String, one of "INHERIT", "OPT_OUT"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListContacts AWS API Documentation
@@ -4261,6 +4643,8 @@ module Aws::SESV2
     #   resp.import_jobs[0].import_destination.suppression_list_destination.suppression_list_import_action #=> String, one of "DELETE", "PUT"
     #   resp.import_jobs[0].import_destination.contact_list_destination.contact_list_name #=> String
     #   resp.import_jobs[0].import_destination.contact_list_destination.contact_list_import_action #=> String, one of "DELETE", "PUT"
+    #   resp.import_jobs[0].import_destination.contact_list_destination.email_address_validation.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.import_jobs[0].import_destination.contact_list_destination.email_address_validation.confidence_verdict_threshold #=> String, one of "MEDIUM", "HIGH", "MANAGED"
     #   resp.import_jobs[0].job_status #=> String, one of "CREATED", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED"
     #   resp.import_jobs[0].created_timestamp #=> Time
     #   resp.import_jobs[0].processed_records_count #=> Integer
@@ -4328,15 +4712,82 @@ module Aws::SESV2
       req.send_request(options)
     end
 
+    # Lists the history of a recommendation in your Amazon SES account in
+    # the current Amazon Web Services Region: what Amazon SES observed, each
+    # decision and change, and what Amazon SES observed after a change.
+    #
+    # @option params [required, String] :recommendation_id
+    #   The ID of the recommendation whose history you want to list.
+    #
+    # @option params [String] :type
+    #   Lists only the events of this type. Without it, the list has every
+    #   type.
+    #
+    # @option params [String] :sort_order
+    #   The order of the events by `Timestamp`. The default is `DESCENDING`,
+    #   which lists the newest event first.
+    #
+    # @option params [String] :next_token
+    #   A token returned from a previous call to `ListRecommendationEvents` to
+    #   indicate the position in the list of events.
+    #
+    # @option params [Integer] :page_size
+    #   The maximum number of events to return in one call. Specify a value
+    #   between 1 and 100. If the response includes a `NextToken`, use it to
+    #   continue listing events.
+    #
+    # @return [Types::ListRecommendationEventsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListRecommendationEventsResponse#events #events} => Array&lt;Types::RecommendationEvent&gt;
+    #   * {Types::ListRecommendationEventsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_recommendation_events({
+    #     recommendation_id: "RecommendationId", # required
+    #     type: "EVIDENCE", # accepts EVIDENCE, ACTION, OUTCOME
+    #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
+    #     next_token: "NextToken",
+    #     page_size: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.events #=> Array
+    #   resp.events[0].event_id #=> String
+    #   resp.events[0].type #=> String, one of "EVIDENCE", "ACTION", "OUTCOME"
+    #   resp.events[0].timestamp #=> Time
+    #   resp.events[0].description #=> String
+    #   resp.events[0].metadata #=> Hash
+    #   resp.events[0].metadata["RecommendationEventMetadataName"] #=> Array
+    #   resp.events[0].metadata["RecommendationEventMetadataName"][0] #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEvents AWS API Documentation
+    #
+    # @overload list_recommendation_events(params = {})
+    # @param [Hash] params ({})
+    def list_recommendation_events(params = {}, options = {})
+      req = build_request(:list_recommendation_events, params)
+      req.send_request(options)
+    end
+
     # Lists the recommendations present in your Amazon SES account in the
     # current Amazon Web Services Region.
     #
     # You can execute this operation no more than once per second.
     #
     # @option params [Hash<String,String>] :filter
-    #   Filters applied when retrieving recommendations. Can eiter be an
-    #   individual filter, or combinations of `STATUS` and `IMPACT` or
-    #   `STATUS` and `TYPE`
+    #   Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`. See
+    #   `ListRecommendationsFilterKey` for the filter keys and their values.
+    #
+    #   Eligible accounts can combine the listed filter keys and use
+    #   comma-separated `STATUS` values to match any of the specified
+    #   statuses. The filter
+    #   `{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}` matches delivery
+    #   recommendations with either status.
     #
     # @option params [String] :next_token
     #   A token returned from a previous call to `ListRecommendations` to
@@ -4374,10 +4825,13 @@ module Aws::SESV2
     #   resp.recommendations[0].resource_arn #=> String
     #   resp.recommendations[0].type #=> String, one of "DKIM", "DMARC", "SPF", "BIMI", "COMPLAINT", "BOUNCE", "FEEDBACK_3P", "IP_LISTING"
     #   resp.recommendations[0].description #=> String
-    #   resp.recommendations[0].status #=> String, one of "OPEN", "FIXED"
+    #   resp.recommendations[0].status #=> String, one of "OPEN", "FIXED", "PENDING_REVIEW", "ACCEPTED", "REJECTED", "MONITORING", "REVERTED"
     #   resp.recommendations[0].created_timestamp #=> Time
     #   resp.recommendations[0].last_updated_timestamp #=> Time
-    #   resp.recommendations[0].impact #=> String, one of "LOW", "HIGH"
+    #   resp.recommendations[0].impact #=> String, one of "LOW", "HIGH", "NONE", "MEDIUM", "CRITICAL"
+    #   resp.recommendations[0].recommendation_id #=> String
+    #   resp.recommendations[0].title #=> String
+    #   resp.recommendations[0].vital #=> String, one of "READINESS", "DELIVERY", "ENGAGEMENT"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendations AWS API Documentation
@@ -4442,7 +4896,7 @@ module Aws::SESV2
     #   resp.reputation_entities[0].aws_ses_managed_status.cause #=> String
     #   resp.reputation_entities[0].aws_ses_managed_status.last_updated_timestamp #=> Time
     #   resp.reputation_entities[0].sending_status_aggregate #=> String, one of "ENABLED", "REINSTATED", "DISABLED"
-    #   resp.reputation_entities[0].reputation_impact #=> String, one of "LOW", "HIGH"
+    #   resp.reputation_entities[0].reputation_impact #=> String, one of "LOW", "HIGH", "NONE", "MEDIUM", "CRITICAL"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListReputationEntities AWS API Documentation
@@ -4977,6 +5431,7 @@ module Aws::SESV2
     #       },
     #       guardian_attributes: {
     #         optimized_shared_delivery: "ENABLED", # accepts ENABLED, DISABLED
+    #         action_mode: "MANUAL", # accepts MANUAL, AUTO
     #       },
     #     },
     #   })
@@ -5035,13 +5490,12 @@ module Aws::SESV2
       req.send_request(options)
     end
 
-    # Associate a configuration set with a dedicated IP pool. You can use
-    # dedicated IP pools to create groups of dedicated IP addresses for
-    # sending specific types of email.
+    # Specify the delivery options for a configuration set. You can
+    # associate the configuration set with a dedicated IP pool, and set its
+    # TLS policy, maximum delivery time, and shared pool delivery mode.
     #
     # @option params [required, String] :configuration_set_name
-    #   The name of the configuration set to associate with a dedicated IP
-    #   pool.
+    #   The name of the configuration set to change the delivery options for.
     #
     # @option params [String] :tls_policy
     #   Specifies whether messages that use the configuration set are required
@@ -6118,7 +6572,9 @@ module Aws::SESV2
     #
     # @option params [Types::ListManagementOptions] :list_management_options
     #   An object used to specify a list or topic to which an email belongs,
-    #   which will be used when a contact chooses to unsubscribe.
+    #   which will be used when a contact chooses to unsubscribe. If the
+    #   configuration set that the email uses specifies `ContactListOptions`,
+    #   this value overrides it for this email.
     #
     # @option params [Types::ConfigurationOverrides] :configuration_overrides
     #   An object that overrides, for this message only, settings that would
@@ -6378,6 +6834,22 @@ module Aws::SESV2
     #   To change the custom tracking domain, use
     #   `PutConfigurationSetTrackingOptions`.
     #
+    # @option params [Types::ContactListOptions] :contact_list_options
+    #   An object that contains the contact list, and optionally the topic,
+    #   that Amazon SES applies to emails that you send using the
+    #   configuration set. If you specify this value, it replaces the stored
+    #   value. To stop applying a contact list or topic, specify
+    #   `NoContactListOptions`.
+    #
+    #   If the contact list or the topic that you specify doesn't exist, the
+    #   request fails with a `NotFoundException`.
+    #
+    #   When you specify a contact list, Amazon SES API v2 authorizes the
+    #   request against both the configuration set and the contact list. Your
+    #   IAM policy must allow `ses:UpdateConfigurationSet` on the contact
+    #   list's ARN as well as on the configuration set's ARN. Otherwise, the
+    #   request fails with an `AccessDeniedException`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -6401,6 +6873,14 @@ module Aws::SESV2
     #         reply_to_local_part_prefix: "ReplyToLocalPartPrefix",
     #         reply_to_display_name: "ReplyToDisplayName",
     #         reply_rule_set_arn: "MailManagerRuleSetArn",
+    #       },
+    #     },
+    #     contact_list_options: {
+    #       no_contact_list_options: {
+    #       },
+    #       list_management_options: {
+    #         contact_list_name: "ContactListName", # required
+    #         topic_name: "TopicName",
     #       },
     #     },
     #   })
@@ -6500,7 +6980,33 @@ module Aws::SESV2
     #   contact list topics.
     #
     # @option params [String] :attributes_data
-    #   The attribute data attached to a contact.
+    #   The attribute data attached to a contact. The value can have a maximum
+    #   of 1,000 characters.
+    #
+    #   If the contact list has a non-empty contact attributes schema, Amazon
+    #   SES API v2 rejects the request with a `BadRequestException` and
+    #   doesn't change the contact in any of the following cases:
+    #
+    #   * The attribute data isn't a single JSON object. Amazon SES API v2
+    #     rejects duplicate keys.
+    #
+    #   * The attribute data has a key, at any nesting level, that isn't in
+    #     the schema.
+    #
+    #   * A schema attribute's value isn't of its declared type. Attribute
+    #     values can't be arrays. To store several values, use separate
+    #     attributes.
+    #
+    #   * A nested schema attribute is sent as one dotted key, such as
+    #     `{"address.city": "Seattle"}` instead of `{"address": {"city":
+    #     "Seattle"}}`.
+    #
+    #   Schema attributes are optional, and a null value counts as an absent
+    #   attribute.
+    #
+    # @option params [String] :default_subscription_status
+    #   The default subscription status of the contact. If you don't specify
+    #   a value, the stored value doesn't change.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -6517,6 +7023,7 @@ module Aws::SESV2
     #     ],
     #     unsubscribe_all: false,
     #     attributes_data: "AttributesData",
+    #     default_subscription_status: "INHERIT", # accepts INHERIT, OPT_OUT
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateContact AWS API Documentation
@@ -6528,8 +7035,15 @@ module Aws::SESV2
       req.send_request(options)
     end
 
-    # Updates contact list metadata. This operation does a complete
-    # replacement.
+    # Updates contact list metadata. The request replaces the description
+    # and the topics of the contact list. If you don't specify
+    # `Description` or `Topics`, Amazon SES API v2 removes it from the
+    # contact list. The contact attributes schema changes only if you
+    # specify `AttributesSchema`.
+    #
+    # The request fails if it removes a topic that a configuration set uses
+    # in its `ContactListOptions`, or if it specifies a different
+    # `SubscriptionManagement` value for an existing topic.
     #
     # @option params [required, String] :contact_list_name
     #   The name of the contact list.
@@ -6540,6 +7054,46 @@ module Aws::SESV2
     #
     # @option params [String] :description
     #   A description of what the contact list is about.
+    #
+    # @option params [Hash<String,String>] :attributes_schema
+    #   The contact attributes schema of the contact list. The schema maps
+    #   each attribute name to its type.
+    #
+    #   * If you don't specify this value, Amazon SES API v2 doesn't change
+    #     the schema.
+    #
+    #   * If you specify a map, it replaces the schema of the contact list. A
+    #     map with the same names and types as the current schema doesn't
+    #     change the schema.
+    #
+    #   * If you specify an empty map, Amazon SES API v2 removes the schema
+    #     from the contact list.
+    #
+    #   An attribute that you add, or whose type you change, is `PENDING`
+    #   until Amazon SES API v2 indexes the existing contacts of the contact
+    #   list. You can't use a `PENDING` attribute in a `ListContacts` filter.
+    #   While any attribute is `PENDING`, a request that changes the schema
+    #   fails with a `ConcurrentModificationException`.
+    #
+    #   Adding a schema to a contact list that already has contacts doesn't
+    #   change those contacts.
+    #
+    #   The schema can have a maximum of 20 attributes. An attribute name can
+    #   have from 1 to 64 characters. It can't contain spaces or other
+    #   separator characters, control or format characters, private-use or
+    #   unassigned characters, or a dollar sign ($). It can't start with
+    #   `ses:`. An attribute can't be named `*`, because `ListContacts`
+    #   reserves that name in `AttributesToGet`. Each type must be `STRING`,
+    #   `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema
+    #   that doesn't meet these requirements with a `BadRequestException`.
+    #
+    #   In an attribute name, a period (.) separates nesting levels. For
+    #   example, `address.city` names the `city` value inside `address`,
+    #   written as `{"address": {"city": ...}}`. A name can have at most 5
+    #   levels, a level can't be empty or contain `[`, `]`, or ``, and a
+    #   level can't have whitespace at its start or end. In a schema, a name
+    #   can't also be the parent of another name, such as `address` together
+    #   with `address.city`.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -6553,9 +7107,13 @@ module Aws::SESV2
     #         display_name: "DisplayName", # required
     #         description: "Description",
     #         default_subscription_status: "OPT_IN", # required, accepts OPT_IN, OPT_OUT
+    #         subscription_management: "ENABLED", # accepts ENABLED, DISABLED
     #       },
     #     ],
     #     description: "Description",
+    #     attributes_schema: {
+    #       "ContactAttributeName" => "STRING", # accepts STRING, NUMBER, BOOLEAN, DATE
+    #     },
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateContactList AWS API Documentation
@@ -6726,6 +7284,55 @@ module Aws::SESV2
       req.send_request(options)
     end
 
+    # Records your decision on a recommendation in your Amazon SES account
+    # in the current Amazon Web Services Region. `ACCEPTED` lets Amazon SES
+    # make the change that the recommendation's action describes.
+    # `REJECTED` declines the change.
+    #
+    # A successful response confirms that your decision is recorded. Action
+    # execution is asynchronous. Use `GetRecommendation` to check progress.
+    # An action status of `SUCCESS` means the action completed. A
+    # recommendation status of `FIXED` means the success condition has been
+    # met.
+    #
+    # Retry a failed request with the same decision. Repeating a recorded
+    # decision preserves it. Retrying `ACCEPTED` can resume action
+    # execution.
+    #
+    # `ConflictException` indicates that the decision conflicts with the
+    # recommendation's current state. `BadRequestException` indicates a
+    # request with no decision to record, because it omits the optional
+    # `Status`. `NotFoundException` indicates that the recommendation or
+    # action is unavailable.
+    #
+    # @option params [required, String] :recommendation_id
+    #   The ID of the recommendation that you decide on.
+    #
+    # @option params [String] :status
+    #   Your decision. Specify `ACCEPTED` or `REJECTED`. Omitting `Status`
+    #   returns `BadRequestException`.
+    #
+    #   `REVERTED` is reserved. Sending it for an existing action returns
+    #   `ConflictException`.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_recommendation({
+    #     recommendation_id: "RecommendationId", # required
+    #     status: "ACCEPTED", # accepts ACCEPTED, REJECTED, REVERTED
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendation AWS API Documentation
+    #
+    # @overload update_recommendation(params = {})
+    # @param [Hash] params ({})
+    def update_recommendation(params = {}, options = {})
+      req = build_request(:update_recommendation, params)
+      req.send_request(options)
+    end
+
     # Update the customer-managed sending status for a reputation entity.
     # This allows you to enable, disable, or reinstate sending for the
     # entity.
@@ -6838,7 +7445,7 @@ module Aws::SESV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sesv2'
-      context[:gem_version] = '1.128.0'
+      context[:gem_version] = '1.129.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

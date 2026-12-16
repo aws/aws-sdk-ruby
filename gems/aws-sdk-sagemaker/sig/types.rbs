@@ -139,6 +139,14 @@ module Aws::SageMaker
       attr_accessor ai_benchmark_job_arn: ::String
       attr_accessor expected_performance: ::Array[Types::AIRecommendationPerformanceMetric]
       attr_accessor adapter_details: Types::AIRecommendationAdapterDetails
+      attr_accessor target_evaluations: ::Array[Types::AIRecommendationTargetEvaluation]
+      attr_accessor estimated_cost: Types::AIRecommendationEstimatedCost
+      SENSITIVE: []
+    end
+
+    class AIRecommendationAcceleratorLimit
+      attr_accessor selector: Types::AIRecommendationNodeSelector
+      attr_accessor max_accelerator_devices: ::Integer
       SENSITIVE: []
     end
 
@@ -151,11 +159,14 @@ module Aws::SageMaker
     class AIRecommendationComputeSpec
       attr_accessor instance_types: ::Array[("ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.12xlarge" | "ml.g5.16xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.12xlarge" | "ml.g6.16xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.12xlarge" | "ml.g6e.16xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge" | "ml.g7.2xlarge" | "ml.g7.4xlarge" | "ml.g7.8xlarge" | "ml.g7.12xlarge" | "ml.g7.24xlarge" | "ml.g7.48xlarge" | "ml.g7e.2xlarge" | "ml.g7e.4xlarge" | "ml.g7e.8xlarge" | "ml.g7e.12xlarge" | "ml.g7e.24xlarge" | "ml.g7e.48xlarge" | "ml.p3.2xlarge" | "ml.p3.8xlarge" | "ml.p3.16xlarge" | "ml.p4d.24xlarge" | "ml.p4de.24xlarge" | "ml.p5.4xlarge" | "ml.p5.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.p6-b200.48xlarge")]
       attr_accessor capacity_reservation_config: Types::AICapacityReservationConfig
+      attr_accessor resource_limits: Types::AIRecommendationResourceLimits
       SENSITIVE: []
     end
 
     class AIRecommendationConstraint
-      attr_accessor metric: ("ttft-ms" | "throughput" | "cost")
+      attr_accessor metric: ("ttft-ms" | "throughput" | "cost" | "request-latency-ms" | "requests-per-second" | "cost-per-million-tokens")
+      attr_accessor stat: ("average" | "p50" | "p90" | "p95" | "p99" | "max" | "min")
+      attr_accessor target: ::Float
       SENSITIVE: []
     end
 
@@ -167,12 +178,21 @@ module Aws::SageMaker
       attr_accessor copy_count_per_instance: ::Integer
       attr_accessor environment_variables: ::Hash[::String, ::String]
       attr_accessor min_cpu_memory_required_in_mb: ::Integer
+      attr_accessor routing_config: Types::AIRecommendationRoutingConfig
       SENSITIVE: []
     end
 
     class AIRecommendationDeploymentS3Channel
       attr_accessor channel_name: ::String
       attr_accessor uri: ::String
+      SENSITIVE: []
+    end
+
+    class AIRecommendationEstimatedCost
+      attr_accessor hourly_price: ::Float
+      attr_accessor cost_per_million_tokens: ::Float
+      attr_accessor currency: ("USD")
+      attr_accessor price_source: Types::AIRecommendationPriceSource
       SENSITIVE: []
     end
 
@@ -201,6 +221,11 @@ module Aws::SageMaker
       attr_accessor model_package_arn: ::String
       attr_accessor inference_specification_name: ::String
       attr_accessor instance_details: ::Array[Types::AIRecommendationInstanceDetail]
+      SENSITIVE: []
+    end
+
+    class AIRecommendationNodeSelector
+      attr_accessor instance_type: ("ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.12xlarge" | "ml.g5.16xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.12xlarge" | "ml.g6.16xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.12xlarge" | "ml.g6e.16xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge" | "ml.g7.2xlarge" | "ml.g7.4xlarge" | "ml.g7.8xlarge" | "ml.g7.12xlarge" | "ml.g7.24xlarge" | "ml.g7.48xlarge" | "ml.g7e.2xlarge" | "ml.g7e.4xlarge" | "ml.g7e.8xlarge" | "ml.g7e.12xlarge" | "ml.g7e.24xlarge" | "ml.g7e.48xlarge" | "ml.p3.2xlarge" | "ml.p3.8xlarge" | "ml.p3.16xlarge" | "ml.p4d.24xlarge" | "ml.p4de.24xlarge" | "ml.p5.4xlarge" | "ml.p5.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.p6-b200.48xlarge")
       SENSITIVE: []
     end
 
@@ -234,6 +259,37 @@ module Aws::SageMaker
 
     class AIRecommendationPerformanceTarget
       attr_accessor constraints: ::Array[Types::AIRecommendationConstraint]
+      SENSITIVE: []
+    end
+
+    class AIRecommendationPriceFilter
+      attr_accessor field: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class AIRecommendationPriceSource
+      attr_accessor service_code: ::String
+      attr_accessor filters: ::Array[Types::AIRecommendationPriceFilter]
+      SENSITIVE: []
+    end
+
+    class AIRecommendationResourceLimits
+      attr_accessor accelerator_limits: ::Array[Types::AIRecommendationAcceleratorLimit]
+      SENSITIVE: []
+    end
+
+    class AIRecommendationRoutingConfig
+      attr_accessor routing_strategy: ("LEAST_OUTSTANDING_REQUESTS" | "RANDOM")
+      SENSITIVE: []
+    end
+
+    class AIRecommendationTargetEvaluation
+      attr_accessor metric: ("ttft-ms" | "throughput" | "cost" | "request-latency-ms" | "requests-per-second" | "cost-per-million-tokens" | "concurrency")
+      attr_accessor stat: ("average" | "p50" | "p90" | "p95" | "p99" | "max" | "min")
+      attr_accessor target: ::Float
+      attr_accessor value: ::Float
+      attr_accessor result: ("MET" | "NOT_MET")
       SENSITIVE: []
     end
 

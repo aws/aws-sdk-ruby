@@ -48,15 +48,21 @@ module Aws::SageMaker
     AIModelSource = Shapes::UnionShape.new(name: 'AIModelSource')
     AIModelSourceS3 = Shapes::StructureShape.new(name: 'AIModelSourceS3')
     AIRecommendation = Shapes::StructureShape.new(name: 'AIRecommendation')
+    AIRecommendationAcceleratorLimit = Shapes::StructureShape.new(name: 'AIRecommendationAcceleratorLimit')
+    AIRecommendationAcceleratorLimitList = Shapes::ListShape.new(name: 'AIRecommendationAcceleratorLimitList')
     AIRecommendationAdapterDetails = Shapes::StructureShape.new(name: 'AIRecommendationAdapterDetails')
     AIRecommendationAllowOptimization = Shapes::BooleanShape.new(name: 'AIRecommendationAllowOptimization')
     AIRecommendationComputeSpec = Shapes::StructureShape.new(name: 'AIRecommendationComputeSpec')
     AIRecommendationConstraint = Shapes::StructureShape.new(name: 'AIRecommendationConstraint')
     AIRecommendationConstraintList = Shapes::ListShape.new(name: 'AIRecommendationConstraintList')
     AIRecommendationCopyCountPerInstance = Shapes::IntegerShape.new(name: 'AIRecommendationCopyCountPerInstance')
+    AIRecommendationCostValue = Shapes::FloatShape.new(name: 'AIRecommendationCostValue')
+    AIRecommendationCurrency = Shapes::StringShape.new(name: 'AIRecommendationCurrency')
     AIRecommendationDeploymentConfiguration = Shapes::StructureShape.new(name: 'AIRecommendationDeploymentConfiguration')
     AIRecommendationDeploymentS3Channel = Shapes::StructureShape.new(name: 'AIRecommendationDeploymentS3Channel')
     AIRecommendationDeploymentS3ChannelList = Shapes::ListShape.new(name: 'AIRecommendationDeploymentS3ChannelList')
+    AIRecommendationEstimatedCost = Shapes::StructureShape.new(name: 'AIRecommendationEstimatedCost')
+    AIRecommendationGpuCount = Shapes::IntegerShape.new(name: 'AIRecommendationGpuCount')
     AIRecommendationInferenceFramework = Shapes::StringShape.new(name: 'AIRecommendationInferenceFramework')
     AIRecommendationInferenceSpecification = Shapes::StructureShape.new(name: 'AIRecommendationInferenceSpecification')
     AIRecommendationInstanceCount = Shapes::IntegerShape.new(name: 'AIRecommendationInstanceCount')
@@ -69,9 +75,11 @@ module Aws::SageMaker
     AIRecommendationJobSummary = Shapes::StructureShape.new(name: 'AIRecommendationJobSummary')
     AIRecommendationJobSummaryList = Shapes::ListShape.new(name: 'AIRecommendationJobSummaryList')
     AIRecommendationList = Shapes::ListShape.new(name: 'AIRecommendationList')
+    AIRecommendationMeasuredValue = Shapes::FloatShape.new(name: 'AIRecommendationMeasuredValue')
     AIRecommendationMetric = Shapes::StringShape.new(name: 'AIRecommendationMetric')
     AIRecommendationMinCpuMemoryRequiredInMb = Shapes::IntegerShape.new(name: 'AIRecommendationMinCpuMemoryRequiredInMb')
     AIRecommendationModelDetails = Shapes::StructureShape.new(name: 'AIRecommendationModelDetails')
+    AIRecommendationNodeSelector = Shapes::StructureShape.new(name: 'AIRecommendationNodeSelector')
     AIRecommendationOptimizationConfigMap = Shapes::MapShape.new(name: 'AIRecommendationOptimizationConfigMap')
     AIRecommendationOptimizationDetail = Shapes::StructureShape.new(name: 'AIRecommendationOptimizationDetail')
     AIRecommendationOptimizationDetailList = Shapes::ListShape.new(name: 'AIRecommendationOptimizationDetailList')
@@ -80,6 +88,21 @@ module Aws::SageMaker
     AIRecommendationOutputResult = Shapes::StructureShape.new(name: 'AIRecommendationOutputResult')
     AIRecommendationPerformanceMetric = Shapes::StructureShape.new(name: 'AIRecommendationPerformanceMetric')
     AIRecommendationPerformanceTarget = Shapes::StructureShape.new(name: 'AIRecommendationPerformanceTarget')
+    AIRecommendationPriceFilter = Shapes::StructureShape.new(name: 'AIRecommendationPriceFilter')
+    AIRecommendationPriceFilterField = Shapes::StringShape.new(name: 'AIRecommendationPriceFilterField')
+    AIRecommendationPriceFilterList = Shapes::ListShape.new(name: 'AIRecommendationPriceFilterList')
+    AIRecommendationPriceFilterValue = Shapes::StringShape.new(name: 'AIRecommendationPriceFilterValue')
+    AIRecommendationPriceServiceCode = Shapes::StringShape.new(name: 'AIRecommendationPriceServiceCode')
+    AIRecommendationPriceSource = Shapes::StructureShape.new(name: 'AIRecommendationPriceSource')
+    AIRecommendationResourceLimits = Shapes::StructureShape.new(name: 'AIRecommendationResourceLimits')
+    AIRecommendationRoutingConfig = Shapes::StructureShape.new(name: 'AIRecommendationRoutingConfig')
+    AIRecommendationRoutingStrategy = Shapes::StringShape.new(name: 'AIRecommendationRoutingStrategy')
+    AIRecommendationStat = Shapes::StringShape.new(name: 'AIRecommendationStat')
+    AIRecommendationTargetEvaluation = Shapes::StructureShape.new(name: 'AIRecommendationTargetEvaluation')
+    AIRecommendationTargetEvaluationList = Shapes::ListShape.new(name: 'AIRecommendationTargetEvaluationList')
+    AIRecommendationTargetEvaluationMetric = Shapes::StringShape.new(name: 'AIRecommendationTargetEvaluationMetric')
+    AIRecommendationTargetResult = Shapes::StringShape.new(name: 'AIRecommendationTargetResult')
+    AIRecommendationTargetValue = Shapes::FloatShape.new(name: 'AIRecommendationTargetValue')
     AIResourceIdentifier = Shapes::StringShape.new(name: 'AIResourceIdentifier')
     AIWorkloadConfigArn = Shapes::StringShape.new(name: 'AIWorkloadConfigArn')
     AIWorkloadConfigSummary = Shapes::StructureShape.new(name: 'AIWorkloadConfigSummary')
@@ -3555,7 +3578,15 @@ module Aws::SageMaker
     AIRecommendation.add_member(:ai_benchmark_job_arn, Shapes::ShapeRef.new(shape: AIBenchmarkJobArn, location_name: "AIBenchmarkJobArn"))
     AIRecommendation.add_member(:expected_performance, Shapes::ShapeRef.new(shape: ExpectedPerformanceList, location_name: "ExpectedPerformance"))
     AIRecommendation.add_member(:adapter_details, Shapes::ShapeRef.new(shape: AIRecommendationAdapterDetails, location_name: "AdapterDetails"))
+    AIRecommendation.add_member(:target_evaluations, Shapes::ShapeRef.new(shape: AIRecommendationTargetEvaluationList, location_name: "TargetEvaluations"))
+    AIRecommendation.add_member(:estimated_cost, Shapes::ShapeRef.new(shape: AIRecommendationEstimatedCost, location_name: "EstimatedCost"))
     AIRecommendation.struct_class = Types::AIRecommendation
+
+    AIRecommendationAcceleratorLimit.add_member(:selector, Shapes::ShapeRef.new(shape: AIRecommendationNodeSelector, required: true, location_name: "Selector"))
+    AIRecommendationAcceleratorLimit.add_member(:max_accelerator_devices, Shapes::ShapeRef.new(shape: AIRecommendationGpuCount, required: true, location_name: "MaxAcceleratorDevices"))
+    AIRecommendationAcceleratorLimit.struct_class = Types::AIRecommendationAcceleratorLimit
+
+    AIRecommendationAcceleratorLimitList.member = Shapes::ShapeRef.new(shape: AIRecommendationAcceleratorLimit)
 
     AIRecommendationAdapterDetails.add_member(:model_package_arns, Shapes::ShapeRef.new(shape: AIAdapterModelPackageEntryList, required: true, location_name: "ModelPackageArns"))
     AIRecommendationAdapterDetails.add_member(:s3_uris, Shapes::ShapeRef.new(shape: AIAdapterS3EntryList, required: true, location_name: "S3Uris"))
@@ -3563,9 +3594,12 @@ module Aws::SageMaker
 
     AIRecommendationComputeSpec.add_member(:instance_types, Shapes::ShapeRef.new(shape: AIRecommendationInstanceTypeList, location_name: "InstanceTypes"))
     AIRecommendationComputeSpec.add_member(:capacity_reservation_config, Shapes::ShapeRef.new(shape: AICapacityReservationConfig, location_name: "CapacityReservationConfig"))
+    AIRecommendationComputeSpec.add_member(:resource_limits, Shapes::ShapeRef.new(shape: AIRecommendationResourceLimits, location_name: "ResourceLimits"))
     AIRecommendationComputeSpec.struct_class = Types::AIRecommendationComputeSpec
 
     AIRecommendationConstraint.add_member(:metric, Shapes::ShapeRef.new(shape: AIRecommendationMetric, required: true, location_name: "Metric"))
+    AIRecommendationConstraint.add_member(:stat, Shapes::ShapeRef.new(shape: AIRecommendationStat, location_name: "Stat"))
+    AIRecommendationConstraint.add_member(:target, Shapes::ShapeRef.new(shape: AIRecommendationTargetValue, location_name: "Target"))
     AIRecommendationConstraint.struct_class = Types::AIRecommendationConstraint
 
     AIRecommendationConstraintList.member = Shapes::ShapeRef.new(shape: AIRecommendationConstraint)
@@ -3577,6 +3611,7 @@ module Aws::SageMaker
     AIRecommendationDeploymentConfiguration.add_member(:copy_count_per_instance, Shapes::ShapeRef.new(shape: AIRecommendationCopyCountPerInstance, location_name: "CopyCountPerInstance"))
     AIRecommendationDeploymentConfiguration.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentMap, location_name: "EnvironmentVariables"))
     AIRecommendationDeploymentConfiguration.add_member(:min_cpu_memory_required_in_mb, Shapes::ShapeRef.new(shape: AIRecommendationMinCpuMemoryRequiredInMb, location_name: "MinCpuMemoryRequiredInMb"))
+    AIRecommendationDeploymentConfiguration.add_member(:routing_config, Shapes::ShapeRef.new(shape: AIRecommendationRoutingConfig, location_name: "RoutingConfig"))
     AIRecommendationDeploymentConfiguration.struct_class = Types::AIRecommendationDeploymentConfiguration
 
     AIRecommendationDeploymentS3Channel.add_member(:channel_name, Shapes::ShapeRef.new(shape: AIChannelName, location_name: "ChannelName"))
@@ -3584,6 +3619,12 @@ module Aws::SageMaker
     AIRecommendationDeploymentS3Channel.struct_class = Types::AIRecommendationDeploymentS3Channel
 
     AIRecommendationDeploymentS3ChannelList.member = Shapes::ShapeRef.new(shape: AIRecommendationDeploymentS3Channel)
+
+    AIRecommendationEstimatedCost.add_member(:hourly_price, Shapes::ShapeRef.new(shape: AIRecommendationCostValue, required: true, location_name: "HourlyPrice"))
+    AIRecommendationEstimatedCost.add_member(:cost_per_million_tokens, Shapes::ShapeRef.new(shape: AIRecommendationCostValue, required: true, location_name: "CostPerMillionTokens"))
+    AIRecommendationEstimatedCost.add_member(:currency, Shapes::ShapeRef.new(shape: AIRecommendationCurrency, required: true, location_name: "Currency"))
+    AIRecommendationEstimatedCost.add_member(:price_source, Shapes::ShapeRef.new(shape: AIRecommendationPriceSource, required: true, location_name: "PriceSource"))
+    AIRecommendationEstimatedCost.struct_class = Types::AIRecommendationEstimatedCost
 
     AIRecommendationInferenceSpecification.add_member(:framework, Shapes::ShapeRef.new(shape: AIRecommendationInferenceFramework, location_name: "Framework"))
     AIRecommendationInferenceSpecification.struct_class = Types::AIRecommendationInferenceSpecification
@@ -3613,6 +3654,9 @@ module Aws::SageMaker
     AIRecommendationModelDetails.add_member(:instance_details, Shapes::ShapeRef.new(shape: AIRecommendationInstanceDetailList, location_name: "InstanceDetails"))
     AIRecommendationModelDetails.struct_class = Types::AIRecommendationModelDetails
 
+    AIRecommendationNodeSelector.add_member(:instance_type, Shapes::ShapeRef.new(shape: AIRecommendationInstanceType, required: true, location_name: "InstanceType"))
+    AIRecommendationNodeSelector.struct_class = Types::AIRecommendationNodeSelector
+
     AIRecommendationOptimizationConfigMap.key = Shapes::ShapeRef.new(shape: String)
     AIRecommendationOptimizationConfigMap.value = Shapes::ShapeRef.new(shape: String)
 
@@ -3640,6 +3684,31 @@ module Aws::SageMaker
 
     AIRecommendationPerformanceTarget.add_member(:constraints, Shapes::ShapeRef.new(shape: AIRecommendationConstraintList, required: true, location_name: "Constraints"))
     AIRecommendationPerformanceTarget.struct_class = Types::AIRecommendationPerformanceTarget
+
+    AIRecommendationPriceFilter.add_member(:field, Shapes::ShapeRef.new(shape: AIRecommendationPriceFilterField, required: true, location_name: "Field"))
+    AIRecommendationPriceFilter.add_member(:value, Shapes::ShapeRef.new(shape: AIRecommendationPriceFilterValue, required: true, location_name: "Value"))
+    AIRecommendationPriceFilter.struct_class = Types::AIRecommendationPriceFilter
+
+    AIRecommendationPriceFilterList.member = Shapes::ShapeRef.new(shape: AIRecommendationPriceFilter)
+
+    AIRecommendationPriceSource.add_member(:service_code, Shapes::ShapeRef.new(shape: AIRecommendationPriceServiceCode, required: true, location_name: "ServiceCode"))
+    AIRecommendationPriceSource.add_member(:filters, Shapes::ShapeRef.new(shape: AIRecommendationPriceFilterList, required: true, location_name: "Filters"))
+    AIRecommendationPriceSource.struct_class = Types::AIRecommendationPriceSource
+
+    AIRecommendationResourceLimits.add_member(:accelerator_limits, Shapes::ShapeRef.new(shape: AIRecommendationAcceleratorLimitList, location_name: "AcceleratorLimits"))
+    AIRecommendationResourceLimits.struct_class = Types::AIRecommendationResourceLimits
+
+    AIRecommendationRoutingConfig.add_member(:routing_strategy, Shapes::ShapeRef.new(shape: AIRecommendationRoutingStrategy, required: true, location_name: "RoutingStrategy"))
+    AIRecommendationRoutingConfig.struct_class = Types::AIRecommendationRoutingConfig
+
+    AIRecommendationTargetEvaluation.add_member(:metric, Shapes::ShapeRef.new(shape: AIRecommendationTargetEvaluationMetric, required: true, location_name: "Metric"))
+    AIRecommendationTargetEvaluation.add_member(:stat, Shapes::ShapeRef.new(shape: AIRecommendationStat, location_name: "Stat"))
+    AIRecommendationTargetEvaluation.add_member(:target, Shapes::ShapeRef.new(shape: AIRecommendationTargetValue, required: true, location_name: "Target"))
+    AIRecommendationTargetEvaluation.add_member(:value, Shapes::ShapeRef.new(shape: AIRecommendationMeasuredValue, required: true, location_name: "Value"))
+    AIRecommendationTargetEvaluation.add_member(:result, Shapes::ShapeRef.new(shape: AIRecommendationTargetResult, required: true, location_name: "Result"))
+    AIRecommendationTargetEvaluation.struct_class = Types::AIRecommendationTargetEvaluation
+
+    AIRecommendationTargetEvaluationList.member = Shapes::ShapeRef.new(shape: AIRecommendationTargetEvaluation)
 
     AIWorkloadConfigSummary.add_member(:ai_workload_config_name, Shapes::ShapeRef.new(shape: AIEntityName, required: true, location_name: "AIWorkloadConfigName"))
     AIWorkloadConfigSummary.add_member(:ai_workload_config_arn, Shapes::ShapeRef.new(shape: AIWorkloadConfigArn, required: true, location_name: "AIWorkloadConfigArn"))

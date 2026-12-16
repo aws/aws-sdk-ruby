@@ -2233,6 +2233,9 @@ module Aws::ECS
 
     class ManagedInstancesStorageConfiguration
       attr_accessor storage_size_gi_b: ::Integer
+      attr_accessor volume_type: ::String
+      attr_accessor iops: ::Integer
+      attr_accessor throughput_mi_bps: ::Integer
       SENSITIVE: []
     end
 

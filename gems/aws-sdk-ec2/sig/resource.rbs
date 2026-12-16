@@ -562,6 +562,7 @@ module Aws
                                        ]?
                                      }
                                    ],
+                                   ?max_rules: ::Integer,
                                    ?dry_run: bool
                                  ) -> SecurityGroup
                                | (?Hash[Symbol, untyped]) -> SecurityGroup

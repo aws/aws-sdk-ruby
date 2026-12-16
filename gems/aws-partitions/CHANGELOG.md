@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.1322.0 (2026-12-16)
+------------------
+
+* Feature - Updated the partitions source data that determines the AWS service regions and endpoints.
+
 1.1321.0 (2026-12-15)
 ------------------
 

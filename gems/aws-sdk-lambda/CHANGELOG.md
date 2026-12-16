@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.221.0 (2026-12-16)
+------------------
+
+* Feature - AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.
+
 1.220.0 (2026-12-14)
 ------------------
 

@@ -32,6 +32,7 @@ module Aws::SESV2
   # * {BadRequestException}
   # * {ConcurrentModificationException}
   # * {ConflictException}
+  # * {DnsSetupNotSupportedException}
   # * {InternalServiceErrorException}
   # * {InvalidNextTokenException}
   # * {LimitExceededException}
@@ -92,6 +93,16 @@ module Aws::SESV2
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::SESV2::Types::ConflictException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DnsSetupNotSupportedException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::SESV2::Types::DnsSetupNotSupportedException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

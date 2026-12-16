@@ -1578,6 +1578,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor client_secret_config: Types::SecretReference
       attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
       attr_accessor on_behalf_of_token_exchange_config: Types::OnBehalfOfTokenExchangeConfigType
+      attr_accessor token_refresh_config: Types::TokenRefreshConfigType
       attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "AWS_IAM_ID_TOKEN_JWT" | "PRIVATE_KEY_JWT")
       attr_accessor private_key_jwt_config: Types::PrivateKeyJwtConfig
       attr_accessor private_endpoint: Types::PrivateEndpoint
@@ -1590,6 +1591,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor oauth_discovery: Types::Oauth2Discovery
       attr_accessor client_id: ::String
       attr_accessor on_behalf_of_token_exchange_config: Types::OnBehalfOfTokenExchangeConfigType
+      attr_accessor token_refresh_config: Types::TokenRefreshConfigType
       attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "AWS_IAM_ID_TOKEN_JWT" | "PRIVATE_KEY_JWT")
       attr_accessor private_endpoint: Types::PrivateEndpoint
       attr_accessor private_endpoint_overrides: ::Array[Types::PrivateEndpointOverride]
@@ -6222,6 +6224,11 @@ module Aws::BedrockAgentCoreControl
     class TokenExchangeGrantTypeConfigType
       attr_accessor actor_token_content: ("NONE" | "M2M" | "AWS_IAM_ID_TOKEN_JWT")
       attr_accessor actor_token_scopes: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class TokenRefreshConfigType
+      attr_accessor refresh_before_expiry_seconds: ::Integer
       SENSITIVE: []
     end
 

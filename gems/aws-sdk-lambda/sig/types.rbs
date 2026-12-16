@@ -139,6 +139,19 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class CancelDurableExecutionJobRequest
+      attr_accessor function_name: ::String
+      attr_accessor job_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelDurableExecutionJobResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      SENSITIVE: []
+    end
+
     class CapacityProvider
       attr_accessor capacity_provider_arn: ::String
       attr_accessor state: ("Pending" | "Active" | "Failed" | "Deleting")
@@ -207,6 +220,7 @@ module Aws::Lambda
     class ChainedInvokeOptions
       attr_accessor function_name: ::String
       attr_accessor tenant_id: ::String
+      attr_accessor client_context: ::String
       attr_accessor x_amzn_trace_id: ::String
       SENSITIVE: []
     end
@@ -624,6 +638,17 @@ module Aws::Lambda
     class DurableExecutionAlreadyStartedException
       attr_accessor type: ::String
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class DurableExecutionJob
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      attr_accessor end_timestamp: ::Time
+      attr_accessor qualifier: ::String
+      attr_accessor dry_run: bool
       SENSITIVE: []
     end
 
@@ -1069,6 +1094,23 @@ module Aws::Lambda
     class GetDurableExecutionHistoryResponse
       attr_accessor events: ::Array[Types::Event]
       attr_accessor next_marker: ::String
+      SENSITIVE: []
+    end
+
+    class GetDurableExecutionJobRequest
+      attr_accessor function_name: ::String
+      attr_accessor job_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetDurableExecutionJobResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      attr_accessor end_timestamp: ::Time
+      attr_accessor failure_reason: ::String
+      attr_accessor stop_durable_executions_by_function_details: Types::StopDurableExecutionsByFunctionDetails
       SENSITIVE: []
     end
 
@@ -1586,6 +1628,23 @@ module Aws::Lambda
     class ListCodeSigningConfigsResponse
       attr_accessor next_marker: ::String
       attr_accessor code_signing_configs: ::Array[Types::CodeSigningConfig]
+      SENSITIVE: []
+    end
+
+    class ListDurableExecutionJobsRequest
+      attr_accessor function_name: ::String
+      attr_accessor qualifier: ::String
+      attr_accessor job_statuses: ::Array[("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")]
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor dry_run: bool
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListDurableExecutionJobsResponse
+      attr_accessor jobs: ::Array[Types::DurableExecutionJob]
+      attr_accessor next_marker: ::String
       SENSITIVE: []
     end
 
@@ -2276,6 +2335,35 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class StopDurableExecutionsByFunctionDetails
+      attr_accessor qualifier: ::String
+      attr_accessor execution_statuses: ::Array[("RUNNING" | "PAUSED")]
+      attr_accessor started_before: ::Time
+      attr_accessor dry_run: bool
+      attr_accessor approximate_executions_to_stop_count: ::Integer
+      attr_accessor stopped_execution_count: ::Integer
+      attr_accessor stop_reason: ::String
+      SENSITIVE: []
+    end
+
+    class StopDurableExecutionsByFunctionRequest
+      attr_accessor function_name: ::String
+      attr_accessor execution_statuses: ::Array[("RUNNING" | "PAUSED")]
+      attr_accessor qualifier: ::String
+      attr_accessor started_before: ::Time
+      attr_accessor stop_reason: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class StopDurableExecutionsByFunctionResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      SENSITIVE: []
+    end
+
     class SubnetIPAddressLimitReachedException
       attr_accessor type: ::String
       attr_accessor message: ::String
@@ -2309,7 +2397,7 @@ module Aws::Lambda
       attr_accessor retry_after_seconds: ::String
       attr_accessor type: ::String
       attr_accessor message: ::String
-      attr_accessor reason: ("ConcurrentInvocationLimitExceeded" | "FunctionInvocationRateLimitExceeded" | "ReservedFunctionConcurrentInvocationLimitExceeded" | "ReservedFunctionInvocationRateLimitExceeded" | "CallerRateLimitExceeded" | "ConcurrentSnapshotCreateLimitExceeded")
+      attr_accessor reason: ("ConcurrentInvocationLimitExceeded" | "FunctionInvocationRateLimitExceeded" | "ReservedFunctionConcurrentInvocationLimitExceeded" | "ReservedFunctionInvocationRateLimitExceeded" | "CallerRateLimitExceeded" | "ConcurrentSnapshotCreateLimitExceeded" | "ConcurrentJobLimitExceeded")
       SENSITIVE: []
     end
 

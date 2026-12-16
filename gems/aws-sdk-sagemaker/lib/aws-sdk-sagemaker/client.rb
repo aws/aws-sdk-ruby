@@ -1529,9 +1529,12 @@ module Aws::SageMaker
     #   configuration to use for this recommendation job.
     #
     # @option params [required, Types::AIRecommendationPerformanceTarget] :performance_target
-    #   The performance targets for the recommendation job. Specify
-    #   constraints on metrics such as time to first token (`ttft-ms`),
-    #   `throughput`, or `cost`.
+    #   The performance targets for the recommendation job. Specify a
+    #   constraint on a metric such as time to first token (`ttft-ms`),
+    #   `throughput`, or `cost`. Where numeric performance targets are
+    #   enabled, you can also set a `Target` on the constraint, such as a p90
+    #   `ttft-ms` of at most 300 milliseconds, and the service lists the
+    #   recommendations that meet it first.
     #
     # @option params [required, String] :role_arn
     #   The Amazon Resource Name (ARN) of an IAM role that enables Amazon
@@ -1543,18 +1546,28 @@ module Aws::SageMaker
     #
     # @option params [Boolean] :optimize_model
     #   Whether to allow model optimization techniques such as quantization,
-    #   speculative decoding, and kernel tuning. The default is `true`.
+    #   speculative decoding, and kernel tuning. The default is `true`. For a
+    #   numeric performance target on `requests-per-second`, model
+    #   optimization can use your dataset to train a speculative-decoding
+    #   draft model. Before you set `OptimizeModel` to `true` with such a
+    #   target, create the AIWorkloadConfig with a `DatasetConfig`. Otherwise,
+    #   the service rejects the request or the job fails. To run without a
+    #   dataset, set `OptimizeModel` to `false`.
     #
     # @option params [Types::AIRecommendationComputeSpec] :compute_spec
     #   The compute resource specification for the recommendation job. You can
     #   specify up to 3 instance types to consider, and optionally provide
-    #   capacity reservation configuration.
+    #   capacity reservation configuration. Use `ResourceLimits` to cap the
+    #   accelerator devices that a recommended deployment can use on each
+    #   instance type.
     #
     # @option params [Types::AIAdapterSource] :adapter_source
     #   The LoRA adapter source for the recommendation job. Specify either a
     #   list of model package ARNs or Amazon S3 URIs for your LoRA adapters.
     #   When this parameter is absent, the recommendation job runs without
-    #   LoRA adapter support.
+    #   LoRA adapter support. With LoRA adapters, a `Target` on `ttft-ms`,
+    #   `throughput`, or `cost` isn't applied, and a `Target` on any other
+    #   metric is rejected.
     #
     # @option params [Array<Types::Tag>] :tags
     #   The metadata that you apply to Amazon Web Services resources to help
@@ -1586,7 +1599,9 @@ module Aws::SageMaker
     #     performance_target: { # required
     #       constraints: [ # required
     #         {
-    #           metric: "ttft-ms", # required, accepts ttft-ms, throughput, cost
+    #           metric: "ttft-ms", # required, accepts ttft-ms, throughput, cost, request-latency-ms, requests-per-second, cost-per-million-tokens
+    #           stat: "average", # accepts average, p50, p90, p95, p99, max, min
+    #           target: 1.0,
     #         },
     #       ],
     #     },
@@ -1600,6 +1615,16 @@ module Aws::SageMaker
     #       capacity_reservation_config: {
     #         capacity_reservation_preference: "capacity-reservations-only", # accepts capacity-reservations-only
     #         ml_reservation_arns: ["AIMlReservationArn"],
+    #       },
+    #       resource_limits: {
+    #         accelerator_limits: [
+    #           {
+    #             selector: { # required
+    #               instance_type: "ml.g5.xlarge", # required, accepts ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.12xlarge, ml.g5.16xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.p5.4xlarge, ml.p5.48xlarge, ml.p5e.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge
+    #             },
+    #             max_accelerator_devices: 1, # required
+    #           },
+    #         ],
     #       },
     #     },
     #     adapter_source: {
@@ -15425,7 +15450,9 @@ module Aws::SageMaker
     #   resp.ai_workload_config_identifier #=> String
     #   resp.optimize_model #=> Boolean
     #   resp.performance_target.constraints #=> Array
-    #   resp.performance_target.constraints[0].metric #=> String, one of "ttft-ms", "throughput", "cost"
+    #   resp.performance_target.constraints[0].metric #=> String, one of "ttft-ms", "throughput", "cost", "request-latency-ms", "requests-per-second", "cost-per-million-tokens"
+    #   resp.performance_target.constraints[0].stat #=> String, one of "average", "p50", "p90", "p95", "p99", "max", "min"
+    #   resp.performance_target.constraints[0].target #=> Float
     #   resp.recommendations #=> Array
     #   resp.recommendations[0].recommendation_description #=> String
     #   resp.recommendations[0].optimization_details #=> Array
@@ -15448,6 +15475,7 @@ module Aws::SageMaker
     #   resp.recommendations[0].deployment_configuration.environment_variables #=> Hash
     #   resp.recommendations[0].deployment_configuration.environment_variables["EnvironmentKey"] #=> String
     #   resp.recommendations[0].deployment_configuration.min_cpu_memory_required_in_mb #=> Integer
+    #   resp.recommendations[0].deployment_configuration.routing_config.routing_strategy #=> String, one of "LEAST_OUTSTANDING_REQUESTS", "RANDOM"
     #   resp.recommendations[0].ai_benchmark_job_arn #=> String
     #   resp.recommendations[0].expected_performance #=> Array
     #   resp.recommendations[0].expected_performance[0].metric #=> String
@@ -15460,12 +15488,28 @@ module Aws::SageMaker
     #   resp.recommendations[0].adapter_details.s3_uris #=> Array
     #   resp.recommendations[0].adapter_details.s3_uris[0].adapter_id #=> String
     #   resp.recommendations[0].adapter_details.s3_uris[0].s3_uri #=> String
+    #   resp.recommendations[0].target_evaluations #=> Array
+    #   resp.recommendations[0].target_evaluations[0].metric #=> String, one of "ttft-ms", "throughput", "cost", "request-latency-ms", "requests-per-second", "cost-per-million-tokens", "concurrency"
+    #   resp.recommendations[0].target_evaluations[0].stat #=> String, one of "average", "p50", "p90", "p95", "p99", "max", "min"
+    #   resp.recommendations[0].target_evaluations[0].target #=> Float
+    #   resp.recommendations[0].target_evaluations[0].value #=> Float
+    #   resp.recommendations[0].target_evaluations[0].result #=> String, one of "MET", "NOT_MET"
+    #   resp.recommendations[0].estimated_cost.hourly_price #=> Float
+    #   resp.recommendations[0].estimated_cost.cost_per_million_tokens #=> Float
+    #   resp.recommendations[0].estimated_cost.currency #=> String, one of "USD"
+    #   resp.recommendations[0].estimated_cost.price_source.service_code #=> String
+    #   resp.recommendations[0].estimated_cost.price_source.filters #=> Array
+    #   resp.recommendations[0].estimated_cost.price_source.filters[0].field #=> String
+    #   resp.recommendations[0].estimated_cost.price_source.filters[0].value #=> String
     #   resp.role_arn #=> String
     #   resp.compute_spec.instance_types #=> Array
     #   resp.compute_spec.instance_types[0] #=> String, one of "ml.g5.xlarge", "ml.g5.2xlarge", "ml.g5.4xlarge", "ml.g5.8xlarge", "ml.g5.12xlarge", "ml.g5.16xlarge", "ml.g5.24xlarge", "ml.g5.48xlarge", "ml.g6.xlarge", "ml.g6.2xlarge", "ml.g6.4xlarge", "ml.g6.8xlarge", "ml.g6.12xlarge", "ml.g6.16xlarge", "ml.g6.24xlarge", "ml.g6.48xlarge", "ml.g6e.xlarge", "ml.g6e.2xlarge", "ml.g6e.4xlarge", "ml.g6e.8xlarge", "ml.g6e.12xlarge", "ml.g6e.16xlarge", "ml.g6e.24xlarge", "ml.g6e.48xlarge", "ml.g7.2xlarge", "ml.g7.4xlarge", "ml.g7.8xlarge", "ml.g7.12xlarge", "ml.g7.24xlarge", "ml.g7.48xlarge", "ml.g7e.2xlarge", "ml.g7e.4xlarge", "ml.g7e.8xlarge", "ml.g7e.12xlarge", "ml.g7e.24xlarge", "ml.g7e.48xlarge", "ml.p3.2xlarge", "ml.p3.8xlarge", "ml.p3.16xlarge", "ml.p4d.24xlarge", "ml.p4de.24xlarge", "ml.p5.4xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.p6-b200.48xlarge"
     #   resp.compute_spec.capacity_reservation_config.capacity_reservation_preference #=> String, one of "capacity-reservations-only"
     #   resp.compute_spec.capacity_reservation_config.ml_reservation_arns #=> Array
     #   resp.compute_spec.capacity_reservation_config.ml_reservation_arns[0] #=> String
+    #   resp.compute_spec.resource_limits.accelerator_limits #=> Array
+    #   resp.compute_spec.resource_limits.accelerator_limits[0].selector.instance_type #=> String, one of "ml.g5.xlarge", "ml.g5.2xlarge", "ml.g5.4xlarge", "ml.g5.8xlarge", "ml.g5.12xlarge", "ml.g5.16xlarge", "ml.g5.24xlarge", "ml.g5.48xlarge", "ml.g6.xlarge", "ml.g6.2xlarge", "ml.g6.4xlarge", "ml.g6.8xlarge", "ml.g6.12xlarge", "ml.g6.16xlarge", "ml.g6.24xlarge", "ml.g6.48xlarge", "ml.g6e.xlarge", "ml.g6e.2xlarge", "ml.g6e.4xlarge", "ml.g6e.8xlarge", "ml.g6e.12xlarge", "ml.g6e.16xlarge", "ml.g6e.24xlarge", "ml.g6e.48xlarge", "ml.g7.2xlarge", "ml.g7.4xlarge", "ml.g7.8xlarge", "ml.g7.12xlarge", "ml.g7.24xlarge", "ml.g7.48xlarge", "ml.g7e.2xlarge", "ml.g7e.4xlarge", "ml.g7e.8xlarge", "ml.g7e.12xlarge", "ml.g7e.24xlarge", "ml.g7e.48xlarge", "ml.p3.2xlarge", "ml.p3.8xlarge", "ml.p3.16xlarge", "ml.p4d.24xlarge", "ml.p4de.24xlarge", "ml.p5.4xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.p6-b200.48xlarge"
+    #   resp.compute_spec.resource_limits.accelerator_limits[0].max_accelerator_devices #=> Integer
     #   resp.adapter_source.model_package_arns #=> Array
     #   resp.adapter_source.model_package_arns[0].adapter_id #=> String
     #   resp.adapter_source.model_package_arns[0].model_package_arn #=> String
@@ -38472,7 +38516,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.425.0'
+      context[:gem_version] = '1.426.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

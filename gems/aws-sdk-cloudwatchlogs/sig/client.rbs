@@ -1373,12 +1373,32 @@ module Aws
                                      log_group_name: ::String,
                                      filter_name: ::String,
                                      filter_pattern: ::String,
-                                     destination_arn: ::String,
+                                     ?destination_arn: ::String,
                                      ?role_arn: ::String,
                                      ?distribution: ("Random" | "ByLogStream"),
                                      ?apply_on_transformed_logs: bool,
                                      ?field_selection_criteria: ::String,
-                                     ?emit_system_fields: Array[::String]
+                                     ?emit_system_fields: Array[::String],
+                                     ?otlp_destination: {
+                                       endpoint: ::String?,
+                                       logs_endpoint: ::String?,
+                                       traces_endpoint: ::String?,
+                                       max_payload_size_in_bytes: ::Integer?,
+                                       headers: Hash[::String, ::String]?,
+                                       authentication: {
+                                         api_key: {
+                                           header_name: ::String,
+                                           secret_arn: ::String
+                                         }?,
+                                         bearer_token: {
+                                           secret_arn: ::String
+                                         }?,
+                                         http_basic: {
+                                           username: ::String,
+                                           secret_arn: ::String
+                                         }?
+                                       }
+                                     }
                                    ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 

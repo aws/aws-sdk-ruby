@@ -16938,6 +16938,14 @@ module Aws::EC2
     # @option params [Array<Types::TagSpecification>] :tag_specifications
     #   The tags to assign to the security group.
     #
+    # @option params [Integer] :max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group. Use this parameter to set a limit that differs from your quota
+    #   for inbound or outbound rules per security group. The value applies
+    #   separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+    #   outbound rules. The value must be at least 1 and can't exceed your
+    #   quota for security group rules per network interface.
+    #
     # @option params [Boolean] :dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -16949,6 +16957,7 @@ module Aws::EC2
     #   * {Types::CreateSecurityGroupResult#group_id #group_id} => String
     #   * {Types::CreateSecurityGroupResult#tags #tags} => Array&lt;Types::Tag&gt;
     #   * {Types::CreateSecurityGroupResult#security_group_arn #security_group_arn} => String
+    #   * {Types::CreateSecurityGroupResult#max_rules #max_rules} => Integer
     #
     #
     # @example Example: To create a security group for a VPC
@@ -16983,6 +16992,7 @@ module Aws::EC2
     #         ],
     #       },
     #     ],
+    #     max_rules: 1,
     #     dry_run: false,
     #   })
     #
@@ -16993,6 +17003,7 @@ module Aws::EC2
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
     #   resp.security_group_arn #=> String
+    #   resp.max_rules #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecurityGroup AWS API Documentation
     #
@@ -47482,6 +47493,10 @@ module Aws::EC2
     #   resp.security_groups[0].tags[0].value #=> String
     #   resp.security_groups[0].vpc_id #=> String
     #   resp.security_groups[0].security_group_arn #=> String
+    #   resp.security_groups[0].max_rules #=> Integer
+    #   resp.security_groups[0].max_rules_update.value #=> Integer
+    #   resp.security_groups[0].max_rules_update.status #=> String, one of "modify-in-progress", "modify-complete", "modify-failed"
+    #   resp.security_groups[0].max_rules_update.message #=> String
     #   resp.security_groups[0].owner_id #=> String
     #   resp.security_groups[0].group_name #=> String
     #   resp.security_groups[0].description #=> String
@@ -65674,6 +65689,7 @@ module Aws::EC2
     #   resp.security_group_for_vpcs[0].tags[0].key #=> String
     #   resp.security_group_for_vpcs[0].tags[0].value #=> String
     #   resp.security_group_for_vpcs[0].primary_vpc_id #=> String
+    #   resp.security_group_for_vpcs[0].max_rules #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetSecurityGroupsForVpc AWS API Documentation
     #
@@ -72902,6 +72918,74 @@ module Aws::EC2
     # @param [Hash] params ({})
     def modify_route_server(params = {}, options = {})
       req = build_request(:modify_route_server, params)
+      req.send_request(options)
+    end
+
+    # Modifies an attribute of the specified security group. To modify the
+    # maximum number of inbound or outbound rules, specify `MaxRules`. If
+    # you don't specify an attribute, the request fails. Use `MaxRules` to
+    # set a limit for one security group that differs from your quota for
+    # inbound or outbound rules per security group. The value applies
+    # separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+    # outbound rules.
+    #
+    # The update is asynchronous. The operation returns `maxRulesUpdate`
+    # with a status of `modify-in-progress`. To check the result, use
+    # DescribeSecurityGroups. The update fails if the security group has
+    # more rules than the new value, or if a network interface that uses the
+    # security group would exceed its quota for security group rules per
+    # network interface. If another update is in progress, the request fails
+    # with an `IncorrectState` error. To remove `MaxRules`, use
+    # ResetSecurityGroupAttribute.
+    #
+    # For more information about `MaxRules` and security group quotas, see
+    # [Amazon VPC quotas][1] in the *Amazon VPC User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups
+    #
+    # @option params [required, String] :group_id
+    #   The ID of the security group.
+    #
+    # @option params [Integer] :max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group. The value must be at least 1 and can't exceed your quota for
+    #   security group rules per network interface. If the security group has
+    #   a `MaxRules` value, the new value must differ from it.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::ModifySecurityGroupAttributeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ModifySecurityGroupAttributeResult#group_id #group_id} => String
+    #   * {Types::ModifySecurityGroupAttributeResult#max_rules_update #max_rules_update} => Types::MaxRulesUpdate
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.modify_security_group_attribute({
+    #     group_id: "SecurityGroupId", # required
+    #     max_rules: 1,
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.group_id #=> String
+    #   resp.max_rules_update.value #=> Integer
+    #   resp.max_rules_update.status #=> String, one of "modify-in-progress", "modify-complete", "modify-failed"
+    #   resp.max_rules_update.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute AWS API Documentation
+    #
+    # @overload modify_security_group_attribute(params = {})
+    # @param [Hash] params ({})
+    def modify_security_group_attribute(params = {}, options = {})
+      req = build_request(:modify_security_group_attribute, params)
       req.send_request(options)
     end
 
@@ -81345,6 +81429,66 @@ module Aws::EC2
       req.send_request(options)
     end
 
+    # Resets an attribute of the specified security group to its default
+    # value. To reset `MaxRules` and use your account-level quota for
+    # inbound or outbound rules per security group, specify `maxRules` for
+    # `Attribute`.
+    #
+    # The reset is asynchronous. To check the result, use
+    # DescribeSecurityGroups. The reset fails if the security group has more
+    # rules than that quota, or if a network interface that uses the
+    # security group would exceed one of its security group quotas. If
+    # another update is in progress, the request fails with an
+    # `IncorrectState` error.
+    #
+    # For more information about `MaxRules` and security group quotas, see
+    # [Amazon VPC quotas][1] in the *Amazon VPC User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups
+    #
+    # @option params [required, String] :group_id
+    #   The ID of the security group.
+    #
+    # @option params [required, String] :attribute
+    #   The name of the attribute to reset. Specify `maxRules`.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::ResetSecurityGroupAttributeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ResetSecurityGroupAttributeResult#group_id #group_id} => String
+    #   * {Types::ResetSecurityGroupAttributeResult#max_rules_update #max_rules_update} => Types::MaxRulesUpdate
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.reset_security_group_attribute({
+    #     group_id: "SecurityGroupId", # required
+    #     attribute: "maxRules", # required, accepts maxRules
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.group_id #=> String
+    #   resp.max_rules_update.value #=> Integer
+    #   resp.max_rules_update.status #=> String, one of "modify-in-progress", "modify-complete", "modify-failed"
+    #   resp.max_rules_update.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute AWS API Documentation
+    #
+    # @overload reset_security_group_attribute(params = {})
+    # @param [Hash] params ({})
+    def reset_security_group_attribute(params = {}, options = {})
+      req = build_request(:reset_security_group_attribute, params)
+      req.send_request(options)
+    end
+
     # Resets permission settings for the specified snapshot.
     #
     # For more information about modifying snapshot permissions, see [Share
@@ -86016,7 +86160,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.680.0'
+      context[:gem_version] = '1.681.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

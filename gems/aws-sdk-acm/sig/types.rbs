@@ -168,7 +168,7 @@ module Aws::ACM
       attr_accessor acme_domain_validation_arn: ::String
       attr_accessor acme_endpoint_arn: ::String
       attr_accessor domain_name: ::String
-      attr_accessor prevalidation_type: ("DNS_PREVALIDATION")
+      attr_accessor prevalidation_type: ("DNS_PREVALIDATION" | "DNS")
       attr_accessor prevalidation_details: Types::PrevalidationDetails
       attr_accessor status: ("VALIDATING" | "VALID" | "INVALID" | "DELETING")
       attr_accessor failure_details: Types::FailureDetails
@@ -181,7 +181,7 @@ module Aws::ACM
       attr_accessor acme_domain_validation_arn: ::String
       attr_accessor acme_endpoint_arn: ::String
       attr_accessor domain_name: ::String
-      attr_accessor prevalidation_type: ("DNS_PREVALIDATION")
+      attr_accessor prevalidation_type: ("DNS_PREVALIDATION" | "DNS")
       attr_accessor prevalidation_details: Types::PrevalidationDetails
       attr_accessor status: ("VALIDATING" | "VALID" | "INVALID" | "DELETING")
       attr_accessor failure_details: Types::FailureDetails

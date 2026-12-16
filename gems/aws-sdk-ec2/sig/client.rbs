@@ -3249,6 +3249,7 @@ module Aws
         def group_id: () -> ::String
         def tags: () -> ::Array[Types::Tag]
         def security_group_arn: () -> ::String
+        def max_rules: () -> ::Integer
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#create_security_group-instance_method
       def create_security_group: (
@@ -3266,6 +3267,7 @@ module Aws
                                        ]?
                                      }
                                    ],
+                                   ?max_rules: ::Integer,
                                    ?dry_run: bool
                                  ) -> _CreateSecurityGroupResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSecurityGroupResponseSuccess
@@ -13706,6 +13708,19 @@ module Aws
                                ) -> _ModifyRouteServerResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyRouteServerResponseSuccess
 
+      interface _ModifySecurityGroupAttributeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ModifySecurityGroupAttributeResult]
+        def group_id: () -> ::String
+        def max_rules_update: () -> Types::MaxRulesUpdate
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#modify_security_group_attribute-instance_method
+      def modify_security_group_attribute: (
+                                             group_id: ::String,
+                                             ?max_rules: ::Integer,
+                                             ?dry_run: bool
+                                           ) -> _ModifySecurityGroupAttributeResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifySecurityGroupAttributeResponseSuccess
+
       interface _ModifySecurityGroupRulesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ModifySecurityGroupRulesResult]
         def return: () -> bool
@@ -15438,6 +15453,19 @@ module Aws
                                                ?source_dest_check: ::String
                                              ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _ResetSecurityGroupAttributeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ResetSecurityGroupAttributeResult]
+        def group_id: () -> ::String
+        def max_rules_update: () -> Types::MaxRulesUpdate
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#reset_security_group_attribute-instance_method
+      def reset_security_group_attribute: (
+                                            group_id: ::String,
+                                            attribute: ("maxRules"),
+                                            ?dry_run: bool
+                                          ) -> _ResetSecurityGroupAttributeResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ResetSecurityGroupAttributeResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#reset_snapshot_attribute-instance_method
       def reset_snapshot_attribute: (

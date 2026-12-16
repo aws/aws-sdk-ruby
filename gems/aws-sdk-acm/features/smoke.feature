@@ -8,12 +8,12 @@
 Feature: Smoke tests for ACM
 
   @acm @smoke
-  Scenario: SearchCertificatesSuccess
+  Scenario: ListCertificatesSuccess
     Given I create a 'Aws::ACM' client with config:
       """
 {"region":"us-west-2","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'search_certificates' with params:
+    When I call the operation 'list_certificates' with params:
       """
 {}
       """
@@ -32,12 +32,12 @@ Feature: Smoke tests for ACM
     Then I expect an error was raised
 
   @acm @smoke
-  Scenario: ListCertificatesSuccess
+  Scenario: SearchCertificatesSuccess
     Given I create a 'Aws::ACM' client with config:
       """
 {"region":"us-west-2","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_certificates' with params:
+    When I call the operation 'search_certificates' with params:
       """
 {}
       """

@@ -148,6 +148,12 @@ module Aws::SESV2
       SENSITIVE: []
     end
 
+    class ConfigurationSetListManagementOptions
+      attr_accessor contact_list_name: ::String
+      attr_accessor topic_name: ::String
+      SENSITIVE: []
+    end
+
     class ConflictException < Aws::EmptyStructure
     end
 
@@ -156,7 +162,85 @@ module Aws::SESV2
       attr_accessor topic_preferences: ::Array[Types::TopicPreference]
       attr_accessor topic_default_preferences: ::Array[Types::TopicPreference]
       attr_accessor unsubscribe_all: bool
+      attr_accessor attributes_data: ::String
       attr_accessor last_updated_timestamp: ::Time
+      attr_accessor contact_expiry_time: ::Time
+      attr_accessor default_subscription_status: ("INHERIT" | "OPT_OUT")
+      SENSITIVE: [:attributes_data]
+    end
+
+    class ContactAttributeBooleanExpression
+      attr_accessor attribute_name: ::String
+      attr_accessor operator: ("IS_TRUE" | "IS_FALSE")
+      SENSITIVE: []
+    end
+
+    class ContactAttributeDateExpression
+      attr_accessor attribute_name: ::String
+      attr_accessor operator: ("BEFORE" | "AFTER")
+      attr_accessor value: ::Time
+      SENSITIVE: [:value]
+    end
+
+    class ContactAttributeExistenceExpression
+      attr_accessor attribute_name: ::String
+      attr_accessor operator: ("EXISTS" | "NOT_EXISTS")
+      SENSITIVE: []
+    end
+
+    class ContactAttributeExpression
+      attr_accessor string_expression: Types::ContactAttributeStringExpression
+      attr_accessor number_expression: Types::ContactAttributeNumberExpression
+      attr_accessor boolean_expression: Types::ContactAttributeBooleanExpression
+      attr_accessor date_expression: Types::ContactAttributeDateExpression
+      attr_accessor existence_expression: Types::ContactAttributeExistenceExpression
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class StringExpression < ContactAttributeExpression
+      end
+      class NumberExpression < ContactAttributeExpression
+      end
+      class BooleanExpression < ContactAttributeExpression
+      end
+      class DateExpression < ContactAttributeExpression
+      end
+      class ExistenceExpression < ContactAttributeExpression
+      end
+      class Unknown < ContactAttributeExpression
+      end
+    end
+
+    class ContactAttributeFilter
+      attr_accessor logical_operator: ("AND" | "OR")
+      attr_accessor filter_groups: ::Array[Types::ContactAttributeFilterGroup]
+      SENSITIVE: []
+    end
+
+    class ContactAttributeFilterGroup
+      attr_accessor logical_operator: ("AND" | "OR")
+      attr_accessor expressions: ::Array[Types::ContactAttributeExpression]
+      SENSITIVE: []
+    end
+
+    class ContactAttributeNumberExpression
+      attr_accessor attribute_name: ::String
+      attr_accessor operator: ("EQUALS" | "NOT_EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUAL" | "LESS_THAN" | "LESS_THAN_OR_EQUAL")
+      attr_accessor values: ::Array[::Float]
+      attr_accessor value: ::Float
+      SENSITIVE: [:values, :value]
+    end
+
+    class ContactAttributeStringExpression
+      attr_accessor attribute_name: ::String
+      attr_accessor operator: ("EQUALS" | "NOT_EQUALS" | "CONTAINS" | "NOT_CONTAINS")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: [:values]
+    end
+
+    class ContactAttributesSchemaDetail
+      attr_accessor type: ("STRING" | "NUMBER" | "BOOLEAN" | "DATE")
+      attr_accessor status: ("PENDING" | "ACTIVE")
       SENSITIVE: []
     end
 
@@ -169,7 +253,22 @@ module Aws::SESV2
     class ContactListDestination
       attr_accessor contact_list_name: ::String
       attr_accessor contact_list_import_action: ("DELETE" | "PUT")
+      attr_accessor email_address_validation: Types::EmailAddressValidation
       SENSITIVE: []
+    end
+
+    class ContactListOptions
+      attr_accessor no_contact_list_options: Types::NoContactListOptions
+      attr_accessor list_management_options: Types::ConfigurationSetListManagementOptions
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class NoContactListOptions < ContactListOptions
+      end
+      class ListManagementOptions < ContactListOptions
+      end
+      class Unknown < ContactListOptions
+      end
     end
 
     class Content
@@ -199,6 +298,7 @@ module Aws::SESV2
       attr_accessor vdm_options: Types::VdmOptions
       attr_accessor archiving_options: Types::ArchivingOptions
       attr_accessor message_security_options: Types::MessageSecurityOptions
+      attr_accessor contact_list_options: Types::ContactListOptions
       SENSITIVE: []
     end
 
@@ -210,6 +310,7 @@ module Aws::SESV2
       attr_accessor topics: ::Array[Types::Topic]
       attr_accessor description: ::String
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor attributes_schema: ::Hash[::String, ("STRING" | "NUMBER" | "BOOLEAN" | "DATE")]
       SENSITIVE: []
     end
 
@@ -222,7 +323,8 @@ module Aws::SESV2
       attr_accessor topic_preferences: ::Array[Types::TopicPreference]
       attr_accessor unsubscribe_all: bool
       attr_accessor attributes_data: ::String
-      SENSITIVE: []
+      attr_accessor default_subscription_status: ("INHERIT" | "OPT_OUT")
+      SENSITIVE: [:attributes_data]
     end
 
     class CreateContactResponse < Aws::EmptyStructure
@@ -264,6 +366,23 @@ module Aws::SESV2
       attr_accessor report_id: ::String
       attr_accessor deliverability_test_status: ("IN_PROGRESS" | "COMPLETED")
       SENSITIVE: []
+    end
+
+    class CreateDnsSetupUrlRequest
+      attr_accessor email_identity: ::String
+      attr_accessor dkim: Types::DnsSetupDkim
+      attr_accessor mail_from: Types::DnsSetupMailFrom
+      attr_accessor dmarc: Types::DnsSetupDmarc
+      attr_accessor tracking: Types::DnsSetupTracking
+      attr_accessor bimi: Types::DnsSetupBimi
+      SENSITIVE: []
+    end
+
+    class CreateDnsSetupUrlResponse
+      attr_accessor setup_url: ::String
+      attr_accessor setup_records: Types::DnsSetupRecords
+      attr_accessor dns_provider: ::String
+      SENSITIVE: [:setup_url]
     end
 
     class CreateEmailIdentityPolicyRequest
@@ -581,6 +700,44 @@ module Aws::SESV2
       SENSITIVE: [:domain_signing_private_key]
     end
 
+    class DnsSetupBimi
+      attr_accessor logo_url: ::String
+      attr_accessor certificate_url: ::String
+      SENSITIVE: []
+    end
+
+    class DnsSetupDkim < Aws::EmptyStructure
+    end
+
+    class DnsSetupDmarc < Aws::EmptyStructure
+    end
+
+    class DnsSetupMailFrom < Aws::EmptyStructure
+    end
+
+    class DnsSetupNotSupportedException < Aws::EmptyStructure
+    end
+
+    class DnsSetupRecords
+      attr_accessor dkim: Types::DnsSetupRecordsResult
+      attr_accessor mail_from: Types::DnsSetupRecordsResult
+      attr_accessor dmarc: Types::DnsSetupRecordsResult
+      attr_accessor tracking: Types::DnsSetupRecordsResult
+      attr_accessor bimi: Types::DnsSetupRecordsResult
+      SENSITIVE: []
+    end
+
+    class DnsSetupRecordsResult
+      attr_accessor outcome: ("INCLUDED" | "SKIPPED")
+      attr_accessor reason: ("EXISTING_RECORD" | "CONFLICT" | "NOT_CONFIGURED" | "EXTERNAL_KEY")
+      SENSITIVE: []
+    end
+
+    class DnsSetupTracking
+      attr_accessor subdomain_prefix: ::String
+      SENSITIVE: []
+    end
+
     class DomainDeliverabilityCampaign
       attr_accessor campaign_id: ::String
       attr_accessor image_url: ::String
@@ -627,6 +784,12 @@ module Aws::SESV2
 
     class EmailAddressInsightsVerdict
       attr_accessor confidence_verdict: ("LOW" | "MEDIUM" | "HIGH")
+      SENSITIVE: []
+    end
+
+    class EmailAddressValidation
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor confidence_verdict_threshold: ("MEDIUM" | "HIGH" | "MANAGED")
       SENSITIVE: []
     end
 
@@ -783,6 +946,7 @@ module Aws::SESV2
       attr_accessor vdm_options: Types::VdmOptions
       attr_accessor archiving_options: Types::ArchivingOptions
       attr_accessor message_security_options: Types::MessageSecurityOptions
+      attr_accessor contact_list_options: Types::ContactListOptions
       SENSITIVE: []
     end
 
@@ -798,6 +962,7 @@ module Aws::SESV2
       attr_accessor created_timestamp: ::Time
       attr_accessor last_updated_timestamp: ::Time
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor attributes_schema_details: ::Hash[::String, Types::ContactAttributesSchemaDetail]
       SENSITIVE: []
     end
 
@@ -816,7 +981,9 @@ module Aws::SESV2
       attr_accessor attributes_data: ::String
       attr_accessor created_timestamp: ::Time
       attr_accessor last_updated_timestamp: ::Time
-      SENSITIVE: []
+      attr_accessor contact_expiry_time: ::Time
+      attr_accessor default_subscription_status: ("INHERIT" | "OPT_OUT")
+      SENSITIVE: [:attributes_data]
     end
 
     class GetCustomVerificationEmailTemplateRequest
@@ -986,6 +1153,17 @@ module Aws::SESV2
       SENSITIVE: []
     end
 
+    class GetHealthRequest < Aws::EmptyStructure
+    end
+
+    class GetHealthResponse
+      attr_accessor score: ::Integer
+      attr_accessor status: ("HEALTHY" | "INFO" | "WARNING" | "INSUFFICIENT_DATA" | "DISABLED")
+      attr_accessor last_updated_timestamp: ::Time
+      attr_accessor vitals: ::Array[Types::HealthVital]
+      SENSITIVE: []
+    end
+
     class GetImportJobRequest
       attr_accessor job_id: ::String
       SENSITIVE: []
@@ -1033,6 +1211,16 @@ module Aws::SESV2
       SENSITIVE: []
     end
 
+    class GetRecommendationRequest
+      attr_accessor recommendation_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetRecommendationResponse
+      attr_accessor recommendation: Types::RecommendationDetails
+      SENSITIVE: []
+    end
+
     class GetReputationEntityRequest
       attr_accessor reputation_entity_reference: ::String
       attr_accessor reputation_entity_type: ("RESOURCE")
@@ -1067,11 +1255,29 @@ module Aws::SESV2
 
     class GuardianAttributes
       attr_accessor optimized_shared_delivery: ("ENABLED" | "DISABLED")
+      attr_accessor action_mode: ("MANUAL" | "AUTO")
       SENSITIVE: []
     end
 
     class GuardianOptions
       attr_accessor optimized_shared_delivery: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class HealthIssue
+      attr_accessor title: ::String
+      attr_accessor points: ::Integer
+      attr_accessor recommendation_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class HealthVital
+      attr_accessor vital_name: ("READINESS" | "DELIVERY" | "ENGAGEMENT")
+      attr_accessor status: ("HEALTHY" | "INFO" | "WARNING" | "INSUFFICIENT_DATA" | "DISABLED")
+      attr_accessor reason: ("PENDING" | "STALE" | "NOT_APPLICABLE" | "PROBATION" | "SHUTDOWN")
+      attr_accessor score: ::Integer
+      attr_accessor max_score: ::Integer
+      attr_accessor issues: ::Array[Types::HealthIssue]
       SENSITIVE: []
     end
 
@@ -1175,6 +1381,7 @@ module Aws::SESV2
     class ListContactsFilter
       attr_accessor filtered_status: ("OPT_IN" | "OPT_OUT")
       attr_accessor topic_filter: Types::TopicFilter
+      attr_accessor attribute_filter: Types::ContactAttributeFilter
       SENSITIVE: []
     end
 
@@ -1183,6 +1390,7 @@ module Aws::SESV2
       attr_accessor filter: Types::ListContactsFilter
       attr_accessor page_size: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor attributes_to_get: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -1326,8 +1534,23 @@ module Aws::SESV2
       SENSITIVE: []
     end
 
+    class ListRecommendationEventsRequest
+      attr_accessor recommendation_id: ::String
+      attr_accessor type: ("EVIDENCE" | "ACTION" | "OUTCOME")
+      attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
+      attr_accessor next_token: ::String
+      attr_accessor page_size: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListRecommendationEventsResponse
+      attr_accessor events: ::Array[Types::RecommendationEvent]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListRecommendationsRequest
-      attr_accessor filter: ::Hash[("TYPE" | "IMPACT" | "STATUS" | "RESOURCE_ARN"), ::String]
+      attr_accessor filter: ::Hash[("TYPE" | "IMPACT" | "STATUS" | "RESOURCE_ARN" | "VITAL"), ::String]
       attr_accessor next_token: ::String
       attr_accessor page_size: ::Integer
       SENSITIVE: []
@@ -1521,6 +1744,9 @@ module Aws::SESV2
       attr_accessor created_timestamp: ::Time
       attr_accessor last_updated_timestamp: ::Time
       SENSITIVE: []
+    end
+
+    class NoContactListOptions < Aws::EmptyStructure
     end
 
     class NotFoundException < Aws::EmptyStructure
@@ -1800,11 +2026,47 @@ module Aws::SESV2
       attr_accessor resource_arn: ::String
       attr_accessor type: ("DKIM" | "DMARC" | "SPF" | "BIMI" | "COMPLAINT" | "BOUNCE" | "FEEDBACK_3P" | "IP_LISTING")
       attr_accessor description: ::String
-      attr_accessor status: ("OPEN" | "FIXED")
+      attr_accessor status: ("OPEN" | "FIXED" | "PENDING_REVIEW" | "ACCEPTED" | "REJECTED" | "MONITORING" | "REVERTED")
       attr_accessor created_timestamp: ::Time
       attr_accessor last_updated_timestamp: ::Time
-      attr_accessor impact: ("LOW" | "HIGH")
+      attr_accessor impact: ("LOW" | "HIGH" | "NONE" | "MEDIUM" | "CRITICAL")
+      attr_accessor recommendation_id: ::String
+      attr_accessor title: ::String
+      attr_accessor vital: ("READINESS" | "DELIVERY" | "ENGAGEMENT")
       SENSITIVE: []
+    end
+
+    class RecommendationAction
+      attr_accessor description: ::String
+      attr_accessor action_type: ("SES_MANAGED" | "CUSTOMER_MANAGED")
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "SUCCESS" | "FAILED")
+      attr_accessor reversibility: ("REVERSIBLE" | "NOT_REVERSIBLE")
+      SENSITIVE: []
+    end
+
+    class RecommendationDetails
+      attr_accessor recommendation_id: ::String
+      attr_accessor title: ::String
+      attr_accessor resource_arn: ::String
+      attr_accessor type: ("DKIM" | "DMARC" | "SPF" | "BIMI" | "COMPLAINT" | "BOUNCE" | "FEEDBACK_3P" | "IP_LISTING")
+      attr_accessor description: ::String
+      attr_accessor status: ("OPEN" | "FIXED" | "PENDING_REVIEW" | "ACCEPTED" | "REJECTED" | "MONITORING" | "REVERTED")
+      attr_accessor impact: ("LOW" | "HIGH" | "NONE" | "MEDIUM" | "CRITICAL")
+      attr_accessor vital: ("READINESS" | "DELIVERY" | "ENGAGEMENT")
+      attr_accessor success_condition: ::String
+      attr_accessor created_timestamp: ::Time
+      attr_accessor last_updated_timestamp: ::Time
+      attr_accessor action: Types::RecommendationAction
+      SENSITIVE: []
+    end
+
+    class RecommendationEvent
+      attr_accessor event_id: ::String
+      attr_accessor type: ("EVIDENCE" | "ACTION" | "OUTCOME")
+      attr_accessor timestamp: ::Time
+      attr_accessor description: ::String
+      attr_accessor metadata: ::Hash[::String, ::Array[::String]]
+      SENSITIVE: [:metadata]
     end
 
     class ReplacementEmailContent
@@ -1824,7 +2086,7 @@ module Aws::SESV2
       attr_accessor customer_managed_status: Types::StatusRecord
       attr_accessor aws_ses_managed_status: Types::StatusRecord
       attr_accessor sending_status_aggregate: ("ENABLED" | "REINSTATED" | "DISABLED")
-      attr_accessor reputation_impact: ("LOW" | "HIGH")
+      attr_accessor reputation_impact: ("LOW" | "HIGH" | "NONE" | "MEDIUM" | "CRITICAL")
       SENSITIVE: []
     end
 
@@ -2103,6 +2365,7 @@ module Aws::SESV2
       attr_accessor display_name: ::String
       attr_accessor description: ::String
       attr_accessor default_subscription_status: ("OPT_IN" | "OPT_OUT")
+      attr_accessor subscription_management: ("ENABLED" | "DISABLED")
       SENSITIVE: []
     end
 
@@ -2154,6 +2417,7 @@ module Aws::SESV2
       attr_accessor configuration_set_name: ::String
       attr_accessor message_security_options: Types::MessageSecurityOptions
       attr_accessor tracking_options: Types::TrackingOptions
+      attr_accessor contact_list_options: Types::ContactListOptions
       SENSITIVE: []
     end
 
@@ -2164,6 +2428,7 @@ module Aws::SESV2
       attr_accessor contact_list_name: ::String
       attr_accessor topics: ::Array[Types::Topic]
       attr_accessor description: ::String
+      attr_accessor attributes_schema: ::Hash[::String, ("STRING" | "NUMBER" | "BOOLEAN" | "DATE")]
       SENSITIVE: []
     end
 
@@ -2176,7 +2441,8 @@ module Aws::SESV2
       attr_accessor topic_preferences: ::Array[Types::TopicPreference]
       attr_accessor unsubscribe_all: bool
       attr_accessor attributes_data: ::String
-      SENSITIVE: []
+      attr_accessor default_subscription_status: ("INHERIT" | "OPT_OUT")
+      SENSITIVE: [:attributes_data]
     end
 
     class UpdateContactResponse < Aws::EmptyStructure
@@ -2212,6 +2478,15 @@ module Aws::SESV2
     end
 
     class UpdateEmailTemplateResponse < Aws::EmptyStructure
+    end
+
+    class UpdateRecommendationRequest
+      attr_accessor recommendation_id: ::String
+      attr_accessor status: ("ACCEPTED" | "REJECTED" | "REVERTED")
+      SENSITIVE: []
+    end
+
+    class UpdateRecommendationResponse < Aws::EmptyStructure
     end
 
     class UpdateReputationEntityCustomerManagedStatusRequest

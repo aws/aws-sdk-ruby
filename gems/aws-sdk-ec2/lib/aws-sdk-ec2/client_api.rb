@@ -2998,6 +2998,8 @@ module Aws::EC2
     MaxNetworkInterfaces = Shapes::IntegerShape.new(name: 'MaxNetworkInterfaces')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     MaxResultsParam = Shapes::IntegerShape.new(name: 'MaxResultsParam')
+    MaxRulesUpdate = Shapes::StructureShape.new(name: 'MaxRulesUpdate')
+    MaxRulesUpdateStatusCode = Shapes::StringShape.new(name: 'MaxRulesUpdateStatusCode')
     MaximumBandwidthInMbps = Shapes::IntegerShape.new(name: 'MaximumBandwidthInMbps')
     MaximumDaysSinceCreatedValue = Shapes::IntegerShape.new(name: 'MaximumDaysSinceCreatedValue')
     MaximumDaysSinceDeprecatedValue = Shapes::IntegerShape.new(name: 'MaximumDaysSinceDeprecatedValue')
@@ -3142,6 +3144,8 @@ module Aws::EC2
     ModifyReservedInstancesResult = Shapes::StructureShape.new(name: 'ModifyReservedInstancesResult')
     ModifyRouteServerRequest = Shapes::StructureShape.new(name: 'ModifyRouteServerRequest')
     ModifyRouteServerResult = Shapes::StructureShape.new(name: 'ModifyRouteServerResult')
+    ModifySecurityGroupAttributeRequest = Shapes::StructureShape.new(name: 'ModifySecurityGroupAttributeRequest')
+    ModifySecurityGroupAttributeResult = Shapes::StructureShape.new(name: 'ModifySecurityGroupAttributeResult')
     ModifySecurityGroupRulesRequest = Shapes::StructureShape.new(name: 'ModifySecurityGroupRulesRequest')
     ModifySecurityGroupRulesResult = Shapes::StructureShape.new(name: 'ModifySecurityGroupRulesResult')
     ModifySnapshotAttributeRequest = Shapes::StructureShape.new(name: 'ModifySnapshotAttributeRequest')
@@ -3702,6 +3706,8 @@ module Aws::EC2
     ResetImageAttributeRequest = Shapes::StructureShape.new(name: 'ResetImageAttributeRequest')
     ResetInstanceAttributeRequest = Shapes::StructureShape.new(name: 'ResetInstanceAttributeRequest')
     ResetNetworkInterfaceAttributeRequest = Shapes::StructureShape.new(name: 'ResetNetworkInterfaceAttributeRequest')
+    ResetSecurityGroupAttributeRequest = Shapes::StructureShape.new(name: 'ResetSecurityGroupAttributeRequest')
+    ResetSecurityGroupAttributeResult = Shapes::StructureShape.new(name: 'ResetSecurityGroupAttributeResult')
     ResetSnapshotAttributeRequest = Shapes::StructureShape.new(name: 'ResetSnapshotAttributeRequest')
     ResourceArn = Shapes::StringShape.new(name: 'ResourceArn')
     ResourceConfigurationArn = Shapes::StringShape.new(name: 'ResourceConfigurationArn')
@@ -3916,6 +3922,7 @@ module Aws::EC2
     SecureBlob = Shapes::BlobShape.new(name: 'SecureBlob')
     SecureBlobAttributeValue = Shapes::StructureShape.new(name: 'SecureBlobAttributeValue')
     SecurityGroup = Shapes::StructureShape.new(name: 'SecurityGroup')
+    SecurityGroupAttributeName = Shapes::StringShape.new(name: 'SecurityGroupAttributeName')
     SecurityGroupForVpc = Shapes::StructureShape.new(name: 'SecurityGroupForVpc')
     SecurityGroupForVpcList = Shapes::ListShape.new(name: 'SecurityGroupForVpcList')
     SecurityGroupId = Shapes::StringShape.new(name: 'SecurityGroupId')
@@ -7566,12 +7573,14 @@ module Aws::EC2
     CreateSecurityGroupRequest.add_member(:group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "GroupName"))
     CreateSecurityGroupRequest.add_member(:vpc_id, Shapes::ShapeRef.new(shape: VpcId, location_name: "VpcId"))
     CreateSecurityGroupRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecurityGroupRequest.add_member(:max_rules, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "MaxRules"))
     CreateSecurityGroupRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
     CreateSecurityGroupRequest.struct_class = Types::CreateSecurityGroupRequest
 
     CreateSecurityGroupResult.add_member(:group_id, Shapes::ShapeRef.new(shape: String, location_name: "groupId"))
     CreateSecurityGroupResult.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     CreateSecurityGroupResult.add_member(:security_group_arn, Shapes::ShapeRef.new(shape: String, location_name: "securityGroupArn"))
+    CreateSecurityGroupResult.add_member(:max_rules, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "maxRules"))
     CreateSecurityGroupResult.struct_class = Types::CreateSecurityGroupResult
 
     CreateSnapshotRequest.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "Description"))
@@ -16521,6 +16530,11 @@ module Aws::EC2
 
     MarketplaceProductCodeRequestList.member = Shapes::ShapeRef.new(shape: MarketplaceProductCodeRequest, location_name: "item")
 
+    MaxRulesUpdate.add_member(:value, Shapes::ShapeRef.new(shape: Integer, location_name: "value"))
+    MaxRulesUpdate.add_member(:status, Shapes::ShapeRef.new(shape: MaxRulesUpdateStatusCode, location_name: "status"))
+    MaxRulesUpdate.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
+    MaxRulesUpdate.struct_class = Types::MaxRulesUpdate
+
     MediaAcceleratorInfo.add_member(:accelerators, Shapes::ShapeRef.new(shape: MediaDeviceInfoList, location_name: "accelerators"))
     MediaAcceleratorInfo.add_member(:total_media_memory_in_mi_b, Shapes::ShapeRef.new(shape: TotalMediaMemory, location_name: "totalMediaMemoryInMiB"))
     MediaAcceleratorInfo.struct_class = Types::MediaAcceleratorInfo
@@ -17164,6 +17178,15 @@ module Aws::EC2
 
     ModifyRouteServerResult.add_member(:route_server, Shapes::ShapeRef.new(shape: RouteServer, location_name: "routeServer"))
     ModifyRouteServerResult.struct_class = Types::ModifyRouteServerResult
+
+    ModifySecurityGroupAttributeRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
+    ModifySecurityGroupAttributeRequest.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxRules"))
+    ModifySecurityGroupAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    ModifySecurityGroupAttributeRequest.struct_class = Types::ModifySecurityGroupAttributeRequest
+
+    ModifySecurityGroupAttributeResult.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, location_name: "groupId"))
+    ModifySecurityGroupAttributeResult.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
+    ModifySecurityGroupAttributeResult.struct_class = Types::ModifySecurityGroupAttributeResult
 
     ModifySecurityGroupRulesRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
     ModifySecurityGroupRulesRequest.add_member(:security_group_rules, Shapes::ShapeRef.new(shape: SecurityGroupRuleUpdateList, required: true, location_name: "SecurityGroupRule"))
@@ -19318,6 +19341,15 @@ module Aws::EC2
     ResetNetworkInterfaceAttributeRequest.add_member(:source_dest_check, Shapes::ShapeRef.new(shape: String, location_name: "sourceDestCheck"))
     ResetNetworkInterfaceAttributeRequest.struct_class = Types::ResetNetworkInterfaceAttributeRequest
 
+    ResetSecurityGroupAttributeRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
+    ResetSecurityGroupAttributeRequest.add_member(:attribute, Shapes::ShapeRef.new(shape: SecurityGroupAttributeName, required: true, location_name: "Attribute"))
+    ResetSecurityGroupAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    ResetSecurityGroupAttributeRequest.struct_class = Types::ResetSecurityGroupAttributeRequest
+
+    ResetSecurityGroupAttributeResult.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, location_name: "groupId"))
+    ResetSecurityGroupAttributeResult.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
+    ResetSecurityGroupAttributeResult.struct_class = Types::ResetSecurityGroupAttributeResult
+
     ResetSnapshotAttributeRequest.add_member(:attribute, Shapes::ShapeRef.new(shape: SnapshotAttributeName, required: true, location_name: "Attribute"))
     ResetSnapshotAttributeRequest.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, required: true, location_name: "SnapshotId"))
     ResetSnapshotAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
@@ -20140,6 +20172,8 @@ module Aws::EC2
     SecurityGroup.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     SecurityGroup.add_member(:vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "vpcId"))
     SecurityGroup.add_member(:security_group_arn, Shapes::ShapeRef.new(shape: String, location_name: "securityGroupArn"))
+    SecurityGroup.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "maxRules"))
+    SecurityGroup.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
     SecurityGroup.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
     SecurityGroup.add_member(:group_name, Shapes::ShapeRef.new(shape: String, location_name: "groupName"))
     SecurityGroup.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "groupDescription"))
@@ -20152,6 +20186,7 @@ module Aws::EC2
     SecurityGroupForVpc.add_member(:group_id, Shapes::ShapeRef.new(shape: String, location_name: "groupId"))
     SecurityGroupForVpc.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     SecurityGroupForVpc.add_member(:primary_vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "primaryVpcId"))
+    SecurityGroupForVpc.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "maxRules"))
     SecurityGroupForVpc.struct_class = Types::SecurityGroupForVpc
 
     SecurityGroupForVpcList.member = Shapes::ShapeRef.new(shape: SecurityGroupForVpc, location_name: "item")
@@ -29768,6 +29803,14 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: ModifyRouteServerResult)
       end)
 
+      api.add_operation(:modify_security_group_attribute, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifySecurityGroupAttribute"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifySecurityGroupAttributeRequest)
+        o.output = Shapes::ShapeRef.new(shape: ModifySecurityGroupAttributeResult)
+      end)
+
       api.add_operation(:modify_security_group_rules, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ModifySecurityGroupRules"
         o.http_method = "POST"
@@ -30470,6 +30513,14 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ResetNetworkInterfaceAttributeRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+      end)
+
+      api.add_operation(:reset_security_group_attribute, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ResetSecurityGroupAttribute"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ResetSecurityGroupAttributeRequest)
+        o.output = Shapes::ShapeRef.new(shape: ResetSecurityGroupAttributeResult)
       end)
 
       api.add_operation(:reset_snapshot_attribute, Seahorse::Model::Operation.new.tap do |o|

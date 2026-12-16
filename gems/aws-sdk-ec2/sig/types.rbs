@@ -3544,6 +3544,7 @@ module Aws::EC2
       attr_accessor group_name: ::String
       attr_accessor vpc_id: ::String
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor max_rules: ::Integer
       attr_accessor dry_run: bool
       SENSITIVE: []
     end
@@ -3552,6 +3553,7 @@ module Aws::EC2
       attr_accessor group_id: ::String
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor security_group_arn: ::String
+      attr_accessor max_rules: ::Integer
       SENSITIVE: []
     end
 
@@ -14844,6 +14846,13 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class MaxRulesUpdate
+      attr_accessor value: ::Integer
+      attr_accessor status: ("modify-in-progress" | "modify-complete" | "modify-failed")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class MediaAcceleratorInfo
       attr_accessor accelerators: ::Array[Types::MediaDeviceInfo]
       attr_accessor total_media_memory_in_mi_b: ::Integer
@@ -15685,6 +15694,19 @@ module Aws::EC2
 
     class ModifyRouteServerResult
       attr_accessor route_server: Types::RouteServer
+      SENSITIVE: []
+    end
+
+    class ModifySecurityGroupAttributeRequest
+      attr_accessor group_id: ::String
+      attr_accessor max_rules: ::Integer
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class ModifySecurityGroupAttributeResult
+      attr_accessor group_id: ::String
+      attr_accessor max_rules_update: Types::MaxRulesUpdate
       SENSITIVE: []
     end
 
@@ -18207,6 +18229,19 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class ResetSecurityGroupAttributeRequest
+      attr_accessor group_id: ::String
+      attr_accessor attribute: ("maxRules")
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class ResetSecurityGroupAttributeResult
+      attr_accessor group_id: ::String
+      attr_accessor max_rules_update: Types::MaxRulesUpdate
+      SENSITIVE: []
+    end
+
     class ResetSnapshotAttributeRequest
       attr_accessor attribute: ("productCodes" | "createVolumePermission")
       attr_accessor snapshot_id: ::String
@@ -19106,6 +19141,8 @@ module Aws::EC2
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor vpc_id: ::String
       attr_accessor security_group_arn: ::String
+      attr_accessor max_rules: ::Integer
+      attr_accessor max_rules_update: Types::MaxRulesUpdate
       attr_accessor owner_id: ::String
       attr_accessor group_name: ::String
       attr_accessor description: ::String
@@ -19120,6 +19157,7 @@ module Aws::EC2
       attr_accessor group_id: ::String
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor primary_vpc_id: ::String
+      attr_accessor max_rules: ::Integer
       SENSITIVE: []
     end
 

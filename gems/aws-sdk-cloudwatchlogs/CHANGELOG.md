@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.182.0 (2026-12-16)
+------------------
+
+* Feature - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
+
 1.181.0 (2026-12-14)
 ------------------
 

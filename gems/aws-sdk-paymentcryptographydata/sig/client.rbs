@@ -528,6 +528,10 @@ module Aws
                                  pin_validation_data_pad_character: ::String,
                                  pin_validation_data: ::String,
                                  pin_offset: ::String
+                               }?,
+                               stored_pin_block: {
+                                 encrypted_pin_block: ::String,
+                                 pin_block_format: ("ISO_FORMAT_0" | "ISO_FORMAT_1" | "ISO_FORMAT_3" | "ISO_FORMAT_4")
                                }?
                              },
                              encrypted_pin_block: ::String,

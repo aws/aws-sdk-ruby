@@ -474,6 +474,8 @@ module Aws::ECS
     ManagedInstancesNetworkConfiguration = Shapes::StructureShape.new(name: 'ManagedInstancesNetworkConfiguration')
     ManagedInstancesProvider = Shapes::StructureShape.new(name: 'ManagedInstancesProvider')
     ManagedInstancesStorageConfiguration = Shapes::StructureShape.new(name: 'ManagedInstancesStorageConfiguration')
+    ManagedInstancesStorageConfigurationIopsInteger = Shapes::IntegerShape.new(name: 'ManagedInstancesStorageConfigurationIopsInteger')
+    ManagedInstancesStorageConfigurationThroughputMiBpsInteger = Shapes::IntegerShape.new(name: 'ManagedInstancesStorageConfigurationThroughputMiBpsInteger')
     ManagedListener = Shapes::StructureShape.new(name: 'ManagedListener')
     ManagedListenerRule = Shapes::StructureShape.new(name: 'ManagedListenerRule')
     ManagedLoadBalancer = Shapes::StructureShape.new(name: 'ManagedLoadBalancer')
@@ -2579,6 +2581,9 @@ module Aws::ECS
     ManagedInstancesProvider.struct_class = Types::ManagedInstancesProvider
 
     ManagedInstancesStorageConfiguration.add_member(:storage_size_gi_b, Shapes::ShapeRef.new(shape: TaskVolumeStorageGiB, location_name: "storageSizeGiB"))
+    ManagedInstancesStorageConfiguration.add_member(:volume_type, Shapes::ShapeRef.new(shape: String, location_name: "volumeType"))
+    ManagedInstancesStorageConfiguration.add_member(:iops, Shapes::ShapeRef.new(shape: ManagedInstancesStorageConfigurationIopsInteger, location_name: "iops"))
+    ManagedInstancesStorageConfiguration.add_member(:throughput_mi_bps, Shapes::ShapeRef.new(shape: ManagedInstancesStorageConfigurationThroughputMiBpsInteger, location_name: "throughputMiBps"))
     ManagedInstancesStorageConfiguration.struct_class = Types::ManagedInstancesStorageConfiguration
 
     ManagedListener.add_member(:arn, Shapes::ShapeRef.new(shape: String, location_name: "arn"))

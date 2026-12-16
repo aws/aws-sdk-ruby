@@ -154,6 +154,7 @@ module Aws::PaymentCryptographyData
     SessionKeyUnionPay = Shapes::StructureShape.new(name: 'SessionKeyUnionPay')
     SessionKeyVisa = Shapes::StructureShape.new(name: 'SessionKeyVisa')
     SharedInformation = Shapes::StringShape.new(name: 'SharedInformation')
+    StoredPinBlockVerification = Shapes::StructureShape.new(name: 'StoredPinBlockVerification')
     String = Shapes::StringShape.new(name: 'String')
     SymmetricEncryptionAttributes = Shapes::StructureShape.new(name: 'SymmetricEncryptionAttributes')
     SymmetricKeyAlgorithm = Shapes::StringShape.new(name: 'SymmetricKeyAlgorithm')
@@ -647,9 +648,11 @@ module Aws::PaymentCryptographyData
 
     PinVerificationAttributes.add_member(:visa_pin, Shapes::ShapeRef.new(shape: VisaPinVerification, location_name: "VisaPin"))
     PinVerificationAttributes.add_member(:ibm_3624_pin, Shapes::ShapeRef.new(shape: Ibm3624PinVerification, location_name: "Ibm3624Pin"))
+    PinVerificationAttributes.add_member(:stored_pin_block, Shapes::ShapeRef.new(shape: StoredPinBlockVerification, location_name: "StoredPinBlock"))
     PinVerificationAttributes.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     PinVerificationAttributes.add_member_subclass(:visa_pin, Types::PinVerificationAttributes::VisaPin)
     PinVerificationAttributes.add_member_subclass(:ibm_3624_pin, Types::PinVerificationAttributes::Ibm3624Pin)
+    PinVerificationAttributes.add_member_subclass(:stored_pin_block, Types::PinVerificationAttributes::StoredPinBlock)
     PinVerificationAttributes.add_member_subclass(:unknown, Types::PinVerificationAttributes::Unknown)
     PinVerificationAttributes.struct_class = Types::PinVerificationAttributes
 
@@ -732,6 +735,10 @@ module Aws::PaymentCryptographyData
     SessionKeyVisa.add_member(:primary_account_number, Shapes::ShapeRef.new(shape: PrimaryAccountNumberType, required: true, location_name: "PrimaryAccountNumber"))
     SessionKeyVisa.add_member(:pan_sequence_number, Shapes::ShapeRef.new(shape: NumberLengthEquals2, required: true, location_name: "PanSequenceNumber"))
     SessionKeyVisa.struct_class = Types::SessionKeyVisa
+
+    StoredPinBlockVerification.add_member(:encrypted_pin_block, Shapes::ShapeRef.new(shape: EncryptedPinBlockType, required: true, location_name: "EncryptedPinBlock"))
+    StoredPinBlockVerification.add_member(:pin_block_format, Shapes::ShapeRef.new(shape: PinBlockFormatForPinData, required: true, location_name: "PinBlockFormat"))
+    StoredPinBlockVerification.struct_class = Types::StoredPinBlockVerification
 
     SymmetricEncryptionAttributes.add_member(:mode, Shapes::ShapeRef.new(shape: EncryptionMode, required: true, location_name: "Mode"))
     SymmetricEncryptionAttributes.add_member(:initialization_vector, Shapes::ShapeRef.new(shape: InitializationVectorType, location_name: "InitializationVector"))

@@ -47,6 +47,15 @@ module Aws
       }?
     }
 
+      type contact_list_options = {
+      no_contact_list_options: {
+      }?,
+      list_management_options: {
+        contact_list_name: ::String,
+        topic_name: ::String?
+      }?
+    }
+
       type event_destination_definition = {
       enabled: bool?,
       matching_event_types: Array[("SEND" | "REJECT" | "BOUNCE" | "COMPLAINT" | "DELIVERY" | "OPEN" | "CLICK" | "RENDERING_FAILURE" | "DELIVERY_DELAY" | "SUBSCRIPTION")]?,

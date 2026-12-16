@@ -56,6 +56,8 @@ module Aws::Lambda
     CallbackSucceededDetails = Shapes::StructureShape.new(name: 'CallbackSucceededDetails')
     CallbackTimedOutDetails = Shapes::StructureShape.new(name: 'CallbackTimedOutDetails')
     CallbackTimeoutException = Shapes::StructureShape.new(name: 'CallbackTimeoutException')
+    CancelDurableExecutionJobRequest = Shapes::StructureShape.new(name: 'CancelDurableExecutionJobRequest')
+    CancelDurableExecutionJobResponse = Shapes::StructureShape.new(name: 'CancelDurableExecutionJobResponse')
     CapacityProvider = Shapes::StructureShape.new(name: 'CapacityProvider')
     CapacityProviderArn = Shapes::StringShape.new(name: 'CapacityProviderArn')
     CapacityProviderConfig = Shapes::StructureShape.new(name: 'CapacityProviderConfig')
@@ -85,6 +87,7 @@ module Aws::Lambda
     CheckpointDurableExecutionResponse = Shapes::StructureShape.new(name: 'CheckpointDurableExecutionResponse')
     CheckpointToken = Shapes::StringShape.new(name: 'CheckpointToken')
     CheckpointUpdatedExecutionState = Shapes::StructureShape.new(name: 'CheckpointUpdatedExecutionState')
+    ClientContext = Shapes::StringShape.new(name: 'ClientContext')
     ClientToken = Shapes::StringShape.new(name: 'ClientToken')
     CodeArtifactUserDeletedException = Shapes::StructureShape.new(name: 'CodeArtifactUserDeletedException')
     CodeArtifactUserFailedException = Shapes::StructureShape.new(name: 'CodeArtifactUserFailedException')
@@ -149,6 +152,12 @@ module Aws::Lambda
     DurableConfig = Shapes::StructureShape.new(name: 'DurableConfig')
     DurableExecutionAlreadyStartedException = Shapes::StructureShape.new(name: 'DurableExecutionAlreadyStartedException')
     DurableExecutionArn = Shapes::StringShape.new(name: 'DurableExecutionArn')
+    DurableExecutionJob = Shapes::StructureShape.new(name: 'DurableExecutionJob')
+    DurableExecutionJobId = Shapes::StringShape.new(name: 'DurableExecutionJobId')
+    DurableExecutionJobList = Shapes::ListShape.new(name: 'DurableExecutionJobList')
+    DurableExecutionJobStatus = Shapes::StringShape.new(name: 'DurableExecutionJobStatus')
+    DurableExecutionJobStatusList = Shapes::ListShape.new(name: 'DurableExecutionJobStatusList')
+    DurableExecutionJobType = Shapes::StringShape.new(name: 'DurableExecutionJobType')
     DurableExecutionName = Shapes::StringShape.new(name: 'DurableExecutionName')
     DurableExecutions = Shapes::ListShape.new(name: 'DurableExecutions')
     DurationSeconds = Shapes::IntegerShape.new(name: 'DurationSeconds')
@@ -213,6 +222,7 @@ module Aws::Lambda
     ExecutionTimeout = Shapes::IntegerShape.new(name: 'ExecutionTimeout')
     ExecutionTimeoutPaused = Shapes::BooleanShape.new(name: 'ExecutionTimeoutPaused')
     ExecutionTimestamp = Shapes::TimestampShape.new(name: 'ExecutionTimestamp')
+    FailureReason = Shapes::StringShape.new(name: 'FailureReason')
     FileSystemArn = Shapes::StringShape.new(name: 'FileSystemArn')
     FileSystemConfig = Shapes::StructureShape.new(name: 'FileSystemConfig')
     FileSystemConfigList = Shapes::ListShape.new(name: 'FileSystemConfigList')
@@ -260,6 +270,8 @@ module Aws::Lambda
     GetCodeSigningConfigResponse = Shapes::StructureShape.new(name: 'GetCodeSigningConfigResponse')
     GetDurableExecutionHistoryRequest = Shapes::StructureShape.new(name: 'GetDurableExecutionHistoryRequest')
     GetDurableExecutionHistoryResponse = Shapes::StructureShape.new(name: 'GetDurableExecutionHistoryResponse')
+    GetDurableExecutionJobRequest = Shapes::StructureShape.new(name: 'GetDurableExecutionJobRequest')
+    GetDurableExecutionJobResponse = Shapes::StructureShape.new(name: 'GetDurableExecutionJobResponse')
     GetDurableExecutionRequest = Shapes::StructureShape.new(name: 'GetDurableExecutionRequest')
     GetDurableExecutionResponse = Shapes::StructureShape.new(name: 'GetDurableExecutionResponse')
     GetDurableExecutionStateRequest = Shapes::StructureShape.new(name: 'GetDurableExecutionStateRequest')
@@ -328,6 +340,8 @@ module Aws::Lambda
     InvokeWithResponseStreamResponseEvent = Shapes::StructureShape.new(name: 'InvokeWithResponseStreamResponseEvent')
     InvokedViaFunctionUrl = Shapes::BooleanShape.new(name: 'InvokedViaFunctionUrl')
     ItemCount = Shapes::IntegerShape.new(name: 'ItemCount')
+    JobListMaxItems = Shapes::IntegerShape.new(name: 'JobListMaxItems')
+    JobTimestamp = Shapes::TimestampShape.new(name: 'JobTimestamp')
     KMSAccessDeniedException = Shapes::StructureShape.new(name: 'KMSAccessDeniedException')
     KMSDisabledException = Shapes::StructureShape.new(name: 'KMSDisabledException')
     KMSInvalidStateException = Shapes::StructureShape.new(name: 'KMSInvalidStateException')
@@ -374,6 +388,8 @@ module Aws::Lambda
     ListCapacityProvidersResponse = Shapes::StructureShape.new(name: 'ListCapacityProvidersResponse')
     ListCodeSigningConfigsRequest = Shapes::StructureShape.new(name: 'ListCodeSigningConfigsRequest')
     ListCodeSigningConfigsResponse = Shapes::StructureShape.new(name: 'ListCodeSigningConfigsResponse')
+    ListDurableExecutionJobsRequest = Shapes::StructureShape.new(name: 'ListDurableExecutionJobsRequest')
+    ListDurableExecutionJobsResponse = Shapes::StructureShape.new(name: 'ListDurableExecutionJobsResponse')
     ListDurableExecutionsByFunctionRequest = Shapes::StructureShape.new(name: 'ListDurableExecutionsByFunctionRequest')
     ListDurableExecutionsByFunctionResponse = Shapes::StructureShape.new(name: 'ListDurableExecutionsByFunctionResponse')
     ListEventSourceMappingsRequest = Shapes::StructureShape.new(name: 'ListEventSourceMappingsRequest')
@@ -574,6 +590,12 @@ module Aws::Lambda
     StepSucceededDetails = Shapes::StructureShape.new(name: 'StepSucceededDetails')
     StopDurableExecutionRequest = Shapes::StructureShape.new(name: 'StopDurableExecutionRequest')
     StopDurableExecutionResponse = Shapes::StructureShape.new(name: 'StopDurableExecutionResponse')
+    StopDurableExecutionsByFunctionDetails = Shapes::StructureShape.new(name: 'StopDurableExecutionsByFunctionDetails')
+    StopDurableExecutionsByFunctionRequest = Shapes::StructureShape.new(name: 'StopDurableExecutionsByFunctionRequest')
+    StopDurableExecutionsByFunctionResponse = Shapes::StructureShape.new(name: 'StopDurableExecutionsByFunctionResponse')
+    StopDurableExecutionsByFunctionStatusFilter = Shapes::StringShape.new(name: 'StopDurableExecutionsByFunctionStatusFilter')
+    StopDurableExecutionsByFunctionStatusFilterList = Shapes::ListShape.new(name: 'StopDurableExecutionsByFunctionStatusFilterList')
+    StopReason = Shapes::StringShape.new(name: 'StopReason')
     String = Shapes::StringShape.new(name: 'String')
     StringList = Shapes::ListShape.new(name: 'StringList')
     SubnetIPAddressLimitReachedException = Shapes::StructureShape.new(name: 'SubnetIPAddressLimitReachedException')
@@ -744,6 +766,15 @@ module Aws::Lambda
     CallbackTimeoutException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
     CallbackTimeoutException.struct_class = Types::CallbackTimeoutException
 
+    CancelDurableExecutionJobRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location: "uri", location_name: "FunctionName"))
+    CancelDurableExecutionJobRequest.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location: "querystring", location_name: "JobId"))
+    CancelDurableExecutionJobRequest.struct_class = Types::CancelDurableExecutionJobRequest
+
+    CancelDurableExecutionJobResponse.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location_name: "JobId"))
+    CancelDurableExecutionJobResponse.add_member(:job_status, Shapes::ShapeRef.new(shape: DurableExecutionJobStatus, required: true, location_name: "JobStatus"))
+    CancelDurableExecutionJobResponse.add_member(:job_type, Shapes::ShapeRef.new(shape: DurableExecutionJobType, required: true, location_name: "JobType"))
+    CancelDurableExecutionJobResponse.struct_class = Types::CancelDurableExecutionJobResponse
+
     CapacityProvider.add_member(:capacity_provider_arn, Shapes::ShapeRef.new(shape: CapacityProviderArn, required: true, location_name: "CapacityProviderArn"))
     CapacityProvider.add_member(:state, Shapes::ShapeRef.new(shape: CapacityProviderState, required: true, location_name: "State"))
     CapacityProvider.add_member(:vpc_config, Shapes::ShapeRef.new(shape: CapacityProviderVpcConfig, required: true, location_name: "VpcConfig"))
@@ -799,6 +830,7 @@ module Aws::Lambda
 
     ChainedInvokeOptions.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location_name: "FunctionName"))
     ChainedInvokeOptions.add_member(:tenant_id, Shapes::ShapeRef.new(shape: TenantId, location_name: "TenantId"))
+    ChainedInvokeOptions.add_member(:client_context, Shapes::ShapeRef.new(shape: ClientContext, location_name: "ClientContext"))
     ChainedInvokeOptions.add_member(:x_amzn_trace_id, Shapes::ShapeRef.new(shape: XAmznTraceId, location_name: "XAmznTraceId"))
     ChainedInvokeOptions.struct_class = Types::ChainedInvokeOptions
 
@@ -1111,6 +1143,19 @@ module Aws::Lambda
     DurableExecutionAlreadyStartedException.add_member(:type, Shapes::ShapeRef.new(shape: String, location_name: "Type"))
     DurableExecutionAlreadyStartedException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
     DurableExecutionAlreadyStartedException.struct_class = Types::DurableExecutionAlreadyStartedException
+
+    DurableExecutionJob.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location_name: "JobId"))
+    DurableExecutionJob.add_member(:job_status, Shapes::ShapeRef.new(shape: DurableExecutionJobStatus, required: true, location_name: "JobStatus"))
+    DurableExecutionJob.add_member(:job_type, Shapes::ShapeRef.new(shape: DurableExecutionJobType, required: true, location_name: "JobType"))
+    DurableExecutionJob.add_member(:start_timestamp, Shapes::ShapeRef.new(shape: JobTimestamp, required: true, location_name: "StartTimestamp"))
+    DurableExecutionJob.add_member(:end_timestamp, Shapes::ShapeRef.new(shape: JobTimestamp, location_name: "EndTimestamp"))
+    DurableExecutionJob.add_member(:qualifier, Shapes::ShapeRef.new(shape: NumericLatestPublishedOrAliasQualifier, location_name: "Qualifier"))
+    DurableExecutionJob.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DurableExecutionJob.struct_class = Types::DurableExecutionJob
+
+    DurableExecutionJobList.member = Shapes::ShapeRef.new(shape: DurableExecutionJob)
+
+    DurableExecutionJobStatusList.member = Shapes::ShapeRef.new(shape: DurableExecutionJobStatus)
 
     DurableExecutions.member = Shapes::ShapeRef.new(shape: Execution)
 
@@ -1481,6 +1526,19 @@ module Aws::Lambda
     GetDurableExecutionHistoryResponse.add_member(:events, Shapes::ShapeRef.new(shape: Events, required: true, location_name: "Events"))
     GetDurableExecutionHistoryResponse.add_member(:next_marker, Shapes::ShapeRef.new(shape: String, location_name: "NextMarker"))
     GetDurableExecutionHistoryResponse.struct_class = Types::GetDurableExecutionHistoryResponse
+
+    GetDurableExecutionJobRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location: "uri", location_name: "FunctionName"))
+    GetDurableExecutionJobRequest.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location: "querystring", location_name: "JobId"))
+    GetDurableExecutionJobRequest.struct_class = Types::GetDurableExecutionJobRequest
+
+    GetDurableExecutionJobResponse.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location_name: "JobId"))
+    GetDurableExecutionJobResponse.add_member(:job_status, Shapes::ShapeRef.new(shape: DurableExecutionJobStatus, required: true, location_name: "JobStatus"))
+    GetDurableExecutionJobResponse.add_member(:job_type, Shapes::ShapeRef.new(shape: DurableExecutionJobType, required: true, location_name: "JobType"))
+    GetDurableExecutionJobResponse.add_member(:start_timestamp, Shapes::ShapeRef.new(shape: JobTimestamp, required: true, location_name: "StartTimestamp"))
+    GetDurableExecutionJobResponse.add_member(:end_timestamp, Shapes::ShapeRef.new(shape: JobTimestamp, location_name: "EndTimestamp"))
+    GetDurableExecutionJobResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: FailureReason, location_name: "FailureReason"))
+    GetDurableExecutionJobResponse.add_member(:stop_durable_executions_by_function_details, Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionDetails, location_name: "StopDurableExecutionsByFunctionDetails"))
+    GetDurableExecutionJobResponse.struct_class = Types::GetDurableExecutionJobResponse
 
     GetDurableExecutionRequest.add_member(:durable_execution_arn, Shapes::ShapeRef.new(shape: DurableExecutionArn, required: true, location: "uri", location_name: "DurableExecutionArn"))
     GetDurableExecutionRequest.add_member(:include_execution_data, Shapes::ShapeRef.new(shape: IncludeExecutionData, location: "querystring", location_name: "IncludeExecutionData"))
@@ -1882,6 +1940,19 @@ module Aws::Lambda
     ListCodeSigningConfigsResponse.add_member(:next_marker, Shapes::ShapeRef.new(shape: String, location_name: "NextMarker"))
     ListCodeSigningConfigsResponse.add_member(:code_signing_configs, Shapes::ShapeRef.new(shape: CodeSigningConfigList, location_name: "CodeSigningConfigs"))
     ListCodeSigningConfigsResponse.struct_class = Types::ListCodeSigningConfigsResponse
+
+    ListDurableExecutionJobsRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location: "uri", location_name: "FunctionName"))
+    ListDurableExecutionJobsRequest.add_member(:qualifier, Shapes::ShapeRef.new(shape: NumericLatestPublishedOrAliasQualifier, location: "querystring", location_name: "Qualifier"))
+    ListDurableExecutionJobsRequest.add_member(:job_statuses, Shapes::ShapeRef.new(shape: DurableExecutionJobStatusList, location: "querystring", location_name: "JobStatuses"))
+    ListDurableExecutionJobsRequest.add_member(:job_type, Shapes::ShapeRef.new(shape: DurableExecutionJobType, location: "querystring", location_name: "JobType"))
+    ListDurableExecutionJobsRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "DryRun", metadata: {"box" => true}))
+    ListDurableExecutionJobsRequest.add_member(:marker, Shapes::ShapeRef.new(shape: String, location: "querystring", location_name: "Marker"))
+    ListDurableExecutionJobsRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: JobListMaxItems, location: "querystring", location_name: "MaxItems"))
+    ListDurableExecutionJobsRequest.struct_class = Types::ListDurableExecutionJobsRequest
+
+    ListDurableExecutionJobsResponse.add_member(:jobs, Shapes::ShapeRef.new(shape: DurableExecutionJobList, required: true, location_name: "Jobs"))
+    ListDurableExecutionJobsResponse.add_member(:next_marker, Shapes::ShapeRef.new(shape: String, location_name: "NextMarker"))
+    ListDurableExecutionJobsResponse.struct_class = Types::ListDurableExecutionJobsResponse
 
     ListDurableExecutionsByFunctionRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location: "uri", location_name: "FunctionName"))
     ListDurableExecutionsByFunctionRequest.add_member(:qualifier, Shapes::ShapeRef.new(shape: NumericLatestPublishedOrAliasQualifier, location: "querystring", location_name: "Qualifier"))
@@ -2393,6 +2464,31 @@ module Aws::Lambda
     StopDurableExecutionResponse.add_member(:stop_timestamp, Shapes::ShapeRef.new(shape: ExecutionTimestamp, required: true, location_name: "StopTimestamp"))
     StopDurableExecutionResponse.struct_class = Types::StopDurableExecutionResponse
 
+    StopDurableExecutionsByFunctionDetails.add_member(:qualifier, Shapes::ShapeRef.new(shape: NumericLatestPublishedOrAliasQualifier, location_name: "Qualifier"))
+    StopDurableExecutionsByFunctionDetails.add_member(:execution_statuses, Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionStatusFilterList, location_name: "ExecutionStatuses"))
+    StopDurableExecutionsByFunctionDetails.add_member(:started_before, Shapes::ShapeRef.new(shape: ExecutionTimestamp, location_name: "StartedBefore"))
+    StopDurableExecutionsByFunctionDetails.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    StopDurableExecutionsByFunctionDetails.add_member(:approximate_executions_to_stop_count, Shapes::ShapeRef.new(shape: Long, location_name: "ApproximateExecutionsToStopCount"))
+    StopDurableExecutionsByFunctionDetails.add_member(:stopped_execution_count, Shapes::ShapeRef.new(shape: Long, location_name: "StoppedExecutionCount"))
+    StopDurableExecutionsByFunctionDetails.add_member(:stop_reason, Shapes::ShapeRef.new(shape: StopReason, location_name: "StopReason"))
+    StopDurableExecutionsByFunctionDetails.struct_class = Types::StopDurableExecutionsByFunctionDetails
+
+    StopDurableExecutionsByFunctionRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: NamespacedFunctionName, required: true, location: "uri", location_name: "FunctionName"))
+    StopDurableExecutionsByFunctionRequest.add_member(:execution_statuses, Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionStatusFilterList, required: true, location_name: "ExecutionStatuses"))
+    StopDurableExecutionsByFunctionRequest.add_member(:qualifier, Shapes::ShapeRef.new(shape: NumericLatestPublishedOrAliasQualifier, location: "querystring", location_name: "Qualifier"))
+    StopDurableExecutionsByFunctionRequest.add_member(:started_before, Shapes::ShapeRef.new(shape: ExecutionTimestamp, location_name: "StartedBefore"))
+    StopDurableExecutionsByFunctionRequest.add_member(:stop_reason, Shapes::ShapeRef.new(shape: StopReason, location_name: "StopReason"))
+    StopDurableExecutionsByFunctionRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    StopDurableExecutionsByFunctionRequest.struct_class = Types::StopDurableExecutionsByFunctionRequest
+
+    StopDurableExecutionsByFunctionResponse.add_member(:job_id, Shapes::ShapeRef.new(shape: DurableExecutionJobId, required: true, location_name: "JobId"))
+    StopDurableExecutionsByFunctionResponse.add_member(:job_status, Shapes::ShapeRef.new(shape: DurableExecutionJobStatus, required: true, location_name: "JobStatus"))
+    StopDurableExecutionsByFunctionResponse.add_member(:job_type, Shapes::ShapeRef.new(shape: DurableExecutionJobType, required: true, location_name: "JobType"))
+    StopDurableExecutionsByFunctionResponse.add_member(:start_timestamp, Shapes::ShapeRef.new(shape: JobTimestamp, required: true, location_name: "StartTimestamp"))
+    StopDurableExecutionsByFunctionResponse.struct_class = Types::StopDurableExecutionsByFunctionResponse
+
+    StopDurableExecutionsByFunctionStatusFilterList.member = Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionStatusFilter)
+
     StringList.member = Shapes::ShapeRef.new(shape: String)
 
     SubnetIPAddressLimitReachedException.add_member(:type, Shapes::ShapeRef.new(shape: String, location_name: "Type"))
@@ -2650,6 +2746,19 @@ module Aws::Lambda
         o.errors << Shapes::ShapeRef.new(shape: PolicyLengthExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: PreconditionFailedException)
+      end)
+
+      api.add_operation(:cancel_durable_execution_job, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CancelDurableExecutionJob"
+        o.http_method = "POST"
+        o.http_request_uri = "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel"
+        o.input = Shapes::ShapeRef.new(shape: CancelDurableExecutionJobRequest)
+        o.output = Shapes::ShapeRef.new(shape: CancelDurableExecutionJobResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
       api.add_operation(:checkpoint_durable_execution, Seahorse::Model::Operation.new.tap do |o|
@@ -3025,6 +3134,18 @@ module Aws::Lambda
             "next_marker" => "marker"
           }
         )
+      end)
+
+      api.add_operation(:get_durable_execution_job, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetDurableExecutionJob"
+        o.http_method = "GET"
+        o.http_request_uri = "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job"
+        o.input = Shapes::ShapeRef.new(shape: GetDurableExecutionJobRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetDurableExecutionJobResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
       api.add_operation(:get_durable_execution_state, Seahorse::Model::Operation.new.tap do |o|
@@ -3446,6 +3567,24 @@ module Aws::Lambda
         )
       end)
 
+      api.add_operation(:list_durable_execution_jobs, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListDurableExecutionJobs"
+        o.http_method = "GET"
+        o.http_request_uri = "/2025-12-01/functions/{FunctionName}/durable-execution-jobs"
+        o.input = Shapes::ShapeRef.new(shape: ListDurableExecutionJobsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListDurableExecutionJobsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_items",
+          tokens: {
+            "next_marker" => "marker"
+          }
+        )
+      end)
+
       api.add_operation(:list_durable_executions_by_function, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListDurableExecutionsByFunction"
         o.http_method = "GET"
@@ -3661,6 +3800,7 @@ module Aws::Lambda
         o.output = Shapes::ShapeRef.new(shape: PauseDurableExecutionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: KMSInvalidStateException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
@@ -3914,6 +4054,19 @@ module Aws::Lambda
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: KMSAccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: KMSDisabledException)
+      end)
+
+      api.add_operation(:stop_durable_executions_by_function, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StopDurableExecutionsByFunction"
+        o.http_method = "POST"
+        o.http_request_uri = "/2025-12-01/functions/{FunctionName}/durable-executions/stop"
+        o.input = Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionRequest)
+        o.output = Shapes::ShapeRef.new(shape: StopDurableExecutionsByFunctionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
       api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|

@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+1.248.2 (2026-12-16)
+------------------
+
 * Issue - Fix `TransferManager#upload_directory` with `follow_symlinks: false` reading through a symbolic link when a file or directory is replaced during the upload. When a file is opened for upload, it must be inside the source directory with no symbolic link on the way (on JRuby, on Windows, and for hard-linked files on macOS, it must also be the file that was listed); otherwise the upload fails with `DirectoryUploadError`, or the file is counted as failed when `ignore_failure: true`.
 
 * Issue - Multipart uploads of an open `File` or `Tempfile` now fail when the file's path is replaced with a different file during the upload, instead of uploading parts of the new file.

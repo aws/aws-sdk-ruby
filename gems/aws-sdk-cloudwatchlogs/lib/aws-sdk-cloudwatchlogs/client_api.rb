@@ -40,6 +40,7 @@ module Aws::CloudWatchLogs
     AnomalyDetectors = Shapes::ListShape.new(name: 'AnomalyDetectors')
     AnomalyId = Shapes::StringShape.new(name: 'AnomalyId')
     AnomalyVisibilityTime = Shapes::IntegerShape.new(name: 'AnomalyVisibilityTime')
+    ApiKeyAuthentication = Shapes::StructureShape.new(name: 'ApiKeyAuthentication')
     ApplyOnTransformedLogs = Shapes::BooleanShape.new(name: 'ApplyOnTransformedLogs')
     Arn = Shapes::StringShape.new(name: 'Arn')
     AssociateKmsKeyRequest = Shapes::StructureShape.new(name: 'AssociateKmsKeyRequest')
@@ -47,6 +48,7 @@ module Aws::CloudWatchLogs
     AssociateSourceToS3TableIntegrationResponse = Shapes::StructureShape.new(name: 'AssociateSourceToS3TableIntegrationResponse')
     Baseline = Shapes::BooleanShape.new(name: 'Baseline')
     BatchId = Shapes::StringShape.new(name: 'BatchId')
+    BearerTokenAuthentication = Shapes::StructureShape.new(name: 'BearerTokenAuthentication')
     BearerTokenAuthenticationEnabled = Shapes::BooleanShape.new(name: 'BearerTokenAuthenticationEnabled')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BytesScannedValue = Shapes::FloatShape.new(name: 'BytesScannedValue')
@@ -320,6 +322,14 @@ module Aws::CloudWatchLogs
     GroupingIdentifierValue = Shapes::StringShape.new(name: 'GroupingIdentifierValue')
     GroupingIdentifiers = Shapes::ListShape.new(name: 'GroupingIdentifiers')
     Histogram = Shapes::MapShape.new(name: 'Histogram')
+    HttpAuthentication = Shapes::UnionShape.new(name: 'HttpAuthentication')
+    HttpBasicAuthentication = Shapes::StructureShape.new(name: 'HttpBasicAuthentication')
+    HttpBasicUsername = Shapes::StringShape.new(name: 'HttpBasicUsername')
+    HttpEndpointUrl = Shapes::StringShape.new(name: 'HttpEndpointUrl')
+    HttpHeaderName = Shapes::StringShape.new(name: 'HttpHeaderName')
+    HttpHeaderValue = Shapes::StringShape.new(name: 'HttpHeaderValue')
+    HttpHeaders = Shapes::MapShape.new(name: 'HttpHeaders')
+    HttpMaxPayloadSizeInBytes = Shapes::IntegerShape.new(name: 'HttpMaxPayloadSizeInBytes')
     Import = Shapes::StructureShape.new(name: 'Import')
     ImportBatch = Shapes::StructureShape.new(name: 'ImportBatch')
     ImportBatchList = Shapes::ListShape.new(name: 'ImportBatchList')
@@ -482,6 +492,7 @@ module Aws::CloudWatchLogs
     OpenSearchWorkspaceId = Shapes::StringShape.new(name: 'OpenSearchWorkspaceId')
     OperationAbortedException = Shapes::StructureShape.new(name: 'OperationAbortedException')
     OrderBy = Shapes::StringShape.new(name: 'OrderBy')
+    OtlpDestinationConfiguration = Shapes::StructureShape.new(name: 'OtlpDestinationConfiguration')
     OutputFormat = Shapes::StringShape.new(name: 'OutputFormat')
     OutputFormats = Shapes::ListShape.new(name: 'OutputFormats')
     OutputLogEvent = Shapes::StructureShape.new(name: 'OutputLogEvent')
@@ -615,6 +626,7 @@ module Aws::CloudWatchLogs
     Scope = Shapes::StringShape.new(name: 'Scope')
     SearchedLogStream = Shapes::StructureShape.new(name: 'SearchedLogStream')
     SearchedLogStreams = Shapes::ListShape.new(name: 'SearchedLogStreams')
+    SecretArn = Shapes::StringShape.new(name: 'SecretArn')
     SelectionCriteria = Shapes::StringShape.new(name: 'SelectionCriteria')
     SequenceToken = Shapes::StringShape.new(name: 'SequenceToken')
     Service = Shapes::StringShape.new(name: 'Service')
@@ -794,6 +806,10 @@ module Aws::CloudWatchLogs
 
     AnomalyDetectors.member = Shapes::ShapeRef.new(shape: AnomalyDetector)
 
+    ApiKeyAuthentication.add_member(:header_name, Shapes::ShapeRef.new(shape: HttpHeaderName, required: true, location_name: "headerName"))
+    ApiKeyAuthentication.add_member(:secret_arn, Shapes::ShapeRef.new(shape: SecretArn, required: true, location_name: "secretArn"))
+    ApiKeyAuthentication.struct_class = Types::ApiKeyAuthentication
+
     AssociateKmsKeyRequest.add_member(:log_group_name, Shapes::ShapeRef.new(shape: LogGroupName, location_name: "logGroupName"))
     AssociateKmsKeyRequest.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, required: true, location_name: "kmsKeyId"))
     AssociateKmsKeyRequest.add_member(:resource_identifier, Shapes::ShapeRef.new(shape: ResourceIdentifier, location_name: "resourceIdentifier"))
@@ -805,6 +821,9 @@ module Aws::CloudWatchLogs
 
     AssociateSourceToS3TableIntegrationResponse.add_member(:identifier, Shapes::ShapeRef.new(shape: S3TableIntegrationSourceIdentifier, location_name: "identifier"))
     AssociateSourceToS3TableIntegrationResponse.struct_class = Types::AssociateSourceToS3TableIntegrationResponse
+
+    BearerTokenAuthentication.add_member(:secret_arn, Shapes::ShapeRef.new(shape: SecretArn, required: true, location_name: "secretArn"))
+    BearerTokenAuthentication.struct_class = Types::BearerTokenAuthentication
 
     CSV.add_member(:quote_character, Shapes::ShapeRef.new(shape: QuoteCharacter, location_name: "quoteCharacter"))
     CSV.add_member(:delimiter, Shapes::ShapeRef.new(shape: Delimiter, location_name: "delimiter"))
@@ -1645,6 +1664,23 @@ module Aws::CloudWatchLogs
     Histogram.key = Shapes::ShapeRef.new(shape: Time)
     Histogram.value = Shapes::ShapeRef.new(shape: Count)
 
+    HttpAuthentication.add_member(:api_key, Shapes::ShapeRef.new(shape: ApiKeyAuthentication, location_name: "apiKey"))
+    HttpAuthentication.add_member(:bearer_token, Shapes::ShapeRef.new(shape: BearerTokenAuthentication, location_name: "bearerToken"))
+    HttpAuthentication.add_member(:http_basic, Shapes::ShapeRef.new(shape: HttpBasicAuthentication, location_name: "httpBasic"))
+    HttpAuthentication.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    HttpAuthentication.add_member_subclass(:api_key, Types::HttpAuthentication::ApiKey)
+    HttpAuthentication.add_member_subclass(:bearer_token, Types::HttpAuthentication::BearerToken)
+    HttpAuthentication.add_member_subclass(:http_basic, Types::HttpAuthentication::HttpBasic)
+    HttpAuthentication.add_member_subclass(:unknown, Types::HttpAuthentication::Unknown)
+    HttpAuthentication.struct_class = Types::HttpAuthentication
+
+    HttpBasicAuthentication.add_member(:username, Shapes::ShapeRef.new(shape: HttpBasicUsername, required: true, location_name: "username"))
+    HttpBasicAuthentication.add_member(:secret_arn, Shapes::ShapeRef.new(shape: SecretArn, required: true, location_name: "secretArn"))
+    HttpBasicAuthentication.struct_class = Types::HttpBasicAuthentication
+
+    HttpHeaders.key = Shapes::ShapeRef.new(shape: HttpHeaderName)
+    HttpHeaders.value = Shapes::ShapeRef.new(shape: HttpHeaderValue)
+
     Import.add_member(:import_id, Shapes::ShapeRef.new(shape: ImportId, location_name: "importId"))
     Import.add_member(:import_source_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "importSourceArn"))
     Import.add_member(:import_status, Shapes::ShapeRef.new(shape: ImportStatus, location_name: "importStatus"))
@@ -2065,6 +2101,14 @@ module Aws::CloudWatchLogs
 
     OperationAbortedException.struct_class = Types::OperationAbortedException
 
+    OtlpDestinationConfiguration.add_member(:endpoint, Shapes::ShapeRef.new(shape: HttpEndpointUrl, location_name: "endpoint"))
+    OtlpDestinationConfiguration.add_member(:logs_endpoint, Shapes::ShapeRef.new(shape: HttpEndpointUrl, location_name: "logsEndpoint"))
+    OtlpDestinationConfiguration.add_member(:traces_endpoint, Shapes::ShapeRef.new(shape: HttpEndpointUrl, location_name: "tracesEndpoint"))
+    OtlpDestinationConfiguration.add_member(:max_payload_size_in_bytes, Shapes::ShapeRef.new(shape: HttpMaxPayloadSizeInBytes, location_name: "maxPayloadSizeInBytes"))
+    OtlpDestinationConfiguration.add_member(:headers, Shapes::ShapeRef.new(shape: HttpHeaders, location_name: "headers"))
+    OtlpDestinationConfiguration.add_member(:authentication, Shapes::ShapeRef.new(shape: HttpAuthentication, required: true, location_name: "authentication"))
+    OtlpDestinationConfiguration.struct_class = Types::OtlpDestinationConfiguration
+
     OutputFormats.member = Shapes::ShapeRef.new(shape: OutputFormat)
 
     OutputLogEvent.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "timestamp"))
@@ -2291,12 +2335,13 @@ module Aws::CloudWatchLogs
     PutSubscriptionFilterRequest.add_member(:log_group_name, Shapes::ShapeRef.new(shape: LogGroupName, required: true, location_name: "logGroupName"))
     PutSubscriptionFilterRequest.add_member(:filter_name, Shapes::ShapeRef.new(shape: FilterName, required: true, location_name: "filterName"))
     PutSubscriptionFilterRequest.add_member(:filter_pattern, Shapes::ShapeRef.new(shape: FilterPattern, required: true, location_name: "filterPattern"))
-    PutSubscriptionFilterRequest.add_member(:destination_arn, Shapes::ShapeRef.new(shape: DestinationArn, required: true, location_name: "destinationArn"))
+    PutSubscriptionFilterRequest.add_member(:destination_arn, Shapes::ShapeRef.new(shape: DestinationArn, location_name: "destinationArn"))
     PutSubscriptionFilterRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "roleArn"))
     PutSubscriptionFilterRequest.add_member(:distribution, Shapes::ShapeRef.new(shape: Distribution, location_name: "distribution"))
     PutSubscriptionFilterRequest.add_member(:apply_on_transformed_logs, Shapes::ShapeRef.new(shape: ApplyOnTransformedLogs, location_name: "applyOnTransformedLogs"))
     PutSubscriptionFilterRequest.add_member(:field_selection_criteria, Shapes::ShapeRef.new(shape: FieldSelectionCriteria, location_name: "fieldSelectionCriteria"))
     PutSubscriptionFilterRequest.add_member(:emit_system_fields, Shapes::ShapeRef.new(shape: EmitSystemFields, location_name: "emitSystemFields"))
+    PutSubscriptionFilterRequest.add_member(:otlp_destination, Shapes::ShapeRef.new(shape: OtlpDestinationConfiguration, location_name: "otlpDestination"))
     PutSubscriptionFilterRequest.struct_class = Types::PutSubscriptionFilterRequest
 
     PutSyslogConfigurationRequest.add_member(:log_group_identifier, Shapes::ShapeRef.new(shape: LogGroupIdentifier, required: true, location_name: "logGroupIdentifier"))
@@ -2532,6 +2577,7 @@ module Aws::CloudWatchLogs
     SubscriptionFilter.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "creationTime"))
     SubscriptionFilter.add_member(:field_selection_criteria, Shapes::ShapeRef.new(shape: FieldSelectionCriteria, location_name: "fieldSelectionCriteria"))
     SubscriptionFilter.add_member(:emit_system_fields, Shapes::ShapeRef.new(shape: EmitSystemFields, location_name: "emitSystemFields"))
+    SubscriptionFilter.add_member(:otlp_destination, Shapes::ShapeRef.new(shape: OtlpDestinationConfiguration, location_name: "otlpDestination"))
     SubscriptionFilter.struct_class = Types::SubscriptionFilter
 
     SubscriptionFilters.member = Shapes::ShapeRef.new(shape: SubscriptionFilter)

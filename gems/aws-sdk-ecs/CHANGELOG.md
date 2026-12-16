@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.264.0 (2026-12-16)
+------------------
+
+* Feature - Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.
+
 1.263.0 (2026-12-14)
 ------------------
 

@@ -74,15 +74,45 @@ module Aws::SESV2
     ConfigurationSetFilter = Shapes::MapShape.new(name: 'ConfigurationSetFilter')
     ConfigurationSetFilterKey = Shapes::StringShape.new(name: 'ConfigurationSetFilterKey')
     ConfigurationSetFilterValue = Shapes::StringShape.new(name: 'ConfigurationSetFilterValue')
+    ConfigurationSetListManagementOptions = Shapes::StructureShape.new(name: 'ConfigurationSetListManagementOptions')
     ConfigurationSetName = Shapes::StringShape.new(name: 'ConfigurationSetName')
     ConfigurationSetNameList = Shapes::ListShape.new(name: 'ConfigurationSetNameList')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     Contact = Shapes::StructureShape.new(name: 'Contact')
+    ContactAttributeBooleanExpression = Shapes::StructureShape.new(name: 'ContactAttributeBooleanExpression')
+    ContactAttributeBooleanOperator = Shapes::StringShape.new(name: 'ContactAttributeBooleanOperator')
+    ContactAttributeDateExpression = Shapes::StructureShape.new(name: 'ContactAttributeDateExpression')
+    ContactAttributeDateOperator = Shapes::StringShape.new(name: 'ContactAttributeDateOperator')
+    ContactAttributeDateValue = Shapes::TimestampShape.new(name: 'ContactAttributeDateValue')
+    ContactAttributeExistenceExpression = Shapes::StructureShape.new(name: 'ContactAttributeExistenceExpression')
+    ContactAttributeExistenceOperator = Shapes::StringShape.new(name: 'ContactAttributeExistenceOperator')
+    ContactAttributeExpression = Shapes::UnionShape.new(name: 'ContactAttributeExpression')
+    ContactAttributeExpressions = Shapes::ListShape.new(name: 'ContactAttributeExpressions')
+    ContactAttributeFilter = Shapes::StructureShape.new(name: 'ContactAttributeFilter')
+    ContactAttributeFilterGroup = Shapes::StructureShape.new(name: 'ContactAttributeFilterGroup')
+    ContactAttributeFilterGroups = Shapes::ListShape.new(name: 'ContactAttributeFilterGroups')
+    ContactAttributeLogicalOperator = Shapes::StringShape.new(name: 'ContactAttributeLogicalOperator')
+    ContactAttributeName = Shapes::StringShape.new(name: 'ContactAttributeName')
+    ContactAttributeNumberExpression = Shapes::StructureShape.new(name: 'ContactAttributeNumberExpression')
+    ContactAttributeNumberOperator = Shapes::StringShape.new(name: 'ContactAttributeNumberOperator')
+    ContactAttributeNumberValue = Shapes::FloatShape.new(name: 'ContactAttributeNumberValue')
+    ContactAttributeNumberValues = Shapes::ListShape.new(name: 'ContactAttributeNumberValues')
+    ContactAttributeStringExpression = Shapes::StructureShape.new(name: 'ContactAttributeStringExpression')
+    ContactAttributeStringOperator = Shapes::StringShape.new(name: 'ContactAttributeStringOperator')
+    ContactAttributeStringValue = Shapes::StringShape.new(name: 'ContactAttributeStringValue')
+    ContactAttributeStringValues = Shapes::ListShape.new(name: 'ContactAttributeStringValues')
+    ContactAttributeType = Shapes::StringShape.new(name: 'ContactAttributeType')
+    ContactAttributesSchema = Shapes::MapShape.new(name: 'ContactAttributesSchema')
+    ContactAttributesSchemaDetail = Shapes::StructureShape.new(name: 'ContactAttributesSchemaDetail')
+    ContactAttributesSchemaDetailsMap = Shapes::MapShape.new(name: 'ContactAttributesSchemaDetailsMap')
+    ContactAttributesSchemaStatus = Shapes::StringShape.new(name: 'ContactAttributesSchemaStatus')
+    ContactAttributesToGet = Shapes::ListShape.new(name: 'ContactAttributesToGet')
     ContactLanguage = Shapes::StringShape.new(name: 'ContactLanguage')
     ContactList = Shapes::StructureShape.new(name: 'ContactList')
     ContactListDestination = Shapes::StructureShape.new(name: 'ContactListDestination')
     ContactListImportAction = Shapes::StringShape.new(name: 'ContactListImportAction')
     ContactListName = Shapes::StringShape.new(name: 'ContactListName')
+    ContactListOptions = Shapes::UnionShape.new(name: 'ContactListOptions')
     Content = Shapes::StructureShape.new(name: 'Content')
     Counter = Shapes::IntegerShape.new(name: 'Counter')
     CreateConfigurationSetEventDestinationRequest = Shapes::StructureShape.new(name: 'CreateConfigurationSetEventDestinationRequest')
@@ -99,6 +129,8 @@ module Aws::SESV2
     CreateDedicatedIpPoolResponse = Shapes::StructureShape.new(name: 'CreateDedicatedIpPoolResponse')
     CreateDeliverabilityTestReportRequest = Shapes::StructureShape.new(name: 'CreateDeliverabilityTestReportRequest')
     CreateDeliverabilityTestReportResponse = Shapes::StructureShape.new(name: 'CreateDeliverabilityTestReportResponse')
+    CreateDnsSetupUrlRequest = Shapes::StructureShape.new(name: 'CreateDnsSetupUrlRequest')
+    CreateDnsSetupUrlResponse = Shapes::StructureShape.new(name: 'CreateDnsSetupUrlResponse')
     CreateEmailIdentityPolicyRequest = Shapes::StructureShape.new(name: 'CreateEmailIdentityPolicyRequest')
     CreateEmailIdentityPolicyResponse = Shapes::StructureShape.new(name: 'CreateEmailIdentityPolicyResponse')
     CreateEmailIdentityRequest = Shapes::StructureShape.new(name: 'CreateEmailIdentityRequest')
@@ -126,6 +158,7 @@ module Aws::SESV2
     DedicatedIp = Shapes::StructureShape.new(name: 'DedicatedIp')
     DedicatedIpList = Shapes::ListShape.new(name: 'DedicatedIpList')
     DedicatedIpPool = Shapes::StructureShape.new(name: 'DedicatedIpPool')
+    DefaultContactSubscriptionStatus = Shapes::StringShape.new(name: 'DefaultContactSubscriptionStatus')
     DefaultDimensionValue = Shapes::StringShape.new(name: 'DefaultDimensionValue')
     DefaultSigningScheme = Shapes::StructureShape.new(name: 'DefaultSigningScheme')
     DeleteConfigurationSetEventDestinationRequest = Shapes::StructureShape.new(name: 'DeleteConfigurationSetEventDestinationRequest')
@@ -177,6 +210,20 @@ module Aws::SESV2
     DkimSigningAttributesOrigin = Shapes::StringShape.new(name: 'DkimSigningAttributesOrigin')
     DkimSigningKeyLength = Shapes::StringShape.new(name: 'DkimSigningKeyLength')
     DkimStatus = Shapes::StringShape.new(name: 'DkimStatus')
+    DnsSetupBimi = Shapes::StructureShape.new(name: 'DnsSetupBimi')
+    DnsSetupBimiUrl = Shapes::StringShape.new(name: 'DnsSetupBimiUrl')
+    DnsSetupDkim = Shapes::StructureShape.new(name: 'DnsSetupDkim')
+    DnsSetupDmarc = Shapes::StructureShape.new(name: 'DnsSetupDmarc')
+    DnsSetupMailFrom = Shapes::StructureShape.new(name: 'DnsSetupMailFrom')
+    DnsSetupNotSupportedException = Shapes::StructureShape.new(name: 'DnsSetupNotSupportedException')
+    DnsSetupProvider = Shapes::StringShape.new(name: 'DnsSetupProvider')
+    DnsSetupRecords = Shapes::StructureShape.new(name: 'DnsSetupRecords')
+    DnsSetupRecordsOutcome = Shapes::StringShape.new(name: 'DnsSetupRecordsOutcome')
+    DnsSetupRecordsResult = Shapes::StructureShape.new(name: 'DnsSetupRecordsResult')
+    DnsSetupSkipReason = Shapes::StringShape.new(name: 'DnsSetupSkipReason')
+    DnsSetupSubdomainPrefix = Shapes::StringShape.new(name: 'DnsSetupSubdomainPrefix')
+    DnsSetupTracking = Shapes::StructureShape.new(name: 'DnsSetupTracking')
+    DnsSetupUrl = Shapes::StringShape.new(name: 'DnsSetupUrl')
     DnsToken = Shapes::StringShape.new(name: 'DnsToken')
     DnsTokenList = Shapes::ListShape.new(name: 'DnsTokenList')
     Domain = Shapes::StringShape.new(name: 'Domain')
@@ -192,6 +239,8 @@ module Aws::SESV2
     EmailAddressInsightsMailboxEvaluations = Shapes::StructureShape.new(name: 'EmailAddressInsightsMailboxEvaluations')
     EmailAddressInsightsVerdict = Shapes::StructureShape.new(name: 'EmailAddressInsightsVerdict')
     EmailAddressList = Shapes::ListShape.new(name: 'EmailAddressList')
+    EmailAddressValidation = Shapes::StructureShape.new(name: 'EmailAddressValidation')
+    EmailAddressValidationConfidenceVerdictThreshold = Shapes::StringShape.new(name: 'EmailAddressValidationConfidenceVerdictThreshold')
     EmailContent = Shapes::StructureShape.new(name: 'EmailContent')
     EmailInsights = Shapes::StructureShape.new(name: 'EmailInsights')
     EmailInsightsList = Shapes::ListShape.new(name: 'EmailInsightsList')
@@ -277,12 +326,16 @@ module Aws::SESV2
     GetEmailTemplateResponse = Shapes::StructureShape.new(name: 'GetEmailTemplateResponse')
     GetExportJobRequest = Shapes::StructureShape.new(name: 'GetExportJobRequest')
     GetExportJobResponse = Shapes::StructureShape.new(name: 'GetExportJobResponse')
+    GetHealthRequest = Shapes::StructureShape.new(name: 'GetHealthRequest')
+    GetHealthResponse = Shapes::StructureShape.new(name: 'GetHealthResponse')
     GetImportJobRequest = Shapes::StructureShape.new(name: 'GetImportJobRequest')
     GetImportJobResponse = Shapes::StructureShape.new(name: 'GetImportJobResponse')
     GetMessageInsightsRequest = Shapes::StructureShape.new(name: 'GetMessageInsightsRequest')
     GetMessageInsightsResponse = Shapes::StructureShape.new(name: 'GetMessageInsightsResponse')
     GetMultiRegionEndpointRequest = Shapes::StructureShape.new(name: 'GetMultiRegionEndpointRequest')
     GetMultiRegionEndpointResponse = Shapes::StructureShape.new(name: 'GetMultiRegionEndpointResponse')
+    GetRecommendationRequest = Shapes::StructureShape.new(name: 'GetRecommendationRequest')
+    GetRecommendationResponse = Shapes::StructureShape.new(name: 'GetRecommendationResponse')
     GetReputationEntityRequest = Shapes::StructureShape.new(name: 'GetReputationEntityRequest')
     GetReputationEntityResponse = Shapes::StructureShape.new(name: 'GetReputationEntityResponse')
     GetSuppressedDestinationRequest = Shapes::StructureShape.new(name: 'GetSuppressedDestinationRequest')
@@ -291,6 +344,14 @@ module Aws::SESV2
     GetTenantResponse = Shapes::StructureShape.new(name: 'GetTenantResponse')
     GuardianAttributes = Shapes::StructureShape.new(name: 'GuardianAttributes')
     GuardianOptions = Shapes::StructureShape.new(name: 'GuardianOptions')
+    HealthIssue = Shapes::StructureShape.new(name: 'HealthIssue')
+    HealthIssueList = Shapes::ListShape.new(name: 'HealthIssueList')
+    HealthScore = Shapes::IntegerShape.new(name: 'HealthScore')
+    HealthStatus = Shapes::StringShape.new(name: 'HealthStatus')
+    HealthStatusReason = Shapes::StringShape.new(name: 'HealthStatusReason')
+    HealthVital = Shapes::StructureShape.new(name: 'HealthVital')
+    HealthVitalList = Shapes::ListShape.new(name: 'HealthVitalList')
+    HealthVitalName = Shapes::StringShape.new(name: 'HealthVitalName')
     HostedZone = Shapes::StringShape.new(name: 'HostedZone')
     HttpsPolicy = Shapes::StringShape.new(name: 'HttpsPolicy')
     Identity = Shapes::StringShape.new(name: 'Identity')
@@ -361,6 +422,8 @@ module Aws::SESV2
     ListOfContactLists = Shapes::ListShape.new(name: 'ListOfContactLists')
     ListOfContacts = Shapes::ListShape.new(name: 'ListOfContacts')
     ListOfDedicatedIpPools = Shapes::ListShape.new(name: 'ListOfDedicatedIpPools')
+    ListRecommendationEventsRequest = Shapes::StructureShape.new(name: 'ListRecommendationEventsRequest')
+    ListRecommendationEventsResponse = Shapes::StructureShape.new(name: 'ListRecommendationEventsResponse')
     ListRecommendationFilterValue = Shapes::StringShape.new(name: 'ListRecommendationFilterValue')
     ListRecommendationsFilter = Shapes::MapShape.new(name: 'ListRecommendationsFilter')
     ListRecommendationsFilterKey = Shapes::StringShape.new(name: 'ListRecommendationsFilterKey')
@@ -427,6 +490,7 @@ module Aws::SESV2
     MultiRegionEndpoints = Shapes::ListShape.new(name: 'MultiRegionEndpoints')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     NextTokenV2 = Shapes::StringShape.new(name: 'NextTokenV2')
+    NoContactListOptions = Shapes::StructureShape.new(name: 'NoContactListOptions')
     NotFoundException = Shapes::StructureShape.new(name: 'NotFoundException')
     OutboundMessageId = Shapes::StringShape.new(name: 'OutboundMessageId')
     OverallVolume = Shapes::StructureShape.new(name: 'OverallVolume')
@@ -502,9 +566,30 @@ module Aws::SESV2
     RawMessageData = Shapes::BlobShape.new(name: 'RawMessageData')
     RblName = Shapes::StringShape.new(name: 'RblName')
     Recommendation = Shapes::StructureShape.new(name: 'Recommendation')
+    RecommendationAction = Shapes::StructureShape.new(name: 'RecommendationAction')
+    RecommendationActionDescription = Shapes::StringShape.new(name: 'RecommendationActionDescription')
+    RecommendationActionMode = Shapes::StringShape.new(name: 'RecommendationActionMode')
+    RecommendationActionReversibility = Shapes::StringShape.new(name: 'RecommendationActionReversibility')
+    RecommendationActionStatus = Shapes::StringShape.new(name: 'RecommendationActionStatus')
+    RecommendationActionType = Shapes::StringShape.new(name: 'RecommendationActionType')
+    RecommendationDecision = Shapes::StringShape.new(name: 'RecommendationDecision')
     RecommendationDescription = Shapes::StringShape.new(name: 'RecommendationDescription')
+    RecommendationDetails = Shapes::StructureShape.new(name: 'RecommendationDetails')
+    RecommendationEvent = Shapes::StructureShape.new(name: 'RecommendationEvent')
+    RecommendationEventDescription = Shapes::StringShape.new(name: 'RecommendationEventDescription')
+    RecommendationEventId = Shapes::StringShape.new(name: 'RecommendationEventId')
+    RecommendationEventList = Shapes::ListShape.new(name: 'RecommendationEventList')
+    RecommendationEventMetadata = Shapes::MapShape.new(name: 'RecommendationEventMetadata')
+    RecommendationEventMetadataName = Shapes::StringShape.new(name: 'RecommendationEventMetadataName')
+    RecommendationEventMetadataValue = Shapes::StringShape.new(name: 'RecommendationEventMetadataValue')
+    RecommendationEventMetadataValues = Shapes::ListShape.new(name: 'RecommendationEventMetadataValues')
+    RecommendationEventType = Shapes::StringShape.new(name: 'RecommendationEventType')
+    RecommendationId = Shapes::StringShape.new(name: 'RecommendationId')
+    RecommendationIdList = Shapes::ListShape.new(name: 'RecommendationIdList')
     RecommendationImpact = Shapes::StringShape.new(name: 'RecommendationImpact')
     RecommendationStatus = Shapes::StringShape.new(name: 'RecommendationStatus')
+    RecommendationSuccessCondition = Shapes::StringShape.new(name: 'RecommendationSuccessCondition')
+    RecommendationTitle = Shapes::StringShape.new(name: 'RecommendationTitle')
     RecommendationType = Shapes::StringShape.new(name: 'RecommendationType')
     RecommendationsList = Shapes::ListShape.new(name: 'RecommendationsList')
     Region = Shapes::StringShape.new(name: 'Region')
@@ -555,6 +640,7 @@ module Aws::SESV2
     SigningScheme = Shapes::UnionShape.new(name: 'SigningScheme')
     SmimeSigningScheme = Shapes::StructureShape.new(name: 'SmimeSigningScheme')
     SnsDestination = Shapes::StructureShape.new(name: 'SnsDestination')
+    SortOrder = Shapes::StringShape.new(name: 'SortOrder')
     Status = Shapes::StringShape.new(name: 'Status')
     StatusCause = Shapes::StringShape.new(name: 'StatusCause')
     StatusRecord = Shapes::StructureShape.new(name: 'StatusRecord')
@@ -626,6 +712,8 @@ module Aws::SESV2
     UpdateEmailIdentityPolicyResponse = Shapes::StructureShape.new(name: 'UpdateEmailIdentityPolicyResponse')
     UpdateEmailTemplateRequest = Shapes::StructureShape.new(name: 'UpdateEmailTemplateRequest')
     UpdateEmailTemplateResponse = Shapes::StructureShape.new(name: 'UpdateEmailTemplateResponse')
+    UpdateRecommendationRequest = Shapes::StructureShape.new(name: 'UpdateRecommendationRequest')
+    UpdateRecommendationResponse = Shapes::StructureShape.new(name: 'UpdateRecommendationResponse')
     UpdateReputationEntityCustomerManagedStatusRequest = Shapes::StructureShape.new(name: 'UpdateReputationEntityCustomerManagedStatusRequest')
     UpdateReputationEntityCustomerManagedStatusResponse = Shapes::StructureShape.new(name: 'UpdateReputationEntityCustomerManagedStatusResponse')
     UpdateReputationEntityPolicyRequest = Shapes::StructureShape.new(name: 'UpdateReputationEntityPolicyRequest')
@@ -762,6 +850,10 @@ module Aws::SESV2
     ConfigurationSetFilter.key = Shapes::ShapeRef.new(shape: ConfigurationSetFilterKey)
     ConfigurationSetFilter.value = Shapes::ShapeRef.new(shape: ConfigurationSetFilterValue)
 
+    ConfigurationSetListManagementOptions.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location_name: "ContactListName"))
+    ConfigurationSetListManagementOptions.add_member(:topic_name, Shapes::ShapeRef.new(shape: TopicName, location_name: "TopicName"))
+    ConfigurationSetListManagementOptions.struct_class = Types::ConfigurationSetListManagementOptions
+
     ConfigurationSetNameList.member = Shapes::ShapeRef.new(shape: ConfigurationSetName)
 
     ConflictException.struct_class = Types::ConflictException
@@ -770,8 +862,77 @@ module Aws::SESV2
     Contact.add_member(:topic_preferences, Shapes::ShapeRef.new(shape: TopicPreferenceList, location_name: "TopicPreferences"))
     Contact.add_member(:topic_default_preferences, Shapes::ShapeRef.new(shape: TopicPreferenceList, location_name: "TopicDefaultPreferences"))
     Contact.add_member(:unsubscribe_all, Shapes::ShapeRef.new(shape: UnsubscribeAll, location_name: "UnsubscribeAll"))
+    Contact.add_member(:attributes_data, Shapes::ShapeRef.new(shape: AttributesData, location_name: "AttributesData"))
     Contact.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
+    Contact.add_member(:contact_expiry_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ContactExpiryTime"))
+    Contact.add_member(:default_subscription_status, Shapes::ShapeRef.new(shape: DefaultContactSubscriptionStatus, location_name: "DefaultSubscriptionStatus"))
     Contact.struct_class = Types::Contact
+
+    ContactAttributeBooleanExpression.add_member(:attribute_name, Shapes::ShapeRef.new(shape: ContactAttributeName, required: true, location_name: "AttributeName"))
+    ContactAttributeBooleanExpression.add_member(:operator, Shapes::ShapeRef.new(shape: ContactAttributeBooleanOperator, required: true, location_name: "Operator"))
+    ContactAttributeBooleanExpression.struct_class = Types::ContactAttributeBooleanExpression
+
+    ContactAttributeDateExpression.add_member(:attribute_name, Shapes::ShapeRef.new(shape: ContactAttributeName, required: true, location_name: "AttributeName"))
+    ContactAttributeDateExpression.add_member(:operator, Shapes::ShapeRef.new(shape: ContactAttributeDateOperator, required: true, location_name: "Operator"))
+    ContactAttributeDateExpression.add_member(:value, Shapes::ShapeRef.new(shape: ContactAttributeDateValue, required: true, location_name: "Value"))
+    ContactAttributeDateExpression.struct_class = Types::ContactAttributeDateExpression
+
+    ContactAttributeExistenceExpression.add_member(:attribute_name, Shapes::ShapeRef.new(shape: ContactAttributeName, required: true, location_name: "AttributeName"))
+    ContactAttributeExistenceExpression.add_member(:operator, Shapes::ShapeRef.new(shape: ContactAttributeExistenceOperator, required: true, location_name: "Operator"))
+    ContactAttributeExistenceExpression.struct_class = Types::ContactAttributeExistenceExpression
+
+    ContactAttributeExpression.add_member(:string_expression, Shapes::ShapeRef.new(shape: ContactAttributeStringExpression, location_name: "StringExpression"))
+    ContactAttributeExpression.add_member(:number_expression, Shapes::ShapeRef.new(shape: ContactAttributeNumberExpression, location_name: "NumberExpression"))
+    ContactAttributeExpression.add_member(:boolean_expression, Shapes::ShapeRef.new(shape: ContactAttributeBooleanExpression, location_name: "BooleanExpression"))
+    ContactAttributeExpression.add_member(:date_expression, Shapes::ShapeRef.new(shape: ContactAttributeDateExpression, location_name: "DateExpression"))
+    ContactAttributeExpression.add_member(:existence_expression, Shapes::ShapeRef.new(shape: ContactAttributeExistenceExpression, location_name: "ExistenceExpression"))
+    ContactAttributeExpression.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ContactAttributeExpression.add_member_subclass(:string_expression, Types::ContactAttributeExpression::StringExpression)
+    ContactAttributeExpression.add_member_subclass(:number_expression, Types::ContactAttributeExpression::NumberExpression)
+    ContactAttributeExpression.add_member_subclass(:boolean_expression, Types::ContactAttributeExpression::BooleanExpression)
+    ContactAttributeExpression.add_member_subclass(:date_expression, Types::ContactAttributeExpression::DateExpression)
+    ContactAttributeExpression.add_member_subclass(:existence_expression, Types::ContactAttributeExpression::ExistenceExpression)
+    ContactAttributeExpression.add_member_subclass(:unknown, Types::ContactAttributeExpression::Unknown)
+    ContactAttributeExpression.struct_class = Types::ContactAttributeExpression
+
+    ContactAttributeExpressions.member = Shapes::ShapeRef.new(shape: ContactAttributeExpression)
+
+    ContactAttributeFilter.add_member(:logical_operator, Shapes::ShapeRef.new(shape: ContactAttributeLogicalOperator, required: true, location_name: "LogicalOperator"))
+    ContactAttributeFilter.add_member(:filter_groups, Shapes::ShapeRef.new(shape: ContactAttributeFilterGroups, required: true, location_name: "FilterGroups"))
+    ContactAttributeFilter.struct_class = Types::ContactAttributeFilter
+
+    ContactAttributeFilterGroup.add_member(:logical_operator, Shapes::ShapeRef.new(shape: ContactAttributeLogicalOperator, required: true, location_name: "LogicalOperator"))
+    ContactAttributeFilterGroup.add_member(:expressions, Shapes::ShapeRef.new(shape: ContactAttributeExpressions, required: true, location_name: "Expressions"))
+    ContactAttributeFilterGroup.struct_class = Types::ContactAttributeFilterGroup
+
+    ContactAttributeFilterGroups.member = Shapes::ShapeRef.new(shape: ContactAttributeFilterGroup)
+
+    ContactAttributeNumberExpression.add_member(:attribute_name, Shapes::ShapeRef.new(shape: ContactAttributeName, required: true, location_name: "AttributeName"))
+    ContactAttributeNumberExpression.add_member(:operator, Shapes::ShapeRef.new(shape: ContactAttributeNumberOperator, required: true, location_name: "Operator"))
+    ContactAttributeNumberExpression.add_member(:values, Shapes::ShapeRef.new(shape: ContactAttributeNumberValues, location_name: "Values"))
+    ContactAttributeNumberExpression.add_member(:value, Shapes::ShapeRef.new(shape: ContactAttributeNumberValue, location_name: "Value"))
+    ContactAttributeNumberExpression.struct_class = Types::ContactAttributeNumberExpression
+
+    ContactAttributeNumberValues.member = Shapes::ShapeRef.new(shape: ContactAttributeNumberValue)
+
+    ContactAttributeStringExpression.add_member(:attribute_name, Shapes::ShapeRef.new(shape: ContactAttributeName, required: true, location_name: "AttributeName"))
+    ContactAttributeStringExpression.add_member(:operator, Shapes::ShapeRef.new(shape: ContactAttributeStringOperator, required: true, location_name: "Operator"))
+    ContactAttributeStringExpression.add_member(:values, Shapes::ShapeRef.new(shape: ContactAttributeStringValues, required: true, location_name: "Values"))
+    ContactAttributeStringExpression.struct_class = Types::ContactAttributeStringExpression
+
+    ContactAttributeStringValues.member = Shapes::ShapeRef.new(shape: ContactAttributeStringValue)
+
+    ContactAttributesSchema.key = Shapes::ShapeRef.new(shape: ContactAttributeName)
+    ContactAttributesSchema.value = Shapes::ShapeRef.new(shape: ContactAttributeType)
+
+    ContactAttributesSchemaDetail.add_member(:type, Shapes::ShapeRef.new(shape: ContactAttributeType, required: true, location_name: "Type"))
+    ContactAttributesSchemaDetail.add_member(:status, Shapes::ShapeRef.new(shape: ContactAttributesSchemaStatus, required: true, location_name: "Status"))
+    ContactAttributesSchemaDetail.struct_class = Types::ContactAttributesSchemaDetail
+
+    ContactAttributesSchemaDetailsMap.key = Shapes::ShapeRef.new(shape: ContactAttributeName)
+    ContactAttributesSchemaDetailsMap.value = Shapes::ShapeRef.new(shape: ContactAttributesSchemaDetail)
+
+    ContactAttributesToGet.member = Shapes::ShapeRef.new(shape: ContactAttributeName)
 
     ContactList.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, location_name: "ContactListName"))
     ContactList.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
@@ -779,7 +940,16 @@ module Aws::SESV2
 
     ContactListDestination.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location_name: "ContactListName"))
     ContactListDestination.add_member(:contact_list_import_action, Shapes::ShapeRef.new(shape: ContactListImportAction, required: true, location_name: "ContactListImportAction"))
+    ContactListDestination.add_member(:email_address_validation, Shapes::ShapeRef.new(shape: EmailAddressValidation, location_name: "EmailAddressValidation"))
     ContactListDestination.struct_class = Types::ContactListDestination
+
+    ContactListOptions.add_member(:no_contact_list_options, Shapes::ShapeRef.new(shape: NoContactListOptions, location_name: "NoContactListOptions"))
+    ContactListOptions.add_member(:list_management_options, Shapes::ShapeRef.new(shape: ConfigurationSetListManagementOptions, location_name: "ListManagementOptions"))
+    ContactListOptions.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ContactListOptions.add_member_subclass(:no_contact_list_options, Types::ContactListOptions::NoContactListOptions)
+    ContactListOptions.add_member_subclass(:list_management_options, Types::ContactListOptions::ListManagementOptions)
+    ContactListOptions.add_member_subclass(:unknown, Types::ContactListOptions::Unknown)
+    ContactListOptions.struct_class = Types::ContactListOptions
 
     Content.add_member(:data, Shapes::ShapeRef.new(shape: MessageData, required: true, location_name: "Data"))
     Content.add_member(:charset, Shapes::ShapeRef.new(shape: Charset, location_name: "Charset"))
@@ -802,6 +972,7 @@ module Aws::SESV2
     CreateConfigurationSetRequest.add_member(:vdm_options, Shapes::ShapeRef.new(shape: VdmOptions, location_name: "VdmOptions"))
     CreateConfigurationSetRequest.add_member(:archiving_options, Shapes::ShapeRef.new(shape: ArchivingOptions, location_name: "ArchivingOptions"))
     CreateConfigurationSetRequest.add_member(:message_security_options, Shapes::ShapeRef.new(shape: MessageSecurityOptions, location_name: "MessageSecurityOptions"))
+    CreateConfigurationSetRequest.add_member(:contact_list_options, Shapes::ShapeRef.new(shape: ContactListOptions, location_name: "ContactListOptions"))
     CreateConfigurationSetRequest.struct_class = Types::CreateConfigurationSetRequest
 
     CreateConfigurationSetResponse.struct_class = Types::CreateConfigurationSetResponse
@@ -810,6 +981,7 @@ module Aws::SESV2
     CreateContactListRequest.add_member(:topics, Shapes::ShapeRef.new(shape: Topics, location_name: "Topics"))
     CreateContactListRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     CreateContactListRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateContactListRequest.add_member(:attributes_schema, Shapes::ShapeRef.new(shape: ContactAttributesSchema, location_name: "AttributesSchema"))
     CreateContactListRequest.struct_class = Types::CreateContactListRequest
 
     CreateContactListResponse.struct_class = Types::CreateContactListResponse
@@ -819,6 +991,7 @@ module Aws::SESV2
     CreateContactRequest.add_member(:topic_preferences, Shapes::ShapeRef.new(shape: TopicPreferenceList, location_name: "TopicPreferences"))
     CreateContactRequest.add_member(:unsubscribe_all, Shapes::ShapeRef.new(shape: UnsubscribeAll, location_name: "UnsubscribeAll"))
     CreateContactRequest.add_member(:attributes_data, Shapes::ShapeRef.new(shape: AttributesData, location_name: "AttributesData"))
+    CreateContactRequest.add_member(:default_subscription_status, Shapes::ShapeRef.new(shape: DefaultContactSubscriptionStatus, location_name: "DefaultSubscriptionStatus"))
     CreateContactRequest.struct_class = Types::CreateContactRequest
 
     CreateContactResponse.struct_class = Types::CreateContactResponse
@@ -850,6 +1023,19 @@ module Aws::SESV2
     CreateDeliverabilityTestReportResponse.add_member(:report_id, Shapes::ShapeRef.new(shape: ReportId, required: true, location_name: "ReportId"))
     CreateDeliverabilityTestReportResponse.add_member(:deliverability_test_status, Shapes::ShapeRef.new(shape: DeliverabilityTestStatus, required: true, location_name: "DeliverabilityTestStatus"))
     CreateDeliverabilityTestReportResponse.struct_class = Types::CreateDeliverabilityTestReportResponse
+
+    CreateDnsSetupUrlRequest.add_member(:email_identity, Shapes::ShapeRef.new(shape: Identity, required: true, location: "uri", location_name: "EmailIdentity"))
+    CreateDnsSetupUrlRequest.add_member(:dkim, Shapes::ShapeRef.new(shape: DnsSetupDkim, location_name: "Dkim"))
+    CreateDnsSetupUrlRequest.add_member(:mail_from, Shapes::ShapeRef.new(shape: DnsSetupMailFrom, location_name: "MailFrom"))
+    CreateDnsSetupUrlRequest.add_member(:dmarc, Shapes::ShapeRef.new(shape: DnsSetupDmarc, location_name: "Dmarc"))
+    CreateDnsSetupUrlRequest.add_member(:tracking, Shapes::ShapeRef.new(shape: DnsSetupTracking, location_name: "Tracking"))
+    CreateDnsSetupUrlRequest.add_member(:bimi, Shapes::ShapeRef.new(shape: DnsSetupBimi, location_name: "Bimi"))
+    CreateDnsSetupUrlRequest.struct_class = Types::CreateDnsSetupUrlRequest
+
+    CreateDnsSetupUrlResponse.add_member(:setup_url, Shapes::ShapeRef.new(shape: DnsSetupUrl, location_name: "SetupUrl"))
+    CreateDnsSetupUrlResponse.add_member(:setup_records, Shapes::ShapeRef.new(shape: DnsSetupRecords, required: true, location_name: "SetupRecords"))
+    CreateDnsSetupUrlResponse.add_member(:dns_provider, Shapes::ShapeRef.new(shape: DnsSetupProvider, location_name: "DnsProvider"))
+    CreateDnsSetupUrlResponse.struct_class = Types::CreateDnsSetupUrlResponse
 
     CreateEmailIdentityPolicyRequest.add_member(:email_identity, Shapes::ShapeRef.new(shape: Identity, required: true, location: "uri", location_name: "EmailIdentity"))
     CreateEmailIdentityPolicyRequest.add_member(:policy_name, Shapes::ShapeRef.new(shape: PolicyName, required: true, location: "uri", location_name: "PolicyName"))
@@ -1078,6 +1264,32 @@ module Aws::SESV2
     DkimSigningAttributes.add_member(:domain_signing_attributes_origin, Shapes::ShapeRef.new(shape: DkimSigningAttributesOrigin, location_name: "DomainSigningAttributesOrigin"))
     DkimSigningAttributes.struct_class = Types::DkimSigningAttributes
 
+    DnsSetupBimi.add_member(:logo_url, Shapes::ShapeRef.new(shape: DnsSetupBimiUrl, required: true, location_name: "LogoUrl"))
+    DnsSetupBimi.add_member(:certificate_url, Shapes::ShapeRef.new(shape: DnsSetupBimiUrl, location_name: "CertificateUrl"))
+    DnsSetupBimi.struct_class = Types::DnsSetupBimi
+
+    DnsSetupDkim.struct_class = Types::DnsSetupDkim
+
+    DnsSetupDmarc.struct_class = Types::DnsSetupDmarc
+
+    DnsSetupMailFrom.struct_class = Types::DnsSetupMailFrom
+
+    DnsSetupNotSupportedException.struct_class = Types::DnsSetupNotSupportedException
+
+    DnsSetupRecords.add_member(:dkim, Shapes::ShapeRef.new(shape: DnsSetupRecordsResult, location_name: "Dkim"))
+    DnsSetupRecords.add_member(:mail_from, Shapes::ShapeRef.new(shape: DnsSetupRecordsResult, location_name: "MailFrom"))
+    DnsSetupRecords.add_member(:dmarc, Shapes::ShapeRef.new(shape: DnsSetupRecordsResult, location_name: "Dmarc"))
+    DnsSetupRecords.add_member(:tracking, Shapes::ShapeRef.new(shape: DnsSetupRecordsResult, location_name: "Tracking"))
+    DnsSetupRecords.add_member(:bimi, Shapes::ShapeRef.new(shape: DnsSetupRecordsResult, location_name: "Bimi"))
+    DnsSetupRecords.struct_class = Types::DnsSetupRecords
+
+    DnsSetupRecordsResult.add_member(:outcome, Shapes::ShapeRef.new(shape: DnsSetupRecordsOutcome, required: true, location_name: "Outcome"))
+    DnsSetupRecordsResult.add_member(:reason, Shapes::ShapeRef.new(shape: DnsSetupSkipReason, location_name: "Reason"))
+    DnsSetupRecordsResult.struct_class = Types::DnsSetupRecordsResult
+
+    DnsSetupTracking.add_member(:subdomain_prefix, Shapes::ShapeRef.new(shape: DnsSetupSubdomainPrefix, required: true, location_name: "SubdomainPrefix"))
+    DnsSetupTracking.struct_class = Types::DnsSetupTracking
+
     DnsTokenList.member = Shapes::ShapeRef.new(shape: DnsToken)
 
     DomainDeliverabilityCampaign.add_member(:campaign_id, Shapes::ShapeRef.new(shape: CampaignId, location_name: "CampaignId"))
@@ -1128,6 +1340,10 @@ module Aws::SESV2
     EmailAddressInsightsVerdict.struct_class = Types::EmailAddressInsightsVerdict
 
     EmailAddressList.member = Shapes::ShapeRef.new(shape: EmailAddress)
+
+    EmailAddressValidation.add_member(:status, Shapes::ShapeRef.new(shape: FeatureStatus, required: true, location_name: "Status"))
+    EmailAddressValidation.add_member(:confidence_verdict_threshold, Shapes::ShapeRef.new(shape: EmailAddressValidationConfidenceVerdictThreshold, location_name: "ConfidenceVerdictThreshold"))
+    EmailAddressValidation.struct_class = Types::EmailAddressValidation
 
     EmailContent.add_member(:simple, Shapes::ShapeRef.new(shape: Message, location_name: "Simple"))
     EmailContent.add_member(:raw, Shapes::ShapeRef.new(shape: RawMessage, location_name: "Raw"))
@@ -1261,6 +1477,7 @@ module Aws::SESV2
     GetConfigurationSetResponse.add_member(:vdm_options, Shapes::ShapeRef.new(shape: VdmOptions, location_name: "VdmOptions"))
     GetConfigurationSetResponse.add_member(:archiving_options, Shapes::ShapeRef.new(shape: ArchivingOptions, location_name: "ArchivingOptions"))
     GetConfigurationSetResponse.add_member(:message_security_options, Shapes::ShapeRef.new(shape: MessageSecurityOptions, location_name: "MessageSecurityOptions"))
+    GetConfigurationSetResponse.add_member(:contact_list_options, Shapes::ShapeRef.new(shape: ContactListOptions, location_name: "ContactListOptions"))
     GetConfigurationSetResponse.struct_class = Types::GetConfigurationSetResponse
 
     GetContactListRequest.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location: "uri", location_name: "ContactListName"))
@@ -1272,6 +1489,7 @@ module Aws::SESV2
     GetContactListResponse.add_member(:created_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTimestamp"))
     GetContactListResponse.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
     GetContactListResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    GetContactListResponse.add_member(:attributes_schema_details, Shapes::ShapeRef.new(shape: ContactAttributesSchemaDetailsMap, location_name: "AttributesSchemaDetails"))
     GetContactListResponse.struct_class = Types::GetContactListResponse
 
     GetContactRequest.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location: "uri", location_name: "ContactListName"))
@@ -1286,6 +1504,8 @@ module Aws::SESV2
     GetContactResponse.add_member(:attributes_data, Shapes::ShapeRef.new(shape: AttributesData, location_name: "AttributesData"))
     GetContactResponse.add_member(:created_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTimestamp"))
     GetContactResponse.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
+    GetContactResponse.add_member(:contact_expiry_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ContactExpiryTime"))
+    GetContactResponse.add_member(:default_subscription_status, Shapes::ShapeRef.new(shape: DefaultContactSubscriptionStatus, location_name: "DefaultSubscriptionStatus"))
     GetContactResponse.struct_class = Types::GetContactResponse
 
     GetCustomVerificationEmailTemplateRequest.add_member(:template_name, Shapes::ShapeRef.new(shape: EmailTemplateName, required: true, location: "uri", location_name: "TemplateName"))
@@ -1404,6 +1624,14 @@ module Aws::SESV2
     GetExportJobResponse.add_member(:statistics, Shapes::ShapeRef.new(shape: ExportStatistics, location_name: "Statistics"))
     GetExportJobResponse.struct_class = Types::GetExportJobResponse
 
+    GetHealthRequest.struct_class = Types::GetHealthRequest
+
+    GetHealthResponse.add_member(:score, Shapes::ShapeRef.new(shape: HealthScore, location_name: "Score"))
+    GetHealthResponse.add_member(:status, Shapes::ShapeRef.new(shape: HealthStatus, required: true, location_name: "Status"))
+    GetHealthResponse.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
+    GetHealthResponse.add_member(:vitals, Shapes::ShapeRef.new(shape: HealthVitalList, required: true, location_name: "Vitals"))
+    GetHealthResponse.struct_class = Types::GetHealthResponse
+
     GetImportJobRequest.add_member(:job_id, Shapes::ShapeRef.new(shape: JobId, required: true, location: "uri", location_name: "JobId"))
     GetImportJobRequest.struct_class = Types::GetImportJobRequest
 
@@ -1439,6 +1667,12 @@ module Aws::SESV2
     GetMultiRegionEndpointResponse.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
     GetMultiRegionEndpointResponse.struct_class = Types::GetMultiRegionEndpointResponse
 
+    GetRecommendationRequest.add_member(:recommendation_id, Shapes::ShapeRef.new(shape: RecommendationId, required: true, location: "uri", location_name: "RecommendationId"))
+    GetRecommendationRequest.struct_class = Types::GetRecommendationRequest
+
+    GetRecommendationResponse.add_member(:recommendation, Shapes::ShapeRef.new(shape: RecommendationDetails, required: true, location_name: "Recommendation"))
+    GetRecommendationResponse.struct_class = Types::GetRecommendationResponse
+
     GetReputationEntityRequest.add_member(:reputation_entity_reference, Shapes::ShapeRef.new(shape: ReputationEntityReference, required: true, location: "uri", location_name: "ReputationEntityReference"))
     GetReputationEntityRequest.add_member(:reputation_entity_type, Shapes::ShapeRef.new(shape: ReputationEntityType, required: true, location: "uri", location_name: "ReputationEntityType"))
     GetReputationEntityRequest.struct_class = Types::GetReputationEntityRequest
@@ -1460,10 +1694,28 @@ module Aws::SESV2
     GetTenantResponse.struct_class = Types::GetTenantResponse
 
     GuardianAttributes.add_member(:optimized_shared_delivery, Shapes::ShapeRef.new(shape: FeatureStatus, location_name: "OptimizedSharedDelivery"))
+    GuardianAttributes.add_member(:action_mode, Shapes::ShapeRef.new(shape: RecommendationActionMode, location_name: "ActionMode"))
     GuardianAttributes.struct_class = Types::GuardianAttributes
 
     GuardianOptions.add_member(:optimized_shared_delivery, Shapes::ShapeRef.new(shape: FeatureStatus, location_name: "OptimizedSharedDelivery"))
     GuardianOptions.struct_class = Types::GuardianOptions
+
+    HealthIssue.add_member(:title, Shapes::ShapeRef.new(shape: RecommendationTitle, required: true, location_name: "Title"))
+    HealthIssue.add_member(:points, Shapes::ShapeRef.new(shape: HealthScore, required: true, location_name: "Points"))
+    HealthIssue.add_member(:recommendation_ids, Shapes::ShapeRef.new(shape: RecommendationIdList, required: true, location_name: "RecommendationIds"))
+    HealthIssue.struct_class = Types::HealthIssue
+
+    HealthIssueList.member = Shapes::ShapeRef.new(shape: HealthIssue)
+
+    HealthVital.add_member(:vital_name, Shapes::ShapeRef.new(shape: HealthVitalName, required: true, location_name: "VitalName"))
+    HealthVital.add_member(:status, Shapes::ShapeRef.new(shape: HealthStatus, required: true, location_name: "Status"))
+    HealthVital.add_member(:reason, Shapes::ShapeRef.new(shape: HealthStatusReason, location_name: "Reason"))
+    HealthVital.add_member(:score, Shapes::ShapeRef.new(shape: HealthScore, location_name: "Score"))
+    HealthVital.add_member(:max_score, Shapes::ShapeRef.new(shape: HealthScore, location_name: "MaxScore"))
+    HealthVital.add_member(:issues, Shapes::ShapeRef.new(shape: HealthIssueList, required: true, location_name: "Issues"))
+    HealthVital.struct_class = Types::HealthVital
+
+    HealthVitalList.member = Shapes::ShapeRef.new(shape: HealthVital)
 
     IdentityCertificate.add_member(:from_address, Shapes::ShapeRef.new(shape: EmailAddress, location_name: "FromAddress"))
     IdentityCertificate.add_member(:status, Shapes::ShapeRef.new(shape: IdentityCertificateStatus, location_name: "Status"))
@@ -1558,12 +1810,14 @@ module Aws::SESV2
 
     ListContactsFilter.add_member(:filtered_status, Shapes::ShapeRef.new(shape: SubscriptionStatus, location_name: "FilteredStatus"))
     ListContactsFilter.add_member(:topic_filter, Shapes::ShapeRef.new(shape: TopicFilter, location_name: "TopicFilter"))
+    ListContactsFilter.add_member(:attribute_filter, Shapes::ShapeRef.new(shape: ContactAttributeFilter, location_name: "AttributeFilter"))
     ListContactsFilter.struct_class = Types::ListContactsFilter
 
     ListContactsRequest.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location: "uri", location_name: "ContactListName"))
     ListContactsRequest.add_member(:filter, Shapes::ShapeRef.new(shape: ListContactsFilter, location_name: "Filter"))
     ListContactsRequest.add_member(:page_size, Shapes::ShapeRef.new(shape: MaxItems, location_name: "PageSize"))
     ListContactsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListContactsRequest.add_member(:attributes_to_get, Shapes::ShapeRef.new(shape: ContactAttributesToGet, location_name: "AttributesToGet"))
     ListContactsRequest.struct_class = Types::ListContactsRequest
 
     ListContactsResponse.add_member(:contacts, Shapes::ShapeRef.new(shape: ListOfContacts, location_name: "Contacts"))
@@ -1667,6 +1921,17 @@ module Aws::SESV2
     ListOfContacts.member = Shapes::ShapeRef.new(shape: Contact)
 
     ListOfDedicatedIpPools.member = Shapes::ShapeRef.new(shape: PoolName)
+
+    ListRecommendationEventsRequest.add_member(:recommendation_id, Shapes::ShapeRef.new(shape: RecommendationId, required: true, location: "uri", location_name: "RecommendationId"))
+    ListRecommendationEventsRequest.add_member(:type, Shapes::ShapeRef.new(shape: RecommendationEventType, location_name: "Type"))
+    ListRecommendationEventsRequest.add_member(:sort_order, Shapes::ShapeRef.new(shape: SortOrder, location_name: "SortOrder"))
+    ListRecommendationEventsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListRecommendationEventsRequest.add_member(:page_size, Shapes::ShapeRef.new(shape: MaxItems, location_name: "PageSize"))
+    ListRecommendationEventsRequest.struct_class = Types::ListRecommendationEventsRequest
+
+    ListRecommendationEventsResponse.add_member(:events, Shapes::ShapeRef.new(shape: RecommendationEventList, required: true, location_name: "Events"))
+    ListRecommendationEventsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListRecommendationEventsResponse.struct_class = Types::ListRecommendationEventsResponse
 
     ListRecommendationsFilter.key = Shapes::ShapeRef.new(shape: ListRecommendationsFilterKey)
     ListRecommendationsFilter.value = Shapes::ShapeRef.new(shape: ListRecommendationFilterValue)
@@ -1829,6 +2094,8 @@ module Aws::SESV2
     MultiRegionEndpoint.struct_class = Types::MultiRegionEndpoint
 
     MultiRegionEndpoints.member = Shapes::ShapeRef.new(shape: MultiRegionEndpoint)
+
+    NoContactListOptions.struct_class = Types::NoContactListOptions
 
     NotFoundException.struct_class = Types::NotFoundException
 
@@ -2026,7 +2293,46 @@ module Aws::SESV2
     Recommendation.add_member(:created_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTimestamp"))
     Recommendation.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
     Recommendation.add_member(:impact, Shapes::ShapeRef.new(shape: RecommendationImpact, location_name: "Impact"))
+    Recommendation.add_member(:recommendation_id, Shapes::ShapeRef.new(shape: RecommendationId, location_name: "RecommendationId"))
+    Recommendation.add_member(:title, Shapes::ShapeRef.new(shape: RecommendationTitle, location_name: "Title"))
+    Recommendation.add_member(:vital, Shapes::ShapeRef.new(shape: HealthVitalName, location_name: "Vital"))
     Recommendation.struct_class = Types::Recommendation
+
+    RecommendationAction.add_member(:description, Shapes::ShapeRef.new(shape: RecommendationActionDescription, required: true, location_name: "Description"))
+    RecommendationAction.add_member(:action_type, Shapes::ShapeRef.new(shape: RecommendationActionType, required: true, location_name: "ActionType"))
+    RecommendationAction.add_member(:status, Shapes::ShapeRef.new(shape: RecommendationActionStatus, required: true, location_name: "Status"))
+    RecommendationAction.add_member(:reversibility, Shapes::ShapeRef.new(shape: RecommendationActionReversibility, location_name: "Reversibility"))
+    RecommendationAction.struct_class = Types::RecommendationAction
+
+    RecommendationDetails.add_member(:recommendation_id, Shapes::ShapeRef.new(shape: RecommendationId, required: true, location_name: "RecommendationId"))
+    RecommendationDetails.add_member(:title, Shapes::ShapeRef.new(shape: RecommendationTitle, location_name: "Title"))
+    RecommendationDetails.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "ResourceArn"))
+    RecommendationDetails.add_member(:type, Shapes::ShapeRef.new(shape: RecommendationType, location_name: "Type"))
+    RecommendationDetails.add_member(:description, Shapes::ShapeRef.new(shape: RecommendationDescription, location_name: "Description"))
+    RecommendationDetails.add_member(:status, Shapes::ShapeRef.new(shape: RecommendationStatus, required: true, location_name: "Status"))
+    RecommendationDetails.add_member(:impact, Shapes::ShapeRef.new(shape: RecommendationImpact, location_name: "Impact"))
+    RecommendationDetails.add_member(:vital, Shapes::ShapeRef.new(shape: HealthVitalName, location_name: "Vital"))
+    RecommendationDetails.add_member(:success_condition, Shapes::ShapeRef.new(shape: RecommendationSuccessCondition, location_name: "SuccessCondition"))
+    RecommendationDetails.add_member(:created_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTimestamp"))
+    RecommendationDetails.add_member(:last_updated_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastUpdatedTimestamp"))
+    RecommendationDetails.add_member(:action, Shapes::ShapeRef.new(shape: RecommendationAction, location_name: "Action"))
+    RecommendationDetails.struct_class = Types::RecommendationDetails
+
+    RecommendationEvent.add_member(:event_id, Shapes::ShapeRef.new(shape: RecommendationEventId, required: true, location_name: "EventId"))
+    RecommendationEvent.add_member(:type, Shapes::ShapeRef.new(shape: RecommendationEventType, required: true, location_name: "Type"))
+    RecommendationEvent.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "Timestamp"))
+    RecommendationEvent.add_member(:description, Shapes::ShapeRef.new(shape: RecommendationEventDescription, required: true, location_name: "Description"))
+    RecommendationEvent.add_member(:metadata, Shapes::ShapeRef.new(shape: RecommendationEventMetadata, location_name: "Metadata"))
+    RecommendationEvent.struct_class = Types::RecommendationEvent
+
+    RecommendationEventList.member = Shapes::ShapeRef.new(shape: RecommendationEvent)
+
+    RecommendationEventMetadata.key = Shapes::ShapeRef.new(shape: RecommendationEventMetadataName)
+    RecommendationEventMetadata.value = Shapes::ShapeRef.new(shape: RecommendationEventMetadataValues)
+
+    RecommendationEventMetadataValues.member = Shapes::ShapeRef.new(shape: RecommendationEventMetadataValue)
+
+    RecommendationIdList.member = Shapes::ShapeRef.new(shape: RecommendationId)
 
     RecommendationsList.member = Shapes::ShapeRef.new(shape: Recommendation)
 
@@ -2267,6 +2573,7 @@ module Aws::SESV2
     Topic.add_member(:display_name, Shapes::ShapeRef.new(shape: DisplayName, required: true, location_name: "DisplayName"))
     Topic.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     Topic.add_member(:default_subscription_status, Shapes::ShapeRef.new(shape: SubscriptionStatus, required: true, location_name: "DefaultSubscriptionStatus"))
+    Topic.add_member(:subscription_management, Shapes::ShapeRef.new(shape: FeatureStatus, location_name: "SubscriptionManagement"))
     Topic.struct_class = Types::Topic
 
     TopicFilter.add_member(:topic_name, Shapes::ShapeRef.new(shape: TopicName, location_name: "TopicName"))
@@ -2306,6 +2613,7 @@ module Aws::SESV2
     UpdateConfigurationSetRequest.add_member(:configuration_set_name, Shapes::ShapeRef.new(shape: ConfigurationSetName, required: true, location_name: "ConfigurationSetName"))
     UpdateConfigurationSetRequest.add_member(:message_security_options, Shapes::ShapeRef.new(shape: MessageSecurityOptions, location_name: "MessageSecurityOptions"))
     UpdateConfigurationSetRequest.add_member(:tracking_options, Shapes::ShapeRef.new(shape: TrackingOptions, location_name: "TrackingOptions"))
+    UpdateConfigurationSetRequest.add_member(:contact_list_options, Shapes::ShapeRef.new(shape: ContactListOptions, location_name: "ContactListOptions"))
     UpdateConfigurationSetRequest.struct_class = Types::UpdateConfigurationSetRequest
 
     UpdateConfigurationSetResponse.struct_class = Types::UpdateConfigurationSetResponse
@@ -2313,6 +2621,7 @@ module Aws::SESV2
     UpdateContactListRequest.add_member(:contact_list_name, Shapes::ShapeRef.new(shape: ContactListName, required: true, location: "uri", location_name: "ContactListName"))
     UpdateContactListRequest.add_member(:topics, Shapes::ShapeRef.new(shape: Topics, location_name: "Topics"))
     UpdateContactListRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    UpdateContactListRequest.add_member(:attributes_schema, Shapes::ShapeRef.new(shape: ContactAttributesSchema, location_name: "AttributesSchema"))
     UpdateContactListRequest.struct_class = Types::UpdateContactListRequest
 
     UpdateContactListResponse.struct_class = Types::UpdateContactListResponse
@@ -2322,6 +2631,7 @@ module Aws::SESV2
     UpdateContactRequest.add_member(:topic_preferences, Shapes::ShapeRef.new(shape: TopicPreferenceList, location_name: "TopicPreferences"))
     UpdateContactRequest.add_member(:unsubscribe_all, Shapes::ShapeRef.new(shape: UnsubscribeAll, location_name: "UnsubscribeAll"))
     UpdateContactRequest.add_member(:attributes_data, Shapes::ShapeRef.new(shape: AttributesData, location_name: "AttributesData"))
+    UpdateContactRequest.add_member(:default_subscription_status, Shapes::ShapeRef.new(shape: DefaultContactSubscriptionStatus, location_name: "DefaultSubscriptionStatus"))
     UpdateContactRequest.struct_class = Types::UpdateContactRequest
 
     UpdateContactResponse.struct_class = Types::UpdateContactResponse
@@ -2348,6 +2658,12 @@ module Aws::SESV2
     UpdateEmailTemplateRequest.struct_class = Types::UpdateEmailTemplateRequest
 
     UpdateEmailTemplateResponse.struct_class = Types::UpdateEmailTemplateResponse
+
+    UpdateRecommendationRequest.add_member(:recommendation_id, Shapes::ShapeRef.new(shape: RecommendationId, required: true, location: "uri", location_name: "RecommendationId"))
+    UpdateRecommendationRequest.add_member(:status, Shapes::ShapeRef.new(shape: RecommendationDecision, location_name: "Status"))
+    UpdateRecommendationRequest.struct_class = Types::UpdateRecommendationRequest
+
+    UpdateRecommendationResponse.struct_class = Types::UpdateRecommendationResponse
 
     UpdateReputationEntityCustomerManagedStatusRequest.add_member(:reputation_entity_type, Shapes::ShapeRef.new(shape: ReputationEntityType, required: true, location: "uri", location_name: "ReputationEntityType"))
     UpdateReputationEntityCustomerManagedStatusRequest.add_member(:reputation_entity_reference, Shapes::ShapeRef.new(shape: ReputationEntityReference, required: true, location: "uri", location_name: "ReputationEntityReference"))
@@ -2532,6 +2848,19 @@ module Aws::SESV2
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+      end)
+
+      api.add_operation(:create_dns_setup_url, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateDnsSetupUrl"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/email/identities/{EmailIdentity}/dns-setup-url"
+        o.input = Shapes::ShapeRef.new(shape: CreateDnsSetupUrlRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateDnsSetupUrlResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: DnsSetupNotSupportedException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceErrorException)
       end)
 
       api.add_operation(:create_email_identity, Seahorse::Model::Operation.new.tap do |o|
@@ -3004,6 +3333,18 @@ module Aws::SESV2
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
       end)
 
+      api.add_operation(:get_health, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetHealth"
+        o.http_method = "GET"
+        o.http_request_uri = "/v2/email/vdm/health"
+        o.input = Shapes::ShapeRef.new(shape: GetHealthRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetHealthResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceErrorException)
+      end)
+
       api.add_operation(:get_import_job, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetImportJob"
         o.http_method = "GET"
@@ -3035,6 +3376,18 @@ module Aws::SESV2
         o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:get_recommendation, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetRecommendation"
+        o.http_method = "GET"
+        o.http_request_uri = "/v2/email/vdm/recommendations/{RecommendationId}"
+        o.input = Shapes::ShapeRef.new(shape: GetRecommendationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetRecommendationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceErrorException)
       end)
 
       api.add_operation(:get_reputation_entity, Seahorse::Model::Operation.new.tap do |o|
@@ -3274,6 +3627,24 @@ module Aws::SESV2
         o.output = Shapes::ShapeRef.new(shape: ListMultiRegionEndpointsResponse)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "page_size",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_recommendation_events, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListRecommendationEvents"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/email/vdm/recommendations/{RecommendationId}/events/list"
+        o.input = Shapes::ShapeRef.new(shape: ListRecommendationEventsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListRecommendationEventsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceErrorException)
         o[:pager] = Aws::Pager.new(
           limit_key: "page_size",
           tokens: {
@@ -3826,6 +4197,19 @@ module Aws::SESV2
         o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:update_recommendation, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateRecommendation"
+        o.http_method = "PUT"
+        o.http_request_uri = "/v2/email/vdm/recommendations/{RecommendationId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateRecommendationRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateRecommendationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceErrorException)
       end)
 
       api.add_operation(:update_reputation_entity_customer_managed_status, Seahorse::Model::Operation.new.tap do |o|

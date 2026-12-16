@@ -1550,6 +1550,11 @@ module Aws::PaymentCryptographyData
     #   credit or debit card that associates the card with a specific account
     #   holder.
     #
+    #   For the PAN field of `ISO_FORMAT_0` and `ISO_FORMAT_3` PIN blocks,
+    #   Amazon Web Services Payment Cryptography assumes that a PAN of exactly
+    #   12 digits does not include a check digit, and uses all 12 digits.
+    #   `ISO_FORMAT_4` PIN blocks use the full PAN.
+    #
     # @option params [required, String] :pin_block_format
     #   The PIN encoding format for pin data generation as specified in ISO
     #   9564. Amazon Web Services Payment Cryptography supports
@@ -2597,13 +2602,18 @@ module Aws::PaymentCryptographyData
     end
 
     # Verifies pin-related data such as PIN and PIN Offset using algorithms
-    # including VISA PVV and IBM3624. For more information, see [Verify PIN
-    # data][1] in the *Amazon Web Services Payment Cryptography User Guide*.
+    # including VISA PVV, IBM3624, and stored PIN block comparison. For more
+    # information, see [Verify PIN data][1] in the *Amazon Web Services
+    # Payment Cryptography User Guide*.
     #
     # A card holder PIN data is never transmitted in clear to or from Amazon
-    # Web Services Payment Cryptography. This operation uses a PIN
-    # Verification Key (PVK) for PIN or PIN Offset verification and a PIN
-    # Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`.
+    # Web Services Payment Cryptography. For VISA PVV and IBM3624 methods,
+    # this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset
+    # verification and a PIN Encryption Key (PEK) to decrypt the incoming
+    # `EncryptedPinBlock`. For the stored PIN block comparison method, both
+    # keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+    # Cryptography compares the PIN in the incoming `EncryptedPinBlock` with
+    # the PIN in the stored encrypted PIN block.
     #
     # For information about valid keys for this operation, see
     # [Understanding key attributes][2] and [Key types for specific data
@@ -2628,11 +2638,16 @@ module Aws::PaymentCryptographyData
     # [4]: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html
     #
     # @option params [required, String] :verification_key_identifier
-    #   The `keyARN` of the PIN verification key.
+    #   The `keyARN` of the PIN verification key. For VISA PVV and IBM3624
+    #   methods, this is a PIN Verification Key (PVK). For the stored PIN
+    #   block comparison method (`StoredPinBlock`), this is a PIN Encryption
+    #   Key (PEK) that corresponds to the stored encrypted PIN block.
     #
     # @option params [required, String] :encryption_key_identifier
     #   The `keyARN` of the encryption key under which the PIN block data is
-    #   encrypted. This key type can be PEK or BDK.
+    #   encrypted. This key type can be PEK or BDK. For the `StoredPinBlock`
+    #   verification method, the key under which the PIN block is encrypted
+    #   must be a PEK.
     #
     # @option params [required, Types::PinVerificationAttributes] :verification_attributes
     #   The attributes and values for PIN data verification.
@@ -2646,22 +2661,40 @@ module Aws::PaymentCryptographyData
     #   credit or debit card that associates the card with a specific account
     #   holder.
     #
+    #   For the PAN field of `ISO_FORMAT_0` and `ISO_FORMAT_3` PIN blocks,
+    #   Amazon Web Services Payment Cryptography assumes that a PAN of exactly
+    #   12 digits does not include a check digit, and uses all 12 digits.
+    #   `ISO_FORMAT_4` PIN blocks use the full PAN.
+    #
+    #   To use the `StoredPinBlock` verification method, you must specify the
+    #   PAN. Specify the card's full PAN, without truncating or padding it.
+    #   If the PAN is 12 digits, see the `PinBlockFormat` member of
+    #   `StoredPinBlockVerification` for how to build the PIN blocks.
+    #
     # @option params [required, String] :pin_block_format
     #   The PIN encoding format for pin data generation as specified in ISO
-    #   9564. Amazon Web Services Payment Cryptography supports `ISO_Format_0`
-    #   and `ISO_Format_3`.
+    #   9564. Amazon Web Services Payment Cryptography supports
+    #   `ISO_FORMAT_0`, `ISO_FORMAT_3`, and `ISO_FORMAT_4`.
     #
-    #   The `ISO_Format_0` PIN block format is equivalent to the ANSI X9.8,
+    #   The `ISO_FORMAT_0` PIN block format is equivalent to the ANSI X9.8,
     #   VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN
     #   block format. It supports a PIN from 4 to 12 digits in length.
     #
-    #   The `ISO_Format_3` PIN block format is the same as `ISO_Format_0`
+    #   The `ISO_FORMAT_3` PIN block format is the same as `ISO_FORMAT_0`
     #   except that the fill digits are random values from 10 to 15.
+    #
+    #   The `ISO_FORMAT_4` PIN block format is the AES PIN block format, so
+    #   the key that encrypts it must be an AES key.
+    #
+    #   For the `StoredPinBlock` verification method, this format can differ
+    #   from the format of the stored PIN block.
     #
     # @option params [Integer] :pin_data_length
     #   The length of PIN being verified. This value can be from 4 to 12
     #   digits. If you do not specify this parameter, the entire PIN length
-    #   that is protected by the offset value is validated.
+    #   that is protected by the offset value is validated. The
+    #   `StoredPinBlock` verification method doesn't use this parameter and
+    #   always compares the whole PIN.
     #
     #   If you want to validate only a part of the PIN, use the
     #   `PinDataLength` parameter. For example, if `PinDataLength` is set to 4
@@ -2700,6 +2733,10 @@ module Aws::PaymentCryptographyData
     #         pin_validation_data_pad_character: "HexLengthEquals1", # required
     #         pin_validation_data: "PinValidationDataType", # required
     #         pin_offset: "PinOffsetType", # required
+    #       },
+    #       stored_pin_block: {
+    #         encrypted_pin_block: "EncryptedPinBlockType", # required
+    #         pin_block_format: "ISO_FORMAT_0", # required, accepts ISO_FORMAT_0, ISO_FORMAT_1, ISO_FORMAT_3, ISO_FORMAT_4
     #       },
     #     },
     #     encrypted_pin_block: "EncryptedPinBlockType", # required
@@ -2760,7 +2797,7 @@ module Aws::PaymentCryptographyData
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-paymentcryptographydata'
-      context[:gem_version] = '1.73.0'
+      context[:gem_version] = '1.74.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

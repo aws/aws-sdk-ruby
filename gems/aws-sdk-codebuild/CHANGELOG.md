@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.194.0 (2026-12-16)
+------------------
+
+* Feature - Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+
 1.193.0 (2026-12-14)
 ------------------
 

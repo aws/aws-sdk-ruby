@@ -682,6 +682,28 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # An object that contains the contact list, and optionally the topic,
+    # that Amazon SES applies to emails that you send using a configuration
+    # set. It has the same members as the `ListManagementOptions` of a send
+    # request.
+    #
+    # @!attribute [rw] contact_list_name
+    #   The name of the contact list.
+    #   @return [String]
+    #
+    # @!attribute [rw] topic_name
+    #   The name of the topic.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ConfigurationSetListManagementOptions AWS API Documentation
+    #
+    class ConfigurationSetListManagementOptions < Struct.new(
+      :contact_list_name,
+      :topic_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # If there is already an ongoing account details update under review.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ConflictException AWS API Documentation
@@ -696,11 +718,14 @@ module Aws::SESV2
     #
     # @!attribute [rw] topic_preferences
     #   The contact's preference for being opted-in to or opted-out of a
-    #   topic.
+    #   topic. This list doesn't include topics whose
+    #   `SubscriptionManagement` is `DISABLED`.
     #   @return [Array<Types::TopicPreference>]
     #
     # @!attribute [rw] topic_default_preferences
-    #   The default topic preferences applied to the contact.
+    #   The default topic preferences applied to the contact. This list
+    #   doesn't include topics whose `SubscriptionManagement` is
+    #   `DISABLED`.
     #   @return [Array<Types::TopicPreference>]
     #
     # @!attribute [rw] unsubscribe_all
@@ -708,10 +733,32 @@ module Aws::SESV2
     #   all contact list topics.
     #   @return [Boolean]
     #
+    # @!attribute [rw] attributes_data
+    #   The attribute data attached to the contact. In a `ListContacts`
+    #   response, this value contains only the attributes that the request
+    #   names in `AttributesToGet`. Without `AttributesToGet`,
+    #   `ListContacts` doesn't return attribute data, even if the request
+    #   contains an `AttributeFilter`.
+    #   @return [String]
+    #
     # @!attribute [rw] last_updated_timestamp
     #   A timestamp noting the last time the contact's information was
     #   updated.
     #   @return [Time]
+    #
+    # @!attribute [rw] contact_expiry_time
+    #   The time at or after which Amazon SES deletes the contact, unless
+    #   the contact opts in to a topic or you set
+    #   `DefaultSubscriptionStatus` to `INHERIT`. `ListContacts` can omit
+    #   this value, so a missing value doesn't mean that Amazon SES keeps
+    #   the contact. To check, call `GetContact`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] default_subscription_status
+    #   The default subscription status of the contact. `ListContacts` can
+    #   omit this value. A missing value means that the value isn't known.
+    #   It doesn't mean `INHERIT`.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/Contact AWS API Documentation
     #
@@ -720,7 +767,315 @@ module Aws::SESV2
       :topic_preferences,
       :topic_default_preferences,
       :unsubscribe_all,
-      :last_updated_timestamp)
+      :attributes_data,
+      :last_updated_timestamp,
+      :contact_expiry_time,
+      :default_subscription_status)
+      SENSITIVE = [:attributes_data]
+      include Aws::Structure
+    end
+
+    # An expression that tests the value of a boolean attribute.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   The operator to apply. `IS_TRUE` matches contacts whose attribute is
+    #   true. `IS_FALSE` matches contacts that have the attribute and whose
+    #   attribute is false.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeBooleanExpression AWS API Documentation
+    #
+    class ContactAttributeBooleanExpression < Struct.new(
+      :attribute_name,
+      :operator)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An expression that compares a date attribute with a timestamp.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   The operator to apply. `BEFORE` matches contacts whose attribute is
+    #   before `Value`. `AFTER` matches contacts whose attribute is after
+    #   `Value`.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The timestamp to compare the attribute with.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeDateExpression AWS API Documentation
+    #
+    class ContactAttributeDateExpression < Struct.new(
+      :attribute_name,
+      :operator,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
+    end
+
+    # An expression that tests whether a contact has an attribute.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   The operator to apply. `EXISTS` matches contacts that have the
+    #   attribute. `NOT_EXISTS` matches contacts that don't have the
+    #   attribute.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeExistenceExpression AWS API Documentation
+    #
+    class ContactAttributeExistenceExpression < Struct.new(
+      :attribute_name,
+      :operator)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An expression on one contact attribute. This is a union type, so you
+    # specify exactly one of its members.
+    #
+    # Every `Operator` value except `NOT_EXISTS` matches only contacts that
+    # have the attribute. This includes `NOT_EQUALS`, `NOT_CONTAINS`, and
+    # `IS_FALSE`. To also match contacts that don't have the attribute, add
+    # an `ExistenceExpression` whose `Operator` is `NOT_EXISTS` to the same
+    # filter group, and set the `LogicalOperator` of the filter group to
+    # `OR`.
+    #
+    # Amazon SES API v2 rejects the request with a `BadRequestException`,
+    # and returns no contacts, if an expression names one of the following
+    # attributes:
+    #
+    # * An attribute that isn't in the contact attributes schema of the
+    #   contact list. If the contact list has no schema, this applies to
+    #   every attribute.
+    #
+    # * An attribute whose status is `PENDING`.
+    #
+    # * An attribute whose type in the schema doesn't match the type of the
+    #   expression. An `ExistenceExpression` accepts an attribute of any
+    #   type.
+    #
+    # An attribute name that starts with `ses:` is an Amazon SES attribute,
+    # and the preceding schema rules don't apply to it. The name must be a
+    # supported Amazon SES attribute, the expression must match the type of
+    # that attribute unless it is an `ExistenceExpression`, and the
+    # attribute must support the `Operator` value. Otherwise, Amazon SES API
+    # v2 rejects the request with a `BadRequestException`.
+    #
+    # @note ContactAttributeExpression is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] string_expression
+    #   An expression on an attribute of type `STRING`.
+    #   @return [Types::ContactAttributeStringExpression]
+    #
+    # @!attribute [rw] number_expression
+    #   An expression on an attribute of type `NUMBER`.
+    #   @return [Types::ContactAttributeNumberExpression]
+    #
+    # @!attribute [rw] boolean_expression
+    #   An expression on an attribute of type `BOOLEAN`.
+    #   @return [Types::ContactAttributeBooleanExpression]
+    #
+    # @!attribute [rw] date_expression
+    #   An expression on an attribute of type `DATE`.
+    #   @return [Types::ContactAttributeDateExpression]
+    #
+    # @!attribute [rw] existence_expression
+    #   An expression that tests whether a contact has an attribute, for an
+    #   attribute of any type.
+    #   @return [Types::ContactAttributeExistenceExpression]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeExpression AWS API Documentation
+    #
+    class ContactAttributeExpression < Struct.new(
+      :string_expression,
+      :number_expression,
+      :boolean_expression,
+      :date_expression,
+      :existence_expression,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class StringExpression < ContactAttributeExpression; end
+      class NumberExpression < ContactAttributeExpression; end
+      class BooleanExpression < ContactAttributeExpression; end
+      class DateExpression < ContactAttributeExpression; end
+      class ExistenceExpression < ContactAttributeExpression; end
+      class Unknown < ContactAttributeExpression; end
+    end
+
+    # A filter that selects contacts by the values of their contact
+    # attributes. The filter contains from 1 to 5 filter groups, and each
+    # filter group contains from 1 to 30 expressions. If the filter contains
+    # more than 30 expressions in total across all of its filter groups, or
+    # more than 30 `CONTAINS` values in total, Amazon SES API v2 rejects the
+    # request with a `BadRequestException`.
+    #
+    # @!attribute [rw] logical_operator
+    #   The operator that combines the filter groups. If the value is `AND`,
+    #   a contact must match every filter group. If the value is `OR`, a
+    #   contact must match at least one filter group.
+    #   @return [String]
+    #
+    # @!attribute [rw] filter_groups
+    #   The filter groups of the filter. You can specify from 1 to 5 filter
+    #   groups.
+    #   @return [Array<Types::ContactAttributeFilterGroup>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeFilter AWS API Documentation
+    #
+    class ContactAttributeFilter < Struct.new(
+      :logical_operator,
+      :filter_groups)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A group of expressions on contact attributes.
+    #
+    # @!attribute [rw] logical_operator
+    #   The operator that combines the expressions of the filter group. If
+    #   the value is `AND`, a contact must match every expression. If the
+    #   value is `OR`, a contact must match at least one expression.
+    #   @return [String]
+    #
+    # @!attribute [rw] expressions
+    #   The expressions of the filter group. You can specify from 1 to 30
+    #   expressions. The filter can have at most 30 expressions across all
+    #   of its filter groups.
+    #   @return [Array<Types::ContactAttributeExpression>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeFilterGroup AWS API Documentation
+    #
+    class ContactAttributeFilterGroup < Struct.new(
+      :logical_operator,
+      :expressions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An expression that compares a number attribute with one or more
+    # values.
+    #
+    # For the `EQUALS` and `NOT_EQUALS` operators, specify `Values` and not
+    # `Value`. For the other operators, specify `Value` and not `Values`.
+    # Amazon SES API v2 rejects any other combination with a
+    # `BadRequestException`.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   The operator to apply. The following are the possible values:
+    #
+    #   * `EQUALS` – The attribute equals at least one of the `Values`.
+    #
+    #   * `NOT_EQUALS` – The contact has the attribute, and the attribute
+    #     equals none of the `Values`.
+    #
+    #   * `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and
+    #     `LESS_THAN_OR_EQUAL` – The attribute is greater than, greater than
+    #     or equal to, less than, or less than or equal to `Value`,
+    #     respectively.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to compare the attribute with, for the `EQUALS` and
+    #   `NOT_EQUALS` operators. You can specify from 1 to 10 values.
+    #   @return [Array<Float>]
+    #
+    # @!attribute [rw] value
+    #   The value to compare the attribute with, for the `GREATER_THAN`,
+    #   `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and `LESS_THAN_OR_EQUAL`
+    #   operators.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeNumberExpression AWS API Documentation
+    #
+    class ContactAttributeNumberExpression < Struct.new(
+      :attribute_name,
+      :operator,
+      :values,
+      :value)
+      SENSITIVE = [:values, :value]
+      include Aws::Structure
+    end
+
+    # An expression that compares a string attribute with one or more
+    # values.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   The operator to apply. The following are the possible values:
+    #
+    #   * `EQUALS` – The attribute equals at least one of the values.
+    #
+    #   * `NOT_EQUALS` – The contact has the attribute, and the attribute
+    #     equals none of the values.
+    #
+    #   * `CONTAINS` – The attribute contains at least one of the values.
+    #     Each value must have at least 3 characters, or Amazon SES API v2
+    #     rejects the request with a `BadRequestException`.
+    #
+    #   * `NOT_CONTAINS` – The contact has the attribute, and the attribute
+    #     contains none of the values.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to compare the attribute with. You can specify from 1 to
+    #   10 values, and each value can have from 1 to 256 characters.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributeStringExpression AWS API Documentation
+    #
+    class ContactAttributeStringExpression < Struct.new(
+      :attribute_name,
+      :operator,
+      :values)
+      SENSITIVE = [:values]
+      include Aws::Structure
+    end
+
+    # The details of an attribute in the contact attributes schema of a
+    # contact list.
+    #
+    # @!attribute [rw] type
+    #   The type of the attribute: `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the attribute. The following are the possible values:
+    #
+    #   * `PENDING` – Amazon SES API v2 is indexing the existing contacts of
+    #     the contact list for this attribute. You can't filter contacts by
+    #     the attribute yet.
+    #
+    #   * `ACTIVE` – You can filter contacts by the attribute.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactAttributesSchemaDetail AWS API Documentation
+    #
+    class ContactAttributesSchemaDetail < Struct.new(
+      :type,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -761,13 +1116,69 @@ module Aws::SESV2
     #   * DELETE: remove the addresses from the contact list.
     #   @return [String]
     #
+    # @!attribute [rw] email_address_validation
+    #   The email address validation options for the import job. Use these
+    #   options to import only the contacts whose email addresses meet a
+    #   confidence threshold. You can specify these options only when
+    #   `ContactListImportAction` is `PUT`. Otherwise, Amazon SES API v2
+    #   rejects the request with a `BadRequestException`.
+    #   @return [Types::EmailAddressValidation]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactListDestination AWS API Documentation
     #
     class ContactListDestination < Struct.new(
       :contact_list_name,
-      :contact_list_import_action)
+      :contact_list_import_action,
+      :email_address_validation)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # Specifies the contact list, and optionally the topic, that Amazon SES
+    # applies to emails that you send using a configuration set. This is a
+    # union type, so you specify exactly one of its members.
+    #
+    # For each email that you send, the `SubscriptionManagement` setting of
+    # the topic determines whether Amazon SES manages subscriptions for the
+    # email.
+    #
+    # While a configuration set uses a contact list, a `DeleteContactList`
+    # request for that list fails with a `BadRequestException`. While a
+    # configuration set uses a topic, an `UpdateContactList` request that
+    # removes that topic fails with a `BadRequestException`. To release the
+    # list, set each configuration set that uses it to
+    # `NoContactListOptions`, or delete the configuration set. To release
+    # the topic, set each configuration set that uses it to
+    # `NoContactListOptions` or to a different topic, or delete the
+    # configuration set.
+    #
+    # @note ContactListOptions is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note ContactListOptions is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ContactListOptions corresponding to the set member.
+    #
+    # @!attribute [rw] no_contact_list_options
+    #   Specifies that Amazon SES applies no contact list or topic to emails
+    #   that you send using the configuration set.
+    #   @return [Types::NoContactListOptions]
+    #
+    # @!attribute [rw] list_management_options
+    #   The contact list, and optionally the topic, to apply to emails that
+    #   you send using the configuration set.
+    #   @return [Types::ConfigurationSetListManagementOptions]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ContactListOptions AWS API Documentation
+    #
+    class ContactListOptions < Struct.new(
+      :no_contact_list_options,
+      :list_management_options,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class NoContactListOptions < ContactListOptions; end
+      class ListManagementOptions < ContactListOptions; end
+      class Unknown < ContactListOptions; end
     end
 
     # An object that represents the content of the email, and optionally a
@@ -882,6 +1293,21 @@ module Aws::SESV2
     #   configuration set.
     #   @return [Types::MessageSecurityOptions]
     #
+    # @!attribute [rw] contact_list_options
+    #   An object that contains the contact list, and optionally the topic,
+    #   that Amazon SES applies to emails that you send using the
+    #   configuration set.
+    #
+    #   If the contact list or the topic that you specify doesn't exist,
+    #   the request fails with a `NotFoundException`.
+    #
+    #   When you specify a contact list, Amazon SES API v2 authorizes the
+    #   request against both the configuration set and the contact list.
+    #   Your IAM policy must allow `ses:CreateConfigurationSet` on the
+    #   contact list's ARN as well as on the configuration set's ARN.
+    #   Otherwise, the request fails with an `AccessDeniedException`.
+    #   @return [Types::ContactListOptions]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateConfigurationSetRequest AWS API Documentation
     #
     class CreateConfigurationSetRequest < Struct.new(
@@ -894,7 +1320,8 @@ module Aws::SESV2
       :suppression_options,
       :vdm_options,
       :archiving_options,
-      :message_security_options)
+      :message_security_options,
+      :contact_list_options)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -923,13 +1350,39 @@ module Aws::SESV2
     #   The tags associated with a contact list.
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] attributes_schema
+    #   The contact attributes schema of the contact list. The schema maps
+    #   each attribute name to its type. If you don't specify a schema, or
+    #   you specify an empty map, the contact list has no schema. Each
+    #   attribute that you declare is `ACTIVE` as soon as the contact list
+    #   is created.
+    #
+    #   The schema can have a maximum of 20 attributes. An attribute name
+    #   can have from 1 to 64 characters. It can't contain spaces or other
+    #   separator characters, control or format characters, private-use or
+    #   unassigned characters, or a dollar sign ($). It can't start with
+    #   `ses:`. An attribute can't be named `*`, because `ListContacts`
+    #   reserves that name in `AttributesToGet`. Each type must be `STRING`,
+    #   `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema
+    #   that doesn't meet these requirements with a `BadRequestException`.
+    #
+    #   In an attribute name, a period (.) separates nesting levels. For
+    #   example, `address.city` names the `city` value inside `address`,
+    #   written as `{"address": {"city": ...}}`. A name can have at most 5
+    #   levels, a level can't be empty or contain `[`, `]`, or ``, and a
+    #   level can't have whitespace at its start or end. In a schema, a
+    #   name can't also be the parent of another name, such as `address`
+    #   together with `address.city`.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateContactListRequest AWS API Documentation
     #
     class CreateContactListRequest < Struct.new(
       :contact_list_name,
       :topics,
       :description,
-      :tags)
+      :tags,
+      :attributes_schema)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -957,7 +1410,34 @@ module Aws::SESV2
     #   @return [Boolean]
     #
     # @!attribute [rw] attributes_data
-    #   The attribute data attached to a contact.
+    #   The attribute data attached to a contact. The value can have a
+    #   maximum of 1,000 characters.
+    #
+    #   If the contact list has a non-empty contact attributes schema,
+    #   Amazon SES API v2 rejects the request with a `BadRequestException`
+    #   and doesn't create the contact in any of the following cases:
+    #
+    #   * The attribute data isn't a single JSON object. Amazon SES API v2
+    #     rejects duplicate keys.
+    #
+    #   * The attribute data has a key, at any nesting level, that isn't in
+    #     the schema.
+    #
+    #   * A schema attribute's value isn't of its declared type. Attribute
+    #     values can't be arrays. To store several values, use separate
+    #     attributes.
+    #
+    #   * A nested schema attribute is sent as one dotted key, such as
+    #     `{"address.city": "Seattle"}` instead of `{"address": {"city":
+    #     "Seattle"}}`.
+    #
+    #   Schema attributes are optional, and a null value counts as an absent
+    #   attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_subscription_status
+    #   The default subscription status of the contact. If you don't
+    #   specify a value, the contact uses `INHERIT`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateContactRequest AWS API Documentation
@@ -967,8 +1447,9 @@ module Aws::SESV2
       :email_address,
       :topic_preferences,
       :unsubscribe_all,
-      :attributes_data)
-      SENSITIVE = []
+      :attributes_data,
+      :default_subscription_status)
+      SENSITIVE = [:attributes_data]
       include Aws::Structure
     end
 
@@ -1135,6 +1616,92 @@ module Aws::SESV2
       :report_id,
       :deliverability_test_status)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A request to create a DNS setup URL for a domain identity. Supply one
+    # block for each Domain Name System (DNS) record set that you want to
+    # request. You must supply at least one of `Dkim`, `MailFrom`, `Dmarc`,
+    # `Tracking`, or `Bimi`. If you don't, the request returns a
+    # `BadRequestException`. Every record uses a name at or below the domain
+    # identity.
+    #
+    # @!attribute [rw] email_identity
+    #   The domain identity that the DNS records apply to. This must be a
+    #   domain identity in your account.
+    #   @return [String]
+    #
+    # @!attribute [rw] dkim
+    #   Include this block to request the Easy DKIM CNAME records for the
+    #   identity.
+    #   @return [Types::DnsSetupDkim]
+    #
+    # @!attribute [rw] mail_from
+    #   Include this block to request the MX and Sender Policy Framework
+    #   (SPF) records for the identity's custom MAIL FROM domain.
+    #   @return [Types::DnsSetupMailFrom]
+    #
+    # @!attribute [rw] dmarc
+    #   Include this block to request a Domain-based Message Authentication,
+    #   Reporting, and Conformance (DMARC) record for the identity. Amazon
+    #   SES leaves this record out when a DMARC record already exists at the
+    #   identity, or at a parent domain whose DMARC policy a receiver would
+    #   apply.
+    #   @return [Types::DnsSetupDmarc]
+    #
+    # @!attribute [rw] tracking
+    #   Include this block to request the open and click tracking CNAME
+    #   record for the identity, at the subdomain that you specify.
+    #   @return [Types::DnsSetupTracking]
+    #
+    # @!attribute [rw] bimi
+    #   Include this block to request a Brand Indicators for Message
+    #   Identification (BIMI) record for the identity, at `default._bimi`
+    #   below the domain identity. Amazon SES leaves this record out when a
+    #   BIMI record already exists there, or is inherited from the
+    #   identity's organizational domain.
+    #   @return [Types::DnsSetupBimi]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrlRequest AWS API Documentation
+    #
+    class CreateDnsSetupUrlRequest < Struct.new(
+      :email_identity,
+      :dkim,
+      :mail_from,
+      :dmarc,
+      :tracking,
+      :bimi)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The result of a `CreateDnsSetupUrl` request. The `SetupRecords` field
+    # reports the outcome for each requested record set. The `SetupUrl`
+    # field is present only when at least one record set is `INCLUDED`.
+    #
+    # @!attribute [rw] setup_url
+    #   The setup URL to open at the DNS provider to approve the record
+    #   updates. This field is present only when at least one requested
+    #   record set is `INCLUDED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] setup_records
+    #   The outcome for each requested record set. There is one entry for
+    #   each block that you supplied in the request.
+    #   @return [Types::DnsSetupRecords]
+    #
+    # @!attribute [rw] dns_provider
+    #   This field contains the name of the DNS provider that Amazon SES
+    #   identified for the domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrlResponse AWS API Documentation
+    #
+    class CreateDnsSetupUrlResponse < Struct.new(
+      :setup_url,
+      :setup_records,
+      :dns_provider)
+      SENSITIVE = [:setup_url]
       include Aws::Structure
     end
 
@@ -2160,7 +2727,9 @@ module Aws::SESV2
       include Aws::Structure
     end
 
-    # Used to associate a configuration set with a dedicated IP pool.
+    # The delivery options that apply to email that you send with a
+    # configuration set. They include the dedicated IP pool, the TLS policy,
+    # the maximum delivery time, and the shared pool delivery mode.
     #
     # @!attribute [rw] tls_policy
     #   Specifies whether messages that use the configuration set are
@@ -2515,6 +3084,189 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # Requests a BIMI record for the identity, that Amazon SES recommends at
+    # `default._bimi` below the domain identity.
+    #
+    # @!attribute [rw] logo_url
+    #   The HTTPS URL of the brand logo to reference in the BIMI record.
+    #   This value is required when you request a BIMI record.
+    #   @return [String]
+    #
+    # @!attribute [rw] certificate_url
+    #   The HTTPS URL of the Verified Mark Certificate (VMC) to reference in
+    #   the BIMI record. This value is optional.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupBimi AWS API Documentation
+    #
+    class DnsSetupBimi < Struct.new(
+      :logo_url,
+      :certificate_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Requests the Easy DKIM CNAME records for the identity. To request
+    # these records, include this empty structure in the request.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupDkim AWS API Documentation
+    #
+    class DnsSetupDkim < Aws::EmptyStructure; end
+
+    # Requests a DMARC record for the identity. To request this record,
+    # include this empty structure in the request.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupDmarc AWS API Documentation
+    #
+    class DnsSetupDmarc < Aws::EmptyStructure; end
+
+    # Requests the MX and SPF records for the identity's custom MAIL FROM
+    # domain. To request these records, include this empty structure in the
+    # request.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupMailFrom AWS API Documentation
+    #
+    class DnsSetupMailFrom < Aws::EmptyStructure; end
+
+    # The DNS provider of the domain doesn't support automatic setup. This
+    # can happen because Amazon SES couldn't identify a provider that
+    # offers automatic setup for the domain, or the provider it found isn't
+    # one Amazon SES supports.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupNotSupportedException AWS API Documentation
+    #
+    class DnsSetupNotSupportedException < Aws::EmptyStructure; end
+
+    # The outcome for each requested record set. There is one entry for each
+    # block supplied in the request.
+    #
+    # @!attribute [rw] dkim
+    #   The outcome for the Easy DKIM record set. This entry is present only
+    #   when you request DKIM. The value can be one of the following:
+    #
+    #   * `INCLUDED` – The identity uses Easy DKIM.
+    #
+    #   * `SKIPPED` with the reason `EXTERNAL_KEY` – The identity doesn't
+    #     use Easy DKIM for signing.
+    #
+    #   * `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no
+    #     DKIM configured.
+    #   @return [Types::DnsSetupRecordsResult]
+    #
+    # @!attribute [rw] mail_from
+    #   The outcome for the custom MAIL FROM record set. This entry is
+    #   present only when you request MAIL FROM. The value can be one of the
+    #   following:
+    #
+    #   * `INCLUDED` – The identity has a custom MAIL FROM domain below the
+    #     identity.
+    #
+    #   * `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no
+    #     custom MAIL FROM domain.
+    #
+    #   * `SKIPPED` with the reason `CONFLICT` – The custom MAIL FROM domain
+    #     isn't below the identity.
+    #   @return [Types::DnsSetupRecordsResult]
+    #
+    # @!attribute [rw] dmarc
+    #   The outcome for the DMARC record set. This entry is present only
+    #   when you request DMARC. The value can be one of the following:
+    #
+    #   * `INCLUDED` – No DMARC record exists at the identity, or at a
+    #     parent domain whose DMARC policy a receiver would apply.
+    #
+    #   * `SKIPPED` with the reason `EXISTING_RECORD` – A DMARC record
+    #     already exists there.
+    #
+    #   * `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve
+    #     the DNS name.
+    #   @return [Types::DnsSetupRecordsResult]
+    #
+    # @!attribute [rw] tracking
+    #   The outcome for the open and click tracking record set. This entry
+    #   is present only when you request tracking. The value can be one of
+    #   the following:
+    #
+    #   * `INCLUDED` – The tracking subdomain holds no record.
+    #
+    #   * `SKIPPED` with the reason `EXISTING_RECORD` – The tracking
+    #     subdomain already holds a record.
+    #
+    #   * `SKIPPED` with the reason `CONFLICT` – The tracking subdomain is
+    #     the same as the custom MAIL FROM domain, or Amazon SES can't
+    #     resolve the DNS name.
+    #   @return [Types::DnsSetupRecordsResult]
+    #
+    # @!attribute [rw] bimi
+    #   The outcome for the BIMI record set. This entry is present only when
+    #   you request BIMI. The value can be one of the following:
+    #
+    #   * `INCLUDED` – No BIMI record exists at `default._bimi` below the
+    #     identity or inherited from its organizational domain.
+    #
+    #   * `SKIPPED` with the reason `EXISTING_RECORD` – A BIMI record
+    #     already exists there.
+    #
+    #   * `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve
+    #     the DNS name.
+    #   @return [Types::DnsSetupRecordsResult]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupRecords AWS API Documentation
+    #
+    class DnsSetupRecords < Struct.new(
+      :dkim,
+      :mail_from,
+      :dmarc,
+      :tracking,
+      :bimi)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The outcome for a single requested record set. The `Reason` field is
+    # present only when `Outcome` is `SKIPPED`.
+    #
+    # @!attribute [rw] outcome
+    #   Specifies whether the records for this set are included in the URL.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   The reason the record set was skipped. This field is present only
+    #   when `Outcome` is `SKIPPED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupRecordsResult AWS API Documentation
+    #
+    class DnsSetupRecordsResult < Struct.new(
+      :outcome,
+      :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Requests the open and click tracking CNAME record for the identity.
+    # Amazon SES recommends this record at `SubdomainPrefix` below the
+    # domain identity.
+    #
+    # @!attribute [rw] subdomain_prefix
+    #   The subdomain where the open and click tracking record is published,
+    #   below the domain identity.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/DnsSetupTracking AWS API Documentation
+    #
+    class DnsSetupTracking < Struct.new(
+      :subdomain_prefix)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # An object that contains the deliverability data for a specific
     # campaign. This data is available for a campaign only if the campaign
     # sent email by using a domain that the Deliverability dashboard is
@@ -2745,6 +3497,43 @@ module Aws::SESV2
     #
     class EmailAddressInsightsVerdict < Struct.new(
       :confidence_verdict)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An object that defines the email address validation options for a
+    # contact list import job.
+    #
+    # When validation is enabled, Amazon SES doesn't import a contact whose
+    # email address is on the account-level suppression list, or whose email
+    # address validation confidence is below `ConfidenceVerdictThreshold`.
+    # Each contact that isn't imported is counted in `FailedRecordsCount`
+    # and listed, with the reason, in the failed records file of the import
+    # job.
+    #
+    # To create an import job with validation enabled, you need permission
+    # for `ses:GetEmailAddressInsights` and `ses:GetSuppressedDestination`,
+    # in addition to `ses:CreateImportJob`.
+    #
+    # @!attribute [rw] status
+    #   Specifies whether Amazon SES validates the email addresses of the
+    #   import job. If the value is `ENABLED`, Amazon SES validates each
+    #   email address before it imports the contact. If the value is
+    #   `DISABLED`, Amazon SES imports the contacts without validation and
+    #   ignores `ConfidenceVerdictThreshold`.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence_verdict_threshold
+    #   The lowest email address validation confidence for which Amazon SES
+    #   imports a contact. If you don't specify a value, Amazon SES uses
+    #   `MANAGED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/EmailAddressValidation AWS API Documentation
+    #
+    class EmailAddressValidation < Struct.new(
+      :status,
+      :confidence_verdict_threshold)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3552,6 +4341,12 @@ module Aws::SESV2
     #   the configuration set.
     #   @return [Types::MessageSecurityOptions]
     #
+    # @!attribute [rw] contact_list_options
+    #   An object that contains the contact list, and optionally the topic,
+    #   that Amazon SES applies to emails that you send using the
+    #   configuration set.
+    #   @return [Types::ContactListOptions]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetConfigurationSetResponse AWS API Documentation
     #
     class GetConfigurationSetResponse < Struct.new(
@@ -3564,7 +4359,8 @@ module Aws::SESV2
       :suppression_options,
       :vdm_options,
       :archiving_options,
-      :message_security_options)
+      :message_security_options,
+      :contact_list_options)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3606,6 +4402,11 @@ module Aws::SESV2
     #   The tags associated with a contact list.
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] attributes_schema_details
+    #   The contact attributes schema of the contact list. The map contains
+    #   the type and the status of each attribute, keyed by attribute name.
+    #   @return [Hash<String,Types::ContactAttributesSchemaDetail>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetContactListResponse AWS API Documentation
     #
     class GetContactListResponse < Struct.new(
@@ -3614,7 +4415,8 @@ module Aws::SESV2
       :description,
       :created_timestamp,
       :last_updated_timestamp,
-      :tags)
+      :tags,
+      :attributes_schema_details)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3646,11 +4448,14 @@ module Aws::SESV2
     #
     # @!attribute [rw] topic_preferences
     #   The contact's preference for being opted-in to or opted-out of a
-    #   topic.&gt;
+    #   topic. This list doesn't include topics whose
+    #   `SubscriptionManagement` is `DISABLED`.
     #   @return [Array<Types::TopicPreference>]
     #
     # @!attribute [rw] topic_default_preferences
-    #   The default topic preferences applied to the contact.
+    #   The default topic preferences applied to the contact. This list
+    #   doesn't include topics whose `SubscriptionManagement` is
+    #   `DISABLED`.
     #   @return [Array<Types::TopicPreference>]
     #
     # @!attribute [rw] unsubscribe_all
@@ -3671,6 +4476,17 @@ module Aws::SESV2
     #   updated.
     #   @return [Time]
     #
+    # @!attribute [rw] contact_expiry_time
+    #   The time at or after which Amazon SES deletes the contact, unless
+    #   the contact opts in to a topic or you set
+    #   `DefaultSubscriptionStatus` to `INHERIT`. If this value is absent,
+    #   Amazon SES doesn't delete the contact.
+    #   @return [Time]
+    #
+    # @!attribute [rw] default_subscription_status
+    #   The default subscription status of the contact.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetContactResponse AWS API Documentation
     #
     class GetContactResponse < Struct.new(
@@ -3681,8 +4497,10 @@ module Aws::SESV2
       :unsubscribe_all,
       :attributes_data,
       :created_timestamp,
-      :last_updated_timestamp)
-      SENSITIVE = []
+      :last_updated_timestamp,
+      :contact_expiry_time,
+      :default_subscription_status)
+      SENSITIVE = [:attributes_data]
       include Aws::Structure
     end
 
@@ -4353,6 +5171,48 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # A request to retrieve the health of your account in the current Amazon
+    # Web Services Region.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealthRequest AWS API Documentation
+    #
+    class GetHealthRequest < Aws::EmptyStructure; end
+
+    # The health of your account.
+    #
+    # @!attribute [rw] score
+    #   The health score, out of 100. It is the sum of the vitals' scores,
+    #   and the vitals' `MaxScore` values add up to 100 when fully scored.
+    #   Absent when Amazon SES has no account health score to report.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status
+    #   The account health status. Amazon SES returns `HEALTHY`, `INFO`,
+    #   `WARNING`, or `INSUFFICIENT_DATA`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_updated_timestamp
+    #   The time when Amazon SES last updated the health of the account.
+    #   @return [Time]
+    #
+    # @!attribute [rw] vitals
+    #   The deliverability categories that make up your account health
+    #   score.
+    #   @return [Array<Types::HealthVital>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealthResponse AWS API Documentation
+    #
+    class GetHealthResponse < Struct.new(
+      :score,
+      :status,
+      :last_updated_timestamp,
+      :vitals)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a request for information about an import job using the
     # import job ID.
     #
@@ -4544,6 +5404,34 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # A request to retrieve a recommendation.
+    #
+    # @!attribute [rw] recommendation_id
+    #   The ID of the recommendation to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendationRequest AWS API Documentation
+    #
+    class GetRecommendationRequest < Struct.new(
+      :recommendation_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The recommendation that you requested.
+    #
+    # @!attribute [rw] recommendation
+    #   The details of the requested recommendation.
+    #   @return [Types::RecommendationDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendationResponse AWS API Documentation
+    #
+    class GetRecommendationResponse < Struct.new(
+      :recommendation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a request to retrieve information about a specific
     # reputation entity.
     #
@@ -4660,10 +5548,21 @@ module Aws::SESV2
     #     your account.
     #   @return [String]
     #
+    # @!attribute [rw] action_mode
+    #   Eligible accounts can set the action mode for recommendations.
+    #
+    #   * `MANUAL` – Every change waits for you to accept it.
+    #
+    #   * `AUTO` – Amazon SES applies eligible changes itself.
+    #
+    #   The default for eligible accounts is `MANUAL`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GuardianAttributes AWS API Documentation
     #
     class GuardianAttributes < Struct.new(
-      :optimized_shared_delivery)
+      :optimized_shared_delivery,
+      :action_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4686,6 +5585,80 @@ module Aws::SESV2
     #
     class GuardianOptions < Struct.new(
       :optimized_shared_delivery)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # One problem that lowers a vital.
+    #
+    # @!attribute [rw] title
+    #   The problem, in one line.
+    #   @return [String]
+    #
+    # @!attribute [rw] points
+    #   The number of points this issue deducts from the vital's score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] recommendation_ids
+    #   Up to 100 IDs of the recommendations that address this problem, one
+    #   for each affected resource. `ListRecommendations` with the `VITAL`
+    #   and `STATUS` filters returns all matching recommendations for the
+    #   vital, including recommendations for other issues.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/HealthIssue AWS API Documentation
+    #
+    class HealthIssue < Struct.new(
+      :title,
+      :points,
+      :recommendation_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An assessment of one aspect of email deliverability. `READINESS`
+    # covers your sending setup, `DELIVERY` covers whether messages reach
+    # recipients' mail servers, and `ENGAGEMENT` covers how recipients
+    # respond to your messages.
+    #
+    # @!attribute [rw] vital_name
+    #   The name of the vital: `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the vital. Amazon SES returns `HEALTHY`, `WARNING`, or
+    #   `INSUFFICIENT_DATA`.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   When present, explains why the vital has the status
+    #   `INSUFFICIENT_DATA`.
+    #   @return [String]
+    #
+    # @!attribute [rw] score
+    #   The current score for this vital. Absent when `Status` is
+    #   `INSUFFICIENT_DATA`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max_score
+    #   The maximum possible score for this vital. For a scored vital, the
+    #   difference between `MaxScore` and `Score` is the total points
+    #   deducted by its issues.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] issues
+    #   The issues that lower the vital, one entry for each problem.
+    #   @return [Array<Types::HealthIssue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/HealthVital AWS API Documentation
+    #
+    class HealthVital < Struct.new(
+      :vital_name,
+      :status,
+      :reason,
+      :score,
+      :max_score,
+      :issues)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5113,11 +6086,29 @@ module Aws::SESV2
     #   Used for filtering by a specific topic preference.
     #   @return [Types::TopicFilter]
     #
+    # @!attribute [rw] attribute_filter
+    #   The filter that selects contacts by the values of their contact
+    #   attributes. You can't use this filter together with
+    #   `FilteredStatus` or `TopicFilter`. If you do, Amazon SES API v2
+    #   rejects the request with a `BadRequestException`.
+    #
+    #   This filter selects contacts by their attribute values, so the
+    #   contacts that it returns reveal those values. A `ListContacts`
+    #   request that contains this filter therefore also requires permission
+    #   for `ses:GetContact` on the contact list, in addition to
+    #   `ses:ListContacts`. Without that permission, the request fails with
+    #   an `AccessDeniedException`.
+    #
+    #   This filter doesn't return attribute data. To return attributes,
+    #   use `AttributesToGet`.
+    #   @return [Types::ContactAttributeFilter]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListContactsFilter AWS API Documentation
     #
     class ListContactsFilter < Struct.new(
       :filtered_status,
-      :topic_filter)
+      :topic_filter,
+      :attribute_filter)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5146,13 +6137,47 @@ module Aws::SESV2
     #   to retrieve the next page of contacts.
     #   @return [String]
     #
+    # @!attribute [rw] attributes_to_get
+    #   The names of the contact attributes to return in the
+    #   `AttributesData` of each contact. You can specify up to 20 names.
+    #   You can use this parameter with any filter, or with no filter. If
+    #   you don't specify this parameter, or if you specify an empty list,
+    #   `ListContacts` doesn't return attribute data.
+    #
+    #   To return every attribute in the contact attributes schema of the
+    #   contact list, specify `*` as the only name in the list. If the list
+    #   contains `*` and any other name, Amazon SES API v2 rejects the
+    #   request with a `BadRequestException`.
+    #
+    #   If the contact list has a contact attributes schema, each name other
+    #   than `*` must be an attribute in the schema. Otherwise, Amazon SES
+    #   API v2 rejects the request with a `BadRequestException`.
+    #
+    #   If the contact list has no schema, each name other than `*` must
+    #   still be a valid attribute path, or Amazon SES API v2 rejects the
+    #   request with a `BadRequestException`. A period (.) separates nesting
+    #   levels, so `address.city` names the `city` value inside `address`,
+    #   never a key that contains a period. A name can have at most 5
+    #   levels, and a level can't be empty, contain `[`, `]`, or ``, or
+    #   have whitespace at its start or end. Amazon SES API v2 returns the
+    #   value at each listed path, nested the same way in `AttributesData`,
+    #   and `*` returns every top-level key of each contact. A stored key
+    #   that itself contains a period can be returned only with `*`.
+    #
+    #   A request that specifies one or more names also requires permission
+    #   for `ses:GetContact` on the contact list, in addition to
+    #   `ses:ListContacts`. Without that permission, the request fails with
+    #   an `AccessDeniedException`.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListContactsRequest AWS API Documentation
     #
     class ListContactsRequest < Struct.new(
       :contact_list_name,
       :filter,
       :page_size,
-      :next_token)
+      :next_token,
+      :attributes_to_get)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5756,13 +6781,82 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # A request to list the history of a recommendation.
+    #
+    # @!attribute [rw] recommendation_id
+    #   The ID of the recommendation whose history you want to list.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   Lists only the events of this type. Without it, the list has every
+    #   type.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_order
+    #   The order of the events by `Timestamp`. The default is `DESCENDING`,
+    #   which lists the newest event first.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   A token returned from a previous call to `ListRecommendationEvents`
+    #   to indicate the position in the list of events.
+    #   @return [String]
+    #
+    # @!attribute [rw] page_size
+    #   The maximum number of events to return in one call. Specify a value
+    #   between 1 and 100. If the response includes a `NextToken`, use it to
+    #   continue listing events.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEventsRequest AWS API Documentation
+    #
+    class ListRecommendationEventsRequest < Struct.new(
+      :recommendation_id,
+      :type,
+      :sort_order,
+      :next_token,
+      :page_size)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A page of events from the history of a recommendation.
+    #
+    # @!attribute [rw] events
+    #   The events on this page. An empty page can still include a
+    #   `NextToken`.
+    #   @return [Array<Types::RecommendationEvent>]
+    #
+    # @!attribute [rw] next_token
+    #   A token that indicates that there are additional events to list. To
+    #   view additional events, issue another request to
+    #   `ListRecommendationEvents`, and pass this token in the `NextToken`
+    #   parameter. A page can contain fewer events than the page size, or
+    #   none, and still include a token. The last page has no token.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEventsResponse AWS API Documentation
+    #
+    class ListRecommendationEventsResponse < Struct.new(
+      :events,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a request to list the existing recommendations for your
     # account.
     #
     # @!attribute [rw] filter
-    #   Filters applied when retrieving recommendations. Can eiter be an
-    #   individual filter, or combinations of `STATUS` and `IMPACT` or
-    #   `STATUS` and `TYPE`
+    #   Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`.
+    #   See `ListRecommendationsFilterKey` for the filter keys and their
+    #   values.
+    #
+    #   Eligible accounts can combine the listed filter keys and use
+    #   comma-separated `STATUS` values to match any of the specified
+    #   statuses. The filter
+    #   `{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}` matches
+    #   delivery recommendations with either status.
     #   @return [Hash<String,String>]
     #
     # @!attribute [rw] next_token
@@ -6671,6 +7765,15 @@ module Aws::SESV2
       include Aws::Structure
     end
 
+    # Specifies that Amazon SES applies no contact list or topic to emails
+    # that you send using a configuration set.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/NoContactListOptions AWS API Documentation
+    #
+    class NoContactListOptions < Aws::EmptyStructure; end
+
     # The resource you attempted to access doesn't exist.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/NotFoundException AWS API Documentation
@@ -7055,11 +8158,11 @@ module Aws::SESV2
     #
     class PutConfigurationSetArchivingOptionsResponse < Aws::EmptyStructure; end
 
-    # A request to associate a configuration set with a dedicated IP pool.
+    # A request to change the delivery options for a configuration set.
     #
     # @!attribute [rw] configuration_set_name
-    #   The name of the configuration set to associate with a dedicated IP
-    #   pool.
+    #   The name of the configuration set to change the delivery options
+    #   for.
     #   @return [String]
     #
     # @!attribute [rw] tls_policy
@@ -7834,8 +8937,11 @@ module Aws::SESV2
 
     # A recommendation generated for your account.
     #
+    # `RecommendationId`, `Title`, and `Vital` are optional fields.
+    #
     # @!attribute [rw] resource_arn
-    #   The resource affected by the recommendation, with values like
+    #   The optional `ARN` of the resource affected by the recommendation,
+    #   for example
     #   `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
     #   @return [String]
     #
@@ -7845,12 +8951,13 @@ module Aws::SESV2
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   The recommendation description / disambiguator - e.g. `DKIM1` and
-    #   `DKIM2` are different recommendations about your DKIM setup.
+    #   A description of the problem or a code identifying the specific
+    #   issue, such as `DKIM1` or `DKIM2`.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The recommendation status, with values like `OPEN` or `FIXED`.
+    #   The status of the recommendation. See `RecommendationStatus` for
+    #   possible values.
     #   @return [String]
     #
     # @!attribute [rw] created_timestamp
@@ -7863,7 +8970,25 @@ module Aws::SESV2
     #   @return [Time]
     #
     # @!attribute [rw] impact
-    #   The recommendation impact, with values like `HIGH` or `LOW`.
+    #   How much the recommendation affects your sending. Possible values
+    #   are `NONE`, `LOW`, `MEDIUM`, `HIGH`, and `CRITICAL`.
+    #   @return [String]
+    #
+    # @!attribute [rw] recommendation_id
+    #   The ID of the recommendation, when available. Use an ID returned by
+    #   Amazon SES to call `GetRecommendation`, `UpdateRecommendation`, and
+    #   `ListRecommendationEvents`. `GetHealth` also returns IDs for
+    #   recommendations associated with a health issue. The recommendation
+    #   ID is the only identifier these operations accept.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   A one-line summary of the recommendation.
+    #   @return [String]
+    #
+    # @!attribute [rw] vital
+    #   The aspect of email deliverability that the recommendation concerns:
+    #   `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/Recommendation AWS API Documentation
@@ -7875,8 +9000,157 @@ module Aws::SESV2
       :status,
       :created_timestamp,
       :last_updated_timestamp,
-      :impact)
+      :impact,
+      :recommendation_id,
+      :title,
+      :vital)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The change that Amazon SES proposes to fix a recommendation.
+    #
+    # @!attribute [rw] description
+    #   A description of the proposed change.
+    #   @return [String]
+    #
+    # @!attribute [rw] action_type
+    #   Amazon SES returns `SES_MANAGED` for changes it can make.
+    #   `CUSTOMER_MANAGED` is reserved.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The execution status of the action. Amazon SES returns `PENDING`,
+    #   `IN_PROGRESS`, or `SUCCESS`. `FAILED` is reserved. `SUCCESS` means
+    #   the action completed. The recommendation becomes `FIXED` when its
+    #   success condition is met. The recommendation's status reflects its
+    #   lifecycle, including any decision you record.
+    #   @return [String]
+    #
+    # @!attribute [rw] reversibility
+    #   Whether the change itself is reversible. Undo through
+    #   `UpdateRecommendation` is unavailable, including for actions marked
+    #   `REVERSIBLE`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/RecommendationAction AWS API Documentation
+    #
+    class RecommendationAction < Struct.new(
+      :description,
+      :action_type,
+      :status,
+      :reversibility)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details about a recommendation, including its deliverability category,
+    # success condition, and proposed action.
+    #
+    # @!attribute [rw] recommendation_id
+    #   The ID of the recommendation.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   A one-line summary of the recommendation.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_arn
+    #   The optional `ARN` of the resource affected by the recommendation.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The recommendation type.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the problem and how to address it.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the recommendation.
+    #   @return [String]
+    #
+    # @!attribute [rw] impact
+    #   How much the problem affects your sending: `NONE`, `LOW`, `MEDIUM`,
+    #   `HIGH`, or `CRITICAL`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vital
+    #   The aspect of email deliverability that the recommendation concerns:
+    #   `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] success_condition
+    #   The condition that must be met for Amazon SES to mark the
+    #   recommendation `FIXED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_timestamp
+    #   The time when Amazon SES first found the problem.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_updated_timestamp
+    #   The time when the recommendation last changed.
+    #   @return [Time]
+    #
+    # @!attribute [rw] action
+    #   The optional change that Amazon SES proposes to fix the
+    #   recommendation.
+    #   @return [Types::RecommendationAction]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/RecommendationDetails AWS API Documentation
+    #
+    class RecommendationDetails < Struct.new(
+      :recommendation_id,
+      :title,
+      :resource_arn,
+      :type,
+      :description,
+      :status,
+      :impact,
+      :vital,
+      :success_condition,
+      :created_timestamp,
+      :last_updated_timestamp,
+      :action)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An event in the history of a recommendation.
+    #
+    # @!attribute [rw] event_id
+    #   The ID of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the event: `EVIDENCE`, `ACTION`, or `OUTCOME`.
+    #   @return [String]
+    #
+    # @!attribute [rw] timestamp
+    #   The time when the event occurred.
+    #   @return [Time]
+    #
+    # @!attribute [rw] description
+    #   A sentence that describes the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] metadata
+    #   Data about the event that depends on the recommendation type, such
+    #   as the email addresses or message IDs in the evidence. Each name has
+    #   one or more values.
+    #   @return [Hash<String,Array<String>>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/RecommendationEvent AWS API Documentation
+    #
+    class RecommendationEvent < Struct.new(
+      :event_id,
+      :type,
+      :timestamp,
+      :description,
+      :metadata)
+      SENSITIVE = [:metadata]
       include Aws::Structure
     end
 
@@ -8409,7 +9683,9 @@ module Aws::SESV2
     #
     # @!attribute [rw] list_management_options
     #   An object used to specify a list or topic to which an email belongs,
-    #   which will be used when a contact chooses to unsubscribe.
+    #   which will be used when a contact chooses to unsubscribe. If the
+    #   configuration set that the email uses specifies
+    #   `ContactListOptions`, this value overrides it for this email.
     #   @return [Types::ListManagementOptions]
     #
     # @!attribute [rw] configuration_overrides
@@ -9237,13 +10513,33 @@ module Aws::SESV2
     #   contact has not noted their preference for subscribing to a topic.
     #   @return [String]
     #
+    # @!attribute [rw] subscription_management
+    #   Specifies whether Amazon SES manages subscriptions for the topic. If
+    #   the value is `DISABLED`, Amazon SES doesn't add an unsubscribe link
+    #   or unsubscribe headers for the topic to your emails, and doesn't
+    #   check subscriptions to the topic before it sends. If you don't
+    #   specify a value, the topic uses `ENABLED`.
+    #
+    #   You set this value when you create the topic. An `UpdateContactList`
+    #   request that specifies a different value for an existing topic
+    #   fails. If you don't specify a value, or you specify the stored
+    #   value, the stored value doesn't change.
+    #
+    #   A topic whose value is `DISABLED` isn't in
+    #   `TopicDefaultPreferences`, and isn't in the `TopicPreferences` of a
+    #   `GetContact` or `ListContacts` response, even when the contact has
+    #   an explicit preference for it. Amazon SES still stores that
+    #   preference.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/Topic AWS API Documentation
     #
     class Topic < Struct.new(
       :topic_name,
       :display_name,
       :description,
-      :default_subscription_status)
+      :default_subscription_status,
+      :subscription_management)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9489,12 +10785,30 @@ module Aws::SESV2
     #   `PutConfigurationSetTrackingOptions`.
     #   @return [Types::TrackingOptions]
     #
+    # @!attribute [rw] contact_list_options
+    #   An object that contains the contact list, and optionally the topic,
+    #   that Amazon SES applies to emails that you send using the
+    #   configuration set. If you specify this value, it replaces the stored
+    #   value. To stop applying a contact list or topic, specify
+    #   `NoContactListOptions`.
+    #
+    #   If the contact list or the topic that you specify doesn't exist,
+    #   the request fails with a `NotFoundException`.
+    #
+    #   When you specify a contact list, Amazon SES API v2 authorizes the
+    #   request against both the configuration set and the contact list.
+    #   Your IAM policy must allow `ses:UpdateConfigurationSet` on the
+    #   contact list's ARN as well as on the configuration set's ARN.
+    #   Otherwise, the request fails with an `AccessDeniedException`.
+    #   @return [Types::ContactListOptions]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateConfigurationSetRequest AWS API Documentation
     #
     class UpdateConfigurationSetRequest < Struct.new(
       :configuration_set_name,
       :message_security_options,
-      :tracking_options)
+      :tracking_options,
+      :contact_list_options)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9519,12 +10833,54 @@ module Aws::SESV2
     #   A description of what the contact list is about.
     #   @return [String]
     #
+    # @!attribute [rw] attributes_schema
+    #   The contact attributes schema of the contact list. The schema maps
+    #   each attribute name to its type.
+    #
+    #   * If you don't specify this value, Amazon SES API v2 doesn't
+    #     change the schema.
+    #
+    #   * If you specify a map, it replaces the schema of the contact list.
+    #     A map with the same names and types as the current schema doesn't
+    #     change the schema.
+    #
+    #   * If you specify an empty map, Amazon SES API v2 removes the schema
+    #     from the contact list.
+    #
+    #   An attribute that you add, or whose type you change, is `PENDING`
+    #   until Amazon SES API v2 indexes the existing contacts of the contact
+    #   list. You can't use a `PENDING` attribute in a `ListContacts`
+    #   filter. While any attribute is `PENDING`, a request that changes the
+    #   schema fails with a `ConcurrentModificationException`.
+    #
+    #   Adding a schema to a contact list that already has contacts doesn't
+    #   change those contacts.
+    #
+    #   The schema can have a maximum of 20 attributes. An attribute name
+    #   can have from 1 to 64 characters. It can't contain spaces or other
+    #   separator characters, control or format characters, private-use or
+    #   unassigned characters, or a dollar sign ($). It can't start with
+    #   `ses:`. An attribute can't be named `*`, because `ListContacts`
+    #   reserves that name in `AttributesToGet`. Each type must be `STRING`,
+    #   `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema
+    #   that doesn't meet these requirements with a `BadRequestException`.
+    #
+    #   In an attribute name, a period (.) separates nesting levels. For
+    #   example, `address.city` names the `city` value inside `address`,
+    #   written as `{"address": {"city": ...}}`. A name can have at most 5
+    #   levels, a level can't be empty or contain `[`, `]`, or ``, and a
+    #   level can't have whitespace at its start or end. In a schema, a
+    #   name can't also be the parent of another name, such as `address`
+    #   together with `address.city`.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateContactListRequest AWS API Documentation
     #
     class UpdateContactListRequest < Struct.new(
       :contact_list_name,
       :topics,
-      :description)
+      :description,
+      :attributes_schema)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9552,7 +10908,34 @@ module Aws::SESV2
     #   @return [Boolean]
     #
     # @!attribute [rw] attributes_data
-    #   The attribute data attached to a contact.
+    #   The attribute data attached to a contact. The value can have a
+    #   maximum of 1,000 characters.
+    #
+    #   If the contact list has a non-empty contact attributes schema,
+    #   Amazon SES API v2 rejects the request with a `BadRequestException`
+    #   and doesn't change the contact in any of the following cases:
+    #
+    #   * The attribute data isn't a single JSON object. Amazon SES API v2
+    #     rejects duplicate keys.
+    #
+    #   * The attribute data has a key, at any nesting level, that isn't in
+    #     the schema.
+    #
+    #   * A schema attribute's value isn't of its declared type. Attribute
+    #     values can't be arrays. To store several values, use separate
+    #     attributes.
+    #
+    #   * A nested schema attribute is sent as one dotted key, such as
+    #     `{"address.city": "Seattle"}` instead of `{"address": {"city":
+    #     "Seattle"}}`.
+    #
+    #   Schema attributes are optional, and a null value counts as an absent
+    #   attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_subscription_status
+    #   The default subscription status of the contact. If you don't
+    #   specify a value, the stored value doesn't change.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateContactRequest AWS API Documentation
@@ -9562,8 +10945,9 @@ module Aws::SESV2
       :email_address,
       :topic_preferences,
       :unsubscribe_all,
-      :attributes_data)
-      SENSITIVE = []
+      :attributes_data,
+      :default_subscription_status)
+      SENSITIVE = [:attributes_data]
       include Aws::Structure
     end
 
@@ -9709,6 +11093,37 @@ module Aws::SESV2
     # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateEmailTemplateResponse AWS API Documentation
     #
     class UpdateEmailTemplateResponse < Aws::EmptyStructure; end
+
+    # A request to record your decision on a recommendation. You must
+    # specify `Status`. Omitting it returns `BadRequestException`.
+    #
+    # @!attribute [rw] recommendation_id
+    #   The ID of the recommendation that you decide on.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Your decision. Specify `ACCEPTED` or `REJECTED`. Omitting `Status`
+    #   returns `BadRequestException`.
+    #
+    #   `REVERTED` is reserved. Sending it for an existing action returns
+    #   `ConflictException`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendationRequest AWS API Documentation
+    #
+    class UpdateRecommendationRequest < Struct.new(
+      :recommendation_id,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An HTTP 200 response confirms that your decision is recorded. Action
+    # execution is asynchronous.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendationResponse AWS API Documentation
+    #
+    class UpdateRecommendationResponse < Aws::EmptyStructure; end
 
     # Represents a request to update the customer-managed sending status for
     # a reputation entity.

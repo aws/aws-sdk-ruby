@@ -1210,6 +1210,7 @@ module Aws::BedrockAgentCoreControl
     RecordIdentifier = Shapes::StringShape.new(name: 'RecordIdentifier')
     RecordingConfig = Shapes::StructureShape.new(name: 'RecordingConfig')
     ReflectionConfiguration = Shapes::UnionShape.new(name: 'ReflectionConfiguration')
+    RefreshBeforeExpirySeconds = Shapes::IntegerShape.new(name: 'RefreshBeforeExpirySeconds')
     RegistryArn = Shapes::StringShape.new(name: 'RegistryArn')
     RegistryAuthorizerType = Shapes::StringShape.new(name: 'RegistryAuthorizerType')
     RegistryId = Shapes::StringShape.new(name: 'RegistryId')
@@ -1440,6 +1441,7 @@ module Aws::BedrockAgentCoreControl
     TokenEndpointAuthMethodsType = Shapes::ListShape.new(name: 'TokenEndpointAuthMethodsType')
     TokenEndpointType = Shapes::StringShape.new(name: 'TokenEndpointType')
     TokenExchangeGrantTypeConfigType = Shapes::StructureShape.new(name: 'TokenExchangeGrantTypeConfigType')
+    TokenRefreshConfigType = Shapes::StructureShape.new(name: 'TokenRefreshConfigType')
     TokenVaultIdType = Shapes::StringShape.new(name: 'TokenVaultIdType')
     ToolDefinition = Shapes::StructureShape.new(name: 'ToolDefinition')
     ToolDefinitions = Shapes::ListShape.new(name: 'ToolDefinitions')
@@ -2843,6 +2845,7 @@ module Aws::BedrockAgentCoreControl
     CustomOauth2ProviderConfigInput.add_member(:client_secret_config, Shapes::ShapeRef.new(shape: SecretReference, location_name: "clientSecretConfig"))
     CustomOauth2ProviderConfigInput.add_member(:client_secret_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "clientSecretSource"))
     CustomOauth2ProviderConfigInput.add_member(:on_behalf_of_token_exchange_config, Shapes::ShapeRef.new(shape: OnBehalfOfTokenExchangeConfigType, location_name: "onBehalfOfTokenExchangeConfig"))
+    CustomOauth2ProviderConfigInput.add_member(:token_refresh_config, Shapes::ShapeRef.new(shape: TokenRefreshConfigType, location_name: "tokenRefreshConfig"))
     CustomOauth2ProviderConfigInput.add_member(:client_authentication_method, Shapes::ShapeRef.new(shape: ClientAuthenticationMethodType, location_name: "clientAuthenticationMethod"))
     CustomOauth2ProviderConfigInput.add_member(:private_key_jwt_config, Shapes::ShapeRef.new(shape: PrivateKeyJwtConfig, location_name: "privateKeyJwtConfig"))
     CustomOauth2ProviderConfigInput.add_member(:private_endpoint, Shapes::ShapeRef.new(shape: PrivateEndpoint, location_name: "privateEndpoint"))
@@ -2853,6 +2856,7 @@ module Aws::BedrockAgentCoreControl
     CustomOauth2ProviderConfigOutput.add_member(:oauth_discovery, Shapes::ShapeRef.new(shape: Oauth2Discovery, required: true, location_name: "oauthDiscovery"))
     CustomOauth2ProviderConfigOutput.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, location_name: "clientId"))
     CustomOauth2ProviderConfigOutput.add_member(:on_behalf_of_token_exchange_config, Shapes::ShapeRef.new(shape: OnBehalfOfTokenExchangeConfigType, location_name: "onBehalfOfTokenExchangeConfig"))
+    CustomOauth2ProviderConfigOutput.add_member(:token_refresh_config, Shapes::ShapeRef.new(shape: TokenRefreshConfigType, location_name: "tokenRefreshConfig"))
     CustomOauth2ProviderConfigOutput.add_member(:client_authentication_method, Shapes::ShapeRef.new(shape: ClientAuthenticationMethodType, location_name: "clientAuthenticationMethod"))
     CustomOauth2ProviderConfigOutput.add_member(:private_endpoint, Shapes::ShapeRef.new(shape: PrivateEndpoint, location_name: "privateEndpoint"))
     CustomOauth2ProviderConfigOutput.add_member(:private_endpoint_overrides, Shapes::ShapeRef.new(shape: PrivateEndpointOverrides, location_name: "privateEndpointOverrides"))
@@ -6368,6 +6372,9 @@ module Aws::BedrockAgentCoreControl
     TokenExchangeGrantTypeConfigType.add_member(:actor_token_content, Shapes::ShapeRef.new(shape: ActorTokenContentType, required: true, location_name: "actorTokenContent"))
     TokenExchangeGrantTypeConfigType.add_member(:actor_token_scopes, Shapes::ShapeRef.new(shape: ScopesListType, location_name: "actorTokenScopes"))
     TokenExchangeGrantTypeConfigType.struct_class = Types::TokenExchangeGrantTypeConfigType
+
+    TokenRefreshConfigType.add_member(:refresh_before_expiry_seconds, Shapes::ShapeRef.new(shape: RefreshBeforeExpirySeconds, required: true, location_name: "refreshBeforeExpirySeconds"))
+    TokenRefreshConfigType.struct_class = Types::TokenRefreshConfigType
 
     ToolDefinition.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
     ToolDefinition.add_member(:description, Shapes::ShapeRef.new(shape: String, required: true, location_name: "description"))

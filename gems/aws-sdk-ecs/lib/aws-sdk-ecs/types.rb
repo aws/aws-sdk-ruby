@@ -13062,13 +13062,61 @@ module Aws::ECS
     # defines the data volume configuration for the instances.
     #
     # @!attribute [rw] storage_size_gi_b
-    #   The size of the data volume.
+    #   The size of the data volume, in GiB. If you don't specify a size,
+    #   Amazon ECS uses 80 GiB.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] volume_type
+    #   The EBS volume type of the data volume. This parameter maps 1:1 with
+    #   the `VolumeType` parameter of the CreateVolume API. For more
+    #   information, see [CreateVolume][1] in the *Amazon EC2 API Reference*
+    #   and [Amazon EBS volume types][2] in the *Amazon EC2 User Guide*.
+    #
+    #   If you don't specify a volume type, Amazon ECS uses `gp3`.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html
+    #   [2]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html
+    #   @return [String]
+    #
+    # @!attribute [rw] iops
+    #   The number of I/O operations per second (IOPS) to provision for the
+    #   data volume. This parameter maps 1:1 with the `Iops` parameter of
+    #   the CreateVolume API. The supported range depends on the volume type
+    #   and size. For more information, see [CreateVolume][1] in the *Amazon
+    #   EC2 API Reference*.
+    #
+    #   If you don't specify IOPS, Amazon EC2 uses the default for the
+    #   volume type.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html
+    #   @return [Integer]
+    #
+    # @!attribute [rw] throughput_mi_bps
+    #   The throughput to provision for the data volume, in MiB/s. This
+    #   parameter maps 1:1 with the `Throughput` parameter of the
+    #   CreateVolume API. The supported range depends on the volume type.
+    #   For more information, see [CreateVolume][1] in the *Amazon EC2 API
+    #   Reference*.
+    #
+    #   If you don't specify throughput, Amazon EC2 uses the default for
+    #   the volume type.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecs-2014-11-13/ManagedInstancesStorageConfiguration AWS API Documentation
     #
     class ManagedInstancesStorageConfiguration < Struct.new(
-      :storage_size_gi_b)
+      :storage_size_gi_b,
+      :volume_type,
+      :iops,
+      :throughput_mi_bps)
       SENSITIVE = []
       include Aws::Structure
     end

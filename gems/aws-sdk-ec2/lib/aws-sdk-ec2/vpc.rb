@@ -490,6 +490,7 @@ module Aws::EC2
     #         ],
     #       },
     #     ],
+    #     max_rules: 1,
     #     dry_run: false,
     #   })
     # @param [Hash] options ({})
@@ -510,6 +511,13 @@ module Aws::EC2
     #   .\_-:/()#,@\[\]+=&amp;;\{}!$*
     # @option options [Array<Types::TagSpecification>] :tag_specifications
     #   The tags to assign to the security group.
+    # @option options [Integer] :max_rules
+    #   The maximum number of inbound or outbound rules for the security
+    #   group. Use this parameter to set a limit that differs from your quota
+    #   for inbound or outbound rules per security group. The value applies
+    #   separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+    #   outbound rules. The value must be at least 1 and can't exceed your
+    #   quota for security group rules per network interface.
     # @option options [Boolean] :dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.

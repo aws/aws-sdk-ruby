@@ -6312,6 +6312,12 @@ module Aws::BedrockAgentCoreControl
     #   JWT authorization grants.
     #   @return [Types::OnBehalfOfTokenExchangeConfigType]
     #
+    # @!attribute [rw] token_refresh_config
+    #   The configuration for access token refresh. This controls how long
+    #   before an access token expires AgentCore Identity will attempt to
+    #   obtain a new access token.
+    #   @return [Types::TokenRefreshConfigType]
+    #
     # @!attribute [rw] client_authentication_method
     #   The client authentication method to use when authenticating with the
     #   token endpoint.
@@ -6353,6 +6359,7 @@ module Aws::BedrockAgentCoreControl
       :client_secret_config,
       :client_secret_source,
       :on_behalf_of_token_exchange_config,
+      :token_refresh_config,
       :client_authentication_method,
       :private_key_jwt_config,
       :private_endpoint,
@@ -6375,6 +6382,12 @@ module Aws::BedrockAgentCoreControl
     # @!attribute [rw] on_behalf_of_token_exchange_config
     #   The configuration for on-behalf-of token exchange.
     #   @return [Types::OnBehalfOfTokenExchangeConfigType]
+    #
+    # @!attribute [rw] token_refresh_config
+    #   The configuration for access token refresh. This controls how long
+    #   before an access token expires AgentCore Identity will attempt to
+    #   obtain a new access token.
+    #   @return [Types::TokenRefreshConfigType]
     #
     # @!attribute [rw] client_authentication_method
     #   The client authentication method used when authenticating with the
@@ -6413,6 +6426,7 @@ module Aws::BedrockAgentCoreControl
       :oauth_discovery,
       :client_id,
       :on_behalf_of_token_exchange_config,
+      :token_refresh_config,
       :client_authentication_method,
       :private_endpoint,
       :private_endpoint_overrides,
@@ -22936,6 +22950,25 @@ module Aws::BedrockAgentCoreControl
     class TokenExchangeGrantTypeConfigType < Struct.new(
       :actor_token_content,
       :actor_token_scopes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configuration for access token refresh.
+    #
+    # @!attribute [rw] refresh_before_expiry_seconds
+    #   The number of seconds before the access token expires at which
+    #   AgentCore Identity attempts to obtain a new access token. When the
+    #   remaining lifetime of a stored access token is at or below this
+    #   value, AgentCore Identity no longer returns the stored access token
+    #   from the token vault. Instead, AgentCore Identity will attempt to
+    #   obtain a new access token. Valid values are 0 to 3600.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/TokenRefreshConfigType AWS API Documentation
+    #
+    class TokenRefreshConfigType < Struct.new(
+      :refresh_before_expiry_seconds)
       SENSITIVE = []
       include Aws::Structure
     end

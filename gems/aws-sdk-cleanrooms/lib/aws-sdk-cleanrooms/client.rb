@@ -4042,7 +4042,7 @@ module Aws::CleanRooms
     #   resp.protected_job.error.message #=> String
     #   resp.protected_job.error.code #=> String
     #   resp.protected_job.error.retry.retryable #=> Boolean
-    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X"
+    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X", "CR.8X"
     #   resp.protected_job.compute_configuration.worker.number #=> Integer
     #   resp.protected_job.compute_configuration.worker.properties.spark #=> Hash
     #   resp.protected_job.compute_configuration.worker.properties.spark["SparkPropertyKey"] #=> String
@@ -5867,7 +5867,7 @@ module Aws::CleanRooms
     #       },
     #       job_compute_configuration: {
     #         worker: {
-    #           type: "CR.1X", # required, accepts CR.1X, CR.4X
+    #           type: "CR.1X", # required, accepts CR.1X, CR.4X, CR.8X
     #           number: 1, # required
     #           properties: {
     #             spark: {
@@ -6082,7 +6082,7 @@ module Aws::CleanRooms
     #     },
     #     compute_configuration: {
     #       worker: {
-    #         type: "CR.1X", # required, accepts CR.1X, CR.4X
+    #         type: "CR.1X", # required, accepts CR.1X, CR.4X, CR.8X
     #         number: 1, # required
     #         properties: {
     #           spark: {
@@ -6118,7 +6118,7 @@ module Aws::CleanRooms
     #   resp.protected_job.error.message #=> String
     #   resp.protected_job.error.code #=> String
     #   resp.protected_job.error.retry.retryable #=> Boolean
-    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X"
+    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X", "CR.8X"
     #   resp.protected_job.compute_configuration.worker.number #=> Integer
     #   resp.protected_job.compute_configuration.worker.properties.spark #=> Hash
     #   resp.protected_job.compute_configuration.worker.properties.spark["SparkPropertyKey"] #=> String
@@ -7639,7 +7639,7 @@ module Aws::CleanRooms
     #   resp.protected_job.error.message #=> String
     #   resp.protected_job.error.code #=> String
     #   resp.protected_job.error.retry.retryable #=> Boolean
-    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X"
+    #   resp.protected_job.compute_configuration.worker.type #=> String, one of "CR.1X", "CR.4X", "CR.8X"
     #   resp.protected_job.compute_configuration.worker.number #=> Integer
     #   resp.protected_job.compute_configuration.worker.properties.spark #=> Hash
     #   resp.protected_job.compute_configuration.worker.properties.spark["SparkPropertyKey"] #=> String
@@ -7753,7 +7753,7 @@ module Aws::CleanRooms
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cleanrooms'
-      context[:gem_version] = '1.96.0'
+      context[:gem_version] = '1.97.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

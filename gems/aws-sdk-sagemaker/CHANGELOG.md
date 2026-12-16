@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.426.0 (2026-12-16)
+------------------
+
+* Feature - Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing.
+
 1.425.0 (2026-12-15)
 ------------------
 
