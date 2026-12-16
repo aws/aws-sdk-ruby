@@ -61,14 +61,14 @@ module Aws
             client_class.new(region: '@peccy.com', endpoint: nil)
           }.to raise_error(Errors::InvalidRegionError)
           expect {
-            client_class.new(region: 'attacker.example#', endpoint: nil)
+            client_class.new(region: 'bad.example#', endpoint: nil)
           }.to raise_error(Errors::InvalidRegionError)
         end
 
         it 'raises when region is not a valid RFC host label and Aws.config endpoint is nil' do
           Aws.config[:endpoint] = nil
           expect {
-            client_class.new(region: 'attacker.example#')
+            client_class.new(region: 'bad.example#')
           }.to raise_error(Errors::InvalidRegionError)
         ensure
           Aws.config.delete(:endpoint)
