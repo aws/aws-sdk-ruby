@@ -8,17 +8,27 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   git-sync:
+    name: git-sync
     if: github.repository == 'aws/aws-sdk-ruby'
     runs-on: ubuntu-latest
 
     steps:
       - name: git-sync
         uses: wei/git-sync@55c6b63b4f21607da0e9877ca9b4d11a29fc6d83 # v3
+        # zizmor flags secrets that are not scoped to a GitHub environment. These
+        # two are repository secrets. The compensating controls are the triggers
+        # (push to version-3 and workflow_dispatch only, so fork pull requests
+        # never reach this job) and the repository check on the job. Moving them
+        # into a protected environment would remove the finding.
         with:
           source_repo: 'aws/aws-sdk-ruby'
           source_branch: 'version-3'
-          destination_repo: ${{ secrets.GIT_SYNC_DESTINATION_REPO }}
+          destination_repo: ${{ secrets.GIT_SYNC_DESTINATION_REPO }} # zizmor: ignore[secrets-outside-env]
           destination_branch: 'version-3'
-          destination_ssh_private_key: ${{ secrets.GIT_SYNC_PRIVATE_DEPLOY_KEY }}
+          destination_ssh_private_key: ${{ secrets.GIT_SYNC_PRIVATE_DEPLOY_KEY }} # zizmor: ignore[secrets-outside-env]

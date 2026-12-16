@@ -5,6 +5,8 @@ on:
     branches: [ version-3 ]
   workflow_dispatch:
 
+permissions: {}
+
 concurrency:
   group: start-pull-request-build-${{ github.ref }}
   cancel-in-progress: true
@@ -20,13 +22,14 @@ env:
 
 jobs:
   aws-sdk-pr-build:
+    name: aws-sdk-pr-build
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.review.state == 'approved' }}
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
-      issues: write
-      pull-requests: write
-      contents: read
+      id-token: write # request the OIDC token used to assume the AWS IAM role
+      issues: write # allow the build script to comment on the associated issue
+      pull-requests: write # allow the build script to post build status/comments on the PR
+      contents: read # check out the repository contents
     steps:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
@@ -37,7 +40,7 @@ jobs:
           aws-region: us-west-2
       - name: Checkout
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Download Build Script
@@ -48,7 +51,7 @@ jobs:
         id: pr
         if: github.event_name == 'workflow_dispatch'
         run: |
-          PR_NUMBER=$(gh pr list --repo "${{ github.repository }}" --state all --head "${GITHUB_REF_NAME}" --json number --jq '.[0].number // ""')
+          PR_NUMBER=$(gh pr list --repo "${GITHUB_REPOSITORY}" --state all --head "${GITHUB_REF_NAME}" --json number --jq '.[0].number // ""')
           echo "number=${PR_NUMBER:-}" >> $GITHUB_OUTPUT
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
