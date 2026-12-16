@@ -79,6 +79,15 @@ module Aws
           expect(client.config.endpoint.host).to include('us-west-2')
         end
 
+        it 'raises when region contains a newline' do
+          expect {
+            client_class.new(region: "bad.example?\nus-east-1")
+          }.to raise_error(Errors::InvalidRegionError)
+          expect {
+            client_class.new(region: "us-east-1\n")
+          }.to raise_error(Errors::InvalidRegionError)
+        end
+
         it 'raises an argument error when not set' do
           client = Seahorse::Client::Base.define
           client.add_plugin(RegionalEndpoint)
