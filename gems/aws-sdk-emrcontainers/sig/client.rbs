@@ -422,7 +422,7 @@ module Aws
                                    ?container_provider_type: ("EKS"),
                                    ?created_after: ::Time,
                                    ?created_before: ::Time,
-                                   ?states: Array[("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED")],
+                                   ?states: Array[("RUNNING" | "TERMINATING" | "TERMINATED" | "ARRESTED" | "SUBMITTED" | "BOOTSTRAPPING" | "TERMINATED_WITH_ERRORS")],
                                    ?max_results: ::Integer,
                                    ?next_token: ::String,
                                    ?eks_access_entry_integrated: bool

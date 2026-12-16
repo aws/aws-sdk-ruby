@@ -1074,7 +1074,7 @@ module Aws::MarketplaceAgreement
     #             enable_auto_renew: false, # required
     #           },
     #           variable_payment_term_configuration: {
-    #             payment_request_approval_strategy: "AUTO_APPROVE_ON_EXPIRATION", # required, accepts AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL
+    #             payment_request_approval_strategy: "AUTO_APPROVE_ON_EXPIRATION", # required, accepts AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL, AUTO_APPROVE_ON_CREATION
     #             expiration_duration: "ISO8601Duration",
     #           },
     #         },
@@ -1183,6 +1183,7 @@ module Aws::MarketplaceAgreement
     #   resp.proposal_summary.resources[0].type #=> String
     #   resp.proposal_summary.offer_id #=> String
     #   resp.proposal_summary.offer_set_id #=> String
+    #   resp.proposal_summary.principal_offer_id #=> String
     #   resp.status #=> String, one of "ACTIVE", "ARCHIVED", "CANCELLED", "EXPIRED", "RENEWED", "REPLACED", "ROLLED_BACK", "SUPERSEDED", "TERMINATED"
     #   resp.initial_agreement_id #=> String
     #   resp.end_time_behavior.type #=> String, one of "RENEW", "REPLACE", "EXPIRE"
@@ -1515,7 +1516,7 @@ module Aws::MarketplaceAgreement
     #   resp.agreement_entitlements[0].type #=> String
     #   resp.agreement_entitlements[0].registration_token #=> String
     #   resp.agreement_entitlements[0].status #=> String, one of "PROVISIONED", "SCHEDULED", "PENDING", "FAILED", "DEPROVISIONED"
-    #   resp.agreement_entitlements[0].status_reason_code #=> String, one of "PROVISIONING_IN_PROGRESS", "FUTURE_START_DATE", "INVALID_PAYMENT_INSTRUMENT", "INCOMPATIBLE_CURRENCY", "ACCOUNT_SUSPENDED", "UNSUPPORTED_OPERATION", "AGREEMENT_INACTIVE", "AGREEMENT_ACTIVE", "PRODUCT_RESTRICTED"
+    #   resp.agreement_entitlements[0].status_reason_code #=> String, one of "PROVISIONING_IN_PROGRESS", "FUTURE_START_DATE", "INVALID_PAYMENT_INSTRUMENT", "INCOMPATIBLE_CURRENCY", "ACCOUNT_SUSPENDED", "UNSUPPORTED_OPERATION", "AGREEMENT_INACTIVE", "AGREEMENT_ACTIVE", "PRODUCT_RESTRICTED", "DEPROVISIONING_IN_PROGRESS"
     #   resp.agreement_entitlements[0].license_arn #=> String
     #   resp.next_token #=> String
     #
@@ -1555,9 +1556,11 @@ module Aws::MarketplaceAgreement
     #   * {Types::GetAgreementPaymentRequestOutput#status_message #status_message} => String
     #   * {Types::GetAgreementPaymentRequestOutput#name #name} => String
     #   * {Types::GetAgreementPaymentRequestOutput#description #description} => String
+    #   * {Types::GetAgreementPaymentRequestOutput#invoice_description #invoice_description} => String
     #   * {Types::GetAgreementPaymentRequestOutput#charge_id #charge_id} => String
     #   * {Types::GetAgreementPaymentRequestOutput#charge_amount #charge_amount} => String
     #   * {Types::GetAgreementPaymentRequestOutput#currency_code #currency_code} => String
+    #   * {Types::GetAgreementPaymentRequestOutput#invoice_id #invoice_id} => String
     #   * {Types::GetAgreementPaymentRequestOutput#created_at #created_at} => Time
     #   * {Types::GetAgreementPaymentRequestOutput#updated_at #updated_at} => Time
     #
@@ -1576,9 +1579,11 @@ module Aws::MarketplaceAgreement
     #   resp.status_message #=> String
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.invoice_description #=> String
     #   resp.charge_id #=> String
     #   resp.charge_amount #=> String
     #   resp.currency_code #=> String
+    #   resp.invoice_id #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -1718,6 +1723,7 @@ module Aws::MarketplaceAgreement
     #   resp.proposal_summary.resources[0].type #=> String
     #   resp.proposal_summary.offer_id #=> String
     #   resp.proposal_summary.offer_set_id #=> String
+    #   resp.proposal_summary.principal_offer_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequest AWS API Documentation
     #
@@ -1728,8 +1734,9 @@ module Aws::MarketplaceAgreement
       req.send_request(options)
     end
 
-    # Retrieves the approval plans that apply to an agreement request. Only
-    # the acceptor of the agreement request can call this operation. Each
+    # Retrieves the approval plans that apply to an agreement request. The
+    # acceptor, or the management account or a delegated administrator of
+    # the acceptor's AWS organization, can call this operation. Each
     # approval plan lists its approval levels and the approvers at each
     # level. Pass the `planReference` of an approval plan to
     # `StartAgreementApprovals` to start an agreement approval for it.
@@ -1812,6 +1819,10 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].email_approver.name #=> String
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].procurement_tool_approver.name #=> String
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].aws_organization_admin_approver.organization_id #=> String
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.approval_policy_id #=> String
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.approval_policy_revision #=> Integer
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.matched_rules #=> Array
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.matched_rules[0].name #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequestApprovalPlans AWS API Documentation
@@ -1964,6 +1975,9 @@ module Aws::MarketplaceAgreement
     #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card #=> Array
     #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].dimension_key #=> String
     #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].price #=> String
+    #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices #=> Array
+    #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].region #=> String
+    #   resp.terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.type #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.id #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.currency_code #=> String
@@ -1975,6 +1989,9 @@ module Aws::MarketplaceAgreement
     #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card #=> Array
     #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].dimension_key #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].price #=> String
+    #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices #=> Array
+    #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].region #=> String
+    #   resp.terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.configuration.selector_value #=> String
     #   resp.terms[0].configurable_upfront_pricing_term.configuration.dimensions #=> Array
     #   resp.terms[0].configurable_upfront_pricing_term.configuration.dimensions[0].dimension_key #=> String
@@ -2015,11 +2032,26 @@ module Aws::MarketplaceAgreement
     #   resp.terms[0].variable_payment_term.id #=> String
     #   resp.terms[0].variable_payment_term.currency_code #=> String
     #   resp.terms[0].variable_payment_term.max_total_charge_amount #=> String
-    #   resp.terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
+    #   resp.terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.terms[0].variable_payment_term.configuration.expiration_duration #=> String
+    #   resp.terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
+    #   resp.terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.terms[0].net_payment_term.type #=> String
     #   resp.terms[0].net_payment_term.id #=> String
     #   resp.terms[0].net_payment_term.payment_due_period #=> String
+    #   resp.terms[0].discount_pricing_term.type #=> String
+    #   resp.terms[0].discount_pricing_term.id #=> String
+    #   resp.terms[0].discount_pricing_term.discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].applies_to.products[0].id #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts #=> Array
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].dimension_key #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].discount_percentage #=> String
+    #   resp.terms[0].discount_pricing_term.discounts[0].price_protection #=> String, one of "Enabled", "Disabled"
+    #   resp.terms[0].commitment_term.type #=> String
+    #   resp.terms[0].commitment_term.id #=> String
+    #   resp.terms[0].commitment_term.total_amount #=> String
+    #   resp.terms[0].commitment_term.currency_code #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequestTerms AWS API Documentation
@@ -2112,6 +2144,9 @@ module Aws::MarketplaceAgreement
     #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card #=> Array
     #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].dimension_key #=> String
     #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].price #=> String
+    #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices #=> Array
+    #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].region #=> String
+    #   resp.accepted_terms[0].usage_based_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.type #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.id #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.currency_code #=> String
@@ -2123,6 +2158,9 @@ module Aws::MarketplaceAgreement
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card #=> Array
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].dimension_key #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].price #=> String
+    #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices #=> Array
+    #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].region #=> String
+    #   resp.accepted_terms[0].configurable_upfront_pricing_term.rate_cards[0].rate_card[0].regional_prices[0].price #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.configuration.selector_value #=> String
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.configuration.dimensions #=> Array
     #   resp.accepted_terms[0].configurable_upfront_pricing_term.configuration.dimensions[0].dimension_key #=> String
@@ -2163,11 +2201,26 @@ module Aws::MarketplaceAgreement
     #   resp.accepted_terms[0].variable_payment_term.id #=> String
     #   resp.accepted_terms[0].variable_payment_term.currency_code #=> String
     #   resp.accepted_terms[0].variable_payment_term.max_total_charge_amount #=> String
-    #   resp.accepted_terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
+    #   resp.accepted_terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.accepted_terms[0].variable_payment_term.configuration.expiration_duration #=> String
+    #   resp.accepted_terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
+    #   resp.accepted_terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.accepted_terms[0].net_payment_term.type #=> String
     #   resp.accepted_terms[0].net_payment_term.id #=> String
     #   resp.accepted_terms[0].net_payment_term.payment_due_period #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.type #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.id #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].applies_to.products #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].applies_to.products[0].id #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts #=> Array
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].dimension_key #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].dimension_discounts[0].discount_percentage #=> String
+    #   resp.accepted_terms[0].discount_pricing_term.discounts[0].price_protection #=> String, one of "Enabled", "Disabled"
+    #   resp.accepted_terms[0].commitment_term.type #=> String
+    #   resp.accepted_terms[0].commitment_term.id #=> String
+    #   resp.accepted_terms[0].commitment_term.total_amount #=> String
+    #   resp.accepted_terms[0].commitment_term.currency_code #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementTerms AWS API Documentation
@@ -2716,6 +2769,7 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].charge_id #=> String
     #   resp.items[0].charge_amount #=> String
     #   resp.items[0].currency_code #=> String
+    #   resp.items[0].invoice_id #=> String
     #   resp.items[0].created_at #=> Time
     #   resp.items[0].updated_at #=> Time
     #
@@ -2809,6 +2863,7 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].proposal_summary.resources[0].type #=> String
     #   resp.items[0].proposal_summary.offer_id #=> String
     #   resp.items[0].proposal_summary.offer_set_id #=> String
+    #   resp.items[0].proposal_summary.principal_offer_id #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/ListAgreementRequests AWS API Documentation
@@ -3109,11 +3164,15 @@ module Aws::MarketplaceAgreement
     #
     #   The following filters are supported:
     #
-    #   * `ResourceIdentifier` – The unique identifier of the resource.
+    #   * `ResourceIdentifier` – The unique identifier of the resource. This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `ResourceType` – Type of the resource, which is the product
     #     (`AmiProduct`, `ContainerProduct`, `SaaSProduct`,
-    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`).
+    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`). This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `PartyType` – The party type of the caller. Use `Proposer` or
     #     `Acceptor`.
@@ -3146,8 +3205,8 @@ module Aws::MarketplaceAgreement
     #   * `AfterLastUpdateTime` – A date used to filter agreements with a date
     #     after the `lastUpdateTime` of an agreement.
     #
-    #   * `AgreementType` – The type of agreement. Supported value includes
-    #     `PurchaseAgreement`.
+    #   * `AgreementType` – The type of agreement. Supported values include
+    #     `PurchaseAgreement` and `PrincipalPurchaseAgreement`.
     #
     #   * `OfferSetId` – A unique identifier for the offer set containing this
     #     offer. All agreements created from offers in this set include this
@@ -3173,11 +3232,14 @@ module Aws::MarketplaceAgreement
     #   * `IncludesContactOfType` – The type of contact information on file
     #     for the agreement. Supported value includes `ACCEPTOR`.
     #
-    #   A proposer can use any combination of the preceding filters along with
-    #   `AgreementType`, which is required.
+    #   The `PartyType` filter is required. If you omit `AgreementType`, the
+    #   search returns `PurchaseAgreement` agreements.
+    #
+    #   When the `PartyType` is `Proposer`, you can use any combination of the
+    #   preceding filters that the requested agreement type supports.
     #
     #   The following filter combinations are supported when the `PartyType`
-    #   is `Acceptor`:
+    #   is `Acceptor` and the `AgreementType` is `PurchaseAgreement`:
     #
     #   * `AgreementType`
     #
@@ -3214,6 +3276,17 @@ module Aws::MarketplaceAgreement
     #   * `AgreementType` + `OfferSetId` + `Status`
     #
     #   * `AgreementType` + `OfferSetId` + `Status` + `EndTime`
+    #
+    #   The following filter combinations are supported when the `PartyType`
+    #   is `Acceptor` and the `AgreementType` is `PrincipalPurchaseAgreement`:
+    #
+    #   * `AgreementType`
+    #
+    #   * `AgreementType` + `Status`
+    #
+    #   * `AgreementType` + `EndTime`
+    #
+    #   * `AgreementType` + `Status` + `EndTime`
     #
     #   <note markdown="1"> To filter by `EndTime`, you can use `BeforeEndTime`, `AfterEndTime`,
     #   or both.
@@ -3273,6 +3346,7 @@ module Aws::MarketplaceAgreement
     #   resp.agreement_view_summaries[0].proposal_summary.resources[0].type #=> String
     #   resp.agreement_view_summaries[0].proposal_summary.offer_id #=> String
     #   resp.agreement_view_summaries[0].proposal_summary.offer_set_id #=> String
+    #   resp.agreement_view_summaries[0].proposal_summary.principal_offer_id #=> String
     #   resp.agreement_view_summaries[0].status #=> String, one of "ACTIVE", "ARCHIVED", "CANCELLED", "EXPIRED", "RENEWED", "REPLACED", "ROLLED_BACK", "SUPERSEDED", "TERMINATED"
     #   resp.agreement_view_summaries[0].entitlements #=> Array
     #   resp.agreement_view_summaries[0].entitlements[0].license_arn #=> String
@@ -3420,6 +3494,10 @@ module Aws::MarketplaceAgreement
     #   An optional detailed description of the payment request (1-2000
     #   characters).
     #
+    # @option params [String] :invoice_description
+    #   An optional description to include on the invoice generated for the
+    #   payment request.
+    #
     # @return [Types::SendAgreementPaymentRequestOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::SendAgreementPaymentRequestOutput#payment_request_id #payment_request_id} => String
@@ -3427,6 +3505,7 @@ module Aws::MarketplaceAgreement
     #   * {Types::SendAgreementPaymentRequestOutput#status #status} => String
     #   * {Types::SendAgreementPaymentRequestOutput#name #name} => String
     #   * {Types::SendAgreementPaymentRequestOutput#description #description} => String
+    #   * {Types::SendAgreementPaymentRequestOutput#invoice_description #invoice_description} => String
     #   * {Types::SendAgreementPaymentRequestOutput#charge_amount #charge_amount} => String
     #   * {Types::SendAgreementPaymentRequestOutput#currency_code #currency_code} => String
     #   * {Types::SendAgreementPaymentRequestOutput#created_at #created_at} => Time
@@ -3440,6 +3519,7 @@ module Aws::MarketplaceAgreement
     #     name: "PaymentRequestName", # required
     #     charge_amount: "PositiveAmountUpto8Decimals", # required
     #     description: "PaymentRequestDescription",
+    #     invoice_description: "InvoiceDescription",
     #   })
     #
     # @example Response structure
@@ -3449,6 +3529,7 @@ module Aws::MarketplaceAgreement
     #   resp.status #=> String, one of "VALIDATING", "VALIDATION_FAILED", "PENDING_APPROVAL", "APPROVED", "REJECTED", "CANCELLED"
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.invoice_description #=> String
     #   resp.charge_amount #=> String
     #   resp.currency_code #=> String
     #   resp.created_at #=> Time
@@ -3613,7 +3694,7 @@ module Aws::MarketplaceAgreement
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplaceagreement'
-      context[:gem_version] = '1.59.0'
+      context[:gem_version] = '1.65.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

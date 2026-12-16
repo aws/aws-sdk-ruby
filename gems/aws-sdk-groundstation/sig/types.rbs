@@ -315,6 +315,7 @@ module Aws::GroundStation
       attr_accessor source: Types::Source
       attr_accessor destination: Types::Destination
       attr_accessor error_message: ::String
+      attr_accessor dataflow_id: ::String
       SENSITIVE: []
     end
 
@@ -1286,6 +1287,7 @@ module Aws::GroundStation
     class UplinkSpectrumConfig
       attr_accessor center_frequency: Types::Frequency
       attr_accessor polarization: ("RIGHT_HAND" | "LEFT_HAND" | "NONE")
+      attr_accessor bandwidth: Types::FrequencyBandwidth
       SENSITIVE: []
     end
   end

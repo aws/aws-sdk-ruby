@@ -77,6 +77,12 @@ module Aws::CloudWatchLogs
       SENSITIVE: []
     end
 
+    class ApiKeyAuthentication
+      attr_accessor header_name: ::String
+      attr_accessor secret_arn: ::String
+      SENSITIVE: []
+    end
+
     class AssociateKmsKeyRequest
       attr_accessor log_group_name: ::String
       attr_accessor kms_key_id: ::String
@@ -92,6 +98,11 @@ module Aws::CloudWatchLogs
 
     class AssociateSourceToS3TableIntegrationResponse
       attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class BearerTokenAuthentication
+      attr_accessor secret_arn: ::String
       SENSITIVE: []
     end
 
@@ -1153,6 +1164,29 @@ module Aws::CloudWatchLogs
       SENSITIVE: []
     end
 
+    class HttpAuthentication
+      attr_accessor api_key: Types::ApiKeyAuthentication
+      attr_accessor bearer_token: Types::BearerTokenAuthentication
+      attr_accessor http_basic: Types::HttpBasicAuthentication
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ApiKey < HttpAuthentication
+      end
+      class BearerToken < HttpAuthentication
+      end
+      class HttpBasic < HttpAuthentication
+      end
+      class Unknown < HttpAuthentication
+      end
+    end
+
+    class HttpBasicAuthentication
+      attr_accessor username: ::String
+      attr_accessor secret_arn: ::String
+      SENSITIVE: []
+    end
+
     class Import
       attr_accessor import_id: ::String
       attr_accessor import_source_arn: ::String
@@ -1655,6 +1689,16 @@ module Aws::CloudWatchLogs
     class OperationAbortedException < Aws::EmptyStructure
     end
 
+    class OtlpDestinationConfiguration
+      attr_accessor endpoint: ::String
+      attr_accessor logs_endpoint: ::String
+      attr_accessor traces_endpoint: ::String
+      attr_accessor max_payload_size_in_bytes: ::Integer
+      attr_accessor headers: ::Hash[::String, ::String]
+      attr_accessor authentication: Types::HttpAuthentication
+      SENSITIVE: []
+    end
+
     class OutputLogEvent
       attr_accessor timestamp: ::Integer
       attr_accessor message: ::String
@@ -1962,6 +2006,7 @@ module Aws::CloudWatchLogs
       attr_accessor apply_on_transformed_logs: bool
       attr_accessor field_selection_criteria: ::String
       attr_accessor emit_system_fields: ::Array[::String]
+      attr_accessor otlp_destination: Types::OtlpDestinationConfiguration
       SENSITIVE: []
     end
 
@@ -2234,6 +2279,7 @@ module Aws::CloudWatchLogs
       attr_accessor creation_time: ::Integer
       attr_accessor field_selection_criteria: ::String
       attr_accessor emit_system_fields: ::Array[::String]
+      attr_accessor otlp_destination: Types::OtlpDestinationConfiguration
       SENSITIVE: []
     end
 

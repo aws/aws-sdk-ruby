@@ -3500,6 +3500,10 @@ module Aws::SecurityHub
 
     # Grants permission to create a connectorV2 based on input parameters.
     #
+    # To create an Azure connector, the Security Hub Essentials plan must be
+    # enabled for your account. Otherwise, this operation returns an
+    # `AccessDeniedException`.
+    #
     # @option params [required, String] :name
     #   The unique name of the connectorV2.
     #
@@ -5458,6 +5462,7 @@ module Aws::SecurityHub
     #   * {Types::DescribeSecurityHubV2Response#hub_v2_arn #hub_v2_arn} => String
     #   * {Types::DescribeSecurityHubV2Response#subscribed_at #subscribed_at} => String
     #   * {Types::DescribeSecurityHubV2Response#features #features} => Hash&lt;String,Types::FeatureDetail&gt;
+    #   * {Types::DescribeSecurityHubV2Response#security_hub_plan #security_hub_plan} => String
     #
     # @example Response structure
     #
@@ -5466,6 +5471,7 @@ module Aws::SecurityHub
     #   resp.features #=> Hash
     #   resp.features["FeatureNameKey"].feature_status #=> String, one of "ENABLED", "DISABLED"
     #   resp.features["FeatureNameKey"].updated_at #=> Time
+    #   resp.security_hub_plan #=> String, one of "SECURITYHUB", "SECURITYHUB_ESSENTIALS"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DescribeSecurityHubV2 AWS API Documentation
     #
@@ -6246,6 +6252,25 @@ module Aws::SecurityHub
     # @option params [Hash<String,String>] :tags
     #   The tags to add to the hub V2 resource when you enable Security Hub.
     #
+    # @option params [String] :security_hub_plan
+    #   The Security Hub plan to enable for the account in the current Amazon
+    #   Web Services Region. Valid values are the following:
+    #
+    #   * `SECURITYHUB` - The standard Security Hub plan.
+    #
+    #   * `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which
+    #     includes opt-in capabilities you can use, such as network scanning
+    #     (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB`
+    #     plan.
+    #
+    #   If you omit this parameter, the default is `SECURITYHUB_ESSENTIALS`.
+    #
+    #   If Security Hub is already enabled with a different plan, the request
+    #   fails with a `ConflictException`. To change the plan of an enabled
+    #   account, use `UpdateSecurityHubV2`. If an organization policy sets a
+    #   plan for the account in the current Amazon Web Services Region, the
+    #   plan that you specify must match it.
+    #
     # @return [Types::EnableSecurityHubV2Response] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::EnableSecurityHubV2Response#hub_v2_arn #hub_v2_arn} => String
@@ -6256,6 +6281,7 @@ module Aws::SecurityHub
     #     tags: {
     #       "TagKey" => "TagValue",
     #     },
+    #     security_hub_plan: "SECURITYHUB", # accepts SECURITYHUB, SECURITYHUB_ESSENTIALS
     #   })
     #
     # @example Response structure
@@ -6274,6 +6300,10 @@ module Aws::SecurityHub
     # Begins the recommended policy generation to remediate a Security Hub
     # finding. `GenerateRecommendedPolicyV2` only supports findings for
     # unused permissions.
+    #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # or for the account that owns the finding, this operation returns an
+    # `AccessDeniedException`.
     #
     # @option params [required, String] :metadata_uid
     #   The unique identifier (ID) of Security Hub OCSF findings found under
@@ -9362,6 +9392,10 @@ module Aws::SecurityHub
     # `GetRecommendedPolicyV2` only supports findings for unused
     # permissions.
     #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # or for the account that owns the finding, this operation returns an
+    # `AccessDeniedException`.
+    #
     # @option params [required, String] :metadata_uid
     #   The unique identifier (ID) of Security Hub OCSF findings found under
     #   the `metadata.uid` field of the finding.
@@ -9423,6 +9457,13 @@ module Aws::SecurityHub
     # accounts if the caller is the delegated administrator. Results are
     # sorted by priority, highest first, and are paginated. Use `TargetUid`
     # or `MetadataUid` to scope the request to a single target or finding.
+    #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`. It also returns an
+    # `AccessDeniedException` if you specify a `TargetUid` that belongs to
+    # an account without the Essentials plan. If you're the delegated
+    # administrator, the results don't include member accounts that don't
+    # have the Essentials plan enabled.
     #
     # @option params [String] :target_uid
     #   The unique identifier (ID) of an existing remediation target to
@@ -9590,6 +9631,9 @@ module Aws::SecurityHub
     # `ResourceCategory` string filter with comparison set to `EQUALS` and
     # value `AI/ML` in the corresponding `ResourceGroupByRule`.
     #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
+    #
     # @option params [required, Array<Types::ResourceGroupByRule>] :group_by_rules
     #   How resource statistics should be aggregated and organized in the
     #   response.
@@ -9716,6 +9760,9 @@ module Aws::SecurityHub
     # operation helps you analyze patterns and changes in resource
     # compliance over time.
     #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
+    #
     # @option params [Types::ResourcesTrendsFilters] :filters
     #   The filters to apply to the resources trend data.
     #
@@ -9813,6 +9860,9 @@ module Aws::SecurityHub
     # If you filter by `ResourceSubCategory`, you must also include a
     # `ResourceCategory` string filter with comparison set to `EQUALS` and
     # value `AI/ML` in the same request.
+    #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
     #
     # @option params [Types::ResourcesFilters] :filters
     #   Filters resources based on a set of criteria.
@@ -10108,6 +10158,9 @@ module Aws::SecurityHub
     # This operation returns paginated results. To retrieve additional
     # results, use the `NextToken` value from the previous response.
     #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
+    #
     # @option params [required, String] :package_name
     #   The name of the software package, for example `openssl`. This value
     #   must match the `PackageName` returned by `GetSoftwareV2`.
@@ -10251,6 +10304,9 @@ module Aws::SecurityHub
     # This operation doesn't paginate. Use `MaxStatisticResults` to control
     # how many grouping values are returned.
     #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
+    #
     # @option params [required, Array<Types::SoftwareGroupByRule>] :group_by_rules
     #   How software statistics should be aggregated and organized in the
     #   response.
@@ -10361,6 +10417,9 @@ module Aws::SecurityHub
     #
     # This operation returns paginated results. To retrieve additional
     # results, use the `NextToken` value from the previous response.
+    #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # this operation returns an `AccessDeniedException`.
     #
     # @option params [Types::SoftwareFilters] :filters
     #   Filters software packages based on a set of criteria. You can nest
@@ -11237,6 +11296,10 @@ module Aws::SecurityHub
     # Retrieves the exposure findings tied to a specific remediation target.
     # Results are sorted by previous severity, highest first, and are
     # paginated.
+    #
+    # If the Security Hub Essentials plan isn't enabled for your account,
+    # or for the account that owns the remediation target, this operation
+    # returns an `AccessDeniedException`.
     #
     # @option params [required, String] :target_uid
     #   The unique identifier (ID) of an existing remediation target to list
@@ -13216,6 +13279,10 @@ module Aws::SecurityHub
     # Grants permission to update a connectorV2 based on its id and input
     # parameters.
     #
+    # To update an Azure connector, the Security Hub Essentials plan must be
+    # enabled for your account. Otherwise, this operation returns an
+    # `AccessDeniedException`.
+    #
     # @option params [required, String] :connector_id
     #   The UUID of the connectorV2 to identify connectorV2 resource.
     #
@@ -15153,6 +15220,62 @@ module Aws::SecurityHub
       req.send_request(options)
     end
 
+    # Changes the Security Hub plan for your account in the current Amazon
+    # Web Services Region. To change the plan, you must first enable
+    # Security Hub by calling `EnableSecurityHubV2`.
+    #
+    # The operation is idempotent: if the account already uses the plan that
+    # you specify, no change is made. If another request changes the plan at
+    # the same time, the request fails with a `ConflictException`, and you
+    # can retry it. After a successful request, `DescribeSecurityHubV2` can
+    # take a short time to return the new plan.
+    #
+    # If an organization policy sets a plan for your account in the current
+    # Amazon Web Services Region, you must specify that same plan. To use a
+    # different plan, update the organization policy.
+    #
+    # Some opt-in features, such as `NETWORK_SCANNING`, are available only
+    # with the `SECURITYHUB_ESSENTIALS` plan. When you change the plan to
+    # `SECURITYHUB`, Security Hub disables these features first, which
+    # requires permission to call the `DisableSecurityHubFeatureV2`
+    # operation; if a feature can't be disabled, for example because an
+    # organization policy manages it, the request fails with a
+    # `ConflictException` and the plan doesn't change.
+    #
+    # @option params [required, String] :security_hub_plan
+    #   The Security Hub plan to use for the account in the current Amazon Web
+    #   Services Region. Valid values are the following:
+    #
+    #   * `SECURITYHUB` - The standard Security Hub plan.
+    #
+    #   * `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which
+    #     includes opt-in capabilities you can use, such as network scanning
+    #     (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB`
+    #     plan.
+    #
+    # @return [Types::UpdateSecurityHubV2Response] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateSecurityHubV2Response#hub_v2_arn #hub_v2_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_security_hub_v2({
+    #     security_hub_plan: "SECURITYHUB", # required, accepts SECURITYHUB, SECURITYHUB_ESSENTIALS
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.hub_v2_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2 AWS API Documentation
+    #
+    # @overload update_security_hub_v2(params = {})
+    # @param [Hash] params ({})
+    def update_security_hub_v2(params = {}, options = {})
+      req = build_request(:update_security_hub_v2, params)
+      req.send_request(options)
+    end
+
     # Used to control whether an individual security standard control is
     # enabled or disabled.
     #
@@ -15218,7 +15341,7 @@ module Aws::SecurityHub
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-securityhub'
-      context[:gem_version] = '1.181.0'
+      context[:gem_version] = '1.185.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

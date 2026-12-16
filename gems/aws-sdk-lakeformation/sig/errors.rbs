@@ -29,6 +29,13 @@ module Aws
       class ExpiredException < ServiceError
         def message: () -> ::String
       end
+      class FederationSourceException < ServiceError
+        def federation_source_error_code: () -> ::String
+        def message: () -> ::String
+      end
+      class FederationSourceRetryableException < ServiceError
+        def message: () -> ::String
+      end
       class GlueEncryptionException < ServiceError
         def message: () -> ::String
       end

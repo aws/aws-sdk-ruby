@@ -1,6 +1,51 @@
 Unreleased Changes
 ------------------
 
+1.681.0 (2026-12-16)
+------------------
+
+* Feature - Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+
+1.680.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.679.0 (2026-12-10)
+------------------
+
+* Feature - Adding new reserved volume parameters
+
+1.678.0 (2026-12-09)
+------------------
+
+* Feature - Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+
+1.677.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.676.0 (2026-12-01)
+------------------
+
+* Feature - Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+
+1.675.0 (2026-11-29)
+------------------
+
+* Feature - This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+
+1.674.0 (2026-11-20)
+------------------
+
+* Feature - This release adds documentation for the T9g instance family to the EC2 ModifyDefaultCreditSpecification and GetDefaultCreditSpecification APIs, adds the disable-complete state for IPAM routing policy registrations, and adds Network Firewall automated Internet firewall API changes.
+
+1.673.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.672.0 (2026-11-17)
 ------------------
 

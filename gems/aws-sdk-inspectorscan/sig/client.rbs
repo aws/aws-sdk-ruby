@@ -87,7 +87,10 @@ module Aws
       def scan_sbom: (
                        sbom: {
                        },
-                       ?output_format: ("CYCLONE_DX_1_5" | "INSPECTOR" | "INSPECTOR_ALT")
+                       ?output_format: ("CYCLONE_DX_1_5" | "INSPECTOR" | "INSPECTOR_ALT"),
+                       ?truncated: bool,
+                       ?scan_duplicates: bool,
+                       ?use_vendor_advisories: bool
                      ) -> _ScanSbomResponseSuccess
                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ScanSbomResponseSuccess
     end

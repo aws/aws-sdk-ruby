@@ -136,6 +136,20 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class ContextProvider
+      attr_accessor key_definition_list: ::Array[Types::ContextProviderKeyDefinition]
+      attr_accessor subject_source_key: ::String
+      attr_accessor subject_type_value: ::String
+      attr_accessor subject_type_source_key: ::String
+      SENSITIVE: []
+    end
+
+    class ContextProviderKeyDefinition
+      attr_accessor source_key: ::String
+      attr_accessor target_key: ::String
+      SENSITIVE: []
+    end
+
     class CreateAccessKeyRequest
       attr_accessor user_name: ::String
       SENSITIVE: []
@@ -197,6 +211,7 @@ module Aws::IAM
       attr_accessor user_name: ::String
       attr_accessor password: ::String
       attr_accessor password_reset_required: bool
+      attr_accessor max_signin_session_duration: ::Integer
       SENSITIVE: [:password]
     end
 
@@ -210,6 +225,8 @@ module Aws::IAM
       attr_accessor client_id_list: ::Array[::String]
       attr_accessor thumbprint_list: ::Array[::String]
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor identity_center_instance_arn: ::String
       SENSITIVE: []
     end
 
@@ -251,6 +268,7 @@ module Aws::IAM
       attr_accessor assume_role_policy_document: ::String
       attr_accessor description: ::String
       attr_accessor max_session_duration: ::Integer
+      attr_accessor max_signin_session_duration: ::Integer
       attr_accessor permissions_boundary: ::String
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
@@ -267,6 +285,8 @@ module Aws::IAM
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor assertion_encryption_mode: ("Required" | "Allowed")
       attr_accessor add_private_key: ::String
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor identity_center_instance_arn: ::String
       SENSITIVE: [:add_private_key]
     end
 
@@ -322,6 +342,68 @@ module Aws::IAM
 
     class CreateVirtualMFADeviceResponse
       attr_accessor virtual_mfa_device: Types::VirtualMFADevice
+      SENSITIVE: []
+    end
+
+    class CreateWorkloadIdentityProviderOutboundSignerRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor outbound_signer: Types::WorkloadIdentityOutboundSignerConfiguration
+      attr_accessor signing_delay_in_hours: ::Integer
+      SENSITIVE: []
+    end
+
+    class CreateWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure
+    end
+
+    class CreateWorkloadIdentityProviderRequest
+      attr_accessor provider_name: ::String
+      attr_accessor description: ::String
+      attr_accessor scheme: ("NONE" | "SPIFFE")
+      attr_accessor workload_identity_domain: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateWorkloadIdentityProviderResponse
+      attr_accessor arn: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor provider_name: ::String
+      attr_accessor provider_id: ::String
+      attr_accessor description: ::String
+      attr_accessor scheme: ("NONE" | "SPIFFE")
+      attr_accessor workload_identity_domain: ::String
+      attr_accessor outbound_signers: Types::WorkloadIdentityOutboundSigners
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor create_date: ::Time
+      SENSITIVE: []
+    end
+
+    class CreateWorkloadIdentityTemplateRequest
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor path_prefix: ::String
+      attr_accessor path_pattern: ::String
+      attr_accessor attestation_policy: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor template_definition: Types::WorkloadIdentityTemplateDefinitionType
+      SENSITIVE: []
+    end
+
+    class CreateWorkloadIdentityTemplateResponse
+      attr_accessor name: ::String
+      attr_accessor template_id: ::String
+      attr_accessor description: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor arn: ::String
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor path_prefix: ::String
+      attr_accessor path_pattern: ::String
+      attr_accessor attestation_policy: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor create_date: ::Time
       SENSITIVE: []
     end
 
@@ -504,6 +586,56 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class DeleteWorkloadIdentityProviderOutboundSignerRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor outbound_signer: Types::WorkloadIdentityOutboundSignerConfiguration
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityProviderOutboundSignerResponse
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor outbound_signer: Types::WorkloadIdentityOutboundSignerConfiguration
+      attr_accessor status: ("SUCCEEDED")
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityProviderRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityProviderResourcePolicyRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityProviderResourcePolicyResponse < Aws::EmptyStructure
+    end
+
+    class DeleteWorkloadIdentityProviderResponse
+      attr_accessor deletion_task_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityTemplateAttestationPolicyRequest
+      attr_accessor workload_identity_template_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityTemplateAttestationPolicyResponse < Aws::EmptyStructure
+    end
+
+    class DeleteWorkloadIdentityTemplateRequest
+      attr_accessor workload_identity_template_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkloadIdentityTemplateResponse
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor status: ("SUCCEEDED")
+      SENSITIVE: []
+    end
+
     class DeletionTaskFailureReasonType
       attr_accessor reason: ::String
       attr_accessor role_usage_list: ::Array[Types::RoleUsageType]
@@ -528,12 +660,21 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class DisableOrganizationLevelResourcesRequest < Aws::EmptyStructure
+    end
+
+    class DisableOrganizationLevelResourcesResponse
+      attr_accessor organization_id: ::String
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
+      SENSITIVE: []
+    end
+
     class DisableOrganizationsRootCredentialsManagementRequest < Aws::EmptyStructure
     end
 
     class DisableOrganizationsRootCredentialsManagementResponse
       attr_accessor organization_id: ::String
-      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions")]
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       SENSITIVE: []
     end
 
@@ -542,8 +683,17 @@ module Aws::IAM
 
     class DisableOrganizationsRootSessionsResponse
       attr_accessor organization_id: ::String
-      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions")]
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       SENSITIVE: []
+    end
+
+    class DisableWorkloadIdentityProviderOutboundSignerRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor signer_type: ("X509" | "JWT")
+      SENSITIVE: []
+    end
+
+    class DisableWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure
     end
 
     class DuplicateCertificateException
@@ -564,12 +714,21 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class EnableOrganizationLevelResourcesRequest < Aws::EmptyStructure
+    end
+
+    class EnableOrganizationLevelResourcesResponse
+      attr_accessor organization_id: ::String
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
+      SENSITIVE: []
+    end
+
     class EnableOrganizationsRootCredentialsManagementRequest < Aws::EmptyStructure
     end
 
     class EnableOrganizationsRootCredentialsManagementResponse
       attr_accessor organization_id: ::String
-      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions")]
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       SENSITIVE: []
     end
 
@@ -578,13 +737,23 @@ module Aws::IAM
 
     class EnableOrganizationsRootSessionsResponse
       attr_accessor organization_id: ::String
-      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions")]
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       SENSITIVE: []
     end
 
     class EnableOutboundWebIdentityFederationResponse
       attr_accessor issuer_identifier: ::String
       SENSITIVE: []
+    end
+
+    class EnableWorkloadIdentityProviderOutboundSignerRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor signer_type: ("X509" | "JWT")
+      attr_accessor signing_delay_in_hours: ::Integer
+      SENSITIVE: []
+    end
+
+    class EnableWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure
     end
 
     class EntityAlreadyExistsException
@@ -837,6 +1006,9 @@ module Aws::IAM
       attr_accessor thumbprint_list: ::Array[::String]
       attr_accessor create_date: ::Time
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor identity_center_instance_arn: ::String
+      attr_accessor identity_store_arn: ::String
       SENSITIVE: []
     end
 
@@ -930,11 +1102,15 @@ module Aws::IAM
     class GetSAMLProviderResponse
       attr_accessor saml_provider_uuid: ::String
       attr_accessor saml_metadata_document: ::String
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor saml_key_hashes: ::Array[Types::SAMLKeyHashEntry]
       attr_accessor create_date: ::Time
       attr_accessor valid_until: ::Time
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor assertion_encryption_mode: ("Required" | "Allowed")
       attr_accessor private_key_list: ::Array[Types::SAMLPrivateKey]
+      attr_accessor identity_center_instance_arn: ::String
+      attr_accessor identity_store_arn: ::String
       SENSITIVE: []
     end
 
@@ -1029,6 +1205,77 @@ module Aws::IAM
 
     class GetUserResponse
       attr_accessor user: Types::User
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderDeletionStatusRequest
+      attr_accessor deletion_task_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderDeletionStatusResponse
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor status: ("SUCCEEDED" | "IN_PROGRESS" | "FAILED" | "NOT_STARTED")
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderResourcePolicyRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderResourcePolicyResponse
+      attr_accessor arn: ::String
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityProviderResponse
+      attr_accessor arn: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor provider_name: ::String
+      attr_accessor provider_id: ::String
+      attr_accessor description: ::String
+      attr_accessor scheme: ("NONE" | "SPIFFE")
+      attr_accessor workload_identity_domain: ::String
+      attr_accessor outbound_signers: Types::WorkloadIdentityOutboundSigners
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor create_date: ::Time
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityTemplateAttestationPolicyRequest
+      attr_accessor workload_identity_template_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityTemplateAttestationPolicyResponse
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor attestation_policy: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityTemplateRequest
+      attr_accessor workload_identity_template_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetWorkloadIdentityTemplateResponse
+      attr_accessor name: ::String
+      attr_accessor template_id: ::String
+      attr_accessor description: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor arn: ::String
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor path_prefix: ::String
+      attr_accessor path_pattern: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor create_date: ::Time
       SENSITIVE: []
     end
 
@@ -1355,7 +1602,7 @@ module Aws::IAM
 
     class ListOrganizationsFeaturesResponse
       attr_accessor organization_id: ::String
-      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions")]
+      attr_accessor enabled_features: ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       SENSITIVE: []
     end
 
@@ -1616,10 +1863,83 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class ListWorkloadIdentityProviderOutboundSignersRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityProviderOutboundSignersResponse
+      attr_accessor outbound_signers: ::Array[Types::WorkloadIdentityOutboundSignerSummary]
+      attr_accessor is_truncated: bool
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityProviderTagsRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityProviderTagsResponse
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor is_truncated: bool
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityProvidersRequest
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityProvidersResponse
+      attr_accessor workload_identity_providers: ::Array[Types::WorkloadIdentityProviderListEntry]
+      attr_accessor is_truncated: bool
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityTemplateTagsRequest
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityTemplateTagsResponse
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor is_truncated: bool
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityTemplatesRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      attr_accessor filter: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkloadIdentityTemplatesResponse
+      attr_accessor workload_identity_templates: ::Array[Types::WorkloadIdentityTemplateSummary]
+      attr_accessor is_truncated: bool
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
     class LoginProfile
       attr_accessor user_name: ::String
       attr_accessor create_date: ::Time
       attr_accessor password_reset_required: bool
+      attr_accessor max_signin_session_duration: ::Integer
       SENSITIVE: []
     end
 
@@ -1668,6 +1988,7 @@ module Aws::IAM
 
     class OpenIDConnectProviderListEntry
       attr_accessor arn: ::String
+      attr_accessor is_trusted_identity_propagation_enabled: bool
       SENSITIVE: []
     end
 
@@ -1679,6 +2000,9 @@ module Aws::IAM
     class OrderedOrganizationPolicyType
       attr_accessor service_control_policy_input_list: ::Array[::String]
       SENSITIVE: []
+    end
+
+    class OrganizationLevelResourcesExistException < Aws::EmptyStructure
     end
 
     class OrganizationNotFoundException < Aws::EmptyStructure
@@ -1865,6 +2189,24 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class PutWorkloadIdentityProviderResourcePolicyRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class PutWorkloadIdentityProviderResourcePolicyResponse < Aws::EmptyStructure
+    end
+
+    class PutWorkloadIdentityTemplateAttestationPolicyRequest
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor attestation_policy: ::String
+      SENSITIVE: []
+    end
+
+    class PutWorkloadIdentityTemplateAttestationPolicyResponse < Aws::EmptyStructure
+    end
+
     class RejectDelegationRequestRequest
       attr_accessor delegation_request_id: ::String
       attr_accessor notes: ::String
@@ -1937,6 +2279,7 @@ module Aws::IAM
       attr_accessor assume_role_policy_document: ::String
       attr_accessor description: ::String
       attr_accessor max_session_duration: ::Integer
+      attr_accessor max_signin_session_duration: ::Integer
       attr_accessor permissions_boundary: Types::AttachedPermissionsBoundary
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor role_last_used: Types::RoleLastUsed
@@ -2009,6 +2352,12 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class SAMLKeyHashEntry
+      attr_accessor issuer_url: ::String
+      attr_accessor key_hashes: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class SAMLPrivateKey
       attr_accessor key_id: ::String
       attr_accessor timestamp: ::Time
@@ -2019,6 +2368,7 @@ module Aws::IAM
       attr_accessor arn: ::String
       attr_accessor valid_until: ::Time
       attr_accessor create_date: ::Time
+      attr_accessor is_trusted_identity_propagation_enabled: bool
       SENSITIVE: []
     end
 
@@ -2247,6 +2597,18 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class TagWorkloadIdentityProviderRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class TagWorkloadIdentityTemplateRequest
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
     class TrackedActionLastAccessed
       attr_accessor action_name: ::String
       attr_accessor last_accessed_entity: ::String
@@ -2313,6 +2675,18 @@ module Aws::IAM
       SENSITIVE: []
     end
 
+    class UntagWorkloadIdentityProviderRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagWorkloadIdentityTemplateRequest
+      attr_accessor workload_identity_template_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class UpdateAccessKeyRequest
       attr_accessor user_name: ::String
       attr_accessor access_key_id: ::String
@@ -2356,7 +2730,18 @@ module Aws::IAM
       attr_accessor user_name: ::String
       attr_accessor password: ::String
       attr_accessor password_reset_required: bool
+      attr_accessor max_signin_session_duration: ::Integer
+      attr_accessor reset_max_signin_session_duration: bool
       SENSITIVE: [:password]
+    end
+
+    class UpdateOpenIDConnectProviderRequest
+      attr_accessor open_id_connect_provider_arn: ::String
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor identity_center_instance_arn: ::String
+      attr_accessor remove_context_provider: bool
+      attr_accessor remove_identity_center_instance: bool
+      SENSITIVE: []
     end
 
     class UpdateOpenIDConnectProviderThumbprintRequest
@@ -2380,6 +2765,8 @@ module Aws::IAM
       attr_accessor role_name: ::String
       attr_accessor description: ::String
       attr_accessor max_session_duration: ::Integer
+      attr_accessor max_signin_session_duration: ::Integer
+      attr_accessor reset_max_signin_session_duration: bool
       SENSITIVE: []
     end
 
@@ -2392,6 +2779,10 @@ module Aws::IAM
       attr_accessor assertion_encryption_mode: ("Required" | "Allowed")
       attr_accessor add_private_key: ::String
       attr_accessor remove_private_key: ::String
+      attr_accessor context_provider: Types::ContextProvider
+      attr_accessor identity_center_instance_arn: ::String
+      attr_accessor remove_context_provider: bool
+      attr_accessor remove_identity_center_instance: bool
       SENSITIVE: [:add_private_key]
     end
 
@@ -2433,6 +2824,16 @@ module Aws::IAM
       attr_accessor new_path: ::String
       attr_accessor new_user_name: ::String
       SENSITIVE: []
+    end
+
+    class UpdateWorkloadIdentityProviderOutboundSignerRequest
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor outbound_signer: Types::WorkloadIdentityOutboundSignerConfiguration
+      attr_accessor signing_delay_in_hours: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure
     end
 
     class UploadSSHPublicKeyRequest
@@ -2507,6 +2908,112 @@ module Aws::IAM
       attr_accessor enable_date: ::Time
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: [:base_32_string_seed, :qr_code_png]
+    end
+
+    class WorkloadIdentityJwtOutboundSignerDetail
+      attr_accessor signing_algorithm: ::String
+      attr_accessor configuration: Types::WorkloadIdentityJwtSignerConfiguration
+      attr_accessor start_signing_time: ::Time
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityJwtSignerConfiguration
+      attr_accessor key_algorithm: ::String
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityOutboundSignerConfiguration
+      attr_accessor x509: Types::WorkloadIdentityPrivateCa
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class X509 < WorkloadIdentityOutboundSignerConfiguration
+      end
+      class Unknown < WorkloadIdentityOutboundSignerConfiguration
+      end
+    end
+
+    class WorkloadIdentityOutboundSignerDetailConfiguration
+      attr_accessor x509: Types::WorkloadIdentityPrivateCa
+      attr_accessor jwt: Types::WorkloadIdentityJwtSignerConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class X509 < WorkloadIdentityOutboundSignerDetailConfiguration
+      end
+      class Jwt < WorkloadIdentityOutboundSignerDetailConfiguration
+      end
+      class Unknown < WorkloadIdentityOutboundSignerDetailConfiguration
+      end
+    end
+
+    class WorkloadIdentityOutboundSignerSummary
+      attr_accessor signer_type: ("X509" | "JWT")
+      attr_accessor configuration: Types::WorkloadIdentityOutboundSignerDetailConfiguration
+      attr_accessor status: ("IN_TRANSITION" | "ACTIVE" | "VALIDATING" | "INACTIVE")
+      attr_accessor signing_algorithm: ::String
+      attr_accessor start_signing_time: ::Time
+      attr_accessor end_signing_time: ::Time
+      attr_accessor discovery_expiration_time: ::Time
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityOutboundSigners
+      attr_accessor x509: ::Array[Types::WorkloadIdentityX509OutboundSignerDetail]
+      attr_accessor jwt: ::Array[Types::WorkloadIdentityJwtOutboundSignerDetail]
+      attr_accessor oidc_issuer_uri: ::String
+      attr_accessor bundle_endpoint_url: ::String
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityPrivateCa
+      attr_accessor certificate_authority_id: ::String
+      attr_accessor account_id: ::String
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityProviderListEntry
+      attr_accessor arn: ::String
+      attr_accessor provider_name: ::String
+      attr_accessor provider_id: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor scheme: ("NONE" | "SPIFFE")
+      attr_accessor description: ::String
+      attr_accessor workload_identity_domain: ::String
+      attr_accessor create_date: ::Time
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityReplacementValueEntry
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityTemplateDefinitionType
+      attr_accessor template_definition_arn: ::String
+      attr_accessor replacement_values: ::Hash[::String, Types::WorkloadIdentityReplacementValueEntry]
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityTemplateSummary
+      attr_accessor name: ::String
+      attr_accessor arn: ::String
+      attr_accessor workload_identity_provider_arn: ::String
+      attr_accessor resource_scope: ("ACCOUNT" | "ORGANIZATION")
+      attr_accessor description: ::String
+      attr_accessor path_prefix: ::String
+      attr_accessor path_pattern: ::String
+      attr_accessor create_date: ::Time
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityX509OutboundSignerDetail
+      attr_accessor configuration: Types::WorkloadIdentityPrivateCa
+      attr_accessor status: ("IN_TRANSITION" | "ACTIVE" | "VALIDATING" | "INACTIVE")
+      attr_accessor start_signing_time: ::Time
+      attr_accessor end_signing_time: ::Time
+      attr_accessor discovery_expiration_time: ::Time
+      SENSITIVE: []
     end
   end
 end

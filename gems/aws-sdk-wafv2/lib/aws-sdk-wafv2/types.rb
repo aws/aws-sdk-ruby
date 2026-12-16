@@ -137,6 +137,30 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # Configures the use of the AI security managed rule group,
+    # `AWSManagedRulesAISecurityRuleSet`. This configuration is used in
+    # `ManagedRuleGroupConfig`.
+    #
+    # The rule group always runs its own inspections. The configuration that
+    # you provide here determines whether the rule group also uses Amazon
+    # Bedrock Guardrails to inspect web requests, or web requests and
+    # responses.
+    #
+    # Use of this rule group is not supported in Firewall Manager.
+    #
+    # @!attribute [rw] bedrock_guardrails
+    #   Specifies whether and how the rule group uses Amazon Bedrock
+    #   Guardrails.
+    #   @return [Types::BedrockGuardrails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/AWSManagedRulesAISecurityRuleSet AWS API Documentation
+    #
+    class AWSManagedRulesAISecurityRuleSet < Struct.new(
+      :bedrock_guardrails)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Details for your use of the account takeover prevention managed rule
     # group, `AWSManagedRulesATPRuleSet`. This configuration is used in
     # `ManagedRuleGroupConfig`.
@@ -429,6 +453,43 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # Specifies the security analytics configuration for the web ACL.
+    # Security analytics shows the web ACL's request log data from multiple
+    # Amazon Web Services Regions in a single dashboard in the WAF console.
+    #
+    # When you enable security analytics, you authorize Amazon Web Services
+    # to transfer and store full request logs outside the Amazon Web
+    # Services Region where the web ACL is hosted. For regional web ACLs,
+    # security analytics is disabled by default when you omit this
+    # configuration. For web ACLs that protect CloudFront distributions
+    # (global web ACLs), security analytics is enabled by default. For more
+    # information, see [Enabling security analytics for a protection pack
+    # (web ACL)][1] in the *WAF Developer Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-security-analytics-enabling.html
+    #
+    # @!attribute [rw] mode
+    #   The security analytics mode for the web ACL. Valid values:
+    #
+    #   * `CROSS_REGION` - Enables security analytics. WAF transfers and
+    #     stores the web ACL's request logs outside the Amazon Web Services
+    #     Region where the web ACL is hosted, for aggregation and
+    #     processing.
+    #
+    #   * `DISABLED` - Disables security analytics. WAF stops transferring
+    #     the web ACL's request logs.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/AnalyticsConfig AWS API Documentation
+    #
+    class AnalyticsConfig < Struct.new(
+      :mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A logical rule statement used to combine other rule statements with
     # AND logic. You provide more than one Statement within the
     # `AndStatement`.
@@ -442,6 +503,121 @@ module Aws::WAFV2
     #
     class AndStatement < Struct.new(
       :statements)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An API endpoint pattern that an API security event involves.
+    #
+    # @!attribute [rw] method
+    #   The HTTP method of the API pattern. For example, `GET` or `POST`.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The normalized URI path of the API pattern. Templated path segments
+    #   are shown in braces. For example, `/api/v1/accounts/{id}`.
+    #   @return [String]
+    #
+    # @!attribute [rw] port
+    #   The port of the API pattern. For example, `443`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] domains
+    #   The domains that the API pattern was observed on. For example,
+    #   `api.example.com`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ApiPattern AWS API Documentation
+    #
+    class ApiPattern < Struct.new(
+      :method,
+      :path_pattern,
+      :port,
+      :domains)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An API pattern to filter events by, used in ListEvents and
+    # ListEventsByWebACL.
+    #
+    # @!attribute [rw] method
+    #   The HTTP method that you want the filter to match. For example,
+    #   `GET` or `POST`.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The normalized URI path that you want the filter to match. For
+    #   example, `/api/v1/accounts/{id}`.
+    #   @return [String]
+    #
+    # @!attribute [rw] port
+    #   The port that you want the filter to match. For example, `443`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] domains
+    #   The domains that you want the filter to match. You can specify up to
+    #   10 domains.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ApiPatternFilter AWS API Documentation
+    #
+    class ApiPatternFilter < Struct.new(
+      :method,
+      :path_pattern,
+      :port,
+      :domains)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The API security details of an event.
+    #
+    # @!attribute [rw] label
+    #   The fully qualified name of the label that WAF assigned to the
+    #   event. For example,
+    #   `awswaf:managed:aws:api-security:credential-stuffing-high`.
+    #   @return [String]
+    #
+    # @!attribute [rw] category
+    #   The API security threat category of the event. For example,
+    #   `API2:2023`.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence level of the event detection: `LOW`, `MEDIUM`, or
+    #   `HIGH`.
+    #   @return [String]
+    #
+    # @!attribute [rw] api_patterns
+    #   The API patterns that the event involves. The list contains up to 20
+    #   API patterns.
+    #   @return [Array<Types::ApiPattern>]
+    #
+    # @!attribute [rw] event_actors
+    #   The event actors that are associated with the event. The list
+    #   contains up to 20 event actors. To retrieve the details of an event
+    #   actor, provide its `EventActorId` to GetEventActor.
+    #   @return [Array<Types::EventActorReference>]
+    #
+    # @!attribute [rw] timeline
+    #   The changes to the event's label, confidence, and API patterns over
+    #   time, ordered from oldest to newest. The list contains up to 32
+    #   entries.
+    #
+    #   For ListEvents and ListEventsByWebACL, this is returned only if you
+    #   specify `TIMELINE` in the request `Include` setting.
+    #   @return [Array<Types::EventTimelineEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ApiSecurityEventDetail AWS API Documentation
+    #
+    class ApiSecurityEventDetail < Struct.new(
+      :label,
+      :category,
+      :confidence,
+      :api_patterns,
+      :event_actors,
+      :timeline)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -532,6 +708,10 @@ module Aws::WAFV2
     #     `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
     #     `
     #
+    #   * For an Elastic Load Balancing for Envoy proxy:
+    #     `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    #     `
+    #
     #   * For an Amazon API Gateway REST API:
     #     `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name
     #     `
@@ -553,6 +733,9 @@ module Aws::WAFV2
     #
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
+    #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
     #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
@@ -577,9 +760,11 @@ module Aws::WAFV2
     #
     # Use this to customize the maximum size of the request body that your
     # protected resources forward to WAF for inspection. You can customize
-    # this setting for CloudFront, API Gateway, Amazon Cognito, App Runner,
-    # or Verified Access resources. The default setting is 16 KB (16,384
-    # bytes).
+    # this setting for Application Load Balancer, CloudFront, API Gateway,
+    # Amazon Cognito, App Runner, Verified Access, or Elastic Load Balancing
+    # for Envoy resources. The default setting is 8 KB (8,192 bytes) for
+    # Application Load Balancer and 16 KB (16,384 bytes) for the other
+    # resource types.
     #
     # <note markdown="1"> You are charged additional fees when your protected resources forward
     # body sizes that are larger than the default. For more information, see
@@ -587,8 +772,7 @@ module Aws::WAFV2
     #
     #  </note>
     #
-    # For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-    # (8,192 bytes).
+    # For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     # You can also use this to have your CloudFront distributions insert the
     # WAF challenge JavaScript SDK into the HTML responses that they return.
@@ -601,10 +785,12 @@ module Aws::WAFV2
     #
     # @!attribute [rw] request_body
     #   Customizes the maximum size of the request body that your protected
-    #   CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-    #   Access resources forward to WAF for inspection. The default size is
-    #   16 KB (16,384 bytes). You can change the setting for any of the
-    #   available resource types.
+    #   Application Load Balancer, CloudFront, API Gateway, Amazon Cognito,
+    #   App Runner, Verified Access, and Elastic Load Balancing for Envoy
+    #   resources forward to WAF for inspection. The default size is 8 KB
+    #   (8,192 bytes) for Application Load Balancer and 16 KB (16,384 bytes)
+    #   for the other resource types. You can change the setting for any of
+    #   the available resource types.
     #
     #   <note markdown="1"> You are charged additional fees when your protected resources
     #   forward body sizes that are larger than the default. For more
@@ -613,10 +799,9 @@ module Aws::WAFV2
     #    </note>
     #
     #   Example JSON: ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE":
-    #   "KB_32" }`
+    #   "KB_32", "APPLICATION_LOAD_BALANCER": "KB_16" }`
     #
-    #   For Application Load Balancer and AppSync, the limit is fixed at 8
-    #   KB (8,192 bytes).
+    #   For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     #
     #
@@ -676,6 +861,87 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # Specifies whether the AI security managed rule group,
+    # `AWSManagedRulesAISecurityRuleSet`, uses Amazon Bedrock Guardrails to
+    # inspect web requests, or web requests and responses.
+    #
+    # Specify exactly one of the following settings: `Disable`,
+    # `ProtectRequestOnly`, or `ProtectRequestAndResponse`.
+    #
+    # @!attribute [rw] disable
+    #   Turns off the use of Amazon Bedrock Guardrails. The rule group
+    #   continues to run its own inspections.
+    #
+    #   JSON specification: `"Disable": {}`
+    #   @return [Types::DisableBedrockGuardrails]
+    #
+    # @!attribute [rw] protect_request_only
+    #   Uses Amazon Bedrock Guardrails to inspect web requests.
+    #   @return [Types::BedrockGuardrailsRequestOnly]
+    #
+    # @!attribute [rw] protect_request_and_response
+    #   Uses Amazon Bedrock Guardrails to inspect web requests and the
+    #   responses to them.
+    #   @return [Types::BedrockGuardrailsRequestAndResponse]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/BedrockGuardrails AWS API Documentation
+    #
+    class BedrockGuardrails < Struct.new(
+      :disable,
+      :protect_request_only,
+      :protect_request_and_response)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configures the AI security managed rule group to use Amazon Bedrock
+    # Guardrails to inspect web requests and the responses to them.
+    #
+    # This is used in the `BedrockGuardrails` setting of
+    # `AWSManagedRulesAISecurityRuleSet`.
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that WAF uses to call
+    #   Amazon Bedrock Guardrails for the rule group. The role must be in
+    #   the same Amazon Web Services account as the web ACL.
+    #
+    #   To specify the role, you must have permission to call `iam:PassRole`
+    #   on it, to pass it to the WAF service principal
+    #   `wafv2.amazonaws.com`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/BedrockGuardrailsRequestAndResponse AWS API Documentation
+    #
+    class BedrockGuardrailsRequestAndResponse < Struct.new(
+      :role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configures the AI security managed rule group to use Amazon Bedrock
+    # Guardrails to inspect web requests.
+    #
+    # This is used in the `BedrockGuardrails` setting of
+    # `AWSManagedRulesAISecurityRuleSet`.
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that WAF uses to call
+    #   Amazon Bedrock Guardrails for the rule group. The role must be in
+    #   the same Amazon Web Services account as the web ACL.
+    #
+    #   To specify the role, you must have permission to call `iam:PassRole`
+    #   on it, to pass it to the WAF service principal
+    #   `wafv2.amazonaws.com`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/BedrockGuardrailsRequestOnly AWS API Documentation
+    #
+    class BedrockGuardrailsRequestOnly < Struct.new(
+      :role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies that WAF should block the request and optionally defines
     # additional custom handling for the response to the web request.
     #
@@ -717,13 +983,17 @@ module Aws::WAFV2
     #   host service only forwards the contents that are within the limit to
     #   WAF for inspection.
     #
-    #   * For Application Load Balancer and AppSync, the limit is fixed at 8
-    #     KB (8,192 bytes).
+    #   * For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
-    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, and
-    #     Verified Access, the default limit is 16 KB (16,384 bytes), and
-    #     you can increase the limit for each resource type in the web ACL
-    #     `AssociationConfig`, for additional processing fees.
+    #   * For Application Load Balancer, the default limit is 8 KB (8,192
+    #     bytes), and you can change the limit in the web ACL
+    #     `AssociationConfig`.
+    #
+    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+    #     Access, and Elastic Load Balancing for Envoy, the default limit is
+    #     16 KB (16,384 bytes), and you can increase the limit for each
+    #     resource type in the web ACL `AssociationConfig`, for additional
+    #     processing fees.
     #
     #   * For Amplify, use the CloudFront limit.
     #
@@ -802,13 +1072,15 @@ module Aws::WAFV2
     #     path, for example, `/images/daily-ad.jpg`.
     #
     #   * `JA3Fingerprint`: Available for use with Amazon CloudFront
-    #     distributions and Application Load Balancers. Match against the
-    #     request's JA3 fingerprint. The JA3 fingerprint is a 32-character
-    #     hash derived from the TLS Client Hello of an incoming request.
-    #     This fingerprint serves as a unique identifier for the client's
-    #     TLS configuration. You can use this choice only with a string
-    #     match `ByteMatchStatement` with the `PositionalConstraint` set to
-    #     `EXACTLY`.
+    #     distributions, Application Load Balancers, and Elastic Load
+    #     Balancing for Envoy proxies. Match against the request's JA3
+    #     fingerprint. The JA3 fingerprint is a 32-character hash derived
+    #     from the TLS Client Hello of an incoming request. This fingerprint
+    #     serves as a unique identifier for the client's TLS configuration.
+    #     You can use this choice with a `ByteMatchStatement`,
+    #     `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
+    #     `SizeConstraintStatement`. You can't use it with
+    #     `SqliMatchStatement` or `XssMatchStatement`.
     #
     #     You can obtain the JA3 fingerprint for client requests from the
     #     web ACL logs. If WAF is able to calculate the fingerprint, it
@@ -1144,8 +1416,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1195,9 +1467,8 @@ module Aws::WAFV2
     #
     #     * The managed rule group adds the label
     #       `awswaf:managed:aws:anti-ddos:challengeable-request` to any web
-    #       request whose URL does *NOT* match the regular expressions
-    #       provided in the `ClientSideAction` setting
-    #       `ExemptUriRegularExpressions`.
+    #       request that does not match the regular expressions provided in
+    #       the `ClientSideAction` setting `ExemptUriRegularExpressions`.
     #
     #     * The two rules are evaluated against web requests for protected
     #       resources that are experiencing a DDoS attack. The two rules
@@ -1250,19 +1521,30 @@ module Aws::WAFV2
     #   @return [String]
     #
     # @!attribute [rw] exempt_uri_regular_expressions
-    #   The regular expression to match against the web request URI, used to
-    #   identify requests that can't handle a silent browser challenge.
-    #   When the `ClientSideAction` setting `UsageOfAction` is enabled, the
-    #   managed rule group uses this setting to determine which requests to
-    #   label with `awswaf:managed:aws:anti-ddos:challengeable-request`. If
+    #   The regular expression to match against the request's host followed
+    #   by its normalized URI path, used to identify requests that can't
+    #   handle a silent browser challenge. When the `ClientSideAction`
+    #   setting `UsageOfAction` is enabled, the managed rule group uses this
+    #   setting to determine which requests to label with
+    #   `awswaf:managed:aws:anti-ddos:challengeable-request`. If
     #   `UsageOfAction` is disabled, this setting has no effect and the
     #   managed rule group doesn't add the label to any requests.
     #
+    #   WAF matches against the host immediately followed by the normalized
+    #   URI path and doesn't include the scheme, the query string, or the
+    #   fragment. For example, `www.example.com/api/orders`. Because the
+    #   match begins with the host, a pattern anchored to the start of the
+    #   path, such as `^/api/`, never matches. WAF normalizes the path
+    #   first, removing empty segments (including a trailing slash) and
+    #   single-dot (`.`) segments and resolving double-dot (`..`) segments,
+    #   so `/api/` is evaluated as `/api`. Only `GET` requests are
+    #   challengeable.
+    #
     #   The anti-DDoS managed rule group doesn't evaluate the rules
     #   `ChallengeDDoSRequests` or `ChallengeAllDuringEvent` for web
-    #   requests whose URIs match this regex. This is true regardless of
-    #   whether you override the rule action for either of the rules in your
-    #   web ACL configuration.
+    #   requests that match this regex. This is true regardless of whether
+    #   you override the rule action for either of the rules in your web ACL
+    #   configuration.
     #
     #   Amazon Web Services recommends using a regular expression.
     #
@@ -1273,7 +1555,7 @@ module Aws::WAFV2
     #   Amazon Web Services recommends starting with the following setting.
     #   Review and update it for your application's needs:
     #
-    #   `\/api\/|\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$`
+    #   `\/api(\/|$)|\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$`
     #   @return [Array<Types::Regex>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ClientSideAction AWS API Documentation
@@ -1557,8 +1839,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1608,8 +1890,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1710,8 +1992,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1769,8 +2051,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1888,8 +2170,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1992,9 +2274,11 @@ module Aws::WAFV2
     #
     #   Use this to customize the maximum size of the request body that your
     #   protected resources forward to WAF for inspection. You can customize
-    #   this setting for CloudFront, API Gateway, Amazon Cognito, App
-    #   Runner, or Verified Access resources. The default setting is 16 KB
-    #   (16,384 bytes).
+    #   this setting for Application Load Balancer, CloudFront, API Gateway,
+    #   Amazon Cognito, App Runner, Verified Access, or Elastic Load
+    #   Balancing for Envoy resources. The default setting is 8 KB (8,192
+    #   bytes) for Application Load Balancer and 16 KB (16,384 bytes) for
+    #   the other resource types.
     #
     #   <note markdown="1"> You are charged additional fees when your protected resources
     #   forward body sizes that are larger than the default. For more
@@ -2002,8 +2286,7 @@ module Aws::WAFV2
     #
     #    </note>
     #
-    #   For Application Load Balancer and AppSync, the limit is fixed at 8
-    #   KB (8,192 bytes).
+    #   For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     #   You can also use this to have your CloudFront distributions insert
     #   the WAF challenge JavaScript SDK into the HTML responses that they
@@ -2036,6 +2319,11 @@ module Aws::WAFV2
     #   any rule in the web ACL uses the `Monetize` action.
     #   @return [Types::MonetizationConfig]
     #
+    # @!attribute [rw] analytics_config
+    #   Specifies the security analytics configuration for the web ACL. For
+    #   more information, see AnalyticsConfig.
+    #   @return [Types::AnalyticsConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/CreateWebACLRequest AWS API Documentation
     #
     class CreateWebACLRequest < Struct.new(
@@ -2054,7 +2342,8 @@ module Aws::WAFV2
       :association_config,
       :on_source_d_do_s_protection_config,
       :application_config,
-      :monetization_config)
+      :monetization_config,
+      :analytics_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2399,8 +2688,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2480,8 +2769,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2602,8 +2891,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2654,8 +2943,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2706,8 +2995,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2753,8 +3042,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2793,8 +3082,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2839,8 +3128,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2951,6 +3240,21 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # Turns off the use of Amazon Bedrock Guardrails in the AI security
+    # managed rule group. The rule group continues to run its own
+    # inspections.
+    #
+    # This is used in the `BedrockGuardrails` setting of
+    # `AWSManagedRulesAISecurityRuleSet`.
+    #
+    # JSON specification: `"Disable": {}`
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/DisableBedrockGuardrails AWS API Documentation
+    #
+    class DisableBedrockGuardrails < Aws::EmptyStructure; end
+
     # A WAF feature that is not supported by the CloudFront pricing plan
     # associated with the web ACL.
     #
@@ -2982,6 +3286,10 @@ module Aws::WAFV2
     #     `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
     #     `
     #
+    #   * For an Elastic Load Balancing for Envoy proxy:
+    #     `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    #     `
+    #
     #   * For an Amazon API Gateway REST API:
     #     `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name
     #     `
@@ -3003,6 +3311,9 @@ module Aws::WAFV2
     #
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
+    #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
     #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
@@ -3053,6 +3364,336 @@ module Aws::WAFV2
     #
     class EmailField < Struct.new(
       :identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A change to the network attributes of an event actor.
+    #
+    # @!attribute [rw] change_time
+    #   The time of the change.
+    #   @return [Time]
+    #
+    # @!attribute [rw] client_ip
+    #   The client IP address of the event actor after the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] tls_fingerprint
+    #   The TLS fingerprint of the event actor after the change, such as a
+    #   JA3 or JA4 fingerprint.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn
+    #   The autonomous system number (ASN) that is associated with the
+    #   client IP address after the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn_organization
+    #   The name of the organization that owns the ASN after the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] country
+    #   The country of the client IP address after the change.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventActorChange AWS API Documentation
+    #
+    class EventActorChange < Struct.new(
+      :change_time,
+      :client_ip,
+      :tls_fingerprint,
+      :asn,
+      :asn_organization,
+      :country)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The details of an event actor, returned by GetEventActor.
+    #
+    # @!attribute [rw] summary
+    #   The latest observed attributes of the event actor.
+    #   @return [Types::EventActorDetailSummary]
+    #
+    # @!attribute [rw] events
+    #   The API security events that the event actor is associated with. The
+    #   list contains up to 20 events.
+    #   @return [Array<Types::RelatedEvent>]
+    #
+    # @!attribute [rw] changes
+    #   The history of changes to the network attributes of the event actor,
+    #   ordered from oldest to newest. The list contains up to 20 entries.
+    #   @return [Array<Types::EventActorChange>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventActorDetail AWS API Documentation
+    #
+    class EventActorDetail < Struct.new(
+      :summary,
+      :events,
+      :changes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The latest observed attributes of an event actor.
+    #
+    # @!attribute [rw] event_actor_id
+    #   The unique identifier of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_ip
+    #   The client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] tls_fingerprint
+    #   The TLS fingerprint of the event actor, such as a JA3 or JA4
+    #   fingerprint.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn
+    #   The autonomous system number (ASN) that is associated with the
+    #   client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn_organization
+    #   The name of the organization that owns the ASN. For example,
+    #   `AMAZON-02`.
+    #   @return [String]
+    #
+    # @!attribute [rw] country
+    #   The country of the client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] auth_fingerprint
+    #   A hash of the authentication credentials that the client of the
+    #   event actor provides in the request. These can include a JSON Web
+    #   Token (JWT), a JSON Web Encryption (JWE) token, an Amazon Web
+    #   Services Signature Version 4 (SigV4) signature, or basic
+    #   authentication credentials. You can use the fingerprint to match the
+    #   same client across events and in your WAF logs.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when WAF first observed the event actor.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventActorDetailSummary AWS API Documentation
+    #
+    class EventActorDetailSummary < Struct.new(
+      :event_actor_id,
+      :client_ip,
+      :tls_fingerprint,
+      :asn,
+      :asn_organization,
+      :country,
+      :auth_fingerprint,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A reference to an event actor that is associated with an API security
+    # event.
+    #
+    # @!attribute [rw] event_actor_id
+    #   The unique identifier of the event actor. You provide this to
+    #   GetEventActor to retrieve the details of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_actor_value
+    #   The observed identifier of the event actor. For example, a client IP
+    #   address or an authentication fingerprint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventActorReference AWS API Documentation
+    #
+    class EventActorReference < Struct.new(
+      :event_actor_id,
+      :event_actor_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # High-level information about an event actor, returned by
+    # ListEventActors.
+    #
+    # @!attribute [rw] event_actor_id
+    #   The unique identifier of the event actor. You provide this to
+    #   GetEventActor to retrieve the details of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_ip
+    #   The client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] tls_fingerprint
+    #   The TLS fingerprint of the event actor, such as a JA3 or JA4
+    #   fingerprint.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn
+    #   The autonomous system number (ASN) that is associated with the
+    #   client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] asn_organization
+    #   The name of the organization that owns the ASN. For example,
+    #   `AMAZON-02`.
+    #   @return [String]
+    #
+    # @!attribute [rw] country
+    #   The country of the client IP address of the event actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] auth_fingerprint
+    #   A hash of the authentication credentials that the client of the
+    #   event actor provides in the request. These can include a JSON Web
+    #   Token (JWT), a JSON Web Encryption (JWE) token, an Amazon Web
+    #   Services Signature Version 4 (SigV4) signature, or basic
+    #   authentication credentials. You can use the fingerprint to match the
+    #   same client across events and in your WAF logs.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when WAF first observed the event actor.
+    #   @return [Time]
+    #
+    # @!attribute [rw] event_count
+    #   The number of API security events that the event actor is associated
+    #   with in the requested time window.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventActorSummary AWS API Documentation
+    #
+    class EventActorSummary < Struct.new(
+      :event_actor_id,
+      :client_ip,
+      :tls_fingerprint,
+      :asn,
+      :asn_organization,
+      :country,
+      :auth_fingerprint,
+      :created_at,
+      :event_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about an API security event, returned by ListEvents,
+    # ListEventsByWebACL, and GetEvent.
+    #
+    # @!attribute [rw] event_id
+    #   The unique identifier of the event. You provide this to GetEvent to
+    #   retrieve the details of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_status
+    #   The current status of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_category
+    #   The category of the event. The only supported value is
+    #   `API_SECURITY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_time
+    #   The time when the event started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_updated_time
+    #   The time when the event was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_time
+    #   The time when the event ended. This is not populated while the event
+    #   is ongoing.
+    #   @return [Time]
+    #
+    # @!attribute [rw] resource_arn
+    #   The Amazon Resource Name (ARN) of the protected resource that the
+    #   event is associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] web_acl_arn
+    #   The Amazon Resource Name (ARN) of the web ACL that the event is
+    #   associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] api_security_event_detail
+    #   The API security details of the event, such as the label, category,
+    #   confidence, API patterns, and event actors.
+    #   @return [Types::ApiSecurityEventDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventDetailSummary AWS API Documentation
+    #
+    class EventDetailSummary < Struct.new(
+      :event_id,
+      :event_status,
+      :event_category,
+      :start_time,
+      :last_updated_time,
+      :end_time,
+      :resource_arn,
+      :web_acl_arn,
+      :api_security_event_detail)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A filter to narrow the events that are returned by ListEvents and
+    # ListEventsByWebACL.
+    #
+    # @!attribute [rw] name
+    #   The name of the field to filter on. Valid values:
+    #
+    #   * `EVENT_CATEGORY` - Filter by event category. The only supported
+    #     filter value is `API_SECURITY`.
+    #
+    #   * `RESOURCE_ARN` - Filter by protected resource. The filter values
+    #     are the Amazon Resource Name (ARN)s of the protected resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to filter on. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventFilter AWS API Documentation
+    #
+    class EventFilter < Struct.new(
+      :name,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A change to the label, confidence, or API patterns of an API security
+    # event.
+    #
+    # @!attribute [rw] change_time
+    #   The time of the change.
+    #   @return [Time]
+    #
+    # @!attribute [rw] label
+    #   The fully qualified name of the label that was assigned to the event
+    #   at the time of the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence level of the event detection at the time of the
+    #   change: `LOW`, `MEDIUM`, or `HIGH`.
+    #   @return [String]
+    #
+    # @!attribute [rw] api_patterns
+    #   The API patterns that the event involved at the time of the change.
+    #   @return [Array<Types::ApiPattern>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/EventTimelineEntry AWS API Documentation
+    #
+    class EventTimelineEntry < Struct.new(
+      :change_time,
+      :label,
+      :confidence,
+      :api_patterns)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3160,13 +3801,17 @@ module Aws::WAFV2
     #   host service only forwards the contents that are within the limit to
     #   WAF for inspection.
     #
-    #   * For Application Load Balancer and AppSync, the limit is fixed at 8
-    #     KB (8,192 bytes).
+    #   * For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
-    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, and
-    #     Verified Access, the default limit is 16 KB (16,384 bytes), and
-    #     you can increase the limit for each resource type in the web ACL
-    #     `AssociationConfig`, for additional processing fees.
+    #   * For Application Load Balancer, the default limit is 8 KB (8,192
+    #     bytes), and you can change the limit in the web ACL
+    #     `AssociationConfig`.
+    #
+    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+    #     Access, and Elastic Load Balancing for Envoy, the default limit is
+    #     16 KB (16,384 bytes), and you can increase the limit for each
+    #     resource type in the web ACL `AssociationConfig`, for additional
+    #     processing fees.
     #
     #   * For Amplify, use the CloudFront limit.
     #
@@ -3191,13 +3836,17 @@ module Aws::WAFV2
     #   host service only forwards the contents that are within the limit to
     #   WAF for inspection.
     #
-    #   * For Application Load Balancer and AppSync, the limit is fixed at 8
-    #     KB (8,192 bytes).
+    #   * For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
-    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, and
-    #     Verified Access, the default limit is 16 KB (16,384 bytes), and
-    #     you can increase the limit for each resource type in the web ACL
-    #     `AssociationConfig`, for additional processing fees.
+    #   * For Application Load Balancer, the default limit is 8 KB (8,192
+    #     bytes), and you can change the limit in the web ACL
+    #     `AssociationConfig`.
+    #
+    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+    #     Access, and Elastic Load Balancing for Envoy, the default limit is
+    #     16 KB (16,384 bytes), and you can increase the limit for each
+    #     resource type in the web ACL `AssociationConfig`, for additional
+    #     processing fees.
     #
     #   * For Amplify, use the CloudFront limit.
     #
@@ -3241,18 +3890,20 @@ module Aws::WAFV2
     #   @return [Types::HeaderOrder]
     #
     # @!attribute [rw] ja3_fingerprint
-    #   Available for use with Amazon CloudFront distributions and
-    #   Application Load Balancers. Match against the request's JA3
-    #   fingerprint. The JA3 fingerprint is a 32-character hash derived from
-    #   the TLS Client Hello of an incoming request. This fingerprint serves
-    #   as a unique identifier for the client's TLS configuration. WAF
-    #   calculates and logs this fingerprint for each request that has
-    #   enough TLS Client Hello information for the calculation. Almost all
-    #   web requests include this information.
+    #   Available for use with Amazon CloudFront distributions, Application
+    #   Load Balancers, and Elastic Load Balancing for Envoy proxies. Match
+    #   against the request's JA3 fingerprint. The JA3 fingerprint is a
+    #   32-character hash derived from the TLS Client Hello of an incoming
+    #   request. This fingerprint serves as a unique identifier for the
+    #   client's TLS configuration. WAF calculates and logs this
+    #   fingerprint for each request that has enough TLS Client Hello
+    #   information for the calculation. Almost all web requests include
+    #   this information.
     #
-    #   <note markdown="1"> You can use this choice only with a string match
-    #   `ByteMatchStatement` with the `PositionalConstraint` set to
-    #   `EXACTLY`.
+    #   <note markdown="1"> You can use this choice with a `ByteMatchStatement`,
+    #   `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
+    #   `SizeConstraintStatement`. You can't use it with
+    #   `SqliMatchStatement` or `XssMatchStatement`.
     #
     #    </note>
     #
@@ -3263,7 +3914,8 @@ module Aws::WAFV2
     #
     #   Provide the JA3 fingerprint string from the logs in your string
     #   match statement specification, to match with any future requests
-    #   that have the same TLS configuration.
+    #   that have the same TLS configuration. To match a group of TLS
+    #   configurations with a single pattern, use a regex statement.
     #
     #
     #
@@ -3271,18 +3923,20 @@ module Aws::WAFV2
     #   @return [Types::JA3Fingerprint]
     #
     # @!attribute [rw] ja4_fingerprint
-    #   Available for use with Amazon CloudFront distributions and
-    #   Application Load Balancers. Match against the request's JA4
-    #   fingerprint. The JA4 fingerprint is a 36-character hash derived from
-    #   the TLS Client Hello of an incoming request. This fingerprint serves
-    #   as a unique identifier for the client's TLS configuration. WAF
-    #   calculates and logs this fingerprint for each request that has
-    #   enough TLS Client Hello information for the calculation. Almost all
-    #   web requests include this information.
+    #   Available for use with Amazon CloudFront distributions, Application
+    #   Load Balancers, and Elastic Load Balancing for Envoy proxies. Match
+    #   against the request's JA4 fingerprint. The JA4 fingerprint is a
+    #   36-character hash derived from the TLS Client Hello of an incoming
+    #   request. This fingerprint serves as a unique identifier for the
+    #   client's TLS configuration. WAF calculates and logs this
+    #   fingerprint for each request that has enough TLS Client Hello
+    #   information for the calculation. Almost all web requests include
+    #   this information.
     #
-    #   <note markdown="1"> You can use this choice only with a string match
-    #   `ByteMatchStatement` with the `PositionalConstraint` set to
-    #   `EXACTLY`.
+    #   <note markdown="1"> You can use this choice with a `ByteMatchStatement`,
+    #   `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
+    #   `SizeConstraintStatement`. You can't use it with
+    #   `SqliMatchStatement` or `XssMatchStatement`.
     #
     #    </note>
     #
@@ -3293,7 +3947,8 @@ module Aws::WAFV2
     #
     #   Provide the JA4 fingerprint string from the logs in your string
     #   match statement specification, to match with any future requests
-    #   that have the same TLS configuration.
+    #   that have the same TLS configuration. To match a group of TLS
+    #   configurations with a single pattern, use a regex statement.
     #
     #
     #
@@ -3660,8 +4315,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3702,6 +4357,93 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # @!attribute [rw] scope
+    #   Specifies whether this is for a global resource type, such as a
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
+    #
+    #   To work with CloudFront, you must also specify the Region US East
+    #   (N. Virginia) as follows:
+    #
+    #   * CLI - Specify the Region when you use the CloudFront scope:
+    #     `--scope=CLOUDFRONT --region=us-east-1`.
+    #
+    #   * API and SDKs - For all calls, use the Region endpoint us-east-1.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_actor_id
+    #   The unique identifier of the event actor. WAF returns the event
+    #   actor ID in the event details of ListEvents, ListEventsByWebACL, and
+    #   GetEvent, and in the response to ListEventActors.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventActorRequest AWS API Documentation
+    #
+    class GetEventActorRequest < Struct.new(
+      :scope,
+      :event_actor_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] event_actor
+    #   The details of the event actor.
+    #   @return [Types::EventActorDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventActorResponse AWS API Documentation
+    #
+    class GetEventActorResponse < Struct.new(
+      :event_actor)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scope
+    #   Specifies whether this is for a global resource type, such as a
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
+    #
+    #   To work with CloudFront, you must also specify the Region US East
+    #   (N. Virginia) as follows:
+    #
+    #   * CLI - Specify the Region when you use the CloudFront scope:
+    #     `--scope=CLOUDFRONT --region=us-east-1`.
+    #
+    #   * API and SDKs - For all calls, use the Region endpoint us-east-1.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_id
+    #   The unique identifier of the event. WAF returns the event ID in the
+    #   responses to ListEvents and ListEventsByWebACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] web_acl_arn
+    #   The Amazon Resource Name (ARN) of the web ACL that the event is
+    #   associated with.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventRequest AWS API Documentation
+    #
+    class GetEventRequest < Struct.new(
+      :scope,
+      :event_id,
+      :web_acl_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] event
+    #   The details of the event.
+    #   @return [Types::EventDetailSummary]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventResponse AWS API Documentation
+    #
+    class GetEventResponse < Struct.new(
+      :event)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] name
     #   The name of the IP set. You cannot change the name of an `IPSet`
     #   after you create it.
@@ -3709,8 +4451,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3830,8 +4572,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3941,8 +4683,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4013,8 +4755,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4288,8 +5030,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4357,8 +5099,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4438,9 +5180,10 @@ module Aws::WAFV2
     # @!attribute [rw] scope
     #   Specifies whether the web ACL is for an Amazon Web Services
     #   CloudFront distribution or for a regional application. A regional
-    #   application can be an Application Load Balancer, an AppSync GraphQL
-    #   API, an Amazon Cognito user pool, an Amazon Web Services App Runner
-    #   service, or an Amazon Web Services Verified Access instance.
+    #   application can be an Application Load Balancer, an Elastic Load
+    #   Balancing for Envoy proxy, an AppSync GraphQL API, an Amazon Cognito
+    #   user pool, an Amazon Web Services App Runner service, or an Amazon
+    #   Web Services Verified Access instance.
     #   @return [String]
     #
     # @!attribute [rw] uri_path_prefix
@@ -4561,6 +5304,10 @@ module Aws::WAFV2
     #     `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
     #     `
     #
+    #   * For an Elastic Load Balancing for Envoy proxy:
+    #     `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    #     `
+    #
     #   * For an Amazon API Gateway REST API:
     #     `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name
     #     `
@@ -4582,6 +5329,9 @@ module Aws::WAFV2
     #
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
+    #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
     #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
@@ -4616,8 +5366,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5175,17 +5925,19 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
-    # Available for use with Amazon CloudFront distributions and Application
-    # Load Balancers. Match against the request's JA3 fingerprint. The JA3
-    # fingerprint is a 32-character hash derived from the TLS Client Hello
-    # of an incoming request. This fingerprint serves as a unique identifier
-    # for the client's TLS configuration. WAF calculates and logs this
-    # fingerprint for each request that has enough TLS Client Hello
-    # information for the calculation. Almost all web requests include this
-    # information.
+    # Available for use with Amazon CloudFront distributions, Application
+    # Load Balancers, and Elastic Load Balancing for Envoy proxies. Match
+    # against the request's JA3 fingerprint. The JA3 fingerprint is a
+    # 32-character hash derived from the TLS Client Hello of an incoming
+    # request. This fingerprint serves as a unique identifier for the
+    # client's TLS configuration. WAF calculates and logs this fingerprint
+    # for each request that has enough TLS Client Hello information for the
+    # calculation. Almost all web requests include this information.
     #
-    # <note markdown="1"> You can use this choice only with a string match `ByteMatchStatement`
-    # with the `PositionalConstraint` set to `EXACTLY`.
+    # <note markdown="1"> You can use this choice with a `ByteMatchStatement`,
+    # `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
+    # `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
+    # or `XssMatchStatement`.
     #
     #  </note>
     #
@@ -5196,7 +5948,8 @@ module Aws::WAFV2
     #
     # Provide the JA3 fingerprint string from the logs in your string match
     # statement specification, to match with any future requests that have
-    # the same TLS configuration.
+    # the same TLS configuration. To match a group of TLS configurations
+    # with a single pattern, use a regex statement.
     #
     #
     #
@@ -5223,17 +5976,19 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
-    # Available for use with Amazon CloudFront distributions and Application
-    # Load Balancers. Match against the request's JA4 fingerprint. The JA4
-    # fingerprint is a 36-character hash derived from the TLS Client Hello
-    # of an incoming request. This fingerprint serves as a unique identifier
-    # for the client's TLS configuration. WAF calculates and logs this
-    # fingerprint for each request that has enough TLS Client Hello
-    # information for the calculation. Almost all web requests include this
-    # information.
+    # Available for use with Amazon CloudFront distributions, Application
+    # Load Balancers, and Elastic Load Balancing for Envoy proxies. Match
+    # against the request's JA4 fingerprint. The JA4 fingerprint is a
+    # 36-character hash derived from the TLS Client Hello of an incoming
+    # request. This fingerprint serves as a unique identifier for the
+    # client's TLS configuration. WAF calculates and logs this fingerprint
+    # for each request that has enough TLS Client Hello information for the
+    # calculation. Almost all web requests include this information.
     #
-    # <note markdown="1"> You can use this choice only with a string match `ByteMatchStatement`
-    # with the `PositionalConstraint` set to `EXACTLY`.
+    # <note markdown="1"> You can use this choice with a `ByteMatchStatement`,
+    # `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
+    # `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
+    # or `XssMatchStatement`.
     #
     #  </note>
     #
@@ -5244,7 +5999,8 @@ module Aws::WAFV2
     #
     # Provide the JA4 fingerprint string from the logs in your string match
     # statement specification, to match with any future requests that have
-    # the same TLS configuration.
+    # the same TLS configuration. To match a group of TLS configurations
+    # with a single pattern, use a regex statement.
     #
     #
     #
@@ -5347,13 +6103,17 @@ module Aws::WAFV2
     #   host service only forwards the contents that are within the limit to
     #   WAF for inspection.
     #
-    #   * For Application Load Balancer and AppSync, the limit is fixed at 8
-    #     KB (8,192 bytes).
+    #   * For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
-    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, and
-    #     Verified Access, the default limit is 16 KB (16,384 bytes), and
-    #     you can increase the limit for each resource type in the web ACL
-    #     `AssociationConfig`, for additional processing fees.
+    #   * For Application Load Balancer, the default limit is 8 KB (8,192
+    #     bytes), and you can change the limit in the web ACL
+    #     `AssociationConfig`.
+    #
+    #   * For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
+    #     Access, and Elastic Load Balancing for Envoy, the default limit is
+    #     16 KB (16,384 bytes), and you can increase the limit for each
+    #     resource type in the web ACL `AssociationConfig`, for additional
+    #     processing fees.
     #
     #   * For Amplify, use the CloudFront limit.
     #
@@ -5530,8 +6290,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5607,8 +6367,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5676,8 +6436,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5737,8 +6497,318 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
+    #
+    #   To work with CloudFront, you must also specify the Region US East
+    #   (N. Virginia) as follows:
+    #
+    #   * CLI - Specify the Region when you use the CloudFront scope:
+    #     `--scope=CLOUDFRONT --region=us-east-1`.
+    #
+    #   * API and SDKs - For all calls, use the Region endpoint us-east-1.
+    #   @return [String]
+    #
+    # @!attribute [rw] time_window
+    #   The time range for the event actors to return. The time window
+    #   can't be longer than one year.
+    #   @return [Types::TimeWindow]
+    #
+    # @!attribute [rw] sort_by
+    #   The field to sort event actors by. The only supported value is
+    #   `EVENT_COUNT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] limit
+    #   The maximum number of event actors that you want WAF to return for
+    #   this request. Valid values are 1 to 100. If more event actors are
+    #   available, WAF returns a `NextMarker` value in the response that you
+    #   can use in a subsequent call to get the next batch of event actors.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventActorsRequest AWS API Documentation
+    #
+    class ListEventActorsRequest < Struct.new(
+      :scope,
+      :time_window,
+      :sort_by,
+      :limit,
+      :next_marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] event_actors
+    #   The list of event actor summaries.
+    #   @return [Array<Types::EventActorSummary>]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventActorsResponse AWS API Documentation
+    #
+    class ListEventActorsResponse < Struct.new(
+      :event_actors,
+      :next_marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scope
+    #   Specifies whether this is for a global resource type, such as a
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
+    #
+    #   To work with CloudFront, you must also specify the Region US East
+    #   (N. Virginia) as follows:
+    #
+    #   * CLI - Specify the Region when you use the CloudFront scope:
+    #     `--scope=CLOUDFRONT --region=us-east-1`.
+    #
+    #   * API and SDKs - For all calls, use the Region endpoint us-east-1.
+    #   @return [String]
+    #
+    # @!attribute [rw] web_acl_arn
+    #   The Amazon Resource Name (ARN) of the web ACL whose events you want
+    #   to retrieve.
+    #   @return [String]
+    #
+    # @!attribute [rw] time_window
+    #   The time range for the events to return. If you don't specify a
+    #   time window, WAF returns events from the past year. The time window
+    #   can't be longer than one year.
+    #   @return [Types::TimeWindow]
+    #
+    # @!attribute [rw] filters
+    #   Filters that narrow the results by event category or by the Amazon
+    #   Resource Name (ARN) of the protected resource. You can specify up to
+    #   8 filters.
+    #   @return [Array<Types::EventFilter>]
+    #
+    # @!attribute [rw] api_pattern_filters
+    #   Filters that narrow the results to events that involve the specified
+    #   API patterns. If you specify more than one API pattern filter, WAF
+    #   returns the events that match any of the filters. You can specify up
+    #   to 20 API pattern filters.
+    #   @return [Array<Types::ApiPatternFilter>]
+    #
+    # @!attribute [rw] limit
+    #   The maximum number of events that you want WAF to return for this
+    #   request. Valid values are 1 to 20. If more events are available, WAF
+    #   returns a `NextMarker` value in the response that you can use in a
+    #   subsequent call to get the next batch of events.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #
+    #   The marker is valid only for a request with the same `WebAclArn`,
+    #   `TimeWindow`, `Filters`, `SortBy`, and `SortOrder` settings as the
+    #   request that returned it.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_order
+    #   The order in which WAF sorts the events. Valid values:
+    #
+    #   * `ASC` - Sort in ascending order.
+    #
+    #   * `DESC` - Sort in descending order. This is the default.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_by
+    #   The field that WAF sorts the events by. Valid values:
+    #
+    #   * `CONFIDENCE` - Sort by the confidence level of the event
+    #     detection.
+    #
+    #   * `END_TIME` - Sort by the time that the event ended.
+    #
+    #   * `START_TIME` - Sort by the time that the event started.
+    #   @return [String]
+    #
+    # @!attribute [rw] include
+    #   Additional fields to return with each event summary. By default, the
+    #   response includes only the default summary fields.
+    #
+    #   Specify `TIMELINE` to return the timeline of each event in
+    #   `ApiSecurityEventDetail$Timeline`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsByWebACLRequest AWS API Documentation
+    #
+    class ListEventsByWebACLRequest < Struct.new(
+      :scope,
+      :web_acl_arn,
+      :time_window,
+      :filters,
+      :api_pattern_filters,
+      :limit,
+      :next_marker,
+      :sort_order,
+      :sort_by,
+      :include)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] events
+    #   The list of event summaries.
+    #   @return [Array<Types::EventDetailSummary>]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsByWebACLResponse AWS API Documentation
+    #
+    class ListEventsByWebACLResponse < Struct.new(
+      :events,
+      :next_marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scope
+    #   Specifies whether this is for a global resource type, such as a
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
+    #
+    #   To work with CloudFront, you must also specify the Region US East
+    #   (N. Virginia) as follows:
+    #
+    #   * CLI - Specify the Region when you use the CloudFront scope:
+    #     `--scope=CLOUDFRONT --region=us-east-1`.
+    #
+    #   * API and SDKs - For all calls, use the Region endpoint us-east-1.
+    #   @return [String]
+    #
+    # @!attribute [rw] time_window
+    #   The time range for the events to return. If you don't specify a
+    #   time window, WAF returns events from the past year. The time window
+    #   can't be longer than one year.
+    #   @return [Types::TimeWindow]
+    #
+    # @!attribute [rw] filters
+    #   Filters that narrow the results by event category or by the Amazon
+    #   Resource Name (ARN) of the protected resource. You can specify up to
+    #   8 filters.
+    #   @return [Array<Types::EventFilter>]
+    #
+    # @!attribute [rw] api_pattern_filters
+    #   Filters that narrow the results to events that involve the specified
+    #   API patterns. If you specify more than one API pattern filter, WAF
+    #   returns the events that match any of the filters. You can specify up
+    #   to 20 API pattern filters.
+    #   @return [Array<Types::ApiPatternFilter>]
+    #
+    # @!attribute [rw] limit
+    #   The maximum number of events that you want WAF to return for this
+    #   request. Valid values are 1 to 20. If more events are available, WAF
+    #   returns a `NextMarker` value in the response that you can use in a
+    #   subsequent call to get the next batch of events.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #
+    #   The marker is valid only for a request with the same `TimeWindow`,
+    #   `Filters`, `SortBy`, and `SortOrder` settings as the request that
+    #   returned it.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_order
+    #   The order in which WAF sorts the events. Valid values:
+    #
+    #   * `ASC` - Sort in ascending order.
+    #
+    #   * `DESC` - Sort in descending order. This is the default.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_by
+    #   The field that WAF sorts the events by. Valid values:
+    #
+    #   * `CONFIDENCE` - Sort by the confidence level of the event
+    #     detection.
+    #
+    #   * `END_TIME` - Sort by the time that the event ended.
+    #
+    #   * `START_TIME` - Sort by the time that the event started.
+    #   @return [String]
+    #
+    # @!attribute [rw] include
+    #   Additional fields to return with each event summary. By default, the
+    #   response includes only the default summary fields.
+    #
+    #   Specify `TIMELINE` to return the timeline of each event in
+    #   `ApiSecurityEventDetail$Timeline`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsRequest AWS API Documentation
+    #
+    class ListEventsRequest < Struct.new(
+      :scope,
+      :time_window,
+      :filters,
+      :api_pattern_filters,
+      :limit,
+      :next_marker,
+      :sort_order,
+      :sort_by,
+      :include)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] events
+    #   The list of event summaries.
+    #   @return [Array<Types::EventDetailSummary>]
+    #
+    # @!attribute [rw] next_marker
+    #   When you request a list of objects with a `Limit` setting, if the
+    #   number of objects that are still available for retrieval exceeds the
+    #   limit, WAF returns a `NextMarker` value in the response. To retrieve
+    #   the next batch of objects, provide the marker from the prior call in
+    #   your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsResponse AWS API Documentation
+    #
+    class ListEventsResponse < Struct.new(
+      :events,
+      :next_marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scope
+    #   Specifies whether this is for a global resource type, such as a
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5798,8 +6868,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5885,8 +6955,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5998,8 +7068,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6105,8 +7175,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6288,8 +7358,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6612,6 +7682,12 @@ module Aws::WAFV2
     #   your application and the locations in the account creation request
     #   payload of data, such as the user email and phone number fields.
     #
+    # * Use the `AWSManagedRulesAISecurityRuleSet` configuration object to
+    #   configure the AI security managed rule group. The configuration
+    #   specifies whether the rule group uses Amazon Bedrock Guardrails to
+    #   inspect web requests, or web requests and responses, and the IAM
+    #   role that WAF uses to call Amazon Bedrock Guardrails.
+    #
     # * Use the `AWSManagedRulesAntiDDoSRuleSet` configuration object to
     #   configure the anti-DDoS managed rule group. The configuration
     #   includes the sensitivity levels to use in the rules that typically
@@ -6731,6 +7807,21 @@ module Aws::WAFV2
     #   [2]: https://docs.aws.amazon.com/waf/latest/developerguide/waf-anti-ddos.html
     #   @return [Types::AWSManagedRulesAntiDDoSRuleSet]
     #
+    # @!attribute [rw] aws_managed_rules_ai_security_rule_set
+    #   Additional configuration for using the AI security managed rule
+    #   group, `AWSManagedRulesAISecurityRuleSet`. Use this to specify
+    #   whether the rule group uses Amazon Bedrock Guardrails to inspect web
+    #   requests, or web requests and responses.
+    #
+    #   For information about the Amazon Web Services Managed Rules rule
+    #   groups, see [Amazon Web Services Managed Rules rule groups list][1]
+    #   in the *WAF Developer Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list
+    #   @return [Types::AWSManagedRulesAISecurityRuleSet]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ManagedRuleGroupConfig AWS API Documentation
     #
     class ManagedRuleGroupConfig < Struct.new(
@@ -6741,7 +7832,8 @@ module Aws::WAFV2
       :aws_managed_rules_bot_control_rule_set,
       :aws_managed_rules_atp_rule_set,
       :aws_managed_rules_acfp_rule_set,
-      :aws_managed_rules_anti_d_do_s_rule_set)
+      :aws_managed_rules_anti_d_do_s_rule_set,
+      :aws_managed_rules_ai_security_rule_set)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6820,6 +7912,12 @@ module Aws::WAFV2
     #     pages of your application and the locations in the account
     #     creation request payload of data, such as the user email and phone
     #     number fields.
+    #
+    #   * Use the `AWSManagedRulesAISecurityRuleSet` configuration object to
+    #     configure the AI security managed rule group. The configuration
+    #     specifies whether the rule group uses Amazon Bedrock Guardrails to
+    #     inspect web requests, or web requests and responses, and the IAM
+    #     role that WAF uses to call Amazon Bedrock Guardrails.
     #
     #   * Use the `AWSManagedRulesAntiDDoSRuleSet` configuration object to
     #     configure the anti-DDoS managed rule group. The configuration
@@ -7734,8 +8832,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -8752,6 +9850,49 @@ module Aws::WAFV2
       include Aws::Structure
     end
 
+    # An API security event that an event actor is associated with.
+    #
+    # @!attribute [rw] event_id
+    #   The unique identifier of the event. You provide this to GetEvent to
+    #   retrieve the details of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_time
+    #   The time when the event started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] label
+    #   The fully qualified name of the label that WAF assigned to the
+    #   event.
+    #   @return [String]
+    #
+    # @!attribute [rw] category
+    #   The API security threat category of the event. For example,
+    #   `API2:2023`.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence level of the event detection: `LOW`, `MEDIUM`, or
+    #   `HIGH`.
+    #   @return [String]
+    #
+    # @!attribute [rw] api_patterns
+    #   The API patterns that the event involves.
+    #   @return [Array<Types::ApiPattern>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/RelatedEvent AWS API Documentation
+    #
+    class RelatedEvent < Struct.new(
+      :event_id,
+      :start_time,
+      :label,
+      :category,
+      :confidence,
+      :api_patterns)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # High level information for an SDK release.
     #
     # @!attribute [rw] release_version
@@ -8772,10 +9913,12 @@ module Aws::WAFV2
     end
 
     # Customizes the maximum size of the request body that your protected
-    # CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified
-    # Access resources forward to WAF for inspection. The default size is 16
-    # KB (16,384 bytes). You can change the setting for any of the available
-    # resource types.
+    # Application Load Balancer, CloudFront, API Gateway, Amazon Cognito,
+    # App Runner, Verified Access, and Elastic Load Balancing for Envoy
+    # resources forward to WAF for inspection. The default size is 8 KB
+    # (8,192 bytes) for Application Load Balancer and 16 KB (16,384 bytes)
+    # for the other resource types. You can change the setting for any of
+    # the available resource types.
     #
     # <note markdown="1"> You are charged additional fees when your protected resources forward
     # body sizes that are larger than the default. For more information, see
@@ -8784,10 +9927,9 @@ module Aws::WAFV2
     #  </note>
     #
     # Example JSON: ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE":
-    # "KB_32" }`
+    # "KB_32", "APPLICATION_LOAD_BALANCER": "KB_16" }`
     #
-    # For Application Load Balancer and AppSync, the limit is fixed at 8 KB
-    # (8,192 bytes).
+    # For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     # This is used in the `AssociationConfig` of the web ACL.
     #
@@ -8797,12 +9939,17 @@ module Aws::WAFV2
     #
     # @!attribute [rw] default_size_inspection_limit
     #   Specifies the maximum size of the web request body component that an
-    #   associated CloudFront, API Gateway, Amazon Cognito, App Runner, or
-    #   Verified Access resource should send to WAF for inspection. This
+    #   associated Application Load Balancer, CloudFront, API Gateway,
+    #   Amazon Cognito, App Runner, Verified Access, or Elastic Load
+    #   Balancing for Envoy resource should send to WAF for inspection. This
     #   applies to statements in the web ACL that inspect the body or JSON
     #   body.
     #
-    #   Default: `16 KB (16,384 bytes)`
+    #   You can specify `KB_8` only for Application Load Balancer, with the
+    #   `APPLICATION_LOAD_BALANCER` resource type.
+    #
+    #   Default: `8 KB (8,192 bytes)` for Application Load Balancer and `16
+    #   KB (16,384 bytes)` for the other resource types
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/RequestBodyAssociatedResourceTypeConfig AWS API Documentation
@@ -10812,8 +11959,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -10926,8 +12073,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -11023,8 +12170,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -11094,8 +12241,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -11202,8 +12349,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -11320,9 +12467,11 @@ module Aws::WAFV2
     #
     #   Use this to customize the maximum size of the request body that your
     #   protected resources forward to WAF for inspection. You can customize
-    #   this setting for CloudFront, API Gateway, Amazon Cognito, App
-    #   Runner, or Verified Access resources. The default setting is 16 KB
-    #   (16,384 bytes).
+    #   this setting for Application Load Balancer, CloudFront, API Gateway,
+    #   Amazon Cognito, App Runner, Verified Access, or Elastic Load
+    #   Balancing for Envoy resources. The default setting is 8 KB (8,192
+    #   bytes) for Application Load Balancer and 16 KB (16,384 bytes) for
+    #   the other resource types.
     #
     #   <note markdown="1"> You are charged additional fees when your protected resources
     #   forward body sizes that are larger than the default. For more
@@ -11330,8 +12479,7 @@ module Aws::WAFV2
     #
     #    </note>
     #
-    #   For Application Load Balancer and AppSync, the limit is fixed at 8
-    #   KB (8,192 bytes).
+    #   For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     #   You can also use this to have your CloudFront distributions insert
     #   the WAF challenge JavaScript SDK into the HTML responses that they
@@ -11372,6 +12520,11 @@ module Aws::WAFV2
     #   any rule in the web ACL uses the `Monetize` action.
     #   @return [Types::MonetizationConfig]
     #
+    # @!attribute [rw] analytics_config
+    #   Specifies the security analytics configuration for the web ACL. For
+    #   more information, see AnalyticsConfig.
+    #   @return [Types::AnalyticsConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/UpdateWebACLRequest AWS API Documentation
     #
     class UpdateWebACLRequest < Struct.new(
@@ -11391,7 +12544,8 @@ module Aws::WAFV2
       :association_config,
       :on_source_d_do_s_protection_config,
       :application_config,
-      :monetization_config)
+      :monetization_config,
+      :analytics_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11986,10 +13140,11 @@ module Aws::WAFV2
     # RuleGroup, and managed rule group. You can associate a web ACL with
     # one or more Amazon Web Services resources to protect. The resource
     # types include Amazon CloudFront distribution, Amazon API Gateway REST
-    # API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-    # user pool, App Runner service, Amplify application, Amazon Web
-    # Services Verified Access instance, and Amazon Bedrock AgentCore
-    # Gateway.
+    # API, Application Load Balancer, Elastic Load Balancing for Envoy
+    # proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner
+    # service, Amplify application, Amazon Web Services Amplify Gen 3
+    # application, Amazon Web Services Verified Access instance, and Amazon
+    # Bedrock AgentCore Gateway.
     #
     # @!attribute [rw] name
     #   The name of the web ACL. You cannot change the name of a web ACL
@@ -12161,9 +13316,11 @@ module Aws::WAFV2
     #
     #   Use this to customize the maximum size of the request body that your
     #   protected resources forward to WAF for inspection. You can customize
-    #   this setting for CloudFront, API Gateway, Amazon Cognito, App
-    #   Runner, or Verified Access resources. The default setting is 16 KB
-    #   (16,384 bytes).
+    #   this setting for Application Load Balancer, CloudFront, API Gateway,
+    #   Amazon Cognito, App Runner, Verified Access, or Elastic Load
+    #   Balancing for Envoy resources. The default setting is 8 KB (8,192
+    #   bytes) for Application Load Balancer and 16 KB (16,384 bytes) for
+    #   the other resource types.
     #
     #   <note markdown="1"> You are charged additional fees when your protected resources
     #   forward body sizes that are larger than the default. For more
@@ -12171,8 +13328,7 @@ module Aws::WAFV2
     #
     #    </note>
     #
-    #   For Application Load Balancer and AppSync, the limit is fixed at 8
-    #   KB (8,192 bytes).
+    #   For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     #
     #   You can also use this to have your CloudFront distributions insert
     #   the WAF challenge JavaScript SDK into the HTML responses that they
@@ -12210,6 +13366,11 @@ module Aws::WAFV2
     #   monetization.
     #   @return [Types::MonetizationConfig]
     #
+    # @!attribute [rw] analytics_config
+    #   The security analytics configuration for the web ACL. For more
+    #   information, see AnalyticsConfig.
+    #   @return [Types::AnalyticsConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/WebACL AWS API Documentation
     #
     class WebACL < Struct.new(
@@ -12234,7 +13395,8 @@ module Aws::WAFV2
       :retrofitted_by_firewall_manager,
       :on_source_d_do_s_protection_config,
       :application_config,
-      :monetization_config)
+      :monetization_config,
+      :analytics_config)
       SENSITIVE = []
       include Aws::Structure
     end

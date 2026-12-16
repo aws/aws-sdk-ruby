@@ -69,6 +69,10 @@ module Aws::RDS
   #
   # | waiter_name                   | params                                 | :delay   | :max_attempts |
   # | ----------------------------- | -------------------------------------- | -------- | ------------- |
+  # | branch_available              | {Client#describe_branches}             | 1        | 60            |
+  # | branch_deleted                | {Client#describe_branches}             | 1        | 60            |
+  # | data_group_active             | {Client#describe_data_groups}          | 15       | 120           |
+  # | data_group_deleted            | {Client#describe_data_groups}          | 15       | 120           |
   # | db_cluster_available          | {Client#describe_db_clusters}          | 30       | 60            |
   # | db_cluster_deleted            | {Client#describe_db_clusters}          | 30       | 60            |
   # | db_cluster_snapshot_available | {Client#describe_db_cluster_snapshots} | 30       | 60            |
@@ -81,6 +85,210 @@ module Aws::RDS
   # | tenant_database_deleted       | {Client#describe_tenant_databases}     | 30       | 60            |
   #
   module Waiters
+
+    class BranchAvailable
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (60)
+      # @option options [Integer] :delay (1)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 60,
+          delay: 1,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :describe_branches,
+            acceptors: [
+              {
+                "matcher" => "pathAll",
+                "argument" => "branches[].status",
+                "state" => "success",
+                "expected" => "available"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "branches[].status",
+                "state" => "failure",
+                "expected" => "deleting"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "branches[].status",
+                "state" => "failure",
+                "expected" => "failed"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "branches[].status",
+                "state" => "failure",
+                "expected" => "insufficient-capacity"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "branches[].status",
+                "state" => "failure",
+                "expected" => "incompatible-network"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#describe_branches)
+      # @return (see Client#describe_branches)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
+
+    class BranchDeleted
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (60)
+      # @option options [Integer] :delay (1)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 60,
+          delay: 1,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :describe_branches,
+            acceptors: [
+              {
+                "matcher" => "path",
+                "argument" => "length(branches) == `0`",
+                "state" => "success",
+                "expected" => true
+              },
+              {
+                "matcher" => "error",
+                "state" => "success",
+                "expected" => "BranchNotFoundFault"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#describe_branches)
+      # @return (see Client#describe_branches)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
+
+    class DataGroupActive
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (120)
+      # @option options [Integer] :delay (15)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 120,
+          delay: 15,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :describe_data_groups,
+            acceptors: [
+              {
+                "matcher" => "pathAll",
+                "argument" => "data_groups[].status",
+                "state" => "success",
+                "expected" => "active"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "data_groups[].status",
+                "state" => "failure",
+                "expected" => "create-failed"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "data_groups[].status",
+                "state" => "failure",
+                "expected" => "inaccessible-encryption-credentials"
+              },
+              {
+                "matcher" => "pathAny",
+                "argument" => "data_groups[].status",
+                "state" => "failure",
+                "expected" => "deleting"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#describe_data_groups)
+      # @return (see Client#describe_data_groups)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
+
+    class DataGroupDeleted
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (120)
+      # @option options [Integer] :delay (15)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 120,
+          delay: 15,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :describe_data_groups,
+            acceptors: [
+              {
+                "matcher" => "path",
+                "argument" => "length(data_groups) == `0`",
+                "state" => "success",
+                "expected" => true
+              },
+              {
+                "matcher" => "error",
+                "state" => "success",
+                "expected" => "DataGroupNotFoundFault"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#describe_data_groups)
+      # @return (see Client#describe_data_groups)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
 
     class DBClusterAvailable
 

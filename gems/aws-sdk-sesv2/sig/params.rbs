@@ -8,6 +8,17 @@
 module Aws
   module SESV2
     module Params
+      type tracking_options = {
+      custom_redirect_domain: ::String?,
+      https_policy: ("REQUIRE" | "REQUIRE_OPEN_ONLY" | "OPTIONAL")?,
+      message_threading: {
+        status: ("ENABLED" | "DISABLED")?,
+        reply_to_local_part_prefix: ::String?,
+        reply_to_display_name: ::String?,
+        reply_rule_set_arn: ::String?
+      }?
+    }
+
       type suppression_validation_options = {
       condition_threshold: {
         condition_threshold_enabled: ("ENABLED" | "DISABLED"),
@@ -33,6 +44,15 @@ module Aws
         smime_scheme: {
           signature_format: ("DETACHED")?
         }?
+      }?
+    }
+
+      type contact_list_options = {
+      no_contact_list_options: {
+      }?,
+      list_management_options: {
+        contact_list_name: ::String,
+        topic_name: ::String?
       }?
     }
 

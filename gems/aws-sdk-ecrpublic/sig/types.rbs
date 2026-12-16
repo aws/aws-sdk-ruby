@@ -8,6 +8,40 @@
 module Aws::ECRPublic
   module Types
 
+    class AssociateRepositoriesRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor associated_repository_name: ::String
+      attr_accessor associated_repository_type: ("FREE" | "PREMIUM")
+      SENSITIVE: []
+    end
+
+    class AssociateRepositoriesResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor associated_repository_name: ::String
+      attr_accessor associated_repository_type: ("FREE" | "PREMIUM")
+      SENSITIVE: []
+    end
+
+    class AssociatedRepository
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      SENSITIVE: []
+    end
+
+    class AssociationAlreadyExistsException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AssociationNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class AuthorizationData
       attr_accessor authorization_token: ::String
       attr_accessor expires_at: ::Time
@@ -17,6 +51,7 @@ module Aws::ECRPublic
     class BatchCheckLayerAvailabilityRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor layer_digests: ::Array[::String]
       SENSITIVE: []
     end
@@ -30,6 +65,7 @@ module Aws::ECRPublic
     class BatchDeleteImageRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor image_ids: ::Array[Types::ImageIdentifier]
       SENSITIVE: []
     end
@@ -43,6 +79,7 @@ module Aws::ECRPublic
     class CompleteLayerUploadRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor upload_id: ::String
       attr_accessor layer_digests: ::Array[::String]
       SENSITIVE: []
@@ -51,8 +88,40 @@ module Aws::ECRPublic
     class CompleteLayerUploadResponse
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor upload_id: ::String
       attr_accessor layer_digest: ::String
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ContainerImageDetails
+      attr_accessor architecture: ::String
+      attr_accessor author: ::String
+      attr_accessor image_hash: ::String
+      attr_accessor image_tags: ::Array[::String]
+      attr_accessor platform: ::String
+      attr_accessor pushed_at: ::Time
+      attr_accessor registry: ::String
+      attr_accessor repository_name: ::String
+      SENSITIVE: []
+    end
+
+    class CreatePremiumRepositoryRequest
+      attr_accessor repository_name: ::String
+      attr_accessor catalog_data: Types::RepositoryCatalogDataInput
+      attr_accessor marketplace_products: ::Array[::String]
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreatePremiumRepositoryResponse
+      attr_accessor premium_repository: Types::PremiumRepository
+      attr_accessor catalog_data: Types::RepositoryCatalogData
       SENSITIVE: []
     end
 
@@ -66,6 +135,53 @@ module Aws::ECRPublic
     class CreateRepositoryResponse
       attr_accessor repository: Types::Repository
       attr_accessor catalog_data: Types::RepositoryCatalogData
+      SENSITIVE: []
+    end
+
+    class CvssScore
+      attr_accessor base_score: ::Float
+      attr_accessor scoring_vector: ::String
+      attr_accessor source: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
+    class CvssScoreAdjustment
+      attr_accessor metric: ::String
+      attr_accessor reason: ::String
+      SENSITIVE: []
+    end
+
+    class CvssScoreDetails
+      attr_accessor adjustments: ::Array[Types::CvssScoreAdjustment]
+      attr_accessor score: ::Float
+      attr_accessor score_source: ::String
+      attr_accessor scoring_vector: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePremiumRepositoryPolicyRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePremiumRepositoryPolicyResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor policy_text: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePremiumRepositoryRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePremiumRepositoryResponse
+      attr_accessor premium_repository: Types::PremiumRepository
       SENSITIVE: []
     end
 
@@ -94,9 +210,80 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class DeletionNotAllowedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledImageTagsRequest
+      attr_accessor repository_name: ::String
+      attr_accessor registry_alias: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledImageTagsResponse
+      attr_accessor repository_name: ::String
+      attr_accessor registry_alias: ::String
+      attr_accessor image_tag_details: ::Array[Types::EntitledImageTagDetail]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledImagesRequest
+      attr_accessor repository_name: ::String
+      attr_accessor registry_alias: ::String
+      attr_accessor image_ids: ::Array[Types::ImageIdentifier]
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledImagesResponse
+      attr_accessor repository_name: ::String
+      attr_accessor registry_alias: ::String
+      attr_accessor image_details: ::Array[Types::EntitledImageDetail]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledRepositoriesRequest
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class DescribeEntitledRepositoriesResponse
+      attr_accessor repositories: ::Array[Types::EntitledRepository]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeImageScanFindingsRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor image_id: Types::ImageIdentifier
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class DescribeImageScanFindingsResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor image_id: Types::ImageIdentifier
+      attr_accessor image_scan_status: Types::ImageScanStatus
+      attr_accessor image_scan_findings: Types::ImageScanFindings
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class DescribeImageTagsRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       SENSITIVE: []
@@ -111,6 +298,7 @@ module Aws::ECRPublic
     class DescribeImagesRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor image_ids: ::Array[Types::ImageIdentifier]
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
@@ -119,6 +307,20 @@ module Aws::ECRPublic
 
     class DescribeImagesResponse
       attr_accessor image_details: ::Array[Types::ImageDetail]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribePremiumRepositoriesRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_names: ::Array[::String]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribePremiumRepositoriesResponse
+      attr_accessor repositories: ::Array[Types::PremiumRepository]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -149,7 +351,61 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class DisassociateRepositoriesRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor associated_repository_name: ::String
+      attr_accessor associated_repository_type: ("FREE" | "PREMIUM")
+      SENSITIVE: []
+    end
+
+    class DisassociateRepositoriesResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor associated_repository_name: ::String
+      attr_accessor associated_repository_type: ("FREE" | "PREMIUM")
+      SENSITIVE: []
+    end
+
     class EmptyUploadException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class EntitledImageDetail
+      attr_accessor repository_name: ::String
+      attr_accessor image_digest: ::String
+      attr_accessor image_tags: ::Array[::String]
+      attr_accessor image_size_in_bytes: ::Integer
+      attr_accessor image_pushed_at: ::Time
+      attr_accessor image_manifest_media_type: ::String
+      attr_accessor artifact_media_type: ::String
+      attr_accessor image_status: ("ACTIVE" | "DEPRECATED")
+      attr_accessor scheduled_deletion_at: ::Time
+      SENSITIVE: []
+    end
+
+    class EntitledImageTagDetail
+      attr_accessor image_tag: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor image_detail: Types::ReferencedImageDetail
+      SENSITIVE: []
+    end
+
+    class EntitledRepository
+      attr_accessor registry_alias: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_arn: ::String
+      attr_accessor repository_uri: ::String
+      attr_accessor state: ("DRAFT" | "AVAILABLE" | "HIDDEN")
+      attr_accessor entitled_via_product_id: ::String
+      attr_accessor registry_display_name: ::String
+      SENSITIVE: []
+    end
+
+    class EntitlementNotFoundException
       attr_accessor message: ::String
       SENSITIVE: []
     end
@@ -159,6 +415,43 @@ module Aws::ECRPublic
 
     class GetAuthorizationTokenResponse
       attr_accessor authorization_data: Types::AuthorizationData
+      SENSITIVE: []
+    end
+
+    class GetDownloadUrlForPublisherReportRequest
+      attr_accessor report_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetDownloadUrlForPublisherReportResponse
+      attr_accessor report_id: ::String
+      attr_accessor download_url: ::String
+      SENSITIVE: []
+    end
+
+    class GetPremiumRepositoryCatalogDataRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetPremiumRepositoryCatalogDataResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor catalog_data: Types::RepositoryCatalogData
+      SENSITIVE: []
+    end
+
+    class GetPremiumRepositoryPolicyRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetPremiumRepositoryPolicyResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor policy_text: ::String
       SENSITIVE: []
     end
 
@@ -197,9 +490,11 @@ module Aws::ECRPublic
     class Image
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor image_id: Types::ImageIdentifier
       attr_accessor image_manifest: ::String
       attr_accessor image_manifest_media_type: ::String
+      attr_accessor subject_manifest_digest: ::String
       SENSITIVE: []
     end
 
@@ -211,12 +506,16 @@ module Aws::ECRPublic
     class ImageDetail
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor image_digest: ::String
       attr_accessor image_tags: ::Array[::String]
       attr_accessor image_size_in_bytes: ::Integer
       attr_accessor image_pushed_at: ::Time
       attr_accessor image_manifest_media_type: ::String
       attr_accessor artifact_media_type: ::String
+      attr_accessor subject_manifest_digest: ::String
+      attr_accessor image_status: ("ACTIVE" | "DEPRECATED")
+      attr_accessor scheduled_deletion_at: ::Time
       SENSITIVE: []
     end
 
@@ -227,7 +526,7 @@ module Aws::ECRPublic
 
     class ImageFailure
       attr_accessor image_id: Types::ImageIdentifier
-      attr_accessor failure_code: ("InvalidImageDigest" | "InvalidImageTag" | "ImageTagDoesNotMatchDigest" | "ImageNotFound" | "MissingDigestAndTag" | "ImageReferencedByManifestList" | "KmsError")
+      attr_accessor failure_code: ("InvalidImageDigest" | "InvalidImageTag" | "ImageTagDoesNotMatchDigest" | "ImageNotFound" | "MissingDigestAndTag" | "ImageReferencedByManifestList" | "KmsError" | "ImageNotEligibleForDeletion")
       attr_accessor failure_reason: ::String
       SENSITIVE: []
     end
@@ -240,6 +539,41 @@ module Aws::ECRPublic
 
     class ImageNotFoundException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ImageScanFinding
+      attr_accessor aws_account_id: ::String
+      attr_accessor finding_id: ::String
+      attr_accessor description: ::String
+      attr_accessor first_observed_at: ::Time
+      attr_accessor last_observed_at: ::Time
+      attr_accessor package_vulnerability_details: Types::PackageVulnerabilityDetails
+      attr_accessor remediation: Types::Remediation
+      attr_accessor resources: ::Array[Types::Resource]
+      attr_accessor score: ::Float
+      attr_accessor score_details: Types::ScoreDetails
+      attr_accessor severity: ::String
+      attr_accessor status: ::String
+      attr_accessor title: ::String
+      attr_accessor type: ::String
+      attr_accessor updated_at: ::Time
+      attr_accessor fix_available: ::String
+      attr_accessor exploit_available: ::String
+      SENSITIVE: []
+    end
+
+    class ImageScanFindings
+      attr_accessor image_scan_completed_at: ::Time
+      attr_accessor vulnerability_source_updated_at: ::Time
+      attr_accessor finding_severity_counts: ::Hash[("INFORMATIONAL" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "UNDEFINED"), ::Integer]
+      attr_accessor findings: ::Array[Types::ImageScanFinding]
+      SENSITIVE: []
+    end
+
+    class ImageScanStatus
+      attr_accessor status: ("FAILED" | "UNSUPPORTED_IMAGE" | "ACTIVE" | "COMPLETE" | "PENDING" | "SCAN_ELIGIBILITY_EXPIRED" | "FINDINGS_UNAVAILABLE")
+      attr_accessor description: ::String
       SENSITIVE: []
     end
 
@@ -258,6 +592,7 @@ module Aws::ECRPublic
     class InitiateLayerUploadRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       SENSITIVE: []
     end
 
@@ -326,6 +661,20 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class ListPublisherReportsRequest
+      attr_accessor report_type: ("SUMMARY" | "TRENDS")
+      attr_accessor granularity: ("WEEKLY" | "MONTHLY")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPublisherReportsResponse
+      attr_accessor reports: ::Array[Types::PublisherReport]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListTagsForResourceRequest
       attr_accessor resource_arn: ::String
       SENSITIVE: []
@@ -336,9 +685,57 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class PackageVulnerabilityDetails
+      attr_accessor cvss: ::Array[Types::CvssScore]
+      attr_accessor reference_urls: ::Array[::String]
+      attr_accessor related_vulnerabilities: ::Array[::String]
+      attr_accessor source: ::String
+      attr_accessor source_url: ::String
+      attr_accessor vendor_created_at: ::Time
+      attr_accessor vendor_severity: ::String
+      attr_accessor vendor_updated_at: ::Time
+      attr_accessor vulnerability_id: ::String
+      attr_accessor vulnerable_packages: ::Array[Types::VulnerablePackage]
+      SENSITIVE: []
+    end
+
+    class PremiumRepository
+      attr_accessor repository_arn: ::String
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_uri: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor marketplace_products: ::Array[::String]
+      attr_accessor associated_repositories: ::Array[Types::AssociatedRepository]
+      attr_accessor state: ("DRAFT" | "AVAILABLE" | "HIDDEN")
+      SENSITIVE: []
+    end
+
+    class PublisherReport
+      attr_accessor report_id: ::String
+      attr_accessor report_type: ("SUMMARY" | "TRENDS")
+      attr_accessor granularity: ("WEEKLY" | "MONTHLY")
+      attr_accessor period: Types::PublisherReportPeriod
+      attr_accessor size_in_bytes: ::Integer
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PublisherReportNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class PublisherReportPeriod
+      attr_accessor start_date: ::String
+      attr_accessor end_date: ::String
+      SENSITIVE: []
+    end
+
     class PutImageRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor image_manifest: ::String
       attr_accessor image_manifest_media_type: ::String
       attr_accessor image_tag: ::String
@@ -351,8 +748,38 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class PutPremiumRepositoryCatalogDataRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor catalog_data: Types::RepositoryCatalogDataInput
+      SENSITIVE: []
+    end
+
+    class PutPremiumRepositoryCatalogDataResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor catalog_data: Types::RepositoryCatalogData
+      SENSITIVE: []
+    end
+
+    class PutPremiumRepositoryProductsRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor marketplace_products: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PutPremiumRepositoryProductsResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor marketplace_products: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class PutRegistryCatalogDataRequest
       attr_accessor display_name: ::String
+      attr_accessor description: ::String
+      attr_accessor logo_image_blob: ::String
       SENSITIVE: []
     end
 
@@ -373,12 +800,20 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class Recommendation
+      attr_accessor url: ::String
+      attr_accessor text: ::String
+      SENSITIVE: []
+    end
+
     class ReferencedImageDetail
       attr_accessor image_digest: ::String
       attr_accessor image_size_in_bytes: ::Integer
       attr_accessor image_pushed_at: ::Time
       attr_accessor image_manifest_media_type: ::String
       attr_accessor artifact_media_type: ::String
+      attr_accessor image_status: ("ACTIVE" | "DEPRECATED")
+      attr_accessor scheduled_deletion_at: ::Time
       SENSITIVE: []
     end
 
@@ -393,6 +828,8 @@ module Aws::ECRPublic
       attr_accessor registry_uri: ::String
       attr_accessor verified: bool
       attr_accessor aliases: ::Array[Types::RegistryAlias]
+      attr_accessor premium_status: ("ENABLED" | "DISABLED")
+      attr_accessor premium_registry_uri: ::String
       SENSITIVE: []
     end
 
@@ -406,11 +843,18 @@ module Aws::ECRPublic
 
     class RegistryCatalogData
       attr_accessor display_name: ::String
+      attr_accessor description: ::String
+      attr_accessor logo_url: ::String
       SENSITIVE: []
     end
 
     class RegistryNotFoundException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class Remediation
+      attr_accessor recommendation: Types::Recommendation
       SENSITIVE: []
     end
 
@@ -420,6 +864,7 @@ module Aws::ECRPublic
       attr_accessor repository_name: ::String
       attr_accessor repository_uri: ::String
       attr_accessor created_at: ::Time
+      attr_accessor associated_repositories: ::Array[Types::AssociatedRepository]
       SENSITIVE: []
     end
 
@@ -436,6 +881,9 @@ module Aws::ECRPublic
       attr_accessor about_text: ::String
       attr_accessor usage_text: ::String
       attr_accessor marketplace_certified: bool
+      attr_accessor categories: ::Array[("BASE_IMAGES" | "APPLICATION_RUNTIMES" | "DATABASES" | "AI_ML" | "NETWORKING" | "SECURITY" | "MONITORING" | "CI_CD_TOOLS" | "KUBERNETES_EXTENSIONS" | "WEB_SERVERS" | "STREAMING")]
+      attr_accessor badges: ::Array[("FIPS" | "STIG" | "SIGNED" | "SBOM" | "CIS")]
+      attr_accessor artifact_types: ::Array[("IMAGE" | "HELM")]
       SENSITIVE: []
     end
 
@@ -446,6 +894,7 @@ module Aws::ECRPublic
       attr_accessor logo_image_blob: ::String
       attr_accessor about_text: ::String
       attr_accessor usage_text: ::String
+      attr_accessor categories: ::Array[("BASE_IMAGES" | "APPLICATION_RUNTIMES" | "DATABASES" | "AI_ML" | "NETWORKING" | "SECURITY" | "MONITORING" | "CI_CD_TOOLS" | "KUBERNETES_EXTENSIONS" | "WEB_SERVERS" | "STREAMING")]
       SENSITIVE: []
     end
 
@@ -469,8 +918,63 @@ module Aws::ECRPublic
       SENSITIVE: []
     end
 
+    class Resource
+      attr_accessor details: Types::ResourceDetails
+      attr_accessor type: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceDetails
+      attr_accessor container_image: Types::ContainerImageDetails
+      SENSITIVE: []
+    end
+
+    class ScanNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ScoreDetails
+      attr_accessor cvss: Types::CvssScoreDetails
+      SENSITIVE: []
+    end
+
     class ServerException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SetImageStatusRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor image_id: Types::ImageIdentifier
+      attr_accessor status: ("ACTIVE" | "DEPRECATED")
+      attr_accessor deprecation_period_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class SetImageStatusResponse
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor image_id: Types::ImageIdentifier
+      attr_accessor status: ("ACTIVE" | "DEPRECATED")
+      attr_accessor scheduled_deletion_at: ::Time
+      SENSITIVE: []
+    end
+
+    class SetPremiumRepositoryPolicyRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor policy_text: ::String
+      attr_accessor force: bool
+      SENSITIVE: []
+    end
+
+    class SetPremiumRepositoryPolicyResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor policy_text: ::String
       SENSITIVE: []
     end
 
@@ -486,6 +990,22 @@ module Aws::ECRPublic
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
       attr_accessor policy_text: ::String
+      SENSITIVE: []
+    end
+
+    class SetRepositoryStateRequest
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor state: ("DRAFT" | "AVAILABLE" | "HIDDEN")
+      SENSITIVE: []
+    end
+
+    class SetRepositoryStateResponse
+      attr_accessor registry_id: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
+      attr_accessor state: ("DRAFT" | "AVAILABLE" | "HIDDEN")
       SENSITIVE: []
     end
 
@@ -526,6 +1046,7 @@ module Aws::ECRPublic
     class UploadLayerPartRequest
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor upload_id: ::String
       attr_accessor part_first_byte: ::Integer
       attr_accessor part_last_byte: ::Integer
@@ -536,6 +1057,7 @@ module Aws::ECRPublic
     class UploadLayerPartResponse
       attr_accessor registry_id: ::String
       attr_accessor repository_name: ::String
+      attr_accessor repository_type: ("FREE" | "PREMIUM")
       attr_accessor upload_id: ::String
       attr_accessor last_byte_received: ::Integer
       SENSITIVE: []
@@ -543,6 +1065,24 @@ module Aws::ECRPublic
 
     class UploadNotFoundException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class VulnerablePackage
+      attr_accessor arch: ::String
+      attr_accessor epoch: ::Integer
+      attr_accessor file_path: ::String
+      attr_accessor name: ::String
+      attr_accessor package_manager: ::String
+      attr_accessor release: ::String
+      attr_accessor source_layer_hash: ::String
+      attr_accessor version: ::String
+      attr_accessor fixed_in_version: ::String
       SENSITIVE: []
     end
   end

@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.153.1 (2026-12-15)
+------------------
+
+* Issue - Reject a custom `:endpoint` that cannot be parsed, and validate `:region` where it is used to build the request host, before resolving request endpoints.
+
+1.153.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.152.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.151.0 (2026-11-29)
+------------------
+
+* Feature - DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+
+1.150.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.149.0 (2026-11-17)
 ------------------
 

@@ -93,6 +93,7 @@ module Aws::ObservabilityAdmin
     CentralizationRuleSource = Shapes::StructureShape.new(name: 'CentralizationRuleSource')
     CentralizationRuleSummaries = Shapes::ListShape.new(name: 'CentralizationRuleSummaries')
     CentralizationRuleSummary = Shapes::StructureShape.new(name: 'CentralizationRuleSummary')
+    CentralizeWithDataProtection = Shapes::StringShape.new(name: 'CentralizeWithDataProtection')
     ClientToken = Shapes::StringShape.new(name: 'ClientToken')
     CloudtrailParameters = Shapes::StructureShape.new(name: 'CloudtrailParameters')
     Condition = Shapes::StructureShape.new(name: 'Condition')
@@ -376,6 +377,11 @@ module Aws::ObservabilityAdmin
     UpdateTelemetryRuleInput = Shapes::StructureShape.new(name: 'UpdateTelemetryRuleInput')
     UpdateTelemetryRuleOutput = Shapes::StructureShape.new(name: 'UpdateTelemetryRuleOutput')
     VPCFlowLogParameters = Shapes::StructureShape.new(name: 'VPCFlowLogParameters')
+    VPCFlowLogTagFieldResourceType = Shapes::StringShape.new(name: 'VPCFlowLogTagFieldResourceType')
+    VPCFlowLogTagFieldSpecification = Shapes::StructureShape.new(name: 'VPCFlowLogTagFieldSpecification')
+    VPCFlowLogTagFieldSpecifications = Shapes::ListShape.new(name: 'VPCFlowLogTagFieldSpecifications')
+    VPCFlowLogTagKey = Shapes::StringShape.new(name: 'VPCFlowLogTagKey')
+    VPCFlowLogTagKeys = Shapes::ListShape.new(name: 'VPCFlowLogTagKeys')
     ValidateTelemetryPipelineConfigurationInput = Shapes::StructureShape.new(name: 'ValidateTelemetryPipelineConfigurationInput')
     ValidateTelemetryPipelineConfigurationOutput = Shapes::StructureShape.new(name: 'ValidateTelemetryPipelineConfigurationOutput')
     ValidationError = Shapes::StructureShape.new(name: 'ValidationError')
@@ -1184,6 +1190,7 @@ module Aws::ObservabilityAdmin
     SourceLogsConfiguration.add_member(:log_group_selection_criteria, Shapes::ShapeRef.new(shape: LogsFilterString, location_name: "LogGroupSelectionCriteria"))
     SourceLogsConfiguration.add_member(:data_source_selection_criteria, Shapes::ShapeRef.new(shape: DataSourceFilterString, location_name: "DataSourceSelectionCriteria"))
     SourceLogsConfiguration.add_member(:encrypted_log_group_strategy, Shapes::ShapeRef.new(shape: EncryptedLogGroupStrategy, required: true, location_name: "EncryptedLogGroupStrategy"))
+    SourceLogsConfiguration.add_member(:centralize_with_data_protection, Shapes::ShapeRef.new(shape: CentralizeWithDataProtection, location_name: "CentralizeWithDataProtection"))
     SourceLogsConfiguration.struct_class = Types::SourceLogsConfiguration
 
     SourceMetricsConfiguration.add_member(:metrics_selection_criteria, Shapes::ShapeRef.new(shape: MetricsFilterString, location_name: "MetricsSelectionCriteria"))
@@ -1436,7 +1443,16 @@ module Aws::ObservabilityAdmin
     VPCFlowLogParameters.add_member(:log_format, Shapes::ShapeRef.new(shape: String, location_name: "LogFormat"))
     VPCFlowLogParameters.add_member(:traffic_type, Shapes::ShapeRef.new(shape: String, location_name: "TrafficType"))
     VPCFlowLogParameters.add_member(:max_aggregation_interval, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxAggregationInterval"))
+    VPCFlowLogParameters.add_member(:tag_field_specifications, Shapes::ShapeRef.new(shape: VPCFlowLogTagFieldSpecifications, location_name: "TagFieldSpecifications"))
     VPCFlowLogParameters.struct_class = Types::VPCFlowLogParameters
+
+    VPCFlowLogTagFieldSpecification.add_member(:resource_type, Shapes::ShapeRef.new(shape: VPCFlowLogTagFieldResourceType, required: true, location_name: "ResourceType"))
+    VPCFlowLogTagFieldSpecification.add_member(:tag_keys, Shapes::ShapeRef.new(shape: VPCFlowLogTagKeys, required: true, location_name: "TagKeys"))
+    VPCFlowLogTagFieldSpecification.struct_class = Types::VPCFlowLogTagFieldSpecification
+
+    VPCFlowLogTagFieldSpecifications.member = Shapes::ShapeRef.new(shape: VPCFlowLogTagFieldSpecification)
+
+    VPCFlowLogTagKeys.member = Shapes::ShapeRef.new(shape: VPCFlowLogTagKey)
 
     ValidateTelemetryPipelineConfigurationInput.add_member(:configuration, Shapes::ShapeRef.new(shape: TelemetryPipelineConfiguration, required: true, location_name: "Configuration"))
     ValidateTelemetryPipelineConfigurationInput.struct_class = Types::ValidateTelemetryPipelineConfigurationInput

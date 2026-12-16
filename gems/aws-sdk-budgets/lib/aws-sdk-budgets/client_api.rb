@@ -33,7 +33,13 @@ module Aws::Budgets
     AutoAdjustType = Shapes::StringShape.new(name: 'AutoAdjustType')
     BillingViewArn = Shapes::StringShape.new(name: 'BillingViewArn')
     BillingViewHealthStatusException = Shapes::StructureShape.new(name: 'BillingViewHealthStatusException')
+    BlockServiceActionDefinition = Shapes::StructureShape.new(name: 'BlockServiceActionDefinition')
+    BlockedService = Shapes::StringShape.new(name: 'BlockedService')
     Budget = Shapes::StructureShape.new(name: 'Budget')
+    BudgetLimitDimension = Shapes::StructureShape.new(name: 'BudgetLimitDimension')
+    BudgetLimitDimensionKey = Shapes::StringShape.new(name: 'BudgetLimitDimensionKey')
+    BudgetLimitDimensionType = Shapes::StringShape.new(name: 'BudgetLimitDimensionType')
+    BudgetLimitDimensions = Shapes::ListShape.new(name: 'BudgetLimitDimensions')
     BudgetName = Shapes::StringShape.new(name: 'BudgetName')
     BudgetNotificationsForAccount = Shapes::StructureShape.new(name: 'BudgetNotificationsForAccount')
     BudgetNotificationsForAccountList = Shapes::ListShape.new(name: 'BudgetNotificationsForAccountList')
@@ -80,6 +86,10 @@ module Aws::Budgets
     DescribeBudgetPerformanceHistoryResponse = Shapes::StructureShape.new(name: 'DescribeBudgetPerformanceHistoryResponse')
     DescribeBudgetRequest = Shapes::StructureShape.new(name: 'DescribeBudgetRequest')
     DescribeBudgetResponse = Shapes::StructureShape.new(name: 'DescribeBudgetResponse')
+    DescribeBudgetSpendForPrincipalRequest = Shapes::StructureShape.new(name: 'DescribeBudgetSpendForPrincipalRequest')
+    DescribeBudgetSpendForPrincipalResponse = Shapes::StructureShape.new(name: 'DescribeBudgetSpendForPrincipalResponse')
+    DescribeBudgetSpendRequest = Shapes::StructureShape.new(name: 'DescribeBudgetSpendRequest')
+    DescribeBudgetSpendResponse = Shapes::StructureShape.new(name: 'DescribeBudgetSpendResponse')
     DescribeBudgetsRequest = Shapes::StructureShape.new(name: 'DescribeBudgetsRequest')
     DescribeBudgetsResponse = Shapes::StructureShape.new(name: 'DescribeBudgetsResponse')
     DescribeNotificationsForBudgetRequest = Shapes::StructureShape.new(name: 'DescribeNotificationsForBudgetRequest')
@@ -101,17 +111,25 @@ module Aws::Budgets
     GenericString = Shapes::StringShape.new(name: 'GenericString')
     GenericTimestamp = Shapes::TimestampShape.new(name: 'GenericTimestamp')
     Group = Shapes::StringShape.new(name: 'Group')
+    GroupDefinition = Shapes::StructureShape.new(name: 'GroupDefinition')
+    GroupDefinitions = Shapes::ListShape.new(name: 'GroupDefinitions')
     Groups = Shapes::ListShape.new(name: 'Groups')
     HealthStatus = Shapes::StructureShape.new(name: 'HealthStatus')
     HealthStatusReason = Shapes::StringShape.new(name: 'HealthStatusReason')
     HealthStatusValue = Shapes::StringShape.new(name: 'HealthStatusValue')
     HistoricalOptions = Shapes::StructureShape.new(name: 'HistoricalOptions')
     IamActionDefinition = Shapes::StructureShape.new(name: 'IamActionDefinition')
+    IdentityCenterAttributeName = Shapes::StringShape.new(name: 'IdentityCenterAttributeName')
+    IdentityCenterAttributeValue = Shapes::StringShape.new(name: 'IdentityCenterAttributeValue')
+    IdentityCenterAttributeValueList = Shapes::ListShape.new(name: 'IdentityCenterAttributeValueList')
+    IdentityCenterAttributeValues = Shapes::StructureShape.new(name: 'IdentityCenterAttributeValues')
+    InAlarmCount = Shapes::IntegerShape.new(name: 'InAlarmCount')
     InstanceId = Shapes::StringShape.new(name: 'InstanceId')
     InstanceIds = Shapes::ListShape.new(name: 'InstanceIds')
     InternalErrorException = Shapes::StructureShape.new(name: 'InternalErrorException')
     InvalidNextTokenException = Shapes::StructureShape.new(name: 'InvalidNextTokenException')
     InvalidParameterException = Shapes::StructureShape.new(name: 'InvalidParameterException')
+    LimitStatus = Shapes::StringShape.new(name: 'LimitStatus')
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     MatchOption = Shapes::StringShape.new(name: 'MatchOption')
@@ -121,6 +139,7 @@ module Aws::Budgets
     MaxResultsDescribeBudgets = Shapes::IntegerShape.new(name: 'MaxResultsDescribeBudgets')
     Metric = Shapes::StringShape.new(name: 'Metric')
     Metrics = Shapes::ListShape.new(name: 'Metrics')
+    MetricsFilter = Shapes::ListShape.new(name: 'MetricsFilter')
     NotFoundException = Shapes::StructureShape.new(name: 'NotFoundException')
     Notification = Shapes::StructureShape.new(name: 'Notification')
     NotificationState = Shapes::StringShape.new(name: 'NotificationState')
@@ -131,6 +150,8 @@ module Aws::Budgets
     Notifications = Shapes::ListShape.new(name: 'Notifications')
     NullableBoolean = Shapes::BooleanShape.new(name: 'NullableBoolean')
     NumericValue = Shapes::StringShape.new(name: 'NumericValue')
+    PerBudgetSpendItem = Shapes::StructureShape.new(name: 'PerBudgetSpendItem')
+    PerBudgetSpendItemList = Shapes::ListShape.new(name: 'PerBudgetSpendItemList')
     PlannedBudgetLimits = Shapes::MapShape.new(name: 'PlannedBudgetLimits')
     PolicyArn = Shapes::StringShape.new(name: 'PolicyArn')
     PolicyId = Shapes::StringShape.new(name: 'PolicyId')
@@ -149,6 +170,18 @@ module Aws::Budgets
     ScpActionDefinition = Shapes::StructureShape.new(name: 'ScpActionDefinition')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     Spend = Shapes::StructureShape.new(name: 'Spend')
+    SpendAttribution = Shapes::StringShape.new(name: 'SpendAttribution')
+    SpendAttributions = Shapes::ListShape.new(name: 'SpendAttributions')
+    SpendGroup = Shapes::StructureShape.new(name: 'SpendGroup')
+    SpendGroupKey = Shapes::StringShape.new(name: 'SpendGroupKey')
+    SpendGroupKeys = Shapes::ListShape.new(name: 'SpendGroupKeys')
+    SpendGroupList = Shapes::ListShape.new(name: 'SpendGroupList')
+    SpendPaginationToken = Shapes::StringShape.new(name: 'SpendPaginationToken')
+    SpendPrincipal = Shapes::StructureShape.new(name: 'SpendPrincipal')
+    SpendPrincipalCount = Shapes::IntegerShape.new(name: 'SpendPrincipalCount')
+    SpendPrincipalInputId = Shapes::StringShape.new(name: 'SpendPrincipalInputId')
+    SpendPrincipalType = Shapes::StringShape.new(name: 'SpendPrincipalType')
+    SpendSummary = Shapes::StructureShape.new(name: 'SpendSummary')
     SsmActionDefinition = Shapes::StructureShape.new(name: 'SsmActionDefinition')
     Subscriber = Shapes::StructureShape.new(name: 'Subscriber')
     SubscriberAddress = Shapes::StringShape.new(name: 'SubscriberAddress')
@@ -222,8 +255,13 @@ module Aws::Budgets
     BillingViewHealthStatusException.add_member(:message, Shapes::ShapeRef.new(shape: errorMessage, location_name: "Message"))
     BillingViewHealthStatusException.struct_class = Types::BillingViewHealthStatusException
 
+    BlockServiceActionDefinition.add_member(:service, Shapes::ShapeRef.new(shape: BlockedService, required: true, location_name: "Service"))
+    BlockServiceActionDefinition.struct_class = Types::BlockServiceActionDefinition
+
     Budget.add_member(:budget_name, Shapes::ShapeRef.new(shape: BudgetName, required: true, location_name: "BudgetName"))
     Budget.add_member(:budget_limit, Shapes::ShapeRef.new(shape: Spend, location_name: "BudgetLimit"))
+    Budget.add_member(:budget_limit_dimensions, Shapes::ShapeRef.new(shape: BudgetLimitDimensions, location_name: "BudgetLimitDimensions"))
+    Budget.add_member(:spend_attributions, Shapes::ShapeRef.new(shape: SpendAttributions, location_name: "SpendAttributions"))
     Budget.add_member(:planned_budget_limits, Shapes::ShapeRef.new(shape: PlannedBudgetLimits, location_name: "PlannedBudgetLimits"))
     Budget.add_member(:cost_filters, Shapes::ShapeRef.new(shape: CostFilters, deprecated: true, location_name: "CostFilters", metadata: {"deprecatedMessage" => "CostFilters lack support for newer dimensions and filtering options. Please consider using the new 'FilterExpression' field.", "deprecatedSince" => "2025-04-18"}))
     Budget.add_member(:cost_types, Shapes::ShapeRef.new(shape: CostTypes, deprecated: true, location_name: "CostTypes", metadata: {"deprecatedMessage" => "CostTypes lack support for newer record type dimensions and filtering options. Please consider using the new 'Metrics' field.", "deprecatedSince" => "2025-04-18"}))
@@ -237,7 +275,14 @@ module Aws::Budgets
     Budget.add_member(:metrics, Shapes::ShapeRef.new(shape: Metrics, location_name: "Metrics"))
     Budget.add_member(:billing_view_arn, Shapes::ShapeRef.new(shape: BillingViewArn, location_name: "BillingViewArn"))
     Budget.add_member(:health_status, Shapes::ShapeRef.new(shape: HealthStatus, location_name: "HealthStatus"))
+    Budget.add_member(:spend_summary, Shapes::ShapeRef.new(shape: SpendSummary, location_name: "SpendSummary"))
     Budget.struct_class = Types::Budget
+
+    BudgetLimitDimension.add_member(:type, Shapes::ShapeRef.new(shape: BudgetLimitDimensionType, required: true, location_name: "Type"))
+    BudgetLimitDimension.add_member(:key, Shapes::ShapeRef.new(shape: BudgetLimitDimensionKey, required: true, location_name: "Key"))
+    BudgetLimitDimension.struct_class = Types::BudgetLimitDimension
+
+    BudgetLimitDimensions.member = Shapes::ShapeRef.new(shape: BudgetLimitDimension)
 
     BudgetNotificationsForAccount.add_member(:notifications, Shapes::ShapeRef.new(shape: Notifications, location_name: "Notifications"))
     BudgetNotificationsForAccount.add_member(:budget_name, Shapes::ShapeRef.new(shape: BudgetName, location_name: "BudgetName"))
@@ -337,6 +382,7 @@ module Aws::Budgets
     Definition.add_member(:iam_action_definition, Shapes::ShapeRef.new(shape: IamActionDefinition, location_name: "IamActionDefinition"))
     Definition.add_member(:scp_action_definition, Shapes::ShapeRef.new(shape: ScpActionDefinition, location_name: "ScpActionDefinition"))
     Definition.add_member(:ssm_action_definition, Shapes::ShapeRef.new(shape: SsmActionDefinition, location_name: "SsmActionDefinition"))
+    Definition.add_member(:block_service_action_definition, Shapes::ShapeRef.new(shape: BlockServiceActionDefinition, location_name: "BlockServiceActionDefinition"))
     Definition.struct_class = Types::Definition
 
     DeleteBudgetActionRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
@@ -395,6 +441,7 @@ module Aws::Budgets
     DescribeBudgetActionsForAccountRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
     DescribeBudgetActionsForAccountRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
     DescribeBudgetActionsForAccountRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "NextToken"))
+    DescribeBudgetActionsForAccountRequest.add_member(:metrics, Shapes::ShapeRef.new(shape: MetricsFilter, location_name: "Metrics"))
     DescribeBudgetActionsForAccountRequest.struct_class = Types::DescribeBudgetActionsForAccountRequest
 
     DescribeBudgetActionsForAccountResponse.add_member(:actions, Shapes::ShapeRef.new(shape: Actions, required: true, location_name: "Actions"))
@@ -414,6 +461,7 @@ module Aws::Budgets
     DescribeBudgetNotificationsForAccountRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
     DescribeBudgetNotificationsForAccountRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResultsBudgetNotifications, location_name: "MaxResults"))
     DescribeBudgetNotificationsForAccountRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "NextToken"))
+    DescribeBudgetNotificationsForAccountRequest.add_member(:metrics, Shapes::ShapeRef.new(shape: MetricsFilter, location_name: "Metrics"))
     DescribeBudgetNotificationsForAccountRequest.struct_class = Types::DescribeBudgetNotificationsForAccountRequest
 
     DescribeBudgetNotificationsForAccountResponse.add_member(:budget_notifications_for_account, Shapes::ShapeRef.new(shape: BudgetNotificationsForAccountList, location_name: "BudgetNotificationsForAccount"))
@@ -439,10 +487,38 @@ module Aws::Budgets
     DescribeBudgetResponse.add_member(:budget, Shapes::ShapeRef.new(shape: Budget, location_name: "Budget"))
     DescribeBudgetResponse.struct_class = Types::DescribeBudgetResponse
 
+    DescribeBudgetSpendForPrincipalRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
+    DescribeBudgetSpendForPrincipalRequest.add_member(:principal, Shapes::ShapeRef.new(shape: SpendPrincipal, required: true, location_name: "Principal"))
+    DescribeBudgetSpendForPrincipalRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResultsDescribeBudgets, location_name: "MaxResults"))
+    DescribeBudgetSpendForPrincipalRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SpendPaginationToken, location_name: "NextToken"))
+    DescribeBudgetSpendForPrincipalRequest.struct_class = Types::DescribeBudgetSpendForPrincipalRequest
+
+    DescribeBudgetSpendForPrincipalResponse.add_member(:spend_by_budget, Shapes::ShapeRef.new(shape: PerBudgetSpendItemList, required: true, location_name: "SpendByBudget"))
+    DescribeBudgetSpendForPrincipalResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: SpendPaginationToken, location_name: "NextToken"))
+    DescribeBudgetSpendForPrincipalResponse.struct_class = Types::DescribeBudgetSpendForPrincipalResponse
+
+    DescribeBudgetSpendRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
+    DescribeBudgetSpendRequest.add_member(:budget_name, Shapes::ShapeRef.new(shape: BudgetName, required: true, location_name: "BudgetName"))
+    DescribeBudgetSpendRequest.add_member(:group_by, Shapes::ShapeRef.new(shape: GroupDefinitions, location_name: "GroupBy"))
+    DescribeBudgetSpendRequest.add_member(:filter_expression, Shapes::ShapeRef.new(shape: Expression, location_name: "FilterExpression"))
+    DescribeBudgetSpendRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResultsDescribeBudgets, location_name: "MaxResults"))
+    DescribeBudgetSpendRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SpendPaginationToken, location_name: "NextToken"))
+    DescribeBudgetSpendRequest.struct_class = Types::DescribeBudgetSpendRequest
+
+    DescribeBudgetSpendResponse.add_member(:budget_limit, Shapes::ShapeRef.new(shape: Spend, location_name: "BudgetLimit"))
+    DescribeBudgetSpendResponse.add_member(:budget_limit_dimensions, Shapes::ShapeRef.new(shape: BudgetLimitDimensions, location_name: "BudgetLimitDimensions"))
+    DescribeBudgetSpendResponse.add_member(:group_definitions, Shapes::ShapeRef.new(shape: GroupDefinitions, location_name: "GroupDefinitions"))
+    DescribeBudgetSpendResponse.add_member(:spend_by_group, Shapes::ShapeRef.new(shape: SpendGroupList, location_name: "SpendByGroup"))
+    DescribeBudgetSpendResponse.add_member(:time_period, Shapes::ShapeRef.new(shape: TimePeriod, location_name: "TimePeriod"))
+    DescribeBudgetSpendResponse.add_member(:last_updated_time, Shapes::ShapeRef.new(shape: GenericTimestamp, location_name: "LastUpdatedTime"))
+    DescribeBudgetSpendResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: SpendPaginationToken, location_name: "NextToken"))
+    DescribeBudgetSpendResponse.struct_class = Types::DescribeBudgetSpendResponse
+
     DescribeBudgetsRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
     DescribeBudgetsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResultsDescribeBudgets, location_name: "MaxResults"))
     DescribeBudgetsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "NextToken"))
     DescribeBudgetsRequest.add_member(:show_filter_expression, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "ShowFilterExpression"))
+    DescribeBudgetsRequest.add_member(:metrics, Shapes::ShapeRef.new(shape: MetricsFilter, location_name: "Metrics"))
     DescribeBudgetsRequest.struct_class = Types::DescribeBudgetsRequest
 
     DescribeBudgetsResponse.add_member(:budgets, Shapes::ShapeRef.new(shape: Budgets, location_name: "Budgets"))
@@ -494,6 +570,7 @@ module Aws::Budgets
     Expression.add_member(:and, Shapes::ShapeRef.new(shape: Expressions, location_name: "And"))
     Expression.add_member(:not, Shapes::ShapeRef.new(shape: Expression, location_name: "Not"))
     Expression.add_member(:dimensions, Shapes::ShapeRef.new(shape: ExpressionDimensionValues, location_name: "Dimensions"))
+    Expression.add_member(:identity_center_attributes, Shapes::ShapeRef.new(shape: IdentityCenterAttributeValues, location_name: "IdentityCenterAttributes"))
     Expression.add_member(:tags, Shapes::ShapeRef.new(shape: TagValues, location_name: "Tags"))
     Expression.add_member(:cost_categories, Shapes::ShapeRef.new(shape: CostCategoryValues, location_name: "CostCategories"))
     Expression.add_member(:product_attributes, Shapes::ShapeRef.new(shape: ProductAttributeValues, location_name: "ProductAttributes"))
@@ -505,6 +582,12 @@ module Aws::Budgets
     ExpressionDimensionValues.struct_class = Types::ExpressionDimensionValues
 
     Expressions.member = Shapes::ShapeRef.new(shape: Expression)
+
+    GroupDefinition.add_member(:type, Shapes::ShapeRef.new(shape: BudgetLimitDimensionType, required: true, location_name: "Type"))
+    GroupDefinition.add_member(:key, Shapes::ShapeRef.new(shape: BudgetLimitDimensionKey, required: true, location_name: "Key"))
+    GroupDefinition.struct_class = Types::GroupDefinition
+
+    GroupDefinitions.member = Shapes::ShapeRef.new(shape: GroupDefinition)
 
     Groups.member = Shapes::ShapeRef.new(shape: Group)
 
@@ -522,6 +605,13 @@ module Aws::Budgets
     IamActionDefinition.add_member(:groups, Shapes::ShapeRef.new(shape: Groups, location_name: "Groups"))
     IamActionDefinition.add_member(:users, Shapes::ShapeRef.new(shape: Users, location_name: "Users"))
     IamActionDefinition.struct_class = Types::IamActionDefinition
+
+    IdentityCenterAttributeValueList.member = Shapes::ShapeRef.new(shape: IdentityCenterAttributeValue)
+
+    IdentityCenterAttributeValues.add_member(:key, Shapes::ShapeRef.new(shape: IdentityCenterAttributeName, required: true, location_name: "Key"))
+    IdentityCenterAttributeValues.add_member(:values, Shapes::ShapeRef.new(shape: IdentityCenterAttributeValueList, location_name: "Values"))
+    IdentityCenterAttributeValues.add_member(:match_options, Shapes::ShapeRef.new(shape: MatchOptions, location_name: "MatchOptions"))
+    IdentityCenterAttributeValues.struct_class = Types::IdentityCenterAttributeValues
 
     InstanceIds.member = Shapes::ShapeRef.new(shape: InstanceId)
 
@@ -544,6 +634,8 @@ module Aws::Budgets
 
     Metrics.member = Shapes::ShapeRef.new(shape: Metric)
 
+    MetricsFilter.member = Shapes::ShapeRef.new(shape: Metric)
+
     NotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: errorMessage, location_name: "Message"))
     NotFoundException.struct_class = Types::NotFoundException
 
@@ -552,6 +644,7 @@ module Aws::Budgets
     Notification.add_member(:threshold, Shapes::ShapeRef.new(shape: NotificationThreshold, required: true, location_name: "Threshold"))
     Notification.add_member(:threshold_type, Shapes::ShapeRef.new(shape: ThresholdType, location_name: "ThresholdType"))
     Notification.add_member(:notification_state, Shapes::ShapeRef.new(shape: NotificationState, location_name: "NotificationState"))
+    Notification.add_member(:in_alarm_count, Shapes::ShapeRef.new(shape: InAlarmCount, location_name: "InAlarmCount"))
     Notification.struct_class = Types::Notification
 
     NotificationWithSubscribers.add_member(:notification, Shapes::ShapeRef.new(shape: Notification, required: true, location_name: "Notification"))
@@ -561,6 +654,19 @@ module Aws::Budgets
     NotificationWithSubscribersList.member = Shapes::ShapeRef.new(shape: NotificationWithSubscribers)
 
     Notifications.member = Shapes::ShapeRef.new(shape: Notification)
+
+    PerBudgetSpendItem.add_member(:budget_name, Shapes::ShapeRef.new(shape: BudgetName, location_name: "BudgetName"))
+    PerBudgetSpendItem.add_member(:budget_limit, Shapes::ShapeRef.new(shape: Spend, location_name: "BudgetLimit"))
+    PerBudgetSpendItem.add_member(:time_period, Shapes::ShapeRef.new(shape: TimePeriod, location_name: "TimePeriod"))
+    PerBudgetSpendItem.add_member(:spend, Shapes::ShapeRef.new(shape: Spend, location_name: "Spend"))
+    PerBudgetSpendItem.add_member(:limit_status, Shapes::ShapeRef.new(shape: LimitStatus, location_name: "LimitStatus"))
+    PerBudgetSpendItem.add_member(:last_usage_time, Shapes::ShapeRef.new(shape: GenericTimestamp, location_name: "LastUsageTime"))
+    PerBudgetSpendItem.add_member(:budget_limit_dimensions, Shapes::ShapeRef.new(shape: BudgetLimitDimensions, location_name: "BudgetLimitDimensions"))
+    PerBudgetSpendItem.add_member(:last_updated_time, Shapes::ShapeRef.new(shape: GenericTimestamp, location_name: "LastUpdatedTime"))
+    PerBudgetSpendItem.add_member(:keys, Shapes::ShapeRef.new(shape: SpendGroupKeys, location_name: "Keys"))
+    PerBudgetSpendItem.struct_class = Types::PerBudgetSpendItem
+
+    PerBudgetSpendItemList.member = Shapes::ShapeRef.new(shape: PerBudgetSpendItem)
 
     PlannedBudgetLimits.key = Shapes::ShapeRef.new(shape: GenericString)
     PlannedBudgetLimits.value = Shapes::ShapeRef.new(shape: Spend)
@@ -593,6 +699,28 @@ module Aws::Budgets
     Spend.add_member(:amount, Shapes::ShapeRef.new(shape: NumericValue, required: true, location_name: "Amount"))
     Spend.add_member(:unit, Shapes::ShapeRef.new(shape: UnitValue, required: true, location_name: "Unit"))
     Spend.struct_class = Types::Spend
+
+    SpendAttributions.member = Shapes::ShapeRef.new(shape: SpendAttribution)
+
+    SpendGroup.add_member(:keys, Shapes::ShapeRef.new(shape: SpendGroupKeys, location_name: "Keys"))
+    SpendGroup.add_member(:spend, Shapes::ShapeRef.new(shape: Spend, location_name: "Spend"))
+    SpendGroup.add_member(:limit_status, Shapes::ShapeRef.new(shape: LimitStatus, location_name: "LimitStatus"))
+    SpendGroup.add_member(:last_usage_time, Shapes::ShapeRef.new(shape: GenericTimestamp, location_name: "LastUsageTime"))
+    SpendGroup.struct_class = Types::SpendGroup
+
+    SpendGroupKeys.member = Shapes::ShapeRef.new(shape: SpendGroupKey)
+
+    SpendGroupList.member = Shapes::ShapeRef.new(shape: SpendGroup)
+
+    SpendPrincipal.add_member(:type, Shapes::ShapeRef.new(shape: SpendPrincipalType, required: true, location_name: "Type"))
+    SpendPrincipal.add_member(:id, Shapes::ShapeRef.new(shape: SpendPrincipalInputId, required: true, location_name: "Id"))
+    SpendPrincipal.struct_class = Types::SpendPrincipal
+
+    SpendSummary.add_member(:principals_with_spend, Shapes::ShapeRef.new(shape: SpendPrincipalCount, location_name: "PrincipalsWithSpend"))
+    SpendSummary.add_member(:limits_reached, Shapes::ShapeRef.new(shape: SpendPrincipalCount, location_name: "LimitsReached"))
+    SpendSummary.add_member(:total_spend, Shapes::ShapeRef.new(shape: Spend, location_name: "TotalSpend"))
+    SpendSummary.add_member(:last_updated_time, Shapes::ShapeRef.new(shape: GenericTimestamp, location_name: "LastUpdatedTime"))
+    SpendSummary.struct_class = Types::SpendSummary
 
     SsmActionDefinition.add_member(:action_sub_type, Shapes::ShapeRef.new(shape: ActionSubType, required: true, location_name: "ActionSubType"))
     SsmActionDefinition.add_member(:region, Shapes::ShapeRef.new(shape: Region, required: true, location_name: "Region"))
@@ -932,6 +1060,47 @@ module Aws::Budgets
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: BillingViewHealthStatusException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_budget_spend, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeBudgetSpend"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeBudgetSpendRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeBudgetSpendResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidNextTokenException)
+        o.errors << Shapes::ShapeRef.new(shape: ExpiredNextTokenException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_budget_spend_for_principal, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeBudgetSpendForPrincipal"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeBudgetSpendForPrincipalRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeBudgetSpendForPrincipalResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidNextTokenException)
+        o.errors << Shapes::ShapeRef.new(shape: ExpiredNextTokenException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {

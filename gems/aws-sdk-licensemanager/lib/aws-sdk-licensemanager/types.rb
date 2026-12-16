@@ -781,7 +781,8 @@ module Aws::LicenseManager
     # @!attribute [rw] source_license_context
     #   Information that identifies the license type you are converting
     #   from. For the structure of the source license, see [Convert a
-    #   license type using the CLI ][1] in the *License Manager User Guide*.
+    #   license type
+    #   using the CLI ][1] in the <i> License Manager User Guide</i>.
     #
     #
     #
@@ -791,7 +792,7 @@ module Aws::LicenseManager
     # @!attribute [rw] destination_license_context
     #   Information that identifies the license type you are converting to.
     #   For the structure of the destination license, see [Convert a license
-    #   type using the CLI ][1] in the *License Manager User Guide*.
+    #   type using the CLI ][1] in the <i> License Manager User Guide</i>.
     #
     #
     #
@@ -3975,8 +3976,8 @@ module Aws::LicenseManager
 
     # The options you can specify when you create a grant or a new version
     # of a grant, such as activation override behavior. For more
-    # information, see [Granted licenses in License Manager][1] in the
-    # *License Manager User Guide*.
+    # information, see [Granted licenses in License Manager ][1] in the <i>
+    # License Manager User Guide</i>.
     #
     #
     #

@@ -483,9 +483,9 @@ module Aws::PaymentCryptographyData
     # @!group API Operations
 
     # Decrypts ciphertext data to plaintext using a symmetric (TDES, AES),
-    # asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For
-    # more information, see [Decrypt data][1] in the *Amazon Web Services
-    # Payment Cryptography User Guide*.
+    # asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key
+    # scheme. For more information, see [Decrypt data][1] in the *Amazon Web
+    # Services Payment Cryptography User Guide*.
     #
     # You can use an decryption key generated within Amazon Web Services
     # Payment Cryptography, or you can import your own decryption key by
@@ -513,6 +513,11 @@ module Aws::PaymentCryptographyData
     # Amazon Web Services Payment Cryptography supports `TDES` algorithms.
     # For asymmetric decryption, Amazon Web Services Payment Cryptography
     # supports `RSA`.
+    #
+    # To decrypt using DK (ZKA) session key derivation, you must already
+    # have a DK (ZKA) key in your account with `KeyUsage` set to
+    # `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and
+    # `KeyModesOfUse` set to `DeriveKey`.
     #
     # When you use TDES or TDES DUKPT, the ciphertext data length must be a
     # multiple of 8 bytes. For AES or AES DUKPT, the ciphertext data length
@@ -599,6 +604,16 @@ module Aws::PaymentCryptographyData
     #         mode: "ECB", # accepts ECB, CBC
     #         initialization_vector: "InitializationVectorType",
     #       },
+    #       zka_encrypt: {
+    #         mode: "CBC", # required, accepts CBC
+    #         random_value: "ZkaRandomValue",
+    #         initialization_vector: "InitializationVectorType",
+    #       },
+    #       zka_decrypt: {
+    #         mode: "CBC", # required, accepts CBC
+    #         random_value: "ZkaRandomValue", # required
+    #         initialization_vector: "InitializationVectorType",
+    #       },
     #     },
     #     wrapped_key: {
     #       wrapped_key_material: { # required
@@ -632,9 +647,9 @@ module Aws::PaymentCryptographyData
     end
 
     # Encrypts plaintext data to ciphertext using a symmetric (TDES, AES),
-    # asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For
-    # more information, see [Encrypt data][1] in the *Amazon Web Services
-    # Payment Cryptography User Guide*.
+    # asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key
+    # scheme. For more information, see [Encrypt data][1] in the *Amazon Web
+    # Services Payment Cryptography User Guide*.
     #
     # You can generate an encryption key within Amazon Web Services Payment
     # Cryptography by calling [CreateKey][2]. You can import your own
@@ -673,6 +688,11 @@ module Aws::PaymentCryptographyData
     # you can generate a new DUKPT key by calling [CreateKey][2]. To encrypt
     # using EMV, you must already have an IMK (Issuer Master Key) key in
     # your account with `KeyModesOfUse` set to `DeriveKey`.
+    #
+    # To encrypt using DK (ZKA) session key derivation, you must already
+    # have a DK (ZKA) key in your account with `KeyUsage` set to
+    # `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and
+    # `KeyModesOfUse` set to `DeriveKey`.
     #
     # For information about valid keys for this operation, see
     # [Understanding key attributes][5] and [Key types for specific data
@@ -739,6 +759,7 @@ module Aws::PaymentCryptographyData
     #   * {Types::EncryptDataOutput#key_arn #key_arn} => String
     #   * {Types::EncryptDataOutput#key_check_value #key_check_value} => String
     #   * {Types::EncryptDataOutput#cipher_text #cipher_text} => String
+    #   * {Types::EncryptDataOutput#random_value #random_value} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -769,6 +790,16 @@ module Aws::PaymentCryptographyData
     #         mode: "ECB", # accepts ECB, CBC
     #         initialization_vector: "InitializationVectorType",
     #       },
+    #       zka_encrypt: {
+    #         mode: "CBC", # required, accepts CBC
+    #         random_value: "ZkaRandomValue",
+    #         initialization_vector: "InitializationVectorType",
+    #       },
+    #       zka_decrypt: {
+    #         mode: "CBC", # required, accepts CBC
+    #         random_value: "ZkaRandomValue", # required
+    #         initialization_vector: "InitializationVectorType",
+    #       },
     #     },
     #     wrapped_key: {
     #       wrapped_key_material: { # required
@@ -791,6 +822,7 @@ module Aws::PaymentCryptographyData
     #   resp.key_arn #=> String
     #   resp.key_check_value #=> String
     #   resp.cipher_text #=> String
+    #   resp.random_value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/payment-cryptography-data-2022-02-03/EncryptData AWS API Documentation
     #
@@ -1154,6 +1186,11 @@ module Aws::PaymentCryptographyData
     # `KeyUsage` such as `TR31_M7_HMAC_KEY` for HMAC generation, and the key
     # must have `KeyModesOfUse` set to `Generate`.
     #
+    # To generate a MAC using DK (ZKA) session key derivation, you must
+    # already have a DK (ZKA) key in your account with `KeyUsage` set to
+    # `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and
+    # `KeyModesOfUse` set to `DeriveKey`.
+    #
     # For information about valid keys for this operation, see
     # [Understanding key attributes][1] and [Key types for specific data
     # operations][2] in the *Amazon Web Services Payment Cryptography User
@@ -1187,13 +1224,35 @@ module Aws::PaymentCryptographyData
     #   Web Services Payment Cryptography.
     #
     # @option params [Integer] :mac_length
-    #   The length of a MAC under generation.
+    #   The length of a MAC under generation. The unit and valid values depend
+    #   on the MAC algorithm:
+    #
+    #   * `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, and `CMAC` with a TDES
+    #     key: 8 or 16 hexadecimal characters.
+    #
+    #   * `CMAC` with an AES key: 8, 16, or 32 hexadecimal characters.
+    #
+    #   * `AS2805_4_1`: 8 hexadecimal characters.
+    #
+    #   * `DukptCmac`, `DukptIso9797Algorithm1`, and `DukptIso9797Algorithm3`:
+    #
+    #     * TDES working key: 8 or 16 hexadecimal characters.
+    #
+    #     * AES working key: 8, 16, or 32 hexadecimal characters.
+    #   * `EmvMac`: 4 or 8 bytes.
+    #
+    #   * `ZkaGenerate`: 8 or 16 hexadecimal characters.
+    #
+    #   * HMAC: this value is currently ignored. The MAC is always the full
+    #     output of the hash algorithm: 56, 64, 96, or 128 hexadecimal
+    #     characters for SHA-224, SHA-256, SHA-384, or SHA-512.
     #
     # @return [Types::GenerateMacOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GenerateMacOutput#key_arn #key_arn} => String
     #   * {Types::GenerateMacOutput#key_check_value #key_check_value} => String
     #   * {Types::GenerateMacOutput#mac #mac} => String
+    #   * {Types::GenerateMacOutput#random_value #random_value} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -1227,6 +1286,14 @@ module Aws::PaymentCryptographyData
     #         dukpt_key_variant: "BIDIRECTIONAL", # required, accepts BIDIRECTIONAL, REQUEST, RESPONSE
     #         dukpt_derivation_type: "TDES_2KEY", # accepts TDES_2KEY, TDES_3KEY, AES_128, AES_192, AES_256
     #       },
+    #       zka_generate: {
+    #         algorithm: "ISO9797_ALGORITHM3", # required, accepts ISO9797_ALGORITHM3
+    #         random_value: "ZkaRandomValue",
+    #       },
+    #       zka_verify: {
+    #         algorithm: "ISO9797_ALGORITHM3", # required, accepts ISO9797_ALGORITHM3
+    #         random_value: "ZkaRandomValue", # required
+    #       },
     #     },
     #     mac_length: 1,
     #   })
@@ -1236,6 +1303,7 @@ module Aws::PaymentCryptographyData
     #   resp.key_arn #=> String
     #   resp.key_check_value #=> String
     #   resp.mac #=> String
+    #   resp.random_value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/payment-cryptography-data-2022-02-03/GenerateMac AWS API Documentation
     #
@@ -1481,6 +1549,11 @@ module Aws::PaymentCryptographyData
     #   The Primary Account Number (PAN), a unique identifier for a payment
     #   credit or debit card that associates the card with a specific account
     #   holder.
+    #
+    #   For the PAN field of `ISO_FORMAT_0` and `ISO_FORMAT_3` PIN blocks,
+    #   Amazon Web Services Payment Cryptography assumes that a PAN of exactly
+    #   12 digits does not include a check digit, and uses all 12 digits.
+    #   `ISO_FORMAT_4` PIN blocks use the full PAN.
     #
     # @option params [required, String] :pin_block_format
     #   The PIN encoding format for pin data generation as specified in ISO
@@ -1888,8 +1961,8 @@ module Aws::PaymentCryptographyData
     # DUKPT to PEK.
     #
     # Amazon Web Services Payment Cryptography also supports use of dynamic
-    # keys and ECDH (Elliptic Curve Diffie-Hellman) based key exchange for
-    # this operation.
+    # keys, ECDH (Elliptic Curve Diffie-Hellman) based key exchange, and DK
+    # (ZKA) PAC session key derivation for this operation.
     #
     # Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They
     # can be used when key material is frequently rotated, such as during
@@ -1909,6 +1982,14 @@ module Aws::PaymentCryptographyData
     # to a ECDH derived encryption key. For more information on establishing
     # ECDH derived keys, see the [Creating keys][3] in the *Amazon Web
     # Services Payment Cryptography User Guide*.
+    #
+    # To translate a PIN block using DK (ZKA), you must already have a DK
+    # (ZKA) key in your account with `KeyUsage` set to
+    # `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and
+    # `KeyModesOfUse` set to `DeriveKey`. Only one side of the translation
+    # can use a DK (ZKA) key, and the PIN block on that side must use ISO
+    # 9564 format 0. You can't use a DK (ZKA) key in a translation that
+    # specifies `IncomingAs2805Attributes`.
     #
     # The allowed combinations of PIN block format translations are guided
     # by PCI. It is important to note that not all encrypted PIN block
@@ -1949,14 +2030,14 @@ module Aws::PaymentCryptographyData
     #
     # @option params [required, String] :incoming_key_identifier
     #   The `keyARN` of the encryption key under which incoming PIN block data
-    #   is encrypted. This key type can be PEK or BDK.
+    #   is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.
     #
     #   For dynamic keys, it is the `keyARN` of KEK of the TR-31 wrapped PEK.
     #   For ECDH, it is the `keyARN` of the asymmetric ECC key.
     #
     # @option params [required, String] :outgoing_key_identifier
     #   The `keyARN` of the encryption key for encrypting outgoing PIN block
-    #   data. This key type can be PEK or BDK.
+    #   data. This key type can be PEK, BDK, or DK (ZKA) key.
     #
     #   For ECDH, it is the `keyARN` of the asymmetric ECC key.
     #
@@ -1992,11 +2073,23 @@ module Aws::PaymentCryptographyData
     #   The attributes and values to use for incoming AS2805 encryption key
     #   for PIN block translation.
     #
+    # @option params [Types::IncomingZkaPekDerivationAttributes] :incoming_zka_attributes
+    #   The attributes and values to use for incoming DK (ZKA) key for PIN
+    #   block translation. These attributes are required when the incoming key
+    #   is a DK (ZKA) key, and you can't use them with any other incoming
+    #   key.
+    #
+    # @option params [Types::OutgoingZkaPekDerivationAttributes] :outgoing_zka_attributes
+    #   The attributes and values to use for outgoing DK (ZKA) key after PIN
+    #   block translation. These attributes are optional, and you can use them
+    #   only when the outgoing key is a DK (ZKA) key.
+    #
     # @return [Types::TranslatePinDataOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::TranslatePinDataOutput#pin_block #pin_block} => String
     #   * {Types::TranslatePinDataOutput#key_arn #key_arn} => String
     #   * {Types::TranslatePinDataOutput#key_check_value #key_check_value} => String
+    #   * {Types::TranslatePinDataOutput#random_value #random_value} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2078,6 +2171,12 @@ module Aws::PaymentCryptographyData
     #       system_trace_audit_number: "SystemTraceAuditNumberType", # required
     #       transaction_amount: "TransactionAmountType", # required
     #     },
+    #     incoming_zka_attributes: {
+    #       random_value: "ZkaRandomValue", # required
+    #     },
+    #     outgoing_zka_attributes: {
+    #       random_value: "ZkaRandomValue",
+    #     },
     #   })
     #
     # @example Response structure
@@ -2085,6 +2184,7 @@ module Aws::PaymentCryptographyData
     #   resp.pin_block #=> String
     #   resp.key_arn #=> String
     #   resp.key_check_value #=> String
+    #   resp.random_value #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/payment-cryptography-data-2022-02-03/TranslatePinData AWS API Documentation
     #
@@ -2368,6 +2468,11 @@ module Aws::PaymentCryptographyData
     # or EMV MAC by setting generation attributes and algorithm to the
     # associated values.
     #
+    # To verify a MAC using DK (ZKA) session key derivation, you must
+    # already have a DK (ZKA) key in your account with `KeyUsage` set to
+    # `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and
+    # `KeyModesOfUse` set to `DeriveKey`.
+    #
     # For information about valid keys for this operation, see
     # [Understanding key attributes][1] and [Key types for specific data
     # operations][2] in the *Amazon Web Services Payment Cryptography User
@@ -2405,7 +2510,32 @@ module Aws::PaymentCryptographyData
     #   Amazon Web Services Payment Cryptography.
     #
     # @option params [Integer] :mac_length
-    #   The length of the MAC.
+    #   The length of the MAC. The unit and valid values depend on the MAC
+    #   algorithm:
+    #
+    #   * `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, and `CMAC` with a TDES
+    #     key: 8 or 16 hexadecimal characters.
+    #
+    #   * `CMAC` with an AES key: 8, 16, or 32 hexadecimal characters.
+    #
+    #   * `AS2805_4_1`: 8 hexadecimal characters.
+    #
+    #   * `DukptCmac`, `DukptIso9797Algorithm1`, and `DukptIso9797Algorithm3`:
+    #
+    #     * TDES working key: 8 or 16 hexadecimal characters.
+    #
+    #     * AES working key: 8, 16, or 32 hexadecimal characters.
+    #   * `EmvMac`: 4 or 8 bytes.
+    #
+    #   * `ZkaVerify`: 8 or 16 hexadecimal characters.
+    #
+    #   * HMAC: this value is currently ignored. `Mac` must be the full output
+    #     of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for
+    #     SHA-224, SHA-256, SHA-384, or SHA-512.
+    #
+    #   For `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, `CMAC`, and
+    #   `ZkaVerify`, the number of hexadecimal characters in `Mac` must equal
+    #   this value.
     #
     # @return [Types::VerifyMacOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2445,6 +2575,14 @@ module Aws::PaymentCryptographyData
     #         dukpt_key_variant: "BIDIRECTIONAL", # required, accepts BIDIRECTIONAL, REQUEST, RESPONSE
     #         dukpt_derivation_type: "TDES_2KEY", # accepts TDES_2KEY, TDES_3KEY, AES_128, AES_192, AES_256
     #       },
+    #       zka_generate: {
+    #         algorithm: "ISO9797_ALGORITHM3", # required, accepts ISO9797_ALGORITHM3
+    #         random_value: "ZkaRandomValue",
+    #       },
+    #       zka_verify: {
+    #         algorithm: "ISO9797_ALGORITHM3", # required, accepts ISO9797_ALGORITHM3
+    #         random_value: "ZkaRandomValue", # required
+    #       },
     #     },
     #     mac_length: 1,
     #   })
@@ -2464,15 +2602,18 @@ module Aws::PaymentCryptographyData
     end
 
     # Verifies pin-related data such as PIN and PIN Offset using algorithms
-    # including VISA PVV and IBM3624. For more information, see [Verify PIN
-    # data][1] in the *Amazon Web Services Payment Cryptography User Guide*.
+    # including VISA PVV, IBM3624, and stored PIN block comparison. For more
+    # information, see [Verify PIN data][1] in the *Amazon Web Services
+    # Payment Cryptography User Guide*.
     #
-    # This operation verifies PIN data for user payment card. A card holder
-    # PIN data is never transmitted in clear to or from Amazon Web Services
-    # Payment Cryptography. This operation uses PIN Verification Key (PVK)
-    # for PIN or PIN Offset generation and then encrypts it using PIN
-    # Encryption Key (PEK) to create an `EncryptedPinBlock` for transmission
-    # from Amazon Web Services Payment Cryptography.
+    # A card holder PIN data is never transmitted in clear to or from Amazon
+    # Web Services Payment Cryptography. For VISA PVV and IBM3624 methods,
+    # this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset
+    # verification and a PIN Encryption Key (PEK) to decrypt the incoming
+    # `EncryptedPinBlock`. For the stored PIN block comparison method, both
+    # keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+    # Cryptography compares the PIN in the incoming `EncryptedPinBlock` with
+    # the PIN in the stored encrypted PIN block.
     #
     # For information about valid keys for this operation, see
     # [Understanding key attributes][2] and [Key types for specific data
@@ -2497,11 +2638,16 @@ module Aws::PaymentCryptographyData
     # [4]: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html
     #
     # @option params [required, String] :verification_key_identifier
-    #   The `keyARN` of the PIN verification key.
+    #   The `keyARN` of the PIN verification key. For VISA PVV and IBM3624
+    #   methods, this is a PIN Verification Key (PVK). For the stored PIN
+    #   block comparison method (`StoredPinBlock`), this is a PIN Encryption
+    #   Key (PEK) that corresponds to the stored encrypted PIN block.
     #
     # @option params [required, String] :encryption_key_identifier
     #   The `keyARN` of the encryption key under which the PIN block data is
-    #   encrypted. This key type can be PEK or BDK.
+    #   encrypted. This key type can be PEK or BDK. For the `StoredPinBlock`
+    #   verification method, the key under which the PIN block is encrypted
+    #   must be a PEK.
     #
     # @option params [required, Types::PinVerificationAttributes] :verification_attributes
     #   The attributes and values for PIN data verification.
@@ -2515,20 +2661,48 @@ module Aws::PaymentCryptographyData
     #   credit or debit card that associates the card with a specific account
     #   holder.
     #
+    #   For the PAN field of `ISO_FORMAT_0` and `ISO_FORMAT_3` PIN blocks,
+    #   Amazon Web Services Payment Cryptography assumes that a PAN of exactly
+    #   12 digits does not include a check digit, and uses all 12 digits.
+    #   `ISO_FORMAT_4` PIN blocks use the full PAN.
+    #
+    #   To use the `StoredPinBlock` verification method, you must specify the
+    #   PAN. Specify the card's full PAN, without truncating or padding it.
+    #   If the PAN is 12 digits, see the `PinBlockFormat` member of
+    #   `StoredPinBlockVerification` for how to build the PIN blocks.
+    #
     # @option params [required, String] :pin_block_format
     #   The PIN encoding format for pin data generation as specified in ISO
-    #   9564. Amazon Web Services Payment Cryptography supports `ISO_Format_0`
-    #   and `ISO_Format_3`.
+    #   9564. Amazon Web Services Payment Cryptography supports
+    #   `ISO_FORMAT_0`, `ISO_FORMAT_3`, and `ISO_FORMAT_4`.
     #
-    #   The `ISO_Format_0` PIN block format is equivalent to the ANSI X9.8,
+    #   The `ISO_FORMAT_0` PIN block format is equivalent to the ANSI X9.8,
     #   VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN
     #   block format. It supports a PIN from 4 to 12 digits in length.
     #
-    #   The `ISO_Format_3` PIN block format is the same as `ISO_Format_0`
+    #   The `ISO_FORMAT_3` PIN block format is the same as `ISO_FORMAT_0`
     #   except that the fill digits are random values from 10 to 15.
     #
+    #   The `ISO_FORMAT_4` PIN block format is the AES PIN block format, so
+    #   the key that encrypts it must be an AES key.
+    #
+    #   For the `StoredPinBlock` verification method, this format can differ
+    #   from the format of the stored PIN block.
+    #
     # @option params [Integer] :pin_data_length
-    #   The length of PIN being verified.
+    #   The length of PIN being verified. This value can be from 4 to 12
+    #   digits. If you do not specify this parameter, the entire PIN length
+    #   that is protected by the offset value is validated. The
+    #   `StoredPinBlock` verification method doesn't use this parameter and
+    #   always compares the whole PIN.
+    #
+    #   If you want to validate only a part of the PIN, use the
+    #   `PinDataLength` parameter. For example, if `PinDataLength` is set to 4
+    #   but the actual PIN is 6 digits, only the rightmost 4 digits are
+    #   validated and 2 digits are not checked. You might do this
+    #   intentionally if the cardholder PIN is 6 digits but the incoming PIN
+    #   is only 4 digits, such as when the incoming network or merchant only
+    #   supports a 4-digit PIN.
     #
     # @option params [Types::DukptAttributes] :dukpt_attributes
     #   The attributes and values for the DUKPT encrypted PIN block data.
@@ -2559,6 +2733,10 @@ module Aws::PaymentCryptographyData
     #         pin_validation_data_pad_character: "HexLengthEquals1", # required
     #         pin_validation_data: "PinValidationDataType", # required
     #         pin_offset: "PinOffsetType", # required
+    #       },
+    #       stored_pin_block: {
+    #         encrypted_pin_block: "EncryptedPinBlockType", # required
+    #         pin_block_format: "ISO_FORMAT_0", # required, accepts ISO_FORMAT_0, ISO_FORMAT_1, ISO_FORMAT_3, ISO_FORMAT_4
     #       },
     #     },
     #     encrypted_pin_block: "EncryptedPinBlockType", # required
@@ -2619,7 +2797,7 @@ module Aws::PaymentCryptographyData
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-paymentcryptographydata'
-      context[:gem_version] = '1.70.0'
+      context[:gem_version] = '1.74.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

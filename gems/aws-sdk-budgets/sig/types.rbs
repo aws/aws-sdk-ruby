@@ -17,7 +17,7 @@ module Aws::Budgets
       attr_accessor action_id: ::String
       attr_accessor budget_name: ::String
       attr_accessor notification_type: ("ACTUAL" | "FORECASTED")
-      attr_accessor action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS")
+      attr_accessor action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS" | "BLOCK_SERVICE")
       attr_accessor action_threshold: Types::ActionThreshold
       attr_accessor definition: Types::Definition
       attr_accessor execution_role_arn: ::String
@@ -59,22 +59,36 @@ module Aws::Budgets
       SENSITIVE: []
     end
 
+    class BlockServiceActionDefinition
+      attr_accessor service: ("BEDROCK")
+      SENSITIVE: []
+    end
+
     class Budget
       attr_accessor budget_name: ::String
       attr_accessor budget_limit: Types::Spend
+      attr_accessor budget_limit_dimensions: ::Array[Types::BudgetLimitDimension]
+      attr_accessor spend_attributions: ::Array[("IDENTITY_CENTER_USER" | "IAM_PRINCIPAL")]
       attr_accessor planned_budget_limits: ::Hash[::String, Types::Spend]
       attr_accessor cost_filters: ::Hash[::String, ::Array[::String]]
       attr_accessor cost_types: Types::CostTypes
-      attr_accessor time_unit: ("DAILY" | "MONTHLY" | "QUARTERLY" | "ANNUALLY" | "CUSTOM")
+      attr_accessor time_unit: ("DAILY" | "WEEKLY" | "MONTHLY" | "QUARTERLY" | "ANNUALLY" | "CUSTOM")
       attr_accessor time_period: Types::TimePeriod
       attr_accessor calculated_spend: Types::CalculatedSpend
       attr_accessor budget_type: ("USAGE" | "COST" | "RI_UTILIZATION" | "RI_COVERAGE" | "SAVINGS_PLANS_UTILIZATION" | "SAVINGS_PLANS_COVERAGE")
       attr_accessor last_updated_time: ::Time
       attr_accessor auto_adjust_data: Types::AutoAdjustData
       attr_accessor filter_expression: Types::Expression
-      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours")]
+      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
       attr_accessor billing_view_arn: ::String
       attr_accessor health_status: Types::HealthStatus
+      attr_accessor spend_summary: Types::SpendSummary
+      SENSITIVE: []
+    end
+
+    class BudgetLimitDimension
+      attr_accessor type: ("DIMENSION")
+      attr_accessor key: ::String
       SENSITIVE: []
     end
 
@@ -89,11 +103,11 @@ module Aws::Budgets
       attr_accessor budget_type: ("USAGE" | "COST" | "RI_UTILIZATION" | "RI_COVERAGE" | "SAVINGS_PLANS_UTILIZATION" | "SAVINGS_PLANS_COVERAGE")
       attr_accessor cost_filters: ::Hash[::String, ::Array[::String]]
       attr_accessor cost_types: Types::CostTypes
-      attr_accessor time_unit: ("DAILY" | "MONTHLY" | "QUARTERLY" | "ANNUALLY" | "CUSTOM")
+      attr_accessor time_unit: ("DAILY" | "WEEKLY" | "MONTHLY" | "QUARTERLY" | "ANNUALLY" | "CUSTOM")
       attr_accessor billing_view_arn: ::String
       attr_accessor budgeted_and_actual_amounts_list: ::Array[Types::BudgetedAndActualAmounts]
       attr_accessor filter_expression: Types::Expression
-      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours")]
+      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
       SENSITIVE: []
     end
 
@@ -136,7 +150,7 @@ module Aws::Budgets
       attr_accessor account_id: ::String
       attr_accessor budget_name: ::String
       attr_accessor notification_type: ("ACTUAL" | "FORECASTED")
-      attr_accessor action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS")
+      attr_accessor action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS" | "BLOCK_SERVICE")
       attr_accessor action_threshold: Types::ActionThreshold
       attr_accessor definition: Types::Definition
       attr_accessor execution_role_arn: ::String
@@ -195,6 +209,7 @@ module Aws::Budgets
       attr_accessor iam_action_definition: Types::IamActionDefinition
       attr_accessor scp_action_definition: Types::ScpActionDefinition
       attr_accessor ssm_action_definition: Types::SsmActionDefinition
+      attr_accessor block_service_action_definition: Types::BlockServiceActionDefinition
       SENSITIVE: []
     end
 
@@ -276,6 +291,7 @@ module Aws::Budgets
       attr_accessor account_id: ::String
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
       SENSITIVE: []
     end
 
@@ -303,6 +319,7 @@ module Aws::Budgets
       attr_accessor account_id: ::String
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
       SENSITIVE: []
     end
 
@@ -339,11 +356,47 @@ module Aws::Budgets
       SENSITIVE: []
     end
 
+    class DescribeBudgetSpendForPrincipalRequest
+      attr_accessor account_id: ::String
+      attr_accessor principal: Types::SpendPrincipal
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: [:next_token]
+    end
+
+    class DescribeBudgetSpendForPrincipalResponse
+      attr_accessor spend_by_budget: ::Array[Types::PerBudgetSpendItem]
+      attr_accessor next_token: ::String
+      SENSITIVE: [:next_token]
+    end
+
+    class DescribeBudgetSpendRequest
+      attr_accessor account_id: ::String
+      attr_accessor budget_name: ::String
+      attr_accessor group_by: ::Array[Types::GroupDefinition]
+      attr_accessor filter_expression: Types::Expression
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: [:next_token]
+    end
+
+    class DescribeBudgetSpendResponse
+      attr_accessor budget_limit: Types::Spend
+      attr_accessor budget_limit_dimensions: ::Array[Types::BudgetLimitDimension]
+      attr_accessor group_definitions: ::Array[Types::GroupDefinition]
+      attr_accessor spend_by_group: ::Array[Types::SpendGroup]
+      attr_accessor time_period: Types::TimePeriod
+      attr_accessor last_updated_time: ::Time
+      attr_accessor next_token: ::String
+      SENSITIVE: [:next_token]
+    end
+
     class DescribeBudgetsRequest
       attr_accessor account_id: ::String
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       attr_accessor show_filter_expression: bool
+      attr_accessor metrics: ::Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
       SENSITIVE: []
     end
 
@@ -413,6 +466,7 @@ module Aws::Budgets
       attr_accessor and: ::Array[Types::Expression]
       attr_accessor not: Types::Expression
       attr_accessor dimensions: Types::ExpressionDimensionValues
+      attr_accessor identity_center_attributes: Types::IdentityCenterAttributeValues
       attr_accessor tags: Types::TagValues
       attr_accessor cost_categories: Types::CostCategoryValues
       attr_accessor product_attributes: Types::ProductAttributeValues
@@ -420,15 +474,21 @@ module Aws::Budgets
     end
 
     class ExpressionDimensionValues
-      attr_accessor key: ("AZ" | "INSTANCE_TYPE" | "LINKED_ACCOUNT" | "LINKED_ACCOUNT_NAME" | "OPERATION" | "PURCHASE_TYPE" | "REGION" | "SERVICE" | "SERVICE_CODE" | "USAGE_TYPE" | "USAGE_TYPE_GROUP" | "RECORD_TYPE" | "OPERATING_SYSTEM" | "TENANCY" | "SCOPE" | "PLATFORM" | "SUBSCRIPTION_ID" | "LEGAL_ENTITY_NAME" | "INVOICING_ENTITY" | "DEPLOYMENT_OPTION" | "DATABASE_ENGINE" | "CACHE_ENGINE" | "INSTANCE_TYPE_FAMILY" | "BILLING_ENTITY" | "RESERVATION_ID" | "RESOURCE_ID" | "RIGHTSIZING_TYPE" | "SAVINGS_PLANS_TYPE" | "SAVINGS_PLAN_ARN" | "PAYMENT_OPTION" | "RESERVATION_MODIFIED" | "TAG_KEY" | "COST_CATEGORY_NAME")
+      attr_accessor key: ("AZ" | "INSTANCE_TYPE" | "LINKED_ACCOUNT" | "LINKED_ACCOUNT_NAME" | "OPERATION" | "PURCHASE_TYPE" | "REGION" | "IDENTITY_CENTER_USER" | "IDENTITY_CENTER_GROUP" | "IAM_PRINCIPAL" | "SERVICE" | "SERVICE_CODE" | "USAGE_TYPE" | "USAGE_TYPE_GROUP" | "RECORD_TYPE" | "OPERATING_SYSTEM" | "TENANCY" | "SCOPE" | "PLATFORM" | "SUBSCRIPTION_ID" | "LEGAL_ENTITY_NAME" | "INVOICING_ENTITY" | "DEPLOYMENT_OPTION" | "DATABASE_ENGINE" | "CACHE_ENGINE" | "INSTANCE_TYPE_FAMILY" | "BILLING_ENTITY" | "RESERVATION_ID" | "RESOURCE_ID" | "RIGHTSIZING_TYPE" | "SAVINGS_PLANS_TYPE" | "SAVINGS_PLAN_ARN" | "PAYMENT_OPTION" | "RESERVATION_MODIFIED" | "TAG_KEY" | "COST_CATEGORY_NAME")
       attr_accessor values: ::Array[::String]
       attr_accessor match_options: ::Array[("EQUALS" | "ABSENT" | "STARTS_WITH" | "ENDS_WITH" | "CONTAINS" | "GREATER_THAN_OR_EQUAL" | "CASE_SENSITIVE" | "CASE_INSENSITIVE")]
       SENSITIVE: []
     end
 
+    class GroupDefinition
+      attr_accessor type: ("DIMENSION")
+      attr_accessor key: ::String
+      SENSITIVE: []
+    end
+
     class HealthStatus
       attr_accessor status: ("HEALTHY" | "UNHEALTHY")
-      attr_accessor status_reason: ("BILLING_VIEW_NO_ACCESS" | "BILLING_VIEW_UNHEALTHY" | "FILTER_INVALID" | "MULTI_YEAR_HISTORICAL_DATA_DISABLED")
+      attr_accessor status_reason: ("BILLING_VIEW_NO_ACCESS" | "BILLING_VIEW_UNHEALTHY" | "FILTER_INVALID" | "MULTI_YEAR_HISTORICAL_DATA_DISABLED" | "IDENTITY_CENTER_PREFERENCE_CHANGED")
       attr_accessor last_updated_time: ::Time
       SENSITIVE: []
     end
@@ -445,6 +505,13 @@ module Aws::Budgets
       attr_accessor groups: ::Array[::String]
       attr_accessor users: ::Array[::String]
       SENSITIVE: []
+    end
+
+    class IdentityCenterAttributeValues
+      attr_accessor key: ("organization" | "division" | "department" | "costCenter")
+      attr_accessor values: ::Array[::String]
+      attr_accessor match_options: ::Array[("EQUALS" | "ABSENT" | "STARTS_WITH" | "ENDS_WITH" | "CONTAINS" | "GREATER_THAN_OR_EQUAL" | "CASE_SENSITIVE" | "CASE_INSENSITIVE")]
+      SENSITIVE: [:values]
     end
 
     class InternalErrorException
@@ -483,6 +550,7 @@ module Aws::Budgets
       attr_accessor threshold: ::Float
       attr_accessor threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")
       attr_accessor notification_state: ("OK" | "ALARM")
+      attr_accessor in_alarm_count: ::Integer
       SENSITIVE: []
     end
 
@@ -490,6 +558,19 @@ module Aws::Budgets
       attr_accessor notification: Types::Notification
       attr_accessor subscribers: ::Array[Types::Subscriber]
       SENSITIVE: []
+    end
+
+    class PerBudgetSpendItem
+      attr_accessor budget_name: ::String
+      attr_accessor budget_limit: Types::Spend
+      attr_accessor time_period: Types::TimePeriod
+      attr_accessor spend: Types::Spend
+      attr_accessor limit_status: ("WITHIN_LIMIT" | "LIMIT_REACHED")
+      attr_accessor last_usage_time: ::Time
+      attr_accessor budget_limit_dimensions: ::Array[Types::BudgetLimitDimension]
+      attr_accessor last_updated_time: ::Time
+      attr_accessor keys: ::Array[::String]
+      SENSITIVE: [:keys]
     end
 
     class ProductAttributeValues
@@ -524,6 +605,28 @@ module Aws::Budgets
     class Spend
       attr_accessor amount: ::String
       attr_accessor unit: ::String
+      SENSITIVE: []
+    end
+
+    class SpendGroup
+      attr_accessor keys: ::Array[::String]
+      attr_accessor spend: Types::Spend
+      attr_accessor limit_status: ("WITHIN_LIMIT" | "LIMIT_REACHED")
+      attr_accessor last_usage_time: ::Time
+      SENSITIVE: [:keys]
+    end
+
+    class SpendPrincipal
+      attr_accessor type: ("IDENTITY_CENTER_USER" | "IAM_PRINCIPAL")
+      attr_accessor id: ::String
+      SENSITIVE: [:id]
+    end
+
+    class SpendSummary
+      attr_accessor principals_with_spend: ::Integer
+      attr_accessor limits_reached: ::Integer
+      attr_accessor total_spend: Types::Spend
+      attr_accessor last_updated_time: ::Time
       SENSITIVE: []
     end
 

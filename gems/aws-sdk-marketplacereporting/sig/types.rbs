@@ -18,6 +18,40 @@ module Aws::MarketplaceReporting
       SENSITIVE: []
     end
 
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class CreateDataSubscriptionInput
+      attr_accessor dataset_identifier: ::String
+      attr_accessor delivery_method: ("S3")
+      attr_accessor s3_arn: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateDataSubscriptionOutput
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DataSubscriptionSummary
+      attr_accessor data_subscription_identifier: ::String
+      attr_accessor dataset_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDataSubscriptionInput
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDataSubscriptionOutput < Aws::EmptyStructure
+    end
+
     class GetBuyerDashboardInput
       attr_accessor dashboard_identifier: ::String
       attr_accessor embedding_domains: ::Array[::String]
@@ -31,7 +65,87 @@ module Aws::MarketplaceReporting
       SENSITIVE: []
     end
 
+    class GetDataSubscriptionInput
+      attr_accessor data_subscription_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetDataSubscriptionOutput
+      attr_accessor data_subscription_identifier: ::String
+      attr_accessor dataset_identifier: ::String
+      attr_accessor delivery_method: ("S3")
+      attr_accessor s3_arn: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor create_timestamp: ::Time
+      attr_accessor delivery_completeness: ::Time
+      attr_accessor delivery_status: ("Initiated" | "Pending" | "Created" | "Create_Failed" | "Deleted" | "Delete_Failed")
+      attr_accessor delivery_status_message: ::String
+      attr_accessor delete_timestamp: ::Time
+      SENSITIVE: []
+    end
+
+    class IdempotentParameterMismatchException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class KmsKeyAccessException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ListDataSubscriptionsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDataSubscriptionsOutput
+      attr_accessor data_subscriptions: ::Array[Types::DataSubscriptionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceInput
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceOutput
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class S3AccessException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class TagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class ThrottlingException
       attr_accessor message: ::String
       SENSITIVE: []
     end
@@ -39,6 +153,15 @@ module Aws::MarketplaceReporting
     class UnauthorizedException
       attr_accessor message: ::String
       SENSITIVE: []
+    end
+
+    class UntagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceOutput < Aws::EmptyStructure
     end
   end
 end

@@ -36,6 +36,8 @@ module Aws::EC2
     AcceptTransitGatewayMulticastDomainAssociationsResult = Shapes::StructureShape.new(name: 'AcceptTransitGatewayMulticastDomainAssociationsResult')
     AcceptTransitGatewayPeeringAttachmentRequest = Shapes::StructureShape.new(name: 'AcceptTransitGatewayPeeringAttachmentRequest')
     AcceptTransitGatewayPeeringAttachmentResult = Shapes::StructureShape.new(name: 'AcceptTransitGatewayPeeringAttachmentResult')
+    AcceptTransitGatewaySseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'AcceptTransitGatewaySseConnectAttachmentRequest')
+    AcceptTransitGatewaySseConnectAttachmentResult = Shapes::StructureShape.new(name: 'AcceptTransitGatewaySseConnectAttachmentResult')
     AcceptTransitGatewayVpcAttachmentRequest = Shapes::StructureShape.new(name: 'AcceptTransitGatewayVpcAttachmentRequest')
     AcceptTransitGatewayVpcAttachmentResult = Shapes::StructureShape.new(name: 'AcceptTransitGatewayVpcAttachmentResult')
     AcceptVpcEndpointConnectionsRequest = Shapes::StructureShape.new(name: 'AcceptVpcEndpointConnectionsRequest')
@@ -281,6 +283,9 @@ module Aws::EC2
     AvailabilityZoneSubGeographyList = Shapes::ListShape.new(name: 'AvailabilityZoneSubGeographyList')
     AvailableCapacity = Shapes::StructureShape.new(name: 'AvailableCapacity')
     AvailableInstanceCapacityList = Shapes::ListShape.new(name: 'AvailableInstanceCapacityList')
+    AwsOrganizationsFeature = Shapes::StringShape.new(name: 'AwsOrganizationsFeature')
+    AwsOrganizationsFeatureList = Shapes::ListShape.new(name: 'AwsOrganizationsFeatureList')
+    AwsOrganizationsFeatureStateValue = Shapes::StringShape.new(name: 'AwsOrganizationsFeatureStateValue')
     BandwidthWeightingType = Shapes::StringShape.new(name: 'BandwidthWeightingType')
     BandwidthWeightingTypeList = Shapes::ListShape.new(name: 'BandwidthWeightingTypeList')
     BareMetal = Shapes::StringShape.new(name: 'BareMetal')
@@ -465,6 +470,7 @@ module Aws::EC2
     CarrierGatewayMaxResults = Shapes::IntegerShape.new(name: 'CarrierGatewayMaxResults')
     CarrierGatewaySet = Shapes::ListShape.new(name: 'CarrierGatewaySet')
     CarrierGatewayState = Shapes::StringShape.new(name: 'CarrierGatewayState')
+    CatchupProgress = Shapes::IntegerShape.new(name: 'CatchupProgress')
     CertificateArn = Shapes::StringShape.new(name: 'CertificateArn')
     CertificateAuthentication = Shapes::StructureShape.new(name: 'CertificateAuthentication')
     CertificateAuthenticationRequest = Shapes::StructureShape.new(name: 'CertificateAuthenticationRequest')
@@ -721,6 +727,12 @@ module Aws::EC2
     CreateRouteServerResult = Shapes::StructureShape.new(name: 'CreateRouteServerResult')
     CreateRouteTableRequest = Shapes::StructureShape.new(name: 'CreateRouteTableRequest')
     CreateRouteTableResult = Shapes::StructureShape.new(name: 'CreateRouteTableResult')
+    CreateSecondaryNetworkAclAssociationRequest = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclAssociationRequest')
+    CreateSecondaryNetworkAclAssociationResult = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclAssociationResult')
+    CreateSecondaryNetworkAclEntriesRequest = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclEntriesRequest')
+    CreateSecondaryNetworkAclEntriesResult = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclEntriesResult')
+    CreateSecondaryNetworkAclRequest = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclRequest')
+    CreateSecondaryNetworkAclResult = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkAclResult')
     CreateSecondaryNetworkRequest = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkRequest')
     CreateSecondaryNetworkResult = Shapes::StructureShape.new(name: 'CreateSecondaryNetworkResult')
     CreateSecondarySubnetRequest = Shapes::StructureShape.new(name: 'CreateSecondarySubnetRequest')
@@ -799,6 +811,18 @@ module Aws::EC2
     CreateVerifiedAccessTrustProviderOidcOptions = Shapes::StructureShape.new(name: 'CreateVerifiedAccessTrustProviderOidcOptions')
     CreateVerifiedAccessTrustProviderRequest = Shapes::StructureShape.new(name: 'CreateVerifiedAccessTrustProviderRequest')
     CreateVerifiedAccessTrustProviderResult = Shapes::StructureShape.new(name: 'CreateVerifiedAccessTrustProviderResult')
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest')
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult')
+    CreateVirtualEdgeNetworkGatewayRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRequest')
+    CreateVirtualEdgeNetworkGatewayResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayResult')
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest')
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult')
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRouteTableRequest')
+    CreateVirtualEdgeNetworkGatewayRouteTableResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRouteTableResult')
+    CreateVirtualEdgeNetworkGatewayRoutesRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRoutesRequest')
+    CreateVirtualEdgeNetworkGatewayRoutesResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkGatewayRoutesResult')
+    CreateVirtualEdgeNetworkRouteServerPeerRequest = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkRouteServerPeerRequest')
+    CreateVirtualEdgeNetworkRouteServerPeerResult = Shapes::StructureShape.new(name: 'CreateVirtualEdgeNetworkRouteServerPeerResult')
     CreateVolumePermission = Shapes::StructureShape.new(name: 'CreateVolumePermission')
     CreateVolumePermissionList = Shapes::ListShape.new(name: 'CreateVolumePermissionList')
     CreateVolumePermissionModifications = Shapes::StructureShape.new(name: 'CreateVolumePermissionModifications')
@@ -984,6 +1008,12 @@ module Aws::EC2
     DeleteRouteServerRequest = Shapes::StructureShape.new(name: 'DeleteRouteServerRequest')
     DeleteRouteServerResult = Shapes::StructureShape.new(name: 'DeleteRouteServerResult')
     DeleteRouteTableRequest = Shapes::StructureShape.new(name: 'DeleteRouteTableRequest')
+    DeleteSecondaryNetworkAclAssociationRequest = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclAssociationRequest')
+    DeleteSecondaryNetworkAclAssociationResult = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclAssociationResult')
+    DeleteSecondaryNetworkAclEntriesRequest = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclEntriesRequest')
+    DeleteSecondaryNetworkAclEntriesResult = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclEntriesResult')
+    DeleteSecondaryNetworkAclRequest = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclRequest')
+    DeleteSecondaryNetworkAclResult = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkAclResult')
     DeleteSecondaryNetworkRequest = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkRequest')
     DeleteSecondaryNetworkResult = Shapes::StructureShape.new(name: 'DeleteSecondaryNetworkResult')
     DeleteSecondarySubnetRequest = Shapes::StructureShape.new(name: 'DeleteSecondarySubnetRequest')
@@ -1046,6 +1076,18 @@ module Aws::EC2
     DeleteVerifiedAccessInstanceResult = Shapes::StructureShape.new(name: 'DeleteVerifiedAccessInstanceResult')
     DeleteVerifiedAccessTrustProviderRequest = Shapes::StructureShape.new(name: 'DeleteVerifiedAccessTrustProviderRequest')
     DeleteVerifiedAccessTrustProviderResult = Shapes::StructureShape.new(name: 'DeleteVerifiedAccessTrustProviderResult')
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest')
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult')
+    DeleteVirtualEdgeNetworkGatewayRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRequest')
+    DeleteVirtualEdgeNetworkGatewayResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayResult')
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest')
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult')
+    DeleteVirtualEdgeNetworkGatewayRouteTableRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRouteTableRequest')
+    DeleteVirtualEdgeNetworkGatewayRouteTableResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRouteTableResult')
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRoutesRequest')
+    DeleteVirtualEdgeNetworkGatewayRoutesResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkGatewayRoutesResult')
+    DeleteVirtualEdgeNetworkRouteServerPeerRequest = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkRouteServerPeerRequest')
+    DeleteVirtualEdgeNetworkRouteServerPeerResult = Shapes::StructureShape.new(name: 'DeleteVirtualEdgeNetworkRouteServerPeerResult')
     DeleteVolumeRequest = Shapes::StructureShape.new(name: 'DeleteVolumeRequest')
     DeleteVpcBlockPublicAccessExclusionRequest = Shapes::StructureShape.new(name: 'DeleteVpcBlockPublicAccessExclusionRequest')
     DeleteVpcBlockPublicAccessExclusionResult = Shapes::StructureShape.new(name: 'DeleteVpcBlockPublicAccessExclusionResult')
@@ -1420,6 +1462,15 @@ module Aws::EC2
     DescribeSecondaryInterfacesMaxResults = Shapes::IntegerShape.new(name: 'DescribeSecondaryInterfacesMaxResults')
     DescribeSecondaryInterfacesRequest = Shapes::StructureShape.new(name: 'DescribeSecondaryInterfacesRequest')
     DescribeSecondaryInterfacesResult = Shapes::StructureShape.new(name: 'DescribeSecondaryInterfacesResult')
+    DescribeSecondaryNetworkAclAssociationsMaxResults = Shapes::IntegerShape.new(name: 'DescribeSecondaryNetworkAclAssociationsMaxResults')
+    DescribeSecondaryNetworkAclAssociationsRequest = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclAssociationsRequest')
+    DescribeSecondaryNetworkAclAssociationsResult = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclAssociationsResult')
+    DescribeSecondaryNetworkAclEntriesMaxResults = Shapes::IntegerShape.new(name: 'DescribeSecondaryNetworkAclEntriesMaxResults')
+    DescribeSecondaryNetworkAclEntriesRequest = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclEntriesRequest')
+    DescribeSecondaryNetworkAclEntriesResult = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclEntriesResult')
+    DescribeSecondaryNetworkAclsMaxResults = Shapes::IntegerShape.new(name: 'DescribeSecondaryNetworkAclsMaxResults')
+    DescribeSecondaryNetworkAclsRequest = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclsRequest')
+    DescribeSecondaryNetworkAclsResult = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworkAclsResult')
     DescribeSecondaryNetworksMaxResults = Shapes::IntegerShape.new(name: 'DescribeSecondaryNetworksMaxResults')
     DescribeSecondaryNetworksRequest = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworksRequest')
     DescribeSecondaryNetworksResult = Shapes::StructureShape.new(name: 'DescribeSecondaryNetworksResult')
@@ -1522,6 +1573,30 @@ module Aws::EC2
     DescribeVerifiedAccessTrustProvidersMaxResults = Shapes::IntegerShape.new(name: 'DescribeVerifiedAccessTrustProvidersMaxResults')
     DescribeVerifiedAccessTrustProvidersRequest = Shapes::StructureShape.new(name: 'DescribeVerifiedAccessTrustProvidersRequest')
     DescribeVerifiedAccessTrustProvidersResult = Shapes::StructureShape.new(name: 'DescribeVerifiedAccessTrustProvidersResult')
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults')
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest')
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult')
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults')
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest')
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult')
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults')
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest')
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableFibResult')
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults')
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest')
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTableRibResult')
+    DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults')
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTablesRequest')
+    DescribeVirtualEdgeNetworkGatewayRouteTablesResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRouteTablesResult')
+    DescribeVirtualEdgeNetworkGatewayRoutesMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRoutesMaxResults')
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRoutesRequest')
+    DescribeVirtualEdgeNetworkGatewayRoutesResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewayRoutesResult')
+    DescribeVirtualEdgeNetworkGatewaysMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkGatewaysMaxResults')
+    DescribeVirtualEdgeNetworkGatewaysRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewaysRequest')
+    DescribeVirtualEdgeNetworkGatewaysResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkGatewaysResult')
+    DescribeVirtualEdgeNetworkRouteServerPeersMaxResults = Shapes::IntegerShape.new(name: 'DescribeVirtualEdgeNetworkRouteServerPeersMaxResults')
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkRouteServerPeersRequest')
+    DescribeVirtualEdgeNetworkRouteServerPeersResult = Shapes::StructureShape.new(name: 'DescribeVirtualEdgeNetworkRouteServerPeersResult')
     DescribeVolumeAttributeRequest = Shapes::StructureShape.new(name: 'DescribeVolumeAttributeRequest')
     DescribeVolumeAttributeResult = Shapes::StructureShape.new(name: 'DescribeVolumeAttributeResult')
     DescribeVolumeStatusRequest = Shapes::StructureShape.new(name: 'DescribeVolumeStatusRequest')
@@ -1609,6 +1684,10 @@ module Aws::EC2
     DisableApplicationStatusCheckSuppressionResult = Shapes::StructureShape.new(name: 'DisableApplicationStatusCheckSuppressionResult')
     DisableAwsNetworkPerformanceMetricSubscriptionRequest = Shapes::StructureShape.new(name: 'DisableAwsNetworkPerformanceMetricSubscriptionRequest')
     DisableAwsNetworkPerformanceMetricSubscriptionResult = Shapes::StructureShape.new(name: 'DisableAwsNetworkPerformanceMetricSubscriptionResult')
+    DisableAwsOrganizationsFeatureRequest = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsFeatureRequest')
+    DisableAwsOrganizationsFeatureResult = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsFeatureResult')
+    DisableAwsOrganizationsManagementRequest = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsManagementRequest')
+    DisableAwsOrganizationsManagementResult = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsManagementResult')
     DisableCapacityManagerRequest = Shapes::StructureShape.new(name: 'DisableCapacityManagerRequest')
     DisableCapacityManagerResult = Shapes::StructureShape.new(name: 'DisableCapacityManagerResult')
     DisableEbsEncryptionByDefaultRequest = Shapes::StructureShape.new(name: 'DisableEbsEncryptionByDefaultRequest')
@@ -1778,6 +1857,10 @@ module Aws::EC2
     EnableApplicationStatusCheckSuppressionResult = Shapes::StructureShape.new(name: 'EnableApplicationStatusCheckSuppressionResult')
     EnableAwsNetworkPerformanceMetricSubscriptionRequest = Shapes::StructureShape.new(name: 'EnableAwsNetworkPerformanceMetricSubscriptionRequest')
     EnableAwsNetworkPerformanceMetricSubscriptionResult = Shapes::StructureShape.new(name: 'EnableAwsNetworkPerformanceMetricSubscriptionResult')
+    EnableAwsOrganizationsFeatureRequest = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsFeatureRequest')
+    EnableAwsOrganizationsFeatureResult = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsFeatureResult')
+    EnableAwsOrganizationsManagementRequest = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsManagementRequest')
+    EnableAwsOrganizationsManagementResult = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsManagementResult')
     EnableCapacityManagerRequest = Shapes::StructureShape.new(name: 'EnableCapacityManagerRequest')
     EnableCapacityManagerResult = Shapes::StructureShape.new(name: 'EnableCapacityManagerResult')
     EnableEbsEncryptionByDefaultRequest = Shapes::StructureShape.new(name: 'EnableEbsEncryptionByDefaultRequest')
@@ -1875,6 +1958,11 @@ module Aws::EC2
     FailedCapacityReservationFleetCancellationResultSet = Shapes::ListShape.new(name: 'FailedCapacityReservationFleetCancellationResultSet')
     FailedQueuedPurchaseDeletion = Shapes::StructureShape.new(name: 'FailedQueuedPurchaseDeletion')
     FailedQueuedPurchaseDeletionSet = Shapes::ListShape.new(name: 'FailedQueuedPurchaseDeletionSet')
+    FailoverAvailabilityZone = Shapes::StructureShape.new(name: 'FailoverAvailabilityZone')
+    FailoverAvailabilityZoneList = Shapes::ListShape.new(name: 'FailoverAvailabilityZoneList')
+    FailoverReadiness = Shapes::StringShape.new(name: 'FailoverReadiness')
+    FailoverVolumesRequest = Shapes::StructureShape.new(name: 'FailoverVolumesRequest')
+    FailoverVolumesResult = Shapes::StructureShape.new(name: 'FailoverVolumesResult')
     FastLaunchImageIdList = Shapes::ListShape.new(name: 'FastLaunchImageIdList')
     FastLaunchLaunchTemplateSpecificationRequest = Shapes::StructureShape.new(name: 'FastLaunchLaunchTemplateSpecificationRequest')
     FastLaunchLaunchTemplateSpecificationResponse = Shapes::StructureShape.new(name: 'FastLaunchLaunchTemplateSpecificationResponse')
@@ -1890,6 +1978,9 @@ module Aws::EC2
     FilterList = Shapes::ListShape.new(name: 'FilterList')
     FilterPortRange = Shapes::StructureShape.new(name: 'FilterPortRange')
     FindingsFound = Shapes::StringShape.new(name: 'FindingsFound')
+    FirewallArn = Shapes::StringShape.new(name: 'FirewallArn')
+    FirewallMode = Shapes::StringShape.new(name: 'FirewallMode')
+    FirewallOnboardingStatus = Shapes::StringShape.new(name: 'FirewallOnboardingStatus')
     FirewallStatefulRule = Shapes::StructureShape.new(name: 'FirewallStatefulRule')
     FirewallStatelessRule = Shapes::StructureShape.new(name: 'FirewallStatelessRule')
     FleetActivityStatus = Shapes::StringShape.new(name: 'FleetActivityStatus')
@@ -2003,6 +2094,8 @@ module Aws::EC2
     GetAssociatedIpv6PoolCidrsResult = Shapes::StructureShape.new(name: 'GetAssociatedIpv6PoolCidrsResult')
     GetAwsNetworkPerformanceDataRequest = Shapes::StructureShape.new(name: 'GetAwsNetworkPerformanceDataRequest')
     GetAwsNetworkPerformanceDataResult = Shapes::StructureShape.new(name: 'GetAwsNetworkPerformanceDataResult')
+    GetAwsOrganizationsFeatureStateRequest = Shapes::StructureShape.new(name: 'GetAwsOrganizationsFeatureStateRequest')
+    GetAwsOrganizationsFeatureStateResult = Shapes::StructureShape.new(name: 'GetAwsOrganizationsFeatureStateResult')
     GetCapacityManagerAttributesRequest = Shapes::StructureShape.new(name: 'GetCapacityManagerAttributesRequest')
     GetCapacityManagerAttributesResult = Shapes::StructureShape.new(name: 'GetCapacityManagerAttributesResult')
     GetCapacityManagerMetricDataRequest = Shapes::StructureShape.new(name: 'GetCapacityManagerMetricDataRequest')
@@ -2239,6 +2332,7 @@ module Aws::EC2
     IdFormat = Shapes::StructureShape.new(name: 'IdFormat')
     IdFormatList = Shapes::ListShape.new(name: 'IdFormatList')
     Igmpv2SupportValue = Shapes::StringShape.new(name: 'Igmpv2SupportValue')
+    IgwFirewall = Shapes::StructureShape.new(name: 'IgwFirewall')
     Image = Shapes::StructureShape.new(name: 'Image')
     ImageAncestryEntry = Shapes::StructureShape.new(name: 'ImageAncestryEntry')
     ImageAncestryEntryList = Shapes::ListShape.new(name: 'ImageAncestryEntryList')
@@ -2449,6 +2543,10 @@ module Aws::EC2
     InstanceRequirementsWithMetadataRequest = Shapes::StructureShape.new(name: 'InstanceRequirementsWithMetadataRequest')
     InstanceSecondaryInterface = Shapes::StructureShape.new(name: 'InstanceSecondaryInterface')
     InstanceSecondaryInterfaceAttachment = Shapes::StructureShape.new(name: 'InstanceSecondaryInterfaceAttachment')
+    InstanceSecondaryInterfaceIpv6Address = Shapes::StructureShape.new(name: 'InstanceSecondaryInterfaceIpv6Address')
+    InstanceSecondaryInterfaceIpv6AddressList = Shapes::ListShape.new(name: 'InstanceSecondaryInterfaceIpv6AddressList')
+    InstanceSecondaryInterfaceIpv6AddressListRequest = Shapes::ListShape.new(name: 'InstanceSecondaryInterfaceIpv6AddressListRequest')
+    InstanceSecondaryInterfaceIpv6AddressRequest = Shapes::StructureShape.new(name: 'InstanceSecondaryInterfaceIpv6AddressRequest')
     InstanceSecondaryInterfaceList = Shapes::ListShape.new(name: 'InstanceSecondaryInterfaceList')
     InstanceSecondaryInterfacePrivateIpAddress = Shapes::StructureShape.new(name: 'InstanceSecondaryInterfacePrivateIpAddress')
     InstanceSecondaryInterfacePrivateIpAddressList = Shapes::ListShape.new(name: 'InstanceSecondaryInterfacePrivateIpAddressList')
@@ -2787,6 +2885,10 @@ module Aws::EC2
     LaunchTemplatePlacementRequest = Shapes::StructureShape.new(name: 'LaunchTemplatePlacementRequest')
     LaunchTemplatePrivateDnsNameOptions = Shapes::StructureShape.new(name: 'LaunchTemplatePrivateDnsNameOptions')
     LaunchTemplatePrivateDnsNameOptionsRequest = Shapes::StructureShape.new(name: 'LaunchTemplatePrivateDnsNameOptionsRequest')
+    LaunchTemplateSecondaryInterfaceIpv6Address = Shapes::StructureShape.new(name: 'LaunchTemplateSecondaryInterfaceIpv6Address')
+    LaunchTemplateSecondaryInterfaceIpv6AddressList = Shapes::ListShape.new(name: 'LaunchTemplateSecondaryInterfaceIpv6AddressList')
+    LaunchTemplateSecondaryInterfaceIpv6AddressListRequest = Shapes::ListShape.new(name: 'LaunchTemplateSecondaryInterfaceIpv6AddressListRequest')
+    LaunchTemplateSecondaryInterfaceIpv6AddressRequest = Shapes::StructureShape.new(name: 'LaunchTemplateSecondaryInterfaceIpv6AddressRequest')
     LaunchTemplateSet = Shapes::ListShape.new(name: 'LaunchTemplateSet')
     LaunchTemplateSpecification = Shapes::StructureShape.new(name: 'LaunchTemplateSpecification')
     LaunchTemplateSpotMarketOptions = Shapes::StructureShape.new(name: 'LaunchTemplateSpotMarketOptions')
@@ -2896,6 +2998,8 @@ module Aws::EC2
     MaxNetworkInterfaces = Shapes::IntegerShape.new(name: 'MaxNetworkInterfaces')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     MaxResultsParam = Shapes::IntegerShape.new(name: 'MaxResultsParam')
+    MaxRulesUpdate = Shapes::StructureShape.new(name: 'MaxRulesUpdate')
+    MaxRulesUpdateStatusCode = Shapes::StringShape.new(name: 'MaxRulesUpdateStatusCode')
     MaximumBandwidthInMbps = Shapes::IntegerShape.new(name: 'MaximumBandwidthInMbps')
     MaximumDaysSinceCreatedValue = Shapes::IntegerShape.new(name: 'MaximumDaysSinceCreatedValue')
     MaximumDaysSinceDeprecatedValue = Shapes::IntegerShape.new(name: 'MaximumDaysSinceDeprecatedValue')
@@ -3040,6 +3144,8 @@ module Aws::EC2
     ModifyReservedInstancesResult = Shapes::StructureShape.new(name: 'ModifyReservedInstancesResult')
     ModifyRouteServerRequest = Shapes::StructureShape.new(name: 'ModifyRouteServerRequest')
     ModifyRouteServerResult = Shapes::StructureShape.new(name: 'ModifyRouteServerResult')
+    ModifySecurityGroupAttributeRequest = Shapes::StructureShape.new(name: 'ModifySecurityGroupAttributeRequest')
+    ModifySecurityGroupAttributeResult = Shapes::StructureShape.new(name: 'ModifySecurityGroupAttributeResult')
     ModifySecurityGroupRulesRequest = Shapes::StructureShape.new(name: 'ModifySecurityGroupRulesRequest')
     ModifySecurityGroupRulesResult = Shapes::StructureShape.new(name: 'ModifySecurityGroupRulesResult')
     ModifySnapshotAttributeRequest = Shapes::StructureShape.new(name: 'ModifySnapshotAttributeRequest')
@@ -3145,6 +3251,11 @@ module Aws::EC2
     MoveStatus = Shapes::StringShape.new(name: 'MoveStatus')
     MovingAddressStatus = Shapes::StructureShape.new(name: 'MovingAddressStatus')
     MovingAddressStatusSet = Shapes::ListShape.new(name: 'MovingAddressStatusSet')
+    MultiAvailabilityZoneStatusDetails = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneStatusDetails')
+    MultiAvailabilityZoneVolumeConfiguration = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfiguration')
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfigurationModifyRequest')
+    MultiAvailabilityZoneVolumeConfigurationRequest = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfigurationRequest')
+    MultiAzConfigurationType = Shapes::StringShape.new(name: 'MultiAzConfigurationType')
     MulticastSupportValue = Shapes::StringShape.new(name: 'MulticastSupportValue')
     MultipathResilienceMode = Shapes::StringShape.new(name: 'MultipathResilienceMode')
     MultipathResilienceStatus = Shapes::StringShape.new(name: 'MultipathResilienceStatus')
@@ -3181,6 +3292,9 @@ module Aws::EC2
     NetworkCardInfoList = Shapes::ListShape.new(name: 'NetworkCardInfoList')
     NetworkCardInterfaceType = Shapes::StringShape.new(name: 'NetworkCardInterfaceType')
     NetworkCardInterfaceTypeList = Shapes::ListShape.new(name: 'NetworkCardInterfaceTypeList')
+    NetworkFirewallAssociation = Shapes::StructureShape.new(name: 'NetworkFirewallAssociation')
+    NetworkFirewallAssociationSet = Shapes::ListShape.new(name: 'NetworkFirewallAssociationSet')
+    NetworkFirewallConnectivityType = Shapes::StringShape.new(name: 'NetworkFirewallConnectivityType')
     NetworkFunctionAttachmentAZIdList = Shapes::ListShape.new(name: 'NetworkFunctionAttachmentAZIdList')
     NetworkFunctionAttachmentAZNameList = Shapes::ListShape.new(name: 'NetworkFunctionAttachmentAZNameList')
     NetworkInfo = Shapes::StructureShape.new(name: 'NetworkInfo')
@@ -3272,6 +3386,8 @@ module Aws::EC2
     OutpostLagMaxResults = Shapes::IntegerShape.new(name: 'OutpostLagMaxResults')
     OutpostLagSet = Shapes::ListShape.new(name: 'OutpostLagSet')
     OutputFormat = Shapes::StringShape.new(name: 'OutputFormat')
+    OwnerOrganizationPath = Shapes::StructureShape.new(name: 'OwnerOrganizationPath')
+    OwnerOrganizationPathList = Shapes::ListShape.new(name: 'OwnerOrganizationPathList')
     OwnerStringList = Shapes::ListShape.new(name: 'OwnerStringList')
     PacketHeaderStatement = Shapes::StructureShape.new(name: 'PacketHeaderStatement')
     PacketHeaderStatementRequest = Shapes::StructureShape.new(name: 'PacketHeaderStatementRequest')
@@ -3475,6 +3591,8 @@ module Aws::EC2
     RejectTransitGatewayMulticastDomainAssociationsResult = Shapes::StructureShape.new(name: 'RejectTransitGatewayMulticastDomainAssociationsResult')
     RejectTransitGatewayPeeringAttachmentRequest = Shapes::StructureShape.new(name: 'RejectTransitGatewayPeeringAttachmentRequest')
     RejectTransitGatewayPeeringAttachmentResult = Shapes::StructureShape.new(name: 'RejectTransitGatewayPeeringAttachmentResult')
+    RejectTransitGatewaySseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'RejectTransitGatewaySseConnectAttachmentRequest')
+    RejectTransitGatewaySseConnectAttachmentResult = Shapes::StructureShape.new(name: 'RejectTransitGatewaySseConnectAttachmentResult')
     RejectTransitGatewayVpcAttachmentRequest = Shapes::StructureShape.new(name: 'RejectTransitGatewayVpcAttachmentRequest')
     RejectTransitGatewayVpcAttachmentResult = Shapes::StructureShape.new(name: 'RejectTransitGatewayVpcAttachmentResult')
     RejectVpcEndpointConnectionsRequest = Shapes::StructureShape.new(name: 'RejectVpcEndpointConnectionsRequest')
@@ -3514,6 +3632,7 @@ module Aws::EC2
     ReplaceVpnTunnelRequest = Shapes::StructureShape.new(name: 'ReplaceVpnTunnelRequest')
     ReplaceVpnTunnelResult = Shapes::StructureShape.new(name: 'ReplaceVpnTunnelResult')
     ReplacementStrategy = Shapes::StringShape.new(name: 'ReplacementStrategy')
+    ReplicationDataState = Shapes::StringShape.new(name: 'ReplicationDataState')
     ReportInstanceReasonCodes = Shapes::StringShape.new(name: 'ReportInstanceReasonCodes')
     ReportInstanceStatusRequest = Shapes::StructureShape.new(name: 'ReportInstanceStatusRequest')
     ReportInstanceStatusRequestDescription = Shapes::StringShape.new(name: 'ReportInstanceStatusRequestDescription')
@@ -3587,6 +3706,8 @@ module Aws::EC2
     ResetImageAttributeRequest = Shapes::StructureShape.new(name: 'ResetImageAttributeRequest')
     ResetInstanceAttributeRequest = Shapes::StructureShape.new(name: 'ResetInstanceAttributeRequest')
     ResetNetworkInterfaceAttributeRequest = Shapes::StructureShape.new(name: 'ResetNetworkInterfaceAttributeRequest')
+    ResetSecurityGroupAttributeRequest = Shapes::StructureShape.new(name: 'ResetSecurityGroupAttributeRequest')
+    ResetSecurityGroupAttributeResult = Shapes::StructureShape.new(name: 'ResetSecurityGroupAttributeResult')
     ResetSnapshotAttributeRequest = Shapes::StructureShape.new(name: 'ResetSnapshotAttributeRequest')
     ResourceArn = Shapes::StringShape.new(name: 'ResourceArn')
     ResourceConfigurationArn = Shapes::StringShape.new(name: 'ResourceConfigurationArn')
@@ -3741,6 +3862,8 @@ module Aws::EC2
     SecondaryInterfaceIdList = Shapes::ListShape.new(name: 'SecondaryInterfaceIdList')
     SecondaryInterfaceIpv4Address = Shapes::StructureShape.new(name: 'SecondaryInterfaceIpv4Address')
     SecondaryInterfaceIpv4AddressList = Shapes::ListShape.new(name: 'SecondaryInterfaceIpv4AddressList')
+    SecondaryInterfaceIpv6Address = Shapes::StructureShape.new(name: 'SecondaryInterfaceIpv6Address')
+    SecondaryInterfaceIpv6AddressList = Shapes::ListShape.new(name: 'SecondaryInterfaceIpv6AddressList')
     SecondaryInterfaceList = Shapes::ListShape.new(name: 'SecondaryInterfaceList')
     SecondaryInterfacePrivateIpAddressSpecification = Shapes::StructureShape.new(name: 'SecondaryInterfacePrivateIpAddressSpecification')
     SecondaryInterfacePrivateIpAddressSpecificationList = Shapes::ListShape.new(name: 'SecondaryInterfacePrivateIpAddressSpecificationList')
@@ -3748,7 +3871,31 @@ module Aws::EC2
     SecondaryInterfacePrivateIpAddressSpecificationRequest = Shapes::StructureShape.new(name: 'SecondaryInterfacePrivateIpAddressSpecificationRequest')
     SecondaryInterfaceStatus = Shapes::StringShape.new(name: 'SecondaryInterfaceStatus')
     SecondaryInterfaceType = Shapes::StringShape.new(name: 'SecondaryInterfaceType')
+    SecondaryInterfaceVlanMode = Shapes::StringShape.new(name: 'SecondaryInterfaceVlanMode')
     SecondaryNetwork = Shapes::StructureShape.new(name: 'SecondaryNetwork')
+    SecondaryNetworkAcl = Shapes::StructureShape.new(name: 'SecondaryNetworkAcl')
+    SecondaryNetworkAclAddressType = Shapes::StringShape.new(name: 'SecondaryNetworkAclAddressType')
+    SecondaryNetworkAclAssociation = Shapes::StructureShape.new(name: 'SecondaryNetworkAclAssociation')
+    SecondaryNetworkAclAssociationId = Shapes::StringShape.new(name: 'SecondaryNetworkAclAssociationId')
+    SecondaryNetworkAclAssociationIdList = Shapes::ListShape.new(name: 'SecondaryNetworkAclAssociationIdList')
+    SecondaryNetworkAclAssociationList = Shapes::ListShape.new(name: 'SecondaryNetworkAclAssociationList')
+    SecondaryNetworkAclAssociationState = Shapes::StringShape.new(name: 'SecondaryNetworkAclAssociationState')
+    SecondaryNetworkAclEntry = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntry')
+    SecondaryNetworkAclEntryAction = Shapes::StringShape.new(name: 'SecondaryNetworkAclEntryAction')
+    SecondaryNetworkAclEntryDirection = Shapes::StringShape.new(name: 'SecondaryNetworkAclEntryDirection')
+    SecondaryNetworkAclEntryIcmpTypeCode = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryIcmpTypeCode')
+    SecondaryNetworkAclEntryIcmpTypeCodeRequest = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryIcmpTypeCodeRequest')
+    SecondaryNetworkAclEntryKeyRequest = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryKeyRequest')
+    SecondaryNetworkAclEntryKeyRequestList = Shapes::ListShape.new(name: 'SecondaryNetworkAclEntryKeyRequestList')
+    SecondaryNetworkAclEntryList = Shapes::ListShape.new(name: 'SecondaryNetworkAclEntryList')
+    SecondaryNetworkAclEntryPortRange = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryPortRange')
+    SecondaryNetworkAclEntryPortRangeRequest = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryPortRangeRequest')
+    SecondaryNetworkAclEntryRequest = Shapes::StructureShape.new(name: 'SecondaryNetworkAclEntryRequest')
+    SecondaryNetworkAclEntryRequestList = Shapes::ListShape.new(name: 'SecondaryNetworkAclEntryRequestList')
+    SecondaryNetworkAclId = Shapes::StringShape.new(name: 'SecondaryNetworkAclId')
+    SecondaryNetworkAclIdList = Shapes::ListShape.new(name: 'SecondaryNetworkAclIdList')
+    SecondaryNetworkAclList = Shapes::ListShape.new(name: 'SecondaryNetworkAclList')
+    SecondaryNetworkAclState = Shapes::StringShape.new(name: 'SecondaryNetworkAclState')
     SecondaryNetworkCidrAssociationId = Shapes::StringShape.new(name: 'SecondaryNetworkCidrAssociationId')
     SecondaryNetworkCidrBlockAssociationState = Shapes::StringShape.new(name: 'SecondaryNetworkCidrBlockAssociationState')
     SecondaryNetworkId = Shapes::StringShape.new(name: 'SecondaryNetworkId')
@@ -3759,6 +3906,7 @@ module Aws::EC2
     SecondaryNetworkState = Shapes::StringShape.new(name: 'SecondaryNetworkState')
     SecondaryNetworkSupportedFlag = Shapes::BooleanShape.new(name: 'SecondaryNetworkSupportedFlag')
     SecondaryNetworkType = Shapes::StringShape.new(name: 'SecondaryNetworkType')
+    SecondaryNetworkVlanMode = Shapes::StringShape.new(name: 'SecondaryNetworkVlanMode')
     SecondarySubnet = Shapes::StructureShape.new(name: 'SecondarySubnet')
     SecondarySubnetCidrAssociationId = Shapes::StringShape.new(name: 'SecondarySubnetCidrAssociationId')
     SecondarySubnetCidrBlockAssociationState = Shapes::StringShape.new(name: 'SecondarySubnetCidrBlockAssociationState')
@@ -3766,12 +3914,15 @@ module Aws::EC2
     SecondarySubnetIdList = Shapes::ListShape.new(name: 'SecondarySubnetIdList')
     SecondarySubnetIpv4CidrBlockAssociation = Shapes::StructureShape.new(name: 'SecondarySubnetIpv4CidrBlockAssociation')
     SecondarySubnetIpv4CidrBlockAssociationList = Shapes::ListShape.new(name: 'SecondarySubnetIpv4CidrBlockAssociationList')
+    SecondarySubnetIpv6CidrBlockAssociation = Shapes::StructureShape.new(name: 'SecondarySubnetIpv6CidrBlockAssociation')
+    SecondarySubnetIpv6CidrBlockAssociationList = Shapes::ListShape.new(name: 'SecondarySubnetIpv6CidrBlockAssociationList')
     SecondarySubnetList = Shapes::ListShape.new(name: 'SecondarySubnetList')
     SecondarySubnetState = Shapes::StringShape.new(name: 'SecondarySubnetState')
     SecretArn = Shapes::StringShape.new(name: 'SecretArn')
     SecureBlob = Shapes::BlobShape.new(name: 'SecureBlob')
     SecureBlobAttributeValue = Shapes::StructureShape.new(name: 'SecureBlobAttributeValue')
     SecurityGroup = Shapes::StructureShape.new(name: 'SecurityGroup')
+    SecurityGroupAttributeName = Shapes::StringShape.new(name: 'SecurityGroupAttributeName')
     SecurityGroupForVpc = Shapes::StructureShape.new(name: 'SecurityGroupForVpc')
     SecurityGroupForVpcList = Shapes::ListShape.new(name: 'SecurityGroupForVpcList')
     SecurityGroupId = Shapes::StringShape.new(name: 'SecurityGroupId')
@@ -3883,6 +4034,10 @@ module Aws::EC2
     StaleIpPermissionSet = Shapes::ListShape.new(name: 'StaleIpPermissionSet')
     StaleSecurityGroup = Shapes::StructureShape.new(name: 'StaleSecurityGroup')
     StaleSecurityGroupSet = Shapes::ListShape.new(name: 'StaleSecurityGroupSet')
+    StandbyVolumeAvailabilityZone = Shapes::StructureShape.new(name: 'StandbyVolumeAvailabilityZone')
+    StandbyVolumeAvailabilityZoneList = Shapes::ListShape.new(name: 'StandbyVolumeAvailabilityZoneList')
+    StandbyVolumeAvailabilityZoneRequest = Shapes::StructureShape.new(name: 'StandbyVolumeAvailabilityZoneRequest')
+    StandbyVolumeAvailabilityZonesRequestList = Shapes::ListShape.new(name: 'StandbyVolumeAvailabilityZonesRequestList')
     StartDeclarativePoliciesReportRequest = Shapes::StructureShape.new(name: 'StartDeclarativePoliciesReportRequest')
     StartDeclarativePoliciesReportResult = Shapes::StructureShape.new(name: 'StartDeclarativePoliciesReportResult')
     StartInstancesRequest = Shapes::StructureShape.new(name: 'StartInstancesRequest')
@@ -3941,6 +4096,8 @@ module Aws::EC2
     SuccessfulSuppressionResponseObject = Shapes::StructureShape.new(name: 'SuccessfulSuppressionResponseObject')
     SuccessfulSuppressionResponseSet = Shapes::ListShape.new(name: 'SuccessfulSuppressionResponseSet')
     SummaryStatus = Shapes::StringShape.new(name: 'SummaryStatus')
+    SupplementaryAvailabilityZoneId = Shapes::StringShape.new(name: 'SupplementaryAvailabilityZoneId')
+    SupplementaryAvailabilityZoneName = Shapes::StringShape.new(name: 'SupplementaryAvailabilityZoneName')
     SupportabilityInstanceTypeList = Shapes::ListShape.new(name: 'SupportabilityInstanceTypeList')
     SupportabilityMarketType = Shapes::StringShape.new(name: 'SupportabilityMarketType')
     SupportabilityScore = Shapes::StringShape.new(name: 'SupportabilityScore')
@@ -4161,6 +4318,8 @@ module Aws::EC2
     TransitGatewayVpcAttachmentList = Shapes::ListShape.new(name: 'TransitGatewayVpcAttachmentList')
     TransitGatewayVpcAttachmentOptions = Shapes::StructureShape.new(name: 'TransitGatewayVpcAttachmentOptions')
     TransportProtocol = Shapes::StringShape.new(name: 'TransportProtocol')
+    TrimOnAttach = Shapes::StringShape.new(name: 'TrimOnAttach')
+    TrimState = Shapes::StringShape.new(name: 'TrimState')
     TrunkInterfaceAssociation = Shapes::StructureShape.new(name: 'TrunkInterfaceAssociation')
     TrunkInterfaceAssociationId = Shapes::StringShape.new(name: 'TrunkInterfaceAssociationId')
     TrunkInterfaceAssociationIdList = Shapes::ListShape.new(name: 'TrunkInterfaceAssociationIdList')
@@ -4282,6 +4441,66 @@ module Aws::EC2
     VersionStringList = Shapes::ListShape.new(name: 'VersionStringList')
     VgwTelemetry = Shapes::StructureShape.new(name: 'VgwTelemetry')
     VgwTelemetryList = Shapes::ListShape.new(name: 'VgwTelemetryList')
+    VirtualEdgeNetworkGateway = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGateway')
+    VirtualEdgeNetworkGatewayAllowedAdvertisement = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayAllowedAdvertisement')
+    VirtualEdgeNetworkGatewayAllowedAdvertisementList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayAllowedAdvertisementList')
+    VirtualEdgeNetworkGatewayAllowedAdvertisementState = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayAllowedAdvertisementState')
+    VirtualEdgeNetworkGatewayAllowedAdvertisementType = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayAllowedAdvertisementType')
+    VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList')
+    VirtualEdgeNetworkGatewayDestinationCidrBlockList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayDestinationCidrBlockList')
+    VirtualEdgeNetworkGatewayId = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayId')
+    VirtualEdgeNetworkGatewayIdList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayIdList')
+    VirtualEdgeNetworkGatewayList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayList')
+    VirtualEdgeNetworkGatewayRoute = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRoute')
+    VirtualEdgeNetworkGatewayRouteAnnouncementTarget = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteAnnouncementTarget')
+    VirtualEdgeNetworkGatewayRouteBorderScope = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteBorderScope')
+    VirtualEdgeNetworkGatewayRouteFibEntry = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteFibEntry')
+    VirtualEdgeNetworkGatewayRouteFibEntryList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteFibEntryList')
+    VirtualEdgeNetworkGatewayRouteFilteredReason = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteFilteredReason')
+    VirtualEdgeNetworkGatewayRouteInternetScope = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteInternetScope')
+    VirtualEdgeNetworkGatewayRouteList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteList')
+    VirtualEdgeNetworkGatewayRouteOrigin = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteOrigin')
+    VirtualEdgeNetworkGatewayRoutePreference = Shapes::IntegerShape.new(name: 'VirtualEdgeNetworkGatewayRoutePreference')
+    VirtualEdgeNetworkGatewayRouteReachabilityScope = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteReachabilityScope')
+    VirtualEdgeNetworkGatewayRouteReachabilityScopeList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteReachabilityScopeList')
+    VirtualEdgeNetworkGatewayRouteRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteRequest')
+    VirtualEdgeNetworkGatewayRouteRequestList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteRequestList')
+    VirtualEdgeNetworkGatewayRouteRibEntry = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteRibEntry')
+    VirtualEdgeNetworkGatewayRouteRibEntryList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteRibEntryList')
+    VirtualEdgeNetworkGatewayRouteStatus = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteStatus')
+    VirtualEdgeNetworkGatewayRouteTable = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTable')
+    VirtualEdgeNetworkGatewayRouteTableAddressType = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAddressType')
+    VirtualEdgeNetworkGatewayRouteTableAssociation = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociation')
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions')
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest')
+    VirtualEdgeNetworkGatewayRouteTableAssociationId = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationId')
+    VirtualEdgeNetworkGatewayRouteTableAssociationIdList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationIdList')
+    VirtualEdgeNetworkGatewayRouteTableAssociationList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationList')
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter')
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest')
+    VirtualEdgeNetworkGatewayRouteTableAssociationState = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableAssociationState')
+    VirtualEdgeNetworkGatewayRouteTableId = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableId')
+    VirtualEdgeNetworkGatewayRouteTableIdList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableIdList')
+    VirtualEdgeNetworkGatewayRouteTableList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableList')
+    VirtualEdgeNetworkGatewayRouteTableState = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTableState')
+    VirtualEdgeNetworkGatewayRouteTarget = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTarget')
+    VirtualEdgeNetworkGatewayRouteTargetList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTargetList')
+    VirtualEdgeNetworkGatewayRouteTargetRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkGatewayRouteTargetRequest')
+    VirtualEdgeNetworkGatewayRouteTargetRequestList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkGatewayRouteTargetRequestList')
+    VirtualEdgeNetworkGatewayRouteTargetType = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayRouteTargetType')
+    VirtualEdgeNetworkGatewayRouteWeight = Shapes::IntegerShape.new(name: 'VirtualEdgeNetworkGatewayRouteWeight')
+    VirtualEdgeNetworkGatewayState = Shapes::StringShape.new(name: 'VirtualEdgeNetworkGatewayState')
+    VirtualEdgeNetworkRouteServerPeer = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkRouteServerPeer')
+    VirtualEdgeNetworkRouteServerPeerBfdConfiguration = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkRouteServerPeerBfdConfiguration')
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest')
+    VirtualEdgeNetworkRouteServerPeerBgpOptions = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkRouteServerPeerBgpOptions')
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest = Shapes::StructureShape.new(name: 'VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest')
+    VirtualEdgeNetworkRouteServerPeerEndpoint = Shapes::StringShape.new(name: 'VirtualEdgeNetworkRouteServerPeerEndpoint')
+    VirtualEdgeNetworkRouteServerPeerId = Shapes::StringShape.new(name: 'VirtualEdgeNetworkRouteServerPeerId')
+    VirtualEdgeNetworkRouteServerPeerIdList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkRouteServerPeerIdList')
+    VirtualEdgeNetworkRouteServerPeerList = Shapes::ListShape.new(name: 'VirtualEdgeNetworkRouteServerPeerList')
+    VirtualEdgeNetworkRouteServerPeerLivenessDetection = Shapes::StringShape.new(name: 'VirtualEdgeNetworkRouteServerPeerLivenessDetection')
+    VirtualEdgeNetworkRouteServerPeerState = Shapes::StringShape.new(name: 'VirtualEdgeNetworkRouteServerPeerState')
     VirtualizationType = Shapes::StringShape.new(name: 'VirtualizationType')
     VirtualizationTypeList = Shapes::ListShape.new(name: 'VirtualizationTypeList')
     VirtualizationTypeSet = Shapes::ListShape.new(name: 'VirtualizationTypeSet')
@@ -4291,6 +4510,8 @@ module Aws::EC2
     VolumeAttachmentState = Shapes::StringShape.new(name: 'VolumeAttachmentState')
     VolumeAttributeName = Shapes::StringShape.new(name: 'VolumeAttributeName')
     VolumeDetail = Shapes::StructureShape.new(name: 'VolumeDetail')
+    VolumeFailoverInfo = Shapes::StructureShape.new(name: 'VolumeFailoverInfo')
+    VolumeFailoverInfoList = Shapes::ListShape.new(name: 'VolumeFailoverInfoList')
     VolumeId = Shapes::StringShape.new(name: 'VolumeId')
     VolumeIdStringList = Shapes::ListShape.new(name: 'VolumeIdStringList')
     VolumeIdWithResolver = Shapes::StringShape.new(name: 'VolumeIdWithResolver')
@@ -4298,6 +4519,8 @@ module Aws::EC2
     VolumeModification = Shapes::StructureShape.new(name: 'VolumeModification')
     VolumeModificationList = Shapes::ListShape.new(name: 'VolumeModificationList')
     VolumeModificationState = Shapes::StringShape.new(name: 'VolumeModificationState')
+    VolumePlacement = Shapes::StructureShape.new(name: 'VolumePlacement')
+    VolumePlacementResponse = Shapes::StructureShape.new(name: 'VolumePlacementResponse')
     VolumeRecycleBinInfo = Shapes::StructureShape.new(name: 'VolumeRecycleBinInfo')
     VolumeRecycleBinInfoList = Shapes::ListShape.new(name: 'VolumeRecycleBinInfoList')
     VolumeState = Shapes::StringShape.new(name: 'VolumeState')
@@ -4496,6 +4719,13 @@ module Aws::EC2
 
     AcceptTransitGatewayPeeringAttachmentResult.add_member(:transit_gateway_peering_attachment, Shapes::ShapeRef.new(shape: TransitGatewayPeeringAttachment, location_name: "transitGatewayPeeringAttachment"))
     AcceptTransitGatewayPeeringAttachmentResult.struct_class = Types::AcceptTransitGatewayPeeringAttachmentResult
+
+    AcceptTransitGatewaySseConnectAttachmentRequest.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, required: true, location_name: "TransitGatewayAttachmentId"))
+    AcceptTransitGatewaySseConnectAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    AcceptTransitGatewaySseConnectAttachmentRequest.struct_class = Types::AcceptTransitGatewaySseConnectAttachmentRequest
+
+    AcceptTransitGatewaySseConnectAttachmentResult.add_member(:transit_gateway_attachment, Shapes::ShapeRef.new(shape: TransitGatewayAttachment, location_name: "transitGatewayAttachment"))
+    AcceptTransitGatewaySseConnectAttachmentResult.struct_class = Types::AcceptTransitGatewaySseConnectAttachmentResult
 
     AcceptTransitGatewayVpcAttachmentRequest.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, required: true, location_name: "TransitGatewayAttachmentId"))
     AcceptTransitGatewayVpcAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
@@ -5412,6 +5642,8 @@ module Aws::EC2
     AvailableCapacity.struct_class = Types::AvailableCapacity
 
     AvailableInstanceCapacityList.member = Shapes::ShapeRef.new(shape: InstanceCapacity, location_name: "item")
+
+    AwsOrganizationsFeatureList.member = Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, location_name: "item")
 
     BandwidthWeightingTypeList.member = Shapes::ShapeRef.new(shape: BandwidthWeightingType, location_name: "item")
 
@@ -7278,11 +7510,45 @@ module Aws::EC2
     CreateRouteTableResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
     CreateRouteTableResult.struct_class = Types::CreateRouteTableResult
 
+    CreateSecondaryNetworkAclAssociationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSecondaryNetworkAclAssociationRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateSecondaryNetworkAclAssociationRequest.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, required: true, location_name: "SecondaryNetworkAclId"))
+    CreateSecondaryNetworkAclAssociationRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, required: true, location_name: "SecondarySubnetId"))
+    CreateSecondaryNetworkAclAssociationRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecondaryNetworkAclAssociationRequest.struct_class = Types::CreateSecondaryNetworkAclAssociationRequest
+
+    CreateSecondaryNetworkAclAssociationResult.add_member(:secondary_network_acl_association, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociation, location_name: "secondaryNetworkAclAssociation"))
+    CreateSecondaryNetworkAclAssociationResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateSecondaryNetworkAclAssociationResult.struct_class = Types::CreateSecondaryNetworkAclAssociationResult
+
+    CreateSecondaryNetworkAclEntriesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateSecondaryNetworkAclEntriesRequest.add_member(:entries, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryRequestList, required: true, location_name: "Entry"))
+    CreateSecondaryNetworkAclEntriesRequest.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, required: true, location_name: "SecondaryNetworkAclId"))
+    CreateSecondaryNetworkAclEntriesRequest.struct_class = Types::CreateSecondaryNetworkAclEntriesRequest
+
+    CreateSecondaryNetworkAclEntriesResult.add_member(:secondary_network_acl_entries, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryList, location_name: "secondaryNetworkAclEntrySet"))
+    CreateSecondaryNetworkAclEntriesResult.struct_class = Types::CreateSecondaryNetworkAclEntriesResult
+
+    CreateSecondaryNetworkAclRequest.add_member(:address_type, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAddressType, location_name: "AddressType"))
+    CreateSecondaryNetworkAclRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSecondaryNetworkAclRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateSecondaryNetworkAclRequest.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, required: true, location_name: "SecondaryNetworkId"))
+    CreateSecondaryNetworkAclRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecondaryNetworkAclRequest.struct_class = Types::CreateSecondaryNetworkAclRequest
+
+    CreateSecondaryNetworkAclResult.add_member(:secondary_network_acl, Shapes::ShapeRef.new(shape: SecondaryNetworkAcl, location_name: "secondaryNetworkAcl"))
+    CreateSecondaryNetworkAclResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateSecondaryNetworkAclResult.struct_class = Types::CreateSecondaryNetworkAclResult
+
     CreateSecondaryNetworkRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateSecondaryNetworkRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
-    CreateSecondaryNetworkRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Ipv4CidrBlock"))
+    CreateSecondaryNetworkRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4CidrBlock"))
     CreateSecondaryNetworkRequest.add_member(:network_type, Shapes::ShapeRef.new(shape: SecondaryNetworkType, required: true, location_name: "NetworkType"))
+    CreateSecondaryNetworkRequest.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryNetworkVlanMode, location_name: "VlanMode"))
     CreateSecondaryNetworkRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecondaryNetworkRequest.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "AvailabilityZone"))
+    CreateSecondaryNetworkRequest.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
+    CreateSecondaryNetworkRequest.add_member(:default_native_vlan, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "DefaultNativeVlan"))
     CreateSecondaryNetworkRequest.struct_class = Types::CreateSecondaryNetworkRequest
 
     CreateSecondaryNetworkResult.add_member(:secondary_network, Shapes::ShapeRef.new(shape: SecondaryNetwork, location_name: "secondaryNetwork"))
@@ -7293,9 +7559,10 @@ module Aws::EC2
     CreateSecondarySubnetRequest.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "AvailabilityZone"))
     CreateSecondarySubnetRequest.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
     CreateSecondarySubnetRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
-    CreateSecondarySubnetRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Ipv4CidrBlock"))
+    CreateSecondarySubnetRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4CidrBlock"))
     CreateSecondarySubnetRequest.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, required: true, location_name: "SecondaryNetworkId"))
     CreateSecondarySubnetRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecondarySubnetRequest.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6CidrBlock"))
     CreateSecondarySubnetRequest.struct_class = Types::CreateSecondarySubnetRequest
 
     CreateSecondarySubnetResult.add_member(:secondary_subnet, Shapes::ShapeRef.new(shape: SecondarySubnet, location_name: "secondarySubnet"))
@@ -7306,12 +7573,14 @@ module Aws::EC2
     CreateSecurityGroupRequest.add_member(:group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "GroupName"))
     CreateSecurityGroupRequest.add_member(:vpc_id, Shapes::ShapeRef.new(shape: VpcId, location_name: "VpcId"))
     CreateSecurityGroupRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateSecurityGroupRequest.add_member(:max_rules, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "MaxRules"))
     CreateSecurityGroupRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
     CreateSecurityGroupRequest.struct_class = Types::CreateSecurityGroupRequest
 
     CreateSecurityGroupResult.add_member(:group_id, Shapes::ShapeRef.new(shape: String, location_name: "groupId"))
     CreateSecurityGroupResult.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     CreateSecurityGroupResult.add_member(:security_group_arn, Shapes::ShapeRef.new(shape: String, location_name: "securityGroupArn"))
+    CreateSecurityGroupResult.add_member(:max_rules, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "maxRules"))
     CreateSecurityGroupResult.struct_class = Types::CreateSecurityGroupResult
 
     CreateSnapshotRequest.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "Description"))
@@ -7738,6 +8007,75 @@ module Aws::EC2
     CreateVerifiedAccessTrustProviderResult.add_member(:verified_access_trust_provider, Shapes::ShapeRef.new(shape: VerifiedAccessTrustProvider, location_name: "verifiedAccessTrustProvider"))
     CreateVerifiedAccessTrustProviderResult.struct_class = Types::CreateVerifiedAccessTrustProviderResult
 
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, required: true, location_name: "VirtualEdgeNetworkGatewayId"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipam_pool_id, Shapes::ShapeRef.new(shape: IpamPoolId, location_name: "IpamPoolId"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4CidrBlock"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_4_netmask_length, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Ipv4NetmaskLength"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6CidrBlock"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_6_netmask_length, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Ipv6NetmaskLength"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:types, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList, location_name: "Type"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.struct_class = Types::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult.add_member(:virtual_edge_network_gateway_allowed_advertisement, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisement, location_name: "virtualEdgeNetworkGatewayAllowedAdvertisement"))
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult.struct_class = Types::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult
+
+    CreateVirtualEdgeNetworkGatewayRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVirtualEdgeNetworkGatewayRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkGatewayRequest.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, required: true, location_name: "SecondaryNetworkId"))
+    CreateVirtualEdgeNetworkGatewayRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateVirtualEdgeNetworkGatewayRequest.struct_class = Types::CreateVirtualEdgeNetworkGatewayRequest
+
+    CreateVirtualEdgeNetworkGatewayResult.add_member(:virtual_edge_network_gateway, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGateway, location_name: "virtualEdgeNetworkGateway"))
+    CreateVirtualEdgeNetworkGatewayResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateVirtualEdgeNetworkGatewayResult.struct_class = Types::CreateVirtualEdgeNetworkGatewayResult
+
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:bgp_options, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest, location_name: "BgpOptions"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, required: true, location_name: "SecondarySubnetId"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.struct_class = Types::CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult.add_member(:virtual_edge_network_gateway_route_table_association, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociation, location_name: "virtualEdgeNetworkGatewayRouteTableAssociation"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult.struct_class = Types::CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult
+
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, required: true, location_name: "VirtualEdgeNetworkGatewayId"))
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:address_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAddressType, location_name: "AddressType"))
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateVirtualEdgeNetworkGatewayRouteTableRequest.struct_class = Types::CreateVirtualEdgeNetworkGatewayRouteTableRequest
+
+    CreateVirtualEdgeNetworkGatewayRouteTableResult.add_member(:virtual_edge_network_gateway_route_table, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTable, location_name: "virtualEdgeNetworkGatewayRouteTable"))
+    CreateVirtualEdgeNetworkGatewayRouteTableResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateVirtualEdgeNetworkGatewayRouteTableResult.struct_class = Types::CreateVirtualEdgeNetworkGatewayRouteTableResult
+
+    CreateVirtualEdgeNetworkGatewayRoutesRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    CreateVirtualEdgeNetworkGatewayRoutesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkGatewayRoutesRequest.add_member(:routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteRequestList, required: true, location_name: "Route"))
+    CreateVirtualEdgeNetworkGatewayRoutesRequest.struct_class = Types::CreateVirtualEdgeNetworkGatewayRoutesRequest
+
+    CreateVirtualEdgeNetworkGatewayRoutesResult.add_member(:virtual_edge_network_gateway_routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteList, location_name: "virtualEdgeNetworkGatewayRouteSet"))
+    CreateVirtualEdgeNetworkGatewayRoutesResult.struct_class = Types::CreateVirtualEdgeNetworkGatewayRoutesResult
+
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:amazon_side_asn, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "AmazonSideAsn"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:bgp_options, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest, required: true, location_name: "BgpOptions"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:ipv_4_peer_address_range, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4PeerAddressRange"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:ipv_6_peer_address_range, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6PeerAddressRange"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, required: true, location_name: "SecondarySubnetId"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecification"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.add_member(:route_server_endpoint, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerEndpoint, location_name: "RouteServerEndpoint"))
+    CreateVirtualEdgeNetworkRouteServerPeerRequest.struct_class = Types::CreateVirtualEdgeNetworkRouteServerPeerRequest
+
+    CreateVirtualEdgeNetworkRouteServerPeerResult.add_member(:virtual_edge_network_route_server_peer, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeer, location_name: "virtualEdgeNetworkRouteServerPeer"))
+    CreateVirtualEdgeNetworkRouteServerPeerResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    CreateVirtualEdgeNetworkRouteServerPeerResult.struct_class = Types::CreateVirtualEdgeNetworkRouteServerPeerResult
+
     CreateVolumePermission.add_member(:user_id, Shapes::ShapeRef.new(shape: String, location_name: "userId"))
     CreateVolumePermission.add_member(:group, Shapes::ShapeRef.new(shape: PermissionGroup, location_name: "group"))
     CreateVolumePermission.struct_class = Types::CreateVolumePermission
@@ -7761,8 +8099,11 @@ module Aws::EC2
     CreateVolumeRequest.add_member(:multi_attach_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MultiAttachEnabled"))
     CreateVolumeRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     CreateVolumeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVolumeRequest.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacement, location_name: "VolumePlacement"))
     CreateVolumeRequest.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     CreateVolumeRequest.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorRequest, location_name: "Operator"))
+    CreateVolumeRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
+    CreateVolumeRequest.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "TrimOnAttach"))
     CreateVolumeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
     CreateVolumeRequest.struct_class = Types::CreateVolumeRequest
 
@@ -8419,6 +8760,32 @@ module Aws::EC2
     DeleteRouteTableRequest.add_member(:route_table_id, Shapes::ShapeRef.new(shape: RouteTableId, required: true, location_name: "routeTableId"))
     DeleteRouteTableRequest.struct_class = Types::DeleteRouteTableRequest
 
+    DeleteSecondaryNetworkAclAssociationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteSecondaryNetworkAclAssociationRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteSecondaryNetworkAclAssociationRequest.add_member(:secondary_network_acl_association_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationId, required: true, location_name: "SecondaryNetworkAclAssociationId"))
+    DeleteSecondaryNetworkAclAssociationRequest.struct_class = Types::DeleteSecondaryNetworkAclAssociationRequest
+
+    DeleteSecondaryNetworkAclAssociationResult.add_member(:secondary_network_acl_association, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociation, location_name: "secondaryNetworkAclAssociation"))
+    DeleteSecondaryNetworkAclAssociationResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteSecondaryNetworkAclAssociationResult.struct_class = Types::DeleteSecondaryNetworkAclAssociationResult
+
+    DeleteSecondaryNetworkAclEntriesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteSecondaryNetworkAclEntriesRequest.add_member(:entries, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryKeyRequestList, location_name: "Entry"))
+    DeleteSecondaryNetworkAclEntriesRequest.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, required: true, location_name: "SecondaryNetworkAclId"))
+    DeleteSecondaryNetworkAclEntriesRequest.struct_class = Types::DeleteSecondaryNetworkAclEntriesRequest
+
+    DeleteSecondaryNetworkAclEntriesResult.add_member(:secondary_network_acl_entries, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryList, location_name: "secondaryNetworkAclEntrySet"))
+    DeleteSecondaryNetworkAclEntriesResult.struct_class = Types::DeleteSecondaryNetworkAclEntriesResult
+
+    DeleteSecondaryNetworkAclRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteSecondaryNetworkAclRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteSecondaryNetworkAclRequest.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, required: true, location_name: "SecondaryNetworkAclId"))
+    DeleteSecondaryNetworkAclRequest.struct_class = Types::DeleteSecondaryNetworkAclRequest
+
+    DeleteSecondaryNetworkAclResult.add_member(:secondary_network_acl, Shapes::ShapeRef.new(shape: SecondaryNetworkAcl, location_name: "secondaryNetworkAcl"))
+    DeleteSecondaryNetworkAclResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteSecondaryNetworkAclResult.struct_class = Types::DeleteSecondaryNetworkAclResult
+
     DeleteSecondaryNetworkRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     DeleteSecondaryNetworkRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     DeleteSecondaryNetworkRequest.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, required: true, location_name: "SecondaryNetworkId"))
@@ -8650,6 +9017,60 @@ module Aws::EC2
 
     DeleteVerifiedAccessTrustProviderResult.add_member(:verified_access_trust_provider, Shapes::ShapeRef.new(shape: VerifiedAccessTrustProvider, location_name: "verifiedAccessTrustProvider"))
     DeleteVerifiedAccessTrustProviderResult.struct_class = Types::DeleteVerifiedAccessTrustProviderResult
+
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, required: true, location_name: "VirtualEdgeNetworkGatewayId"))
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4CidrBlock"))
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6CidrBlock"))
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest.struct_class = Types::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult.add_member(:virtual_edge_network_gateway_allowed_advertisement, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisement, location_name: "virtualEdgeNetworkGatewayAllowedAdvertisement"))
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult.struct_class = Types::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult
+
+    DeleteVirtualEdgeNetworkGatewayRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteVirtualEdgeNetworkGatewayRequest.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, required: true, location_name: "VirtualEdgeNetworkGatewayId"))
+    DeleteVirtualEdgeNetworkGatewayRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkGatewayRequest.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRequest
+
+    DeleteVirtualEdgeNetworkGatewayResult.add_member(:virtual_edge_network_gateway, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGateway, location_name: "virtualEdgeNetworkGateway"))
+    DeleteVirtualEdgeNetworkGatewayResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteVirtualEdgeNetworkGatewayResult.struct_class = Types::DeleteVirtualEdgeNetworkGatewayResult
+
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:virtual_edge_network_gateway_route_table_association_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableAssociationId"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult.add_member(:virtual_edge_network_gateway_route_table_association, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociation, location_name: "virtualEdgeNetworkGatewayRouteTableAssociation"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult
+
+    DeleteVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableRequest.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRouteTableRequest
+
+    DeleteVirtualEdgeNetworkGatewayRouteTableResult.add_member(:virtual_edge_network_gateway_route_table, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTable, location_name: "virtualEdgeNetworkGatewayRouteTable"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteVirtualEdgeNetworkGatewayRouteTableResult.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRouteTableResult
+
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest.add_member(:ipv_4_destination_cidr_blocks, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayDestinationCidrBlockList, location_name: "Ipv4DestinationCidrBlock"))
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest.add_member(:ipv_6_destination_cidr_blocks, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayDestinationCidrBlockList, location_name: "Ipv6DestinationCidrBlock"))
+    DeleteVirtualEdgeNetworkGatewayRoutesRequest.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRoutesRequest
+
+    DeleteVirtualEdgeNetworkGatewayRoutesResult.add_member(:virtual_edge_network_gateway_routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteList, location_name: "virtualEdgeNetworkGatewayRouteSet"))
+    DeleteVirtualEdgeNetworkGatewayRoutesResult.struct_class = Types::DeleteVirtualEdgeNetworkGatewayRoutesResult
+
+    DeleteVirtualEdgeNetworkRouteServerPeerRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteVirtualEdgeNetworkRouteServerPeerRequest.add_member(:virtual_edge_network_route_server_peer_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerId, required: true, location_name: "VirtualEdgeNetworkRouteServerPeerId"))
+    DeleteVirtualEdgeNetworkRouteServerPeerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DeleteVirtualEdgeNetworkRouteServerPeerRequest.struct_class = Types::DeleteVirtualEdgeNetworkRouteServerPeerRequest
+
+    DeleteVirtualEdgeNetworkRouteServerPeerResult.add_member(:virtual_edge_network_route_server_peer, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeer, location_name: "virtualEdgeNetworkRouteServerPeer"))
+    DeleteVirtualEdgeNetworkRouteServerPeerResult.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "clientToken"))
+    DeleteVirtualEdgeNetworkRouteServerPeerResult.struct_class = Types::DeleteVirtualEdgeNetworkRouteServerPeerResult
 
     DeleteVolumeRequest.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, required: true, location_name: "VolumeId"))
     DeleteVolumeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
@@ -10298,6 +10719,38 @@ module Aws::EC2
     DescribeSecondaryInterfacesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
     DescribeSecondaryInterfacesResult.struct_class = Types::DescribeSecondaryInterfacesResult
 
+    DescribeSecondaryNetworkAclAssociationsRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeSecondaryNetworkAclAssociationsRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeSecondaryNetworkAclAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclAssociationsMaxResults, location_name: "MaxResults"))
+    DescribeSecondaryNetworkAclAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeSecondaryNetworkAclAssociationsRequest.add_member(:secondary_network_acl_association_ids, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationIdList, location_name: "SecondaryNetworkAclAssociationId"))
+    DescribeSecondaryNetworkAclAssociationsRequest.struct_class = Types::DescribeSecondaryNetworkAclAssociationsRequest
+
+    DescribeSecondaryNetworkAclAssociationsResult.add_member(:secondary_network_acl_associations, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationList, location_name: "secondaryNetworkAclAssociationSet"))
+    DescribeSecondaryNetworkAclAssociationsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeSecondaryNetworkAclAssociationsResult.struct_class = Types::DescribeSecondaryNetworkAclAssociationsResult
+
+    DescribeSecondaryNetworkAclEntriesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeSecondaryNetworkAclEntriesRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeSecondaryNetworkAclEntriesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclEntriesMaxResults, location_name: "MaxResults"))
+    DescribeSecondaryNetworkAclEntriesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeSecondaryNetworkAclEntriesRequest.struct_class = Types::DescribeSecondaryNetworkAclEntriesRequest
+
+    DescribeSecondaryNetworkAclEntriesResult.add_member(:secondary_network_acl_entries, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryList, location_name: "secondaryNetworkAclEntrySet"))
+    DescribeSecondaryNetworkAclEntriesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeSecondaryNetworkAclEntriesResult.struct_class = Types::DescribeSecondaryNetworkAclEntriesResult
+
+    DescribeSecondaryNetworkAclsRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeSecondaryNetworkAclsRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeSecondaryNetworkAclsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclsMaxResults, location_name: "MaxResults"))
+    DescribeSecondaryNetworkAclsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeSecondaryNetworkAclsRequest.add_member(:secondary_network_acl_ids, Shapes::ShapeRef.new(shape: SecondaryNetworkAclIdList, location_name: "SecondaryNetworkAclId"))
+    DescribeSecondaryNetworkAclsRequest.struct_class = Types::DescribeSecondaryNetworkAclsRequest
+
+    DescribeSecondaryNetworkAclsResult.add_member(:secondary_network_acls, Shapes::ShapeRef.new(shape: SecondaryNetworkAclList, location_name: "secondaryNetworkAclSet"))
+    DescribeSecondaryNetworkAclsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeSecondaryNetworkAclsResult.struct_class = Types::DescribeSecondaryNetworkAclsResult
+
     DescribeSecondaryNetworksRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     DescribeSecondaryNetworksRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
     DescribeSecondaryNetworksRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeSecondaryNetworksMaxResults, location_name: "MaxResults"))
@@ -10761,6 +11214,92 @@ module Aws::EC2
     DescribeVerifiedAccessTrustProvidersResult.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     DescribeVerifiedAccessTrustProvidersResult.struct_class = Types::DescribeVerifiedAccessTrustProvidersResult
 
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest
+
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult.add_member(:virtual_edge_network_gateway_allowed_advertisements, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisementList, location_name: "virtualEdgeNetworkGatewayAllowedAdvertisementSet"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.add_member(:virtual_edge_network_gateway_route_table_association_ids, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationIdList, location_name: "VirtualEdgeNetworkGatewayRouteTableAssociationId"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult.add_member(:virtual_edge_network_gateway_route_table_associations, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationList, location_name: "virtualEdgeNetworkGatewayRouteTableAssociationSet"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibResult.add_member(:virtual_edge_network_gateway_routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteFibEntryList, location_name: "virtualEdgeNetworkGatewayRouteSet"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableFibResult
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, required: true, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest
+
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibResult.add_member(:virtual_edge_network_gateway_routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteRibEntryList, location_name: "virtualEdgeNetworkGatewayRouteSet"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTableRibResult
+
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.add_member(:virtual_edge_network_gateway_route_table_ids, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableIdList, location_name: "VirtualEdgeNetworkGatewayRouteTableId"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTablesRequest
+
+    DescribeVirtualEdgeNetworkGatewayRouteTablesResult.add_member(:virtual_edge_network_gateway_route_tables, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableList, location_name: "virtualEdgeNetworkGatewayRouteTableSet"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayRouteTablesResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRouteTablesResult
+
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRoutesMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewayRoutesRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRoutesRequest
+
+    DescribeVirtualEdgeNetworkGatewayRoutesResult.add_member(:virtual_edge_network_gateway_routes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteList, location_name: "virtualEdgeNetworkGatewayRouteSet"))
+    DescribeVirtualEdgeNetworkGatewayRoutesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewayRoutesResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewayRoutesResult
+
+    DescribeVirtualEdgeNetworkGatewaysRequest.add_member(:virtual_edge_network_gateway_ids, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayIdList, location_name: "VirtualEdgeNetworkGatewayId"))
+    DescribeVirtualEdgeNetworkGatewaysRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkGatewaysRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkGatewaysRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewaysMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkGatewaysRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkGatewaysRequest.struct_class = Types::DescribeVirtualEdgeNetworkGatewaysRequest
+
+    DescribeVirtualEdgeNetworkGatewaysResult.add_member(:virtual_edge_network_gateways, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayList, location_name: "virtualEdgeNetworkGatewaySet"))
+    DescribeVirtualEdgeNetworkGatewaysResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkGatewaysResult.struct_class = Types::DescribeVirtualEdgeNetworkGatewaysResult
+
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.add_member(:virtual_edge_network_route_server_peer_ids, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerIdList, location_name: "VirtualEdgeNetworkRouteServerPeerId"))
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filter"))
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkRouteServerPeersMaxResults, location_name: "MaxResults"))
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
+    DescribeVirtualEdgeNetworkRouteServerPeersRequest.struct_class = Types::DescribeVirtualEdgeNetworkRouteServerPeersRequest
+
+    DescribeVirtualEdgeNetworkRouteServerPeersResult.add_member(:virtual_edge_network_route_server_peers, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerList, location_name: "virtualEdgeNetworkRouteServerPeerSet"))
+    DescribeVirtualEdgeNetworkRouteServerPeersResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
+    DescribeVirtualEdgeNetworkRouteServerPeersResult.struct_class = Types::DescribeVirtualEdgeNetworkRouteServerPeersResult
+
     DescribeVolumeAttributeRequest.add_member(:attribute, Shapes::ShapeRef.new(shape: VolumeAttributeName, required: true, location_name: "Attribute"))
     DescribeVolumeAttributeRequest.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, required: true, location_name: "VolumeId"))
     DescribeVolumeAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
@@ -11122,6 +11661,19 @@ module Aws::EC2
 
     DisableAwsNetworkPerformanceMetricSubscriptionResult.add_member(:output, Shapes::ShapeRef.new(shape: Boolean, location_name: "output"))
     DisableAwsNetworkPerformanceMetricSubscriptionResult.struct_class = Types::DisableAwsNetworkPerformanceMetricSubscriptionResult
+
+    DisableAwsOrganizationsFeatureRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    DisableAwsOrganizationsFeatureRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DisableAwsOrganizationsFeatureRequest.struct_class = Types::DisableAwsOrganizationsFeatureRequest
+
+    DisableAwsOrganizationsFeatureResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    DisableAwsOrganizationsFeatureResult.struct_class = Types::DisableAwsOrganizationsFeatureResult
+
+    DisableAwsOrganizationsManagementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DisableAwsOrganizationsManagementRequest.struct_class = Types::DisableAwsOrganizationsManagementRequest
+
+    DisableAwsOrganizationsManagementResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    DisableAwsOrganizationsManagementResult.struct_class = Types::DisableAwsOrganizationsManagementResult
 
     DisableCapacityManagerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     DisableCapacityManagerRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
@@ -11517,10 +12069,12 @@ module Aws::EC2
     EbsBlockDevice.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "throughput"))
     EbsBlockDevice.add_member(:outpost_arn, Shapes::ShapeRef.new(shape: String, location_name: "outpostArn"))
     EbsBlockDevice.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    EbsBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     EbsBlockDevice.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "encrypted"))
     EbsBlockDevice.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     EbsBlockDevice.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "AvailabilityZoneId"))
     EbsBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "EbsCardIndex"))
+    EbsBlockDevice.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacement, location_name: "VolumePlacement"))
     EbsBlockDevice.struct_class = Types::EbsBlockDevice
 
     EbsBlockDeviceResponse.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "encrypted"))
@@ -11531,6 +12085,7 @@ module Aws::EC2
     EbsBlockDeviceResponse.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, location_name: "snapshotId"))
     EbsBlockDeviceResponse.add_member(:volume_size, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeSize"))
     EbsBlockDeviceResponse.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "volumeType"))
+    EbsBlockDeviceResponse.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     EbsBlockDeviceResponse.struct_class = Types::EbsBlockDeviceResponse
 
     EbsCardInfo.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: EbsCardIndex, location_name: "ebsCardIndex"))
@@ -11562,6 +12117,8 @@ module Aws::EC2
     EbsInstanceBlockDevice.add_member(:volume_owner_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeOwnerId"))
     EbsInstanceBlockDevice.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
     EbsInstanceBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    EbsInstanceBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
+    EbsInstanceBlockDevice.add_member(:trim_state, Shapes::ShapeRef.new(shape: TrimState, location_name: "trimState"))
     EbsInstanceBlockDevice.struct_class = Types::EbsInstanceBlockDevice
 
     EbsInstanceBlockDeviceSpecification.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
@@ -11719,6 +12276,20 @@ module Aws::EC2
 
     EnableAwsNetworkPerformanceMetricSubscriptionResult.add_member(:output, Shapes::ShapeRef.new(shape: Boolean, location_name: "output"))
     EnableAwsNetworkPerformanceMetricSubscriptionResult.struct_class = Types::EnableAwsNetworkPerformanceMetricSubscriptionResult
+
+    EnableAwsOrganizationsFeatureRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    EnableAwsOrganizationsFeatureRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    EnableAwsOrganizationsFeatureRequest.struct_class = Types::EnableAwsOrganizationsFeatureRequest
+
+    EnableAwsOrganizationsFeatureResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    EnableAwsOrganizationsFeatureResult.struct_class = Types::EnableAwsOrganizationsFeatureResult
+
+    EnableAwsOrganizationsManagementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    EnableAwsOrganizationsManagementRequest.add_member(:features, Shapes::ShapeRef.new(shape: AwsOrganizationsFeatureList, location_name: "Feature"))
+    EnableAwsOrganizationsManagementRequest.struct_class = Types::EnableAwsOrganizationsManagementRequest
+
+    EnableAwsOrganizationsManagementResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    EnableAwsOrganizationsManagementResult.struct_class = Types::EnableAwsOrganizationsManagementResult
 
     EnableCapacityManagerRequest.add_member(:organizations_access, Shapes::ShapeRef.new(shape: Boolean, location_name: "OrganizationsAccess"))
     EnableCapacityManagerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
@@ -12125,6 +12696,22 @@ module Aws::EC2
 
     FailedQueuedPurchaseDeletionSet.member = Shapes::ShapeRef.new(shape: FailedQueuedPurchaseDeletion, location_name: "item")
 
+    FailoverAvailabilityZone.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "availabilityZone"))
+    FailoverAvailabilityZone.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "availabilityZoneId"))
+    FailoverAvailabilityZone.struct_class = Types::FailoverAvailabilityZone
+
+    FailoverAvailabilityZoneList.member = Shapes::ShapeRef.new(shape: FailoverAvailabilityZone, location_name: "item")
+
+    FailoverVolumesRequest.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "VolumeId"))
+    FailoverVolumesRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceIdWithVolumeResolver, location_name: "InstanceId"))
+    FailoverVolumesRequest.add_member(:source_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "SourceActiveAvailabilityZone"))
+    FailoverVolumesRequest.add_member(:source_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "SourceActiveAvailabilityZoneId"))
+    FailoverVolumesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    FailoverVolumesRequest.struct_class = Types::FailoverVolumesRequest
+
+    FailoverVolumesResult.add_member(:volume_failovers, Shapes::ShapeRef.new(shape: VolumeFailoverInfoList, location_name: "volumeFailoverSet"))
+    FailoverVolumesResult.struct_class = Types::FailoverVolumesResult
+
     FastLaunchImageIdList.member = Shapes::ShapeRef.new(shape: ImageId, location_name: "ImageId")
 
     FastLaunchLaunchTemplateSpecificationRequest.add_member(:launch_template_id, Shapes::ShapeRef.new(shape: LaunchTemplateId, location_name: "LaunchTemplateId"))
@@ -12240,6 +12827,7 @@ module Aws::EC2
     FleetEbsBlockDeviceRequest.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, location_name: "SnapshotId"))
     FleetEbsBlockDeviceRequest.add_member(:volume_size, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeSize"))
     FleetEbsBlockDeviceRequest.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "VolumeType"))
+    FleetEbsBlockDeviceRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
     FleetEbsBlockDeviceRequest.struct_class = Types::FleetEbsBlockDeviceRequest
 
     FleetIamInstanceProfileSpecificationRequest.add_member(:arn, Shapes::ShapeRef.new(shape: String, location_name: "Arn"))
@@ -12526,6 +13114,14 @@ module Aws::EC2
     GetAwsNetworkPerformanceDataResult.add_member(:data_responses, Shapes::ShapeRef.new(shape: DataResponses, location_name: "dataResponseSet"))
     GetAwsNetworkPerformanceDataResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
     GetAwsNetworkPerformanceDataResult.struct_class = Types::GetAwsNetworkPerformanceDataResult
+
+    GetAwsOrganizationsFeatureStateRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    GetAwsOrganizationsFeatureStateRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    GetAwsOrganizationsFeatureStateRequest.struct_class = Types::GetAwsOrganizationsFeatureStateRequest
+
+    GetAwsOrganizationsFeatureStateResult.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, location_name: "feature"))
+    GetAwsOrganizationsFeatureStateResult.add_member(:state, Shapes::ShapeRef.new(shape: AwsOrganizationsFeatureStateValue, location_name: "state"))
+    GetAwsOrganizationsFeatureStateResult.struct_class = Types::GetAwsOrganizationsFeatureStateResult
 
     GetCapacityManagerAttributesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     GetCapacityManagerAttributesRequest.struct_class = Types::GetCapacityManagerAttributesRequest
@@ -13550,6 +14146,10 @@ module Aws::EC2
 
     IdFormatList.member = Shapes::ShapeRef.new(shape: IdFormat, location_name: "item")
 
+    IgwFirewall.add_member(:firewall_arn, Shapes::ShapeRef.new(shape: FirewallArn, location_name: "firewallArn"))
+    IgwFirewall.add_member(:status, Shapes::ShapeRef.new(shape: FirewallOnboardingStatus, location_name: "status"))
+    IgwFirewall.struct_class = Types::IgwFirewall
+
     Image.add_member(:platform_details, Shapes::ShapeRef.new(shape: String, location_name: "platformDetails"))
     Image.add_member(:usage_operation, Shapes::ShapeRef.new(shape: String, location_name: "usageOperation"))
     Image.add_member(:block_device_mappings, Shapes::ShapeRef.new(shape: BlockDeviceMappingList, location_name: "blockDeviceMapping"))
@@ -13579,6 +14179,7 @@ module Aws::EC2
     Image.add_member(:image_watermarks, Shapes::ShapeRef.new(shape: ImageWatermarkList, location_name: "imageWatermarkSet"))
     Image.add_member(:scan_results, Shapes::ShapeRef.new(shape: ScanResults, location_name: "scanResults"))
     Image.add_member(:instance_type_specification, Shapes::ShapeRef.new(shape: InstanceTypeSpecification, location_name: "instanceTypeSpecification"))
+    Image.add_member(:owner_organization_paths, Shapes::ShapeRef.new(shape: OwnerOrganizationPathList, location_name: "ownerOrganizationPathSet"))
     Image.add_member(:image_id, Shapes::ShapeRef.new(shape: String, location_name: "imageId"))
     Image.add_member(:image_location, Shapes::ShapeRef.new(shape: String, location_name: "imageLocation"))
     Image.add_member(:state, Shapes::ShapeRef.new(shape: ImageState, location_name: "imageState"))
@@ -14429,6 +15030,8 @@ module Aws::EC2
     InstanceSecondaryInterface.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
     InstanceSecondaryInterface.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, location_name: "secondaryNetworkId"))
     InstanceSecondaryInterface.add_member(:interface_type, Shapes::ShapeRef.new(shape: SecondaryInterfaceType, location_name: "interfaceType"))
+    InstanceSecondaryInterface.add_member(:ipv_6_addresses, Shapes::ShapeRef.new(shape: InstanceSecondaryInterfaceIpv6AddressList, location_name: "ipv6AddressSet"))
+    InstanceSecondaryInterface.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryInterfaceVlanMode, location_name: "vlanMode"))
     InstanceSecondaryInterface.struct_class = Types::InstanceSecondaryInterface
 
     InstanceSecondaryInterfaceAttachment.add_member(:attach_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "attachTime"))
@@ -14437,7 +15040,18 @@ module Aws::EC2
     InstanceSecondaryInterfaceAttachment.add_member(:device_index, Shapes::ShapeRef.new(shape: Integer, location_name: "deviceIndex"))
     InstanceSecondaryInterfaceAttachment.add_member(:status, Shapes::ShapeRef.new(shape: AttachmentStatus, location_name: "status"))
     InstanceSecondaryInterfaceAttachment.add_member(:network_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "networkCardIndex"))
+    InstanceSecondaryInterfaceAttachment.add_member(:ena_queue_count, Shapes::ShapeRef.new(shape: Integer, location_name: "enaQueueCount"))
     InstanceSecondaryInterfaceAttachment.struct_class = Types::InstanceSecondaryInterfaceAttachment
+
+    InstanceSecondaryInterfaceIpv6Address.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "ipv6Address"))
+    InstanceSecondaryInterfaceIpv6Address.struct_class = Types::InstanceSecondaryInterfaceIpv6Address
+
+    InstanceSecondaryInterfaceIpv6AddressList.member = Shapes::ShapeRef.new(shape: InstanceSecondaryInterfaceIpv6Address, location_name: "item")
+
+    InstanceSecondaryInterfaceIpv6AddressListRequest.member = Shapes::ShapeRef.new(shape: InstanceSecondaryInterfaceIpv6AddressRequest, location_name: "item")
+
+    InstanceSecondaryInterfaceIpv6AddressRequest.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6Address"))
+    InstanceSecondaryInterfaceIpv6AddressRequest.struct_class = Types::InstanceSecondaryInterfaceIpv6AddressRequest
 
     InstanceSecondaryInterfaceList.member = Shapes::ShapeRef.new(shape: InstanceSecondaryInterface, location_name: "item")
 
@@ -14457,9 +15071,13 @@ module Aws::EC2
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:device_index, Shapes::ShapeRef.new(shape: Integer, location_name: "DeviceIndex"))
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:private_ip_addresses, Shapes::ShapeRef.new(shape: InstanceSecondaryInterfacePrivateIpAddressListRequest, location_name: "PrivateIpAddress"))
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:private_ip_address_count, Shapes::ShapeRef.new(shape: Integer, location_name: "PrivateIpAddressCount"))
+    InstanceSecondaryInterfaceSpecificationRequest.add_member(:ipv_6_addresses, Shapes::ShapeRef.new(shape: InstanceSecondaryInterfaceIpv6AddressListRequest, location_name: "Ipv6Address"))
+    InstanceSecondaryInterfaceSpecificationRequest.add_member(:ipv_6_address_count, Shapes::ShapeRef.new(shape: Integer, location_name: "Ipv6AddressCount"))
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "SecondarySubnetId"))
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:interface_type, Shapes::ShapeRef.new(shape: SecondaryInterfaceType, location_name: "InterfaceType"))
     InstanceSecondaryInterfaceSpecificationRequest.add_member(:network_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "NetworkCardIndex"))
+    InstanceSecondaryInterfaceSpecificationRequest.add_member(:ena_queue_count, Shapes::ShapeRef.new(shape: Integer, location_name: "EnaQueueCount"))
+    InstanceSecondaryInterfaceSpecificationRequest.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryInterfaceVlanMode, location_name: "VlanMode"))
     InstanceSecondaryInterfaceSpecificationRequest.struct_class = Types::InstanceSecondaryInterfaceSpecificationRequest
 
     InstanceSet.member = Shapes::ShapeRef.new(shape: InstanceTopology, location_name: "item")
@@ -15349,6 +15967,7 @@ module Aws::EC2
     LaunchTemplateEbsBlockDevice.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "throughput"))
     LaunchTemplateEbsBlockDevice.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeInitializationRate"))
     LaunchTemplateEbsBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    LaunchTemplateEbsBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     LaunchTemplateEbsBlockDevice.struct_class = Types::LaunchTemplateEbsBlockDevice
 
     LaunchTemplateEbsBlockDeviceRequest.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "Encrypted"))
@@ -15361,6 +15980,7 @@ module Aws::EC2
     LaunchTemplateEbsBlockDeviceRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     LaunchTemplateEbsBlockDeviceRequest.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     LaunchTemplateEbsBlockDeviceRequest.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "EbsCardIndex"))
+    LaunchTemplateEbsBlockDeviceRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
     LaunchTemplateEbsBlockDeviceRequest.struct_class = Types::LaunchTemplateEbsBlockDeviceRequest
 
     LaunchTemplateElasticInferenceAccelerator.add_member(:type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Type"))
@@ -15494,6 +16114,10 @@ module Aws::EC2
     LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
     LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:interface_type, Shapes::ShapeRef.new(shape: SecondaryInterfaceType, location_name: "interfaceType"))
     LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:network_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "networkCardIndex"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:ipv_6_addresses, Shapes::ShapeRef.new(shape: LaunchTemplateSecondaryInterfaceIpv6AddressList, location_name: "ipv6AddressSet"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:ipv_6_address_count, Shapes::ShapeRef.new(shape: Integer, location_name: "ipv6AddressCount"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:ena_queue_count, Shapes::ShapeRef.new(shape: Integer, location_name: "enaQueueCount"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecification.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryInterfaceVlanMode, location_name: "vlanMode"))
     LaunchTemplateInstanceSecondaryInterfaceSpecification.struct_class = Types::LaunchTemplateInstanceSecondaryInterfaceSpecification
 
     LaunchTemplateInstanceSecondaryInterfaceSpecificationList.member = Shapes::ShapeRef.new(shape: LaunchTemplateInstanceSecondaryInterfaceSpecification, location_name: "item")
@@ -15505,6 +16129,10 @@ module Aws::EC2
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "SecondarySubnetId"))
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:interface_type, Shapes::ShapeRef.new(shape: SecondaryInterfaceType, location_name: "InterfaceType"))
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:network_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "NetworkCardIndex"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:ipv_6_addresses, Shapes::ShapeRef.new(shape: LaunchTemplateSecondaryInterfaceIpv6AddressListRequest, location_name: "Ipv6Address"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:ipv_6_address_count, Shapes::ShapeRef.new(shape: Integer, location_name: "Ipv6AddressCount"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:ena_queue_count, Shapes::ShapeRef.new(shape: Integer, location_name: "EnaQueueCount"))
+    LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryInterfaceVlanMode, location_name: "VlanMode"))
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest.struct_class = Types::LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest
 
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestList.member = Shapes::ShapeRef.new(shape: LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest, location_name: "InstanceSecondaryInterfaceSpecification")
@@ -15572,6 +16200,16 @@ module Aws::EC2
     LaunchTemplatePrivateDnsNameOptionsRequest.add_member(:enable_resource_name_dns_a_record, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableResourceNameDnsARecord"))
     LaunchTemplatePrivateDnsNameOptionsRequest.add_member(:enable_resource_name_dns_aaaa_record, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableResourceNameDnsAAAARecord"))
     LaunchTemplatePrivateDnsNameOptionsRequest.struct_class = Types::LaunchTemplatePrivateDnsNameOptionsRequest
+
+    LaunchTemplateSecondaryInterfaceIpv6Address.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "ipv6Address"))
+    LaunchTemplateSecondaryInterfaceIpv6Address.struct_class = Types::LaunchTemplateSecondaryInterfaceIpv6Address
+
+    LaunchTemplateSecondaryInterfaceIpv6AddressList.member = Shapes::ShapeRef.new(shape: LaunchTemplateSecondaryInterfaceIpv6Address, location_name: "item")
+
+    LaunchTemplateSecondaryInterfaceIpv6AddressListRequest.member = Shapes::ShapeRef.new(shape: LaunchTemplateSecondaryInterfaceIpv6AddressRequest, location_name: "item")
+
+    LaunchTemplateSecondaryInterfaceIpv6AddressRequest.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6Address"))
+    LaunchTemplateSecondaryInterfaceIpv6AddressRequest.struct_class = Types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest
 
     LaunchTemplateSet.member = Shapes::ShapeRef.new(shape: LaunchTemplate, location_name: "item")
 
@@ -15891,6 +16529,11 @@ module Aws::EC2
     MarketplaceProductCodeList.member = Shapes::ShapeRef.new(shape: MarketplaceProductCode, location_name: "item")
 
     MarketplaceProductCodeRequestList.member = Shapes::ShapeRef.new(shape: MarketplaceProductCodeRequest, location_name: "item")
+
+    MaxRulesUpdate.add_member(:value, Shapes::ShapeRef.new(shape: Integer, location_name: "value"))
+    MaxRulesUpdate.add_member(:status, Shapes::ShapeRef.new(shape: MaxRulesUpdateStatusCode, location_name: "status"))
+    MaxRulesUpdate.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
+    MaxRulesUpdate.struct_class = Types::MaxRulesUpdate
 
     MediaAcceleratorInfo.add_member(:accelerators, Shapes::ShapeRef.new(shape: MediaDeviceInfoList, location_name: "accelerators"))
     MediaAcceleratorInfo.add_member(:total_media_memory_in_mi_b, Shapes::ShapeRef.new(shape: TotalMediaMemory, location_name: "totalMediaMemoryInMiB"))
@@ -16536,6 +17179,15 @@ module Aws::EC2
     ModifyRouteServerResult.add_member(:route_server, Shapes::ShapeRef.new(shape: RouteServer, location_name: "routeServer"))
     ModifyRouteServerResult.struct_class = Types::ModifyRouteServerResult
 
+    ModifySecurityGroupAttributeRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
+    ModifySecurityGroupAttributeRequest.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxRules"))
+    ModifySecurityGroupAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    ModifySecurityGroupAttributeRequest.struct_class = Types::ModifySecurityGroupAttributeRequest
+
+    ModifySecurityGroupAttributeResult.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, location_name: "groupId"))
+    ModifySecurityGroupAttributeResult.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
+    ModifySecurityGroupAttributeResult.struct_class = Types::ModifySecurityGroupAttributeResult
+
     ModifySecurityGroupRulesRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
     ModifySecurityGroupRulesRequest.add_member(:security_group_rules, Shapes::ShapeRef.new(shape: SecurityGroupRuleUpdateList, required: true, location_name: "SecurityGroupRule"))
     ModifySecurityGroupRulesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
@@ -16874,6 +17526,8 @@ module Aws::EC2
     ModifyVolumeRequest.add_member(:iops, Shapes::ShapeRef.new(shape: Integer, location_name: "Iops"))
     ModifyVolumeRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     ModifyVolumeRequest.add_member(:multi_attach_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MultiAttachEnabled"))
+    ModifyVolumeRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationModifyRequest, location_name: "MultiAvailabilityZoneConfiguration"))
+    ModifyVolumeRequest.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "TrimOnAttach"))
     ModifyVolumeRequest.struct_class = Types::ModifyVolumeRequest
 
     ModifyVolumeResult.add_member(:volume_modification, Shapes::ShapeRef.new(shape: VolumeModification, location_name: "volumeModification"))
@@ -17124,6 +17778,25 @@ module Aws::EC2
 
     MovingAddressStatusSet.member = Shapes::ShapeRef.new(shape: MovingAddressStatus, location_name: "item")
 
+    MultiAvailabilityZoneStatusDetails.add_member(:replication_data_state, Shapes::ShapeRef.new(shape: ReplicationDataState, location_name: "replicationDataState"))
+    MultiAvailabilityZoneStatusDetails.add_member(:failover_readiness, Shapes::ShapeRef.new(shape: FailoverReadiness, location_name: "failoverReadiness"))
+    MultiAvailabilityZoneStatusDetails.add_member(:catchup_progress, Shapes::ShapeRef.new(shape: CatchupProgress, location_name: "catchupProgress"))
+    MultiAvailabilityZoneStatusDetails.add_member(:catchup_total_bytes, Shapes::ShapeRef.new(shape: Long, location_name: "catchupTotalBytes"))
+    MultiAvailabilityZoneStatusDetails.struct_class = Types::MultiAvailabilityZoneStatusDetails
+
+    MultiAvailabilityZoneVolumeConfiguration.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "configurationType"))
+    MultiAvailabilityZoneVolumeConfiguration.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZoneList, location_name: "standbyAvailabilityZoneSet", metadata: {"queryName" => "StandbyAvailabilityZone"}))
+    MultiAvailabilityZoneVolumeConfiguration.struct_class = Types::MultiAvailabilityZoneVolumeConfiguration
+
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "ConfigurationType"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:force_detach_standby, Shapes::ShapeRef.new(shape: Boolean, location_name: "ForceDetachStandby"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZonesRequestList, location_name: "StandbyAvailabilityZone"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.struct_class = Types::MultiAvailabilityZoneVolumeConfigurationModifyRequest
+
+    MultiAvailabilityZoneVolumeConfigurationRequest.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "ConfigurationType"))
+    MultiAvailabilityZoneVolumeConfigurationRequest.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZonesRequestList, location_name: "StandbyAvailabilityZone"))
+    MultiAvailabilityZoneVolumeConfigurationRequest.struct_class = Types::MultiAvailabilityZoneVolumeConfigurationRequest
+
     NatFlexCostAllocationPolicyDocument.add_member(:reporting_granularity, Shapes::ShapeRef.new(shape: FlexCostAllocationReportingGranularityList, required: true, location_name: "ReportingGranularity"))
     NatFlexCostAllocationPolicyDocument.add_member(:dimensions, Shapes::ShapeRef.new(shape: FlexCostAllocationCostDimensionList, required: true, location_name: "Dimensions"))
     NatFlexCostAllocationPolicyDocument.add_member(:cidr_range_specifications, Shapes::ShapeRef.new(shape: FlexCostAllocationCidrRangeSpecifications, location_name: "CidrRangeSpecifications"))
@@ -17241,6 +17914,13 @@ module Aws::EC2
     NetworkCardInfoList.member = Shapes::ShapeRef.new(shape: NetworkCardInfo, location_name: "item")
 
     NetworkCardInterfaceTypeList.member = Shapes::ShapeRef.new(shape: NetworkCardInterfaceType, location_name: "item")
+
+    NetworkFirewallAssociation.add_member(:firewall_arn, Shapes::ShapeRef.new(shape: FirewallArn, location_name: "firewallArn"))
+    NetworkFirewallAssociation.add_member(:firewall_onboarding_status, Shapes::ShapeRef.new(shape: FirewallOnboardingStatus, location_name: "firewallOnboardingStatus"))
+    NetworkFirewallAssociation.add_member(:firewall_mode, Shapes::ShapeRef.new(shape: FirewallMode, location_name: "firewallMode"))
+    NetworkFirewallAssociation.struct_class = Types::NetworkFirewallAssociation
+
+    NetworkFirewallAssociationSet.member = Shapes::ShapeRef.new(shape: NetworkFirewallAssociation, location_name: "item")
 
     NetworkFunctionAttachmentAZIdList.member = Shapes::ShapeRef.new(shape: String, location_name: "item")
 
@@ -17536,6 +18216,11 @@ module Aws::EC2
     OutpostLagIdSet.member = Shapes::ShapeRef.new(shape: OutpostLagId, location_name: "item")
 
     OutpostLagSet.member = Shapes::ShapeRef.new(shape: OutpostLag, location_name: "item")
+
+    OwnerOrganizationPath.add_member(:path, Shapes::ShapeRef.new(shape: String, location_name: "path"))
+    OwnerOrganizationPath.struct_class = Types::OwnerOrganizationPath
+
+    OwnerOrganizationPathList.member = Shapes::ShapeRef.new(shape: OwnerOrganizationPath, location_name: "item")
 
     OwnerStringList.member = Shapes::ShapeRef.new(shape: String, location_name: "Owner")
 
@@ -18182,6 +18867,13 @@ module Aws::EC2
     RejectTransitGatewayPeeringAttachmentResult.add_member(:transit_gateway_peering_attachment, Shapes::ShapeRef.new(shape: TransitGatewayPeeringAttachment, location_name: "transitGatewayPeeringAttachment"))
     RejectTransitGatewayPeeringAttachmentResult.struct_class = Types::RejectTransitGatewayPeeringAttachmentResult
 
+    RejectTransitGatewaySseConnectAttachmentRequest.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, required: true, location_name: "TransitGatewayAttachmentId"))
+    RejectTransitGatewaySseConnectAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    RejectTransitGatewaySseConnectAttachmentRequest.struct_class = Types::RejectTransitGatewaySseConnectAttachmentRequest
+
+    RejectTransitGatewaySseConnectAttachmentResult.add_member(:transit_gateway_attachment, Shapes::ShapeRef.new(shape: TransitGatewayAttachment, location_name: "transitGatewayAttachment"))
+    RejectTransitGatewaySseConnectAttachmentResult.struct_class = Types::RejectTransitGatewaySseConnectAttachmentResult
+
     RejectTransitGatewayVpcAttachmentRequest.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, required: true, location_name: "TransitGatewayAttachmentId"))
     RejectTransitGatewayVpcAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     RejectTransitGatewayVpcAttachmentRequest.struct_class = Types::RejectTransitGatewayVpcAttachmentRequest
@@ -18649,6 +19341,15 @@ module Aws::EC2
     ResetNetworkInterfaceAttributeRequest.add_member(:source_dest_check, Shapes::ShapeRef.new(shape: String, location_name: "sourceDestCheck"))
     ResetNetworkInterfaceAttributeRequest.struct_class = Types::ResetNetworkInterfaceAttributeRequest
 
+    ResetSecurityGroupAttributeRequest.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, required: true, location_name: "GroupId"))
+    ResetSecurityGroupAttributeRequest.add_member(:attribute, Shapes::ShapeRef.new(shape: SecurityGroupAttributeName, required: true, location_name: "Attribute"))
+    ResetSecurityGroupAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    ResetSecurityGroupAttributeRequest.struct_class = Types::ResetSecurityGroupAttributeRequest
+
+    ResetSecurityGroupAttributeResult.add_member(:group_id, Shapes::ShapeRef.new(shape: SecurityGroupId, location_name: "groupId"))
+    ResetSecurityGroupAttributeResult.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
+    ResetSecurityGroupAttributeResult.struct_class = Types::ResetSecurityGroupAttributeResult
+
     ResetSnapshotAttributeRequest.add_member(:attribute, Shapes::ShapeRef.new(shape: SnapshotAttributeName, required: true, location_name: "Attribute"))
     ResetSnapshotAttributeRequest.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, required: true, location_name: "SnapshotId"))
     ResetSnapshotAttributeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
@@ -18866,6 +19567,7 @@ module Aws::EC2
     Route.add_member(:core_network_arn, Shapes::ShapeRef.new(shape: CoreNetworkArn, location_name: "coreNetworkArn"))
     Route.add_member(:odb_network_arn, Shapes::ShapeRef.new(shape: OdbNetworkArn, location_name: "odbNetworkArn"))
     Route.add_member(:ip_address, Shapes::ShapeRef.new(shape: String, location_name: "ipAddress"))
+    Route.add_member(:igw_firewall, Shapes::ShapeRef.new(shape: IgwFirewall, location_name: "igwFirewall"))
     Route.struct_class = Types::Route
 
     RouteList.member = Shapes::ShapeRef.new(shape: Route, location_name: "item")
@@ -19283,12 +19985,15 @@ module Aws::EC2
     SecondaryInterface.add_member(:source_dest_check, Shapes::ShapeRef.new(shape: Boolean, location_name: "sourceDestCheck"))
     SecondaryInterface.add_member(:status, Shapes::ShapeRef.new(shape: SecondaryInterfaceStatus, location_name: "status"))
     SecondaryInterface.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    SecondaryInterface.add_member(:ipv_6_addresses, Shapes::ShapeRef.new(shape: SecondaryInterfaceIpv6AddressList, location_name: "ipv6AddressSet"))
+    SecondaryInterface.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryInterfaceVlanMode, location_name: "vlanMode"))
     SecondaryInterface.struct_class = Types::SecondaryInterface
 
     SecondaryInterfaceAttachment.add_member(:attachment_id, Shapes::ShapeRef.new(shape: String, location_name: "attachmentId"))
     SecondaryInterfaceAttachment.add_member(:attach_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "attachTime"))
     SecondaryInterfaceAttachment.add_member(:delete_on_termination, Shapes::ShapeRef.new(shape: Boolean, location_name: "deleteOnTermination"))
     SecondaryInterfaceAttachment.add_member(:device_index, Shapes::ShapeRef.new(shape: Integer, location_name: "deviceIndex"))
+    SecondaryInterfaceAttachment.add_member(:ena_queue_count, Shapes::ShapeRef.new(shape: Integer, location_name: "enaQueueCount"))
     SecondaryInterfaceAttachment.add_member(:instance_id, Shapes::ShapeRef.new(shape: String, location_name: "instanceId"))
     SecondaryInterfaceAttachment.add_member(:instance_owner_id, Shapes::ShapeRef.new(shape: String, location_name: "instanceOwnerId"))
     SecondaryInterfaceAttachment.add_member(:network_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "networkCardIndex"))
@@ -19301,6 +20006,11 @@ module Aws::EC2
     SecondaryInterfaceIpv4Address.struct_class = Types::SecondaryInterfaceIpv4Address
 
     SecondaryInterfaceIpv4AddressList.member = Shapes::ShapeRef.new(shape: SecondaryInterfaceIpv4Address, location_name: "item")
+
+    SecondaryInterfaceIpv6Address.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "ipv6Address"))
+    SecondaryInterfaceIpv6Address.struct_class = Types::SecondaryInterfaceIpv6Address
+
+    SecondaryInterfaceIpv6AddressList.member = Shapes::ShapeRef.new(shape: SecondaryInterfaceIpv6Address, location_name: "item")
 
     SecondaryInterfaceList.member = Shapes::ShapeRef.new(shape: SecondaryInterface, location_name: "item")
 
@@ -19318,11 +20028,95 @@ module Aws::EC2
     SecondaryNetwork.add_member(:secondary_network_arn, Shapes::ShapeRef.new(shape: String, location_name: "secondaryNetworkArn"))
     SecondaryNetwork.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
     SecondaryNetwork.add_member(:type, Shapes::ShapeRef.new(shape: SecondaryNetworkType, location_name: "type"))
+    SecondaryNetwork.add_member(:vlan_mode, Shapes::ShapeRef.new(shape: SecondaryNetworkVlanMode, location_name: "vlanMode"))
     SecondaryNetwork.add_member(:state, Shapes::ShapeRef.new(shape: SecondaryNetworkState, location_name: "state"))
     SecondaryNetwork.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
     SecondaryNetwork.add_member(:ipv_4_cidr_block_associations, Shapes::ShapeRef.new(shape: SecondaryNetworkIpv4CidrBlockAssociationList, location_name: "ipv4CidrBlockAssociationSet"))
     SecondaryNetwork.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    SecondaryNetwork.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "availabilityZone"))
+    SecondaryNetwork.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "availabilityZoneId"))
+    SecondaryNetwork.add_member(:default_native_vlan, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "defaultNativeVlan"))
     SecondaryNetwork.struct_class = Types::SecondaryNetwork
+
+    SecondaryNetworkAcl.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, location_name: "secondaryNetworkAclId"))
+    SecondaryNetworkAcl.add_member(:secondary_network_acl_arn, Shapes::ShapeRef.new(shape: String, location_name: "secondaryNetworkAclArn"))
+    SecondaryNetworkAcl.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, location_name: "secondaryNetworkId"))
+    SecondaryNetworkAcl.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    SecondaryNetworkAcl.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "availabilityZoneId"))
+    SecondaryNetworkAcl.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "availabilityZone"))
+    SecondaryNetworkAcl.add_member(:address_type, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAddressType, location_name: "addressType"))
+    SecondaryNetworkAcl.add_member(:state, Shapes::ShapeRef.new(shape: SecondaryNetworkAclState, location_name: "state"))
+    SecondaryNetworkAcl.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    SecondaryNetworkAcl.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    SecondaryNetworkAcl.struct_class = Types::SecondaryNetworkAcl
+
+    SecondaryNetworkAclAssociation.add_member(:secondary_network_acl_association_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationId, location_name: "secondaryNetworkAclAssociationId"))
+    SecondaryNetworkAclAssociation.add_member(:secondary_network_acl_association_arn, Shapes::ShapeRef.new(shape: String, location_name: "secondaryNetworkAclAssociationArn"))
+    SecondaryNetworkAclAssociation.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, location_name: "secondaryNetworkAclId"))
+    SecondaryNetworkAclAssociation.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
+    SecondaryNetworkAclAssociation.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    SecondaryNetworkAclAssociation.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "availabilityZoneId"))
+    SecondaryNetworkAclAssociation.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZoneName, location_name: "availabilityZone"))
+    SecondaryNetworkAclAssociation.add_member(:state, Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationState, location_name: "state"))
+    SecondaryNetworkAclAssociation.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    SecondaryNetworkAclAssociation.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    SecondaryNetworkAclAssociation.struct_class = Types::SecondaryNetworkAclAssociation
+
+    SecondaryNetworkAclAssociationIdList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociationId, location_name: "item")
+
+    SecondaryNetworkAclAssociationList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclAssociation, location_name: "item")
+
+    SecondaryNetworkAclEntry.add_member(:secondary_network_acl_id, Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, location_name: "secondaryNetworkAclId"))
+    SecondaryNetworkAclEntry.add_member(:rule_number, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "ruleNumber"))
+    SecondaryNetworkAclEntry.add_member(:protocol, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "protocol"))
+    SecondaryNetworkAclEntry.add_member(:port_range, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryPortRange, location_name: "portRange"))
+    SecondaryNetworkAclEntry.add_member(:icmp_type_code, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryIcmpTypeCode, location_name: "icmpTypeCode"))
+    SecondaryNetworkAclEntry.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv4CidrBlock"))
+    SecondaryNetworkAclEntry.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6CidrBlock"))
+    SecondaryNetworkAclEntry.add_member(:direction, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryDirection, location_name: "direction"))
+    SecondaryNetworkAclEntry.add_member(:action, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryAction, location_name: "action"))
+    SecondaryNetworkAclEntry.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    SecondaryNetworkAclEntry.struct_class = Types::SecondaryNetworkAclEntry
+
+    SecondaryNetworkAclEntryIcmpTypeCode.add_member(:code, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "code"))
+    SecondaryNetworkAclEntryIcmpTypeCode.add_member(:type, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "type"))
+    SecondaryNetworkAclEntryIcmpTypeCode.struct_class = Types::SecondaryNetworkAclEntryIcmpTypeCode
+
+    SecondaryNetworkAclEntryIcmpTypeCodeRequest.add_member(:code, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Code"))
+    SecondaryNetworkAclEntryIcmpTypeCodeRequest.add_member(:type, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Type"))
+    SecondaryNetworkAclEntryIcmpTypeCodeRequest.struct_class = Types::SecondaryNetworkAclEntryIcmpTypeCodeRequest
+
+    SecondaryNetworkAclEntryKeyRequest.add_member(:direction, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryDirection, location_name: "Direction"))
+    SecondaryNetworkAclEntryKeyRequest.add_member(:rule_number, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "RuleNumber"))
+    SecondaryNetworkAclEntryKeyRequest.struct_class = Types::SecondaryNetworkAclEntryKeyRequest
+
+    SecondaryNetworkAclEntryKeyRequestList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryKeyRequest, location_name: "item")
+
+    SecondaryNetworkAclEntryList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntry, location_name: "item")
+
+    SecondaryNetworkAclEntryPortRange.add_member(:from, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "from"))
+    SecondaryNetworkAclEntryPortRange.add_member(:to, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "to"))
+    SecondaryNetworkAclEntryPortRange.struct_class = Types::SecondaryNetworkAclEntryPortRange
+
+    SecondaryNetworkAclEntryPortRangeRequest.add_member(:from, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "From"))
+    SecondaryNetworkAclEntryPortRangeRequest.add_member(:to, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "To"))
+    SecondaryNetworkAclEntryPortRangeRequest.struct_class = Types::SecondaryNetworkAclEntryPortRangeRequest
+
+    SecondaryNetworkAclEntryRequest.add_member(:action, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryAction, location_name: "Action"))
+    SecondaryNetworkAclEntryRequest.add_member(:direction, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryDirection, location_name: "Direction"))
+    SecondaryNetworkAclEntryRequest.add_member(:icmp_type_code, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryIcmpTypeCodeRequest, location_name: "IcmpTypeCode"))
+    SecondaryNetworkAclEntryRequest.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4CidrBlock"))
+    SecondaryNetworkAclEntryRequest.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6CidrBlock"))
+    SecondaryNetworkAclEntryRequest.add_member(:port_range, Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryPortRangeRequest, location_name: "PortRange"))
+    SecondaryNetworkAclEntryRequest.add_member(:protocol, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Protocol"))
+    SecondaryNetworkAclEntryRequest.add_member(:rule_number, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "RuleNumber"))
+    SecondaryNetworkAclEntryRequest.struct_class = Types::SecondaryNetworkAclEntryRequest
+
+    SecondaryNetworkAclEntryRequestList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclEntryRequest, location_name: "item")
+
+    SecondaryNetworkAclIdList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAclId, location_name: "item")
+
+    SecondaryNetworkAclList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkAcl, location_name: "item")
 
     SecondaryNetworkIdList.member = Shapes::ShapeRef.new(shape: SecondaryNetworkId, location_name: "item")
 
@@ -19347,6 +20141,7 @@ module Aws::EC2
     SecondarySubnet.add_member(:state, Shapes::ShapeRef.new(shape: SecondarySubnetState, location_name: "state"))
     SecondarySubnet.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
     SecondarySubnet.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    SecondarySubnet.add_member(:ipv_6_cidr_block_associations, Shapes::ShapeRef.new(shape: SecondarySubnetIpv6CidrBlockAssociationList, location_name: "ipv6CidrBlockAssociationSet"))
     SecondarySubnet.struct_class = Types::SecondarySubnet
 
     SecondarySubnetIdList.member = Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "item")
@@ -19359,6 +20154,14 @@ module Aws::EC2
 
     SecondarySubnetIpv4CidrBlockAssociationList.member = Shapes::ShapeRef.new(shape: SecondarySubnetIpv4CidrBlockAssociation, location_name: "item")
 
+    SecondarySubnetIpv6CidrBlockAssociation.add_member(:association_id, Shapes::ShapeRef.new(shape: SecondarySubnetCidrAssociationId, location_name: "associationId"))
+    SecondarySubnetIpv6CidrBlockAssociation.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6CidrBlock"))
+    SecondarySubnetIpv6CidrBlockAssociation.add_member(:state, Shapes::ShapeRef.new(shape: SecondarySubnetCidrBlockAssociationState, location_name: "state"))
+    SecondarySubnetIpv6CidrBlockAssociation.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    SecondarySubnetIpv6CidrBlockAssociation.struct_class = Types::SecondarySubnetIpv6CidrBlockAssociation
+
+    SecondarySubnetIpv6CidrBlockAssociationList.member = Shapes::ShapeRef.new(shape: SecondarySubnetIpv6CidrBlockAssociation, location_name: "item")
+
     SecondarySubnetList.member = Shapes::ShapeRef.new(shape: SecondarySubnet, location_name: "item")
 
     SecureBlobAttributeValue.add_member(:value, Shapes::ShapeRef.new(shape: SecureBlob, location_name: "value"))
@@ -19369,6 +20172,8 @@ module Aws::EC2
     SecurityGroup.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     SecurityGroup.add_member(:vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "vpcId"))
     SecurityGroup.add_member(:security_group_arn, Shapes::ShapeRef.new(shape: String, location_name: "securityGroupArn"))
+    SecurityGroup.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "maxRules"))
+    SecurityGroup.add_member(:max_rules_update, Shapes::ShapeRef.new(shape: MaxRulesUpdate, location_name: "maxRulesUpdate"))
     SecurityGroup.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
     SecurityGroup.add_member(:group_name, Shapes::ShapeRef.new(shape: String, location_name: "groupName"))
     SecurityGroup.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "groupDescription"))
@@ -19381,6 +20186,7 @@ module Aws::EC2
     SecurityGroupForVpc.add_member(:group_id, Shapes::ShapeRef.new(shape: String, location_name: "groupId"))
     SecurityGroupForVpc.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     SecurityGroupForVpc.add_member(:primary_vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "primaryVpcId"))
+    SecurityGroupForVpc.add_member(:max_rules, Shapes::ShapeRef.new(shape: Integer, location_name: "maxRules"))
     SecurityGroupForVpc.struct_class = Types::SecurityGroupForVpc
 
     SecurityGroupForVpcList.member = Shapes::ShapeRef.new(shape: SecurityGroupForVpc, location_name: "item")
@@ -19831,6 +20637,18 @@ module Aws::EC2
 
     StaleSecurityGroupSet.member = Shapes::ShapeRef.new(shape: StaleSecurityGroup, location_name: "item")
 
+    StandbyVolumeAvailabilityZone.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "availabilityZone"))
+    StandbyVolumeAvailabilityZone.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "availabilityZoneId"))
+    StandbyVolumeAvailabilityZone.struct_class = Types::StandbyVolumeAvailabilityZone
+
+    StandbyVolumeAvailabilityZoneList.member = Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZone, location_name: "item")
+
+    StandbyVolumeAvailabilityZoneRequest.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "AvailabilityZone"))
+    StandbyVolumeAvailabilityZoneRequest.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "AvailabilityZoneId"))
+    StandbyVolumeAvailabilityZoneRequest.struct_class = Types::StandbyVolumeAvailabilityZoneRequest
+
+    StandbyVolumeAvailabilityZonesRequestList.member = Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZoneRequest, location_name: "StandbyAvailabilityZone")
+
     StartDeclarativePoliciesReportRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     StartDeclarativePoliciesReportRequest.add_member(:s3_bucket, Shapes::ShapeRef.new(shape: String, required: true, location_name: "S3Bucket"))
     StartDeclarativePoliciesReportRequest.add_member(:s3_prefix, Shapes::ShapeRef.new(shape: String, location_name: "S3Prefix"))
@@ -19926,6 +20744,7 @@ module Aws::EC2
     Subnet.add_member(:private_dns_name_options_on_launch, Shapes::ShapeRef.new(shape: PrivateDnsNameOptionsOnLaunch, location_name: "privateDnsNameOptionsOnLaunch"))
     Subnet.add_member(:block_public_access_states, Shapes::ShapeRef.new(shape: BlockPublicAccessStates, location_name: "blockPublicAccessStates"))
     Subnet.add_member(:type, Shapes::ShapeRef.new(shape: String, location_name: "type"))
+    Subnet.add_member(:network_firewall_connectivity_type, Shapes::ShapeRef.new(shape: NetworkFirewallConnectivityType, location_name: "networkFirewallConnectivityType"))
     Subnet.add_member(:subnet_id, Shapes::ShapeRef.new(shape: String, location_name: "subnetId"))
     Subnet.add_member(:state, Shapes::ShapeRef.new(shape: SubnetState, location_name: "state"))
     Subnet.add_member(:vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "vpcId"))
@@ -21181,6 +22000,195 @@ module Aws::EC2
 
     VgwTelemetryList.member = Shapes::ShapeRef.new(shape: VgwTelemetry, location_name: "item")
 
+    VirtualEdgeNetworkGateway.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, location_name: "virtualEdgeNetworkGatewayId"))
+    VirtualEdgeNetworkGateway.add_member(:virtual_edge_network_gateway_arn, Shapes::ShapeRef.new(shape: String, location_name: "virtualEdgeNetworkGatewayArn"))
+    VirtualEdgeNetworkGateway.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkGateway.add_member(:secondary_network_id, Shapes::ShapeRef.new(shape: SecondaryNetworkId, location_name: "secondaryNetworkId"))
+    VirtualEdgeNetworkGateway.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VirtualEdgeNetworkGateway.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VirtualEdgeNetworkGateway.add_member(:state, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayState, location_name: "state"))
+    VirtualEdgeNetworkGateway.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    VirtualEdgeNetworkGateway.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    VirtualEdgeNetworkGateway.struct_class = Types::VirtualEdgeNetworkGateway
+
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, location_name: "virtualEdgeNetworkGatewayId"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:ipam_pool_id, Shapes::ShapeRef.new(shape: IpamPoolId, location_name: "ipamPoolId"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:ipv_4_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv4CidrBlock"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:ipv_6_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6CidrBlock"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:state, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisementState, location_name: "state"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.add_member(:types, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList, location_name: "typeSet"))
+    VirtualEdgeNetworkGatewayAllowedAdvertisement.struct_class = Types::VirtualEdgeNetworkGatewayAllowedAdvertisement
+
+    VirtualEdgeNetworkGatewayAllowedAdvertisementList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisement, location_name: "item")
+
+    VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayAllowedAdvertisementType, location_name: "item")
+
+    VirtualEdgeNetworkGatewayDestinationCidrBlockList.member = Shapes::ShapeRef.new(shape: String, location_name: "item")
+
+    VirtualEdgeNetworkGatewayIdList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, location_name: "item")
+
+    VirtualEdgeNetworkGatewayList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGateway, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRoute.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, location_name: "virtualEdgeNetworkGatewayRouteTableId"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:ipv_4_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv4DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:ipv_6_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:target_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetType, location_name: "targetType"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:targets, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetList, location_name: "targetSet"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:reachability_scopes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteReachabilityScopeList, location_name: "reachabilityScopeSet"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:route_preference, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRoutePreference, location_name: "routePreference"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:mtu, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "mtu"))
+    VirtualEdgeNetworkGatewayRoute.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkGatewayRoute.struct_class = Types::VirtualEdgeNetworkGatewayRoute
+
+    VirtualEdgeNetworkGatewayRouteFibEntry.add_member(:ipv_4_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv4DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteFibEntry.add_member(:ipv_6_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteFibEntry.add_member(:target_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetType, location_name: "targetType"))
+    VirtualEdgeNetworkGatewayRouteFibEntry.add_member(:targets, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetList, location_name: "targetSet"))
+    VirtualEdgeNetworkGatewayRouteFibEntry.add_member(:mtu, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "mtu"))
+    VirtualEdgeNetworkGatewayRouteFibEntry.struct_class = Types::VirtualEdgeNetworkGatewayRouteFibEntry
+
+    VirtualEdgeNetworkGatewayRouteFibEntryList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteFibEntry, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRoute, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteReachabilityScopeList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteReachabilityScope, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:ipv_4_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:ipv_6_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:target_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetType, location_name: "TargetType"))
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:targets, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetRequestList, location_name: "Target"))
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:reachability_scopes, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteReachabilityScopeList, location_name: "ReachabilityScope"))
+    VirtualEdgeNetworkGatewayRouteRequest.add_member(:route_preference, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "RoutePreference"))
+    VirtualEdgeNetworkGatewayRouteRequest.struct_class = Types::VirtualEdgeNetworkGatewayRouteRequest
+
+    VirtualEdgeNetworkGatewayRouteRequestList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteRequest, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:ipv_4_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv4DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:ipv_6_destination_cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "ipv6DestinationCidrBlock"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:target_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetType, location_name: "targetType"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:targets, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetList, location_name: "targetSet"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:announcement_target, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteAnnouncementTarget, location_name: "announcementTarget"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:border_scope, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteBorderScope, location_name: "borderScope"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:internet_scope, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteInternetScope, location_name: "internetScope"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:prepend_count, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "prependCount"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:route_preference, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRoutePreference, location_name: "routePreference"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:origin, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteOrigin, location_name: "origin"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:status, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteStatus, location_name: "status"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:as_path_length, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "asPathLength"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:med, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "med"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:local_pref, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "localPref"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:mtu, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "mtu"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:filtered, Shapes::ShapeRef.new(shape: Boolean, location_name: "filtered"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.add_member(:filtered_reason, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteFilteredReason, location_name: "filteredReason"))
+    VirtualEdgeNetworkGatewayRouteRibEntry.struct_class = Types::VirtualEdgeNetworkGatewayRouteRibEntry
+
+    VirtualEdgeNetworkGatewayRouteRibEntryList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteRibEntry, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, location_name: "virtualEdgeNetworkGatewayRouteTableId"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:virtual_edge_network_gateway_route_table_arn, Shapes::ShapeRef.new(shape: String, location_name: "virtualEdgeNetworkGatewayRouteTableArn"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:virtual_edge_network_gateway_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayId, location_name: "virtualEdgeNetworkGatewayId"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:address_type, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAddressType, location_name: "addressType"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:state, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableState, location_name: "state"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    VirtualEdgeNetworkGatewayRouteTable.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    VirtualEdgeNetworkGatewayRouteTable.struct_class = Types::VirtualEdgeNetworkGatewayRouteTable
+
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:virtual_edge_network_gateway_route_table_association_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationId, location_name: "virtualEdgeNetworkGatewayRouteTableAssociationId"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:virtual_edge_network_gateway_route_table_association_arn, Shapes::ShapeRef.new(shape: String, location_name: "virtualEdgeNetworkGatewayRouteTableAssociationArn"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:virtual_edge_network_gateway_route_table_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, location_name: "virtualEdgeNetworkGatewayRouteTableId"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:bgp_options, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions, location_name: "bgpOptions"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:state, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationState, location_name: "state"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    VirtualEdgeNetworkGatewayRouteTableAssociation.struct_class = Types::VirtualEdgeNetworkGatewayRouteTableAssociation
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions.add_member(:route_propagation_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "routePropagationEnabled"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions.add_member(:route_filter, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter, location_name: "routeFilter"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions.struct_class = Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest.add_member(:route_propagation_enabled, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "RoutePropagationEnabled"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest.add_member(:route_filter, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest, location_name: "RouteFilter"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest.struct_class = Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationIdList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociationId, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableAssociation, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter.add_member(:max_prefix_length, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "maxPrefixLength"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter.struct_class = Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter
+
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest.add_member(:max_prefix_length, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "MaxPrefixLength"))
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest.struct_class = Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest
+
+    VirtualEdgeNetworkGatewayRouteTableIdList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTableId, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTableList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTable, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTarget.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
+    VirtualEdgeNetworkGatewayRouteTarget.add_member(:secondary_interface_id, Shapes::ShapeRef.new(shape: SecondaryInterfaceId, location_name: "secondaryInterfaceId"))
+    VirtualEdgeNetworkGatewayRouteTarget.add_member(:ipv_4_address, Shapes::ShapeRef.new(shape: String, location_name: "ipv4Address"))
+    VirtualEdgeNetworkGatewayRouteTarget.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "ipv6Address"))
+    VirtualEdgeNetworkGatewayRouteTarget.add_member(:weight, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteWeight, location_name: "weight"))
+    VirtualEdgeNetworkGatewayRouteTarget.struct_class = Types::VirtualEdgeNetworkGatewayRouteTarget
+
+    VirtualEdgeNetworkGatewayRouteTargetList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTarget, location_name: "item")
+
+    VirtualEdgeNetworkGatewayRouteTargetRequest.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "SecondarySubnetId"))
+    VirtualEdgeNetworkGatewayRouteTargetRequest.add_member(:secondary_interface_id, Shapes::ShapeRef.new(shape: SecondaryInterfaceId, location_name: "SecondaryInterfaceId"))
+    VirtualEdgeNetworkGatewayRouteTargetRequest.add_member(:ipv_4_address, Shapes::ShapeRef.new(shape: String, location_name: "Ipv4Address"))
+    VirtualEdgeNetworkGatewayRouteTargetRequest.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: String, location_name: "Ipv6Address"))
+    VirtualEdgeNetworkGatewayRouteTargetRequest.add_member(:weight, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteWeight, location_name: "Weight"))
+    VirtualEdgeNetworkGatewayRouteTargetRequest.struct_class = Types::VirtualEdgeNetworkGatewayRouteTargetRequest
+
+    VirtualEdgeNetworkGatewayRouteTargetRequestList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkGatewayRouteTargetRequest, location_name: "item")
+
+    VirtualEdgeNetworkRouteServerPeer.add_member(:virtual_edge_network_route_server_peer_id, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerId, location_name: "virtualEdgeNetworkRouteServerPeerId"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:virtual_edge_network_route_server_peer_arn, Shapes::ShapeRef.new(shape: String, location_name: "virtualEdgeNetworkRouteServerPeerArn"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:secondary_subnet_id, Shapes::ShapeRef.new(shape: SecondarySubnetId, location_name: "secondarySubnetId"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:amazon_side_asn, Shapes::ShapeRef.new(shape: Long, location_name: "amazonSideAsn"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:ipv_4_peer_address_range, Shapes::ShapeRef.new(shape: String, location_name: "ipv4PeerAddressRange"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:ipv_6_peer_address_range, Shapes::ShapeRef.new(shape: String, location_name: "ipv6PeerAddressRange"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:bgp_options, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerBgpOptions, location_name: "bgpOptions"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:state, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerState, location_name: "state"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:state_reason, Shapes::ShapeRef.new(shape: String, location_name: "stateReason"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
+    VirtualEdgeNetworkRouteServerPeer.add_member(:route_server_endpoint, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerEndpoint, location_name: "routeServerEndpoint"))
+    VirtualEdgeNetworkRouteServerPeer.struct_class = Types::VirtualEdgeNetworkRouteServerPeer
+
+    VirtualEdgeNetworkRouteServerPeerBfdConfiguration.add_member(:duration, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "duration"))
+    VirtualEdgeNetworkRouteServerPeerBfdConfiguration.add_member(:multiplier, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "multiplier"))
+    VirtualEdgeNetworkRouteServerPeerBfdConfiguration.struct_class = Types::VirtualEdgeNetworkRouteServerPeerBfdConfiguration
+
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest.add_member(:duration, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Duration"))
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest.add_member(:multiplier, Shapes::ShapeRef.new(shape: BoxedInteger, location_name: "Multiplier"))
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest.struct_class = Types::VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest
+
+    VirtualEdgeNetworkRouteServerPeerBgpOptions.add_member(:peer_asn, Shapes::ShapeRef.new(shape: Long, location_name: "peerAsn"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptions.add_member(:peer_liveness_detection, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerLivenessDetection, location_name: "peerLivenessDetection"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptions.add_member(:bfd_configuration, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerBfdConfiguration, location_name: "bfdConfiguration"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptions.struct_class = Types::VirtualEdgeNetworkRouteServerPeerBgpOptions
+
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest.add_member(:peer_asn, Shapes::ShapeRef.new(shape: BoxedLong, required: true, location_name: "PeerAsn"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest.add_member(:peer_liveness_detection, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerLivenessDetection, location_name: "PeerLivenessDetection"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest.add_member(:bfd_configuration, Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest, location_name: "BfdConfiguration"))
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest.struct_class = Types::VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest
+
+    VirtualEdgeNetworkRouteServerPeerIdList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeerId, location_name: "item")
+
+    VirtualEdgeNetworkRouteServerPeerList.member = Shapes::ShapeRef.new(shape: VirtualEdgeNetworkRouteServerPeer, location_name: "item")
+
     VirtualizationTypeList.member = Shapes::ShapeRef.new(shape: VirtualizationType, location_name: "item")
 
     VirtualizationTypeSet.member = Shapes::ShapeRef.new(shape: VirtualizationType, location_name: "item")
@@ -21197,8 +22205,11 @@ module Aws::EC2
     Volume.add_member(:sse_type, Shapes::ShapeRef.new(shape: SSEType, location_name: "sseType"))
     Volume.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
     Volume.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeInitializationRate"))
+    Volume.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacementResponse, location_name: "volumePlacement"))
     Volume.add_member(:volume_arn, Shapes::ShapeRef.new(shape: String, location_name: "volumeArn"))
     Volume.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    Volume.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
+    Volume.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "trimOnAttach"))
     Volume.add_member(:volume_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeId"))
     Volume.add_member(:size, Shapes::ShapeRef.new(shape: Integer, location_name: "size"))
     Volume.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: String, location_name: "snapshotId"))
@@ -21214,6 +22225,9 @@ module Aws::EC2
     VolumeAttachment.add_member(:associated_resource, Shapes::ShapeRef.new(shape: String, location_name: "associatedResource"))
     VolumeAttachment.add_member(:instance_owning_service, Shapes::ShapeRef.new(shape: String, location_name: "instanceOwningService"))
     VolumeAttachment.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    VolumeAttachment.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VolumeAttachment.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VolumeAttachment.add_member(:trim_state, Shapes::ShapeRef.new(shape: TrimState, location_name: "trimState"))
     VolumeAttachment.add_member(:volume_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeId"))
     VolumeAttachment.add_member(:instance_id, Shapes::ShapeRef.new(shape: String, location_name: "instanceId"))
     VolumeAttachment.add_member(:device, Shapes::ShapeRef.new(shape: String, location_name: "device"))
@@ -21225,6 +22239,17 @@ module Aws::EC2
 
     VolumeDetail.add_member(:size, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "size"))
     VolumeDetail.struct_class = Types::VolumeDetail
+
+    VolumeFailoverInfo.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
+    VolumeFailoverInfo.add_member(:source_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "sourceActiveAvailabilityZone"))
+    VolumeFailoverInfo.add_member(:source_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "sourceActiveAvailabilityZoneId"))
+    VolumeFailoverInfo.add_member(:source_standby_availability_zones, Shapes::ShapeRef.new(shape: FailoverAvailabilityZoneList, location_name: "sourceStandbyAvailabilityZoneSet"))
+    VolumeFailoverInfo.add_member(:target_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "targetActiveAvailabilityZone"))
+    VolumeFailoverInfo.add_member(:target_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "targetActiveAvailabilityZoneId"))
+    VolumeFailoverInfo.add_member(:target_standby_availability_zones, Shapes::ShapeRef.new(shape: FailoverAvailabilityZoneList, location_name: "targetStandbyAvailabilityZoneSet"))
+    VolumeFailoverInfo.struct_class = Types::VolumeFailoverInfo
+
+    VolumeFailoverInfoList.member = Shapes::ShapeRef.new(shape: VolumeFailoverInfo, location_name: "item")
 
     VolumeIdStringList.member = Shapes::ShapeRef.new(shape: VolumeId, location_name: "VolumeId")
 
@@ -21247,9 +22272,21 @@ module Aws::EC2
     VolumeModification.add_member(:start_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "startTime"))
     VolumeModification.add_member(:end_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "endTime"))
     VolumeModification.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
+    VolumeModification.add_member(:original_multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "originalMultiAvailabilityZoneConfiguration"))
+    VolumeModification.add_member(:target_multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "targetMultiAvailabilityZoneConfiguration"))
+    VolumeModification.add_member(:target_trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "targetTrimOnAttach"))
+    VolumeModification.add_member(:original_trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "originalTrimOnAttach"))
     VolumeModification.struct_class = Types::VolumeModification
 
     VolumeModificationList.member = Shapes::ShapeRef.new(shape: VolumeModification, location_name: "item")
+
+    VolumePlacement.add_member(:group_id, Shapes::ShapeRef.new(shape: PlacementGroupId, location_name: "GroupId"))
+    VolumePlacement.add_member(:partition_number, Shapes::ShapeRef.new(shape: Integer, location_name: "PartitionNumber"))
+    VolumePlacement.struct_class = Types::VolumePlacement
+
+    VolumePlacementResponse.add_member(:group_id, Shapes::ShapeRef.new(shape: PlacementGroupId, location_name: "groupId"))
+    VolumePlacementResponse.add_member(:partition_number, Shapes::ShapeRef.new(shape: Integer, location_name: "partitionNumber"))
+    VolumePlacementResponse.struct_class = Types::VolumePlacementResponse
 
     VolumeRecycleBinInfo.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
     VolumeRecycleBinInfo.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "volumeType"))
@@ -21266,6 +22303,7 @@ module Aws::EC2
     VolumeRecycleBinInfo.add_member(:create_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "createTime"))
     VolumeRecycleBinInfo.add_member(:recycle_bin_enter_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "recycleBinEnterTime"))
     VolumeRecycleBinInfo.add_member(:recycle_bin_exit_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "recycleBinExitTime"))
+    VolumeRecycleBinInfo.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     VolumeRecycleBinInfo.struct_class = Types::VolumeRecycleBinInfo
 
     VolumeRecycleBinInfoList.member = Shapes::ShapeRef.new(shape: VolumeRecycleBinInfo, location_name: "item")
@@ -21314,6 +22352,7 @@ module Aws::EC2
     VolumeStatusItem.add_member(:initialization_status_details, Shapes::ShapeRef.new(shape: InitializationStatusDetails, location_name: "initializationStatusDetails"))
     VolumeStatusItem.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
     VolumeStatusItem.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
+    VolumeStatusItem.add_member(:multi_availability_zone_status_details, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneStatusDetails, location_name: "multiAvailabilityZoneStatusDetails"))
     VolumeStatusItem.struct_class = Types::VolumeStatusItem
 
     VolumeStatusList.member = Shapes::ShapeRef.new(shape: VolumeStatusItem, location_name: "item")
@@ -21326,6 +22365,7 @@ module Aws::EC2
     Vpc.add_member(:encryption_control, Shapes::ShapeRef.new(shape: VpcEncryptionControl, location_name: "encryptionControl"))
     Vpc.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tagSet"))
     Vpc.add_member(:block_public_access_states, Shapes::ShapeRef.new(shape: BlockPublicAccessStates, location_name: "blockPublicAccessStates"))
+    Vpc.add_member(:network_firewall_associations, Shapes::ShapeRef.new(shape: NetworkFirewallAssociationSet, location_name: "networkFirewallAssociationSet"))
     Vpc.add_member(:vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "vpcId"))
     Vpc.add_member(:state, Shapes::ShapeRef.new(shape: VpcState, location_name: "state"))
     Vpc.add_member(:cidr_block, Shapes::ShapeRef.new(shape: String, location_name: "cidrBlock"))
@@ -21768,6 +22808,14 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: AcceptTransitGatewayPeeringAttachmentRequest)
         o.output = Shapes::ShapeRef.new(shape: AcceptTransitGatewayPeeringAttachmentResult)
+      end)
+
+      api.add_operation(:accept_transit_gateway_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AcceptTransitGatewaySseConnectAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AcceptTransitGatewaySseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: AcceptTransitGatewaySseConnectAttachmentResult)
       end)
 
       api.add_operation(:accept_transit_gateway_vpc_attachment, Seahorse::Model::Operation.new.tap do |o|
@@ -22810,6 +23858,30 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkResult)
       end)
 
+      api.add_operation(:create_secondary_network_acl, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSecondaryNetworkAcl"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclResult)
+      end)
+
+      api.add_operation(:create_secondary_network_acl_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSecondaryNetworkAclAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclAssociationResult)
+      end)
+
+      api.add_operation(:create_secondary_network_acl_entries, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSecondaryNetworkAclEntries"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclEntriesRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSecondaryNetworkAclEntriesResult)
+      end)
+
       api.add_operation(:create_secondary_subnet, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateSecondarySubnet"
         o.http_method = "POST"
@@ -23064,6 +24136,54 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: CreateVerifiedAccessTrustProviderRequest)
         o.output = Shapes::ShapeRef.new(shape: CreateVerifiedAccessTrustProviderResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_gateway, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkGateway"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_gateway_allowed_advertisement, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_gateway_route_table, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkGatewayRouteTable"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRouteTableRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRouteTableResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_gateway_route_table_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkGatewayRouteTableAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_gateway_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkGatewayRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkGatewayRoutesResult)
+      end)
+
+      api.add_operation(:create_virtual_edge_network_route_server_peer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateVirtualEdgeNetworkRouteServerPeer"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkRouteServerPeerRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateVirtualEdgeNetworkRouteServerPeerResult)
       end)
 
       api.add_operation(:create_volume, Seahorse::Model::Operation.new.tap do |o|
@@ -23626,6 +24746,30 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkResult)
       end)
 
+      api.add_operation(:delete_secondary_network_acl, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSecondaryNetworkAcl"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclResult)
+      end)
+
+      api.add_operation(:delete_secondary_network_acl_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSecondaryNetworkAclAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclAssociationResult)
+      end)
+
+      api.add_operation(:delete_secondary_network_acl_entries, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSecondaryNetworkAclEntries"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclEntriesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSecondaryNetworkAclEntriesResult)
+      end)
+
       api.add_operation(:delete_secondary_subnet, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteSecondarySubnet"
         o.http_method = "POST"
@@ -23872,6 +25016,54 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: DeleteVerifiedAccessTrustProviderRequest)
         o.output = Shapes::ShapeRef.new(shape: DeleteVerifiedAccessTrustProviderResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_gateway, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkGateway"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_gateway_allowed_advertisement, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_gateway_route_table, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkGatewayRouteTable"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRouteTableRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRouteTableResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_gateway_route_table_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_gateway_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkGatewayRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkGatewayRoutesResult)
+      end)
+
+      api.add_operation(:delete_virtual_edge_network_route_server_peer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteVirtualEdgeNetworkRouteServerPeer"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkRouteServerPeerRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteVirtualEdgeNetworkRouteServerPeerResult)
       end)
 
       api.add_operation(:delete_volume, Seahorse::Model::Operation.new.tap do |o|
@@ -25667,6 +26859,48 @@ module Aws::EC2
         )
       end)
 
+      api.add_operation(:describe_secondary_network_acl_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeSecondaryNetworkAclAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclAssociationsResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_secondary_network_acl_entries, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeSecondaryNetworkAclEntries"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclEntriesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclEntriesResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_secondary_network_acls, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeSecondaryNetworkAcls"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeSecondaryNetworkAclsResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:describe_secondary_networks, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DescribeSecondaryNetworks"
         o.http_method = "POST"
@@ -26201,6 +27435,118 @@ module Aws::EC2
         )
       end)
 
+      api.add_operation(:describe_virtual_edge_network_gateway_allowed_advertisements, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateway_route_table_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateway_route_table_fib, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayRouteTableFib"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableFibResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateway_route_table_rib, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayRouteTableRib"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTableRibResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateway_route_tables, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayRouteTables"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRouteTablesResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateway_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGatewayRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewayRoutesResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_gateways, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkGateways"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewaysRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkGatewaysResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_virtual_edge_network_route_server_peers, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeVirtualEdgeNetworkRouteServerPeers"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkRouteServerPeersRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeVirtualEdgeNetworkRouteServerPeersResult)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:describe_volume_attribute, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DescribeVolumeAttribute"
         o.http_method = "POST"
@@ -26535,6 +27881,22 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: DisableAwsNetworkPerformanceMetricSubscriptionRequest)
         o.output = Shapes::ShapeRef.new(shape: DisableAwsNetworkPerformanceMetricSubscriptionResult)
+      end)
+
+      api.add_operation(:disable_aws_organizations_feature, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableAwsOrganizationsFeature"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsFeatureRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsFeatureResult)
+      end)
+
+      api.add_operation(:disable_aws_organizations_management, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableAwsOrganizationsManagement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsManagementRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsManagementResult)
       end)
 
       api.add_operation(:disable_capacity_manager, Seahorse::Model::Operation.new.tap do |o|
@@ -26881,6 +28243,22 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: EnableAwsNetworkPerformanceMetricSubscriptionResult)
       end)
 
+      api.add_operation(:enable_aws_organizations_feature, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableAwsOrganizationsFeature"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsFeatureRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsFeatureResult)
+      end)
+
+      api.add_operation(:enable_aws_organizations_management, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableAwsOrganizationsManagement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsManagementRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsManagementResult)
+      end)
+
       api.add_operation(:enable_capacity_manager, Seahorse::Model::Operation.new.tap do |o|
         o.name = "EnableCapacityManager"
         o.http_method = "POST"
@@ -27089,6 +28467,14 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: ExportVerifiedAccessInstanceClientConfigurationResult)
       end)
 
+      api.add_operation(:failover_volumes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "FailoverVolumes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: FailoverVolumesRequest)
+        o.output = Shapes::ShapeRef.new(shape: FailoverVolumesResult)
+      end)
+
       api.add_operation(:get_active_vpn_tunnel_status, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetActiveVpnTunnelStatus"
         o.http_method = "POST"
@@ -27139,6 +28525,14 @@ module Aws::EC2
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:get_aws_organizations_feature_state, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAwsOrganizationsFeatureState"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetAwsOrganizationsFeatureStateRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetAwsOrganizationsFeatureStateResult)
       end)
 
       api.add_operation(:get_capacity_manager_attributes, Seahorse::Model::Operation.new.tap do |o|
@@ -28409,6 +29803,14 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: ModifyRouteServerResult)
       end)
 
+      api.add_operation(:modify_security_group_attribute, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifySecurityGroupAttribute"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifySecurityGroupAttributeRequest)
+        o.output = Shapes::ShapeRef.new(shape: ModifySecurityGroupAttributeResult)
+      end)
+
       api.add_operation(:modify_security_group_rules, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ModifySecurityGroupRules"
         o.http_method = "POST"
@@ -28913,6 +30315,14 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: RejectTransitGatewayPeeringAttachmentResult)
       end)
 
+      api.add_operation(:reject_transit_gateway_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RejectTransitGatewaySseConnectAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: RejectTransitGatewaySseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: RejectTransitGatewaySseConnectAttachmentResult)
+      end)
+
       api.add_operation(:reject_transit_gateway_vpc_attachment, Seahorse::Model::Operation.new.tap do |o|
         o.name = "RejectTransitGatewayVpcAttachment"
         o.http_method = "POST"
@@ -29103,6 +30513,14 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ResetNetworkInterfaceAttributeRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+      end)
+
+      api.add_operation(:reset_security_group_attribute, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ResetSecurityGroupAttribute"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ResetSecurityGroupAttributeRequest)
+        o.output = Shapes::ShapeRef.new(shape: ResetSecurityGroupAttributeResult)
       end)
 
       api.add_operation(:reset_snapshot_attribute, Seahorse::Model::Operation.new.tap do |o|

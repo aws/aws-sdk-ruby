@@ -283,6 +283,20 @@ module Aws::MarketplaceAgreement
     #   when payment is due after an invoice is issued.
     #   @return [Types::NetPaymentTerm]
     #
+    # @!attribute [rw] discount_pricing_term
+    #   The percentage discounts that a `PrincipalPurchaseAgreement` applies
+    #   to the buyer's base-offer prices for the covered products and
+    #   dimensions.
+    #   @return [Types::DiscountPricingTerm]
+    #
+    # @!attribute [rw] commitment_term
+    #   Defines the total pre-tax amount that the acceptor commits to spend
+    #   over the duration of the agreement. Charges under the other accepted
+    #   terms count toward the commitment. If those charges' total is less
+    #   than the commitment by the end of the agreement, the acceptor is
+    #   billed for the difference.
+    #   @return [Types::CommitmentTerm]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/AcceptedTerm AWS API Documentation
     #
     class AcceptedTerm < Struct.new(
@@ -299,6 +313,8 @@ module Aws::MarketplaceAgreement
       :fixed_upfront_pricing_term,
       :variable_payment_term,
       :net_payment_term,
+      :discount_pricing_term,
+      :commitment_term,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -317,6 +333,8 @@ module Aws::MarketplaceAgreement
       class FixedUpfrontPricingTerm < AcceptedTerm; end
       class VariablePaymentTerm < AcceptedTerm; end
       class NetPaymentTerm < AcceptedTerm; end
+      class DiscountPricingTerm < AcceptedTerm; end
+      class CommitmentTerm < AcceptedTerm; end
       class Unknown < AcceptedTerm; end
     end
 
@@ -878,6 +896,20 @@ module Aws::MarketplaceAgreement
     #   when payment is due after an invoice is issued.
     #   @return [Types::NetPaymentTerm]
     #
+    # @!attribute [rw] discount_pricing_term
+    #   The percentage discounts that a `PrincipalPurchaseAgreement` applies
+    #   to the buyer's base-offer prices for the covered products and
+    #   dimensions.
+    #   @return [Types::DiscountPricingTerm]
+    #
+    # @!attribute [rw] commitment_term
+    #   Defines the total pre-tax amount that the acceptor commits to spend
+    #   over the duration of the agreement. Charges under the other accepted
+    #   terms count toward the commitment. If those charges' total is less
+    #   than the commitment by the end of the agreement, the acceptor is
+    #   billed for the difference.
+    #   @return [Types::CommitmentTerm]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/AgreementRequestTerm AWS API Documentation
     #
     class AgreementRequestTerm < Struct.new(
@@ -894,6 +926,8 @@ module Aws::MarketplaceAgreement
       :fixed_upfront_pricing_term,
       :variable_payment_term,
       :net_payment_term,
+      :discount_pricing_term,
+      :commitment_term,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -912,6 +946,8 @@ module Aws::MarketplaceAgreement
       class FixedUpfrontPricingTerm < AgreementRequestTerm; end
       class VariablePaymentTerm < AgreementRequestTerm; end
       class NetPaymentTerm < AgreementRequestTerm; end
+      class DiscountPricingTerm < AgreementRequestTerm; end
+      class CommitmentTerm < AgreementRequestTerm; end
       class Unknown < AgreementRequestTerm; end
     end
 
@@ -1578,12 +1614,18 @@ module Aws::MarketplaceAgreement
     #   approved.
     #   @return [Array<Types::BuyerAgreementApprovalPlanLevel>]
     #
+    # @!attribute [rw] policy_source
+    #   The approval policy that requires this approval plan, and the
+    #   approval rules in it that matched the agreement request.
+    #   @return [Types::BuyerAgreementApprovalPolicySource]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPlan AWS API Documentation
     #
     class BuyerAgreementApprovalPlan < Struct.new(
       :plan_reference,
       :name,
-      :levels)
+      :levels,
+      :policy_source)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1645,6 +1687,50 @@ module Aws::MarketplaceAgreement
     class BuyerAgreementApprovalPlanLevel < Struct.new(
       :name,
       :groups)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An approval rule in an approval policy.
+    #
+    # @!attribute [rw] name
+    #   The name of the approval rule, as defined in the approval policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPolicyRule AWS API Documentation
+    #
+    class BuyerAgreementApprovalPolicyRule < Struct.new(
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The approval policy, and the approval rules in it that matched the
+    # agreement request, that require an approval plan. One approval plan
+    # can come from several matched rules. Rules that use the same approval
+    # chain share one approval plan.
+    #
+    # @!attribute [rw] approval_policy_id
+    #   The identifier of the approval policy, a `ProcurementPolicy` entity
+    #   in the AWS Marketplace Catalog API.
+    #   @return [String]
+    #
+    # @!attribute [rw] approval_policy_revision
+    #   The revision of the approval policy that was evaluated for the
+    #   agreement request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] matched_rules
+    #   The approval rules in the approval policy that matched the agreement
+    #   request and require this approval plan.
+    #   @return [Array<Types::BuyerAgreementApprovalPolicyRule>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPolicySource AWS API Documentation
+    #
+    class BuyerAgreementApprovalPolicySource < Struct.new(
+      :approval_policy_id,
+      :approval_policy_revision,
+      :matched_rules)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2005,6 +2091,40 @@ module Aws::MarketplaceAgreement
       include Aws::Structure
     end
 
+    # Defines the total pre-tax amount that the acceptor commits to spend
+    # over the duration of the agreement. Charges under the other accepted
+    # terms count toward the commitment. If those charges' total is less
+    # than the commitment by the end of the agreement, the acceptor is
+    # billed for the difference.
+    #
+    # @!attribute [rw] type
+    #   Type of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The unique identifier for the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_amount
+    #   The total amount committed for the duration of the agreement, before
+    #   tax, in the currency given by `currencyCode`.
+    #   @return [String]
+    #
+    # @!attribute [rw] currency_code
+    #   The currency of the committed pre-tax amount.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/CommitmentTerm AWS API Documentation
+    #
+    class CommitmentTerm < Struct.new(
+      :type,
+      :id,
+      :total_amount,
+      :currency_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Defines a prepaid payment model that allows buyers to configure the
     # entitlements they want to purchase and the duration.
     #
@@ -2319,7 +2439,7 @@ module Aws::MarketplaceAgreement
     #
     # @!attribute [rw] agreement_type
     #   The type of agreement. Values are `PurchaseAgreement` or
-    #   `VendorInsightsAgreement`.
+    #   `PrincipalPurchaseAgreement`.
     #   @return [String]
     #
     # @!attribute [rw] estimated_charges
@@ -2421,6 +2541,115 @@ module Aws::MarketplaceAgreement
     class Dimension < Struct.new(
       :dimension_key,
       :dimension_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The discount for one dimension.
+    #
+    # @!attribute [rw] dimension_key
+    #   The key of the dimension that the discount applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] discount_percentage
+    #   The discount percentage, from `0` to `100` with up to two decimal
+    #   places (for example, `30.00`).
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/DimensionDiscount AWS API Documentation
+    #
+    class DimensionDiscount < Struct.new(
+      :dimension_key,
+      :discount_percentage)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The scope of a discount rule.
+    #
+    # @!attribute [rw] products
+    #   The products that the discount rule applies to.
+    #   @return [Array<Types::DiscountProduct>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/DiscountAppliesTo AWS API Documentation
+    #
+    class DiscountAppliesTo < Struct.new(
+      :products)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The discounts of a `PrincipalPurchaseAgreement`. Each discount rule
+    # applies percentage discounts to dimensions of one or more products.
+    # The discount applies to the price of the offer that the buyer buys
+    # each product through (the base offer). If no rule covers a dimension,
+    # its price isn't discounted.
+    #
+    # @!attribute [rw] type
+    #   Type of the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The unique identifier for the term.
+    #   @return [String]
+    #
+    # @!attribute [rw] discounts
+    #   The discount rules of the term. If more than one rule covers the
+    #   same product and dimension pair, the largest discount percentage
+    #   among them applies.
+    #   @return [Array<Types::DiscountRule>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/DiscountPricingTerm AWS API Documentation
+    #
+    class DiscountPricingTerm < Struct.new(
+      :type,
+      :id,
+      :discounts)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A product that a discount rule applies to.
+    #
+    # @!attribute [rw] id
+    #   The unique identifier of the product.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/DiscountProduct AWS API Documentation
+    #
+    class DiscountProduct < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A discount rule that applies per-dimension discounts to a set of
+    # products.
+    #
+    # @!attribute [rw] applies_to
+    #   The products that the discount rule applies to.
+    #   @return [Types::DiscountAppliesTo]
+    #
+    # @!attribute [rw] dimension_discounts
+    #   The discount percentage for each dimension that the rule covers.
+    #   @return [Array<Types::DimensionDiscount>]
+    #
+    # @!attribute [rw] price_protection
+    #   Whether price protection applies to the rule. Price protection
+    #   covers whole products rather than only the discounted dimensions.
+    #   When `Enabled`, the base-offer price at acceptance becomes the
+    #   maximum price for every dimension that the base offer prices at
+    #   acceptance, including dimensions that no rule discounts. A later
+    #   price increase doesn't apply to those dimensions, and a later price
+    #   decrease does.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/DiscountRule AWS API Documentation
+    #
+    class DiscountRule < Struct.new(
+      :applies_to,
+      :dimension_discounts,
+      :price_protection)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2635,30 +2864,23 @@ module Aws::MarketplaceAgreement
     #   @return [String]
     #
     # @!attribute [rw] agreement_value
-    #   The total known amount customer has to pay across the lifecycle of
-    #   the agreement.
+    #   The total known pre-tax amount the customer has to pay across the
+    #   lifecycle of the agreement.
     #
-    #   <note markdown="1"> This is the total contract value if accepted terms contain
-    #   `ConfigurableUpfrontPricingTerm` or `FixedUpfrontPricingTerm`. In
-    #   the case of pure contract pricing, this will be the total value of
-    #   the contract. In the case of contracts with consumption pricing,
-    #   this will only include the committed value and not include any
-    #   overages that occur.
+    #   <note markdown="1"> This is the sum of the upfront and scheduled charges across the
+    #   agreement's revisions, such as those under
+    #   `ConfigurableUpfrontPricingTerm`, `FixedUpfrontPricingTerm`, and
+    #   `PaymentScheduleTerm`. If the accepted terms contain
+    #   `VariablePaymentTerm`, this sum also includes that term's
+    #   `maxTotalChargeAmount`, which is the maximum possible charge via
+    #   payment requests, not an actual scheduled or upfront charge.
     #
-    #    If the accepted terms contain `PaymentScheduleTerm`, it will be the
-    #   total payment schedule amount. This occurs when flexible payment
-    #   schedule is used, and is the sum of all invoice charges in the
-    #   payment schedule.
+    #    If the accepted terms contain `CommitmentTerm`, the agreement value
+    #   is the greater of that sum and the commitment's `totalAmount`.
     #
-    #    In case a customer has amended an agreement, by purchasing more
-    #   units of any dimension, this will include both the original cost as
-    #   well as the added cost incurred due to addition of new units.
-    #
-    #    This is `0` if the accepted terms contain `UsageBasedPricingTerm`
-    #   without `ConfigurableUpfrontPricingTerm` or `RecurringPaymentTerm`.
-    #   This occurs for usage-based pricing (such as SaaS metered or
-    #   AMI/container hourly or monthly), because the exact usage is not
-    #   known upfront.
+    #    The agreement value doesn't include charges under
+    #   `UsageBasedPricingTerm` or `RecurringPaymentTerm`, because their
+    #   value isn't specified upfront.
     #
     #    </note>
     #   @return [String]
@@ -3089,6 +3311,10 @@ module Aws::MarketplaceAgreement
     #   The detailed description of the payment request, if provided.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   The description included on the invoice for the payment request.
+    #   @return [String]
+    #
     # @!attribute [rw] charge_id
     #   The unique identifier of the charge created after the payment
     #   request is approved. This field is only present for approved payment
@@ -3101,6 +3327,11 @@ module Aws::MarketplaceAgreement
     #
     # @!attribute [rw] currency_code
     #   The currency code for the charge amount.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoice_id
+    #   The unique identifier of the invoice generated for the payment
+    #   request.
     #   @return [String]
     #
     # @!attribute [rw] created_at
@@ -3120,12 +3351,14 @@ module Aws::MarketplaceAgreement
       :status_message,
       :name,
       :description,
+      :invoice_description,
       :charge_id,
       :charge_amount,
       :currency_code,
+      :invoice_id,
       :created_at,
       :updated_at)
-      SENSITIVE = [:description]
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -4116,6 +4349,11 @@ module Aws::MarketplaceAgreement
     #   The currency code for the charge amount.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_id
+    #   The unique identifier of the invoice generated for the payment
+    #   request.
+    #   @return [String]
+    #
     # @!attribute [rw] created_at
     #   The date and time when the payment request was created.
     #   @return [Time]
@@ -4134,6 +4372,7 @@ module Aws::MarketplaceAgreement
       :charge_id,
       :charge_amount,
       :currency_code,
+      :invoice_id,
       :created_at,
       :updated_at)
       SENSITIVE = []
@@ -4383,17 +4622,25 @@ module Aws::MarketplaceAgreement
     # A summary of the proposal received from the proposer.
     #
     # @!attribute [rw] resources
-    #   The list of resources involved in the agreement.
+    #   The list of resources involved in the agreement. The list is empty
+    #   for a `PrincipalPurchaseAgreement`, which covers no resources.
     #   @return [Array<Types::Resource>]
     #
     # @!attribute [rw] offer_id
-    #   The unique identifier of the offer in AWS Marketplace.
+    #   The unique identifier of the offer in AWS Marketplace. This field is
+    #   present only for a `PurchaseAgreement`.
     #   @return [String]
     #
     # @!attribute [rw] offer_set_id
     #   A unique identifier for the offer set containing this offer. All
     #   agreements created from offers in this set include this identifier
-    #   as context.
+    #   as context. This field is present only for a `PurchaseAgreement`.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_offer_id
+    #   The unique identifier of the principal offer that the agreement
+    #   comes from. This field is present only for a
+    #   `PrincipalPurchaseAgreement`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/ProposalSummary AWS API Documentation
@@ -4401,7 +4648,8 @@ module Aws::MarketplaceAgreement
     class ProposalSummary < Struct.new(
       :resources,
       :offer_id,
-      :offer_set_id)
+      :offer_set_id,
+      :principal_offer_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4465,11 +4713,19 @@ module Aws::MarketplaceAgreement
     #   calculating the amount to be charged.
     #   @return [String]
     #
+    # @!attribute [rw] regional_prices
+    #   The per-Region price overrides for the product dimension. When a
+    #   Regional price is present for an AWS Region, it replaces the default
+    #   `price`. This field is absent when the offer doesn't define
+    #   regional price overrides.
+    #   @return [Array<Types::RegionalPrice>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/RateCardItem AWS API Documentation
     #
     class RateCardItem < Struct.new(
       :dimension_key,
-      :price)
+      :price,
+      :regional_prices)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4504,6 +4760,26 @@ module Aws::MarketplaceAgreement
       :id,
       :currency_code,
       :billing_period,
+      :price)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A per-Region price override for a product dimension in a rate card.
+    #
+    # @!attribute [rw] region
+    #   The AWS Region that the price override applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] price
+    #   The per unit price for the product dimension in the specified AWS
+    #   Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/RegionalPrice AWS API Documentation
+    #
+    class RegionalPrice < Struct.new(
+      :region,
       :price)
       SENSITIVE = []
       include Aws::Structure
@@ -4947,11 +5223,15 @@ module Aws::MarketplaceAgreement
     #
     #   The following filters are supported:
     #
-    #   * `ResourceIdentifier` – The unique identifier of the resource.
+    #   * `ResourceIdentifier` – The unique identifier of the resource. This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `ResourceType` – Type of the resource, which is the product
     #     (`AmiProduct`, `ContainerProduct`, `SaaSProduct`,
-    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`).
+    #     `ProfessionalServicesProduct`, or `MachineLearningProduct`). This
+    #     filter is supported for a `PurchaseAgreement`, not for a
+    #     `PrincipalPurchaseAgreement`.
     #
     #   * `PartyType` – The party type of the caller. Use `Proposer` or
     #     `Acceptor`.
@@ -4984,8 +5264,8 @@ module Aws::MarketplaceAgreement
     #   * `AfterLastUpdateTime` – A date used to filter agreements with a
     #     date after the `lastUpdateTime` of an agreement.
     #
-    #   * `AgreementType` – The type of agreement. Supported value includes
-    #     `PurchaseAgreement`.
+    #   * `AgreementType` – The type of agreement. Supported values include
+    #     `PurchaseAgreement` and `PrincipalPurchaseAgreement`.
     #
     #   * `OfferSetId` – A unique identifier for the offer set containing
     #     this offer. All agreements created from offers in this set include
@@ -5011,11 +5291,14 @@ module Aws::MarketplaceAgreement
     #   * `IncludesContactOfType` – The type of contact information on file
     #     for the agreement. Supported value includes `ACCEPTOR`.
     #
-    #   A proposer can use any combination of the preceding filters along
-    #   with `AgreementType`, which is required.
+    #   The `PartyType` filter is required. If you omit `AgreementType`, the
+    #   search returns `PurchaseAgreement` agreements.
+    #
+    #   When the `PartyType` is `Proposer`, you can use any combination of
+    #   the preceding filters that the requested agreement type supports.
     #
     #   The following filter combinations are supported when the `PartyType`
-    #   is `Acceptor`:
+    #   is `Acceptor` and the `AgreementType` is `PurchaseAgreement`:
     #
     #   * `AgreementType`
     #
@@ -5052,6 +5335,18 @@ module Aws::MarketplaceAgreement
     #   * `AgreementType` + `OfferSetId` + `Status`
     #
     #   * `AgreementType` + `OfferSetId` + `Status` + `EndTime`
+    #
+    #   The following filter combinations are supported when the `PartyType`
+    #   is `Acceptor` and the `AgreementType` is
+    #   `PrincipalPurchaseAgreement`:
+    #
+    #   * `AgreementType`
+    #
+    #   * `AgreementType` + `Status`
+    #
+    #   * `AgreementType` + `EndTime`
+    #
+    #   * `AgreementType` + `Status` + `EndTime`
     #
     #   <note markdown="1"> To filter by `EndTime`, you can use `BeforeEndTime`, `AfterEndTime`,
     #   or both.
@@ -5240,6 +5535,11 @@ module Aws::MarketplaceAgreement
     #   characters).
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   An optional description to include on the invoice generated for the
+    #   payment request.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/SendAgreementPaymentRequestInput AWS API Documentation
     #
     class SendAgreementPaymentRequestInput < Struct.new(
@@ -5248,8 +5548,9 @@ module Aws::MarketplaceAgreement
       :term_id,
       :name,
       :charge_amount,
-      :description)
-      SENSITIVE = [:description]
+      :description,
+      :invoice_description)
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -5274,6 +5575,10 @@ module Aws::MarketplaceAgreement
     #   The detailed description of the payment request, if provided.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   The description included on the invoice for the payment request.
+    #   @return [String]
+    #
     # @!attribute [rw] charge_amount
     #   The amount being charged to the buyer.
     #   @return [String]
@@ -5294,10 +5599,11 @@ module Aws::MarketplaceAgreement
       :status,
       :name,
       :description,
+      :invoice_description,
       :charge_amount,
       :currency_code,
       :created_at)
-      SENSITIVE = [:description]
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -5688,6 +5994,13 @@ module Aws::MarketplaceAgreement
     #   term.
     #   @return [Types::VariablePaymentTermConfiguration]
     #
+    # @!attribute [rw] payment_request_approval_strategies
+    #   The payment request approval strategies that the proposer allows
+    #   acceptors to select when accepting the term. Supported values are
+    #   `AUTO_APPROVE_ON_EXPIRATION`, `WAIT_FOR_APPROVAL`, and
+    #   `AUTO_APPROVE_ON_CREATION`.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/VariablePaymentTerm AWS API Documentation
     #
     class VariablePaymentTerm < Struct.new(
@@ -5695,7 +6008,8 @@ module Aws::MarketplaceAgreement
       :id,
       :currency_code,
       :max_total_charge_amount,
-      :configuration)
+      :configuration,
+      :payment_request_approval_strategies)
       SENSITIVE = []
       include Aws::Structure
     end

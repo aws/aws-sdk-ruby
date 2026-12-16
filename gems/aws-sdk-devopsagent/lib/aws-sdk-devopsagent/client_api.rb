@@ -17,15 +17,20 @@ module Aws::DevOpsAgent
     AWSConfiguration = Shapes::StructureShape.new(name: 'AWSConfiguration')
     AWSConfigurationAccountIdString = Shapes::StringShape.new(name: 'AWSConfigurationAccountIdString')
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
+    AccountIdList = Shapes::ListShape.new(name: 'AccountIdList')
     AdditionalServiceDetails = Shapes::UnionShape.new(name: 'AdditionalServiceDetails')
     AdditionalServiceRegistrationStep = Shapes::UnionShape.new(name: 'AdditionalServiceRegistrationStep')
     AgentSpace = Shapes::StructureShape.new(name: 'AgentSpace')
+    AgentSpaceArn = Shapes::StringShape.new(name: 'AgentSpaceArn')
+    AgentSpaceConfiguration = Shapes::StructureShape.new(name: 'AgentSpaceConfiguration')
     AgentSpaceId = Shapes::StringShape.new(name: 'AgentSpaceId')
     AgentSpaceIdentifier = Shapes::StringShape.new(name: 'AgentSpaceIdentifier')
     AgentSpaceList = Shapes::ListShape.new(name: 'AgentSpaceList')
     AgentSpaceName = Shapes::StringShape.new(name: 'AgentSpaceName')
     AgentSpacePreferenceKey = Shapes::StringShape.new(name: 'AgentSpacePreferenceKey')
     AgentSpacePreferences = Shapes::MapShape.new(name: 'AgentSpacePreferences')
+    AgentSpaceRelationshipType = Shapes::StringShape.new(name: 'AgentSpaceRelationshipType')
+    AgentSpaceServiceDetails = Shapes::StructureShape.new(name: 'AgentSpaceServiceDetails')
     ApiKeyValue = Shapes::StringShape.new(name: 'ApiKeyValue')
     ApprovalAction = Shapes::StructureShape.new(name: 'ApprovalAction')
     ApprovalActionType = Shapes::StringShape.new(name: 'ApprovalActionType')
@@ -67,6 +72,8 @@ module Aws::DevOpsAgent
     AssociationId = Shapes::StringShape.new(name: 'AssociationId')
     AssociationsList = Shapes::ListShape.new(name: 'AssociationsList')
     AuthFlow = Shapes::StringShape.new(name: 'AuthFlow')
+    AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
+    AwsSourceMode = Shapes::StringShape.new(name: 'AwsSourceMode')
     AzureConfiguration = Shapes::StructureShape.new(name: 'AzureConfiguration')
     AzureDevOpsConfiguration = Shapes::StructureShape.new(name: 'AzureDevOpsConfiguration')
     BackLogTimestamp = Shapes::TimestampShape.new(name: 'BackLogTimestamp', timestampFormat: "iso8601")
@@ -347,10 +354,26 @@ module Aws::DevOpsAgent
     NewRelicServiceAuthorizationConfig = Shapes::UnionShape.new(name: 'NewRelicServiceAuthorizationConfig')
     NewRelicServiceDetails = Shapes::StructureShape.new(name: 'NewRelicServiceDetails')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
+    NotificationDeliveryStatus = Shapes::StringShape.new(name: 'NotificationDeliveryStatus')
+    NotificationFilter = Shapes::StructureShape.new(name: 'NotificationFilter')
+    NotificationFilterAssociationIdList = Shapes::ListShape.new(name: 'NotificationFilterAssociationIdList')
+    NotificationFilterPriority = Shapes::StringShape.new(name: 'NotificationFilterPriority')
+    NotificationFilterPriorityList = Shapes::ListShape.new(name: 'NotificationFilterPriorityList')
+    NotificationFilterTriageOutcome = Shapes::StringShape.new(name: 'NotificationFilterTriageOutcome')
+    NotificationFilterTriageOutcomeList = Shapes::ListShape.new(name: 'NotificationFilterTriageOutcomeList')
+    NotificationPolicy = Shapes::StructureShape.new(name: 'NotificationPolicy')
     OAuthAdditionalStepDetails = Shapes::StructureShape.new(name: 'OAuthAdditionalStepDetails')
     OAuthScope = Shapes::StringShape.new(name: 'OAuthScope')
     OperatorAppUrl = Shapes::StringShape.new(name: 'OperatorAppUrl')
     OrderType = Shapes::StringShape.new(name: 'OrderType')
+    OrgSourceAccountReasonCode = Shapes::StringShape.new(name: 'OrgSourceAccountReasonCode')
+    OrgSourceDeploymentState = Shapes::StructureShape.new(name: 'OrgSourceDeploymentState')
+    OrgSourceDeploymentStateDeployedAccountCountInteger = Shapes::IntegerShape.new(name: 'OrgSourceDeploymentStateDeployedAccountCountInteger')
+    OrgSourceIssue = Shapes::StructureShape.new(name: 'OrgSourceIssue')
+    OrgSourceIssueAccountCountInteger = Shapes::IntegerShape.new(name: 'OrgSourceIssueAccountCountInteger')
+    OrgSourceIssueList = Shapes::ListShape.new(name: 'OrgSourceIssueList')
+    OrgSourceIssueMessage = Shapes::StringShape.new(name: 'OrgSourceIssueMessage')
+    OrgUnitId = Shapes::StringShape.new(name: 'OrgUnitId')
     PagerDutyAuthorizationConfig = Shapes::UnionShape.new(name: 'PagerDutyAuthorizationConfig')
     PagerDutyConfiguration = Shapes::StructureShape.new(name: 'PagerDutyConfiguration')
     PagerDutyDetails = Shapes::StructureShape.new(name: 'PagerDutyDetails')
@@ -388,6 +411,7 @@ module Aws::DevOpsAgent
     ReferenceOutput = Shapes::StructureShape.new(name: 'ReferenceOutput')
     RegisterServiceInput = Shapes::StructureShape.new(name: 'RegisterServiceInput')
     RegisterServiceOutput = Shapes::StructureShape.new(name: 'RegisterServiceOutput')
+    RegisteredAgentSpaceServiceDetails = Shapes::StructureShape.new(name: 'RegisteredAgentSpaceServiceDetails')
     RegisteredAzureDevOpsServiceDetails = Shapes::StructureShape.new(name: 'RegisteredAzureDevOpsServiceDetails')
     RegisteredAzureIdentityDetails = Shapes::StructureShape.new(name: 'RegisteredAzureIdentityDetails')
     RegisteredGitLabServiceDetails = Shapes::StructureShape.new(name: 'RegisteredGitLabServiceDetails')
@@ -488,6 +512,8 @@ module Aws::DevOpsAgent
     SourceAccountType = Shapes::StringShape.new(name: 'SourceAccountType')
     SourceAwsConfiguration = Shapes::StructureShape.new(name: 'SourceAwsConfiguration')
     SourceAwsConfigurationAccountIdString = Shapes::StringShape.new(name: 'SourceAwsConfigurationAccountIdString')
+    SourceAwsOrgConfiguration = Shapes::StructureShape.new(name: 'SourceAwsOrgConfiguration')
+    SourceAwsOrgUnit = Shapes::StructureShape.new(name: 'SourceAwsOrgUnit')
     String = Shapes::StringShape.new(name: 'String')
     SubnetId = Shapes::StringShape.new(name: 'SubnetId')
     SyntheticTimestamp_date_time = Shapes::TimestampShape.new(name: 'SyntheticTimestamp_date_time', timestampFormat: "iso8601")
@@ -589,10 +615,13 @@ module Aws::DevOpsAgent
     AWSConfiguration.add_member(:account_type, Shapes::ShapeRef.new(shape: MonitorAccountType, required: true, location_name: "accountType"))
     AWSConfiguration.add_member(:agent_elevated_role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "agentElevatedRoleArn"))
     AWSConfiguration.add_member(:agent_elevated_role_arn_status, Shapes::ShapeRef.new(shape: ValidationStatus, location_name: "agentElevatedRoleArnStatus"))
+    AWSConfiguration.add_member(:service_management_role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "serviceManagementRoleArn"))
     AWSConfiguration.struct_class = Types::AWSConfiguration
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
+
+    AccountIdList.member = Shapes::ShapeRef.new(shape: AwsAccountId)
 
     AdditionalServiceDetails.add_member(:github, Shapes::ShapeRef.new(shape: RegisteredGithubServiceDetails, location_name: "github"))
     AdditionalServiceDetails.add_member(:slack, Shapes::ShapeRef.new(shape: RegisteredSlackServiceDetails, location_name: "slack"))
@@ -609,6 +638,7 @@ module Aws::DevOpsAgent
     AdditionalServiceDetails.add_member(:mcpserversigv4, Shapes::ShapeRef.new(shape: RegisteredMCPServerSigV4Details, location_name: "mcpserversigv4"))
     AdditionalServiceDetails.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RegisteredRemoteAgentDetails, location_name: "remoteagent"))
     AdditionalServiceDetails.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RegisteredRemoteAgentSigV4Details, location_name: "remoteagentsigv4"))
+    AdditionalServiceDetails.add_member(:agentspace, Shapes::ShapeRef.new(shape: RegisteredAgentSpaceServiceDetails, location_name: "agentspace"))
     AdditionalServiceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     AdditionalServiceDetails.add_member_subclass(:github, Types::AdditionalServiceDetails::Github)
     AdditionalServiceDetails.add_member_subclass(:slack, Types::AdditionalServiceDetails::Slack)
@@ -625,6 +655,7 @@ module Aws::DevOpsAgent
     AdditionalServiceDetails.add_member_subclass(:mcpserversigv4, Types::AdditionalServiceDetails::Mcpserversigv4)
     AdditionalServiceDetails.add_member_subclass(:remoteagent, Types::AdditionalServiceDetails::Remoteagent)
     AdditionalServiceDetails.add_member_subclass(:remoteagentsigv4, Types::AdditionalServiceDetails::Remoteagentsigv4)
+    AdditionalServiceDetails.add_member_subclass(:agentspace, Types::AdditionalServiceDetails::Agentspace)
     AdditionalServiceDetails.add_member_subclass(:unknown, Types::AdditionalServiceDetails::Unknown)
     AdditionalServiceDetails.struct_class = Types::AdditionalServiceDetails
 
@@ -642,12 +673,22 @@ module Aws::DevOpsAgent
     AgentSpace.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "kmsKeyArn"))
     AgentSpace.add_member(:agent_space_id, Shapes::ShapeRef.new(shape: AgentSpaceId, required: true, location_name: "agentSpaceId"))
     AgentSpace.add_member(:preferences, Shapes::ShapeRef.new(shape: AgentSpacePreferences, location_name: "preferences"))
+    AgentSpace.add_member(:aws_source_mode, Shapes::ShapeRef.new(shape: AwsSourceMode, location_name: "awsSourceMode"))
     AgentSpace.struct_class = Types::AgentSpace
+
+    AgentSpaceConfiguration.add_member(:target_agent_space_arn, Shapes::ShapeRef.new(shape: AgentSpaceArn, required: true, location_name: "targetAgentSpaceArn"))
+    AgentSpaceConfiguration.add_member(:relationship_type, Shapes::ShapeRef.new(shape: AgentSpaceRelationshipType, required: true, location_name: "relationshipType"))
+    AgentSpaceConfiguration.add_member(:target_agent_space_name, Shapes::ShapeRef.new(shape: AgentSpaceName, location_name: "targetAgentSpaceName"))
+    AgentSpaceConfiguration.add_member(:target_agent_space_description, Shapes::ShapeRef.new(shape: Description, location_name: "targetAgentSpaceDescription"))
+    AgentSpaceConfiguration.struct_class = Types::AgentSpaceConfiguration
 
     AgentSpaceList.member = Shapes::ShapeRef.new(shape: AgentSpace)
 
     AgentSpacePreferences.key = Shapes::ShapeRef.new(shape: AgentSpacePreferenceKey)
     AgentSpacePreferences.value = Shapes::ShapeRef.new(shape: Boolean)
+
+    AgentSpaceServiceDetails.add_member(:assumable_role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "assumableRoleArn"))
+    AgentSpaceServiceDetails.struct_class = Types::AgentSpaceServiceDetails
 
     ApprovalAction.add_member(:tool_use_id, Shapes::ShapeRef.new(shape: ToolUseId, location_name: "toolUseId"))
     ApprovalAction.add_member(:interrupt_id, Shapes::ShapeRef.new(shape: InterruptId, location_name: "interruptId"))
@@ -748,6 +789,7 @@ module Aws::DevOpsAgent
     AssociateServiceInput.add_member(:service_id, Shapes::ShapeRef.new(shape: ServiceId, required: true, location_name: "serviceId"))
     AssociateServiceInput.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     AssociateServiceInput.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    AssociateServiceInput.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     AssociateServiceInput.struct_class = Types::AssociateServiceInput
 
     AssociateServiceOutput.add_member(:association, Shapes::ShapeRef.new(shape: Association, required: true, location_name: "association"))
@@ -762,6 +804,7 @@ module Aws::DevOpsAgent
     Association.add_member(:service_id, Shapes::ShapeRef.new(shape: ServiceId, required: true, location_name: "serviceId"))
     Association.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     Association.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    Association.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     Association.struct_class = Types::Association
 
     AssociationCapabilities.key = Shapes::ShapeRef.new(shape: CapabilityType)
@@ -804,6 +847,7 @@ module Aws::DevOpsAgent
     CreateAgentSpaceInput.add_member(:client_token, Shapes::ShapeRef.new(shape: CreateAgentSpaceInputClientTokenString, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreateAgentSpaceInput.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "tags"))
     CreateAgentSpaceInput.add_member(:preferences, Shapes::ShapeRef.new(shape: AgentSpacePreferences, location_name: "preferences"))
+    CreateAgentSpaceInput.add_member(:aws_source_mode, Shapes::ShapeRef.new(shape: AwsSourceMode, location_name: "awsSourceMode"))
     CreateAgentSpaceInput.struct_class = Types::CreateAgentSpaceInput
 
     CreateAgentSpaceOutput.add_member(:agent_space, Shapes::ShapeRef.new(shape: AgentSpace, required: true, location_name: "agentSpace"))
@@ -1574,8 +1618,36 @@ module Aws::DevOpsAgent
     NewRelicServiceDetails.add_member(:authorization_config, Shapes::ShapeRef.new(shape: NewRelicServiceAuthorizationConfig, required: true, location_name: "authorizationConfig"))
     NewRelicServiceDetails.struct_class = Types::NewRelicServiceDetails
 
+    NotificationFilter.add_member(:priorities, Shapes::ShapeRef.new(shape: NotificationFilterPriorityList, location_name: "priorities"))
+    NotificationFilter.add_member(:source_association_ids, Shapes::ShapeRef.new(shape: NotificationFilterAssociationIdList, location_name: "sourceAssociationIds"))
+    NotificationFilter.add_member(:excluded_triage_outcomes, Shapes::ShapeRef.new(shape: NotificationFilterTriageOutcomeList, location_name: "excludedTriageOutcomes"))
+    NotificationFilter.struct_class = Types::NotificationFilter
+
+    NotificationFilterAssociationIdList.member = Shapes::ShapeRef.new(shape: AssociationId)
+
+    NotificationFilterPriorityList.member = Shapes::ShapeRef.new(shape: NotificationFilterPriority)
+
+    NotificationFilterTriageOutcomeList.member = Shapes::ShapeRef.new(shape: NotificationFilterTriageOutcome)
+
+    NotificationPolicy.add_member(:delivery, Shapes::ShapeRef.new(shape: NotificationDeliveryStatus, location_name: "delivery"))
+    NotificationPolicy.add_member(:filter, Shapes::ShapeRef.new(shape: NotificationFilter, location_name: "filter"))
+    NotificationPolicy.struct_class = Types::NotificationPolicy
+
     OAuthAdditionalStepDetails.add_member(:authorization_url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "authorizationUrl"))
     OAuthAdditionalStepDetails.struct_class = Types::OAuthAdditionalStepDetails
+
+    OrgSourceDeploymentState.add_member(:deployed_account_count, Shapes::ShapeRef.new(shape: OrgSourceDeploymentStateDeployedAccountCountInteger, location_name: "deployedAccountCount"))
+    OrgSourceDeploymentState.add_member(:issues, Shapes::ShapeRef.new(shape: OrgSourceIssueList, location_name: "issues"))
+    OrgSourceDeploymentState.add_member(:last_evaluated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "lastEvaluatedAt"))
+    OrgSourceDeploymentState.struct_class = Types::OrgSourceDeploymentState
+
+    OrgSourceIssue.add_member(:reason_code, Shapes::ShapeRef.new(shape: OrgSourceAccountReasonCode, required: true, location_name: "reasonCode"))
+    OrgSourceIssue.add_member(:account_count, Shapes::ShapeRef.new(shape: OrgSourceIssueAccountCountInteger, required: true, location_name: "accountCount"))
+    OrgSourceIssue.add_member(:account_ids, Shapes::ShapeRef.new(shape: AccountIdList, required: true, location_name: "accountIds"))
+    OrgSourceIssue.add_member(:message, Shapes::ShapeRef.new(shape: OrgSourceIssueMessage, location_name: "message"))
+    OrgSourceIssue.struct_class = Types::OrgSourceIssue
+
+    OrgSourceIssueList.member = Shapes::ShapeRef.new(shape: OrgSourceIssue)
 
     PagerDutyAuthorizationConfig.add_member(:o_auth_client_credentials, Shapes::ShapeRef.new(shape: PagerDutyOAuthClientCredentialsConfig, location_name: "oAuthClientCredentials"))
     PagerDutyAuthorizationConfig.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
@@ -1702,6 +1774,9 @@ module Aws::DevOpsAgent
     RegisterServiceOutput.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "kmsKeyArn"))
     RegisterServiceOutput.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "tags"))
     RegisterServiceOutput.struct_class = Types::RegisterServiceOutput
+
+    RegisteredAgentSpaceServiceDetails.add_member(:assumable_role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "assumableRoleArn"))
+    RegisteredAgentSpaceServiceDetails.struct_class = Types::RegisteredAgentSpaceServiceDetails
 
     RegisteredAzureDevOpsServiceDetails.add_member(:organization_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "organizationName"))
     RegisteredAzureDevOpsServiceDetails.struct_class = Types::RegisteredAzureDevOpsServiceDetails
@@ -1956,6 +2031,7 @@ module Aws::DevOpsAgent
     SendMessageUsageInfo.struct_class = Types::SendMessageUsageInfo
 
     ServiceConfiguration.add_member(:source_aws, Shapes::ShapeRef.new(shape: SourceAwsConfiguration, location_name: "sourceAws"))
+    ServiceConfiguration.add_member(:source_aws_org, Shapes::ShapeRef.new(shape: SourceAwsOrgConfiguration, location_name: "sourceAwsOrg"))
     ServiceConfiguration.add_member(:aws, Shapes::ShapeRef.new(shape: AWSConfiguration, location_name: "aws"))
     ServiceConfiguration.add_member(:github, Shapes::ShapeRef.new(shape: GitHubConfiguration, location_name: "github"))
     ServiceConfiguration.add_member(:slack, Shapes::ShapeRef.new(shape: SlackConfiguration, location_name: "slack"))
@@ -1975,9 +2051,11 @@ module Aws::DevOpsAgent
     ServiceConfiguration.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RemoteAgentConfiguration, location_name: "remoteagent"))
     ServiceConfiguration.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RemoteAgentSigV4Configuration, location_name: "remoteagentsigv4"))
     ServiceConfiguration.add_member(:msteams, Shapes::ShapeRef.new(shape: MSTeamsConfiguration, location_name: "msteams"))
+    ServiceConfiguration.add_member(:agentspace, Shapes::ShapeRef.new(shape: AgentSpaceConfiguration, location_name: "agentspace"))
     ServiceConfiguration.add_member(:release_management, Shapes::ShapeRef.new(shape: ReleaseManagementConfiguration, location_name: "releaseManagement"))
     ServiceConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ServiceConfiguration.add_member_subclass(:source_aws, Types::ServiceConfiguration::SourceAws)
+    ServiceConfiguration.add_member_subclass(:source_aws_org, Types::ServiceConfiguration::SourceAwsOrg)
     ServiceConfiguration.add_member_subclass(:aws, Types::ServiceConfiguration::Aws)
     ServiceConfiguration.add_member_subclass(:github, Types::ServiceConfiguration::Github)
     ServiceConfiguration.add_member_subclass(:slack, Types::ServiceConfiguration::Slack)
@@ -1997,6 +2075,7 @@ module Aws::DevOpsAgent
     ServiceConfiguration.add_member_subclass(:remoteagent, Types::ServiceConfiguration::Remoteagent)
     ServiceConfiguration.add_member_subclass(:remoteagentsigv4, Types::ServiceConfiguration::Remoteagentsigv4)
     ServiceConfiguration.add_member_subclass(:msteams, Types::ServiceConfiguration::Msteams)
+    ServiceConfiguration.add_member_subclass(:agentspace, Types::ServiceConfiguration::Agentspace)
     ServiceConfiguration.add_member_subclass(:release_management, Types::ServiceConfiguration::ReleaseManagement)
     ServiceConfiguration.add_member_subclass(:unknown, Types::ServiceConfiguration::Unknown)
     ServiceConfiguration.struct_class = Types::ServiceConfiguration
@@ -2015,6 +2094,7 @@ module Aws::DevOpsAgent
     ServiceDetails.add_member(:mcpserversigv4, Shapes::ShapeRef.new(shape: MCPServerSigV4ServiceDetails, location_name: "mcpserversigv4"))
     ServiceDetails.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RemoteAgentServiceDetails, location_name: "remoteagent"))
     ServiceDetails.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RemoteAgentSigV4ServiceDetails, location_name: "remoteagentsigv4"))
+    ServiceDetails.add_member(:agentspace, Shapes::ShapeRef.new(shape: AgentSpaceServiceDetails, location_name: "agentspace"))
     ServiceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ServiceDetails.add_member_subclass(:dynatrace, Types::ServiceDetails::Dynatrace)
     ServiceDetails.add_member_subclass(:servicenow, Types::ServiceDetails::Servicenow)
@@ -2030,6 +2110,7 @@ module Aws::DevOpsAgent
     ServiceDetails.add_member_subclass(:mcpserversigv4, Types::ServiceDetails::Mcpserversigv4)
     ServiceDetails.add_member_subclass(:remoteagent, Types::ServiceDetails::Remoteagent)
     ServiceDetails.add_member_subclass(:remoteagentsigv4, Types::ServiceDetails::Remoteagentsigv4)
+    ServiceDetails.add_member_subclass(:agentspace, Types::ServiceDetails::Agentspace)
     ServiceDetails.add_member_subclass(:unknown, Types::ServiceDetails::Unknown)
     ServiceDetails.struct_class = Types::ServiceDetails
 
@@ -2094,6 +2175,15 @@ module Aws::DevOpsAgent
     SourceAwsConfiguration.add_member(:agent_elevated_role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "agentElevatedRoleArn"))
     SourceAwsConfiguration.add_member(:agent_elevated_role_arn_status, Shapes::ShapeRef.new(shape: ValidationStatus, location_name: "agentElevatedRoleArnStatus"))
     SourceAwsConfiguration.struct_class = Types::SourceAwsConfiguration
+
+    SourceAwsOrgConfiguration.add_member(:account_type, Shapes::ShapeRef.new(shape: SourceAccountType, required: true, location_name: "accountType"))
+    SourceAwsOrgConfiguration.add_member(:organizational_unit, Shapes::ShapeRef.new(shape: SourceAwsOrgUnit, required: true, location_name: "organizationalUnit"))
+    SourceAwsOrgConfiguration.add_member(:deployment_state, Shapes::ShapeRef.new(shape: OrgSourceDeploymentState, location_name: "deploymentState"))
+    SourceAwsOrgConfiguration.struct_class = Types::SourceAwsOrgConfiguration
+
+    SourceAwsOrgUnit.add_member(:organizational_unit_id, Shapes::ShapeRef.new(shape: OrgUnitId, required: true, location_name: "organizationalUnitId"))
+    SourceAwsOrgUnit.add_member(:account_ids, Shapes::ShapeRef.new(shape: AccountIdList, location_name: "accountIds"))
+    SourceAwsOrgUnit.struct_class = Types::SourceAwsOrgUnit
 
     TagKeyList.member = Shapes::ShapeRef.new(shape: TagKey)
 
@@ -2188,6 +2278,7 @@ module Aws::DevOpsAgent
     UpdateAgentSpaceInput.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     UpdateAgentSpaceInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
     UpdateAgentSpaceInput.add_member(:preferences, Shapes::ShapeRef.new(shape: AgentSpacePreferences, location_name: "preferences"))
+    UpdateAgentSpaceInput.add_member(:aws_source_mode, Shapes::ShapeRef.new(shape: AwsSourceMode, location_name: "awsSourceMode"))
     UpdateAgentSpaceInput.struct_class = Types::UpdateAgentSpaceInput
 
     UpdateAgentSpaceOutput.add_member(:agent_space, Shapes::ShapeRef.new(shape: AgentSpace, required: true, location_name: "agentSpace"))
@@ -2232,6 +2323,7 @@ module Aws::DevOpsAgent
     UpdateAssociationInput.add_member(:association_id, Shapes::ShapeRef.new(shape: AssociationId, required: true, location: "uri", location_name: "associationId"))
     UpdateAssociationInput.add_member(:configuration, Shapes::ShapeRef.new(shape: ServiceConfiguration, required: true, location_name: "configuration"))
     UpdateAssociationInput.add_member(:capabilities, Shapes::ShapeRef.new(shape: AssociationCapabilities, location_name: "capabilities"))
+    UpdateAssociationInput.add_member(:notification_policy, Shapes::ShapeRef.new(shape: NotificationPolicy, location_name: "notificationPolicy"))
     UpdateAssociationInput.struct_class = Types::UpdateAssociationInput
 
     UpdateAssociationOutput.add_member(:association, Shapes::ShapeRef.new(shape: Association, required: true, location_name: "association"))

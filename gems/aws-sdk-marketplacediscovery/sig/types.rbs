@@ -23,7 +23,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
       attr_accessor fulfillment_option_version: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor operating_systems: ::Array[Types::AmazonMachineImageOperatingSystem]
       attr_accessor recommendation: Types::AmazonMachineImageRecommendation
@@ -59,12 +59,99 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class ApiAccessConfiguration
+      attr_accessor registration_with_seller: Types::ApiRegistrationWithSellerConfiguration
+      attr_accessor agentic_commerce: Types::ApiAgenticCommerceConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class RegistrationWithSeller < ApiAccessConfiguration
+      end
+      class AgenticCommerce < ApiAccessConfiguration
+      end
+      class Unknown < ApiAccessConfiguration
+      end
+    end
+
+    class ApiAgenticCommerceConfiguration
+      attr_accessor payment_protocols: ::Array[("X402")]
+      attr_accessor public_key_source: Types::ApiPublicKeySource
+      SENSITIVE: []
+    end
+
+    class ApiEndpoint
+      attr_accessor name: ::String
+      attr_accessor endpoint_type: ("STATIC" | "DYNAMIC")
+      attr_accessor endpoint_url: ::String
+      attr_accessor description: ::String
+      attr_accessor authorization_types: ::Array[("API_KEY" | "OAUTH2" | "PAYMENT_TOKEN")]
+      attr_accessor integration_protocols: ::Array[Types::ApiIntegrationProtocol]
+      attr_accessor schemas: ::Array[Types::ApiEndpointSchema]
+      attr_accessor endpoint_url_parameters: ::Array[Types::ApiEndpointUrlParameter]
+      attr_accessor estimated_cost_description: ::String
+      SENSITIVE: []
+    end
+
+    class ApiEndpointSchema
+      attr_accessor endpoint_schema_type: ("OPEN_API" | "SMITHY_AST")
+      attr_accessor schema_url: ::String
+      SENSITIVE: []
+    end
+
+    class ApiEndpointUrlParameter
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor default_value: ::String
+      SENSITIVE: []
+    end
+
     class ApiFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor usage_instructions: ::String
       attr_accessor aws_supported_services: ::Array[Types::AwsSupportedService]
+      attr_accessor available_from_time: ::Time
+      attr_accessor api_type: ("AGENT" | "GUARDRAIL" | "KNOWLEDGE_BASE" | "MCP_SERVER" | "OTHER")
+      attr_accessor quick_launch: ("ENABLED" | "DISABLED")
+      attr_accessor endpoints: ::Array[Types::ApiEndpoint]
+      attr_accessor access_models: ::Array[Types::ApiAccessConfiguration]
+      SENSITIVE: []
+    end
+
+    class ApiIntegrationProtocol
+      attr_accessor integration_protocol_type: ("A2A" | "MCP")
+      attr_accessor usage_instructions: ::String
+      SENSITIVE: []
+    end
+
+    class ApiJwksKeySource
+      attr_accessor jwks_uri: ::String
+      SENSITIVE: []
+    end
+
+    class ApiKmsKeySource
+      attr_accessor alias_arn: ::String
+      attr_accessor role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ApiPublicKeySource
+      attr_accessor jwks_key_source: Types::ApiJwksKeySource
+      attr_accessor kms_key_source: Types::ApiKmsKeySource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class JwksKeySource < ApiPublicKeySource
+      end
+      class KmsKeySource < ApiPublicKeySource
+      end
+      class Unknown < ApiPublicKeySource
+      end
+    end
+
+    class ApiRegistrationWithSellerConfiguration
+      attr_accessor fulfillment_url: ::String
       SENSITIVE: []
     end
 
@@ -75,9 +162,85 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class AwsVpcSseConnectFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetError
+      attr_accessor identifier: ::String
+      attr_accessor code: ("RESOURCE_NOT_FOUND" | "INTERNAL_SERVICE_ERROR")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferInput
+      attr_accessor requests: ::Array[Types::BatchGetOfferRequestEntry]
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferOutput
+      attr_accessor offers: ::Array[Types::GetOfferResult]
+      attr_accessor errors: ::Array[Types::BatchGetError]
+      SENSITIVE: []
+    end
+
+    class BatchGetOfferRequestEntry
+      attr_accessor locale: ::String
+      attr_accessor offer_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetProductInput
+      attr_accessor requests: ::Array[Types::BatchGetProductRequestEntry]
+      SENSITIVE: []
+    end
+
+    class BatchGetProductOutput
+      attr_accessor products: ::Array[Types::GetProductResult]
+      attr_accessor errors: ::Array[Types::BatchGetError]
+      SENSITIVE: []
+    end
+
+    class BatchGetProductRequestEntry
+      attr_accessor locale: ::String
+      attr_accessor product_id: ::String
+      SENSITIVE: []
+    end
+
     class ByolPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
+      SENSITIVE: []
+    end
+
+    class CaseStudiesSummary
+      attr_accessor case_study_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class CaseStudy
+      attr_accessor case_study_id: ::String
+      attr_accessor case_study_name: ::String
+      attr_accessor short_description: ::String
+      attr_accessor engagement_dates: Types::EngagementDates
+      attr_accessor challenge: ::String
+      attr_accessor resolution: ::String
+      attr_accessor implementation_approach: ::String
+      attr_accessor outcome: ::String
+      attr_accessor resources: ::Array[Types::CaseStudyResource]
+      SENSITIVE: []
+    end
+
+    class CaseStudyResource
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor resource_type: ("CASE_STUDY_WEBSITE")
       SENSITIVE: []
     end
 
@@ -90,20 +253,30 @@ module Aws::MarketplaceDiscovery
     class CloudFormationFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
       attr_accessor usage_instructions: ::String
       attr_accessor available_from_time: ::Time
+      attr_accessor architecture_diagram_url: ::String
+      attr_accessor deployment_template_url: ::String
       attr_accessor short_description: ::String
       attr_accessor long_description: ::String
       SENSITIVE: []
     end
 
+    class CommitmentTerm
+      attr_accessor id: ::String
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
+      attr_accessor currency_code: ::String
+      attr_accessor total_amount: ::String
+      SENSITIVE: []
+    end
+
     class ConfigurableUpfrontPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor rate_cards: ::Array[Types::ConfigurableUpfrontRateCardItem]
       SENSITIVE: []
@@ -125,7 +298,7 @@ module Aws::MarketplaceDiscovery
     class ContainerFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::ContainerOperatingSystem]
@@ -149,11 +322,27 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class DataAsAServiceFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
     class DataExchangeFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor data_artifacts: ::Array[Types::DataArtifact]
+      SENSITIVE: []
+    end
+
+    class DimensionDiscount
+      attr_accessor dimension_key: ::String
+      attr_accessor display_name: ::String
+      attr_accessor discount_percentage: ::String
       SENSITIVE: []
     end
 
@@ -161,6 +350,31 @@ module Aws::MarketplaceDiscovery
       attr_accessor label_type: ("Region" | "SagemakerOption")
       attr_accessor label_value: ::String
       attr_accessor display_name: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountAppliesTo
+      attr_accessor products: ::Array[Types::DiscountProduct]
+      SENSITIVE: []
+    end
+
+    class DiscountPricingTerm
+      attr_accessor id: ::String
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
+      attr_accessor discounts: ::Array[Types::DiscountRule]
+      SENSITIVE: []
+    end
+
+    class DiscountProduct
+      attr_accessor id: ::String
+      attr_accessor product_name: ::String
+      SENSITIVE: []
+    end
+
+    class DiscountRule
+      attr_accessor applies_to: Types::DiscountAppliesTo
+      attr_accessor dimension_discounts: ::Array[Types::DimensionDiscount]
+      attr_accessor price_protection: ("Enabled" | "Disabled")
       SENSITIVE: []
     end
 
@@ -174,7 +388,7 @@ module Aws::MarketplaceDiscovery
     class Ec2ImageBuilderComponentFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::ContainerOperatingSystem]
@@ -184,10 +398,19 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class EcrPublicFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
     class EksAddOnFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::EksAddOnOperatingSystem]
@@ -203,6 +426,12 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class EngagementDates
+      attr_accessor start_date: ::Time
+      attr_accessor completion_date: ::Time
+      SENSITIVE: []
+    end
+
     class FixedPercentage
       attr_accessor percentage_value: ::String
       SENSITIVE: []
@@ -210,7 +439,7 @@ module Aws::MarketplaceDiscovery
 
     class FixedUpfrontPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor duration: ::String
       attr_accessor price: ::String
@@ -220,7 +449,7 @@ module Aws::MarketplaceDiscovery
 
     class FreeTrialPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor duration: ::String
       attr_accessor grants: ::Array[Types::GrantItem]
       SENSITIVE: []
@@ -239,6 +468,10 @@ module Aws::MarketplaceDiscovery
       attr_accessor saas_fulfillment_option: Types::SaasFulfillmentOption
       attr_accessor sage_maker_algorithm_fulfillment_option: Types::SageMakerAlgorithmFulfillmentOption
       attr_accessor sage_maker_model_fulfillment_option: Types::SageMakerModelFulfillmentOption
+      attr_accessor rtb_module_fulfillment_option: Types::RtbModuleFulfillmentOption
+      attr_accessor ecr_public_fulfillment_option: Types::EcrPublicFulfillmentOption
+      attr_accessor data_as_a_service_fulfillment_option: Types::DataAsAServiceFulfillmentOption
+      attr_accessor aws_vpc_sse_connect_fulfillment_option: Types::AwsVpcSseConnectFulfillmentOption
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -266,12 +499,20 @@ module Aws::MarketplaceDiscovery
       end
       class SageMakerModelFulfillmentOption < FulfillmentOption
       end
+      class RtbModuleFulfillmentOption < FulfillmentOption
+      end
+      class EcrPublicFulfillmentOption < FulfillmentOption
+      end
+      class DataAsAServiceFulfillmentOption < FulfillmentOption
+      end
+      class AwsVpcSseConnectFulfillmentOption < FulfillmentOption
+      end
       class Unknown < FulfillmentOption
       end
     end
 
     class FulfillmentOptionSummary
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor display_name: ::String
       SENSITIVE: []
     end
@@ -304,6 +545,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
       attr_accessor short_description: ::String
       attr_accessor use_cases: ::Array[Types::UseCaseEntry]
+      attr_accessor purchase_indicators: ::Array[Types::PurchaseIndicator]
       SENSITIVE: []
     end
 
@@ -324,8 +566,28 @@ module Aws::MarketplaceDiscovery
       attr_accessor associated_entities: ::Array[Types::OfferAssociatedEntity]
       attr_accessor agreement_proposal_id: ::String
       attr_accessor replacement_agreement_id: ::String
+      attr_accessor amendment_agreement_id: ::String
       attr_accessor pricing_model: Types::PricingModel
       attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      attr_accessor seller_compliance_documents: ::Hash[::String, ::Array[Types::SellerComplianceDocument]]
+      SENSITIVE: []
+    end
+
+    class GetOfferResult
+      attr_accessor locale: ::String
+      attr_accessor offer_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor offer_name: ::String
+      attr_accessor expiration_time: ::Time
+      attr_accessor available_from_time: ::Time
+      attr_accessor seller_of_record: Types::SellerInformation
+      attr_accessor associated_entities: ::Array[Types::OfferAssociatedEntity]
+      attr_accessor agreement_proposal_id: ::String
+      attr_accessor replacement_agreement_id: ::String
+      attr_accessor amendment_agreement_id: ::String
+      attr_accessor pricing_model: Types::PricingModel
+      attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      attr_accessor seller_compliance_documents: ::Hash[::String, ::Array[Types::SellerComplianceDocument]]
       SENSITIVE: []
     end
 
@@ -364,6 +626,40 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class GetPrincipalOfferInput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferOutput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor principal_offer_name: ::String
+      attr_accessor available_from_time: ::Time
+      attr_accessor expiration_time: ::Time
+      attr_accessor seller_of_record: Types::SellerInformation
+      attr_accessor agreement_proposal_id: ::String
+      attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferTermsInput
+      attr_accessor locale: ::String
+      attr_accessor principal_offer_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetPrincipalOfferTermsOutput
+      attr_accessor locale: ::String
+      attr_accessor terms: ::Array[Types::PrincipalOfferTerm]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class GetProductInput
       attr_accessor locale: ::String
       attr_accessor product_id: ::String
@@ -387,6 +683,28 @@ module Aws::MarketplaceDiscovery
       attr_accessor resources: ::Array[Types::Resource]
       attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
       attr_accessor listing_id: ::String
+      attr_accessor purchase_indicators: ::Array[Types::PurchaseIndicator]
+      SENSITIVE: []
+    end
+
+    class GetProductResult
+      attr_accessor locale: ::String
+      attr_accessor product_id: ::String
+      attr_accessor catalog: ::String
+      attr_accessor product_name: ::String
+      attr_accessor manufacturer: Types::SellerInformation
+      attr_accessor deployed_on_aws: ("DEPLOYED" | "NOT_DEPLOYED" | "NOT_APPLICABLE")
+      attr_accessor short_description: ::String
+      attr_accessor long_description: ::String
+      attr_accessor logo_thumbnail_url: ::String
+      attr_accessor fulfillment_option_summaries: ::Array[Types::FulfillmentOptionSummary]
+      attr_accessor categories: ::Array[Types::Category]
+      attr_accessor highlights: ::Array[::String]
+      attr_accessor promotional_media: ::Array[Types::PromotionalMedia]
+      attr_accessor resources: ::Array[Types::Resource]
+      attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
+      attr_accessor listing_id: ::String
+      attr_accessor purchase_indicators: ::Array[Types::PurchaseIndicator]
       SENSITIVE: []
     end
 
@@ -403,7 +721,7 @@ module Aws::MarketplaceDiscovery
     class HelmFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::HelmOperatingSystem]
@@ -426,7 +744,7 @@ module Aws::MarketplaceDiscovery
 
     class LegalTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor documents: ::Array[Types::DocumentItem]
       SENSITIVE: []
     end
@@ -442,6 +760,22 @@ module Aws::MarketplaceDiscovery
     class ListFulfillmentOptionsOutput
       attr_accessor locale: ::String
       attr_accessor fulfillment_options: ::Array[Types::FulfillmentOption]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListListingAttributesInput
+      attr_accessor locale: ::String
+      attr_accessor listing_id: ::String
+      attr_accessor attribute_types: ::Array[("CASE_STUDY" | "SPECIALIZATION_DETAIL" | "TRUST_CENTER_SOURCE" | "TRUST_CENTER_CERTIFICATION" | "TRUST_CENTER_DOCUMENT" | "TRUST_CENTER_CONTROL" | "TRUST_CENTER_FAQ" | "TRUST_CENTER_UPDATE")]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListListingAttributesOutput
+      attr_accessor locale: ::String
+      attr_accessor listing_attributes: ::Array[Types::ListingAttributeResults]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -464,6 +798,38 @@ module Aws::MarketplaceDiscovery
       attr_accessor product: Types::ProductInformation
       attr_accessor offer: Types::OfferInformation
       SENSITIVE: []
+    end
+
+    class ListingAttributeResults
+      attr_accessor case_study: Types::CaseStudy
+      attr_accessor specialization_detail: Types::SpecializationDetail
+      attr_accessor trust_center_source: Types::TrustCenterSource
+      attr_accessor trust_center_certification: Types::TrustCenterCertificationAttribute
+      attr_accessor trust_center_document: Types::TrustCenterDocumentAttribute
+      attr_accessor trust_center_control: Types::TrustCenterControl
+      attr_accessor trust_center_faq: Types::TrustCenterFaqAttribute
+      attr_accessor trust_center_update: Types::TrustCenterUpdateAttribute
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class CaseStudy < ListingAttributeResults
+      end
+      class SpecializationDetail < ListingAttributeResults
+      end
+      class TrustCenterSource < ListingAttributeResults
+      end
+      class TrustCenterCertification < ListingAttributeResults
+      end
+      class TrustCenterDocument < ListingAttributeResults
+      end
+      class TrustCenterControl < ListingAttributeResults
+      end
+      class TrustCenterFaq < ListingAttributeResults
+      end
+      class TrustCenterUpdate < ListingAttributeResults
+      end
+      class Unknown < ListingAttributeResults
+      end
     end
 
     class ListingBadge
@@ -494,6 +860,11 @@ module Aws::MarketplaceDiscovery
       attr_accessor pricing_models: ::Array[Types::PricingModel]
       attr_accessor pricing_units: ::Array[Types::PricingUnit]
       attr_accessor associated_entities: ::Array[Types::ListingSummaryAssociatedEntity]
+      attr_accessor trust_center_summary: Types::TrustCenterSummary
+      attr_accessor case_studies_summary: Types::CaseStudiesSummary
+      attr_accessor use_case_summary: Types::UseCaseSummary
+      attr_accessor seller_engagements: ::Array[Types::SellerEngagement]
+      attr_accessor payment_protocols: ::Array[Types::PaymentProtocol]
       SENSITIVE: []
     end
 
@@ -504,7 +875,7 @@ module Aws::MarketplaceDiscovery
 
     class NetPaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor payment_due_period: ::String
       SENSITIVE: []
     end
@@ -548,6 +919,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor validity_term: Types::ValidityTerm
       attr_accessor variable_payment_term: Types::VariablePaymentTerm
       attr_accessor net_payment_term: Types::NetPaymentTerm
+      attr_accessor commitment_term: Types::CommitmentTerm
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -577,8 +949,16 @@ module Aws::MarketplaceDiscovery
       end
       class NetPaymentTerm < OfferTerm
       end
+      class CommitmentTerm < OfferTerm
+      end
       class Unknown < OfferTerm
       end
+    end
+
+    class PaymentProtocol
+      attr_accessor payment_protocol_type: ("X402")
+      attr_accessor display_name: ::String
+      SENSITIVE: []
     end
 
     class PaymentScheduleEntry
@@ -590,7 +970,7 @@ module Aws::MarketplaceDiscovery
 
     class PaymentScheduleTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor schedule: ::Array[Types::ScheduleItem]
       SENSITIVE: []
@@ -634,6 +1014,23 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class PrincipalOfferTerm
+      attr_accessor discount_pricing_term: Types::DiscountPricingTerm
+      attr_accessor validity_term: Types::ValidityTerm
+      attr_accessor legal_term: Types::LegalTerm
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class DiscountPricingTerm < PrincipalOfferTerm
+      end
+      class ValidityTerm < PrincipalOfferTerm
+      end
+      class LegalTerm < PrincipalOfferTerm
+      end
+      class Unknown < PrincipalOfferTerm
+      end
+    end
+
     class ProductInformation
       attr_accessor product_id: ::String
       attr_accessor product_name: ::String
@@ -643,7 +1040,7 @@ module Aws::MarketplaceDiscovery
 
     class ProfessionalServicesFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       SENSITIVE: []
     end
@@ -678,6 +1075,11 @@ module Aws::MarketplaceDiscovery
       end
     end
 
+    class PurchaseIndicator
+      attr_accessor indicator_type: ("NOT_AVAILABLE_FOR_SUBSCRIPTION" | "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION")
+      SENSITIVE: []
+    end
+
     class PurchaseOptionAssociatedEntity
       attr_accessor product: Types::ProductInformation
       attr_accessor offer: Types::OfferInformation
@@ -687,7 +1089,7 @@ module Aws::MarketplaceDiscovery
 
     class PurchaseOptionBadge
       attr_accessor display_name: ::String
-      attr_accessor badge_type: ("PRIVATE_PRICING" | "FUTURE_DATED" | "REPLACEMENT_OFFER" | "AUTO_RENEW")
+      attr_accessor badge_type: ("PRIVATE_PRICING" | "FUTURE_DATED" | "REPLACEMENT_OFFER" | "AUTO_RENEW" | "AMENDMENT")
       SENSITIVE: []
     end
 
@@ -700,7 +1102,7 @@ module Aws::MarketplaceDiscovery
     class PurchaseOptionSummary
       attr_accessor purchase_option_id: ::String
       attr_accessor catalog: ::String
-      attr_accessor purchase_option_type: ("OFFER" | "OFFERSET")
+      attr_accessor purchase_option_type: ("OFFER" | "OFFERSET" | "PRINCIPAL_OFFER")
       attr_accessor purchase_option_name: ::String
       attr_accessor available_from_time: ::Time
       attr_accessor expiration_time: ::Time
@@ -717,21 +1119,29 @@ module Aws::MarketplaceDiscovery
       attr_accessor dimension_labels: ::Array[Types::DimensionLabel]
       attr_accessor unit: ::String
       attr_accessor price: ::String
+      attr_accessor regional_prices: ::Array[Types::RegionalPrice]
       SENSITIVE: []
     end
 
     class RecurringPaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor billing_period: ("Monthly")
       attr_accessor price: ::String
       SENSITIVE: []
     end
 
+    class RegionalPrice
+      attr_accessor region: ::String
+      attr_accessor display_name: ::String
+      attr_accessor price: ::String
+      SENSITIVE: []
+    end
+
     class RenewalTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor max_renewals: ::Integer
       attr_accessor lockout_period: ::String
       attr_accessor adjustment_deadline: ::String
@@ -767,21 +1177,51 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class RtbModuleFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
+    class SaasCloudFormationDeploymentTemplate
+      attr_accessor template_name: ::String
+      attr_accessor description: ::String
+      attr_accessor default_stack_name: ::String
+      attr_accessor template_url: ::String
+      attr_accessor iam_policy: ::String
+      SENSITIVE: []
+    end
+
+    class SaasDeploymentTemplate
+      attr_accessor cloud_formation_deployment_template: Types::SaasCloudFormationDeploymentTemplate
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class CloudFormationDeploymentTemplate < SaasDeploymentTemplate
+      end
+      class Unknown < SaasDeploymentTemplate
+      end
+    end
+
     class SaasFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_url: ::String
       attr_accessor usage_instructions: ::String
       attr_accessor available_from_time: ::Time
       attr_accessor launch_url: ::String
       attr_accessor quick_launch: ("ENABLED" | "DISABLED")
+      attr_accessor deployment_templates: ::Array[Types::SaasDeploymentTemplate]
       SENSITIVE: []
     end
 
     class SageMakerAlgorithmFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
@@ -799,7 +1239,7 @@ module Aws::MarketplaceDiscovery
 
     class SageMakerModelFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
@@ -826,20 +1266,20 @@ module Aws::MarketplaceDiscovery
       attr_accessor locale: ::String
       attr_accessor search_text: ::String
       attr_accessor filters: ::Array[Types::SearchFilter]
-      attr_accessor facet_types: ::Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS")]
+      attr_accessor facet_types: ::Array[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER")]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class SearchFacetsOutput
       attr_accessor total_results: ::Integer
-      attr_accessor listing_facets: ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS"), ::Array[Types::ListingFacet]]
+      attr_accessor listing_facets: ::Hash[("AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER"), ::Array[Types::ListingFacet]]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class SearchFilter
-      attr_accessor filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS")
+      attr_accessor filter_type: ("MIN_AVERAGE_CUSTOMER_RATING" | "MAX_AVERAGE_CUSTOMER_RATING" | "CATEGORY" | "PUBLISHER" | "FULFILLMENT_OPTION_TYPE" | "PRICING_MODEL" | "PRICING_UNIT" | "DEPLOYED_ON_AWS" | "NUMBER_OF_PRODUCTS" | "CERTIFICATES" | "PRODUCT_ID" | "SPECIALIZATION" | "SPECIALIZATION_CATEGORY" | "SELLER_ENGAGEMENT" | "PAYMENT_PROTOCOL" | "TRUST_CENTER")
       attr_accessor filter_values: ::Array[::String]
       SENSITIVE: []
     end
@@ -868,8 +1308,16 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class SellerComplianceDocument
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor document_type: ("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION" | "IN_TAX_RESIDENCY_CERTIFICATE" | "IN_FORM_41")
+      SENSITIVE: []
+    end
+
     class SellerEngagement
-      attr_accessor engagement_type: ("REQUEST_FOR_PRIVATE_OFFER" | "REQUEST_FOR_DEMO")
+      attr_accessor engagement_type: ("REQUEST_FOR_PRIVATE_OFFER" | "REQUEST_FOR_DEMO" | "EXPRESS_PRIVATE_OFFER" | "BUY_NOW" | "TRY_FOR_FREE")
       attr_accessor content_type: ("LINK")
       attr_accessor value: ::String
       SENSITIVE: []
@@ -881,9 +1329,45 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class Specialization
+      attr_accessor specialization_id: ::String
+      attr_accessor specialization_name: ::String
+      attr_accessor description: ::String
+      attr_accessor specialization_types: ::Array[Types::SpecializationTypeDetail]
+      attr_accessor case_study_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class SpecializationCategory
+      attr_accessor specialization_category_id: ::String
+      attr_accessor specialization_category_name: ::String
+      attr_accessor parent_specialization_id: ::String
+      SENSITIVE: []
+    end
+
+    class SpecializationDetail
+      attr_accessor specialization: Types::Specialization
+      attr_accessor specialization_category: Types::SpecializationCategory
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Specialization < SpecializationDetail
+      end
+      class SpecializationCategory < SpecializationDetail
+      end
+      class Unknown < SpecializationDetail
+      end
+    end
+
+    class SpecializationTypeDetail
+      attr_accessor specialization_type: ("USE_CASE" | "INDUSTRY" | "SERVICES")
+      attr_accessor display_name: ::String
+      SENSITIVE: []
+    end
+
     class SupportTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor refund_policy: ::String
       SENSITIVE: []
     end
@@ -904,9 +1388,76 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class TrustCenterCertificationAttribute
+      attr_accessor certification_type: ::String
+      attr_accessor display_name: ::String
+      attr_accessor logo_url: ::String
+      SENSITIVE: []
+    end
+
+    class TrustCenterCertificationSummary
+      attr_accessor certification_type: ::String
+      attr_accessor display_name: ::String
+      attr_accessor logo_url: ::String
+      SENSITIVE: []
+    end
+
+    class TrustCenterControl
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor domains: ::Array[("SECURITY" | "AI_GOVERNANCE" | "RESILIENCE")]
+      SENSITIVE: []
+    end
+
+    class TrustCenterDocumentAttribute
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor subject_area: ::String
+      attr_accessor access_type: ("DOWNLOAD" | "VIEW" | "REQUEST_ACCESS")
+      SENSITIVE: []
+    end
+
+    class TrustCenterFaqAttribute
+      attr_accessor question: ::String
+      attr_accessor answer: ::String
+      attr_accessor subject_area: ::String
+      SENSITIVE: []
+    end
+
+    class TrustCenterSource
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor provider: ("DRATA" | "VANTA" | "OTHER")
+      SENSITIVE: []
+    end
+
+    class TrustCenterSourceSummary
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor provider: ("DRATA" | "VANTA" | "OTHER")
+      SENSITIVE: []
+    end
+
+    class TrustCenterSummary
+      attr_accessor source_summaries: ::Array[Types::TrustCenterSourceSummary]
+      attr_accessor certification_summaries: ::Array[Types::TrustCenterCertificationSummary]
+      attr_accessor total_certification_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class TrustCenterUpdateAttribute
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor published_time: ::Time
+      SENSITIVE: []
+    end
+
     class UsageBasedPricingTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor rate_cards: ::Array[Types::UsageBasedRateCardItem]
       SENSITIVE: []
@@ -929,6 +1480,22 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class UseCaseInformation
+      attr_accessor display_name: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class UseCaseSummary
+      attr_accessor use_cases: ::Array[Types::UseCaseSummaryEntry]
+      SENSITIVE: []
+    end
+
+    class UseCaseSummaryEntry
+      attr_accessor use_case: Types::UseCaseInformation
+      SENSITIVE: []
+    end
+
     class ValidationException
       attr_accessor message: ::String
       attr_accessor reason: ("INVALID_PAGINATION_TOKEN" | "MALFORMED_REQUEST_PARAMETERS" | "PAGINATION_LIMIT_EXCEEDED")
@@ -937,7 +1504,7 @@ module Aws::MarketplaceDiscovery
 
     class ValidityTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor agreement_duration: ::String
       attr_accessor agreement_end_date: ::Time
       attr_accessor agreement_start_date: ::Time
@@ -946,9 +1513,10 @@ module Aws::MarketplaceDiscovery
 
     class VariablePaymentTerm
       attr_accessor id: ::String
-      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
+      attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm" | "DiscountPricingTerm" | "CommitmentTerm")
       attr_accessor currency_code: ::String
       attr_accessor max_total_charge_amount: ::String
+      attr_accessor payment_request_approval_strategies: ::Array[("AUTO_APPROVE_ON_CREATION" | "AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL")]
       SENSITIVE: []
     end
   end

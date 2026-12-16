@@ -120,6 +120,19 @@ module Aws
                           ) -> _AddPermissionResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AddPermissionResponseSuccess
 
+      interface _CancelDurableExecutionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelDurableExecutionJobResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#cancel_durable_execution_job-instance_method
+      def cancel_durable_execution_job: (
+                                          function_name: ::String,
+                                          job_id: ::String
+                                        ) -> _CancelDurableExecutionJobResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelDurableExecutionJobResponseSuccess
+
       interface _CheckpointDurableExecutionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CheckpointDurableExecutionResponse]
         def checkpoint_token: () -> ::String
@@ -160,6 +173,7 @@ module Aws
                                               chained_invoke_options: {
                                                 function_name: ::String,
                                                 tenant_id: ::String?,
+                                                client_context: ::String?,
                                                 x_amzn_trace_id: ::String?
                                               }?
                                             }
@@ -492,6 +506,27 @@ module Aws
                                       ) -> _CreateFunctionUrlConfigResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateFunctionUrlConfigResponseSuccess
 
+      interface _CreateLayerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateLayerResponse]
+        def layer_name: () -> ::String
+        def layer_arn: () -> ::String
+        def description: () -> ::String
+        def state: () -> ("Active" | "Deleting" | "Failed" | "Pending")
+        def last_modified: () -> ::Time
+        def state_reason: () -> ::String
+        def state_reason_code: () -> ("InternalError")
+        def last_update_status: () -> ("Successful" | "Failed" | "InProgress")
+        def last_update_status_reason: () -> ::String
+        def last_update_status_reason_code: () -> ("InternalError")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#create_layer-instance_method
+      def create_layer: (
+                          layer_name: ::String,
+                          ?description: ::String,
+                          ?tags: Hash[::String, ::String]
+                        ) -> _CreateLayerResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLayerResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#delete_alias-instance_method
       def delete_alias: (
                           function_name: ::String,
@@ -607,6 +642,20 @@ module Aws
                                       ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DeleteLayerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteLayerResponse]
+        def layer_name: () -> ::String
+        def layer_arn: () -> ::String
+        def description: () -> ::String
+        def state: () -> ("Active" | "Deleting" | "Failed" | "Pending")
+        def last_modified: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#delete_layer-instance_method
+      def delete_layer: (
+                          layer_name: ::String
+                        ) -> _DeleteLayerResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteLayerResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#delete_layer_version-instance_method
       def delete_layer_version: (
                                   layer_name: ::String,
@@ -712,6 +761,23 @@ module Aws
                                            ?reverse_order: bool
                                          ) -> _GetDurableExecutionHistoryResponseSuccess
                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDurableExecutionHistoryResponseSuccess
+
+      interface _GetDurableExecutionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDurableExecutionJobResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+        def start_timestamp: () -> ::Time
+        def end_timestamp: () -> ::Time
+        def failure_reason: () -> ::String
+        def stop_durable_executions_by_function_details: () -> Types::StopDurableExecutionsByFunctionDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#get_durable_execution_job-instance_method
+      def get_durable_execution_job: (
+                                       function_name: ::String,
+                                       job_id: ::String
+                                     ) -> _GetDurableExecutionJobResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDurableExecutionJobResponseSuccess
 
       interface _GetDurableExecutionStateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetDurableExecutionStateResponse]
@@ -912,6 +978,25 @@ module Aws
                                    ) -> _GetFunctionUrlConfigResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetFunctionUrlConfigResponseSuccess
 
+      interface _GetLayerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLayerResponse]
+        def layer_name: () -> ::String
+        def layer_arn: () -> ::String
+        def description: () -> ::String
+        def state: () -> ("Active" | "Deleting" | "Failed" | "Pending")
+        def last_modified: () -> ::Time
+        def state_reason: () -> ::String
+        def state_reason_code: () -> ("InternalError")
+        def last_update_status: () -> ("Successful" | "Failed" | "InProgress")
+        def last_update_status_reason: () -> ::String
+        def last_update_status_reason_code: () -> ("InternalError")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#get_layer-instance_method
+      def get_layer: (
+                       layer_name: ::String
+                     ) -> _GetLayerResponseSuccess
+                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLayerResponseSuccess
+
       interface _GetLayerVersionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetLayerVersionResponse]
         def content: () -> Types::LayerVersionContentOutput
@@ -1104,6 +1189,23 @@ module Aws
                                      ) -> _ListCodeSigningConfigsResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCodeSigningConfigsResponseSuccess
 
+      interface _ListDurableExecutionJobsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDurableExecutionJobsResponse]
+        def jobs: () -> ::Array[Types::DurableExecutionJob]
+        def next_marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#list_durable_execution_jobs-instance_method
+      def list_durable_execution_jobs: (
+                                         function_name: ::String,
+                                         ?qualifier: ::String,
+                                         ?job_statuses: Array[("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")],
+                                         ?job_type: ("StopDurableExecutionsByFunction"),
+                                         ?dry_run: bool,
+                                         ?marker: ::String,
+                                         ?max_items: ::Integer
+                                       ) -> _ListDurableExecutionJobsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDurableExecutionJobsResponseSuccess
+
       interface _ListDurableExecutionsByFunctionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDurableExecutionsByFunctionResponse]
         def durable_executions: () -> ::Array[Types::Execution]
@@ -1229,7 +1331,8 @@ module Aws
                          ?compatible_architecture: ("x86_64" | "arm64"),
                          ?compatible_runtime: ("nodejs" | "nodejs4.3" | "nodejs6.10" | "nodejs8.10" | "nodejs10.x" | "nodejs12.x" | "nodejs14.x" | "nodejs16.x" | "nodejs18.x" | "nodejs20.x" | "nodejs22.x" | "nodejs24.x" | "java8" | "java8.al2" | "java11" | "java17" | "java21" | "java25" | "python2.7" | "python3.6" | "python3.7" | "python3.8" | "python3.9" | "python3.10" | "python3.11" | "python3.12" | "python3.13" | "python3.14" | "dotnetcore1.0" | "dotnetcore2.0" | "dotnetcore2.1" | "dotnetcore3.1" | "dotnet6" | "dotnet8" | "dotnet10" | "nodejs4.3-edge" | "go1.x" | "ruby2.5" | "ruby2.7" | "ruby3.2" | "ruby3.3" | "ruby3.4" | "ruby4.0" | "provided" | "provided.al2" | "provided.al2023" | "nodejs26.x" | "python3.15" | "java8.al2023" | "java11.al2023" | "java17.al2023" | "custom"),
                          ?marker: ::String,
-                         ?max_items: ::Integer
+                         ?max_items: ::Integer,
+                         ?states: Array[("None" | "Active" | "Deleting" | "Failed" | "Pending")]
                        ) -> _ListLayersResponseSuccess
                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListLayersResponseSuccess
 
@@ -1555,6 +1658,24 @@ module Aws
                                     }
                                   ) -> _StopDurableExecutionResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopDurableExecutionResponseSuccess
+
+      interface _StopDurableExecutionsByFunctionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopDurableExecutionsByFunctionResponse]
+        def job_id: () -> ::String
+        def job_status: () -> ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+        def job_type: () -> ("StopDurableExecutionsByFunction")
+        def start_timestamp: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#stop_durable_executions_by_function-instance_method
+      def stop_durable_executions_by_function: (
+                                                 function_name: ::String,
+                                                 execution_statuses: Array[("RUNNING" | "PAUSED")],
+                                                 ?qualifier: ::String,
+                                                 ?started_before: ::Time,
+                                                 ?stop_reason: ::String,
+                                                 ?dry_run: bool
+                                               ) -> _StopDurableExecutionsByFunctionResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopDurableExecutionsByFunctionResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#tag_resource-instance_method
       def tag_resource: (
@@ -1938,6 +2059,26 @@ module Aws
                                       ) -> _UpdateFunctionUrlConfigResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateFunctionUrlConfigResponseSuccess
 
+      interface _UpdateLayerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateLayerResponse]
+        def layer_name: () -> ::String
+        def layer_arn: () -> ::String
+        def description: () -> ::String
+        def state: () -> ("Active" | "Deleting" | "Failed" | "Pending")
+        def last_modified: () -> ::Time
+        def state_reason: () -> ::String
+        def state_reason_code: () -> ("InternalError")
+        def last_update_status: () -> ("Successful" | "Failed" | "InProgress")
+        def last_update_status_reason: () -> ::String
+        def last_update_status_reason_code: () -> ("InternalError")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#update_layer-instance_method
+      def update_layer: (
+                          layer_name: ::String,
+                          ?description: ::String
+                        ) -> _UpdateLayerResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLayerResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Lambda/Client.html#wait_until-instance_method
       def wait_until: (:function_active waiter_name, 
                     function_name: ::String,
@@ -1964,6 +2105,14 @@ module Aws
                     ?qualifier: ::String
                   ) -> Client::_GetFunctionResponseSuccess
                     | (:function_updated_v2 waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_GetFunctionResponseSuccess
+                    | (:layer_active waiter_name, 
+                    layer_name: ::String
+                  ) -> Client::_GetLayerResponseSuccess
+                    | (:layer_active waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_GetLayerResponseSuccess
+                    | (:layer_updated waiter_name, 
+                    layer_name: ::String
+                  ) -> Client::_GetLayerResponseSuccess
+                    | (:layer_updated waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_GetLayerResponseSuccess
                     | (:published_version_active waiter_name, 
                     function_name: ::String,
                     ?qualifier: ::String

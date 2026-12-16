@@ -1,0 +1,1175 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module Context
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?event_stream_handler: Proc,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?input_event_stream_handler: Proc,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?output_event_stream_handler: Proc,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _AcceptCurationProposalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AcceptCurationProposalResponse]
+        def change_set_id: () -> ::String
+        def title: () -> ::String
+        def generated_by: () -> ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+        def revision_id: () -> ::String
+        def status: () -> ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+        def status_reason_code: () -> ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def agent_context_id: () -> ::String
+        def expires_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason: () -> Types::StatusReason
+        def id: () -> ::String
+        def triggering_policies: () -> ::Array[Types::TriggeringPolicy]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#accept_curation_proposal-instance_method
+      def accept_curation_proposal: (
+                                      curation_proposal_id: ::String,
+                                      agent_context_id: ::String,
+                                      revision_id: ::String,
+                                      ?client_token: ::String
+                                    ) -> _AcceptCurationProposalResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptCurationProposalResponseSuccess
+
+      interface _AgenticRetrieveResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AgenticRetrieveResponse]
+        def retrieved_context: () -> ::Array[Types::RetrievedContext]
+        def answer: () -> ::String
+        def citations: () -> ::Array[Types::Citation]
+        def authorization_required: () -> Types::AuthorizationRequired
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#agentic_retrieve-instance_method
+      def agentic_retrieve: (
+                              agent_context_id: ::String,
+                              messages: Array[
+                                {
+                                  role: ("USER" | "ASSISTANT"),
+                                  content: ::String
+                                }
+                              ],
+                              ?session_id: ::String,
+                              ?analysis_configuration: {
+                                emit_trace: ("ENABLED" | "DISABLED")?
+                              },
+                              ?retrieval_configuration: {
+                                max_iterations: ::Integer?
+                              }
+                            ) -> _AgenticRetrieveResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AgenticRetrieveResponseSuccess
+
+      interface _AgenticRetrieveStreamResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AgenticRetrieveStreamResponse]
+        def stream: () -> Types::AgenticRetrieveStreamOutput
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#agentic_retrieve_stream-instance_method
+      def agentic_retrieve_stream: (
+                                     agent_context_id: ::String,
+                                     messages: Array[
+                                       {
+                                         role: ("USER" | "ASSISTANT"),
+                                         content: ::String
+                                       }
+                                     ],
+                                     ?session_id: ::String,
+                                     ?analysis_configuration: {
+                                       emit_trace: ("ENABLED" | "DISABLED")?
+                                     },
+                                     ?retrieval_configuration: {
+                                       max_iterations: ::Integer?
+                                     }
+                                   ) -> _AgenticRetrieveStreamResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AgenticRetrieveStreamResponseSuccess
+
+      interface _AssociateCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateCurationPolicyResponse]
+        def agent_context_id: () -> ::String
+        def curation_policy_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#associate_curation_policy-instance_method
+      def associate_curation_policy: (
+                                       agent_context_id: ::String,
+                                       curation_policy_id: ::String
+                                     ) -> _AssociateCurationPolicyResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateCurationPolicyResponseSuccess
+
+      interface _CancelOntologyInductionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelOntologyInductionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def status: () -> ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#cancel_ontology_induction-instance_method
+      def cancel_ontology_induction: (
+                                       ontology_induction_id: ::String
+                                     ) -> _CancelOntologyInductionResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelOntologyInductionResponseSuccess
+
+      interface _CancelTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def agent_context_id: () -> ::String
+        def type: () -> ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+        def status: () -> ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+        def description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason_code: () -> ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+        def status_message: () -> ::String
+        def statistics: () -> Types::TaskStatistics
+        def input_configuration: () -> Types::TaskInputConfigurationSummary
+        def outputs: () -> ::Array[Types::TaskOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#cancel_task-instance_method
+      def cancel_task: (
+                         agent_context_id: ::String,
+                         task_id: ::String
+                       ) -> _CancelTaskResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelTaskResponseSuccess
+
+      interface _CreateAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgentContextResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def description: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def connection_mappings: () -> ::Array[Types::ConnectionMapping]
+        def encryption_config: () -> Types::EncryptionConfig
+        def trace_analysis_config: () -> Types::TraceAnalysisConfig
+        def workforce_sign_in_config: () -> Types::WorkforceSignInConfig
+        def entity_resolution_config: () -> Types::EntityResolutionConfig
+        def mcp_server_url: () -> ::String
+        def trusted_identity_sources: () -> ::Array[Types::TrustedIdentitySource]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_agent_context-instance_method
+      def create_agent_context: (
+                                  ?client_token: ::String,
+                                  ?name: ::String,
+                                  ?description: ::String,
+                                  connection_mappings: Array[
+                                    Params::connection_mapping
+                                  ],
+                                  ?trace_analysis_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    trace_analysis_role: ::String?,
+                                    include_context_agent_traces: ("ENABLED" | "DISABLED")?
+                                  },
+                                  ?workforce_sign_in_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    sign_in_url: ::String?
+                                  },
+                                  ?entity_resolution_config: {
+                                    status: ("ENABLED" | "DISABLED")?
+                                  },
+                                  ?trusted_identity_sources: Array[
+                                    {
+                                      identity_store_arn: ::String?,
+                                      identity_provider_arn: ::String?
+                                    }
+                                  ],
+                                  ?tags: Hash[::String, ::String],
+                                  ?curation_policy_ids: Array[::String]
+                                ) -> _CreateAgentContextResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentContextResponseSuccess
+
+      interface _CreateChangeSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateChangeSetResponse]
+        def status: () -> ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_change_set-instance_method
+      def create_change_set: (
+                               ?client_token: ::String,
+                               ?access_control_config: {
+                                 access_control_list: Array[
+                                   {
+                                     access: ("ALLOW" | "DENY"),
+                                     principal_id: ::String,
+                                     principal_type: ("USER" | "GROUP")?
+                                   }
+                                 ]?
+                               },
+                               agent_context_id: ::String,
+                               operations: Array[
+                                 Params::change_set_operation
+                               ]
+                             ) -> _CreateChangeSetResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateChangeSetResponseSuccess
+
+      interface _CreateConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateConnectionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def data_source: () -> Types::DataSourceReference
+        def scope: () -> Types::DataSourceScope
+        def access_config: () -> Types::AccessConfig
+        def sync_schedule: () -> Types::SyncSchedule
+        def ingestion_config: () -> Types::IngestionConfig
+        def glue_connection_mappings: () -> ::Array[Types::GlueConnectionMapping]
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def failure: () -> Types::ConnectionFailure
+        def sub_status: () -> ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_connection-instance_method
+      def create_connection: (
+                               ?client_token: ::String,
+                               name: ::String,
+                               data_source: {
+                                 type: ("GLUE_DATA_CATALOG" | "BEDROCK_KNOWLEDGE_BASE" | "DATABRICKS" | "SNOWFLAKE"),
+                                 location: {
+                                   arn: ::String
+                                 }
+                               },
+                               ?scope: Params::data_source_scope,
+                               ?access_config: {
+                                 iam_role: {
+                                   role_arn: ::String
+                                 }?
+                               },
+                               ?sync_schedule: {
+                                 frequency: ("HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY")?,
+                                 cron_expression: ::String?
+                               },
+                               ingestion_config: {
+                                 role_arn: ::String
+                               },
+                               ?glue_connection_mappings: Array[
+                                 {
+                                   path: Array[
+                                     {
+                                       level: ::String,
+                                       id: ::String
+                                     }
+                                   ],
+                                   glue_connection_arn: ::String
+                                 }
+                               ],
+                               ?publish: bool,
+                               ?acknowledgements: Array[::String],
+                               ?tags: Hash[::String, ::String]
+                             ) -> _CreateConnectionResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateConnectionResponseSuccess
+
+      interface _CreateCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCurationPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def last_published_version: () -> ::String
+        def revision_id: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def auto_reject_after_seconds: () -> ::Integer
+        def description: () -> ::String
+        def policy_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_curation_policy-instance_method
+      def create_curation_policy: (
+                                    ?client_token: ::String,
+                                    name: ::String,
+                                    ?description: ::String,
+                                    policy_document: ::String,
+                                    ?auto_reject_after_seconds: ::Integer,
+                                    ?tags: Hash[::String, ::String]
+                                  ) -> _CreateCurationPolicyResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCurationPolicyResponseSuccess
+
+      interface _CreateCurationPolicyVersionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCurationPolicyVersionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def last_published_version: () -> ::String
+        def revision_id: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def auto_reject_after_seconds: () -> ::Integer
+        def description: () -> ::String
+        def policy_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_curation_policy_version-instance_method
+      def create_curation_policy_version: (
+                                            ?client_token: ::String,
+                                            curation_policy_id: ::String,
+                                            revision_id: ::String
+                                          ) -> _CreateCurationPolicyVersionResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCurationPolicyVersionResponseSuccess
+
+      interface _CreateOntologyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateOntologyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def updated_at: () -> ::Time
+        def name: () -> ::String
+        def description: () -> ::String
+        def version: () -> ::String
+        def validation_issues: () -> ::Array[Types::OntologyValidationIssue]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#create_ontology-instance_method
+      def create_ontology: (
+                             ?client_token: ::String,
+                             name: ::String,
+                             ?description: ::String,
+                             source_format: ("TURTLE"),
+                             source: ::String,
+                             ?tags: Hash[::String, ::String]
+                           ) -> _CreateOntologyResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOntologyResponseSuccess
+
+      interface _DeleteAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAgentContextResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_agent_context-instance_method
+      def delete_agent_context: (
+                                  agent_context_id: ::String
+                                ) -> _DeleteAgentContextResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAgentContextResponseSuccess
+
+      interface _DeleteConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteConnectionResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_connection-instance_method
+      def delete_connection: (
+                               connection_id: ::String,
+                               ?deletion_mode: ("RETAIN" | "DELETE")
+                             ) -> _DeleteConnectionResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteConnectionResponseSuccess
+
+      interface _DeleteCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteCurationPolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_curation_policy-instance_method
+      def delete_curation_policy: (
+                                    curation_policy_id: ::String
+                                  ) -> _DeleteCurationPolicyResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCurationPolicyResponseSuccess
+
+      interface _DeleteOntologyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOntologyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_ontology-instance_method
+      def delete_ontology: (
+                             ontology_id: ::String
+                           ) -> _DeleteOntologyResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteOntologyResponseSuccess
+
+      interface _DeleteOntologyInductionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOntologyInductionResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_ontology_induction-instance_method
+      def delete_ontology_induction: (
+                                       ontology_induction_id: ::String
+                                     ) -> _DeleteOntologyInductionResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteOntologyInductionResponseSuccess
+
+      interface _DeleteResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteResourcePolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#delete_resource_policy-instance_method
+      def delete_resource_policy: (
+                                    resource_arn: ::String,
+                                    ?expected_revision_id: ::String
+                                  ) -> _DeleteResourcePolicyResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteResourcePolicyResponseSuccess
+
+      interface _DisassociateCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateCurationPolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#disassociate_curation_policy-instance_method
+      def disassociate_curation_policy: (
+                                          agent_context_id: ::String,
+                                          curation_policy_id: ::String
+                                        ) -> _DisassociateCurationPolicyResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateCurationPolicyResponseSuccess
+
+      interface _ExecuteSqlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ExecuteSqlResponse]
+        def column_metadata: () -> ::Array[Types::SqlColumnMetadata]
+        def rows: () -> ::Array[Types::SqlRow]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#execute_sql-instance_method
+      def execute_sql: (
+                         agent_context_id: ::String,
+                         connection_id: ::String,
+                         query: {
+                           sql: {
+                             statement: ::String,
+                             tables: Array[
+                               {
+                                 glue_table_arn: ::String?
+                               }
+                             ]
+                           }?
+                         }
+                       ) -> _ExecuteSqlResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ExecuteSqlResponseSuccess
+
+      interface _GetAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgentContextResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def description: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def connection_mappings: () -> ::Array[Types::ConnectionMapping]
+        def encryption_config: () -> Types::EncryptionConfig
+        def trace_analysis_config: () -> Types::TraceAnalysisConfig
+        def workforce_sign_in_config: () -> Types::WorkforceSignInConfig
+        def entity_resolution_config: () -> Types::EntityResolutionConfig
+        def mcp_server_url: () -> ::String
+        def trusted_identity_sources: () -> ::Array[Types::TrustedIdentitySource]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_agent_context-instance_method
+      def get_agent_context: (
+                               agent_context_id: ::String
+                             ) -> _GetAgentContextResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgentContextResponseSuccess
+
+      interface _GetChangeSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetChangeSetResponse]
+        def agent_context_id: () -> ::String
+        def status: () -> ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def generated_by: () -> ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+        def status_reason: () -> Types::StatusReason
+        def id: () -> ::String
+        def change_set_version: () -> ::Integer
+        def connection_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_change_set-instance_method
+      def get_change_set: (
+                            change_set_id: ::String,
+                            agent_context_id: ::String
+                          ) -> _GetChangeSetResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetChangeSetResponseSuccess
+
+      interface _GetConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetConnectionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def data_source: () -> Types::DataSourceReference
+        def scope: () -> Types::DataSourceScope
+        def access_config: () -> Types::AccessConfig
+        def sync_schedule: () -> Types::SyncSchedule
+        def ingestion_config: () -> Types::IngestionConfig
+        def glue_connection_mappings: () -> ::Array[Types::GlueConnectionMapping]
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def failure: () -> Types::ConnectionFailure
+        def sub_status: () -> ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_connection-instance_method
+      def get_connection: (
+                            connection_id: ::String
+                          ) -> _GetConnectionResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetConnectionResponseSuccess
+
+      interface _GetCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCurationPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def last_published_version: () -> ::String
+        def revision_id: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def auto_reject_after_seconds: () -> ::Integer
+        def description: () -> ::String
+        def policy_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_curation_policy-instance_method
+      def get_curation_policy: (
+                                 curation_policy_id: ::String,
+                                 ?version: ::String
+                               ) -> _GetCurationPolicyResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCurationPolicyResponseSuccess
+
+      interface _GetCurationProposalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCurationProposalResponse]
+        def change_set_id: () -> ::String
+        def title: () -> ::String
+        def generated_by: () -> ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+        def revision_id: () -> ::String
+        def status: () -> ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+        def status_reason_code: () -> ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def agent_context_id: () -> ::String
+        def expires_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason: () -> Types::StatusReason
+        def id: () -> ::String
+        def triggering_policies: () -> ::Array[Types::TriggeringPolicy]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_curation_proposal-instance_method
+      def get_curation_proposal: (
+                                   agent_context_id: ::String,
+                                   curation_proposal_id: ::String
+                                 ) -> _GetCurationProposalResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCurationProposalResponseSuccess
+
+      interface _GetOntologyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetOntologyResponse]
+        def arn: () -> ::String
+        def version: () -> ::String
+        def template: () -> ::String
+        def created_at: () -> ::Time
+        def published_at: () -> ::Time
+        def name: () -> ::String
+        def description: () -> ::String
+        def derivation_version: () -> ::String
+        def id: () -> ::String
+        def status: () -> ("DRAFT" | "PUBLISHED")
+        def updated_at: () -> ::Time
+        def ontology_induction_id: () -> ::String
+        def source: () -> ::String
+        def source_format: () -> ("TURTLE")
+        def revision_id: () -> ::String
+        def validation_issues: () -> ::Array[Types::OntologyValidationIssue]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_ontology-instance_method
+      def get_ontology: (
+                          ontology_id: ::String,
+                          ?version: ::String,
+                          ?source_format: ("TURTLE")
+                        ) -> _GetOntologyResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOntologyResponseSuccess
+
+      interface _GetOntologyInductionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetOntologyInductionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def status: () -> ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+        def failure: () -> Types::OntologyInductionFailure
+        def ontology_name: () -> ::String
+        def ontology_description: () -> ::String
+        def ontology_id: () -> ::String
+        def ontology_arn: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def seed_ontology_id: () -> ::String
+        def prompt: () -> ::String
+        def input_config: () -> Types::OntologyInductionInputConfigSummary
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_ontology_induction-instance_method
+      def get_ontology_induction: (
+                                    ontology_induction_id: ::String
+                                  ) -> _GetOntologyInductionResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOntologyInductionResponseSuccess
+
+      interface _GetResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetResourcePolicyResponse]
+        def resource_arn: () -> ::String
+        def policy: () -> ::String
+        def revision_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_resource_policy-instance_method
+      def get_resource_policy: (
+                                 resource_arn: ::String
+                               ) -> _GetResourcePolicyResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourcePolicyResponseSuccess
+
+      interface _GetTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def agent_context_id: () -> ::String
+        def type: () -> ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+        def status: () -> ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+        def description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason_code: () -> ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+        def status_message: () -> ::String
+        def statistics: () -> Types::TaskStatistics
+        def input_configuration: () -> Types::TaskInputConfigurationSummary
+        def outputs: () -> ::Array[Types::TaskOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#get_task-instance_method
+      def get_task: (
+                      agent_context_id: ::String,
+                      task_id: ::String
+                    ) -> _GetTaskResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTaskResponseSuccess
+
+      interface _ListAgentContextsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgentContextsResponse]
+        def items: () -> ::Array[Types::AgentContextSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_agent_contexts-instance_method
+      def list_agent_contexts: (
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListAgentContextsResponseSuccess
+                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgentContextsResponseSuccess
+
+      interface _ListChangeSetOperationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListChangeSetOperationsResponse]
+        def items: () -> ::Array[Types::ChangeSetOperation]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_change_set_operations-instance_method
+      def list_change_set_operations: (
+                                        change_set_id: ::String,
+                                        agent_context_id: ::String,
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String
+                                      ) -> _ListChangeSetOperationsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListChangeSetOperationsResponseSuccess
+
+      interface _ListChangeSetsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListChangeSetsResponse]
+        def items: () -> ::Array[Types::ChangeSetSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_change_sets-instance_method
+      def list_change_sets: (
+                              agent_context_id: ::String,
+                              status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED"),
+                              ?access_control: ("ACL_RESTRICTED" | "NO_ACL"),
+                              ?generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION"),
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _ListChangeSetsResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListChangeSetsResponseSuccess
+
+      interface _ListConnectionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListConnectionsResponse]
+        def items: () -> ::Array[Types::ConnectionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_connections-instance_method
+      def list_connections: (
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _ListConnectionsResponseSuccess
+                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListConnectionsResponseSuccess
+
+      interface _ListCurationPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCurationPoliciesResponse]
+        def items: () -> ::Array[Types::CurationPolicySummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_curation_policies-instance_method
+      def list_curation_policies: (
+                                    ?agent_context_id: ::String,
+                                    ?status: ("DRAFT" | "ACTIVE"),
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListCurationPoliciesResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCurationPoliciesResponseSuccess
+
+      interface _ListCurationProposalsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCurationProposalsResponse]
+        def items: () -> ::Array[Types::CurationProposalSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_curation_proposals-instance_method
+      def list_curation_proposals: (
+                                     agent_context_id: ::String,
+                                     status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED"),
+                                     ?access_control: ("ACL_RESTRICTED" | "NO_ACL"),
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListCurationProposalsResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCurationProposalsResponseSuccess
+
+      interface _ListOntologiesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListOntologiesResponse]
+        def items: () -> ::Array[Types::OntologySummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_ontologies-instance_method
+      def list_ontologies: (
+                             ?max_results: ::Integer,
+                             ?next_token: ::String
+                           ) -> _ListOntologiesResponseSuccess
+                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOntologiesResponseSuccess
+
+      interface _ListOntologyInductionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListOntologyInductionsResponse]
+        def items: () -> ::Array[Types::OntologyInductionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_ontology_inductions-instance_method
+      def list_ontology_inductions: (
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String
+                                    ) -> _ListOntologyInductionsResponseSuccess
+                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOntologyInductionsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _ListTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTasksResponse]
+        def items: () -> ::Array[Types::TaskSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#list_tasks-instance_method
+      def list_tasks: (
+                        agent_context_id: ::String,
+                        ?status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED"),
+                        ?type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY"),
+                        ?max_results: ::Integer,
+                        ?next_token: ::String
+                      ) -> _ListTasksResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTasksResponseSuccess
+
+      interface _PutResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutResourcePolicyResponse]
+        def resource_arn: () -> ::String
+        def revision_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#put_resource_policy-instance_method
+      def put_resource_policy: (
+                                 resource_arn: ::String,
+                                 policy: ::String,
+                                 ?expected_revision_id: ::String
+                               ) -> _PutResourcePolicyResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutResourcePolicyResponseSuccess
+
+      interface _PutTraceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutTraceResponse]
+        def session_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#put_trace-instance_method
+      def put_trace: (
+                       ?session_id: ::String,
+                       ?client_token: ::String,
+                       format: ("OTEL" | "ANTHROPIC" | "BEDROCK_CONVERSE" | "KIRO"),
+                       trace_documents: Array[::String],
+                       agent_context_arns: Array[::String],
+                       ?trace_metadata: Hash[::String, ::String],
+                       ?access_control_config: {
+                         access_control_list: Array[
+                           {
+                             access: ("ALLOW" | "DENY"),
+                             principal_id: ::String,
+                             principal_type: ("USER" | "GROUP")?
+                           }
+                         ]?
+                       }
+                     ) -> _PutTraceResponseSuccess
+                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutTraceResponseSuccess
+
+      interface _RejectCurationProposalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RejectCurationProposalResponse]
+        def change_set_id: () -> ::String
+        def title: () -> ::String
+        def generated_by: () -> ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+        def revision_id: () -> ::String
+        def status: () -> ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+        def status_reason_code: () -> ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def agent_context_id: () -> ::String
+        def expires_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason: () -> Types::StatusReason
+        def id: () -> ::String
+        def triggering_policies: () -> ::Array[Types::TriggeringPolicy]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#reject_curation_proposal-instance_method
+      def reject_curation_proposal: (
+                                      curation_proposal_id: ::String,
+                                      agent_context_id: ::String,
+                                      revision_id: ::String,
+                                      ?client_token: ::String
+                                    ) -> _RejectCurationProposalResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RejectCurationProposalResponseSuccess
+
+      interface _SearchAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SearchAgentContextResponse]
+        def next_token: () -> ::String
+        def items: () -> ::Array[Types::SearchAgentContextResultEntity]
+        def authorization_required: () -> Types::AuthorizationRequired
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#search_agent_context-instance_method
+      def search_agent_context: (
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String,
+                                  agent_context_id: ::String,
+                                  query: ::String,
+                                  ?filter: Params::search_filter,
+                                  search_type: ("KEYWORD" | "SEMANTIC" | "AUTO")
+                                ) -> _SearchAgentContextResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchAgentContextResponseSuccess
+
+      interface _StartOntologyInductionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartOntologyInductionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def status: () -> ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#start_ontology_induction-instance_method
+      def start_ontology_induction: (
+                                      ?client_token: ::String,
+                                      ontology_name: ::String,
+                                      ?ontology_description: ::String,
+                                      input_config: {
+                                        documents: Array[
+                                          {
+                                            name: ::String,
+                                            content_type: ("PDF" | "TXT" | "MARKDOWN" | "CSV" | "JSON" | "YAML" | "DOC" | "DOCX" | "HTML"),
+                                            content: ::String
+                                          }
+                                        ]?
+                                      },
+                                      ?seed_ontology_id: ::String,
+                                      ?prompt: ::String,
+                                      ?tags: Hash[::String, ::String],
+                                      ?ontology_tags: Hash[::String, ::String]
+                                    ) -> _StartOntologyInductionResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartOntologyInductionResponseSuccess
+
+      interface _StartTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def agent_context_id: () -> ::String
+        def type: () -> ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+        def status: () -> ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+        def description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def status_reason_code: () -> ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+        def status_message: () -> ::String
+        def statistics: () -> Types::TaskStatistics
+        def input_configuration: () -> Types::TaskInputConfigurationSummary
+        def outputs: () -> ::Array[Types::TaskOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#start_task-instance_method
+      def start_task: (
+                        agent_context_id: ::String,
+                        ?client_token: ::String,
+                        ?description: ::String,
+                        input_configuration: {
+                          import_data_dictionary: {
+                            documents: Array[
+                              {
+                                name: ::String,
+                                content_type: ("CSV" | "JSON" | "YAML" | "MARKDOWN" | "SQL" | "TXT"),
+                                content: ::String
+                              }
+                            ]
+                          }?,
+                          import_verified_queries: {
+                            documents: Array[
+                              {
+                                name: ::String,
+                                content_type: ("CSV" | "JSON" | "YAML" | "MARKDOWN" | "SQL" | "TXT"),
+                                content: ::String
+                              }
+                            ]
+                          }?,
+                          import_ontology: {
+                            ontologies: Array[
+                              {
+                                ontology_id: ::String,
+                                ontology_version: ::String?
+                              }
+                            ]
+                          }?
+                        },
+                        ?access_control_config: {
+                          access_control_list: Array[
+                            {
+                              access: ("ALLOW" | "DENY"),
+                              principal_id: ::String,
+                              principal_type: ("USER" | "GROUP")?
+                            }
+                          ]?
+                        }
+                      ) -> _StartTaskResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartTaskResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _TraverseAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TraverseAgentContextResponse]
+        def next_token: () -> ::String
+        def items: () -> ::Array[Types::NeighborNode]
+        def authorization_required: () -> Types::AuthorizationRequired
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#traverse_agent_context-instance_method
+      def traverse_agent_context: (
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String,
+                                    agent_context_id: ::String,
+                                    node_id: ::String,
+                                    traversal_strategy: {
+                                      edge_types: Array[::String]?,
+                                      direction: ("OUTGOING" | "INCOMING" | "BOTH"),
+                                      max_depth: ::Integer
+                                    }
+                                  ) -> _TraverseAgentContextResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TraverseAgentContextResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateAgentContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAgentContextResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def description: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def connection_mappings: () -> ::Array[Types::ConnectionMapping]
+        def encryption_config: () -> Types::EncryptionConfig
+        def trace_analysis_config: () -> Types::TraceAnalysisConfig
+        def workforce_sign_in_config: () -> Types::WorkforceSignInConfig
+        def entity_resolution_config: () -> Types::EntityResolutionConfig
+        def mcp_server_url: () -> ::String
+        def trusted_identity_sources: () -> ::Array[Types::TrustedIdentitySource]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#update_agent_context-instance_method
+      def update_agent_context: (
+                                  agent_context_id: ::String,
+                                  ?name: ::String,
+                                  ?description: ::String,
+                                  ?connection_mappings: Array[
+                                    Params::connection_mapping
+                                  ],
+                                  ?trace_analysis_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    trace_analysis_role: ::String?,
+                                    include_context_agent_traces: ("ENABLED" | "DISABLED")?
+                                  },
+                                  ?workforce_sign_in_config: {
+                                    status: ("ENABLED" | "DISABLED")?,
+                                    sign_in_url: ::String?
+                                  },
+                                  ?entity_resolution_config: {
+                                    status: ("ENABLED" | "DISABLED")?
+                                  },
+                                  ?trusted_identity_sources: Array[
+                                    {
+                                      identity_store_arn: ::String?,
+                                      identity_provider_arn: ::String?
+                                    }
+                                  ]
+                                ) -> _UpdateAgentContextResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentContextResponseSuccess
+
+      interface _UpdateChangeSetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateChangeSetResponse]
+        def agent_context_id: () -> ::String
+        def status: () -> ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def access_control: () -> ("ACL_RESTRICTED" | "NO_ACL")
+        def generated_by: () -> ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+        def status_reason: () -> Types::StatusReason
+        def id: () -> ::String
+        def change_set_version: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#update_change_set-instance_method
+      def update_change_set: (
+                               change_set_id: ::String,
+                               agent_context_id: ::String,
+                               change_set_version: ::Integer,
+                               ?client_token: ::String,
+                               operations_to_remove: Array[
+                                 Params::change_set_operation
+                               ]
+                             ) -> _UpdateChangeSetResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateChangeSetResponseSuccess
+
+      interface _UpdateConnectionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateConnectionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def data_source: () -> Types::DataSourceReference
+        def scope: () -> Types::DataSourceScope
+        def access_config: () -> Types::AccessConfig
+        def sync_schedule: () -> Types::SyncSchedule
+        def ingestion_config: () -> Types::IngestionConfig
+        def glue_connection_mappings: () -> ::Array[Types::GlueConnectionMapping]
+        def status: () -> ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+        def failure: () -> Types::ConnectionFailure
+        def sub_status: () -> ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#update_connection-instance_method
+      def update_connection: (
+                               connection_id: ::String,
+                               ?name: ::String,
+                               ?scope: Params::data_source_scope,
+                               ?access_config: {
+                                 iam_role: {
+                                   role_arn: ::String
+                                 }?
+                               },
+                               ?sync_schedule: {
+                                 frequency: ("HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY")?,
+                                 cron_expression: ::String?
+                               },
+                               ingestion_config: {
+                                 role_arn: ::String
+                               },
+                               ?glue_connection_mappings: Array[
+                                 {
+                                   path: Array[
+                                     {
+                                       level: ::String,
+                                       id: ::String
+                                     }
+                                   ],
+                                   glue_connection_arn: ::String
+                                 }
+                               ],
+                               ?publish: bool
+                             ) -> _UpdateConnectionResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateConnectionResponseSuccess
+
+      interface _UpdateCurationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCurationPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def name: () -> ::String
+        def last_published_version: () -> ::String
+        def revision_id: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def auto_reject_after_seconds: () -> ::Integer
+        def description: () -> ::String
+        def policy_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Context/Client.html#update_curation_policy-instance_method
+      def update_curation_policy: (
+                                    ?client_token: ::String,
+                                    curation_policy_id: ::String,
+                                    revision_id: ::String,
+                                    ?name: ::String,
+                                    ?description: ::String,
+                                    ?policy_document: ::String,
+                                    ?auto_reject_after_seconds: ::Integer
+                                  ) -> _UpdateCurationPolicyResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCurationPolicyResponseSuccess
+    end
+  end
+end
+

@@ -5578,6 +5578,7 @@ module Aws::SecurityHub
       attr_accessor hub_v2_arn: ::String
       attr_accessor subscribed_at: ::String
       attr_accessor features: ::Hash[::String, Types::FeatureDetail]
+      attr_accessor security_hub_plan: ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
       SENSITIVE: []
     end
 
@@ -5725,6 +5726,7 @@ module Aws::SecurityHub
 
     class EnableSecurityHubV2Request
       attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor security_hub_plan: ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
       SENSITIVE: []
     end
 
@@ -8566,6 +8568,16 @@ module Aws::SecurityHub
     end
 
     class UpdateSecurityHubConfigurationResponse < Aws::EmptyStructure
+    end
+
+    class UpdateSecurityHubV2Request
+      attr_accessor security_hub_plan: ("SECURITYHUB" | "SECURITYHUB_ESSENTIALS")
+      SENSITIVE: []
+    end
+
+    class UpdateSecurityHubV2Response
+      attr_accessor hub_v2_arn: ::String
+      SENSITIVE: []
     end
 
     class UpdateStandardsControlRequest

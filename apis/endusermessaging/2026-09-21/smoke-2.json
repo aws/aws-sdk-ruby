@@ -1,11 +1,15 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "ListBrandProfilesSmokeTest",
-    "operationName" : "ListBrandProfiles",
-    "input" : { },
+    "id" : "GetBrandProfileNotFoundSmokeTest",
+    "operationName" : "GetBrandProfile",
+    "input" : {
+      "brandProfileId" : "bp-00000000000000000"
+    },
     "expectation" : {
-      "failure" : { }
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
     },
     "config" : {
       "region" : "us-east-1",

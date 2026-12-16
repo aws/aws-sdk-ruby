@@ -883,7 +883,7 @@ module Aws::S3Control
     end
 
     class Grantee
-      attr_accessor grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM")
+      attr_accessor grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE")
       attr_accessor grantee_identifier: ::String
       SENSITIVE: []
     end
@@ -1164,7 +1164,7 @@ module Aws::S3Control
       attr_accessor account_id: ::String
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
-      attr_accessor grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM")
+      attr_accessor grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE")
       attr_accessor grantee_identifier: ::String
       attr_accessor permission: ("READ" | "WRITE" | "READWRITE")
       attr_accessor grant_scope: ::String

@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.163.0 (2026-12-15)
+------------------
+
+* Feature - Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+
+1.162.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.161.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.160.0 (2026-11-19)
+------------------
+
+* Feature - Enable stack-level WebAuthn redirection to relay passkey and security-key authentication from a WorkSpaces Applications streaming session to the user's local device.
+
+1.159.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.158.0 (2026-11-17)
 ------------------
 

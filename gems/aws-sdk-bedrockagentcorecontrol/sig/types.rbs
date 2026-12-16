@@ -144,6 +144,28 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class AmazonPayConfigurationInput
+      attr_accessor merchant_id: ::String
+      attr_accessor store_id: ::String
+      attr_accessor authorization_token: ::String
+      attr_accessor authorization_token_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor authorization_token_config: Types::SecretReference
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      attr_accessor amazon_pay_region: ("NA" | "EU")
+      SENSITIVE: [:authorization_token]
+    end
+
+    class AmazonPayConfigurationOutput
+      attr_accessor merchant_id: ::String
+      attr_accessor store_id: ::String
+      attr_accessor authorization_token_arn: Types::Secret
+      attr_accessor authorization_token_json_key: ::String
+      attr_accessor authorization_token_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      attr_accessor amazon_pay_region: ("NA" | "EU")
+      SENSITIVE: []
+    end
+
     class ApiGatewayTargetConfiguration
       attr_accessor rest_api_id: ::String
       attr_accessor stage: ::String
@@ -248,6 +270,11 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class AwsBillingConnectorConfiguration
+      attr_accessor iam_role_arn: ::String
+      SENSITIVE: []
+    end
+
     class BatchPutGatewayRateLimitsRequest
       attr_accessor gateway_identifier: ::String
       attr_accessor client_token: ::String
@@ -329,6 +356,7 @@ module Aws::BedrockAgentCoreControl
 
     class CapacityProviderConfiguration
       attr_accessor capacity_provider_arn: ::String
+      attr_accessor operating_system_configuration: Types::OperatingSystemConfiguration
       SENSITIVE: []
     end
 
@@ -679,6 +707,16 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class CpuConfiguration
+      attr_accessor architecture: ("ARM64" | "X86_64")
+      SENSITIVE: []
+    end
+
+    class CpuOptions
+      attr_accessor nested_virtualization: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
     class CreateAgentRuntimeEndpointRequest
       attr_accessor agent_runtime_id: ::String
       attr_accessor name: ::String
@@ -715,16 +753,19 @@ module Aws::BedrockAgentCoreControl
       attr_accessor environment_variables: ::Hash[::String, ::String]
       attr_accessor filesystem_configurations: ::Array[Types::FilesystemConfiguration]
       attr_accessor capacity_provider_configuration: Types::CapacityProviderConfiguration
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor platform_version: ::String
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description, :environment_variables]
     end
 
     class CreateAgentRuntimeResponse
       attr_accessor agent_runtime_arn: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_id: ::String
       attr_accessor agent_runtime_version: ::String
       attr_accessor created_at: ::Time
@@ -964,6 +1005,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor exception_level: ("DEBUG")
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -991,6 +1033,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -1165,7 +1208,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor client_token: ::String
@@ -1176,7 +1219,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor created_at: ::Time
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -1186,7 +1229,7 @@ module Aws::BedrockAgentCoreControl
 
     class CreatePaymentCredentialProviderRequest
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_input: Types::PaymentProviderConfigurationInput
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
@@ -1194,7 +1237,7 @@ module Aws::BedrockAgentCoreControl
 
     class CreatePaymentCredentialProviderResponse
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       SENSITIVE: []
@@ -1233,6 +1276,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor client_token: ::String
       attr_accessor encryption_key_arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::CreatePolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -1246,7 +1290,14 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
+    end
+
+    class CreatePolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: ::String
+      SENSITIVE: []
     end
 
     class CreatePolicyRequest
@@ -1327,6 +1378,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor oauth_credential_provider: Types::OAuthCredentialProvider
       attr_accessor api_key_credential_provider: Types::ApiKeyCredentialProvider
       attr_accessor iam_credential_provider: Types::IamCredentialProvider
+      attr_accessor svid_credential_provider: Types::SvidCredentialProvider
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -1336,12 +1388,14 @@ module Aws::BedrockAgentCoreControl
       end
       class IamCredentialProvider < CredentialProvider
       end
+      class SvidCredentialProvider < CredentialProvider
+      end
       class Unknown < CredentialProvider
       end
     end
 
     class CredentialProviderConfiguration
-      attr_accessor credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH")
+      attr_accessor credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH" | "JWT_SVID")
       attr_accessor credential_provider: Types::CredentialProvider
       SENSITIVE: []
     end
@@ -1360,12 +1414,24 @@ module Aws::BedrockAgentCoreControl
     class CredentialsProviderConfiguration
       attr_accessor coinbase_cdp: Types::PaymentCredentialProviderConfiguration
       attr_accessor stripe_privy: Types::PaymentCredentialProviderConfiguration
+      attr_accessor stripe: Types::PaymentCredentialProviderConfiguration
+      attr_accessor pay_pal: Types::PaymentCredentialProviderConfiguration
+      attr_accessor amazon_pay: Types::PaymentCredentialProviderConfiguration
+      attr_accessor aws_billing: Types::AwsBillingConnectorConfiguration
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdp < CredentialsProviderConfiguration
       end
       class StripePrivy < CredentialsProviderConfiguration
+      end
+      class Stripe < CredentialsProviderConfiguration
+      end
+      class PayPal < CredentialsProviderConfiguration
+      end
+      class AmazonPay < CredentialsProviderConfiguration
+      end
+      class AwsBilling < CredentialsProviderConfiguration
       end
       class Unknown < CredentialsProviderConfiguration
       end
@@ -1512,6 +1578,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor client_secret_config: Types::SecretReference
       attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
       attr_accessor on_behalf_of_token_exchange_config: Types::OnBehalfOfTokenExchangeConfigType
+      attr_accessor token_refresh_config: Types::TokenRefreshConfigType
       attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "AWS_IAM_ID_TOKEN_JWT" | "PRIVATE_KEY_JWT")
       attr_accessor private_key_jwt_config: Types::PrivateKeyJwtConfig
       attr_accessor private_endpoint: Types::PrivateEndpoint
@@ -1524,6 +1591,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor oauth_discovery: Types::Oauth2Discovery
       attr_accessor client_id: ::String
       attr_accessor on_behalf_of_token_exchange_config: Types::OnBehalfOfTokenExchangeConfigType
+      attr_accessor token_refresh_config: Types::TokenRefreshConfigType
       attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "AWS_IAM_ID_TOKEN_JWT" | "PRIVATE_KEY_JWT")
       attr_accessor private_endpoint: Types::PrivateEndpoint
       attr_accessor private_endpoint_overrides: ::Array[Types::PrivateEndpointOverride]
@@ -1923,6 +1991,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -2282,6 +2351,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor s3_files_access_point: Types::S3FilesAccessPointConfiguration
       attr_accessor efs_access_point: Types::EfsAccessPointConfiguration
       attr_accessor capacity_provider_volume: Types::CapacityProviderVolumeConfiguration
+      attr_accessor s3_bucket_mount: Types::S3BucketMountConfiguration
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -2292,6 +2362,8 @@ module Aws::BedrockAgentCoreControl
       class EfsAccessPoint < FilesystemConfiguration
       end
       class CapacityProviderVolume < FilesystemConfiguration
+      end
+      class S3BucketMount < FilesystemConfiguration
       end
       class Unknown < FilesystemConfiguration
       end
@@ -2337,6 +2409,8 @@ module Aws::BedrockAgentCoreControl
       attr_accessor interceptor: Types::InterceptorConfiguration
       attr_accessor interception_points: ::Array[("REQUEST" | "RESPONSE")]
       attr_accessor input_configuration: Types::InterceptorInputConfiguration
+      attr_accessor response_interception_mode: ("BUFFERED" | "STREAM")
+      attr_accessor response_streaming_configuration: Types::ResponseStreamingConfiguration
       SENSITIVE: []
     end
 
@@ -2392,6 +2466,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor updated_at: ::Time
       attr_accessor authorizer_type: ("CUSTOM_JWT" | "AWS_IAM" | "NONE" | "AUTHENTICATE_ONLY")
       attr_accessor protocol_type: ("MCP")
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -2451,6 +2526,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor failure_reason: ::String
       attr_accessor name: ::String
       attr_accessor id: ::String
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       SENSITIVE: [:name]
     end
 
@@ -2475,6 +2551,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor failure_reason: ::String
       attr_accessor description: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_artifact: Types::AgentRuntimeArtifact
       attr_accessor protocol_configuration: Types::ProtocolConfiguration
       attr_accessor environment_variables: ::Hash[::String, ::String]
@@ -2486,6 +2563,8 @@ module Aws::BedrockAgentCoreControl
       attr_accessor platform_version: ::String
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -2747,6 +2826,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -2886,7 +2966,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor created_at: ::Time
@@ -2905,7 +2985,7 @@ module Aws::BedrockAgentCoreControl
     class GetPaymentCredentialProviderResponse
       attr_accessor name: ::String
       attr_accessor credential_provider_arn: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       attr_accessor created_time: ::Time
       attr_accessor last_updated_time: ::Time
@@ -2950,6 +3030,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -3871,6 +3952,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor ssh_key_name: ::String
       attr_accessor instance_profile_arn: ::String
       attr_accessor propagated_tags: ::Hash[::String, ::String]
+      attr_accessor cpu_options: Types::CpuOptions
       SENSITIVE: []
     end
 
@@ -3931,6 +4013,11 @@ module Aws::BedrockAgentCoreControl
     class LinkedinOauth2ProviderConfigOutput
       attr_accessor oauth_discovery: Types::Oauth2Discovery
       attr_accessor client_id: ::String
+      SENSITIVE: []
+    end
+
+    class LinuxOperatingSystemConfiguration
+      attr_accessor privilege_mode: ("STANDARD" | "PRIVILEGED")
       SENSITIVE: []
     end
 
@@ -4498,6 +4585,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor session_configuration: Types::SessionConfiguration
       attr_accessor streaming_configuration: Types::StreamingConfiguration
       attr_accessor disable_mcp_list_tools_pagination: bool
+      attr_accessor listing_failure_mode: ("FAIL_FAST" | "SKIP_FAILED")
       SENSITIVE: [:instructions]
     end
 
@@ -4852,6 +4940,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor custom_parameters: ::Hash[::String, ::String]
       attr_accessor grant_type: ("CLIENT_CREDENTIALS" | "AUTHORIZATION_CODE" | "TOKEN_EXCHANGE")
       attr_accessor default_return_url: ::String
+      attr_accessor enable_scope_discovery: bool
       SENSITIVE: [:custom_parameters]
     end
 
@@ -4993,6 +5082,17 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class OperatingSystemConfiguration
+      attr_accessor linux: Types::LinuxOperatingSystemConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Linux < OperatingSystemConfiguration
+      end
+      class Unknown < OperatingSystemConfiguration
+      end
+    end
+
     class OutputConfig
       attr_accessor cloud_watch_config: Types::CloudWatchOutputConfig
       SENSITIVE: []
@@ -5008,10 +5108,28 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: [:static_query_parameters]
     end
 
+    class PayPalConfigurationInput
+      attr_accessor client_id: ::String
+      attr_accessor client_secret: ::String
+      attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor client_secret_config: Types::SecretReference
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      SENSITIVE: [:client_secret]
+    end
+
+    class PayPalConfigurationOutput
+      attr_accessor client_id: ::String
+      attr_accessor client_secret_arn: Types::Secret
+      attr_accessor client_secret_json_key: ::String
+      attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      SENSITIVE: []
+    end
+
     class PaymentConnectorSummary
       attr_accessor payment_connector_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
       attr_accessor last_updated_at: ::Time
@@ -5025,7 +5143,7 @@ module Aws::BedrockAgentCoreControl
 
     class PaymentCredentialProviderItem
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor created_time: ::Time
       attr_accessor last_updated_time: ::Time
@@ -5049,12 +5167,21 @@ module Aws::BedrockAgentCoreControl
     class PaymentProviderConfigurationInput
       attr_accessor coinbase_cdp_configuration: Types::CoinbaseCdpConfigurationInput
       attr_accessor stripe_privy_configuration: Types::StripePrivyConfigurationInput
+      attr_accessor stripe_configuration: Types::StripeConfigurationInput
+      attr_accessor pay_pal_configuration: Types::PayPalConfigurationInput
+      attr_accessor amazon_pay_configuration: Types::AmazonPayConfigurationInput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationInput
       end
       class StripePrivyConfiguration < PaymentProviderConfigurationInput
+      end
+      class StripeConfiguration < PaymentProviderConfigurationInput
+      end
+      class PayPalConfiguration < PaymentProviderConfigurationInput
+      end
+      class AmazonPayConfiguration < PaymentProviderConfigurationInput
       end
       class Unknown < PaymentProviderConfigurationInput
       end
@@ -5063,12 +5190,21 @@ module Aws::BedrockAgentCoreControl
     class PaymentProviderConfigurationOutput
       attr_accessor coinbase_cdp_configuration: Types::CoinbaseCdpConfigurationOutput
       attr_accessor stripe_privy_configuration: Types::StripePrivyConfigurationOutput
+      attr_accessor stripe_configuration: Types::StripeConfigurationOutput
+      attr_accessor pay_pal_configuration: Types::PayPalConfigurationOutput
+      attr_accessor amazon_pay_configuration: Types::AmazonPayConfigurationOutput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationOutput
       end
       class StripePrivyConfiguration < PaymentProviderConfigurationOutput
+      end
+      class StripeConfiguration < PaymentProviderConfigurationOutput
+      end
+      class PayPalConfiguration < PaymentProviderConfigurationOutput
+      end
+      class AmazonPayConfiguration < PaymentProviderConfigurationOutput
       end
       class Unknown < PaymentProviderConfigurationOutput
       end
@@ -5121,6 +5257,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -5173,6 +5310,58 @@ module Aws::BedrockAgentCoreControl
       attr_accessor updated_at: ::Time
       attr_accessor status: ("GENERATING" | "GENERATED" | "GENERATE_FAILED" | "DELETE_FAILED")
       attr_accessor findings: ::String
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderApiKeyCredentialProvider
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderCapability
+      attr_accessor argument_types: ::Array[Types::PolicyInformationProviderParameterType]
+      attr_accessor output_type: Types::PolicyInformationProviderParameterType
+      attr_accessor available_methods: ::Hash[::String, Types::PolicyInformationProviderMethod]
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: ::String
+      attr_accessor settings: ::Hash[::String, untyped]
+      attr_accessor provider_capabilities: ::Hash[::String, Types::PolicyInformationProviderCapability]
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderCredentialProvider
+      attr_accessor api_key: Types::PolicyInformationProviderApiKeyCredentialProvider
+      attr_accessor iam: Types::PolicyInformationProviderIamCredentials
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ApiKey < PolicyInformationProviderCredentialProvider
+      end
+      class Iam < PolicyInformationProviderCredentialProvider
+      end
+      class Unknown < PolicyInformationProviderCredentialProvider
+      end
+    end
+
+    class PolicyInformationProviderIamCredentials < Aws::EmptyStructure
+    end
+
+    class PolicyInformationProviderMethod
+      attr_accessor input_type: Types::PolicyInformationProviderParameterType
+      attr_accessor argument_types: ::Array[Types::PolicyInformationProviderParameterType]
+      attr_accessor output_type: Types::PolicyInformationProviderParameterType
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderParameterType
+      attr_accessor parameter_type: ("string" | "integer" | "long" | "bool" | "decimal" | "set" | "record")
+      attr_accessor items: Types::PolicyInformationProviderParameterType
+      attr_accessor fields: ::Hash[::String, Types::PolicyInformationProviderParameterType]
+      attr_accessor required: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -5446,6 +5635,11 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class ResponseStreamingConfiguration
+      attr_accessor max_events_per_invocation: ::Integer
+      SENSITIVE: []
+    end
+
     class RetryableConflictException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -5512,6 +5706,15 @@ module Aws::BedrockAgentCoreControl
       attr_accessor arn: ::String
       attr_accessor qualifier: ::String
       attr_accessor schema: Types::HttpApiSchemaConfiguration
+      SENSITIVE: []
+    end
+
+    class S3BucketMountConfiguration
+      attr_accessor bucket: ::String
+      attr_accessor mount_path: ::String
+      attr_accessor prefix: ::String
+      attr_accessor s3_bucket_owner: ::String
+      attr_accessor s3_bucket_region: ::String
       SENSITIVE: []
     end
 
@@ -5819,6 +6022,23 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class StripeConfigurationInput
+      attr_accessor restricted_key: ::String
+      attr_accessor restricted_key_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor restricted_key_config: Types::SecretReference
+      attr_accessor publishable_key: ::String
+      SENSITIVE: [:restricted_key]
+    end
+
+    class StripeConfigurationOutput
+      attr_accessor restricted_key_arn: Types::Secret
+      attr_accessor restricted_key_json_key: ::String
+      attr_accessor restricted_key_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor connected_account_id: ::String
+      attr_accessor publishable_key: ::String
+      SENSITIVE: []
+    end
+
     class StripePrivyConfigurationInput
       attr_accessor app_id: ::String
       attr_accessor app_secret: ::String
@@ -5890,6 +6110,12 @@ module Aws::BedrockAgentCoreControl
       attr_accessor append_to_prompt: ::String
       attr_accessor model_id: ::String
       SENSITIVE: [:append_to_prompt]
+    end
+
+    class SvidCredentialProvider
+      attr_accessor audiences: ::Array[::String]
+      attr_accessor signing_algorithm: ("RS256" | "ES384")
+      SENSITIVE: []
     end
 
     class SynchronizationConfiguration
@@ -5998,6 +6224,11 @@ module Aws::BedrockAgentCoreControl
     class TokenExchangeGrantTypeConfigType
       attr_accessor actor_token_content: ("NONE" | "M2M" | "AWS_IAM_ID_TOKEN_JWT")
       attr_accessor actor_token_scopes: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class TokenRefreshConfigType
+      attr_accessor refresh_before_expiry_seconds: ::Integer
       SENSITIVE: []
     end
 
@@ -6160,6 +6391,8 @@ module Aws::BedrockAgentCoreControl
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
       attr_accessor client_token: ::String
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -6167,6 +6400,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor agent_runtime_arn: ::String
       attr_accessor agent_runtime_id: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_version: ::String
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
@@ -6340,6 +6574,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor exception_level: ("DEBUG")
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -6367,6 +6602,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -6538,7 +6774,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_manager_id: ::String
       attr_accessor payment_connector_id: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor client_token: ::String
       SENSITIVE: []
@@ -6548,7 +6784,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor last_updated_at: ::Time
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -6558,14 +6794,14 @@ module Aws::BedrockAgentCoreControl
 
     class UpdatePaymentCredentialProviderRequest
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_input: Types::PaymentProviderConfigurationInput
       SENSITIVE: []
     end
 
     class UpdatePaymentCredentialProviderResponse
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       attr_accessor created_time: ::Time
@@ -6600,6 +6836,7 @@ module Aws::BedrockAgentCoreControl
     class UpdatePolicyEngineRequest
       attr_accessor policy_engine_id: ::String
       attr_accessor description: Types::UpdatedDescription
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::UpdatedPolicyInformationProviderConfiguration]
       SENSITIVE: []
     end
 
@@ -6613,7 +6850,14 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
+    end
+
+    class UpdatePolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: Types::UpdatedPolicyInformationProviderUrl
+      SENSITIVE: []
     end
 
     class UpdatePolicyRequest
@@ -6797,6 +7041,16 @@ module Aws::BedrockAgentCoreControl
     class UpdatedMcpDescriptorFields
       attr_accessor server: Types::UpdatedServerDefinition
       attr_accessor tools: Types::UpdatedToolsDefinition
+      SENSITIVE: []
+    end
+
+    class UpdatedPolicyInformationProviderConfiguration
+      attr_accessor provider_configuration: Types::UpdatePolicyInformationProviderConfiguration
+      SENSITIVE: []
+    end
+
+    class UpdatedPolicyInformationProviderUrl
+      attr_accessor optional_value: ::String
       SENSITIVE: []
     end
 

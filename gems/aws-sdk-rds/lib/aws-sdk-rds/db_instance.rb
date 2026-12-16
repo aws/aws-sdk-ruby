@@ -86,6 +86,20 @@ module Aws::RDS
       data[:endpoint]
     end
 
+    # Specifies the connection endpoint for the DB instance that currently
+    # has the primary role.
+    #
+    # This endpoint points to the new primary DB instance after a
+    # switchover, so you don't have to connect to a different DNS name.
+    #
+    # A read replica reports the same primary endpoint as the DB instance it
+    # replicates from. When you promote a read replica, it reports its own
+    # primary endpoint.
+    # @return [Types::PrimaryEndpoint]
+    def primary_endpoint
+      data[:primary_endpoint]
+    end
+
     # The amount of storage in gibibytes (GiB) allocated for the DB
     # instance.
     # @return [Integer]
@@ -892,6 +906,14 @@ module Aws::RDS
     # @return [String]
     def db_capacity_reservation_identifier
       data[:db_capacity_reservation_identifier]
+    end
+
+    # Indicates whether the DB instance uses VPC networking. For a DB
+    # instance in an Aurora PostgreSQL DB cluster without VPC networking,
+    # the value is `false`.
+    # @return [Boolean]
+    def vpc_networking_enabled
+      data[:vpc_networking_enabled]
     end
 
     # @!endgroup
@@ -4903,6 +4925,7 @@ module Aws::RDS
     #         ],
     #       },
     #     ],
+    #     kms_key_id: "String",
     #     manage_master_user_password: false,
     #     master_user_secret_kms_key_id: "String",
     #   })
@@ -5571,6 +5594,32 @@ module Aws::RDS
     #   * `auto-backup` - The DB instance's automated backup.
     #
     #   ^
+    # @option options [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the
+    #   restored DB instance.
+    #
+    #   The Amazon Web Services KMS key identifier is the key ARN, key ID,
+    #   alias ARN, or alias name for the KMS key.
+    #
+    #   If you specify a value for the `KmsKeyId` parameter, Amazon RDS
+    #   encrypts the restored DB instance with the specified KMS key. You can
+    #   use this parameter to do the following:
+    #
+    #   * Encrypt a DB instance that you restore from an unencrypted source DB
+    #     instance or automated backup.
+    #
+    #   * Re-encrypt the restored DB instance with a different KMS key from
+    #     the one that encrypts the source DB instance or automated backup.
+    #
+    #   If you don't specify a value for the `KmsKeyId` parameter, the
+    #   following occurs:
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` is
+    #     encrypted, then Amazon RDS encrypts the restored DB instance with
+    #     the KMS key that was used to encrypt the source DB instance.
+    #
+    #   * If the source DB instance in `SourceDBInstanceIdentifier` isn't
+    #     encrypted, then the restored DB instance isn't encrypted.
     # @option options [Boolean] :manage_master_user_password
     #   Specifies whether to manage the master user password with Amazon Web
     #   Services Secrets Manager in the restored DB instance.

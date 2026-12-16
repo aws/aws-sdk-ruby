@@ -11,7 +11,7 @@ module Aws::Interconnect
   module Types
 
     # @!attribute [rw] attach_point
-    #   The Attach Point to which the connection should be associated.
+    #   The AttachPoint to which the connection should be associated.
     #   @return [Types::AttachPoint]
     #
     # @!attribute [rw] activation_key
@@ -76,7 +76,50 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
-    # Identifies an attach point to use with a Connection.
+    # A physical street address.
+    #
+    # @!attribute [rw] street
+    #   The street name.
+    #   @return [String]
+    #
+    # @!attribute [rw] address_number
+    #   The building or street number.
+    #   @return [String]
+    #
+    # @!attribute [rw] locality
+    #   The city or locality.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The state, province or region.
+    #   @return [String]
+    #
+    # @!attribute [rw] postal_code
+    #   The postal code.
+    #   @return [String]
+    #
+    # @!attribute [rw] country
+    #   The ISO 3166 two-letter or three-letter country code.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/Address AWS API Documentation
+    #
+    class Address < Struct.new(
+      :street,
+      :address_number,
+      :locality,
+      :region,
+      :postal_code,
+      :country)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A generalization of an Amazon Web Services network location to which a
+    # Connection can be attached.
+    #
+    # Currently, the only supported type of AttachPoint is a DirectConnect
+    # Gateway.
     #
     # @note AttachPoint is a union - when making an API calls you must set exactly one of the members.
     #
@@ -109,8 +152,8 @@ module Aws::Interconnect
     # Describes a possible Attach Point for a Connection.
     #
     # @!attribute [rw] type
-    #   The type of this AttachPoint, which will dictate the syntax of the
-    #   identifier.
+    #   The type of identifier for the AttachPoint, which will dictate the
+    #   syntax of the identifier.
     #
     #   Current types include:
     #
@@ -156,8 +199,21 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
-    # The object describing the provided connectivity from the AWS region to
-    # the partner location.
+    # The request was denied due to a conflict.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ConflictException AWS API Documentation
+    #
+    class ConflictException < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The object describing the provided connectivity from the Amazon Web
+    # Services region to the partner location.
     #
     # @!attribute [rw] id
     #   The short identifier of the connection object.
@@ -168,19 +224,19 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   A descriptive name for the connection.
+    #   A descriptive name for the Connection.
     #   @return [String]
     #
     # @!attribute [rw] bandwidth
-    #   The specific selected bandwidth of this connection.
+    #   The specific selected bandwidth of this Connection.
     #   @return [String]
     #
     # @!attribute [rw] attach_point
-    #   The Attach Point to which the connection should be associated."
+    #   The Attach Point to which the Connection should be associated.
     #   @return [Types::AttachPoint]
     #
     # @!attribute [rw] environment_id
-    #   The specific Environment this connection is placed upon.
+    #   The specific Environment this Connection is placed upon.
     #   @return [String]
     #
     # @!attribute [rw] provider
@@ -201,10 +257,10 @@ module Aws::Interconnect
     #     portal.
     #
     #   * `pending`: The connection has been accepted and is being
-    #     provisioned between AWS and the Partner.
+    #     provisioned between Amazon Web Services and the Partner.
     #
-    #   * `available`: The connection has been fully provisioned between AWS
-    #     and the Partner.
+    #   * `available`: The connection has been fully provisioned between
+    #     Amazon Web Services and the Partner.
     #
     #   * `deleting`: The connection is being deleted.
     #
@@ -216,12 +272,12 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] shared_id
-    #   An identifier used by both AWS and the remote partner to identify
-    #   the specific connection.
+    #   An identifier used by both Amazon Web Services and the remote
+    #   partner to identify the specific Connection.
     #   @return [String]
     #
     # @!attribute [rw] billing_tier
-    #   The billing tier this connection is currently assigned.
+    #   The billing tier this Connection is currently assigned.
     #   @return [Integer]
     #
     # @!attribute [rw] owner_account
@@ -229,7 +285,7 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] activation_key
-    #   The Activation Key associated to this connection.
+    #   The Activation Key associated to this Connection.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -277,7 +333,7 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] attach_point
-    #   The Attach Point to which the connection should be associated.
+    #   The Attach Point to which the Connection should be associated.
     #   @return [Types::AttachPoint]
     #
     # @!attribute [rw] environment_id
@@ -302,10 +358,10 @@ module Aws::Interconnect
     #     portal.
     #
     #   * `pending`: The connection has been accepted and is being
-    #     provisioned between AWS and the Partner.
+    #     provisioned between Amazon Web Services and the Partner.
     #
-    #   * `available`: The connection has been fully provisioned between AWS
-    #     and the Partner.
+    #   * `available`: The connection has been fully provisioned between
+    #     Amazon Web Services and the Partner.
     #
     #   * `deleting`: The connection is being deleted.
     #
@@ -317,12 +373,12 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] shared_id
-    #   An identifier used by both AWS and the remote partner to identify
-    #   the specific connection.
+    #   An identifier used by both Amazon Web Services and the remote
+    #   partner to identify the specific Connection.
     #   @return [String]
     #
     # @!attribute [rw] billing_tier
-    #   The billing tier this connection is currently assigned.
+    #   The billing tier this Connection is currently assigned.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ConnectionSummary AWS API Documentation
@@ -353,7 +409,7 @@ module Aws::Interconnect
     #   @return [String]
     #
     # @!attribute [rw] attach_point
-    #   The Attach Point to which the connection should be associated."
+    #   The AttachPoint to which the connection should be associated.
     #   @return [Types::AttachPoint]
     #
     # @!attribute [rw] environment_id
@@ -481,13 +537,13 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
-    # Defines the logical topology that an AWS Interconnect Connection is
-    # created upon.
+    # Defines the logical topology that an Amazon Web Services Interconnect
+    # Connection is created upon.
     #
     # Specifically, an Environment defines the partner The remote Cloud
     # Service Provider of this resource. or The remote Last Mile Provider of
     # this resource. and the region or location specification to which an
-    # AWS Interconnect Connection can be made.
+    # Amazon Web Services Interconnect Connection can be made.
     #
     # @!attribute [rw] provider
     #   The provider on the remote side of this Connection.
@@ -550,6 +606,38 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
+    # Contains the estimated range of time for a partner to install
+    # connectivity at the searched address, expressed as a low and high
+    # value with a unit.
+    #
+    # @!attribute [rw] min
+    #   The low end of the estimated range.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max
+    #   The high end of the estimated range.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] unit
+    #   The unit of the range. Possible values:
+    #
+    #   * `CALENDAR_DAYS` – Calendar days.
+    #
+    #   * `BUSINESS_DAYS` – Business days.
+    #
+    #   * `WEEKS` – Weeks.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/EstimatedInstallationTime AWS API Documentation
+    #
+    class EstimatedInstallationTime < Struct.new(
+      :min,
+      :max,
+      :unit)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] identifier
     #   The identifier of the requested Connection
     #   @return [String]
@@ -594,6 +682,38 @@ module Aws::Interconnect
     #
     class GetEnvironmentResponse < Struct.new(
       :environment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] search_identifier
+    #   The identifier of the search, as returned by
+    #   StartPartnerAvailabilitySearch.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearchRequest AWS API Documentation
+    #
+    class GetPartnerAvailabilitySearchRequest < Struct.new(
+      :search_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] metadata
+    #   The PartnerAvailabilitySearchMetadata of the search, including its
+    #   status.
+    #   @return [Types::PartnerAvailabilitySearchMetadata]
+    #
+    # @!attribute [rw] results
+    #   The PartnerAvailabilitySearchResult objects received so far, one for
+    #   each partner that has responded.
+    #   @return [Array<Types::PartnerAvailabilitySearchResult>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearchResponse AWS API Documentation
+    #
+    class GetPartnerAvailabilitySearchResponse < Struct.new(
+      :metadata,
+      :results)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -787,8 +907,47 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
+    # @!attribute [rw] max_results
+    #   The max number of list results in a single paginated response. The
+    #   default is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   A pagination token from a previous paginated response indicating you
+    #   wish to get the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearchesRequest AWS API Documentation
+    #
+    class ListPartnerAvailabilitySearchesRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] items
+    #   The list of PartnerAvailabilitySearchSummary objects.
+    #   @return [Array<Types::PartnerAvailabilitySearchSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   A pagination token for use in subsequent calls to fetch the next
+    #   page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearchesResponse AWS API Documentation
+    #
+    class ListPartnerAvailabilitySearchesResponse < Struct.new(
+      :items,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] arn
     #   The resource ARN for which to list tags.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListTagsForResourceRequest AWS API Documentation
@@ -811,7 +970,164 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
-    # Describes the respective AWS Interconnect Partner organization.
+    # Contains metadata about a partner availability search, including its
+    # identifier, status, searched address, and timestamps.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the search.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the search. Possible values:
+    #
+    #   * `PENDING` – The search is running and is waiting for partners to
+    #     respond.
+    #
+    #   * `COMPLETE` – All partners responded.
+    #
+    #   * `PARTIAL` – Some partners responded and some did not.
+    #
+    #   * `FAILED` – No partner responded.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the search started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the search was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] address
+    #   The standardized Address that was searched.
+    #   @return [Types::Address]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/PartnerAvailabilitySearchMetadata AWS API Documentation
+    #
+    class PartnerAvailabilitySearchMetadata < Struct.new(
+      :id,
+      :status,
+      :created_at,
+      :updated_at,
+      :address)
+      SENSITIVE = [:address]
+      include Aws::Structure
+    end
+
+    # The connectivity that one partner offers at the searched address.
+    #
+    # @!attribute [rw] partner_id
+    #   The identifier of the partner.
+    #   @return [String]
+    #
+    # @!attribute [rw] partner_name
+    #   The name of the partner.
+    #   @return [String]
+    #
+    # @!attribute [rw] canonical_address
+    #   The Address as standardized by the partner.
+    #   @return [Types::Address]
+    #
+    # @!attribute [rw] available_bandwidths
+    #   The bandwidths the partner offers at the address.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] status
+    #   The partner's coverage at the address. Possible values:
+    #
+    #   * `ON_NET` – The address is on the partner's network.
+    #
+    #   * `NEAR_BY_FACILITY` – The partner has a facility near the address.
+    #
+    #   * `AVAILABLE` – The partner can provide connectivity at the address.
+    #
+    #   * `NOT_AVAILABLE` – The partner cannot provide connectivity at the
+    #     address.
+    #   @return [String]
+    #
+    # @!attribute [rw] estimated_installation_time
+    #   The EstimatedInstallationTime for the partner to install
+    #   connectivity at the address.
+    #   @return [Types::EstimatedInstallationTime]
+    #
+    # @!attribute [rw] port_types
+    #   The port types the partner offers at the address.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] sla
+    #   The partner's service level agreement (SLA), as an availability
+    #   percentage. For example, `99.95`.
+    #   @return [Float]
+    #
+    # @!attribute [rw] partner_portal
+    #   A link to the partner's portal, where you can order connectivity at
+    #   the address.
+    #   @return [String]
+    #
+    # @!attribute [rw] more_information_uri
+    #   A link to more information from the partner about connectivity at
+    #   the address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/PartnerAvailabilitySearchResult AWS API Documentation
+    #
+    class PartnerAvailabilitySearchResult < Struct.new(
+      :partner_id,
+      :partner_name,
+      :canonical_address,
+      :available_bandwidths,
+      :status,
+      :estimated_installation_time,
+      :port_types,
+      :sla,
+      :partner_portal,
+      :more_information_uri)
+      SENSITIVE = [:canonical_address]
+      include Aws::Structure
+    end
+
+    # Contains summary information about a partner availability search: its
+    # identifier, status, and timestamps. For more information about the
+    # searched address, see GetPartnerAvailabilitySearch.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the search.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the search. Possible values:
+    #
+    #   * `PENDING` – The search is running and is waiting for partners to
+    #     respond.
+    #
+    #   * `COMPLETE` – All partners responded.
+    #
+    #   * `PARTIAL` – Some partners responded and some did not.
+    #
+    #   * `FAILED` – No partner responded.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the search started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the search was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/PartnerAvailabilitySearchSummary AWS API Documentation
+    #
+    class PartnerAvailabilitySearchSummary < Struct.new(
+      :id,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the respective Amazon Web Services Interconnect Partner
+    # organization.
     #
     # @note Provider is a union - when making an API calls you must set exactly one of the members.
     #
@@ -892,8 +1208,56 @@ module Aws::Interconnect
       include Aws::Structure
     end
 
+    # @!attribute [rw] address
+    #   The Address to search for partner connectivity.
+    #   @return [Types::Address]
+    #
+    # @!attribute [rw] bandwidth
+    #   Limit results to partners that offer this bandwidth, for example
+    #   `1Gbps`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier to ensure that the operation
+    #   completes no more than one time. If this token matches a previous
+    #   request, the service returns the result of the original request and
+    #   does not start a new search.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearchRequest AWS API Documentation
+    #
+    class StartPartnerAvailabilitySearchRequest < Struct.new(
+      :address,
+      :bandwidth,
+      :client_token)
+      SENSITIVE = [:address]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The identifier of the search.
+    #   @return [String]
+    #
+    # @!attribute [rw] canonical_address
+    #   The standardized form of the requested Address that the search uses.
+    #   @return [Types::Address]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearchResponse AWS API Documentation
+    #
+    class StartPartnerAvailabilitySearchResponse < Struct.new(
+      :id,
+      :canonical_address)
+      SENSITIVE = [:canonical_address]
+      include Aws::Structure
+    end
+
     # @!attribute [rw] arn
     #   The ARN of the resource that should receive the new tags.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -929,6 +1293,8 @@ module Aws::Interconnect
     # @!attribute [rw] arn
     #   The ARN of the resource from which the specified tags should be
     #   removed.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #   @return [String]
     #
     # @!attribute [rw] tag_keys

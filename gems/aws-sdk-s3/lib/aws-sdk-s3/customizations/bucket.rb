@@ -90,6 +90,9 @@ module Aws
           scheme = options.fetch(:secure, true) ? 'https' : 'http'
           "#{scheme}://#{name}"
         else
+          Plugins::EndpointConfigValidation.validate!(
+            client.config, force_shape_check: true
+          )
           # Taken from Aws::S3::Endpoints module
           unless client.config.regional_endpoint
             endpoint = client.config.endpoint.to_s

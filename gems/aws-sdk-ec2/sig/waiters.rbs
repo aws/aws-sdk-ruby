@@ -382,6 +382,82 @@ module Aws
                 | (Hash[Symbol, untyped]) -> Client::_GetPasswordDataResponseSuccess
       end
 
+      class SecondaryNetworkAclAssociationCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String,
+                    ?secondary_network_acl_association_ids: Array[::String]
+                  ) -> Client::_DescribeSecondaryNetworkAclAssociationsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeSecondaryNetworkAclAssociationsResponseSuccess
+      end
+
+      class SecondaryNetworkAclAssociationDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String,
+                    ?secondary_network_acl_association_ids: Array[::String]
+                  ) -> Client::_DescribeSecondaryNetworkAclAssociationsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeSecondaryNetworkAclAssociationsResponseSuccess
+      end
+
+      class SecondaryNetworkAclCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String,
+                    ?secondary_network_acl_ids: Array[::String]
+                  ) -> Client::_DescribeSecondaryNetworkAclsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeSecondaryNetworkAclsResponseSuccess
+      end
+
+      class SecondaryNetworkAclDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String,
+                    ?secondary_network_acl_ids: Array[::String]
+                  ) -> Client::_DescribeSecondaryNetworkAclsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeSecondaryNetworkAclsResponseSuccess
+      end
+
       class SecondaryNetworkCreateComplete
         def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
                       | (?Hash[Symbol, untyped]) -> void
@@ -630,6 +706,158 @@ module Aws
                     ?include_all_instances: bool
                   ) -> Client::_DescribeInstanceStatusResponseSuccess
                 | (?Hash[Symbol, untyped]) -> Client::_DescribeInstanceStatusResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewaysResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewaysResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewaysResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewaysResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_route_table_association_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_route_table_association_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayRouteTableCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_route_table_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTablesResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTablesResponseSuccess
+      end
+
+      class VirtualEdgeNetworkGatewayRouteTableDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_gateway_route_table_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTablesResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkGatewayRouteTablesResponseSuccess
+      end
+
+      class VirtualEdgeNetworkRouteServerPeerCreateComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_route_server_peer_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkRouteServerPeersResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkRouteServerPeersResponseSuccess
+      end
+
+      class VirtualEdgeNetworkRouteServerPeerDeleteComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?virtual_edge_network_route_server_peer_ids: Array[::String],
+                    ?dry_run: bool,
+                    ?filters: Array[
+                      {
+                        name: ::String?,
+                        values: Array[::String]?
+                      }
+                    ],
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_DescribeVirtualEdgeNetworkRouteServerPeersResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeVirtualEdgeNetworkRouteServerPeersResponseSuccess
       end
 
       class VolumeAvailable

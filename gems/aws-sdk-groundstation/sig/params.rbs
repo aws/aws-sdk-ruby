@@ -34,15 +34,21 @@ module Aws
       }
     }
 
+      type uplink_spectrum_config = {
+      center_frequency: {
+        value: ::Float,
+        units: ("GHz" | "MHz" | "kHz")
+      },
+      polarization: ("RIGHT_HAND" | "LEFT_HAND" | "NONE")?,
+      bandwidth: {
+        value: ::Float,
+        units: ("GHz" | "MHz" | "kHz")
+      }?
+    }
+
       type antenna_uplink_config = {
       transmit_disabled: bool?,
-      spectrum_config: {
-        center_frequency: {
-          value: ::Float,
-          units: ("GHz" | "MHz" | "kHz")
-        },
-        polarization: ("RIGHT_HAND" | "LEFT_HAND" | "NONE")?
-      },
+      spectrum_config: Params::uplink_spectrum_config,
       target_eirp: {
         value: ::Float,
         units: ("dBW")

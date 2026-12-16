@@ -314,7 +314,8 @@ module Aws::PaymentCryptographyData
       attr_accessor key_arn: ::String
       attr_accessor key_check_value: ::String
       attr_accessor cipher_text: ::String
-      SENSITIVE: [:cipher_text]
+      attr_accessor random_value: ::String
+      SENSITIVE: [:cipher_text, :random_value]
     end
 
     class EncryptionDecryptionAttributes
@@ -322,6 +323,8 @@ module Aws::PaymentCryptographyData
       attr_accessor asymmetric: Types::AsymmetricEncryptionAttributes
       attr_accessor dukpt: Types::DukptEncryptionAttributes
       attr_accessor emv: Types::EmvEncryptionAttributes
+      attr_accessor zka_encrypt: Types::ZkaEncryptAttributes
+      attr_accessor zka_decrypt: Types::ZkaDecryptAttributes
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -332,6 +335,10 @@ module Aws::PaymentCryptographyData
       class Dukpt < EncryptionDecryptionAttributes
       end
       class Emv < EncryptionDecryptionAttributes
+      end
+      class ZkaEncrypt < EncryptionDecryptionAttributes
+      end
+      class ZkaDecrypt < EncryptionDecryptionAttributes
       end
       class Unknown < EncryptionDecryptionAttributes
       end
@@ -418,7 +425,8 @@ module Aws::PaymentCryptographyData
       attr_accessor key_arn: ::String
       attr_accessor key_check_value: ::String
       attr_accessor mac: ::String
-      SENSITIVE: [:mac]
+      attr_accessor random_value: ::String
+      SENSITIVE: [:mac, :random_value]
     end
 
     class GeneratePinDataInput
@@ -503,6 +511,11 @@ module Aws::PaymentCryptographyData
       end
     end
 
+    class IncomingZkaPekDerivationAttributes
+      attr_accessor random_value: ::String
+      SENSITIVE: [:random_value]
+    end
+
     class InternalServerException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -535,12 +548,26 @@ module Aws::PaymentCryptographyData
       SENSITIVE: [:primary_account_number]
     end
 
+    class MacAlgorithmZkaGenerate
+      attr_accessor algorithm: ("ISO9797_ALGORITHM3")
+      attr_accessor random_value: ::String
+      SENSITIVE: [:random_value]
+    end
+
+    class MacAlgorithmZkaVerify
+      attr_accessor algorithm: ("ISO9797_ALGORITHM3")
+      attr_accessor random_value: ::String
+      SENSITIVE: [:random_value]
+    end
+
     class MacAttributes
       attr_accessor algorithm: ("ISO9797_ALGORITHM1" | "ISO9797_ALGORITHM3" | "CMAC" | "HMAC" | "HMAC_SHA224" | "HMAC_SHA256" | "HMAC_SHA384" | "HMAC_SHA512" | "AS2805_4_1")
       attr_accessor emv_mac: Types::MacAlgorithmEmv
       attr_accessor dukpt_iso_9797_algorithm_1: Types::MacAlgorithmDukpt
       attr_accessor dukpt_iso_9797_algorithm_3: Types::MacAlgorithmDukpt
       attr_accessor dukpt_cmac: Types::MacAlgorithmDukpt
+      attr_accessor zka_generate: Types::MacAlgorithmZkaGenerate
+      attr_accessor zka_verify: Types::MacAlgorithmZkaVerify
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -553,6 +580,10 @@ module Aws::PaymentCryptographyData
       class DukptIso9797Algorithm3 < MacAttributes
       end
       class DukptCmac < MacAttributes
+      end
+      class ZkaGenerate < MacAttributes
+      end
+      class ZkaVerify < MacAttributes
       end
       class Unknown < MacAttributes
       end
@@ -580,6 +611,11 @@ module Aws::PaymentCryptographyData
     class OutgoingTr31KeyBlock
       attr_accessor wrapping_key_identifier: ::String
       SENSITIVE: []
+    end
+
+    class OutgoingZkaPekDerivationAttributes
+      attr_accessor random_value: ::String
+      SENSITIVE: [:random_value]
     end
 
     class PinData
@@ -625,12 +661,15 @@ module Aws::PaymentCryptographyData
     class PinVerificationAttributes
       attr_accessor visa_pin: Types::VisaPinVerification
       attr_accessor ibm_3624_pin: Types::Ibm3624PinVerification
+      attr_accessor stored_pin_block: Types::StoredPinBlockVerification
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class VisaPin < PinVerificationAttributes
       end
       class Ibm3624Pin < PinVerificationAttributes
+      end
+      class StoredPinBlock < PinVerificationAttributes
       end
       class Unknown < PinVerificationAttributes
       end
@@ -757,6 +796,12 @@ module Aws::PaymentCryptographyData
       SENSITIVE: [:primary_account_number]
     end
 
+    class StoredPinBlockVerification
+      attr_accessor encrypted_pin_block: ::String
+      attr_accessor pin_block_format: ("ISO_FORMAT_0" | "ISO_FORMAT_1" | "ISO_FORMAT_3" | "ISO_FORMAT_4")
+      SENSITIVE: [:encrypted_pin_block]
+    end
+
     class SymmetricEncryptionAttributes
       attr_accessor mode: ("ECB" | "CBC" | "CFB" | "CFB1" | "CFB8" | "CFB64" | "CFB128" | "OFB")
       attr_accessor initialization_vector: ::String
@@ -792,6 +837,8 @@ module Aws::PaymentCryptographyData
       attr_accessor incoming_wrapped_key: Types::WrappedKey
       attr_accessor outgoing_wrapped_key: Types::WrappedKey
       attr_accessor incoming_as_2805_attributes: Types::As2805PekDerivationAttributes
+      attr_accessor incoming_zka_attributes: Types::IncomingZkaPekDerivationAttributes
+      attr_accessor outgoing_zka_attributes: Types::OutgoingZkaPekDerivationAttributes
       SENSITIVE: [:encrypted_pin_block]
     end
 
@@ -799,7 +846,8 @@ module Aws::PaymentCryptographyData
       attr_accessor pin_block: ::String
       attr_accessor key_arn: ::String
       attr_accessor key_check_value: ::String
-      SENSITIVE: [:pin_block]
+      attr_accessor random_value: ::String
+      SENSITIVE: [:pin_block, :random_value]
     end
 
     class TranslationIsoFormats
@@ -983,6 +1031,20 @@ module Aws::PaymentCryptographyData
       attr_accessor key_check_value: ::String
       attr_accessor wrapped_key_material_format: ("KEY_CRYPTOGRAM" | "TR31_KEY_BLOCK" | "TR34_KEY_BLOCK")
       SENSITIVE: [:wrapped_key_material]
+    end
+
+    class ZkaDecryptAttributes
+      attr_accessor mode: ("CBC")
+      attr_accessor random_value: ::String
+      attr_accessor initialization_vector: ::String
+      SENSITIVE: [:random_value, :initialization_vector]
+    end
+
+    class ZkaEncryptAttributes
+      attr_accessor mode: ("CBC")
+      attr_accessor random_value: ::String
+      attr_accessor initialization_vector: ::String
+      SENSITIVE: [:random_value, :initialization_vector]
     end
   end
 end

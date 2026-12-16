@@ -75,6 +75,7 @@ module Aws::IAM
   #    * This error class is not used. `NoSuchEntity` is used during parsing instead.
   # * {OpenIdIdpCommunicationErrorException}
   #    * This error class is not used. `OpenIdIdpCommunicationError` is used during parsing instead.
+  # * {OrganizationLevelResourcesExistException}
   # * {OrganizationNotFoundException}
   # * {OrganizationNotInAllFeaturesModeException}
   # * {PasswordPolicyViolationException}
@@ -513,6 +514,16 @@ module Aws::IAM
       # @return [String]
       def message
         @message || @data[:message]
+      end
+    end
+
+    class OrganizationLevelResourcesExistException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::IAM::Types::OrganizationLevelResourcesExistException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
       end
     end
 

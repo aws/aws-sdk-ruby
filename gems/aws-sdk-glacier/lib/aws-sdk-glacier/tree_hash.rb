@@ -49,10 +49,15 @@ module Aws
         @hashes.last
       end
 
+      # @return [String] Returns the hex encoded tree hash of all chunks.
+      #   When no chunks were added, returns the SHA256 of empty data.
       def digest
         hashes = @hashes
+        # An empty input (e.g. a zero-byte file) has the tree hash of the empty string.
+        return OpenSSL::Digest.new('sha256').hexdigest('') if hashes.empty?
+
         digest = OpenSSL::Digest.new('sha256')
-        until hashes.count == 1
+        while hashes.count > 1
           hashes = hashes.each_slice(2).map do |h1,h2|
             digest.reset
             if h2

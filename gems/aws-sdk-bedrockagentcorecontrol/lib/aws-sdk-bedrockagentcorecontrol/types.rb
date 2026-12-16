@@ -173,10 +173,11 @@ module Aws::BedrockAgentCoreControl
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   Specifies the Amazon Resource Name (ARN) of the customer managed AWS
-    #   KMS key that you use to encrypt new Agent Insights. This field is
-    #   required when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be
-    #   specified when `mode` is `AWS_OWNED_KMS_KEY`.
+    #   Specifies the Amazon Resource Name (ARN) of the customer managed
+    #   Amazon Web Services KMS key that you use to encrypt new Agent
+    #   Insights. This field is required when `mode` is
+    #   `CUSTOMER_MANAGED_KMS` and cannot be specified when `mode` is
+    #   `AWS_OWNED_KMS_KEY`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AgentInsightStoreEncryptionConfiguration AWS API Documentation
@@ -490,6 +491,135 @@ module Aws::BedrockAgentCoreControl
     class AllowedWorkloadConfiguration < Struct.new(
       :hosting_environments,
       :workload_identities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Amazon Pay configuration. The merchant grants AgentCore access to its
+    # Amazon Pay account in Seller Central, and then provides its merchant
+    # ID, store ID, and authorization token.
+    #
+    # @!attribute [rw] merchant_id
+    #   The Amazon Pay merchant ID (Seller ID) of the merchant account.
+    #   @return [String]
+    #
+    # @!attribute [rw] store_id
+    #   The Amazon Pay client store ID of the merchant's store.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token
+    #   The authorization token, provided inline: either the MWS
+    #   authorization token from the Seller Central grant or a delegated
+    #   authorization token. AgentCore stores it for you. Mutually exclusive
+    #   with `authorizationTokenConfig`.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_source
+    #   Where the authorization token is stored. If you provide
+    #   `authorizationToken` and omit this field, `MANAGED` is used.
+    #
+    #   * `MANAGED` - AgentCore stores the authorization token that you
+    #     provide in `authorizationToken`.
+    #
+    #   * `EXTERNAL` - The authorization token is in your own Amazon Web
+    #     Services Secrets Manager secret, referenced by
+    #     `authorizationTokenConfig`.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_config
+    #   Reference to your Secrets Manager secret that holds the
+    #   authorization token (EXTERNAL). Mutually exclusive with
+    #   authorizationToken.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] environment
+    #   The Amazon Pay environment of the merchant account.
+    #
+    #   * `LIVE` - The Amazon Pay production environment.
+    #
+    #   * `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_pay_region
+    #   The Amazon Pay region that the merchant's authorization token
+    #   belongs to. AgentCore uses it to select the Amazon Pay API endpoint.
+    #
+    #   * `NA` - North America.
+    #
+    #   * `EU` - Europe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationInput AWS API Documentation
+    #
+    class AmazonPayConfigurationInput < Struct.new(
+      :merchant_id,
+      :store_id,
+      :authorization_token,
+      :authorization_token_source,
+      :authorization_token_config,
+      :environment,
+      :amazon_pay_region)
+      SENSITIVE = [:authorization_token]
+      include Aws::Structure
+    end
+
+    # Amazon Pay configuration output, with the ARN of the secret that holds
+    # the authorization token.
+    #
+    # @!attribute [rw] merchant_id
+    #   The Amazon Pay merchant ID (Seller ID) of the merchant account.
+    #   @return [String]
+    #
+    # @!attribute [rw] store_id
+    #   The Amazon Pay client store ID of the merchant's store.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_arn
+    #   ARN of the secret that holds the authorization token.
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] authorization_token_json_key
+    #   The key in the secret's JSON value that holds the authorization
+    #   token. Present only when the secret stores the authorization token
+    #   under a named key.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_source
+    #   Where the authorization token is stored.
+    #
+    #   * `MANAGED` - AgentCore stores the authorization token.
+    #
+    #   * `EXTERNAL` - The authorization token is in your own Amazon Web
+    #     Services Secrets Manager secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment
+    #   The Amazon Pay environment of the merchant account.
+    #
+    #   * `LIVE` - The Amazon Pay production environment.
+    #
+    #   * `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_pay_region
+    #   The Amazon Pay region that the merchant's authorization token
+    #   belongs to.
+    #
+    #   * `NA` - North America.
+    #
+    #   * `EU` - Europe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationOutput AWS API Documentation
+    #
+    class AmazonPayConfigurationOutput < Struct.new(
+      :merchant_id,
+      :store_id,
+      :authorization_token_arn,
+      :authorization_token_json_key,
+      :authorization_token_source,
+      :environment,
+      :amazon_pay_region)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -838,6 +968,26 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # The configuration for an Amazon Web Services Billing payment
+    # connector. Payments made through an Amazon Web Services Billing
+    # payment connector are charged to the Amazon Web Services account that
+    # owns the payment manager, and appear on that account's Amazon Web
+    # Services bill as Amazon Web Services Marketplace charges.
+    #
+    # @!attribute [rw] iam_role_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services
+    #   Marketplace service-linked role in the account that owns the payment
+    #   manager. The service sets this value when it creates the connector.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AwsBillingConnectorConfiguration AWS API Documentation
+    #
+    class AwsBillingConnectorConfiguration < Struct.new(
+      :iam_role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] gateway_identifier
     #   The unique identifier of the gateway.
     #   @return [String]
@@ -1165,10 +1315,16 @@ module Aws::BedrockAgentCoreControl
     #   the AgentCore Runtime.
     #   @return [String]
     #
+    # @!attribute [rw] operating_system_configuration
+    #   The operating system configuration of the agents that Amazon Bedrock
+    #   AgentCore Runtime runs on the capacity provider.
+    #   @return [Types::OperatingSystemConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CapacityProviderConfiguration AWS API Documentation
     #
     class CapacityProviderConfiguration < Struct.new(
-      :capacity_provider_arn)
+      :capacity_provider_arn,
+      :operating_system_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2329,6 +2485,43 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # The CPU configuration for an AgentCore Runtime.
+    #
+    # @!attribute [rw] architecture
+    #   The CPU architecture for the AgentCore Runtime.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CpuConfiguration AWS API Documentation
+    #
+    class CpuConfiguration < Struct.new(
+      :architecture)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The CPU configuration for capacity provider instances, including
+    # nested virtualization.
+    #
+    # @!attribute [rw] nested_virtualization
+    #   Specifies whether your agents can use hardware virtualization on
+    #   their instances. The following values are possible:
+    #
+    #   * `ENABLED` – Your agents can use hardware virtualization on their
+    #     instances. To use this value, choose the `LINUX_X86_64` operating
+    #     system and instance types that support nested virtualization.
+    #
+    #   * `DISABLED` – Your agents can't use hardware virtualization on
+    #     their instances. This is the default.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CpuOptions AWS API Documentation
+    #
+    class CpuOptions < Struct.new(
+      :nested_virtualization)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] agent_runtime_id
     #   The unique identifier of the AgentCore Runtime to create an endpoint
     #   for.
@@ -2486,6 +2679,13 @@ module Aws::BedrockAgentCoreControl
     #   in your account.
     #   @return [Types::CapacityProviderConfiguration]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Defaults to a
+    #   single ARM64 configuration when omitted. At most one entry is
+    #   permitted. Immutable after creation. Supported only with Runtime
+    #   platform version V2.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
     # @!attribute [rw] tags
     #   A map of tag keys and values to assign to the agent runtime. Tags
     #   enable you to categorize your resources in different ways, for
@@ -2511,6 +2711,16 @@ module Aws::BedrockAgentCoreControl
     #   at most one resource configuration.
     #   @return [Array<Types::ResourceConfiguration>]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template that
+    #   gives the AgentCore Runtime an identity, so that the agent's AWS
+    #   calls carry that identity. The template must be in your own account
+    #   or owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported
+    #   only on a runtime that uses platform version V2 or the Instances
+    #   compute type. Agent and workload identity is in preview.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateAgentRuntimeRequest AWS API Documentation
     #
     class CreateAgentRuntimeRequest < Struct.new(
@@ -2528,10 +2738,12 @@ module Aws::BedrockAgentCoreControl
       :environment_variables,
       :filesystem_configurations,
       :capacity_provider_configuration,
+      :cpu_configurations,
       :tags,
       :platform_version,
       :allowed_ports,
-      :resource_configurations)
+      :resource_configurations,
+      :workload_identity_template_arn)
       SENSITIVE = [:description, :environment_variables]
       include Aws::Structure
     end
@@ -2543,6 +2755,11 @@ module Aws::BedrockAgentCoreControl
     # @!attribute [rw] workload_identity_details
     #   The workload identity details for the AgentCore Runtime.
     #   @return [Types::WorkloadIdentityDetails]
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template
+    #   that the AgentCore Runtime uses.
+    #   @return [String]
     #
     # @!attribute [rw] agent_runtime_id
     #   The unique identifier of the AgentCore Runtime.
@@ -2565,6 +2782,7 @@ module Aws::BedrockAgentCoreControl
     class CreateAgentRuntimeResponse < Struct.new(
       :agent_runtime_arn,
       :workload_identity_details,
+      :workload_identity_template_arn,
       :agent_runtime_id,
       :agent_runtime_version,
       :created_at,
@@ -3655,6 +3873,13 @@ module Aws::BedrockAgentCoreControl
     #   clients reach the gateway through your own proxy or custom domain.
     #   @return [Types::DomainOverride]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format
+    #   of the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateGatewayRequest AWS API Documentation
     #
     class CreateGatewayRequest < Struct.new(
@@ -3671,7 +3896,8 @@ module Aws::BedrockAgentCoreControl
       :policy_engine_configuration,
       :exception_level,
       :tags,
-      :domain_override)
+      :domain_override,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -3781,6 +4007,13 @@ module Aws::BedrockAgentCoreControl
     #   discovery URLs instead of the inbound Host header.
     #   @return [Types::DomainOverride]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format
+    #   of the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateGatewayResponse AWS API Documentation
     #
     class CreateGatewayResponse < Struct.new(
@@ -3806,7 +4039,8 @@ module Aws::BedrockAgentCoreControl
       :exception_level,
       :web_acl_arn,
       :waf_configuration,
-      :domain_override)
+      :domain_override,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -4626,6 +4860,12 @@ module Aws::BedrockAgentCoreControl
     #   The credential provider configurations for the payment connector.
     #   These configurations specify how the connector authenticates with
     #   the payment provider.
+    #
+    #   For an `AwsBilling` payment connector, omit this parameter or
+    #   specify an empty list. The service uses the Amazon Web Services
+    #   Marketplace service-linked role in your account, which must exist
+    #   before you create the connector, and you must have permission to
+    #   call `iam:GetRole` on it.
     #   @return [Array<Types::CredentialsProviderConfiguration>]
     #
     # @!attribute [rw] provision_mode
@@ -4950,6 +5190,43 @@ module Aws::BedrockAgentCoreControl
     #   example, by purpose, owner, or environment.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The third-party guardrail providers to register on the policy
+    #   engine, keyed by provider ID. After you register a provider, the
+    #   policies in the policy engine can call its checks in a guardrails
+    #   condition block (`when guardrails` or `unless guardrails`). Valid
+    #   provider IDs:
+    #
+    #   CheckPoint
+    #
+    #   : Check Point AI Guardrails
+    #
+    #   Netskope
+    #
+    #   : Netskope AI Guardrails
+    #
+    #   PromptSecurity
+    #
+    #   : Prompt Security
+    #
+    #   Rubrik
+    #
+    #   : Rubrik Agent Cloud
+    #
+    #   Zscaler
+    #
+    #   : Zscaler AI Guard
+    #
+    #   For more information about each provider, see [Supported
+    #   providers][1]. Amazon Bedrock Guardrails (`BedrockGuardrails`) is a
+    #   built-in provider on every policy engine. You can't include it in
+    #   this map.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers
+    #   @return [Hash<String,Types::CreatePolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePolicyEngineRequest AWS API Documentation
     #
     class CreatePolicyEngineRequest < Struct.new(
@@ -4957,7 +5234,8 @@ module Aws::BedrockAgentCoreControl
       :description,
       :client_token,
       :encryption_key_arn,
-      :tags)
+      :tags,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -5012,6 +5290,12 @@ module Aws::BedrockAgentCoreControl
     #   creation process.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The guardrail providers registered on the new policy engine, keyed
+    #   by provider ID. They include the third-party providers from the
+    #   request and the built-in `BedrockGuardrails` provider.
+    #   @return [Hash<String,Types::PolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePolicyEngineResponse AWS API Documentation
     #
     class CreatePolicyEngineResponse < Struct.new(
@@ -5023,8 +5307,62 @@ module Aws::BedrockAgentCoreControl
       :status,
       :encryption_key_arn,
       :description,
-      :status_reasons)
+      :status_reasons,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
+      include Aws::Structure
+    end
+
+    # Specifies a third-party guardrail provider to register when you create
+    # a policy engine. It includes the API key credential provider that
+    # stores your provider API key and, optionally, the URL of your provider
+    # endpoint.
+    #
+    # @!attribute [rw] credential_provider
+    #   The credential provider that the policy engine uses to call the
+    #   provider. Specify the API key credential provider in AgentCore
+    #   Identity that stores your provider API key.
+    #   @return [Types::PolicyInformationProviderCredentialProvider]
+    #
+    # @!attribute [rw] url
+    #   The URL of your provider endpoint. If you omit it, `CheckPoint`,
+    #   `PromptSecurity`, and `Zscaler` use their default URL. Netskope and
+    #   Rubrik have no default URL, so you must specify it. The URL must use
+    #   HTTPS and must not include a port. Its host name must match the
+    #   provider:
+    #
+    #   CheckPoint
+    #
+    #   : `https://api.lakera.ai`, which is also the default.
+    #
+    #   Netskope
+    #
+    #   : The API URL of your Netskope tenant,
+    #     `https://tenant.goskope.com/api/v2`. Required.
+    #
+    #   PromptSecurity
+    #
+    #   : The regional host name of your Prompt Security tenant,
+    #     `https://region.prompt.security`. The default is
+    #     `https://useast.prompt.security`.
+    #
+    #   Rubrik
+    #
+    #   : The moderation webhook URL of your Rubrik Agent Cloud tenant, on a
+    #     host name such as `webhooks.air-prod.predibase.com`. Required.
+    #
+    #   Zscaler
+    #
+    #   : `https://api.zseclipse.net`, which is the default, or a regional
+    #     host name such as `https://api.us1.zseclipse.net`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePolicyInformationProviderConfiguration AWS API Documentation
+    #
+    class CreatePolicyInformationProviderConfiguration < Struct.new(
+      :credential_provider,
+      :url)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -5432,12 +5770,18 @@ module Aws::BedrockAgentCoreControl
     #   with SigV4 signing to access the target endpoint.
     #   @return [Types::IamCredentialProvider]
     #
+    # @!attribute [rw] svid_credential_provider
+    #   The JSON Web Token SVID (JWT-SVID) credential provider. This
+    #   provider uses a JWT-SVID to authenticate with the target endpoint.
+    #   @return [Types::SvidCredentialProvider]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CredentialProvider AWS API Documentation
     #
     class CredentialProvider < Struct.new(
       :oauth_credential_provider,
       :api_key_credential_provider,
       :iam_credential_provider,
+      :svid_credential_provider,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -5446,6 +5790,7 @@ module Aws::BedrockAgentCoreControl
       class OauthCredentialProvider < CredentialProvider; end
       class ApiKeyCredentialProvider < CredentialProvider; end
       class IamCredentialProvider < CredentialProvider; end
+      class SvidCredentialProvider < CredentialProvider; end
       class Unknown < CredentialProvider; end
     end
 
@@ -5493,9 +5838,10 @@ module Aws::BedrockAgentCoreControl
       class Unknown < CredentialRotationConfig; end
     end
 
-    # The credential provider configuration for a payment connector.
-    # Specifies the payment provider type and its associated credential
-    # provider.
+    # The configuration for a payment connector. Specifies the payment
+    # provider type and either its associated credential provider or, for an
+    # Amazon Web Services Billing payment connector, its billing
+    # configuration.
     #
     # @note CredentialsProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -5511,11 +5857,37 @@ module Aws::BedrockAgentCoreControl
     #   connector.
     #   @return [Types::PaymentCredentialProviderConfiguration]
     #
+    # @!attribute [rw] stripe
+    #   The credential provider configuration for a Stripe payment
+    #   connector.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
+    # @!attribute [rw] pay_pal
+    #   The credential provider configuration for a PayPal payment
+    #   connector.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
+    # @!attribute [rw] amazon_pay
+    #   The credential provider configuration for an Amazon Pay payment
+    #   connector.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
+    # @!attribute [rw] aws_billing
+    #   The configuration for an Amazon Web Services Billing payment
+    #   connector. The service sets this configuration when it creates the
+    #   connector and returns it in responses. Don't specify it when you
+    #   create an Amazon Web Services Billing payment connector.
+    #   @return [Types::AwsBillingConnectorConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CredentialsProviderConfiguration AWS API Documentation
     #
     class CredentialsProviderConfiguration < Struct.new(
       :coinbase_cdp,
       :stripe_privy,
+      :stripe,
+      :pay_pal,
+      :amazon_pay,
+      :aws_billing,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -5523,6 +5895,10 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdp < CredentialsProviderConfiguration; end
       class StripePrivy < CredentialsProviderConfiguration; end
+      class Stripe < CredentialsProviderConfiguration; end
+      class PayPal < CredentialsProviderConfiguration; end
+      class AmazonPay < CredentialsProviderConfiguration; end
+      class AwsBilling < CredentialsProviderConfiguration; end
       class Unknown < CredentialsProviderConfiguration; end
     end
 
@@ -5936,6 +6312,12 @@ module Aws::BedrockAgentCoreControl
     #   JWT authorization grants.
     #   @return [Types::OnBehalfOfTokenExchangeConfigType]
     #
+    # @!attribute [rw] token_refresh_config
+    #   The configuration for access token refresh. This controls how long
+    #   before an access token expires AgentCore Identity will attempt to
+    #   obtain a new access token.
+    #   @return [Types::TokenRefreshConfigType]
+    #
     # @!attribute [rw] client_authentication_method
     #   The client authentication method to use when authenticating with the
     #   token endpoint.
@@ -5977,6 +6359,7 @@ module Aws::BedrockAgentCoreControl
       :client_secret_config,
       :client_secret_source,
       :on_behalf_of_token_exchange_config,
+      :token_refresh_config,
       :client_authentication_method,
       :private_key_jwt_config,
       :private_endpoint,
@@ -5999,6 +6382,12 @@ module Aws::BedrockAgentCoreControl
     # @!attribute [rw] on_behalf_of_token_exchange_config
     #   The configuration for on-behalf-of token exchange.
     #   @return [Types::OnBehalfOfTokenExchangeConfigType]
+    #
+    # @!attribute [rw] token_refresh_config
+    #   The configuration for access token refresh. This controls how long
+    #   before an access token expires AgentCore Identity will attempt to
+    #   obtain a new access token.
+    #   @return [Types::TokenRefreshConfigType]
     #
     # @!attribute [rw] client_authentication_method
     #   The client authentication method used when authenticating with the
@@ -6037,6 +6426,7 @@ module Aws::BedrockAgentCoreControl
       :oauth_discovery,
       :client_id,
       :on_behalf_of_token_exchange_config,
+      :token_refresh_config,
       :client_authentication_method,
       :private_endpoint,
       :private_endpoint_overrides,
@@ -7282,6 +7672,11 @@ module Aws::BedrockAgentCoreControl
     #   occurred.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The guardrail providers that were registered on the deleted policy
+    #   engine, keyed by provider ID.
+    #   @return [Hash<String,Types::PolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeletePolicyEngineResponse AWS API Documentation
     #
     class DeletePolicyEngineResponse < Struct.new(
@@ -7293,7 +7688,8 @@ module Aws::BedrockAgentCoreControl
       :status,
       :encryption_key_arn,
       :description,
-      :status_reasons)
+      :status_reasons,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -8649,6 +9045,11 @@ module Aws::BedrockAgentCoreControl
     #   on the capacity provider, referenced by its logical name.
     #   @return [Types::CapacityProviderVolumeConfiguration]
     #
+    # @!attribute [rw] s3_bucket_mount
+    #   Mounts an Amazon S3 bucket as a file system in the AgentCore
+    #   Runtime.
+    #   @return [Types::S3BucketMountConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/FilesystemConfiguration AWS API Documentation
     #
     class FilesystemConfiguration < Struct.new(
@@ -8656,6 +9057,7 @@ module Aws::BedrockAgentCoreControl
       :s3_files_access_point,
       :efs_access_point,
       :capacity_provider_volume,
+      :s3_bucket_mount,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -8665,6 +9067,7 @@ module Aws::BedrockAgentCoreControl
       class S3FilesAccessPoint < FilesystemConfiguration; end
       class EfsAccessPoint < FilesystemConfiguration; end
       class CapacityProviderVolume < FilesystemConfiguration; end
+      class S3BucketMount < FilesystemConfiguration; end
       class Unknown < FilesystemConfiguration; end
     end
 
@@ -8803,12 +9206,36 @@ module Aws::BedrockAgentCoreControl
     #   specifies how the input to the interceptor is constructed
     #   @return [Types::InterceptorInputConfiguration]
     #
+    # @!attribute [rw] response_interception_mode
+    #   Specifies how the interceptor processes streamed target responses.
+    #   You can set this field only on an interceptor that includes the
+    #   `RESPONSE` interception point. Valid values include:
+    #
+    #   * `BUFFERED` - The gateway collects the complete target response and
+    #     then invokes the interceptor once. This is the default.
+    #
+    #   * `STREAM` - The gateway sends a streamed target response to the
+    #     interceptor in batches of events and returns each processed batch
+    #     to the client as soon as it's ready. Non-streamed responses still
+    #     use `BUFFERED` processing. If you specify `STREAM`, you must also
+    #     specify `responseStreamingConfiguration`, and the input
+    #     configuration can't exclude the response body.
+    #   @return [String]
+    #
+    # @!attribute [rw] response_streaming_configuration
+    #   Specifies the batching settings for a streamed response. Specify
+    #   this field only when `responseInterceptionMode` is `STREAM`. You
+    #   must specify it for `STREAM`.
+    #   @return [Types::ResponseStreamingConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GatewayInterceptorConfiguration AWS API Documentation
     #
     class GatewayInterceptorConfiguration < Struct.new(
       :interceptor,
       :interception_points,
-      :input_configuration)
+      :input_configuration,
+      :response_interception_mode,
+      :response_streaming_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9023,6 +9450,13 @@ module Aws::BedrockAgentCoreControl
     #   The protocol type used by the gateway.
     #   @return [String]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format
+    #   of the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GatewaySummary AWS API Documentation
     #
     class GatewaySummary < Struct.new(
@@ -9033,7 +9467,8 @@ module Aws::BedrockAgentCoreControl
       :created_at,
       :updated_at,
       :authorizer_type,
-      :protocol_type)
+      :protocol_type,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -9284,6 +9719,13 @@ module Aws::BedrockAgentCoreControl
     #   The unique identifier of the AgentCore Runtime endpoint.
     #   @return [String]
     #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the AgentCore Runtime endpoint. This field
+    #   is present only when the endpoint is quarantined or its quarantine
+    #   is being applied. Use GetAgentRuntime for the runtime's quarantine
+    #   status.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntimeEndpointResponse AWS API Documentation
     #
     class GetAgentRuntimeEndpointResponse < Struct.new(
@@ -9297,7 +9739,8 @@ module Aws::BedrockAgentCoreControl
       :last_updated_at,
       :failure_reason,
       :name,
-      :id)
+      :id,
+      :quarantine_status)
       SENSITIVE = [:name]
       include Aws::Structure
     end
@@ -9377,6 +9820,13 @@ module Aws::BedrockAgentCoreControl
     #   The workload identity details for the AgentCore Runtime.
     #   @return [Types::WorkloadIdentityDetails]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template
+    #   that the AgentCore Runtime uses, if any. A runtime that uses a
+    #   template doesn't have an AgentCore Identity workload identity, so
+    #   `workloadIdentityDetails` isn't returned for it.
+    #   @return [String]
+    #
     # @!attribute [rw] agent_runtime_artifact
     #   The artifact of the AgentCore Runtime.
     #   @return [Types::AgentRuntimeArtifact]
@@ -9425,6 +9875,17 @@ module Aws::BedrockAgentCoreControl
     #   The resource configurations for the AgentCore Runtime.
     #   @return [Array<Types::ResourceConfiguration>]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the AgentCore Runtime. This field is
+    #   present only when the runtime is quarantined or its quarantine is
+    #   being applied or lifted. A quarantined AgentCore Runtime can't be
+    #   invoked.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntimeResponse AWS API Documentation
     #
     class GetAgentRuntimeResponse < Struct.new(
@@ -9442,6 +9903,7 @@ module Aws::BedrockAgentCoreControl
       :failure_reason,
       :description,
       :workload_identity_details,
+      :workload_identity_template_arn,
       :agent_runtime_artifact,
       :protocol_configuration,
       :environment_variables,
@@ -9452,7 +9914,9 @@ module Aws::BedrockAgentCoreControl
       :capacity_provider_configuration,
       :platform_version,
       :allowed_ports,
-      :resource_configurations)
+      :resource_configurations,
+      :cpu_configurations,
+      :quarantine_status)
       SENSITIVE = [:description, :environment_variables]
       include Aws::Structure
     end
@@ -10501,6 +10965,13 @@ module Aws::BedrockAgentCoreControl
     #   discovery URLs instead of the inbound Host header.
     #   @return [Types::DomainOverride]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format
+    #   of the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetGatewayResponse AWS API Documentation
     #
     class GetGatewayResponse < Struct.new(
@@ -10526,7 +10997,8 @@ module Aws::BedrockAgentCoreControl
       :exception_level,
       :web_acl_arn,
       :waf_configuration,
-      :domain_override)
+      :domain_override,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -11315,6 +11787,14 @@ module Aws::BedrockAgentCoreControl
     #   engine.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The guardrail providers registered on the policy engine, keyed by
+    #   provider ID, including the built-in `BedrockGuardrails` provider.
+    #   For each provider, the entry shows the credential provider, the URL
+    #   through which the policy engine calls the provider, the provider
+    #   settings, and the checks that the provider offers.
+    #   @return [Hash<String,Types::PolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetPolicyEngineResponse AWS API Documentation
     #
     class GetPolicyEngineResponse < Struct.new(
@@ -11326,7 +11806,8 @@ module Aws::BedrockAgentCoreControl
       :status,
       :encryption_key_arn,
       :description,
-      :status_reasons)
+      :status_reasons,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -12716,6 +13197,9 @@ module Aws::BedrockAgentCoreControl
     #   The `AUTHORIZATION_CODE` grant type is not supported for outbound
     #   authentication from a harness to an AgentCore Gateway, even when
     #   `defaultReturnUrl` is specified.
+    #
+    #   Scope discovery (`enableScopeDiscovery`) is not supported for
+    #   outbound authentication from a harness to an AgentCore Gateway.
     #   @return [Types::OAuthCredentialProvider]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/HarnessGatewayOutboundAuth AWS API Documentation
@@ -14394,6 +14878,11 @@ module Aws::BedrockAgentCoreControl
     #   volumes, and network interfaces) that the capacity provider creates.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] cpu_options
+    #   The central processing unit (CPU) options for the instances that the
+    #   capacity provider launches.
+    #   @return [Types::CpuOptions]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/LaunchParameters AWS API Documentation
     #
     class LaunchParameters < Struct.new(
@@ -14405,7 +14894,8 @@ module Aws::BedrockAgentCoreControl
       :capacity_reservation_specification,
       :ssh_key_name,
       :instance_profile_arn,
-      :propagated_tags)
+      :propagated_tags,
+      :cpu_options)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -14613,6 +15103,30 @@ module Aws::BedrockAgentCoreControl
     class LinkedinOauth2ProviderConfigOutput < Struct.new(
       :oauth_discovery,
       :client_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the operating system configuration of agents that run on
+    # Linux instances, such as the privilege mode.
+    #
+    # @!attribute [rw] privilege_mode
+    #   The privilege mode of the agents. If you omit this field, the agents
+    #   run in `STANDARD` privilege mode. The following values are possible:
+    #
+    #   * `STANDARD` – The agent runs without elevated privileges. This is
+    #     the default.
+    #
+    #   * `PRIVILEGED` – The agent runs with elevated privileges on its
+    #     instance. Use this mode for agents that build container images,
+    #     run containers, or install system packages. A session that runs a
+    #     `PRIVILEGED` agent runs only that agent.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/LinuxOperatingSystemConfiguration AWS API Documentation
+    #
+    class LinuxOperatingSystemConfiguration < Struct.new(
+      :privilege_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16605,6 +17119,15 @@ module Aws::BedrockAgentCoreControl
     #   [1]: https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html
     #   @return [Boolean]
     #
+    # @!attribute [rw] listing_failure_mode
+    #   Specifies what the gateway does when an MCP server target that lists
+    #   its capabilities dynamically fails during a Model Context Protocol
+    #   (MCP) list operation (`tools/list`, `prompts/list`,
+    #   `resources/list`, or `resources/templates/list`). The setting
+    #   applies to all such targets on the gateway. If you don't specify a
+    #   value, the gateway uses `FAIL_FAST`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/MCPGatewayConfiguration AWS API Documentation
     #
     class MCPGatewayConfiguration < Struct.new(
@@ -16613,7 +17136,8 @@ module Aws::BedrockAgentCoreControl
       :search_type,
       :session_configuration,
       :streaming_configuration,
-      :disable_mcp_list_tools_pagination)
+      :disable_mcp_list_tools_pagination,
+      :listing_failure_mode)
       SENSITIVE = [:instructions]
       include Aws::Structure
     end
@@ -17794,6 +18318,16 @@ module Aws::BedrockAgentCoreControl
     #   application.
     #   @return [String]
     #
+    # @!attribute [rw] enable_scope_discovery
+    #   Specifies whether the gateway discovers the OAuth scopes that an MCP
+    #   server target requires. When set to `true`, the gateway sends
+    #   unauthenticated requests to the MCP server before it requests an
+    #   access token. It adds the scopes from the `WWW-Authenticate` header
+    #   of each `401` response to the scopes in `scopes`. When set to
+    #   `false` or omitted, the gateway uses only the scopes in `scopes`.
+    #   This setting has no effect on other target types.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/OAuthCredentialProvider AWS API Documentation
     #
     class OAuthCredentialProvider < Struct.new(
@@ -17801,7 +18335,8 @@ module Aws::BedrockAgentCoreControl
       :scopes,
       :custom_parameters,
       :grant_type,
-      :default_return_url)
+      :default_return_url,
+      :enable_scope_discovery)
       SENSITIVE = [:custom_parameters]
       include Aws::Structure
     end
@@ -18204,6 +18739,32 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # Contains the operating system configuration of the agents that
+    # AgentCore Runtime runs on a capacity provider. Specify the member for
+    # the operating system of the capacity provider.
+    #
+    # @note OperatingSystemConfiguration is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note OperatingSystemConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of OperatingSystemConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] linux
+    #   The operating system configuration of agents that run on Linux
+    #   instances.
+    #   @return [Types::LinuxOperatingSystemConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/OperatingSystemConfiguration AWS API Documentation
+    #
+    class OperatingSystemConfiguration < Struct.new(
+      :linux,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Linux < OperatingSystemConfiguration; end
+      class Unknown < OperatingSystemConfiguration; end
+    end
+
     # The configuration that specifies where evaluation results should be
     # written for monitoring and analysis.
     #
@@ -18282,6 +18843,103 @@ module Aws::BedrockAgentCoreControl
       :static_query_parameters,
       :static_query_parameter_conflict_resolution)
       SENSITIVE = [:static_query_parameters]
+      include Aws::Structure
+    end
+
+    # PayPal configuration: the client ID and client secret of the
+    # merchant's own PayPal REST app, which you create in the PayPal
+    # Developer Dashboard. AgentCore uses them to get a short-lived OAuth
+    # 2.0 access token when you request a payment token.
+    #
+    # @!attribute [rw] client_id
+    #   PayPal REST app client ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret
+    #   Inline client secret. AgentCore stores it for you
+    #   (clientSecretSource MANAGED). Mutually exclusive with
+    #   clientSecretConfig.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_source
+    #   Where the client secret is stored. If you provide `clientSecret` and
+    #   omit this field, `MANAGED` is used.
+    #
+    #   * `MANAGED` - AgentCore stores the client secret that you provide in
+    #     `clientSecret`.
+    #
+    #   * `EXTERNAL` - The client secret is in your own Amazon Web Services
+    #     Secrets Manager secret, referenced by `clientSecretConfig`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_config
+    #   Reference to your Secrets Manager secret that holds the client
+    #   secret (EXTERNAL). Mutually exclusive with clientSecret.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] environment
+    #   The PayPal environment that the REST app belongs to.
+    #
+    #   * `LIVE` - The PayPal production environment.
+    #
+    #   * `SANDBOX` - The PayPal sandbox environment, for testing.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PayPalConfigurationInput AWS API Documentation
+    #
+    class PayPalConfigurationInput < Struct.new(
+      :client_id,
+      :client_secret,
+      :client_secret_source,
+      :client_secret_config,
+      :environment)
+      SENSITIVE = [:client_secret]
+      include Aws::Structure
+    end
+
+    # PayPal configuration output, with the ARN of the secret that holds the
+    # client secret.
+    #
+    # @!attribute [rw] client_id
+    #   PayPal REST app client ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_arn
+    #   ARN of the secret that holds the client secret.
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] client_secret_json_key
+    #   The key in the secret's JSON value that holds the client secret.
+    #   Present only when the secret stores the client secret under a named
+    #   key.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_source
+    #   Where the client secret is stored.
+    #
+    #   * `MANAGED` - AgentCore stores the client secret.
+    #
+    #   * `EXTERNAL` - The client secret is in your own Amazon Web Services
+    #     Secrets Manager secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment
+    #   The PayPal environment that the REST app belongs to.
+    #
+    #   * `LIVE` - The PayPal production environment.
+    #
+    #   * `SANDBOX` - The PayPal sandbox environment, for testing.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PayPalConfigurationOutput AWS API Documentation
+    #
+    class PayPalConfigurationOutput < Struct.new(
+      :client_id,
+      :client_secret_arn,
+      :client_secret_json_key,
+      :client_secret_source,
+      :environment)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -18467,11 +19125,26 @@ module Aws::BedrockAgentCoreControl
     #   The Stripe Privy configuration.
     #   @return [Types::StripePrivyConfigurationInput]
     #
+    # @!attribute [rw] stripe_configuration
+    #   The Stripe configuration.
+    #   @return [Types::StripeConfigurationInput]
+    #
+    # @!attribute [rw] pay_pal_configuration
+    #   The PayPal configuration.
+    #   @return [Types::PayPalConfigurationInput]
+    #
+    # @!attribute [rw] amazon_pay_configuration
+    #   The Amazon Pay configuration.
+    #   @return [Types::AmazonPayConfigurationInput]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PaymentProviderConfigurationInput AWS API Documentation
     #
     class PaymentProviderConfigurationInput < Struct.new(
       :coinbase_cdp_configuration,
       :stripe_privy_configuration,
+      :stripe_configuration,
+      :pay_pal_configuration,
+      :amazon_pay_configuration,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -18479,6 +19152,9 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationInput; end
       class StripePrivyConfiguration < PaymentProviderConfigurationInput; end
+      class StripeConfiguration < PaymentProviderConfigurationInput; end
+      class PayPalConfiguration < PaymentProviderConfigurationInput; end
+      class AmazonPayConfiguration < PaymentProviderConfigurationInput; end
       class Unknown < PaymentProviderConfigurationInput; end
     end
 
@@ -18495,11 +19171,26 @@ module Aws::BedrockAgentCoreControl
     #   The Stripe Privy configuration.
     #   @return [Types::StripePrivyConfigurationOutput]
     #
+    # @!attribute [rw] stripe_configuration
+    #   The Stripe configuration.
+    #   @return [Types::StripeConfigurationOutput]
+    #
+    # @!attribute [rw] pay_pal_configuration
+    #   The PayPal configuration.
+    #   @return [Types::PayPalConfigurationOutput]
+    #
+    # @!attribute [rw] amazon_pay_configuration
+    #   The Amazon Pay configuration.
+    #   @return [Types::AmazonPayConfigurationOutput]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PaymentProviderConfigurationOutput AWS API Documentation
     #
     class PaymentProviderConfigurationOutput < Struct.new(
       :coinbase_cdp_configuration,
       :stripe_privy_configuration,
+      :stripe_configuration,
+      :pay_pal_configuration,
+      :amazon_pay_configuration,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -18507,6 +19198,9 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationOutput; end
       class StripePrivyConfiguration < PaymentProviderConfigurationOutput; end
+      class StripeConfiguration < PaymentProviderConfigurationOutput; end
+      class PayPalConfiguration < PaymentProviderConfigurationOutput; end
+      class AmazonPayConfiguration < PaymentProviderConfigurationOutput; end
       class Unknown < PaymentProviderConfigurationOutput; end
     end
 
@@ -18743,6 +19437,11 @@ module Aws::BedrockAgentCoreControl
     #   lifecycle.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The guardrail providers registered on this policy engine, keyed by
+    #   provider ID, including the built-in `BedrockGuardrails` provider.
+    #   @return [Hash<String,Types::PolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyEngine AWS API Documentation
     #
     class PolicyEngine < Struct.new(
@@ -18754,7 +19453,8 @@ module Aws::BedrockAgentCoreControl
       :status,
       :encryption_key_arn,
       :description,
-      :status_reasons)
+      :status_reasons,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -19010,6 +19710,236 @@ module Aws::BedrockAgentCoreControl
       :updated_at,
       :status,
       :findings)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Identifies the API key credential provider in AgentCore Identity that
+    # stores the API key for a third-party guardrail provider.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the API key credential provider in
+    #   AgentCore Identity that stores your provider API key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderApiKeyCredentialProvider AWS API Documentation
+    #
+    class PolicyInformationProviderApiKeyCredentialProvider < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a check that a guardrail provider offers: the arguments that
+    # it takes, the type of its result, and the methods that you can call on
+    # the result.
+    #
+    # @!attribute [rw] argument_types
+    #   The types of the arguments that the check takes, in order. For
+    #   example, `CheckPoint::Custom` takes a profile name as a string,
+    #   followed by the content to assess as a set.
+    #   @return [Array<Types::PolicyInformationProviderParameterType>]
+    #
+    # @!attribute [rw] output_type
+    #   The type of the result that the check returns.
+    #   @return [Types::PolicyInformationProviderParameterType]
+    #
+    # @!attribute [rw] available_methods
+    #   The methods that you can call on the result of the check, keyed by
+    #   method name. For example, `CheckPoint::Custom` offers `allowed`, and
+    #   checks with categories offer aggregations such as
+    #   `maxConfidenceScore` and `count`.
+    #   @return [Hash<String,Types::PolicyInformationProviderMethod>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderCapability AWS API Documentation
+    #
+    class PolicyInformationProviderCapability < Struct.new(
+      :argument_types,
+      :output_type,
+      :available_methods)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a guardrail provider registered on a policy engine. It
+    # includes the credential provider, the URL through which the policy
+    # engine calls the provider, the provider settings, and the checks that
+    # the provider offers.
+    #
+    # @!attribute [rw] credential_provider
+    #   The credential provider that the policy engine uses to call the
+    #   provider. It is one of the following:
+    #
+    #   * For a third-party provider, the API key credential provider that
+    #     stores your provider API key.
+    #
+    #   * For the built-in `BedrockGuardrails` provider, IAM. The policy
+    #     engine calls Amazon Bedrock Guardrails with Amazon Web Services
+    #     credentials instead of a credential provider.
+    #   @return [Types::PolicyInformationProviderCredentialProvider]
+    #
+    # @!attribute [rw] url
+    #   The URL through which the policy engine calls the provider. If you
+    #   didn't specify a URL, the policy engine uses the provider's
+    #   default URL.
+    #   @return [String]
+    #
+    # @!attribute [rw] settings
+    #   The provider settings, keyed by setting name, including
+    #   `windowSize`. You can't change these settings.
+    #   @return [Hash<String,Hash,Array,String,Numeric,Boolean>]
+    #
+    # @!attribute [rw] provider_capabilities
+    #   The checks that the provider offers, keyed by check name, such as
+    #   `CheckPoint::PromptAttack`. Policies call these checks in a
+    #   guardrails condition block.
+    #   @return [Hash<String,Types::PolicyInformationProviderCapability>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderConfiguration AWS API Documentation
+    #
+    class PolicyInformationProviderConfiguration < Struct.new(
+      :credential_provider,
+      :url,
+      :settings,
+      :provider_capabilities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the credential provider that a policy engine uses to call a
+    # guardrail provider.
+    #
+    # @note PolicyInformationProviderCredentialProvider is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note PolicyInformationProviderCredentialProvider is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PolicyInformationProviderCredentialProvider corresponding to the set member.
+    #
+    # @!attribute [rw] api_key
+    #   An API key credential provider in AgentCore Identity that stores
+    #   your provider API key. Use it for every third-party provider.
+    #   @return [Types::PolicyInformationProviderApiKeyCredentialProvider]
+    #
+    # @!attribute [rw] iam
+    #   The policy engine calls the provider with Amazon Web Services
+    #   credentials instead of a credential provider. Only the built-in
+    #   `BedrockGuardrails` provider reports this value, and you can't
+    #   specify it in a request.
+    #   @return [Types::PolicyInformationProviderIamCredentials]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderCredentialProvider AWS API Documentation
+    #
+    class PolicyInformationProviderCredentialProvider < Struct.new(
+      :api_key,
+      :iam,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class ApiKey < PolicyInformationProviderCredentialProvider; end
+      class Iam < PolicyInformationProviderCredentialProvider; end
+      class Unknown < PolicyInformationProviderCredentialProvider; end
+    end
+
+    # Represents the IAM credential type, which only the built-in
+    # `BedrockGuardrails` provider uses. The structure has no fields because
+    # the policy engine calls the provider with Amazon Web Services
+    # credentials instead of a credential provider.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderIamCredentials AWS API Documentation
+    #
+    class PolicyInformationProviderIamCredentials < Aws::EmptyStructure; end
+
+    # Describes a method that you can call on the result of a guardrail
+    # check. Methods include `allowed`, which reports whether a profile
+    # check allows the content, and the aggregations `maxConfidenceScore`,
+    # `minConfidenceScore`, `count`, and `categories`. For more information,
+    # see [Aggregations][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations
+    #
+    # @!attribute [rw] input_type
+    #   The type of the value that the method is called on.
+    #   @return [Types::PolicyInformationProviderParameterType]
+    #
+    # @!attribute [rw] argument_types
+    #   The types of the arguments that the method takes, in order. The list
+    #   is empty when the method takes no arguments.
+    #   @return [Array<Types::PolicyInformationProviderParameterType>]
+    #
+    # @!attribute [rw] output_type
+    #   The type of the value that the method returns.
+    #   @return [Types::PolicyInformationProviderParameterType]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderMethod AWS API Documentation
+    #
+    class PolicyInformationProviderMethod < Struct.new(
+      :input_type,
+      :argument_types,
+      :output_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the type of an argument or result of a guardrail check or
+    # method.
+    #
+    # @!attribute [rw] parameter_type
+    #   The kind of value. Valid values:
+    #
+    #   string
+    #
+    #   : A string.
+    #
+    #   integer
+    #
+    #   : An integer.
+    #
+    #   long
+    #
+    #   : A long integer.
+    #
+    #   bool
+    #
+    #   : A Boolean value.
+    #
+    #   decimal
+    #
+    #   : A decimal number.
+    #
+    #   set
+    #
+    #   : A set of values of the type in `items`.
+    #
+    #   record
+    #
+    #   : A record with the fields in `fields`.
+    #   @return [String]
+    #
+    # @!attribute [rw] items
+    #   The type of the elements, when `parameterType` is `set`.
+    #   @return [Types::PolicyInformationProviderParameterType]
+    #
+    # @!attribute [rw] fields
+    #   The fields and their types, keyed by field name, when
+    #   `parameterType` is `record`.
+    #   @return [Hash<String,Types::PolicyInformationProviderParameterType>]
+    #
+    # @!attribute [rw] required
+    #   The names of the fields that are always present, when
+    #   `parameterType` is `record`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PolicyInformationProviderParameterType AWS API Documentation
+    #
+    class PolicyInformationProviderParameterType < Struct.new(
+      :parameter_type,
+      :items,
+      :fields,
+      :required)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -19871,6 +20801,25 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # Specifies the settings that the gateway uses to send a streamed target
+    # response to the interceptor in batches.
+    #
+    # @!attribute [rw] max_events_per_invocation
+    #   Specifies the maximum number of response events that the gateway
+    #   sends to the interceptor in one invocation. The interceptor's
+    #   output for the first batch determines the status code and headers of
+    #   the response. The gateway ignores the status code and headers that
+    #   the interceptor returns for later batches.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ResponseStreamingConfiguration AWS API Documentation
+    #
+    class ResponseStreamingConfiguration < Struct.new(
+      :max_events_per_invocation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The operation failed because of a conflicting request. Retry the
     # request.
     #
@@ -20125,6 +21074,51 @@ module Aws::BedrockAgentCoreControl
       :arn,
       :qualifier,
       :schema)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Mounts an Amazon S3 bucket in the AgentCore Runtime with Mountpoint
+    # for Amazon S3. Files under the mount path map to objects in the
+    # bucket.
+    #
+    # @!attribute [rw] bucket
+    #   The name of the S3 bucket to mount. You can specify a general
+    #   purpose bucket or a directory bucket.
+    #   @return [String]
+    #
+    # @!attribute [rw] mount_path
+    #   The mount path for the S3 bucket inside the AgentCore Runtime. The
+    #   path must be under `/mnt` with exactly one subdirectory level (for
+    #   example, `/mnt/data`).
+    #   @return [String]
+    #
+    # @!attribute [rw] prefix
+    #   The key prefix to mount. Only objects under this prefix are visible
+    #   at the mount path. To give each session its own prefix, include
+    #   `{runtimeSessionId}` (for example, `data/{runtimeSessionId}/`). If
+    #   you omit the prefix, the whole bucket is mounted.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_bucket_owner
+    #   The Amazon Web Services account ID that must own the bucket. If you
+    #   omit it, the bucket must be owned by the account that owns the
+    #   AgentCore Runtime.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_bucket_region
+    #   The Amazon Web Services Region of the S3 bucket. If you omit it, the
+    #   bucket must be in the same Region as the AgentCore Runtime.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/S3BucketMountConfiguration AWS API Documentation
+    #
+    class S3BucketMountConfiguration < Struct.new(
+      :bucket,
+      :mount_path,
+      :prefix,
+      :s3_bucket_owner,
+      :s3_bucket_region)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -21198,6 +22192,104 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # Stripe configuration: a restricted API key for the merchant's own
+    # Stripe account. You create the restricted key in the Stripe Dashboard.
+    # The key must be a restricted key (`rk_live_` or `rk_test_`); a secret
+    # key (`sk_`) or a publishable key (`pk_`) is rejected.
+    #
+    # @!attribute [rw] restricted_key
+    #   The restricted key value, supplied inline. Use this when AgentCore
+    #   should own the secret (MANAGED): the service stores the value in a
+    #   service-linked Secrets Manager secret. Mutually exclusive with
+    #   restrictedKeyConfig.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_source
+    #   Where the restricted key is stored. If you provide `restrictedKey`
+    #   and omit this field, `MANAGED` is used.
+    #
+    #   * `MANAGED` - AgentCore stores the restricted key that you provide
+    #     in `restrictedKey`.
+    #
+    #   * `EXTERNAL` - The restricted key is in your own Amazon Web Services
+    #     Secrets Manager secret, referenced by `restrictedKeyConfig`.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_config
+    #   Secrets Manager reference to a restricted key the merchant owns
+    #   (EXTERNAL). Preferred over restrictedKey: the value never travels
+    #   through this API, so it stays out of the CloudTrail request body and
+    #   out of shell history. Mutually exclusive with restrictedKey.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] publishable_key
+    #   The Stripe publishable key, which begins with `pk_live_` or
+    #   `pk_test_`. Optional. Its mode must match the restricted key's: use
+    #   `pk_test_` with `rk_test_` and `pk_live_` with `rk_live_`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationInput AWS API Documentation
+    #
+    class StripeConfigurationInput < Struct.new(
+      :restricted_key,
+      :restricted_key_source,
+      :restricted_key_config,
+      :publishable_key)
+      SENSITIVE = [:restricted_key]
+      include Aws::Structure
+    end
+
+    # Stripe configuration output, with the ARN of the secret that holds the
+    # restricted key.
+    #
+    # @!attribute [rw] restricted_key_arn
+    #   Secrets Manager ARN of the restricted key. Always present: a MANUAL
+    #   provider either points at the merchant's own secret (EXTERNAL) or
+    #   at the service-linked secret AgentCore wrote (MANAGED).
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] restricted_key_json_key
+    #   The key in the secret's JSON value that holds the restricted key.
+    #   Present only when the secret stores the restricted key under a named
+    #   key.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_source
+    #   Where the restricted key is stored.
+    #
+    #   * `MANAGED` - AgentCore stores the restricted key.
+    #
+    #   * `EXTERNAL` - The restricted key is in your own Amazon Web Services
+    #     Secrets Manager secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] connected_account_id
+    #   The Stripe account the restricted key belongs to.
+    #
+    #   Reserved, and not populated yet: resolving it needs a Stripe GET
+    #   /v1/account call the service does not make. Treat it as
+    #   server-written and immutable — no request member sets it, and an
+    #   update carries the stored value forward untouched. The check that a
+    #   rotated key still belongs to the same Stripe account is NOT
+    #   implemented, so do not rely on this field as a control.
+    #   @return [String]
+    #
+    # @!attribute [rw] publishable_key
+    #   The Stripe publishable key. Present only if you provided one.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationOutput AWS API Documentation
+    #
+    class StripeConfigurationOutput < Struct.new(
+      :restricted_key_arn,
+      :restricted_key_json_key,
+      :restricted_key_source,
+      :connected_account_id,
+      :publishable_key)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Stripe Privy configuration — credentials provided by Stripe and Privy.
     #
     # @!attribute [rw] app_id
@@ -21488,6 +22580,38 @@ module Aws::BedrockAgentCoreControl
       :append_to_prompt,
       :model_id)
       SENSITIVE = [:append_to_prompt]
+      include Aws::Structure
+    end
+
+    # A JSON Web Token SVID (JWT-SVID) credential provider for gateway
+    # authentication. This structure contains the configuration for
+    # authenticating with the target endpoint using a JWT-SVID that
+    # represents the gateway's workload identity, scoped to the audience
+    # that you specify.
+    #
+    # @!attribute [rw] audiences
+    #   The intended recipient of the web identity token. This value
+    #   populates the `aud` claim in the JWT and should identify the service
+    #   or application that will validate and use the token. The external
+    #   service should verify this claim to ensure the token was intended
+    #   for their use. Currently, you can specify only one audience.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] signing_algorithm
+    #   The cryptographic algorithm to use for signing the JSON Web Token
+    #   (JWT). Valid values:
+    #
+    #   * `RS256` - RSA with SHA-256
+    #
+    #   * `ES384` - ECDSA using the P-384 curve with SHA-384
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/SvidCredentialProvider AWS API Documentation
+    #
+    class SvidCredentialProvider < Struct.new(
+      :audiences,
+      :signing_algorithm)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -21826,6 +22950,25 @@ module Aws::BedrockAgentCoreControl
     class TokenExchangeGrantTypeConfigType < Struct.new(
       :actor_token_content,
       :actor_token_scopes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configuration for access token refresh.
+    #
+    # @!attribute [rw] refresh_before_expiry_seconds
+    #   The number of seconds before the access token expires at which
+    #   AgentCore Identity attempts to obtain a new access token. When the
+    #   remaining lifetime of a stored access token is at or below this
+    #   value, AgentCore Identity no longer returns the stored access token
+    #   from the token vault. Instead, AgentCore Identity will attempt to
+    #   obtain a new access token. Valid values are 0 to 3600.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/TokenRefreshConfigType AWS API Documentation
+    #
+    class TokenRefreshConfigType < Struct.new(
+      :refresh_before_expiry_seconds)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -22371,6 +23514,21 @@ module Aws::BedrockAgentCoreControl
     #   not need to pass this option.
     #   @return [String]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Immutable after
+    #   creation. Supported only with Runtime platform version V2.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template to
+    #   replace the runtime's current template. You can change the template
+    #   only on a runtime that was created with one; a runtime created
+    #   without a template can't have one added. Omit this field to keep
+    #   the runtime's current template. The new template must be in your
+    #   own account or owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateAgentRuntimeRequest AWS API Documentation
     #
     class UpdateAgentRuntimeRequest < Struct.new(
@@ -22391,7 +23549,9 @@ module Aws::BedrockAgentCoreControl
       :platform_version,
       :allowed_ports,
       :resource_configurations,
-      :client_token)
+      :client_token,
+      :cpu_configurations,
+      :workload_identity_template_arn)
       SENSITIVE = [:description, :environment_variables]
       include Aws::Structure
     end
@@ -22407,6 +23567,11 @@ module Aws::BedrockAgentCoreControl
     # @!attribute [rw] workload_identity_details
     #   The workload identity details for the updated AgentCore Runtime.
     #   @return [Types::WorkloadIdentityDetails]
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template
+    #   that the updated AgentCore Runtime uses.
+    #   @return [String]
     #
     # @!attribute [rw] agent_runtime_version
     #   The version of the updated AgentCore Runtime.
@@ -22430,6 +23595,7 @@ module Aws::BedrockAgentCoreControl
       :agent_runtime_arn,
       :agent_runtime_id,
       :workload_identity_details,
+      :workload_identity_template_arn,
       :agent_runtime_version,
       :created_at,
       :last_updated_at,
@@ -23166,6 +24332,13 @@ module Aws::BedrockAgentCoreControl
     #   domain.
     #   @return [Types::DomainOverride]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The updated Amazon Resource Name (ARN) of the IAM workload identity
+    #   template for the gateway. The template defines the workload identity
+    #   format of the gateway and grants permission for the gateway to
+    #   render the workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateGatewayRequest AWS API Documentation
     #
     class UpdateGatewayRequest < Struct.new(
@@ -23183,7 +24356,8 @@ module Aws::BedrockAgentCoreControl
       :policy_engine_configuration,
       :exception_level,
       :waf_configuration,
-      :domain_override)
+      :domain_override,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -23292,6 +24466,13 @@ module Aws::BedrockAgentCoreControl
     #   discovery URLs instead of the inbound Host header.
     #   @return [Types::DomainOverride]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format
+    #   of the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateGatewayResponse AWS API Documentation
     #
     class UpdateGatewayResponse < Struct.new(
@@ -23317,7 +24498,8 @@ module Aws::BedrockAgentCoreControl
       :exception_level,
       :web_acl_arn,
       :waf_configuration,
-      :domain_override)
+      :domain_override,
+      :workload_identity_template_arn)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -24342,11 +25524,30 @@ module Aws::BedrockAgentCoreControl
     #   The new description for the policy engine.
     #   @return [Types::UpdatedDescription]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   Specifies the changes to make to the third-party guardrail providers
+    #   registered on the policy engine, keyed by provider ID. Only the
+    #   providers and fields that you include change. For each provider ID,
+    #   do one of the following:
+    #
+    #   * To register the provider or change its configuration, set the
+    #     `providerConfiguration` field of the entry.
+    #
+    #   * To remove the provider from the policy engine, send an empty
+    #     object as the entry. You can't remove a provider while a policy
+    #     in the policy engine depends on it.
+    #
+    #   Valid provider IDs are `CheckPoint`, `Netskope`, `PromptSecurity`,
+    #   `Rubrik`, and `Zscaler`. You can't include the built-in
+    #   `BedrockGuardrails` provider in this map.
+    #   @return [Hash<String,Types::UpdatedPolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatePolicyEngineRequest AWS API Documentation
     #
     class UpdatePolicyEngineRequest < Struct.new(
       :policy_engine_id,
-      :description)
+      :description,
+      :policy_information_provider_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -24388,6 +25589,12 @@ module Aws::BedrockAgentCoreControl
     #   Additional information about the update status.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] policy_information_provider_configuration
+    #   The guardrail providers registered on the policy engine after the
+    #   update, keyed by provider ID, including the built-in
+    #   `BedrockGuardrails` provider.
+    #   @return [Hash<String,Types::PolicyInformationProviderConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatePolicyEngineResponse AWS API Documentation
     #
     class UpdatePolicyEngineResponse < Struct.new(
@@ -24399,8 +25606,35 @@ module Aws::BedrockAgentCoreControl
       :status,
       :encryption_key_arn,
       :description,
-      :status_reasons)
+      :status_reasons,
+      :policy_information_provider_configuration)
       SENSITIVE = [:description]
+      include Aws::Structure
+    end
+
+    # Specifies the configuration fields to change for a third-party
+    # guardrail provider. Fields that you omit keep their current values. To
+    # register a provider that isn't on the policy engine yet, specify
+    # `credentialProvider` in this object.
+    #
+    # @!attribute [rw] credential_provider
+    #   The credential provider that the policy engine uses to call the
+    #   provider. Specify the API key credential provider in AgentCore
+    #   Identity that stores your provider API key.
+    #   @return [Types::PolicyInformationProviderCredentialProvider]
+    #
+    # @!attribute [rw] url
+    #   The provider URL to set. For a provider with a default URL
+    #   (`CheckPoint`, `PromptSecurity`, or `Zscaler`), send an empty object
+    #   to return to the default URL.
+    #   @return [Types::UpdatedPolicyInformationProviderUrl]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatePolicyInformationProviderConfiguration AWS API Documentation
+    #
+    class UpdatePolicyInformationProviderConfiguration < Struct.new(
+      :credential_provider,
+      :url)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -25149,6 +26383,65 @@ module Aws::BedrockAgentCoreControl
     class UpdatedMcpDescriptorFields < Struct.new(
       :server,
       :tools)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An update to one third-party guardrail provider on a policy engine. To
+    # register the provider or change its configuration, set the
+    # `providerConfiguration` field of this object. To remove the provider
+    # from the policy engine, send an empty object.
+    #
+    # @!attribute [rw] provider_configuration
+    #   The configuration fields to set for the provider. Omit this field to
+    #   remove the provider from the policy engine.
+    #   @return [Types::UpdatePolicyInformationProviderConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatedPolicyInformationProviderConfiguration AWS API Documentation
+    #
+    class UpdatedPolicyInformationProviderConfiguration < Struct.new(
+      :provider_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A new URL for a third-party guardrail provider. For a provider with a
+    # default URL (`CheckPoint`, `PromptSecurity`, or `Zscaler`), send an
+    # empty object to return to the default URL.
+    #
+    # @!attribute [rw] optional_value
+    #   The URL of your provider endpoint. For a provider with a default URL
+    #   (`CheckPoint`, `PromptSecurity`, or `Zscaler`), omit this field to
+    #   return to the default URL. The URL must use HTTPS and must not
+    #   include a port, and its host name must match the provider:
+    #
+    #   CheckPoint
+    #
+    #   : `api.lakera.ai`
+    #
+    #   Netskope
+    #
+    #   : A subdomain of `goskope.com`
+    #
+    #   PromptSecurity
+    #
+    #   : A subdomain of `prompt.security`
+    #
+    #   Rubrik
+    #
+    #   : A Rubrik Agent Cloud webhook host name, such as
+    #     `webhooks.air-prod.predibase.com`
+    #
+    #   Zscaler
+    #
+    #   : `api.zseclipse.net` or a regional host name such as
+    #     `api.us1.zseclipse.net`
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatedPolicyInformationProviderUrl AWS API Documentation
+    #
+    class UpdatedPolicyInformationProviderUrl < Struct.new(
+      :optional_value)
       SENSITIVE = []
       include Aws::Structure
     end

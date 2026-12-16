@@ -587,6 +587,7 @@ module Aws::DataZone
     #   * {Types::AcceptSubscriptionRequestOutput#decision_comment #decision_comment} => String
     #   * {Types::AcceptSubscriptionRequestOutput#existing_subscription_id #existing_subscription_id} => String
     #   * {Types::AcceptSubscriptionRequestOutput#metadata_forms #metadata_forms} => Array&lt;Types::FormOutput&gt;
+    #   * {Types::AcceptSubscriptionRequestOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -675,6 +676,8 @@ module Aws::DataZone
     #   resp.metadata_forms[0].type_name #=> String
     #   resp.metadata_forms[0].type_revision #=> String
     #   resp.metadata_forms[0].content #=> String
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/AcceptSubscriptionRequest AWS API Documentation
     #
@@ -1108,6 +1111,7 @@ module Aws::DataZone
     #   * {Types::CancelSubscriptionOutput#subscribed_listing #subscribed_listing} => Types::SubscribedListing
     #   * {Types::CancelSubscriptionOutput#subscription_request_id #subscription_request_id} => String
     #   * {Types::CancelSubscriptionOutput#retain_permissions #retain_permissions} => Boolean
+    #   * {Types::CancelSubscriptionOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -1172,6 +1176,8 @@ module Aws::DataZone
     #   resp.subscribed_listing.owner_project_name #=> String
     #   resp.subscription_request_id #=> String
     #   resp.retain_permissions #=> Boolean
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CancelSubscription AWS API Documentation
     #
@@ -4068,6 +4074,7 @@ module Aws::DataZone
     #     user_parameters: [
     #       {
     #         environment_id: "EnvironmentId",
+    #         environment_blueprint_id: "EnvironmentBlueprintId",
     #         environment_resolved_account: {
     #           aws_account_id: "AwsAccountId", # required
     #           region_name: "AwsRegion", # required
@@ -4119,6 +4126,7 @@ module Aws::DataZone
     #   resp.project_profile_id #=> String
     #   resp.user_parameters #=> Array
     #   resp.user_parameters[0].environment_id #=> String
+    #   resp.user_parameters[0].environment_blueprint_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.aws_account_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.region_name #=> String
     #   resp.user_parameters[0].environment_resolved_account.source_account_pool_id #=> String
@@ -4488,6 +4496,15 @@ module Aws::DataZone
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
+    # @option params [Types::SubscribedPrincipalInput] :subscribed_principal
+    #   The principal to which the subscription grant is given.
+    #
+    # @option params [Types::SubscribedLocation] :subscribed_location
+    #   The location in which the subscription grant is fulfilled. If you
+    #   don't specify a location, the grant is fulfilled in place, in the
+    #   same account and Region as the published resource. If you specify a
+    #   location, you must provide both the account ID and the Region.
+    #
     # @return [Types::CreateSubscriptionGrantOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateSubscriptionGrantOutput#id #id} => String
@@ -4501,6 +4518,8 @@ module Aws::DataZone
     #   * {Types::CreateSubscriptionGrantOutput#granted_entity #granted_entity} => Types::GrantedEntity
     #   * {Types::CreateSubscriptionGrantOutput#status #status} => String
     #   * {Types::CreateSubscriptionGrantOutput#assets #assets} => Array&lt;Types::SubscribedAsset&gt;
+    #   * {Types::CreateSubscriptionGrantOutput#subscribed_principal #subscribed_principal} => Types::SubscribedPrincipal
+    #   * {Types::CreateSubscriptionGrantOutput#subscribed_location #subscribed_location} => Types::SubscribedLocation
     #   * {Types::CreateSubscriptionGrantOutput#subscription_id #subscription_id} => String
     #
     # @example Request syntax with placeholder values
@@ -4522,6 +4541,24 @@ module Aws::DataZone
     #       },
     #     ],
     #     client_token: "String",
+    #     subscribed_principal: {
+    #       project: {
+    #         identifier: "ProjectId",
+    #       },
+    #       user: {
+    #         identifier: "UserProfileId",
+    #       },
+    #       group: {
+    #         identifier: "GroupProfileId",
+    #       },
+    #       iam: {
+    #         identifier: "IamPrincipalArn",
+    #       },
+    #     },
+    #     subscribed_location: {
+    #       account_id: "AwsAccountId", # required
+    #       region: "AwsRegion", # required
+    #     },
     #   })
     #
     # @example Response structure
@@ -4553,6 +4590,21 @@ module Aws::DataZone
     #   resp.assets[0].asset_scope.error_message #=> String
     #   resp.assets[0].permissions.s3 #=> Array
     #   resp.assets[0].permissions.s3[0] #=> String, one of "READ", "WRITE"
+    #   resp.subscribed_principal.project.id #=> String
+    #   resp.subscribed_principal.project.name #=> String
+    #   resp.subscribed_principal.user.id #=> String
+    #   resp.subscribed_principal.user.details.iam.arn #=> String
+    #   resp.subscribed_principal.user.details.iam.principal_id #=> String
+    #   resp.subscribed_principal.user.details.iam.session_name #=> String
+    #   resp.subscribed_principal.user.details.iam.group_profile_id #=> String
+    #   resp.subscribed_principal.user.details.sso.username #=> String
+    #   resp.subscribed_principal.user.details.sso.first_name #=> String
+    #   resp.subscribed_principal.user.details.sso.last_name #=> String
+    #   resp.subscribed_principal.group.id #=> String
+    #   resp.subscribed_principal.group.name #=> String
+    #   resp.subscribed_principal.iam.principal_arn #=> String
+    #   resp.subscribed_location.account_id #=> String
+    #   resp.subscribed_location.region #=> String
     #   resp.subscription_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CreateSubscriptionGrant AWS API Documentation
@@ -4596,6 +4648,12 @@ module Aws::DataZone
     # @option params [Array<Types::AcceptedAssetScope>] :asset_scopes
     #   The asset scopes of the subscription request.
     #
+    # @option params [Types::SubscribedLocation] :default_subscribed_location
+    #   The default location in which subscription grants for this
+    #   subscription request are fulfilled. If you don't specify a location,
+    #   grants are fulfilled in place, in the same account and Region as the
+    #   published resource.
+    #
     # @return [Types::CreateSubscriptionRequestOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateSubscriptionRequestOutput#id #id} => String
@@ -4612,6 +4670,7 @@ module Aws::DataZone
     #   * {Types::CreateSubscriptionRequestOutput#decision_comment #decision_comment} => String
     #   * {Types::CreateSubscriptionRequestOutput#existing_subscription_id #existing_subscription_id} => String
     #   * {Types::CreateSubscriptionRequestOutput#metadata_forms #metadata_forms} => Array&lt;Types::FormOutput&gt;
+    #   * {Types::CreateSubscriptionRequestOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -4662,6 +4721,10 @@ module Aws::DataZone
     #         filter_ids: ["FilterId"], # required
     #       },
     #     ],
+    #     default_subscribed_location: {
+    #       account_id: "AwsAccountId", # required
+    #       region: "AwsRegion", # required
+    #     },
     #   })
     #
     # @example Response structure
@@ -4729,6 +4792,8 @@ module Aws::DataZone
     #   resp.metadata_forms[0].type_name #=> String
     #   resp.metadata_forms[0].type_revision #=> String
     #   resp.metadata_forms[0].content #=> String
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/CreateSubscriptionRequest AWS API Documentation
     #
@@ -5900,6 +5965,8 @@ module Aws::DataZone
     #   * {Types::DeleteSubscriptionGrantOutput#granted_entity #granted_entity} => Types::GrantedEntity
     #   * {Types::DeleteSubscriptionGrantOutput#status #status} => String
     #   * {Types::DeleteSubscriptionGrantOutput#assets #assets} => Array&lt;Types::SubscribedAsset&gt;
+    #   * {Types::DeleteSubscriptionGrantOutput#subscribed_principal #subscribed_principal} => Types::SubscribedPrincipal
+    #   * {Types::DeleteSubscriptionGrantOutput#subscribed_location #subscribed_location} => Types::SubscribedLocation
     #   * {Types::DeleteSubscriptionGrantOutput#subscription_id #subscription_id} => String
     #
     # @example Request syntax with placeholder values
@@ -5938,6 +6005,21 @@ module Aws::DataZone
     #   resp.assets[0].asset_scope.error_message #=> String
     #   resp.assets[0].permissions.s3 #=> Array
     #   resp.assets[0].permissions.s3[0] #=> String, one of "READ", "WRITE"
+    #   resp.subscribed_principal.project.id #=> String
+    #   resp.subscribed_principal.project.name #=> String
+    #   resp.subscribed_principal.user.id #=> String
+    #   resp.subscribed_principal.user.details.iam.arn #=> String
+    #   resp.subscribed_principal.user.details.iam.principal_id #=> String
+    #   resp.subscribed_principal.user.details.iam.session_name #=> String
+    #   resp.subscribed_principal.user.details.iam.group_profile_id #=> String
+    #   resp.subscribed_principal.user.details.sso.username #=> String
+    #   resp.subscribed_principal.user.details.sso.first_name #=> String
+    #   resp.subscribed_principal.user.details.sso.last_name #=> String
+    #   resp.subscribed_principal.group.id #=> String
+    #   resp.subscribed_principal.group.name #=> String
+    #   resp.subscribed_principal.iam.principal_arn #=> String
+    #   resp.subscribed_location.account_id #=> String
+    #   resp.subscribed_location.region #=> String
     #   resp.subscription_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/DeleteSubscriptionGrant AWS API Documentation
@@ -6234,6 +6316,7 @@ module Aws::DataZone
     #   * {Types::GetAssetOutput#forms_output #forms_output} => Array&lt;Types::FormOutput&gt;
     #   * {Types::GetAssetOutput#read_only_forms_output #read_only_forms_output} => Array&lt;Types::FormOutput&gt;
     #   * {Types::GetAssetOutput#latest_time_series_data_point_forms_output #latest_time_series_data_point_forms_output} => Array&lt;Types::TimeSeriesDataPointSummaryFormOutput&gt;
+    #   * {Types::GetAssetOutput#ownership_transfer #ownership_transfer} => Types::AssetOwnershipTransfer
     #
     # @example Request syntax with placeholder values
     #
@@ -6281,6 +6364,11 @@ module Aws::DataZone
     #   resp.latest_time_series_data_point_forms_output[0].timestamp #=> Time
     #   resp.latest_time_series_data_point_forms_output[0].content_summary #=> String
     #   resp.latest_time_series_data_point_forms_output[0].id #=> String
+    #   resp.ownership_transfer.status #=> String, one of "IN_PROGRESS", "SUCCEEDED", "FAILED"
+    #   resp.ownership_transfer.source_project_id #=> String
+    #   resp.ownership_transfer.target_project_id #=> String
+    #   resp.ownership_transfer.started_at #=> Time
+    #   resp.ownership_transfer.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetAsset AWS API Documentation
     #
@@ -8450,6 +8538,7 @@ module Aws::DataZone
     #   resp.project_profile_id #=> String
     #   resp.user_parameters #=> Array
     #   resp.user_parameters[0].environment_id #=> String
+    #   resp.user_parameters[0].environment_blueprint_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.aws_account_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.region_name #=> String
     #   resp.user_parameters[0].environment_resolved_account.source_account_pool_id #=> String
@@ -8655,6 +8744,7 @@ module Aws::DataZone
     #   * {Types::GetSubscriptionOutput#subscribed_listing #subscribed_listing} => Types::SubscribedListing
     #   * {Types::GetSubscriptionOutput#subscription_request_id #subscription_request_id} => String
     #   * {Types::GetSubscriptionOutput#retain_permissions #retain_permissions} => Boolean
+    #   * {Types::GetSubscriptionOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -8719,6 +8809,8 @@ module Aws::DataZone
     #   resp.subscribed_listing.owner_project_name #=> String
     #   resp.subscription_request_id #=> String
     #   resp.retain_permissions #=> Boolean
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetSubscription AWS API Documentation
     #
@@ -8751,6 +8843,8 @@ module Aws::DataZone
     #   * {Types::GetSubscriptionGrantOutput#granted_entity #granted_entity} => Types::GrantedEntity
     #   * {Types::GetSubscriptionGrantOutput#status #status} => String
     #   * {Types::GetSubscriptionGrantOutput#assets #assets} => Array&lt;Types::SubscribedAsset&gt;
+    #   * {Types::GetSubscriptionGrantOutput#subscribed_principal #subscribed_principal} => Types::SubscribedPrincipal
+    #   * {Types::GetSubscriptionGrantOutput#subscribed_location #subscribed_location} => Types::SubscribedLocation
     #   * {Types::GetSubscriptionGrantOutput#subscription_id #subscription_id} => String
     #
     # @example Request syntax with placeholder values
@@ -8789,6 +8883,21 @@ module Aws::DataZone
     #   resp.assets[0].asset_scope.error_message #=> String
     #   resp.assets[0].permissions.s3 #=> Array
     #   resp.assets[0].permissions.s3[0] #=> String, one of "READ", "WRITE"
+    #   resp.subscribed_principal.project.id #=> String
+    #   resp.subscribed_principal.project.name #=> String
+    #   resp.subscribed_principal.user.id #=> String
+    #   resp.subscribed_principal.user.details.iam.arn #=> String
+    #   resp.subscribed_principal.user.details.iam.principal_id #=> String
+    #   resp.subscribed_principal.user.details.iam.session_name #=> String
+    #   resp.subscribed_principal.user.details.iam.group_profile_id #=> String
+    #   resp.subscribed_principal.user.details.sso.username #=> String
+    #   resp.subscribed_principal.user.details.sso.first_name #=> String
+    #   resp.subscribed_principal.user.details.sso.last_name #=> String
+    #   resp.subscribed_principal.group.id #=> String
+    #   resp.subscribed_principal.group.name #=> String
+    #   resp.subscribed_principal.iam.principal_arn #=> String
+    #   resp.subscribed_location.account_id #=> String
+    #   resp.subscribed_location.region #=> String
     #   resp.subscription_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetSubscriptionGrant AWS API Documentation
@@ -8826,6 +8935,7 @@ module Aws::DataZone
     #   * {Types::GetSubscriptionRequestDetailsOutput#decision_comment #decision_comment} => String
     #   * {Types::GetSubscriptionRequestDetailsOutput#existing_subscription_id #existing_subscription_id} => String
     #   * {Types::GetSubscriptionRequestDetailsOutput#metadata_forms #metadata_forms} => Array&lt;Types::FormOutput&gt;
+    #   * {Types::GetSubscriptionRequestDetailsOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -8899,6 +9009,8 @@ module Aws::DataZone
     #   resp.metadata_forms[0].type_name #=> String
     #   resp.metadata_forms[0].type_revision #=> String
     #   resp.metadata_forms[0].content #=> String
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/GetSubscriptionRequestDetails AWS API Documentation
     #
@@ -11532,6 +11644,11 @@ module Aws::DataZone
     # @option params [String] :owning_group_id
     #   The ID of the owning group.
     #
+    # @option params [String] :requester_id
+    #   The identifier of the user who submitted the originating subscription
+    #   request. Use this parameter to list subscription grants that the
+    #   caller submitted, either for themselves or on behalf of a group.
+    #
     # @option params [String] :sort_by
     #   Specifies the way of sorting the results of this action.
     #
@@ -11572,6 +11689,7 @@ module Aws::DataZone
     #     owning_iam_principal_arn: "IamPrincipalArn",
     #     owning_user_id: "UserProfileId",
     #     owning_group_id: "GroupProfileId",
+    #     requester_id: "UserProfileId",
     #     sort_by: "CREATED_AT", # accepts CREATED_AT, UPDATED_AT
     #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
     #     max_results: 1,
@@ -11608,6 +11726,21 @@ module Aws::DataZone
     #   resp.items[0].assets[0].asset_scope.error_message #=> String
     #   resp.items[0].assets[0].permissions.s3 #=> Array
     #   resp.items[0].assets[0].permissions.s3[0] #=> String, one of "READ", "WRITE"
+    #   resp.items[0].subscribed_principal.project.id #=> String
+    #   resp.items[0].subscribed_principal.project.name #=> String
+    #   resp.items[0].subscribed_principal.user.id #=> String
+    #   resp.items[0].subscribed_principal.user.details.iam.arn #=> String
+    #   resp.items[0].subscribed_principal.user.details.iam.principal_id #=> String
+    #   resp.items[0].subscribed_principal.user.details.iam.session_name #=> String
+    #   resp.items[0].subscribed_principal.user.details.iam.group_profile_id #=> String
+    #   resp.items[0].subscribed_principal.user.details.sso.username #=> String
+    #   resp.items[0].subscribed_principal.user.details.sso.first_name #=> String
+    #   resp.items[0].subscribed_principal.user.details.sso.last_name #=> String
+    #   resp.items[0].subscribed_principal.group.id #=> String
+    #   resp.items[0].subscribed_principal.group.name #=> String
+    #   resp.items[0].subscribed_principal.iam.principal_arn #=> String
+    #   resp.items[0].subscribed_location.account_id #=> String
+    #   resp.items[0].subscribed_location.region #=> String
     #   resp.items[0].subscription_id #=> String
     #   resp.next_token #=> String
     #
@@ -11651,6 +11784,11 @@ module Aws::DataZone
     # @option params [String] :owning_group_id
     #   The ID of the owning group.
     #
+    # @option params [String] :requester_id
+    #   The identifier of the user who submitted the originating subscription
+    #   request. Use this parameter to list subscription requests that the
+    #   caller submitted, either for themselves or on behalf of a group.
+    #
     # @option params [String] :sort_by
     #   Specifies the way to sort the results of this action.
     #
@@ -11692,6 +11830,7 @@ module Aws::DataZone
     #     approver_project_id: "ProjectId",
     #     owning_user_id: "UserProfileId",
     #     owning_group_id: "GroupProfileId",
+    #     requester_id: "UserProfileId",
     #     sort_by: "CREATED_AT", # accepts CREATED_AT, UPDATED_AT
     #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
     #     max_results: 1,
@@ -11763,6 +11902,8 @@ module Aws::DataZone
     #   resp.items[0].metadata_forms_summary[0].form_name #=> String
     #   resp.items[0].metadata_forms_summary[0].type_name #=> String
     #   resp.items[0].metadata_forms_summary[0].type_revision #=> String
+    #   resp.items[0].default_subscribed_location.account_id #=> String
+    #   resp.items[0].default_subscribed_location.region #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/ListSubscriptionRequests AWS API Documentation
@@ -11896,6 +12037,11 @@ module Aws::DataZone
     # @option params [String] :approver_project_id
     #   The identifier of the project for the subscription's approver.
     #
+    # @option params [String] :requester_id
+    #   The identifier of the user who submitted the originating subscription
+    #   request. Use this parameter to list subscriptions that the caller
+    #   submitted, either for themselves or on behalf of a group.
+    #
     # @option params [String] :sort_by
     #   Specifies the way in which the results of this action are to be
     #   sorted.
@@ -11937,6 +12083,7 @@ module Aws::DataZone
     #     owning_user_id: "UserProfileId",
     #     owning_group_id: "GroupProfileId",
     #     approver_project_id: "ProjectId",
+    #     requester_id: "UserProfileId",
     #     sort_by: "CREATED_AT", # accepts CREATED_AT, UPDATED_AT
     #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
     #     max_results: 1,
@@ -12000,6 +12147,8 @@ module Aws::DataZone
     #   resp.items[0].subscribed_listing.owner_project_name #=> String
     #   resp.items[0].subscription_request_id #=> String
     #   resp.items[0].retain_permissions #=> Boolean
+    #   resp.items[0].default_subscribed_location.account_id #=> String
+    #   resp.items[0].default_subscribed_location.region #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/ListSubscriptions AWS API Documentation
@@ -12635,6 +12784,7 @@ module Aws::DataZone
     #   * {Types::RejectSubscriptionRequestOutput#decision_comment #decision_comment} => String
     #   * {Types::RejectSubscriptionRequestOutput#existing_subscription_id #existing_subscription_id} => String
     #   * {Types::RejectSubscriptionRequestOutput#metadata_forms #metadata_forms} => Array&lt;Types::FormOutput&gt;
+    #   * {Types::RejectSubscriptionRequestOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -12709,6 +12859,8 @@ module Aws::DataZone
     #   resp.metadata_forms[0].type_name #=> String
     #   resp.metadata_forms[0].type_revision #=> String
     #   resp.metadata_forms[0].content #=> String
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/RejectSubscriptionRequest AWS API Documentation
     #
@@ -12873,6 +13025,7 @@ module Aws::DataZone
     #   * {Types::RevokeSubscriptionOutput#subscribed_listing #subscribed_listing} => Types::SubscribedListing
     #   * {Types::RevokeSubscriptionOutput#subscription_request_id #subscription_request_id} => String
     #   * {Types::RevokeSubscriptionOutput#retain_permissions #retain_permissions} => Boolean
+    #   * {Types::RevokeSubscriptionOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -12938,6 +13091,8 @@ module Aws::DataZone
     #   resp.subscribed_listing.owner_project_name #=> String
     #   resp.subscription_request_id #=> String
     #   resp.retain_permissions #=> Boolean
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/RevokeSubscription AWS API Documentation
     #
@@ -14695,6 +14850,83 @@ module Aws::DataZone
       req.send_request(options)
     end
 
+    # Transfers the ownership of an asset to another project in the same
+    # Amazon DataZone domain. The transfer changes the asset's owning
+    # project and moves its published listing, subscriptions, and
+    # subscription grants to the target project.
+    #
+    # The transfer runs asynchronously, and the operation returns HTTP
+    # status code 202. To follow the transfer, call `GetAsset` and check
+    # `ownershipTransfer.status` until it is `SUCCEEDED` or `FAILED`.
+    #
+    # You need to be an owner of the project that currently owns the asset.
+    # You can transfer an asset from the domain's administration project to
+    # any project. You can also transfer an asset from any project to the
+    # administration project.
+    #
+    # An asset can have only one ownership transfer in progress at a time.
+    # While a transfer is in progress, requests that change the asset or its
+    # listing fail with a `ConflictException`.
+    #
+    # @option params [required, String] :domain_identifier
+    #   The ID of the Amazon DataZone domain that contains the asset.
+    #
+    # @option params [required, String] :identifier
+    #   The ID of the asset whose ownership is transferred.
+    #
+    # @option params [required, String] :target_project_identifier
+    #   The ID of the project that the asset is transferred to. The project
+    #   must be in the same domain and must be different from the project that
+    #   currently owns the asset.
+    #
+    #   If the domain's administration project owns the asset, the target can
+    #   be any project. Otherwise, the target must be the administration
+    #   project.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier to ensure that the operation
+    #   completes no more than one time. If this token matches a previous
+    #   request while its transfer is in progress, the service returns that
+    #   transfer and doesn't start a new one. This field is automatically
+    #   populated if not provided.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::UpdateAssetOwnerOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateAssetOwnerOutput#id #id} => String
+    #   * {Types::UpdateAssetOwnerOutput#revision #revision} => String
+    #   * {Types::UpdateAssetOwnerOutput#ownership_transfer #ownership_transfer} => Types::AssetOwnershipTransfer
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_asset_owner({
+    #     domain_identifier: "DomainId", # required
+    #     identifier: "AssetIdentifier", # required
+    #     target_project_identifier: "ProjectId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.id #=> String
+    #   resp.revision #=> String
+    #   resp.ownership_transfer.status #=> String, one of "IN_PROGRESS", "SUCCEEDED", "FAILED"
+    #   resp.ownership_transfer.source_project_id #=> String
+    #   resp.ownership_transfer.target_project_id #=> String
+    #   resp.ownership_transfer.started_at #=> Time
+    #   resp.ownership_transfer.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateAssetOwner AWS API Documentation
+    #
+    # @overload update_asset_owner(params = {})
+    # @param [Hash] params ({})
+    def update_asset_owner(params = {}, options = {})
+      req = build_request(:update_asset_owner, params)
+      req.send_request(options)
+    end
+
     # Updates a connection. In Amazon DataZone, a connection enables you to
     # connect your resources (domains, projects, and environments) to
     # external resources and services.
@@ -16247,6 +16479,10 @@ module Aws::DataZone
     #   You can only specify the following string for this parameter:
     #   `latest`.
     #
+    # @option params [String] :project_profile_action
+    #   The action to perform on the project profile of the project. Specify
+    #   `DISASSOCIATE` to disassociate the project from its project profile.
+    #
     # @return [Types::UpdateProjectOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateProjectOutput#domain_id #domain_id} => String
@@ -16292,6 +16528,7 @@ module Aws::DataZone
     #     user_parameters: [
     #       {
     #         environment_id: "EnvironmentId",
+    #         environment_blueprint_id: "EnvironmentBlueprintId",
     #         environment_resolved_account: {
     #           aws_account_id: "AwsAccountId", # required
     #           region_name: "AwsRegion", # required
@@ -16307,6 +16544,7 @@ module Aws::DataZone
     #       },
     #     ],
     #     project_profile_version: "String",
+    #     project_profile_action: "DISASSOCIATE", # accepts DISASSOCIATE
     #   })
     #
     # @example Response structure
@@ -16332,6 +16570,7 @@ module Aws::DataZone
     #   resp.project_profile_id #=> String
     #   resp.user_parameters #=> Array
     #   resp.user_parameters[0].environment_id #=> String
+    #   resp.user_parameters[0].environment_blueprint_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.aws_account_id #=> String
     #   resp.user_parameters[0].environment_resolved_account.region_name #=> String
     #   resp.user_parameters[0].environment_resolved_account.source_account_pool_id #=> String
@@ -16705,6 +16944,8 @@ module Aws::DataZone
     #   * {Types::UpdateSubscriptionGrantStatusOutput#granted_entity #granted_entity} => Types::GrantedEntity
     #   * {Types::UpdateSubscriptionGrantStatusOutput#status #status} => String
     #   * {Types::UpdateSubscriptionGrantStatusOutput#assets #assets} => Array&lt;Types::SubscribedAsset&gt;
+    #   * {Types::UpdateSubscriptionGrantStatusOutput#subscribed_principal #subscribed_principal} => Types::SubscribedPrincipal
+    #   * {Types::UpdateSubscriptionGrantStatusOutput#subscribed_location #subscribed_location} => Types::SubscribedLocation
     #   * {Types::UpdateSubscriptionGrantStatusOutput#subscription_id #subscription_id} => String
     #
     # @example Request syntax with placeholder values
@@ -16749,6 +16990,21 @@ module Aws::DataZone
     #   resp.assets[0].asset_scope.error_message #=> String
     #   resp.assets[0].permissions.s3 #=> Array
     #   resp.assets[0].permissions.s3[0] #=> String, one of "READ", "WRITE"
+    #   resp.subscribed_principal.project.id #=> String
+    #   resp.subscribed_principal.project.name #=> String
+    #   resp.subscribed_principal.user.id #=> String
+    #   resp.subscribed_principal.user.details.iam.arn #=> String
+    #   resp.subscribed_principal.user.details.iam.principal_id #=> String
+    #   resp.subscribed_principal.user.details.iam.session_name #=> String
+    #   resp.subscribed_principal.user.details.iam.group_profile_id #=> String
+    #   resp.subscribed_principal.user.details.sso.username #=> String
+    #   resp.subscribed_principal.user.details.sso.first_name #=> String
+    #   resp.subscribed_principal.user.details.sso.last_name #=> String
+    #   resp.subscribed_principal.group.id #=> String
+    #   resp.subscribed_principal.group.name #=> String
+    #   resp.subscribed_principal.iam.principal_arn #=> String
+    #   resp.subscribed_location.account_id #=> String
+    #   resp.subscribed_location.region #=> String
     #   resp.subscription_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateSubscriptionGrantStatus AWS API Documentation
@@ -16788,6 +17044,7 @@ module Aws::DataZone
     #   * {Types::UpdateSubscriptionRequestOutput#decision_comment #decision_comment} => String
     #   * {Types::UpdateSubscriptionRequestOutput#existing_subscription_id #existing_subscription_id} => String
     #   * {Types::UpdateSubscriptionRequestOutput#metadata_forms #metadata_forms} => Array&lt;Types::FormOutput&gt;
+    #   * {Types::UpdateSubscriptionRequestOutput#default_subscribed_location #default_subscribed_location} => Types::SubscribedLocation
     #
     # @example Request syntax with placeholder values
     #
@@ -16862,6 +17119,8 @@ module Aws::DataZone
     #   resp.metadata_forms[0].type_name #=> String
     #   resp.metadata_forms[0].type_revision #=> String
     #   resp.metadata_forms[0].content #=> String
+    #   resp.default_subscribed_location.account_id #=> String
+    #   resp.default_subscribed_location.region #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/datazone-2018-05-10/UpdateSubscriptionRequest AWS API Documentation
     #
@@ -17062,7 +17321,7 @@ module Aws::DataZone
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-datazone'
-      context[:gem_version] = '1.105.0'
+      context[:gem_version] = '1.110.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

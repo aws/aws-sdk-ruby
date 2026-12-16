@@ -15,6 +15,7 @@ module Aws::MarketplaceAgreement
     include Seahorse::Model
 
     AWSAccountId = Shapes::StringShape.new(name: 'AWSAccountId')
+    AWSRegion = Shapes::StringShape.new(name: 'AWSRegion')
     AcceptAgreementApprovalInput = Shapes::StructureShape.new(name: 'AcceptAgreementApprovalInput')
     AcceptAgreementApprovalOutput = Shapes::StructureShape.new(name: 'AcceptAgreementApprovalOutput')
     AcceptAgreementCancellationRequestInput = Shapes::StructureShape.new(name: 'AcceptAgreementCancellationRequestInput')
@@ -126,6 +127,12 @@ module Aws::MarketplaceAgreement
     BuyerAgreementApprovalPlanInput = Shapes::StructureShape.new(name: 'BuyerAgreementApprovalPlanInput')
     BuyerAgreementApprovalPlanLevel = Shapes::StructureShape.new(name: 'BuyerAgreementApprovalPlanLevel')
     BuyerAgreementApprovalPlanLevels = Shapes::ListShape.new(name: 'BuyerAgreementApprovalPlanLevels')
+    BuyerAgreementApprovalPolicyId = Shapes::StringShape.new(name: 'BuyerAgreementApprovalPolicyId')
+    BuyerAgreementApprovalPolicyRevision = Shapes::IntegerShape.new(name: 'BuyerAgreementApprovalPolicyRevision')
+    BuyerAgreementApprovalPolicyRule = Shapes::StructureShape.new(name: 'BuyerAgreementApprovalPolicyRule')
+    BuyerAgreementApprovalPolicyRuleName = Shapes::StringShape.new(name: 'BuyerAgreementApprovalPolicyRuleName')
+    BuyerAgreementApprovalPolicyRules = Shapes::ListShape.new(name: 'BuyerAgreementApprovalPolicyRules')
+    BuyerAgreementApprovalPolicySource = Shapes::StructureShape.new(name: 'BuyerAgreementApprovalPolicySource')
     BuyerAgreementApprovalRejectionInput = Shapes::StructureShape.new(name: 'BuyerAgreementApprovalRejectionInput')
     BuyerApproverOutcomes = Shapes::ListShape.new(name: 'BuyerApproverOutcomes')
     BuyerApprovers = Shapes::ListShape.new(name: 'BuyerApprovers')
@@ -147,6 +154,8 @@ module Aws::MarketplaceAgreement
     ChargeSummary = Shapes::StructureShape.new(name: 'ChargeSummary')
     Charges = Shapes::ListShape.new(name: 'Charges')
     ClientToken = Shapes::StringShape.new(name: 'ClientToken')
+    CommitmentAmount = Shapes::StringShape.new(name: 'CommitmentAmount')
+    CommitmentTerm = Shapes::StructureShape.new(name: 'CommitmentTerm')
     ConfigurableUpfrontPricingTerm = Shapes::StructureShape.new(name: 'ConfigurableUpfrontPricingTerm')
     ConfigurableUpfrontPricingTermConfiguration = Shapes::StructureShape.new(name: 'ConfigurableUpfrontPricingTermConfiguration')
     ConfigurableUpfrontRateCardItem = Shapes::StructureShape.new(name: 'ConfigurableUpfrontRateCardItem')
@@ -164,7 +173,16 @@ module Aws::MarketplaceAgreement
     DescribeAgreementInput = Shapes::StructureShape.new(name: 'DescribeAgreementInput')
     DescribeAgreementOutput = Shapes::StructureShape.new(name: 'DescribeAgreementOutput')
     Dimension = Shapes::StructureShape.new(name: 'Dimension')
+    DimensionDiscount = Shapes::StructureShape.new(name: 'DimensionDiscount')
+    DimensionDiscountList = Shapes::ListShape.new(name: 'DimensionDiscountList')
     DimensionList = Shapes::ListShape.new(name: 'DimensionList')
+    DiscountAppliesTo = Shapes::StructureShape.new(name: 'DiscountAppliesTo')
+    DiscountPercentage = Shapes::StringShape.new(name: 'DiscountPercentage')
+    DiscountPricingTerm = Shapes::StructureShape.new(name: 'DiscountPricingTerm')
+    DiscountProduct = Shapes::StructureShape.new(name: 'DiscountProduct')
+    DiscountProductId = Shapes::StringShape.new(name: 'DiscountProductId')
+    DiscountRule = Shapes::StructureShape.new(name: 'DiscountRule')
+    DiscountRuleList = Shapes::ListShape.new(name: 'DiscountRuleList')
     DocumentItem = Shapes::StructureShape.new(name: 'DocumentItem')
     DocumentList = Shapes::ListShape.new(name: 'DocumentList')
     EmailAddress = Shapes::StringShape.new(name: 'EmailAddress')
@@ -219,6 +237,7 @@ module Aws::MarketplaceAgreement
     InvoiceBillingPeriod = Shapes::StructureShape.new(name: 'InvoiceBillingPeriod')
     InvoiceBillingPeriodMonthInteger = Shapes::IntegerShape.new(name: 'InvoiceBillingPeriodMonthInteger')
     InvoiceBillingPeriodYearInteger = Shapes::IntegerShape.new(name: 'InvoiceBillingPeriodYearInteger')
+    InvoiceDescription = Shapes::StringShape.new(name: 'InvoiceDescription')
     InvoiceId = Shapes::StringShape.new(name: 'InvoiceId')
     InvoiceType = Shapes::StringShape.new(name: 'InvoiceType')
     InvoicingEntity = Shapes::StructureShape.new(name: 'InvoicingEntity')
@@ -250,6 +269,7 @@ module Aws::MarketplaceAgreement
     OrganizationId = Shapes::StringShape.new(name: 'OrganizationId')
     PartyType = Shapes::StringShape.new(name: 'PartyType')
     PaymentRequestApprovalStrategy = Shapes::StringShape.new(name: 'PaymentRequestApprovalStrategy')
+    PaymentRequestApprovalStrategyList = Shapes::ListShape.new(name: 'PaymentRequestApprovalStrategyList')
     PaymentRequestDescription = Shapes::StringShape.new(name: 'PaymentRequestDescription')
     PaymentRequestId = Shapes::StringShape.new(name: 'PaymentRequestId')
     PaymentRequestName = Shapes::StringShape.new(name: 'PaymentRequestName')
@@ -269,10 +289,13 @@ module Aws::MarketplaceAgreement
     PositiveIntegerWithDefaultValueOne = Shapes::IntegerShape.new(name: 'PositiveIntegerWithDefaultValueOne')
     PriceIncrease = Shapes::UnionShape.new(name: 'PriceIncrease')
     PriceIncreasePercentage = Shapes::StringShape.new(name: 'PriceIncreasePercentage')
+    PriceProtection = Shapes::StringShape.new(name: 'PriceProtection')
     PricingCurrencyAmount = Shapes::StructureShape.new(name: 'PricingCurrencyAmount')
     PrincipalArn = Shapes::StringShape.new(name: 'PrincipalArn')
+    PrincipalOfferId = Shapes::StringShape.new(name: 'PrincipalOfferId')
     ProcurementToolApprover = Shapes::StructureShape.new(name: 'ProcurementToolApprover')
     ProcurementToolApproverOutcome = Shapes::StructureShape.new(name: 'ProcurementToolApproverOutcome')
+    ProductList = Shapes::ListShape.new(name: 'ProductList')
     ProposalSummary = Shapes::StructureShape.new(name: 'ProposalSummary')
     Proposer = Shapes::StructureShape.new(name: 'Proposer')
     ProposerLegalName = Shapes::StringShape.new(name: 'ProposerLegalName')
@@ -282,6 +305,8 @@ module Aws::MarketplaceAgreement
     RateCardItem = Shapes::StructureShape.new(name: 'RateCardItem')
     RateCardList = Shapes::ListShape.new(name: 'RateCardList')
     RecurringPaymentTerm = Shapes::StructureShape.new(name: 'RecurringPaymentTerm')
+    RegionalPrice = Shapes::StructureShape.new(name: 'RegionalPrice')
+    RegionalPriceList = Shapes::ListShape.new(name: 'RegionalPriceList')
     RegistrationToken = Shapes::StringShape.new(name: 'RegistrationToken')
     RejectAgreementApprovalInput = Shapes::StructureShape.new(name: 'RejectAgreementApprovalInput')
     RejectAgreementApprovalOutput = Shapes::StructureShape.new(name: 'RejectAgreementApprovalOutput')
@@ -398,6 +423,8 @@ module Aws::MarketplaceAgreement
     AcceptedTerm.add_member(:fixed_upfront_pricing_term, Shapes::ShapeRef.new(shape: FixedUpfrontPricingTerm, location_name: "fixedUpfrontPricingTerm"))
     AcceptedTerm.add_member(:variable_payment_term, Shapes::ShapeRef.new(shape: VariablePaymentTerm, location_name: "variablePaymentTerm"))
     AcceptedTerm.add_member(:net_payment_term, Shapes::ShapeRef.new(shape: NetPaymentTerm, location_name: "netPaymentTerm"))
+    AcceptedTerm.add_member(:discount_pricing_term, Shapes::ShapeRef.new(shape: DiscountPricingTerm, location_name: "discountPricingTerm"))
+    AcceptedTerm.add_member(:commitment_term, Shapes::ShapeRef.new(shape: CommitmentTerm, location_name: "commitmentTerm"))
     AcceptedTerm.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     AcceptedTerm.add_member_subclass(:legal_term, Types::AcceptedTerm::LegalTerm)
     AcceptedTerm.add_member_subclass(:support_term, Types::AcceptedTerm::SupportTerm)
@@ -412,6 +439,8 @@ module Aws::MarketplaceAgreement
     AcceptedTerm.add_member_subclass(:fixed_upfront_pricing_term, Types::AcceptedTerm::FixedUpfrontPricingTerm)
     AcceptedTerm.add_member_subclass(:variable_payment_term, Types::AcceptedTerm::VariablePaymentTerm)
     AcceptedTerm.add_member_subclass(:net_payment_term, Types::AcceptedTerm::NetPaymentTerm)
+    AcceptedTerm.add_member_subclass(:discount_pricing_term, Types::AcceptedTerm::DiscountPricingTerm)
+    AcceptedTerm.add_member_subclass(:commitment_term, Types::AcceptedTerm::CommitmentTerm)
     AcceptedTerm.add_member_subclass(:unknown, Types::AcceptedTerm::Unknown)
     AcceptedTerm.struct_class = Types::AcceptedTerm
 
@@ -544,6 +573,8 @@ module Aws::MarketplaceAgreement
     AgreementRequestTerm.add_member(:fixed_upfront_pricing_term, Shapes::ShapeRef.new(shape: FixedUpfrontPricingTerm, location_name: "fixedUpfrontPricingTerm"))
     AgreementRequestTerm.add_member(:variable_payment_term, Shapes::ShapeRef.new(shape: VariablePaymentTerm, location_name: "variablePaymentTerm"))
     AgreementRequestTerm.add_member(:net_payment_term, Shapes::ShapeRef.new(shape: NetPaymentTerm, location_name: "netPaymentTerm"))
+    AgreementRequestTerm.add_member(:discount_pricing_term, Shapes::ShapeRef.new(shape: DiscountPricingTerm, location_name: "discountPricingTerm"))
+    AgreementRequestTerm.add_member(:commitment_term, Shapes::ShapeRef.new(shape: CommitmentTerm, location_name: "commitmentTerm"))
     AgreementRequestTerm.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     AgreementRequestTerm.add_member_subclass(:legal_term, Types::AgreementRequestTerm::LegalTerm)
     AgreementRequestTerm.add_member_subclass(:support_term, Types::AgreementRequestTerm::SupportTerm)
@@ -558,6 +589,8 @@ module Aws::MarketplaceAgreement
     AgreementRequestTerm.add_member_subclass(:fixed_upfront_pricing_term, Types::AgreementRequestTerm::FixedUpfrontPricingTerm)
     AgreementRequestTerm.add_member_subclass(:variable_payment_term, Types::AgreementRequestTerm::VariablePaymentTerm)
     AgreementRequestTerm.add_member_subclass(:net_payment_term, Types::AgreementRequestTerm::NetPaymentTerm)
+    AgreementRequestTerm.add_member_subclass(:discount_pricing_term, Types::AgreementRequestTerm::DiscountPricingTerm)
+    AgreementRequestTerm.add_member_subclass(:commitment_term, Types::AgreementRequestTerm::CommitmentTerm)
     AgreementRequestTerm.add_member_subclass(:unknown, Types::AgreementRequestTerm::Unknown)
     AgreementRequestTerm.struct_class = Types::AgreementRequestTerm
 
@@ -699,6 +732,7 @@ module Aws::MarketplaceAgreement
     BuyerAgreementApprovalPlan.add_member(:plan_reference, Shapes::ShapeRef.new(shape: AgreementApprovalPlanReference, required: true, location_name: "planReference"))
     BuyerAgreementApprovalPlan.add_member(:name, Shapes::ShapeRef.new(shape: AgreementApprovalPlanName, location_name: "name"))
     BuyerAgreementApprovalPlan.add_member(:levels, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPlanLevels, required: true, location_name: "levels"))
+    BuyerAgreementApprovalPlan.add_member(:policy_source, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicySource, location_name: "policySource"))
     BuyerAgreementApprovalPlan.struct_class = Types::BuyerAgreementApprovalPlan
 
     BuyerAgreementApprovalPlanGroup.add_member(:approval_criteria, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalCriteria, required: true, location_name: "approvalCriteria"))
@@ -716,6 +750,16 @@ module Aws::MarketplaceAgreement
     BuyerAgreementApprovalPlanLevel.struct_class = Types::BuyerAgreementApprovalPlanLevel
 
     BuyerAgreementApprovalPlanLevels.member = Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPlanLevel)
+
+    BuyerAgreementApprovalPolicyRule.add_member(:name, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicyRuleName, required: true, location_name: "name"))
+    BuyerAgreementApprovalPolicyRule.struct_class = Types::BuyerAgreementApprovalPolicyRule
+
+    BuyerAgreementApprovalPolicyRules.member = Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicyRule)
+
+    BuyerAgreementApprovalPolicySource.add_member(:approval_policy_id, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicyId, required: true, location_name: "approvalPolicyId"))
+    BuyerAgreementApprovalPolicySource.add_member(:approval_policy_revision, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicyRevision, location_name: "approvalPolicyRevision"))
+    BuyerAgreementApprovalPolicySource.add_member(:matched_rules, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalPolicyRules, required: true, location_name: "matchedRules"))
+    BuyerAgreementApprovalPolicySource.struct_class = Types::BuyerAgreementApprovalPolicySource
 
     BuyerAgreementApprovalRejectionInput.add_member(:agreement_approval_id, Shapes::ShapeRef.new(shape: AgreementApprovalId, required: true, location_name: "agreementApprovalId"))
     BuyerAgreementApprovalRejectionInput.add_member(:note, Shapes::ShapeRef.new(shape: AgreementApprovalNote, required: true, location_name: "note"))
@@ -794,6 +838,12 @@ module Aws::MarketplaceAgreement
 
     Charges.member = Shapes::ShapeRef.new(shape: Charge)
 
+    CommitmentTerm.add_member(:type, Shapes::ShapeRef.new(shape: UnversionedTermType, required: true, location_name: "type"))
+    CommitmentTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, location_name: "id"))
+    CommitmentTerm.add_member(:total_amount, Shapes::ShapeRef.new(shape: CommitmentAmount, location_name: "totalAmount"))
+    CommitmentTerm.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
+    CommitmentTerm.struct_class = Types::CommitmentTerm
+
     ConfigurableUpfrontPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: UnversionedTermType, location_name: "type"))
     ConfigurableUpfrontPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, location_name: "id"))
     ConfigurableUpfrontPricingTerm.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
@@ -863,7 +913,31 @@ module Aws::MarketplaceAgreement
     Dimension.add_member(:dimension_value, Shapes::ShapeRef.new(shape: ZeroValueInteger, required: true, location_name: "dimensionValue"))
     Dimension.struct_class = Types::Dimension
 
+    DimensionDiscount.add_member(:dimension_key, Shapes::ShapeRef.new(shape: BoundedString, location_name: "dimensionKey"))
+    DimensionDiscount.add_member(:discount_percentage, Shapes::ShapeRef.new(shape: DiscountPercentage, location_name: "discountPercentage"))
+    DimensionDiscount.struct_class = Types::DimensionDiscount
+
+    DimensionDiscountList.member = Shapes::ShapeRef.new(shape: DimensionDiscount)
+
     DimensionList.member = Shapes::ShapeRef.new(shape: Dimension)
+
+    DiscountAppliesTo.add_member(:products, Shapes::ShapeRef.new(shape: ProductList, location_name: "products"))
+    DiscountAppliesTo.struct_class = Types::DiscountAppliesTo
+
+    DiscountPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: UnversionedTermType, required: true, location_name: "type"))
+    DiscountPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, location_name: "id"))
+    DiscountPricingTerm.add_member(:discounts, Shapes::ShapeRef.new(shape: DiscountRuleList, location_name: "discounts"))
+    DiscountPricingTerm.struct_class = Types::DiscountPricingTerm
+
+    DiscountProduct.add_member(:id, Shapes::ShapeRef.new(shape: DiscountProductId, location_name: "id"))
+    DiscountProduct.struct_class = Types::DiscountProduct
+
+    DiscountRule.add_member(:applies_to, Shapes::ShapeRef.new(shape: DiscountAppliesTo, required: true, location_name: "appliesTo"))
+    DiscountRule.add_member(:dimension_discounts, Shapes::ShapeRef.new(shape: DimensionDiscountList, required: true, location_name: "dimensionDiscounts"))
+    DiscountRule.add_member(:price_protection, Shapes::ShapeRef.new(shape: PriceProtection, required: true, location_name: "priceProtection"))
+    DiscountRule.struct_class = Types::DiscountRule
+
+    DiscountRuleList.member = Shapes::ShapeRef.new(shape: DiscountRule)
 
     DocumentItem.add_member(:type, Shapes::ShapeRef.new(shape: BoundedString, location_name: "type"))
     DocumentItem.add_member(:url, Shapes::ShapeRef.new(shape: BoundedString, location_name: "url"))
@@ -988,9 +1062,11 @@ module Aws::MarketplaceAgreement
     GetAgreementPaymentRequestOutput.add_member(:status_message, Shapes::ShapeRef.new(shape: PaymentRequestStatusMessage, location_name: "statusMessage"))
     GetAgreementPaymentRequestOutput.add_member(:name, Shapes::ShapeRef.new(shape: PaymentRequestName, location_name: "name"))
     GetAgreementPaymentRequestOutput.add_member(:description, Shapes::ShapeRef.new(shape: PaymentRequestDescription, location_name: "description"))
+    GetAgreementPaymentRequestOutput.add_member(:invoice_description, Shapes::ShapeRef.new(shape: InvoiceDescription, location_name: "invoiceDescription"))
     GetAgreementPaymentRequestOutput.add_member(:charge_id, Shapes::ShapeRef.new(shape: ChargeId, location_name: "chargeId"))
     GetAgreementPaymentRequestOutput.add_member(:charge_amount, Shapes::ShapeRef.new(shape: PositiveAmountUpto8Decimals, location_name: "chargeAmount"))
     GetAgreementPaymentRequestOutput.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
+    GetAgreementPaymentRequestOutput.add_member(:invoice_id, Shapes::ShapeRef.new(shape: InvoiceId, location_name: "invoiceId"))
     GetAgreementPaymentRequestOutput.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
     GetAgreementPaymentRequestOutput.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
     GetAgreementPaymentRequestOutput.struct_class = Types::GetAgreementPaymentRequestOutput
@@ -1181,6 +1257,8 @@ module Aws::MarketplaceAgreement
     NetPaymentTerm.add_member(:payment_due_period, Shapes::ShapeRef.new(shape: BoundedString, location_name: "paymentDuePeriod"))
     NetPaymentTerm.struct_class = Types::NetPaymentTerm
 
+    PaymentRequestApprovalStrategyList.member = Shapes::ShapeRef.new(shape: PaymentRequestApprovalStrategy)
+
     PaymentRequestSummary.add_member(:payment_request_id, Shapes::ShapeRef.new(shape: PaymentRequestId, location_name: "paymentRequestId"))
     PaymentRequestSummary.add_member(:agreement_id, Shapes::ShapeRef.new(shape: AgreementId, location_name: "agreementId"))
     PaymentRequestSummary.add_member(:status, Shapes::ShapeRef.new(shape: PaymentRequestStatus, location_name: "status"))
@@ -1188,6 +1266,7 @@ module Aws::MarketplaceAgreement
     PaymentRequestSummary.add_member(:charge_id, Shapes::ShapeRef.new(shape: ChargeId, location_name: "chargeId"))
     PaymentRequestSummary.add_member(:charge_amount, Shapes::ShapeRef.new(shape: PositiveAmountUpto8Decimals, location_name: "chargeAmount"))
     PaymentRequestSummary.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
+    PaymentRequestSummary.add_member(:invoice_id, Shapes::ShapeRef.new(shape: InvoiceId, location_name: "invoiceId"))
     PaymentRequestSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
     PaymentRequestSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
     PaymentRequestSummary.struct_class = Types::PaymentRequestSummary
@@ -1240,9 +1319,12 @@ module Aws::MarketplaceAgreement
     ProcurementToolApproverOutcome.add_member(:overridden_by, Shapes::ShapeRef.new(shape: CallerIdentity, location_name: "overriddenBy"))
     ProcurementToolApproverOutcome.struct_class = Types::ProcurementToolApproverOutcome
 
+    ProductList.member = Shapes::ShapeRef.new(shape: DiscountProduct)
+
     ProposalSummary.add_member(:resources, Shapes::ShapeRef.new(shape: Resources, location_name: "resources"))
     ProposalSummary.add_member(:offer_id, Shapes::ShapeRef.new(shape: OfferId, location_name: "offerId"))
     ProposalSummary.add_member(:offer_set_id, Shapes::ShapeRef.new(shape: OfferSetId, location_name: "offerSetId"))
+    ProposalSummary.add_member(:principal_offer_id, Shapes::ShapeRef.new(shape: PrincipalOfferId, location_name: "principalOfferId"))
     ProposalSummary.struct_class = Types::ProposalSummary
 
     Proposer.add_member(:account_id, Shapes::ShapeRef.new(shape: AWSAccountId, location_name: "accountId"))
@@ -1258,6 +1340,7 @@ module Aws::MarketplaceAgreement
 
     RateCardItem.add_member(:dimension_key, Shapes::ShapeRef.new(shape: BoundedString, location_name: "dimensionKey"))
     RateCardItem.add_member(:price, Shapes::ShapeRef.new(shape: BoundedString, location_name: "price"))
+    RateCardItem.add_member(:regional_prices, Shapes::ShapeRef.new(shape: RegionalPriceList, location_name: "regionalPrices"))
     RateCardItem.struct_class = Types::RateCardItem
 
     RateCardList.member = Shapes::ShapeRef.new(shape: RateCardItem)
@@ -1268,6 +1351,12 @@ module Aws::MarketplaceAgreement
     RecurringPaymentTerm.add_member(:billing_period, Shapes::ShapeRef.new(shape: BoundedString, location_name: "billingPeriod"))
     RecurringPaymentTerm.add_member(:price, Shapes::ShapeRef.new(shape: BoundedString, location_name: "price"))
     RecurringPaymentTerm.struct_class = Types::RecurringPaymentTerm
+
+    RegionalPrice.add_member(:region, Shapes::ShapeRef.new(shape: AWSRegion, required: true, location_name: "region"))
+    RegionalPrice.add_member(:price, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "price"))
+    RegionalPrice.struct_class = Types::RegionalPrice
+
+    RegionalPriceList.member = Shapes::ShapeRef.new(shape: RegionalPrice)
 
     RejectAgreementApprovalInput.add_member(:buyer_agreement_approval_rejection_input, Shapes::ShapeRef.new(shape: BuyerAgreementApprovalRejectionInput, location_name: "buyerAgreementApprovalRejectionInput"))
     RejectAgreementApprovalInput.struct_class = Types::RejectAgreementApprovalInput
@@ -1394,6 +1483,7 @@ module Aws::MarketplaceAgreement
     SendAgreementPaymentRequestInput.add_member(:name, Shapes::ShapeRef.new(shape: PaymentRequestName, required: true, location_name: "name"))
     SendAgreementPaymentRequestInput.add_member(:charge_amount, Shapes::ShapeRef.new(shape: PositiveAmountUpto8Decimals, required: true, location_name: "chargeAmount"))
     SendAgreementPaymentRequestInput.add_member(:description, Shapes::ShapeRef.new(shape: PaymentRequestDescription, location_name: "description"))
+    SendAgreementPaymentRequestInput.add_member(:invoice_description, Shapes::ShapeRef.new(shape: InvoiceDescription, location_name: "invoiceDescription"))
     SendAgreementPaymentRequestInput.struct_class = Types::SendAgreementPaymentRequestInput
 
     SendAgreementPaymentRequestOutput.add_member(:payment_request_id, Shapes::ShapeRef.new(shape: PaymentRequestId, location_name: "paymentRequestId"))
@@ -1401,6 +1491,7 @@ module Aws::MarketplaceAgreement
     SendAgreementPaymentRequestOutput.add_member(:status, Shapes::ShapeRef.new(shape: PaymentRequestStatus, location_name: "status"))
     SendAgreementPaymentRequestOutput.add_member(:name, Shapes::ShapeRef.new(shape: PaymentRequestName, location_name: "name"))
     SendAgreementPaymentRequestOutput.add_member(:description, Shapes::ShapeRef.new(shape: PaymentRequestDescription, location_name: "description"))
+    SendAgreementPaymentRequestOutput.add_member(:invoice_description, Shapes::ShapeRef.new(shape: InvoiceDescription, location_name: "invoiceDescription"))
     SendAgreementPaymentRequestOutput.add_member(:charge_amount, Shapes::ShapeRef.new(shape: PositiveAmountUpto8Decimals, location_name: "chargeAmount"))
     SendAgreementPaymentRequestOutput.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
     SendAgreementPaymentRequestOutput.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
@@ -1491,6 +1582,7 @@ module Aws::MarketplaceAgreement
     VariablePaymentTerm.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, location_name: "currencyCode"))
     VariablePaymentTerm.add_member(:max_total_charge_amount, Shapes::ShapeRef.new(shape: BoundedString, location_name: "maxTotalChargeAmount"))
     VariablePaymentTerm.add_member(:configuration, Shapes::ShapeRef.new(shape: VariablePaymentTermConfiguration, location_name: "configuration"))
+    VariablePaymentTerm.add_member(:payment_request_approval_strategies, Shapes::ShapeRef.new(shape: PaymentRequestApprovalStrategyList, location_name: "paymentRequestApprovalStrategies"))
     VariablePaymentTerm.struct_class = Types::VariablePaymentTerm
 
     VariablePaymentTermConfiguration.add_member(:payment_request_approval_strategy, Shapes::ShapeRef.new(shape: PaymentRequestApprovalStrategy, required: true, location_name: "paymentRequestApprovalStrategy"))

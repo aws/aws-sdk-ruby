@@ -42,6 +42,7 @@ module Aws::S3
   # * {NoSuchAnnotation}
   # * {NoSuchBucket}
   # * {NoSuchKey}
+  # * {NoSuchPart}
   # * {NoSuchUpload}
   # * {ObjectAlreadyInActiveTierError}
   # * {ObjectNotInActiveTierError}
@@ -209,6 +210,16 @@ module Aws::S3
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::S3::Types::NoSuchKey] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class NoSuchPart < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::S3::Types::NoSuchPart] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

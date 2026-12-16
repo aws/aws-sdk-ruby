@@ -62,6 +62,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms: ::Array[Types::FormOutput]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 
@@ -310,6 +311,15 @@ module Aws::DataZone
       SENSITIVE: []
     end
 
+    class AssetOwnershipTransfer
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED")
+      attr_accessor source_project_id: ::String
+      attr_accessor target_project_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class AssetPermission
       attr_accessor asset_id: ::String
       attr_accessor permissions: Types::Permissions
@@ -547,6 +557,7 @@ module Aws::DataZone
       attr_accessor subscribed_listing: Types::SubscribedListing
       attr_accessor subscription_request_id: ::String
       attr_accessor retain_permissions: bool
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: []
     end
 
@@ -1554,6 +1565,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntityInput
       attr_accessor asset_target_names: ::Array[Types::AssetTargetNameMap]
       attr_accessor client_token: ::String
+      attr_accessor subscribed_principal: Types::SubscribedPrincipalInput
+      attr_accessor subscribed_location: Types::SubscribedLocation
       SENSITIVE: []
     end
 
@@ -1569,6 +1582,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntity
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
       attr_accessor assets: ::Array[Types::SubscribedAsset]
+      attr_accessor subscribed_principal: Types::SubscribedPrincipal
+      attr_accessor subscribed_location: Types::SubscribedLocation
       attr_accessor subscription_id: ::String
       SENSITIVE: []
     end
@@ -1582,6 +1597,7 @@ module Aws::DataZone
       attr_accessor metadata_forms: ::Array[Types::FormInput]
       attr_accessor asset_permissions: ::Array[Types::AssetPermission]
       attr_accessor asset_scopes: ::Array[Types::AcceptedAssetScope]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :metadata_forms]
     end
 
@@ -1600,6 +1616,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms: ::Array[Types::FormOutput]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 
@@ -2120,6 +2137,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntity
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
       attr_accessor assets: ::Array[Types::SubscribedAsset]
+      attr_accessor subscribed_principal: Types::SubscribedPrincipal
+      attr_accessor subscribed_location: Types::SubscribedLocation
       attr_accessor subscription_id: ::String
       SENSITIVE: []
     end
@@ -2366,6 +2385,7 @@ module Aws::DataZone
 
     class EnvironmentConfigurationUserParameter
       attr_accessor environment_id: ::String
+      attr_accessor environment_blueprint_id: ::String
       attr_accessor environment_resolved_account: Types::EnvironmentResolvedAccount
       attr_accessor environment_configuration_name: ::String
       attr_accessor environment_parameters: ::Array[Types::EnvironmentParameter]
@@ -2606,6 +2626,7 @@ module Aws::DataZone
       attr_accessor forms_output: ::Array[Types::FormOutput]
       attr_accessor read_only_forms_output: ::Array[Types::FormOutput]
       attr_accessor latest_time_series_data_point_forms_output: ::Array[Types::TimeSeriesDataPointSummaryFormOutput]
+      attr_accessor ownership_transfer: Types::AssetOwnershipTransfer
       SENSITIVE: [:name, :description]
     end
 
@@ -3328,6 +3349,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntity
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
       attr_accessor assets: ::Array[Types::SubscribedAsset]
+      attr_accessor subscribed_principal: Types::SubscribedPrincipal
+      attr_accessor subscribed_location: Types::SubscribedLocation
       attr_accessor subscription_id: ::String
       SENSITIVE: []
     end
@@ -3350,6 +3373,7 @@ module Aws::DataZone
       attr_accessor subscribed_listing: Types::SubscribedListing
       attr_accessor subscription_request_id: ::String
       attr_accessor retain_permissions: bool
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: []
     end
 
@@ -3374,6 +3398,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms: ::Array[Types::FormOutput]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 
@@ -4414,6 +4439,7 @@ module Aws::DataZone
       attr_accessor owning_iam_principal_arn: ::String
       attr_accessor owning_user_id: ::String
       attr_accessor owning_group_id: ::String
+      attr_accessor requester_id: ::String
       attr_accessor sort_by: ("CREATED_AT" | "UPDATED_AT")
       attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
       attr_accessor max_results: ::Integer
@@ -4436,6 +4462,7 @@ module Aws::DataZone
       attr_accessor approver_project_id: ::String
       attr_accessor owning_user_id: ::String
       attr_accessor owning_group_id: ::String
+      attr_accessor requester_id: ::String
       attr_accessor sort_by: ("CREATED_AT" | "UPDATED_AT")
       attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
       attr_accessor max_results: ::Integer
@@ -4475,6 +4502,7 @@ module Aws::DataZone
       attr_accessor owning_user_id: ::String
       attr_accessor owning_group_id: ::String
       attr_accessor approver_project_id: ::String
+      attr_accessor requester_id: ::String
       attr_accessor sort_by: ("CREATED_AT" | "UPDATED_AT")
       attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
       attr_accessor max_results: ::Integer
@@ -5408,6 +5436,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms: ::Array[Types::FormOutput]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 
@@ -5517,6 +5546,7 @@ module Aws::DataZone
       attr_accessor subscribed_listing: Types::SubscribedListing
       attr_accessor subscription_request_id: ::String
       attr_accessor retain_permissions: bool
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: []
     end
 
@@ -6262,6 +6292,12 @@ module Aws::DataZone
       end
     end
 
+    class SubscribedLocation
+      attr_accessor account_id: ::String
+      attr_accessor region: ::String
+      SENSITIVE: []
+    end
+
     class SubscribedPrincipal
       attr_accessor project: Types::SubscribedProject
       attr_accessor user: Types::SubscribedUser
@@ -6346,6 +6382,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntity
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
       attr_accessor assets: ::Array[Types::SubscribedAsset]
+      attr_accessor subscribed_principal: Types::SubscribedPrincipal
+      attr_accessor subscribed_location: Types::SubscribedLocation
       attr_accessor subscription_id: ::String
       SENSITIVE: []
     end
@@ -6365,6 +6403,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms_summary: ::Array[Types::MetadataFormSummary]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 
@@ -6380,6 +6419,7 @@ module Aws::DataZone
       attr_accessor subscribed_listing: Types::SubscribedListing
       attr_accessor subscription_request_id: ::String
       attr_accessor retain_permissions: bool
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: []
     end
 
@@ -6548,6 +6588,21 @@ module Aws::DataZone
       attr_accessor effective_column_names: ::Array[::String]
       attr_accessor effective_row_filter: ::String
       SENSITIVE: [:name, :description]
+    end
+
+    class UpdateAssetOwnerInput
+      attr_accessor domain_identifier: ::String
+      attr_accessor identifier: ::String
+      attr_accessor target_project_identifier: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAssetOwnerOutput
+      attr_accessor id: ::String
+      attr_accessor revision: ::String
+      attr_accessor ownership_transfer: Types::AssetOwnershipTransfer
+      SENSITIVE: []
     end
 
     class UpdateConnectionInput
@@ -6912,6 +6967,7 @@ module Aws::DataZone
       attr_accessor environment_deployment_details: Types::EnvironmentDeploymentDetails
       attr_accessor user_parameters: ::Array[Types::EnvironmentConfigurationUserParameter]
       attr_accessor project_profile_version: ::String
+      attr_accessor project_profile_action: ("DISASSOCIATE")
       SENSITIVE: [:name, :description]
     end
 
@@ -7027,6 +7083,8 @@ module Aws::DataZone
       attr_accessor granted_entity: Types::GrantedEntity
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
       attr_accessor assets: ::Array[Types::SubscribedAsset]
+      attr_accessor subscribed_principal: Types::SubscribedPrincipal
+      attr_accessor subscribed_location: Types::SubscribedLocation
       attr_accessor subscription_id: ::String
       SENSITIVE: []
     end
@@ -7053,6 +7111,7 @@ module Aws::DataZone
       attr_accessor decision_comment: ::String
       attr_accessor existing_subscription_id: ::String
       attr_accessor metadata_forms: ::Array[Types::FormOutput]
+      attr_accessor default_subscribed_location: Types::SubscribedLocation
       SENSITIVE: [:request_reason, :decision_comment]
     end
 

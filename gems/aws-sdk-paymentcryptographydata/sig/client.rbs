@@ -99,6 +99,7 @@ module Aws
         def key_arn: () -> ::String
         def key_check_value: () -> ::String
         def cipher_text: () -> ::String
+        def random_value: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PaymentCryptographyData/Client.html#encrypt_data-instance_method
       def encrypt_data: (
@@ -199,6 +200,7 @@ module Aws
         def key_arn: () -> ::String
         def key_check_value: () -> ::String
         def mac: () -> ::String
+        def random_value: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PaymentCryptographyData/Client.html#generate_mac-instance_method
       def generate_mac: (
@@ -380,6 +382,7 @@ module Aws
         def pin_block: () -> ::String
         def key_arn: () -> ::String
         def key_check_value: () -> ::String
+        def random_value: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PaymentCryptographyData/Client.html#translate_pin_data-instance_method
       def translate_pin_data: (
@@ -403,6 +406,12 @@ module Aws
                                 ?incoming_as_2805_attributes: {
                                   system_trace_audit_number: ::String,
                                   transaction_amount: ::String
+                                },
+                                ?incoming_zka_attributes: {
+                                  random_value: ::String
+                                },
+                                ?outgoing_zka_attributes: {
+                                  random_value: ::String?
                                 }
                               ) -> _TranslatePinDataResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TranslatePinDataResponseSuccess
@@ -519,6 +528,10 @@ module Aws
                                  pin_validation_data_pad_character: ::String,
                                  pin_validation_data: ::String,
                                  pin_offset: ::String
+                               }?,
+                               stored_pin_block: {
+                                 encrypted_pin_block: ::String,
+                                 pin_block_format: ("ISO_FORMAT_0" | "ISO_FORMAT_1" | "ISO_FORMAT_3" | "ISO_FORMAT_4")
                                }?
                              },
                              encrypted_pin_block: ::String,

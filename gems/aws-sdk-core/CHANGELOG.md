@@ -3,6 +3,55 @@ Unreleased Changes
 
 * Feature - Add `Aws::CredentialDaemonCredentials`, which sources credentials from a local credential daemon over a Unix domain socket for profiles that set `credential_daemon`.
 
+3.276.0 (2026-12-14)
+------------------
+
+* Feature - Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with an invalid credentials error such as `ExpiredToken` or `ExpiredTokenException` now invalidate the cached credentials that signed them and are retried, with the refresh subject to the backoff; errors that the called operation models are no longer refreshed or retried. This improves resilience to temporary credential source outages. Credential refresh also uses standard refresh windows. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. `InstanceProfileCredentials` and `ECSCredentials` constructed directly now raise instead of returning unset credentials when the first fetch fails. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of providers.
+
+3.275.0 (2026-12-07)
+------------------
+
+* Feature - Updated Aws::STS::Client with the latest API changes.
+
+* Feature - AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+
+3.274.0 (2026-12-04)
+------------------
+
+* Feature - Filter sensitive parameters from logs when they are passed with String keys.
+
+3.273.0 (2026-12-01)
+------------------
+
+* Feature - Updated Aws::STS::Client with the latest API changes.
+
+* Feature - Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+
+3.272.0 (2026-11-23)
+------------------
+
+* Feature - Speed up request serialization and response parsing for AWS services using the Smithy RPC v2 CBOR protocol.
+* Feature - Add `Aws.eager_load!` to eagerly resolve constants registered by loaded AWS SDK gems.
+
+3.271.1 (2026-11-20)
+------------------
+
+* Issue - Fix response stubbing conflicts with other testing libraries.
+
+3.271.0 (2026-11-19)
+------------------
+
+* Feature - Updated Aws::STS::Client with the latest API changes.
+
+* Feature - AWS STS adds GetScopedCredentials and expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. GetScopedCredentials reduces an existing session's permissions and duration. TIP carries verified user or workload identity for authorization and CloudTrail auditing.
+
+3.270.0 (2026-11-18)
+------------------
+
+* Feature - Updated Aws::Signin::Client with the latest API changes.
+
+* Feature - These APIs enable customers and administrators to list, view, and revoke AWS Sign-In Sessions programmatically using the AWS CLI and SDKs, providing greater visibility and control over authenticated access.
+
 * Feature - Back off on retries of the Kinesis `ReceiveQueueRecords` and `ReceiveDeadLetterQueueRecords` long polling operations even when the retry quota is depleted.
 
 * Feature - Seahorse::Client::Configuration no longer generate real Ruby Struct at runtime.

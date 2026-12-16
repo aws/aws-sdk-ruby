@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.303.0 (2026-12-15)
+------------------
+
+* Feature - Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+
+1.302.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.301.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.300.0 (2026-11-29)
+------------------
+
+* Feature - This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
+
+1.299.0 (2026-11-20)
+------------------
+
+* Feature - Minor updates to the Glue Business Context APIs
+
+1.298.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.297.0 (2026-11-16)
 ------------------
 

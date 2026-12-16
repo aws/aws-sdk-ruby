@@ -202,6 +202,7 @@ module Aws::VPCLattice
     ListenerSummaryList = Shapes::ListShape.new(name: 'ListenerSummaryList')
     Long = Shapes::IntegerShape.new(name: 'Long')
     Matcher = Shapes::UnionShape.new(name: 'Matcher')
+    MaxRequestDurationSeconds = Shapes::IntegerShape.new(name: 'MaxRequestDurationSeconds')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     PathMatch = Shapes::StructureShape.new(name: 'PathMatch')
@@ -598,6 +599,7 @@ module Aws::VPCLattice
     CreateServiceRequest.add_member(:certificate_arn, Shapes::ShapeRef.new(shape: CertificateArn, location_name: "certificateArn"))
     CreateServiceRequest.add_member(:auth_type, Shapes::ShapeRef.new(shape: AuthType, location_name: "authType"))
     CreateServiceRequest.add_member(:idle_timeout_seconds, Shapes::ShapeRef.new(shape: IdleTimeoutSeconds, location_name: "idleTimeoutSeconds"))
+    CreateServiceRequest.add_member(:max_request_duration_seconds, Shapes::ShapeRef.new(shape: MaxRequestDurationSeconds, location_name: "maxRequestDurationSeconds"))
     CreateServiceRequest.struct_class = Types::CreateServiceRequest
 
     CreateServiceResponse.add_member(:id, Shapes::ShapeRef.new(shape: ServiceId, location_name: "id"))
@@ -608,6 +610,7 @@ module Aws::VPCLattice
     CreateServiceResponse.add_member(:status, Shapes::ShapeRef.new(shape: ServiceStatus, location_name: "status"))
     CreateServiceResponse.add_member(:auth_type, Shapes::ShapeRef.new(shape: AuthType, location_name: "authType"))
     CreateServiceResponse.add_member(:idle_timeout_seconds, Shapes::ShapeRef.new(shape: IdleTimeoutSeconds, location_name: "idleTimeoutSeconds"))
+    CreateServiceResponse.add_member(:max_request_duration_seconds, Shapes::ShapeRef.new(shape: MaxRequestDurationSeconds, location_name: "maxRequestDurationSeconds"))
     CreateServiceResponse.add_member(:dns_entry, Shapes::ShapeRef.new(shape: DnsEntry, location_name: "dnsEntry"))
     CreateServiceResponse.struct_class = Types::CreateServiceResponse
 
@@ -978,6 +981,7 @@ module Aws::VPCLattice
     GetServiceResponse.add_member(:status, Shapes::ShapeRef.new(shape: ServiceStatus, location_name: "status"))
     GetServiceResponse.add_member(:auth_type, Shapes::ShapeRef.new(shape: AuthType, location_name: "authType"))
     GetServiceResponse.add_member(:idle_timeout_seconds, Shapes::ShapeRef.new(shape: IdleTimeoutSeconds, location_name: "idleTimeoutSeconds"))
+    GetServiceResponse.add_member(:max_request_duration_seconds, Shapes::ShapeRef.new(shape: MaxRequestDurationSeconds, location_name: "maxRequestDurationSeconds"))
     GetServiceResponse.add_member(:failure_code, Shapes::ShapeRef.new(shape: FailureCode, location_name: "failureCode"))
     GetServiceResponse.add_member(:failure_message, Shapes::ShapeRef.new(shape: FailureMessage, location_name: "failureMessage"))
     GetServiceResponse.struct_class = Types::GetServiceResponse
@@ -1670,6 +1674,7 @@ module Aws::VPCLattice
     UpdateServiceRequest.add_member(:certificate_arn, Shapes::ShapeRef.new(shape: CertificateArn, location_name: "certificateArn"))
     UpdateServiceRequest.add_member(:auth_type, Shapes::ShapeRef.new(shape: AuthType, location_name: "authType"))
     UpdateServiceRequest.add_member(:idle_timeout_seconds, Shapes::ShapeRef.new(shape: IdleTimeoutSeconds, location_name: "idleTimeoutSeconds"))
+    UpdateServiceRequest.add_member(:max_request_duration_seconds, Shapes::ShapeRef.new(shape: MaxRequestDurationSeconds, location_name: "maxRequestDurationSeconds"))
     UpdateServiceRequest.struct_class = Types::UpdateServiceRequest
 
     UpdateServiceResponse.add_member(:id, Shapes::ShapeRef.new(shape: ServiceId, location_name: "id"))
@@ -1679,6 +1684,7 @@ module Aws::VPCLattice
     UpdateServiceResponse.add_member(:certificate_arn, Shapes::ShapeRef.new(shape: CertificateArn, location_name: "certificateArn"))
     UpdateServiceResponse.add_member(:auth_type, Shapes::ShapeRef.new(shape: AuthType, location_name: "authType"))
     UpdateServiceResponse.add_member(:idle_timeout_seconds, Shapes::ShapeRef.new(shape: IdleTimeoutSeconds, location_name: "idleTimeoutSeconds"))
+    UpdateServiceResponse.add_member(:max_request_duration_seconds, Shapes::ShapeRef.new(shape: MaxRequestDurationSeconds, location_name: "maxRequestDurationSeconds"))
     UpdateServiceResponse.struct_class = Types::UpdateServiceResponse
 
     UpdateTargetGroupRequest.add_member(:target_group_identifier, Shapes::ShapeRef.new(shape: TargetGroupIdentifier, required: true, location: "uri", location_name: "targetGroupIdentifier"))
@@ -2710,6 +2716,7 @@ module Aws::VPCLattice
         o.output = Shapes::ShapeRef.new(shape: UpdateResourceConfigurationResponse)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)

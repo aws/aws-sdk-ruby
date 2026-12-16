@@ -443,6 +443,7 @@ module Aws
         def message_download_link: () -> ::String
         def metadata: () -> Types::Metadata
         def envelope: () -> Types::Envelope
+        def thread: () -> Types::ArchiveMessageThread
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MailManager/Client.html#get_archive_message-instance_method
       def get_archive_message: (
@@ -703,6 +704,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MailManager/Client.html#list_rule_sets-instance_method
       def list_rule_sets: (
+                            ?filter: Hash[("CONTAINS_ACTION_TYPE"), ::String],
                             ?next_token: ::String,
                             ?page_size: ::Integer
                           ) -> _ListRuleSetsResponseSuccess

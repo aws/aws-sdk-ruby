@@ -27,6 +27,7 @@ module Aws::Deadline
     AccessKeyId = Shapes::StringShape.new(name: 'AccessKeyId')
     AcquiredLimit = Shapes::StructureShape.new(name: 'AcquiredLimit')
     AcquiredLimits = Shapes::ListShape.new(name: 'AcquiredLimits')
+    AdditionalFleetRegions = Shapes::ListShape.new(name: 'AdditionalFleetRegions')
     AggregationId = Shapes::StringShape.new(name: 'AggregationId')
     AllowedStorageProfileIds = Shapes::ListShape.new(name: 'AllowedStorageProfileIds')
     AmountCapabilityName = Shapes::StringShape.new(name: 'AmountCapabilityName')
@@ -65,6 +66,7 @@ module Aws::Deadline
     AutoScalingMode = Shapes::StringShape.new(name: 'AutoScalingMode')
     AutoScalingStatus = Shapes::StringShape.new(name: 'AutoScalingStatus')
     AwsCredentials = Shapes::StructureShape.new(name: 'AwsCredentials')
+    AwsRegion = Shapes::StringShape.new(name: 'AwsRegion')
     BatchGetJobEntityErrors = Shapes::ListShape.new(name: 'BatchGetJobEntityErrors')
     BatchGetJobEntityList = Shapes::ListShape.new(name: 'BatchGetJobEntityList')
     BatchGetJobEntityRequest = Shapes::StructureShape.new(name: 'BatchGetJobEntityRequest')
@@ -505,6 +507,8 @@ module Aws::Deadline
     MonitorSummaries = Shapes::ListShape.new(name: 'MonitorSummaries')
     MonitorSummary = Shapes::StructureShape.new(name: 'MonitorSummary')
     MountPath = Shapes::StringShape.new(name: 'MountPath')
+    MultiRegionConfiguration = Shapes::UnionShape.new(name: 'MultiRegionConfiguration')
+    MultiRegionJobAttachmentSettings = Shapes::StructureShape.new(name: 'MultiRegionJobAttachmentSettings')
     NestedIntStringList = Shapes::ListShape.new(name: 'NestedIntStringList')
     NextItemOffset = Shapes::IntegerShape.new(name: 'NextItemOffset')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
@@ -559,6 +563,10 @@ module Aws::Deadline
     RangeConstraint = Shapes::StringShape.new(name: 'RangeConstraint')
     RangeExprString = Shapes::StringShape.new(name: 'RangeExprString')
     Region = Shapes::StringShape.new(name: 'Region')
+    RegionConfiguration = Shapes::StructureShape.new(name: 'RegionConfiguration')
+    RegionSelectionConfiguration = Shapes::StructureShape.new(name: 'RegionSelectionConfiguration')
+    RegionalJobAttachmentSetting = Shapes::StructureShape.new(name: 'RegionalJobAttachmentSetting')
+    RegionalJobAttachmentSettings = Shapes::ListShape.new(name: 'RegionalJobAttachmentSettings')
     RequiredFileSystemLocationNames = Shapes::ListShape.new(name: 'RequiredFileSystemLocationNames')
     ResourceName = Shapes::StringShape.new(name: 'ResourceName')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
@@ -836,6 +844,8 @@ module Aws::Deadline
     AcquiredLimit.struct_class = Types::AcquiredLimit
 
     AcquiredLimits.member = Shapes::ShapeRef.new(shape: AcquiredLimit)
+
+    AdditionalFleetRegions.member = Shapes::ShapeRef.new(shape: RegionConfiguration)
 
     AllowedStorageProfileIds.member = Shapes::ShapeRef.new(shape: StorageProfileId)
 
@@ -2229,6 +2239,7 @@ module Aws::Deadline
     HostPropertiesResponse.add_member(:host_name, Shapes::ShapeRef.new(shape: HostName, location_name: "hostName"))
     HostPropertiesResponse.add_member(:ec2_instance_arn, Shapes::ShapeRef.new(shape: String, location_name: "ec2InstanceArn"))
     HostPropertiesResponse.add_member(:ec2_instance_type, Shapes::ShapeRef.new(shape: InstanceType, location_name: "ec2InstanceType"))
+    HostPropertiesResponse.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, location_name: "region"))
     HostPropertiesResponse.struct_class = Types::HostPropertiesResponse
 
     InstanceTypes.member = Shapes::ShapeRef.new(shape: InstanceType)
@@ -2263,6 +2274,7 @@ module Aws::Deadline
 
     JobAttachmentSettings.add_member(:s3_bucket_name, Shapes::ShapeRef.new(shape: S3BucketName, required: true, location_name: "s3BucketName"))
     JobAttachmentSettings.add_member(:root_prefix, Shapes::ShapeRef.new(shape: S3Prefix, required: true, location_name: "rootPrefix"))
+    JobAttachmentSettings.add_member(:multi_region_settings, Shapes::ShapeRef.new(shape: MultiRegionJobAttachmentSettings, location_name: "multiRegionSettings"))
     JobAttachmentSettings.struct_class = Types::JobAttachmentSettings
 
     JobDetailsEntity.add_member(:job_id, Shapes::ShapeRef.new(shape: JobId, required: true, location_name: "jobId"))
@@ -2820,6 +2832,15 @@ module Aws::Deadline
     MonitorSummary.add_member(:updated_by, Shapes::ShapeRef.new(shape: UpdatedBy, location_name: "updatedBy"))
     MonitorSummary.struct_class = Types::MonitorSummary
 
+    MultiRegionConfiguration.add_member(:region_selection, Shapes::ShapeRef.new(shape: RegionSelectionConfiguration, location_name: "regionSelection"))
+    MultiRegionConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    MultiRegionConfiguration.add_member_subclass(:region_selection, Types::MultiRegionConfiguration::RegionSelection)
+    MultiRegionConfiguration.add_member_subclass(:unknown, Types::MultiRegionConfiguration::Unknown)
+    MultiRegionConfiguration.struct_class = Types::MultiRegionConfiguration
+
+    MultiRegionJobAttachmentSettings.add_member(:regions, Shapes::ShapeRef.new(shape: RegionalJobAttachmentSettings, required: true, location_name: "regions"))
+    MultiRegionJobAttachmentSettings.struct_class = Types::MultiRegionJobAttachmentSettings
+
     NestedIntStringList.member = Shapes::ShapeRef.new(shape: IntString)
 
     OpenjdExtensionNameList.member = Shapes::ShapeRef.new(shape: OpenjdExtensionName)
@@ -2924,6 +2945,19 @@ module Aws::Deadline
     QueueSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "updatedAt"))
     QueueSummary.add_member(:updated_by, Shapes::ShapeRef.new(shape: UpdatedBy, location_name: "updatedBy"))
     QueueSummary.struct_class = Types::QueueSummary
+
+    RegionConfiguration.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, required: true, location_name: "region"))
+    RegionConfiguration.struct_class = Types::RegionConfiguration
+
+    RegionSelectionConfiguration.add_member(:regions, Shapes::ShapeRef.new(shape: AdditionalFleetRegions, required: true, location_name: "regions"))
+    RegionSelectionConfiguration.struct_class = Types::RegionSelectionConfiguration
+
+    RegionalJobAttachmentSetting.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, required: true, location_name: "region"))
+    RegionalJobAttachmentSetting.add_member(:s3_bucket_name, Shapes::ShapeRef.new(shape: S3BucketName, required: true, location_name: "s3BucketName"))
+    RegionalJobAttachmentSetting.add_member(:root_prefix, Shapes::ShapeRef.new(shape: S3Prefix, required: true, location_name: "rootPrefix"))
+    RegionalJobAttachmentSetting.struct_class = Types::RegionalJobAttachmentSetting
+
+    RegionalJobAttachmentSettings.member = Shapes::ShapeRef.new(shape: RegionalJobAttachmentSetting)
 
     RequiredFileSystemLocationNames.member = Shapes::ShapeRef.new(shape: FileSystemLocationName)
 
@@ -3081,6 +3115,7 @@ module Aws::Deadline
     ServiceManagedEc2FleetConfiguration.add_member(:storage_profile_id, Shapes::ShapeRef.new(shape: StorageProfileId, location_name: "storageProfileId"))
     ServiceManagedEc2FleetConfiguration.add_member(:persistent_volume_configuration, Shapes::ShapeRef.new(shape: PersistentVolumeConfiguration, location_name: "persistentVolumeConfiguration"))
     ServiceManagedEc2FleetConfiguration.add_member(:auto_scaling_configuration, Shapes::ShapeRef.new(shape: ServiceManagedEc2AutoScalingConfiguration, location_name: "autoScalingConfiguration"))
+    ServiceManagedEc2FleetConfiguration.add_member(:multi_region_configuration, Shapes::ShapeRef.new(shape: MultiRegionConfiguration, location_name: "multiRegionConfiguration"))
     ServiceManagedEc2FleetConfiguration.struct_class = Types::ServiceManagedEc2FleetConfiguration
 
     ServiceManagedEc2InstanceCapabilities.add_member(:v_cpu_count, Shapes::ShapeRef.new(shape: VCpuCountRange, required: true, location_name: "vCpuCount"))
@@ -3203,6 +3238,7 @@ module Aws::Deadline
     Statistics.add_member(:runtime_in_seconds, Shapes::ShapeRef.new(shape: Stats, required: true, location_name: "runtimeInSeconds"))
     Statistics.add_member(:aggregation_start_time, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "aggregationStartTime"))
     Statistics.add_member(:aggregation_end_time, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "aggregationEndTime"))
+    Statistics.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, location_name: "region"))
     Statistics.struct_class = Types::Statistics
 
     StatisticsList.member = Shapes::ShapeRef.new(shape: Statistics)

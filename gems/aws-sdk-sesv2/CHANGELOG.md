@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.129.0 (2026-12-16)
+------------------
+
+* Feature - Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.
+
+1.128.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.127.0 (2026-12-10)
+------------------
+
+* Feature - Fixes the CreateExportJob and ListExportJobs examples, adds a UTC time zone to the StartDate and EndDate values, and corrects the CreatedTimestamp value.
+
+1.126.0 (2026-12-09)
+------------------
+
+* Feature - Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+
+1.125.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.124.0 (2026-11-18)
+------------------
+
+* Feature - This release adds support for Spillover Routing in Amazon SES.
+
 1.123.0 (2026-11-16)
 ------------------
 

@@ -30,6 +30,7 @@ module Aws::Athena
   # * {InternalServerException}
   # * {InvalidRequestException}
   # * {MetadataException}
+  # * {RangeNotSatisfiableException}
   # * {ResourceNotFoundException}
   # * {SessionAlreadyExistsException}
   # * {TooManyRequestsException}
@@ -80,6 +81,21 @@ module Aws::Athena
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::Athena::Types::MetadataException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class RangeNotSatisfiableException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::Athena::Types::RangeNotSatisfiableException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

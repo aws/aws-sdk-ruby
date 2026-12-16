@@ -17,6 +17,40 @@
     "uid":"marketplace-discovery-2026-02-05"
   },
   "operations":{
+    "BatchGetOffer":{
+      "name":"BatchGetOffer",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2026-02-05/batchGetOffer",
+        "responseCode":200
+      },
+      "input":{"shape":"BatchGetOfferInput"},
+      "output":{"shape":"BatchGetOfferOutput"},
+      "errors":[
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetProduct":{
+      "name":"BatchGetProduct",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2026-02-05/batchGetProduct",
+        "responseCode":200
+      },
+      "input":{"shape":"BatchGetProductInput"},
+      "output":{"shape":"BatchGetProductOutput"},
+      "errors":[
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
     "GetListing":{
       "name":"GetListing",
       "http":{
@@ -89,6 +123,42 @@
       ],
       "readonly":true
     },
+    "GetPrincipalOffer":{
+      "name":"GetPrincipalOffer",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2026-02-05/getPrincipalOffer",
+        "responseCode":200
+      },
+      "input":{"shape":"GetPrincipalOfferInput"},
+      "output":{"shape":"GetPrincipalOfferOutput"},
+      "errors":[
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "GetPrincipalOfferTerms":{
+      "name":"GetPrincipalOfferTerms",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2026-02-05/getPrincipalOfferTerms",
+        "responseCode":200
+      },
+      "input":{"shape":"GetPrincipalOfferTermsInput"},
+      "output":{"shape":"GetPrincipalOfferTermsOutput"},
+      "errors":[
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
     "GetProduct":{
       "name":"GetProduct",
       "http":{
@@ -116,6 +186,24 @@
       },
       "input":{"shape":"ListFulfillmentOptionsInput"},
       "output":{"shape":"ListFulfillmentOptionsOutput"},
+      "errors":[
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "ListListingAttributes":{
+      "name":"ListListingAttributes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2026-02-05/listListingAttributes",
+        "responseCode":200
+      },
+      "input":{"shape":"ListListingAttributesInput"},
+      "output":{"shape":"ListListingAttributesOutput"},
       "errors":[
         {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
@@ -314,21 +402,257 @@
       "type":"list",
       "member":{"shape":"AmazonMachineImageSecurityGroup"}
     },
+    "ApiAccessConfiguration":{
+      "type":"structure",
+      "members":{
+        "registrationWithSeller":{"shape":"ApiRegistrationWithSellerConfiguration"},
+        "agenticCommerce":{"shape":"ApiAgenticCommerceConfiguration"}
+      },
+      "union":true
+    },
+    "ApiAccessConfigurationList":{
+      "type":"list",
+      "member":{"shape":"ApiAccessConfiguration"},
+      "max":5,
+      "min":0
+    },
+    "ApiAgenticCommerceConfiguration":{
+      "type":"structure",
+      "required":[
+        "paymentProtocols",
+        "publicKeySource"
+      ],
+      "members":{
+        "paymentProtocols":{"shape":"ApiPaymentProtocolList"},
+        "publicKeySource":{"shape":"ApiPublicKeySource"}
+      }
+    },
+    "ApiAuthorizationType":{
+      "type":"string",
+      "enum":[
+        "API_KEY",
+        "OAUTH2",
+        "PAYMENT_TOKEN"
+      ]
+    },
+    "ApiAuthorizationTypeList":{
+      "type":"list",
+      "member":{"shape":"ApiAuthorizationType"},
+      "max":25,
+      "min":0
+    },
+    "ApiEndpoint":{
+      "type":"structure",
+      "members":{
+        "name":{"shape":"ApiEndpointNameString"},
+        "endpointType":{"shape":"ApiEndpointType"},
+        "endpointUrl":{"shape":"URL"},
+        "description":{"shape":"ApiEndpointDescriptionString"},
+        "authorizationTypes":{"shape":"ApiAuthorizationTypeList"},
+        "integrationProtocols":{"shape":"ApiIntegrationProtocolList"},
+        "schemas":{"shape":"ApiEndpointSchemaList"},
+        "endpointUrlParameters":{"shape":"ApiEndpointUrlParameterList"},
+        "estimatedCostDescription":{"shape":"ApiEndpointEstimatedCostDescriptionString"}
+      }
+    },
+    "ApiEndpointDescriptionString":{
+      "type":"string",
+      "max":4096,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "ApiEndpointEstimatedCostDescriptionString":{
+      "type":"string",
+      "max":200,
+      "min":0
+    },
+    "ApiEndpointList":{
+      "type":"list",
+      "member":{"shape":"ApiEndpoint"},
+      "max":10,
+      "min":0
+    },
+    "ApiEndpointNameString":{
+      "type":"string",
+      "max":4096,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "ApiEndpointSchema":{
+      "type":"structure",
+      "required":[
+        "endpointSchemaType",
+        "schemaUrl"
+      ],
+      "members":{
+        "endpointSchemaType":{"shape":"ApiEndpointSchemaType"},
+        "schemaUrl":{"shape":"URL"}
+      }
+    },
+    "ApiEndpointSchemaList":{
+      "type":"list",
+      "member":{"shape":"ApiEndpointSchema"},
+      "max":25,
+      "min":0
+    },
+    "ApiEndpointSchemaType":{
+      "type":"string",
+      "enum":[
+        "OPEN_API",
+        "SMITHY_AST"
+      ]
+    },
+    "ApiEndpointType":{
+      "type":"string",
+      "enum":[
+        "STATIC",
+        "DYNAMIC"
+      ]
+    },
+    "ApiEndpointUrlParameter":{
+      "type":"structure",
+      "required":["name"],
+      "members":{
+        "name":{"shape":"ApiEndpointUrlParameterNameString"},
+        "description":{"shape":"ApiEndpointUrlParameterDescriptionString"},
+        "defaultValue":{"shape":"ApiEndpointUrlParameterDefaultValueString"}
+      }
+    },
+    "ApiEndpointUrlParameterDefaultValueString":{
+      "type":"string",
+      "max":1024,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "ApiEndpointUrlParameterDescriptionString":{
+      "type":"string",
+      "max":4096,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "ApiEndpointUrlParameterList":{
+      "type":"list",
+      "member":{"shape":"ApiEndpointUrlParameter"},
+      "max":25,
+      "min":1
+    },
+    "ApiEndpointUrlParameterNameString":{
+      "type":"string",
+      "max":4096,
+      "min":0
+    },
     "ApiFulfillmentOption":{
       "type":"structure",
       "required":[
         "fulfillmentOptionId",
         "fulfillmentOptionType",
         "fulfillmentOptionDisplayName",
-        "awsSupportedServices"
+        "awsSupportedServices",
+        "endpoints",
+        "accessModels"
       ],
       "members":{
         "fulfillmentOptionId":{"shape":"String"},
         "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
         "fulfillmentOptionDisplayName":{"shape":"String"},
         "usageInstructions":{"shape":"String"},
-        "awsSupportedServices":{"shape":"AwsSupportedServiceList"}
+        "awsSupportedServices":{"shape":"AwsSupportedServiceList"},
+        "availableFromTime":{"shape":"Timestamp"},
+        "apiType":{"shape":"ApiType"},
+        "quickLaunch":{"shape":"ApiQuickLaunchStatus"},
+        "endpoints":{"shape":"ApiEndpointList"},
+        "accessModels":{"shape":"ApiAccessConfigurationList"}
       }
+    },
+    "ApiIntegrationProtocol":{
+      "type":"structure",
+      "required":[
+        "integrationProtocolType",
+        "usageInstructions"
+      ],
+      "members":{
+        "integrationProtocolType":{"shape":"ApiIntegrationProtocolType"},
+        "usageInstructions":{"shape":"ApiIntegrationProtocolUsageInstructionsString"}
+      }
+    },
+    "ApiIntegrationProtocolList":{
+      "type":"list",
+      "member":{"shape":"ApiIntegrationProtocol"},
+      "max":25,
+      "min":0
+    },
+    "ApiIntegrationProtocolType":{
+      "type":"string",
+      "enum":[
+        "A2A",
+        "MCP"
+      ]
+    },
+    "ApiIntegrationProtocolUsageInstructionsString":{
+      "type":"string",
+      "max":10000,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "ApiJwksKeySource":{
+      "type":"structure",
+      "required":["jwksUri"],
+      "members":{
+        "jwksUri":{"shape":"URL"}
+      }
+    },
+    "ApiKmsKeySource":{
+      "type":"structure",
+      "required":[
+        "aliasArn",
+        "roleArn"
+      ],
+      "members":{
+        "aliasArn":{"shape":"KmsAliasArn"},
+        "roleArn":{"shape":"IamRoleArn"}
+      }
+    },
+    "ApiPaymentProtocol":{
+      "type":"string",
+      "enum":["X402"]
+    },
+    "ApiPaymentProtocolList":{
+      "type":"list",
+      "member":{"shape":"ApiPaymentProtocol"},
+      "max":10,
+      "min":0
+    },
+    "ApiPublicKeySource":{
+      "type":"structure",
+      "members":{
+        "jwksKeySource":{"shape":"ApiJwksKeySource"},
+        "kmsKeySource":{"shape":"ApiKmsKeySource"}
+      },
+      "union":true
+    },
+    "ApiQuickLaunchStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "ApiRegistrationWithSellerConfiguration":{
+      "type":"structure",
+      "required":["fulfillmentUrl"],
+      "members":{
+        "fulfillmentUrl":{"shape":"URL"}
+      }
+    },
+    "ApiType":{
+      "type":"string",
+      "enum":[
+        "AGENT",
+        "GUARDRAIL",
+        "KNOWLEDGE_BASE",
+        "MCP_SERVER",
+        "OTHER"
+      ]
     },
     "AwsSupportedService":{
       "type":"structure",
@@ -346,6 +670,123 @@
     "AwsSupportedServiceList":{
       "type":"list",
       "member":{"shape":"AwsSupportedService"}
+    },
+    "AwsVpcSseConnectFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
+    },
+    "BatchGetError":{
+      "type":"structure",
+      "required":[
+        "identifier",
+        "code",
+        "message"
+      ],
+      "members":{
+        "identifier":{"shape":"String"},
+        "code":{"shape":"BatchGetErrorCode"},
+        "message":{"shape":"String"}
+      }
+    },
+    "BatchGetErrorCode":{
+      "type":"string",
+      "enum":[
+        "RESOURCE_NOT_FOUND",
+        "INTERNAL_SERVICE_ERROR"
+      ]
+    },
+    "BatchGetErrorList":{
+      "type":"list",
+      "member":{"shape":"BatchGetError"},
+      "max":25,
+      "min":0
+    },
+    "BatchGetOfferInput":{
+      "type":"structure",
+      "required":["requests"],
+      "members":{
+        "requests":{"shape":"BatchGetOfferRequestEntryList"}
+      }
+    },
+    "BatchGetOfferOutput":{
+      "type":"structure",
+      "required":[
+        "offers",
+        "errors"
+      ],
+      "members":{
+        "offers":{"shape":"BatchGetOfferResultList"},
+        "errors":{"shape":"BatchGetErrorList"}
+      }
+    },
+    "BatchGetOfferRequestEntry":{
+      "type":"structure",
+      "required":["offerId"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "offerId":{"shape":"OfferId"}
+      }
+    },
+    "BatchGetOfferRequestEntryList":{
+      "type":"list",
+      "member":{"shape":"BatchGetOfferRequestEntry"},
+      "max":25,
+      "min":1
+    },
+    "BatchGetOfferResultList":{
+      "type":"list",
+      "member":{"shape":"GetOfferResult"},
+      "max":25,
+      "min":0
+    },
+    "BatchGetProductInput":{
+      "type":"structure",
+      "required":["requests"],
+      "members":{
+        "requests":{"shape":"BatchGetProductRequestEntryList"}
+      }
+    },
+    "BatchGetProductOutput":{
+      "type":"structure",
+      "required":[
+        "products",
+        "errors"
+      ],
+      "members":{
+        "products":{"shape":"BatchGetProductResultList"},
+        "errors":{"shape":"BatchGetErrorList"}
+      }
+    },
+    "BatchGetProductRequestEntry":{
+      "type":"structure",
+      "required":["productId"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "productId":{"shape":"ProductId"}
+      }
+    },
+    "BatchGetProductRequestEntryList":{
+      "type":"list",
+      "member":{"shape":"BatchGetProductRequestEntry"},
+      "max":25,
+      "min":1
+    },
+    "BatchGetProductResultList":{
+      "type":"list",
+      "member":{"shape":"GetProductResult"},
+      "max":25,
+      "min":0
     },
     "BillingPeriodType":{
       "type":"string",
@@ -367,6 +808,98 @@
         "id":{"shape":"TermId"},
         "type":{"shape":"TermType"}
       }
+    },
+    "CaseStudiesSummary":{
+      "type":"structure",
+      "required":["caseStudyCount"],
+      "members":{
+        "caseStudyCount":{"shape":"NonNegativeCount"}
+      }
+    },
+    "CaseStudy":{
+      "type":"structure",
+      "required":[
+        "caseStudyId",
+        "caseStudyName",
+        "shortDescription"
+      ],
+      "members":{
+        "caseStudyId":{"shape":"CaseStudyId"},
+        "caseStudyName":{"shape":"NonEmptyString"},
+        "shortDescription":{"shape":"NonEmptyString"},
+        "engagementDates":{"shape":"EngagementDates"},
+        "challenge":{"shape":"CaseStudyChallengeString"},
+        "resolution":{"shape":"CaseStudyResolutionString"},
+        "implementationApproach":{"shape":"CaseStudyImplementationApproachString"},
+        "outcome":{"shape":"CaseStudyOutcomeString"},
+        "resources":{"shape":"CaseStudyResourceList"}
+      }
+    },
+    "CaseStudyChallengeString":{
+      "type":"string",
+      "max":5000,
+      "min":0
+    },
+    "CaseStudyId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"[\\w\\-]+"
+    },
+    "CaseStudyIdList":{
+      "type":"list",
+      "member":{"shape":"CaseStudyId"},
+      "max":25,
+      "min":0
+    },
+    "CaseStudyImplementationApproachString":{
+      "type":"string",
+      "max":5000,
+      "min":0
+    },
+    "CaseStudyOutcomeString":{
+      "type":"string",
+      "max":3000,
+      "min":0
+    },
+    "CaseStudyResolutionString":{
+      "type":"string",
+      "max":5000,
+      "min":0
+    },
+    "CaseStudyResource":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "resourceType"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"CaseStudyResourceValueString"},
+        "displayName":{"shape":"CaseStudyResourceDisplayNameString"},
+        "resourceType":{"shape":"CaseStudyResourceType"}
+      }
+    },
+    "CaseStudyResourceDisplayNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "CaseStudyResourceList":{
+      "type":"list",
+      "member":{"shape":"CaseStudyResource"},
+      "max":10,
+      "min":1
+    },
+    "CaseStudyResourceType":{
+      "type":"string",
+      "enum":["CASE_STUDY_WEBSITE"]
+    },
+    "CaseStudyResourceValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
     },
     "Catalog":{
       "type":"string",
@@ -408,6 +941,8 @@
         "releaseNotes":{"shape":"String"},
         "usageInstructions":{"shape":"String"},
         "availableFromTime":{"shape":"Timestamp"},
+        "architectureDiagramUrl":{"shape":"String"},
+        "deploymentTemplateUrl":{"shape":"String"},
         "shortDescription":{"shape":"CloudFormationFulfillmentOptionShortDescriptionString"},
         "longDescription":{"shape":"CloudFormationFulfillmentOptionLongDescriptionString"}
       }
@@ -421,6 +956,21 @@
       "type":"string",
       "max":4096,
       "min":0
+    },
+    "CommitmentTerm":{
+      "type":"structure",
+      "required":[
+        "id",
+        "type",
+        "currencyCode",
+        "totalAmount"
+      ],
+      "members":{
+        "id":{"shape":"TermId"},
+        "type":{"shape":"TermType"},
+        "currencyCode":{"shape":"CurrencyCode"},
+        "totalAmount":{"shape":"BoundedString"}
+      }
     },
     "ConfigurableUpfrontPricingTerm":{
       "type":"structure",
@@ -499,6 +1049,12 @@
       "type":"list",
       "member":{"shape":"ContainerOperatingSystem"}
     },
+    "CountryCode":{
+      "type":"string",
+      "max":2,
+      "min":2,
+      "pattern":"[A-Z]{2}"
+    },
     "CurrencyCode":{
       "type":"string",
       "max":3,
@@ -522,6 +1078,21 @@
       "type":"list",
       "member":{"shape":"DataArtifact"}
     },
+    "DataAsAServiceFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
+    },
     "DataExchangeFulfillmentOption":{
       "type":"structure",
       "required":[
@@ -543,6 +1114,23 @@
         "NOT_DEPLOYED",
         "NOT_APPLICABLE"
       ]
+    },
+    "DimensionDiscount":{
+      "type":"structure",
+      "required":[
+        "dimensionKey",
+        "displayName",
+        "discountPercentage"
+      ],
+      "members":{
+        "dimensionKey":{"shape":"BoundedString"},
+        "displayName":{"shape":"NonEmptyString"},
+        "discountPercentage":{"shape":"BoundedString"}
+      }
+    },
+    "DimensionDiscountList":{
+      "type":"list",
+      "member":{"shape":"DimensionDiscount"}
     },
     "DimensionLabel":{
       "type":"structure",
@@ -566,6 +1154,54 @@
         "Region",
         "SagemakerOption"
       ]
+    },
+    "DiscountAppliesTo":{
+      "type":"structure",
+      "required":["products"],
+      "members":{
+        "products":{"shape":"ProductList"}
+      }
+    },
+    "DiscountPricingTerm":{
+      "type":"structure",
+      "required":[
+        "id",
+        "type",
+        "discounts"
+      ],
+      "members":{
+        "id":{"shape":"TermId"},
+        "type":{"shape":"TermType"},
+        "discounts":{"shape":"DiscountRuleList"}
+      }
+    },
+    "DiscountProduct":{
+      "type":"structure",
+      "required":[
+        "id",
+        "productName"
+      ],
+      "members":{
+        "id":{"shape":"ProductId"},
+        "productName":{"shape":"NonEmptyString"}
+      }
+    },
+    "DiscountRule":{
+      "type":"structure",
+      "required":[
+        "appliesTo",
+        "dimensionDiscounts",
+        "priceProtection"
+      ],
+      "members":{
+        "appliesTo":{"shape":"DiscountAppliesTo"},
+        "dimensionDiscounts":{"shape":"DimensionDiscountList"},
+        "priceProtection":{"shape":"PriceProtection"}
+      }
+    },
+    "DiscountRuleList":{
+      "type":"list",
+      "member":{"shape":"DiscountRule"}
     },
     "DocumentItem":{
       "type":"structure",
@@ -603,6 +1239,21 @@
         "usageInstructions":{"shape":"String"}
       }
     },
+    "EcrPublicFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
+    },
     "EksAddOnFulfillmentOption":{
       "type":"structure",
       "required":[
@@ -637,6 +1288,14 @@
     "EksAddOnOperatingSystemList":{
       "type":"list",
       "member":{"shape":"EksAddOnOperatingSystem"}
+    },
+    "EngagementDates":{
+      "type":"structure",
+      "required":["startDate"],
+      "members":{
+        "startDate":{"shape":"Timestamp"},
+        "completionDate":{"shape":"Timestamp"}
+      }
     },
     "ExceptionMessage":{"type":"string"},
     "FacetTypeList":{
@@ -698,7 +1357,11 @@
         "professionalServicesFulfillmentOption":{"shape":"ProfessionalServicesFulfillmentOption"},
         "saasFulfillmentOption":{"shape":"SaasFulfillmentOption"},
         "sageMakerAlgorithmFulfillmentOption":{"shape":"SageMakerAlgorithmFulfillmentOption"},
-        "sageMakerModelFulfillmentOption":{"shape":"SageMakerModelFulfillmentOption"}
+        "sageMakerModelFulfillmentOption":{"shape":"SageMakerModelFulfillmentOption"},
+        "rtbModuleFulfillmentOption":{"shape":"RtbModuleFulfillmentOption"},
+        "ecrPublicFulfillmentOption":{"shape":"EcrPublicFulfillmentOption"},
+        "dataAsAServiceFulfillmentOption":{"shape":"DataAsAServiceFulfillmentOption"},
+        "awsVpcSseConnectFulfillmentOption":{"shape":"AwsVpcSseConnectFulfillmentOption"}
       },
       "union":true
     },
@@ -733,7 +1396,11 @@
         "PROFESSIONAL_SERVICES",
         "SAAS",
         "SAGEMAKER_ALGORITHM",
-        "SAGEMAKER_MODEL"
+        "SAGEMAKER_MODEL",
+        "RTB_MODULE",
+        "ECR_PUBLIC",
+        "DATA_AS_A_SERVICE",
+        "AWS_VPC_SSE_CONNECT"
       ]
     },
     "FulfillmentOptionsList":{
@@ -768,7 +1435,8 @@
         "resources",
         "sellerEngagements",
         "shortDescription",
-        "useCases"
+        "useCases",
+        "purchaseIndicators"
       ],
       "members":{
         "locale":{"shape":"Locale"},
@@ -791,7 +1459,8 @@
         "reviewSummary":{"shape":"ReviewSummary"},
         "sellerEngagements":{"shape":"SellerEngagementList"},
         "shortDescription":{"shape":"NonEmptyString"},
-        "useCases":{"shape":"UseCaseList"}
+        "useCases":{"shape":"UseCaseList"},
+        "purchaseIndicators":{"shape":"PurchaseIndicatorList"}
       }
     },
     "GetListingOutputLongDescriptionString":{
@@ -830,8 +1499,38 @@
         "associatedEntities":{"shape":"OfferAssociatedEntityList"},
         "agreementProposalId":{"shape":"AgreementResourceId"},
         "replacementAgreementId":{"shape":"AgreementResourceId"},
+        "amendmentAgreementId":{"shape":"AgreementResourceId"},
         "pricingModel":{"shape":"PricingModel"},
-        "badges":{"shape":"PurchaseOptionBadgeList"}
+        "badges":{"shape":"PurchaseOptionBadgeList"},
+        "sellerComplianceDocuments":{"shape":"SellerComplianceDocumentMap"}
+      }
+    },
+    "GetOfferResult":{
+      "type":"structure",
+      "required":[
+        "offerId",
+        "catalog",
+        "sellerOfRecord",
+        "associatedEntities",
+        "agreementProposalId",
+        "pricingModel",
+        "badges"
+      ],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "offerId":{"shape":"OfferId"},
+        "catalog":{"shape":"Catalog"},
+        "offerName":{"shape":"NullableString"},
+        "expirationTime":{"shape":"Timestamp"},
+        "availableFromTime":{"shape":"Timestamp"},
+        "sellerOfRecord":{"shape":"SellerInformation"},
+        "associatedEntities":{"shape":"OfferAssociatedEntityList"},
+        "agreementProposalId":{"shape":"AgreementResourceId"},
+        "replacementAgreementId":{"shape":"AgreementResourceId"},
+        "amendmentAgreementId":{"shape":"AgreementResourceId"},
+        "pricingModel":{"shape":"PricingModel"},
+        "badges":{"shape":"PurchaseOptionBadgeList"},
+        "sellerComplianceDocuments":{"shape":"SellerComplianceDocumentMap"}
       }
     },
     "GetOfferSetInput":{
@@ -889,6 +1588,60 @@
         "nextToken":{"shape":"NextToken"}
       }
     },
+    "GetPrincipalOfferInput":{
+      "type":"structure",
+      "required":["principalOfferId"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "principalOfferId":{"shape":"PrincipalOfferId"}
+      }
+    },
+    "GetPrincipalOfferOutput":{
+      "type":"structure",
+      "required":[
+        "principalOfferId",
+        "catalog",
+        "sellerOfRecord",
+        "agreementProposalId",
+        "badges"
+      ],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "principalOfferId":{"shape":"PrincipalOfferId"},
+        "catalog":{"shape":"Catalog"},
+        "principalOfferName":{"shape":"NullableString"},
+        "availableFromTime":{"shape":"Timestamp"},
+        "expirationTime":{"shape":"Timestamp"},
+        "sellerOfRecord":{"shape":"SellerInformation"},
+        "agreementProposalId":{"shape":"AgreementResourceId"},
+        "badges":{"shape":"PurchaseOptionBadgeList"}
+      }
+    },
+    "GetPrincipalOfferTermsInput":{
+      "type":"structure",
+      "required":["principalOfferId"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "principalOfferId":{"shape":"PrincipalOfferId"},
+        "maxResults":{"shape":"GetPrincipalOfferTermsInputMaxResultsInteger"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "GetPrincipalOfferTermsInputMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":25,
+      "min":1
+    },
+    "GetPrincipalOfferTermsOutput":{
+      "type":"structure",
+      "required":["terms"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "terms":{"shape":"PrincipalOfferTermsList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
     "GetProductInput":{
       "type":"structure",
       "required":["productId"],
@@ -914,7 +1667,8 @@
         "promotionalMedia",
         "resources",
         "sellerEngagements",
-        "listingId"
+        "listingId",
+        "purchaseIndicators"
       ],
       "members":{
         "locale":{"shape":"Locale"},
@@ -932,10 +1686,57 @@
         "promotionalMedia":{"shape":"PromotionalMediaList"},
         "resources":{"shape":"ResourceList"},
         "sellerEngagements":{"shape":"SellerEngagementList"},
-        "listingId":{"shape":"ListingId"}
+        "listingId":{"shape":"ListingId"},
+        "purchaseIndicators":{"shape":"PurchaseIndicatorList"}
       }
     },
     "GetProductOutputLongDescriptionString":{
+      "type":"string",
+      "max":32768,
+      "min":0,
+      "pattern":".*\\S.*"
+    },
+    "GetProductResult":{
+      "type":"structure",
+      "required":[
+        "productId",
+        "catalog",
+        "productName",
+        "manufacturer",
+        "deployedOnAws",
+        "shortDescription",
+        "longDescription",
+        "logoThumbnailUrl",
+        "fulfillmentOptionSummaries",
+        "categories",
+        "highlights",
+        "promotionalMedia",
+        "resources",
+        "sellerEngagements",
+        "listingId",
+        "purchaseIndicators"
+      ],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "productId":{"shape":"ProductId"},
+        "catalog":{"shape":"Catalog"},
+        "productName":{"shape":"NonEmptyString"},
+        "manufacturer":{"shape":"SellerInformation"},
+        "deployedOnAws":{"shape":"DeployedOnAwsStatus"},
+        "shortDescription":{"shape":"NonEmptyString"},
+        "longDescription":{"shape":"GetProductResultLongDescriptionString"},
+        "logoThumbnailUrl":{"shape":"URL"},
+        "fulfillmentOptionSummaries":{"shape":"FulfillmentOptionSummaryList"},
+        "categories":{"shape":"CategoryList"},
+        "highlights":{"shape":"HighlightList"},
+        "promotionalMedia":{"shape":"PromotionalMediaList"},
+        "resources":{"shape":"ResourceList"},
+        "sellerEngagements":{"shape":"SellerEngagementList"},
+        "listingId":{"shape":"ListingId"},
+        "purchaseIndicators":{"shape":"PurchaseIndicatorList"}
+      }
+    },
+    "GetProductResultLongDescriptionString":{
       "type":"string",
       "max":32768,
       "min":0,
@@ -1002,6 +1803,12 @@
       "max":10,
       "min":0
     },
+    "IamRoleArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"(.)+"
+    },
     "Integer":{
       "type":"integer",
       "box":true
@@ -1014,6 +1821,12 @@
       "error":{"httpStatusCode":500},
       "exception":true,
       "fault":true
+    },
+    "KmsAliasArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"(.)+"
     },
     "LegalDocumentType":{
       "type":"string",
@@ -1063,6 +1876,29 @@
         "nextToken":{"shape":"NextToken"}
       }
     },
+    "ListListingAttributesInput":{
+      "type":"structure",
+      "required":[
+        "listingId",
+        "attributeTypes"
+      ],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "listingId":{"shape":"ListingId"},
+        "attributeTypes":{"shape":"ListingAttributeTypeList"},
+        "maxResults":{"shape":"MaxResults"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListListingAttributesOutput":{
+      "type":"structure",
+      "required":["listingAttributes"],
+      "members":{
+        "locale":{"shape":"Locale"},
+        "listingAttributes":{"shape":"ListingAttributeResultsList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
     "ListPurchaseOptionsInput":{
       "type":"structure",
       "members":{
@@ -1097,6 +1933,43 @@
       "member":{"shape":"ListingAssociatedEntity"},
       "max":100,
       "min":0
+    },
+    "ListingAttributeResults":{
+      "type":"structure",
+      "members":{
+        "caseStudy":{"shape":"CaseStudy"},
+        "specializationDetail":{"shape":"SpecializationDetail"},
+        "trustCenterSource":{"shape":"TrustCenterSource"},
+        "trustCenterCertification":{"shape":"TrustCenterCertificationAttribute"},
+        "trustCenterDocument":{"shape":"TrustCenterDocumentAttribute"},
+        "trustCenterControl":{"shape":"TrustCenterControl"},
+        "trustCenterFaq":{"shape":"TrustCenterFaqAttribute"},
+        "trustCenterUpdate":{"shape":"TrustCenterUpdateAttribute"}
+      },
+      "union":true
+    },
+    "ListingAttributeResultsList":{
+      "type":"list",
+      "member":{"shape":"ListingAttributeResults"}
+    },
+    "ListingAttributeType":{
+      "type":"string",
+      "enum":[
+        "CASE_STUDY",
+        "SPECIALIZATION_DETAIL",
+        "TRUST_CENTER_SOURCE",
+        "TRUST_CENTER_CERTIFICATION",
+        "TRUST_CENTER_DOCUMENT",
+        "TRUST_CENTER_CONTROL",
+        "TRUST_CENTER_FAQ",
+        "TRUST_CENTER_UPDATE"
+      ]
+    },
+    "ListingAttributeTypeList":{
+      "type":"list",
+      "member":{"shape":"ListingAttributeType"},
+      "max":10,
+      "min":1
     },
     "ListingBadge":{
       "type":"structure",
@@ -1181,7 +2054,12 @@
         "reviewSummary":{"shape":"ReviewSummary"},
         "pricingModels":{"shape":"PricingModelList"},
         "pricingUnits":{"shape":"PricingUnitList"},
-        "associatedEntities":{"shape":"ListingSummaryAssociatedEntityList"}
+        "associatedEntities":{"shape":"ListingSummaryAssociatedEntityList"},
+        "trustCenterSummary":{"shape":"TrustCenterSummary"},
+        "caseStudiesSummary":{"shape":"CaseStudiesSummary"},
+        "useCaseSummary":{"shape":"UseCaseSummary"},
+        "sellerEngagements":{"shape":"SellerEngagementList"},
+        "paymentProtocols":{"shape":"PaymentProtocolList"}
       }
     },
     "ListingSummaryAssociatedEntity":{
@@ -1328,13 +2206,35 @@
         "usageBasedPricingTerm":{"shape":"UsageBasedPricingTerm"},
         "validityTerm":{"shape":"ValidityTerm"},
         "variablePaymentTerm":{"shape":"VariablePaymentTerm"},
-        "netPaymentTerm":{"shape":"NetPaymentTerm"}
+        "netPaymentTerm":{"shape":"NetPaymentTerm"},
+        "commitmentTerm":{"shape":"CommitmentTerm"}
       },
       "union":true
     },
     "OfferTermsList":{
       "type":"list",
       "member":{"shape":"OfferTerm"}
+    },
+    "PaymentProtocol":{
+      "type":"structure",
+      "required":[
+        "paymentProtocolType",
+        "displayName"
+      ],
+      "members":{
+        "paymentProtocolType":{"shape":"PaymentProtocolType"},
+        "displayName":{"shape":"NonEmptyString"}
+      }
+    },
+    "PaymentProtocolList":{
+      "type":"list",
+      "member":{"shape":"PaymentProtocol"},
+      "max":10,
+      "min":0
+    },
+    "PaymentProtocolType":{
+      "type":"string",
+      "enum":["X402"]
     },
     "PaymentScheduleEntry":{
       "type":"structure",
@@ -1403,6 +2303,13 @@
       },
       "union":true
     },
+    "PriceProtection":{
+      "type":"string",
+      "enum":[
+        "Enabled",
+        "Disabled"
+      ]
+    },
     "PricingModel":{
       "type":"structure",
       "required":[
@@ -1458,6 +2365,25 @@
         "UNITS"
       ]
     },
+    "PrincipalOfferId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"[\\w\\-]+"
+    },
+    "PrincipalOfferTerm":{
+      "type":"structure",
+      "members":{
+        "discountPricingTerm":{"shape":"DiscountPricingTerm"},
+        "validityTerm":{"shape":"ValidityTerm"},
+        "legalTerm":{"shape":"LegalTerm"}
+      },
+      "union":true
+    },
+    "PrincipalOfferTermsList":{
+      "type":"list",
+      "member":{"shape":"PrincipalOfferTerm"}
+    },
     "ProductId":{
       "type":"string",
       "max":255,
@@ -1476,6 +2402,10 @@
         "productName":{"shape":"NonEmptyString"},
         "manufacturer":{"shape":"SellerInformation"}
       }
+    },
+    "ProductList":{
+      "type":"list",
+      "member":{"shape":"DiscountProduct"}
     },
     "ProfessionalServicesFulfillmentOption":{
       "type":"structure",
@@ -1532,6 +2462,26 @@
       "max":100,
       "min":0
     },
+    "PurchaseIndicator":{
+      "type":"structure",
+      "required":["indicatorType"],
+      "members":{
+        "indicatorType":{"shape":"PurchaseIndicatorType"}
+      }
+    },
+    "PurchaseIndicatorList":{
+      "type":"list",
+      "member":{"shape":"PurchaseIndicator"},
+      "max":20,
+      "min":0
+    },
+    "PurchaseIndicatorType":{
+      "type":"string",
+      "enum":[
+        "NOT_AVAILABLE_FOR_SUBSCRIPTION",
+        "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION"
+      ]
+    },
     "PurchaseOptionAssociatedEntity":{
       "type":"structure",
       "required":[
@@ -1573,7 +2523,8 @@
         "PRIVATE_PRICING",
         "FUTURE_DATED",
         "REPLACEMENT_OFFER",
-        "AUTO_RENEW"
+        "AUTO_RENEW",
+        "AMENDMENT"
       ]
     },
     "PurchaseOptionFilter":{
@@ -1646,7 +2597,8 @@
       "type":"string",
       "enum":[
         "OFFER",
-        "OFFERSET"
+        "OFFERSET",
+        "PRINCIPAL_OFFER"
       ]
     },
     "RateCardConstraintType":{
@@ -1662,7 +2614,8 @@
         "dimensionKey",
         "displayName",
         "unit",
-        "price"
+        "price",
+        "regionalPrices"
       ],
       "members":{
         "dimensionKey":{"shape":"BoundedString"},
@@ -1670,7 +2623,8 @@
         "description":{"shape":"BoundedString"},
         "dimensionLabels":{"shape":"DimensionLabelList"},
         "unit":{"shape":"BoundedString"},
-        "price":{"shape":"BoundedString"}
+        "price":{"shape":"BoundedString"},
+        "regionalPrices":{"shape":"RegionalPriceList"}
       }
     },
     "RateCardList":{
@@ -1693,6 +2647,31 @@
         "billingPeriod":{"shape":"BillingPeriodType"},
         "price":{"shape":"BoundedString"}
       }
+    },
+    "RegionalPrice":{
+      "type":"structure",
+      "required":[
+        "region",
+        "displayName",
+        "price"
+      ],
+      "members":{
+        "region":{"shape":"RegionalPriceRegionString"},
+        "displayName":{"shape":"BoundedString"},
+        "price":{"shape":"BoundedString"}
+      }
+    },
+    "RegionalPriceList":{
+      "type":"list",
+      "member":{"shape":"RegionalPrice"},
+      "max":50,
+      "min":0
+    },
+    "RegionalPriceRegionString":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9-]+"
     },
     "RenewalTerm":{
       "type":"structure",
@@ -1799,13 +2778,68 @@
         "reviewSourceSummaries":{"shape":"ReviewSourceSummaryList"}
       }
     },
+    "RtbModuleFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
+    },
+    "SaasCloudFormationDeploymentTemplate":{
+      "type":"structure",
+      "required":[
+        "templateName",
+        "defaultStackName",
+        "templateUrl",
+        "iamPolicy"
+      ],
+      "members":{
+        "templateName":{"shape":"String"},
+        "description":{"shape":"SaasCloudFormationDeploymentTemplateDescriptionString"},
+        "defaultStackName":{"shape":"String"},
+        "templateUrl":{"shape":"URL"},
+        "iamPolicy":{"shape":"SaasCloudFormationDeploymentTemplateIamPolicyString"}
+      }
+    },
+    "SaasCloudFormationDeploymentTemplateDescriptionString":{
+      "type":"string",
+      "max":8192,
+      "min":0
+    },
+    "SaasCloudFormationDeploymentTemplateIamPolicyString":{
+      "type":"string",
+      "max":8192,
+      "min":0
+    },
+    "SaasDeploymentTemplate":{
+      "type":"structure",
+      "members":{
+        "cloudFormationDeploymentTemplate":{"shape":"SaasCloudFormationDeploymentTemplate"}
+      },
+      "union":true
+    },
+    "SaasDeploymentTemplateList":{
+      "type":"list",
+      "member":{"shape":"SaasDeploymentTemplate"},
+      "max":50,
+      "min":0
+    },
     "SaasFulfillmentOption":{
       "type":"structure",
       "required":[
         "fulfillmentOptionId",
         "fulfillmentOptionType",
         "fulfillmentOptionDisplayName",
-        "quickLaunch"
+        "quickLaunch",
+        "deploymentTemplates"
       ],
       "members":{
         "fulfillmentOptionId":{"shape":"String"},
@@ -1815,7 +2849,8 @@
         "usageInstructions":{"shape":"String"},
         "availableFromTime":{"shape":"Timestamp"},
         "launchUrl":{"shape":"URL"},
-        "quickLaunch":{"shape":"SaasQuickLaunchStatus"}
+        "quickLaunch":{"shape":"SaasQuickLaunchStatus"},
+        "deploymentTemplates":{"shape":"SaasDeploymentTemplateList"}
       }
     },
     "SaasQuickLaunchStatus":{
@@ -1928,7 +2963,13 @@
         "PRICING_MODEL",
         "PRICING_UNIT",
         "DEPLOYED_ON_AWS",
-        "NUMBER_OF_PRODUCTS"
+        "NUMBER_OF_PRODUCTS",
+        "CERTIFICATES",
+        "SPECIALIZATION",
+        "SPECIALIZATION_CATEGORY",
+        "SELLER_ENGAGEMENT",
+        "PAYMENT_PROTOCOL",
+        "TRUST_CENTER"
       ]
     },
     "SearchFacetsInput":{
@@ -1987,7 +3028,14 @@
         "PRICING_MODEL",
         "PRICING_UNIT",
         "DEPLOYED_ON_AWS",
-        "NUMBER_OF_PRODUCTS"
+        "NUMBER_OF_PRODUCTS",
+        "CERTIFICATES",
+        "PRODUCT_ID",
+        "SPECIALIZATION",
+        "SPECIALIZATION_CATEGORY",
+        "SELLER_ENGAGEMENT",
+        "PAYMENT_PROTOCOL",
+        "TRUST_CENTER"
       ]
     },
     "SearchFilterValue":{
@@ -2055,6 +3103,51 @@
       "type":"string",
       "enum":["Duration"]
     },
+    "SellerComplianceDocument":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "documentType"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"SellerComplianceDocumentValueString"},
+        "displayName":{"shape":"SellerComplianceDocumentDisplayNameString"},
+        "documentType":{"shape":"SellerComplianceDocumentType"}
+      }
+    },
+    "SellerComplianceDocumentDisplayNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "SellerComplianceDocumentList":{
+      "type":"list",
+      "member":{"shape":"SellerComplianceDocument"},
+      "max":10,
+      "min":1
+    },
+    "SellerComplianceDocumentMap":{
+      "type":"map",
+      "key":{"shape":"CountryCode"},
+      "value":{"shape":"SellerComplianceDocumentList"},
+      "max":10,
+      "min":0
+    },
+    "SellerComplianceDocumentType":{
+      "type":"string",
+      "enum":[
+        "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+        "IN_TAX_RESIDENCY_CERTIFICATE",
+        "IN_FORM_41"
+      ]
+    },
+    "SellerComplianceDocumentValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
     "SellerEngagement":{
       "type":"structure",
       "required":[
@@ -2082,7 +3175,10 @@
       "type":"string",
       "enum":[
         "REQUEST_FOR_PRIVATE_OFFER",
-        "REQUEST_FOR_DEMO"
+        "REQUEST_FOR_DEMO",
+        "EXPRESS_PRIVATE_OFFER",
+        "BUY_NOW",
+        "TRY_FOR_FREE"
       ]
     },
     "SellerInformation":{
@@ -2101,6 +3197,73 @@
       "max":255,
       "min":1,
       "pattern":"[\\w\\-]+"
+    },
+    "Specialization":{
+      "type":"structure",
+      "required":[
+        "specializationId",
+        "specializationName",
+        "specializationTypes"
+      ],
+      "members":{
+        "specializationId":{"shape":"SpecializationId"},
+        "specializationName":{"shape":"NonEmptyString"},
+        "description":{"shape":"NonEmptyString"},
+        "specializationTypes":{"shape":"SpecializationTypeList"},
+        "caseStudyIds":{"shape":"CaseStudyIdList"}
+      }
+    },
+    "SpecializationCategory":{
+      "type":"structure",
+      "required":[
+        "specializationCategoryId",
+        "specializationCategoryName",
+        "parentSpecializationId"
+      ],
+      "members":{
+        "specializationCategoryId":{"shape":"SpecializationId"},
+        "specializationCategoryName":{"shape":"NonEmptyString"},
+        "parentSpecializationId":{"shape":"SpecializationId"}
+      }
+    },
+    "SpecializationDetail":{
+      "type":"structure",
+      "members":{
+        "specialization":{"shape":"Specialization"},
+        "specializationCategory":{"shape":"SpecializationCategory"}
+      },
+      "union":true
+    },
+    "SpecializationId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"[a-z0-9\\-]+"
+    },
+    "SpecializationType":{
+      "type":"string",
+      "enum":[
+        "USE_CASE",
+        "INDUSTRY",
+        "SERVICES"
+      ]
+    },
+    "SpecializationTypeDetail":{
+      "type":"structure",
+      "required":[
+        "specializationType",
+        "displayName"
+      ],
+      "members":{
+        "specializationType":{"shape":"SpecializationType"},
+        "displayName":{"shape":"NonEmptyString"}
+      }
+    },
+    "SpecializationTypeList":{
+      "type":"list",
+      "member":{"shape":"SpecializationTypeDetail"},
+      "max":3,
+      "min":0
     },
     "String":{"type":"string"},
     "SupportTerm":{
@@ -2150,7 +3313,9 @@
         "SupportTerm",
         "ValidityTerm",
         "VariablePaymentTerm",
-        "NetPaymentTerm"
+        "NetPaymentTerm",
+        "DiscountPricingTerm",
+        "CommitmentTerm"
       ]
     },
     "ThrottlingException":{
@@ -2165,6 +3330,212 @@
       "exception":true
     },
     "Timestamp":{"type":"timestamp"},
+    "TrustCenterCertificationAttribute":{
+      "type":"structure",
+      "required":[
+        "certificationType",
+        "displayName",
+        "logoUrl"
+      ],
+      "members":{
+        "certificationType":{"shape":"NonEmptyString"},
+        "displayName":{"shape":"NonEmptyString"},
+        "logoUrl":{"shape":"URL"}
+      }
+    },
+    "TrustCenterCertificationSummary":{
+      "type":"structure",
+      "required":[
+        "certificationType",
+        "displayName",
+        "logoUrl"
+      ],
+      "members":{
+        "certificationType":{"shape":"NonEmptyString"},
+        "displayName":{"shape":"NonEmptyString"},
+        "logoUrl":{"shape":"URL"}
+      }
+    },
+    "TrustCenterCertificationSummaryList":{
+      "type":"list",
+      "member":{"shape":"TrustCenterCertificationSummary"},
+      "max":10,
+      "min":0
+    },
+    "TrustCenterControl":{
+      "type":"structure",
+      "required":[
+        "name",
+        "domains"
+      ],
+      "members":{
+        "name":{"shape":"NonEmptyString"},
+        "description":{"shape":"TrustCenterControlDescriptionString"},
+        "domains":{"shape":"TrustCenterControlDomainList"}
+      }
+    },
+    "TrustCenterControlDescriptionString":{
+      "type":"string",
+      "max":4096,
+      "min":1
+    },
+    "TrustCenterControlDomain":{
+      "type":"string",
+      "enum":[
+        "SECURITY",
+        "AI_GOVERNANCE",
+        "RESILIENCE"
+      ]
+    },
+    "TrustCenterControlDomainList":{
+      "type":"list",
+      "member":{"shape":"TrustCenterControlDomain"},
+      "max":3,
+      "min":1
+    },
+    "TrustCenterDocumentAccessType":{
+      "type":"string",
+      "enum":[
+        "DOWNLOAD",
+        "VIEW",
+        "REQUEST_ACCESS"
+      ]
+    },
+    "TrustCenterDocumentAttribute":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "accessType"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"TrustCenterDocumentAttributeValueString"},
+        "displayName":{"shape":"TrustCenterDocumentAttributeDisplayNameString"},
+        "subjectArea":{"shape":"NonEmptyString"},
+        "accessType":{"shape":"TrustCenterDocumentAccessType"}
+      }
+    },
+    "TrustCenterDocumentAttributeDisplayNameString":{
+      "type":"string",
+      "max":512,
+      "min":1
+    },
+    "TrustCenterDocumentAttributeValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TrustCenterFaqAttribute":{
+      "type":"structure",
+      "required":[
+        "question",
+        "answer"
+      ],
+      "members":{
+        "question":{"shape":"NonEmptyString"},
+        "answer":{"shape":"TrustCenterFaqAttributeAnswerString"},
+        "subjectArea":{"shape":"NonEmptyString"}
+      }
+    },
+    "TrustCenterFaqAttributeAnswerString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TrustCenterProvider":{
+      "type":"string",
+      "enum":[
+        "DRATA",
+        "VANTA",
+        "OTHER"
+      ]
+    },
+    "TrustCenterSource":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "provider"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"TrustCenterSourceValueString"},
+        "displayName":{"shape":"TrustCenterSourceDisplayNameString"},
+        "provider":{"shape":"TrustCenterProvider"}
+      }
+    },
+    "TrustCenterSourceDisplayNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "TrustCenterSourceSummary":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "provider"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"TrustCenterSourceSummaryValueString"},
+        "displayName":{"shape":"TrustCenterSourceSummaryDisplayNameString"},
+        "provider":{"shape":"TrustCenterProvider"}
+      }
+    },
+    "TrustCenterSourceSummaryDisplayNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "TrustCenterSourceSummaryList":{
+      "type":"list",
+      "member":{"shape":"TrustCenterSourceSummary"},
+      "max":10,
+      "min":1
+    },
+    "TrustCenterSourceSummaryValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TrustCenterSourceValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TrustCenterSummary":{
+      "type":"structure",
+      "required":[
+        "sourceSummaries",
+        "certificationSummaries",
+        "totalCertificationCount"
+      ],
+      "members":{
+        "sourceSummaries":{"shape":"TrustCenterSourceSummaryList"},
+        "certificationSummaries":{"shape":"TrustCenterCertificationSummaryList"},
+        "totalCertificationCount":{"shape":"NonNegativeCount"}
+      }
+    },
+    "TrustCenterUpdateAttribute":{
+      "type":"structure",
+      "required":[
+        "title",
+        "description",
+        "publishedTime"
+      ],
+      "members":{
+        "title":{"shape":"NonEmptyString"},
+        "description":{"shape":"TrustCenterUpdateAttributeDescriptionString"},
+        "publishedTime":{"shape":"Timestamp"}
+      }
+    },
+    "TrustCenterUpdateAttributeDescriptionString":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
     "TypeToFacetMap":{
       "type":"map",
       "key":{"shape":"SearchFacetType"},
@@ -2222,10 +3593,41 @@
         "useCase":{"shape":"UseCase"}
       }
     },
+    "UseCaseInformation":{
+      "type":"structure",
+      "required":[
+        "displayName",
+        "value"
+      ],
+      "members":{
+        "displayName":{"shape":"NonEmptyString"},
+        "value":{"shape":"NonEmptyString"}
+      }
+    },
     "UseCaseList":{
       "type":"list",
       "member":{"shape":"UseCaseEntry"},
       "max":100,
+      "min":0
+    },
+    "UseCaseSummary":{
+      "type":"structure",
+      "required":["useCases"],
+      "members":{
+        "useCases":{"shape":"UseCaseSummaryList"}
+      }
+    },
+    "UseCaseSummaryEntry":{
+      "type":"structure",
+      "required":["useCase"],
+      "members":{
+        "useCase":{"shape":"UseCaseInformation"}
+      }
+    },
+    "UseCaseSummaryList":{
+      "type":"list",
+      "member":{"shape":"UseCaseSummaryEntry"},
+      "max":3,
       "min":0
     },
     "ValidationException":{
@@ -2262,19 +3664,35 @@
         "agreementStartDate":{"shape":"Timestamp"}
       }
     },
+    "VariablePaymentRequestApprovalStrategy":{
+      "type":"string",
+      "enum":[
+        "AUTO_APPROVE_ON_CREATION",
+        "AUTO_APPROVE_ON_EXPIRATION",
+        "WAIT_FOR_APPROVAL"
+      ]
+    },
+    "VariablePaymentRequestApprovalStrategyList":{
+      "type":"list",
+      "member":{"shape":"VariablePaymentRequestApprovalStrategy"},
+      "max":3,
+      "min":0
+    },
     "VariablePaymentTerm":{
       "type":"structure",
       "required":[
         "id",
         "type",
         "currencyCode",
-        "maxTotalChargeAmount"
+        "maxTotalChargeAmount",
+        "paymentRequestApprovalStrategies"
       ],
       "members":{
         "id":{"shape":"TermId"},
         "type":{"shape":"TermType"},
         "currencyCode":{"shape":"CurrencyCode"},
-        "maxTotalChargeAmount":{"shape":"BoundedString"}
+        "maxTotalChargeAmount":{"shape":"BoundedString"},
+        "paymentRequestApprovalStrategies":{"shape":"VariablePaymentRequestApprovalStrategyList"}
       }
     }
   }

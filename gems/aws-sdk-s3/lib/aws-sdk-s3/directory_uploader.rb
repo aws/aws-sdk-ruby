@@ -106,7 +106,7 @@ module Aws
       end
 
       def upload_file(entry, uploader, errors, opts)
-        uploader.upload(entry.path, entry.params)
+        entry.with_source { |source| uploader.upload(source, entry.params) }
         @logger&.debug("Uploaded #{entry.path} to #{entry.params[:bucket]} as #{entry.params[:key]}")
       rescue StandardError => e
         @logger&.warn("Failed to upload #{entry.path} to #{entry.params[:bucket]}: #{e.message}")
@@ -178,10 +178,13 @@ module Aws
           params.merge(callback_params)
         end
 
-        def build_upload_entry(file_path, key)
+        def build_upload_entry(file_path, key, stat)
           params = { bucket: @bucket, key: @s3_prefix ? File.join(@s3_prefix, key) : key }
           params = apply_request_callback(file_path, params) if @request_callback
-          UploadEntry.new(path: file_path, params: params)
+          return UploadEntry.new(path: file_path, params: params) if @follow_symlinks
+
+          # Before the prefix is applied, the key is the file's path below the source directory.
+          UploadEntry.new(path: file_path, params: params, root: @source_dir, relative_path: key, listed_stat: stat)
         end
 
         def find_directly
@@ -200,7 +203,7 @@ module Aws
             next unless stat.file?
             next unless include_file?(entry_path, entry)
 
-            @file_queue << build_upload_entry(entry_path, entry)
+            @file_queue << build_upload_entry(entry_path, entry, stat)
           end
         end
 
@@ -223,16 +226,14 @@ module Aws
         def scan_directory(dir_path, key_prefix: '', ancestors: nil)
           Dir.each_child(dir_path) do |entry|
             full_path = File.join(dir_path, entry)
-            next unless include_file?(full_path, entry)
-
             stat = get_file_stat(full_path)
             next unless stat
 
             if stat.directory?
               handle_directory(full_path, entry, key_prefix, ancestors)
-            elsif stat.file? # skip non-file types
+            elsif stat.file? && include_file?(full_path, entry) # skip non-file types
               key = key_prefix.empty? ? entry : File.join(key_prefix, entry)
-              @file_queue << build_upload_entry(full_path, key)
+              @file_queue << build_upload_entry(full_path, key, stat)
             end
           end
         end
@@ -264,9 +265,18 @@ module Aws
           def initialize(opts = {})
             @path = opts[:path]
             @params = opts[:params]
+            @root = opts[:root]
+            @relative_path = opts[:relative_path]
+            @listed_stat = opts[:listed_stat]
           end
 
           attr_reader :path, :params
+
+          def with_source(&block)
+            return yield(@path) unless @listed_stat
+
+            ConfinedFile.open(@root, @relative_path, @listed_stat, &block)
+          end
         end
       end
     end

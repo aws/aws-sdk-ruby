@@ -8,6 +8,24 @@
 module Aws::LakeFormation
   module Types
 
+    class AccessContribution
+      attr_accessor principal: Types::DataLakePrincipal
+      attr_accessor resource: Types::Resource
+      attr_accessor actions: ::Array[("ALL" | "SELECT" | "ALTER" | "DROP" | "DELETE" | "INSERT" | "DESCRIBE" | "CREATE_DATABASE" | "CREATE_TABLE" | "DATA_LOCATION_ACCESS" | "CREATE_LF_TAG" | "ASSOCIATE" | "GRANT_WITH_LF_TAG_EXPRESSION" | "CREATE_LF_TAG_EXPRESSION" | "CREATE_CATALOG" | "SUPER_USER" | "EXECUTE")]
+      attr_accessor issuing_source: ::String
+      attr_accessor condition: Types::Condition
+      SENSITIVE: []
+    end
+
+    class AccessDecision
+      attr_accessor principal: Types::DataLakePrincipal
+      attr_accessor authorized_actions: ::Array[("ALL" | "SELECT" | "ALTER" | "DROP" | "DELETE" | "INSERT" | "DESCRIBE" | "CREATE_DATABASE" | "CREATE_TABLE" | "DATA_LOCATION_ACCESS" | "CREATE_LF_TAG" | "ASSOCIATE" | "GRANT_WITH_LF_TAG_EXPRESSION" | "CREATE_LF_TAG_EXPRESSION" | "CREATE_CATALOG" | "SUPER_USER" | "EXECUTE")]
+      attr_accessor select_action_details: Types::SelectActionDetails
+      attr_accessor contributing_grants: ::Array[Types::AccessContribution]
+      attr_accessor contributing_rls_policies: ::Array[Types::RLSContribution]
+      SENSITIVE: []
+    end
+
     class AccessDeniedException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -41,9 +59,22 @@ module Aws::LakeFormation
       SENSITIVE: []
     end
 
+    class AnalyzeAccessRequest
+      attr_accessor principal: Types::DataLakePrincipal
+      attr_accessor groups: ::Array[::String]
+      attr_accessor context_attributes: ::Array[Types::ContextAttribute]
+      attr_accessor resource: Types::Resource
+      SENSITIVE: []
+    end
+
+    class AnalyzeAccessResponse
+      attr_accessor access_decision: Types::AccessDecision
+      SENSITIVE: []
+    end
+
     class AnyResource
       attr_accessor catalog_id: ::String
-      attr_accessor resource_type: ("TABLE")
+      attr_accessor resource_type: ("TABLE" | "ALL")
       SENSITIVE: []
     end
 
@@ -131,6 +162,12 @@ module Aws::LakeFormation
       SENSITIVE: []
     end
 
+    class CellFilter
+      attr_accessor column_name: ::String
+      attr_accessor row_filter_expression: ::String
+      SENSITIVE: []
+    end
+
     class Column
       attr_accessor name: ::String
       attr_accessor type: ::String
@@ -170,6 +207,13 @@ module Aws::LakeFormation
 
     class ConflictException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ContextAttribute
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      attr_accessor provider_type: ("IAM" | "IDP")
       SENSITIVE: []
     end
 
@@ -272,6 +316,7 @@ module Aws::LakeFormation
       attr_accessor allow_full_table_external_data_access: bool
       attr_accessor external_data_filtering_allow_list: ::Array[Types::DataLakePrincipal]
       attr_accessor authorized_session_tag_value_list: ::Array[::String]
+      attr_accessor idp_settings: Types::IdpSettings
       SENSITIVE: []
     end
 
@@ -456,6 +501,17 @@ module Aws::LakeFormation
     class ExternalFilteringConfiguration
       attr_accessor status: ("ENABLED" | "DISABLED")
       attr_accessor authorized_targets: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class FederationSourceException
+      attr_accessor federation_source_error_code: ("AccessDeniedException" | "ThrottlingException" | "InvalidInputException" | "InvalidResponseException" | "EntityNotFoundException" | "OperationNotSupportedException" | "InternalServiceException")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class FederationSourceRetryableException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -724,6 +780,12 @@ module Aws::LakeFormation
     end
 
     class GrantPermissionsResponse < Aws::EmptyStructure
+    end
+
+    class IdpSettings
+      attr_accessor scope: ::Array[Types::DataLakePrincipal]
+      attr_accessor use_iam_role_grants: bool
+      SENSITIVE: []
     end
 
     class InternalServiceException
@@ -1008,11 +1070,22 @@ module Aws::LakeFormation
       SENSITIVE: []
     end
 
+    class RLSContribution
+      attr_accessor principal: Types::DataLakePrincipal
+      attr_accessor resource: Types::Resource
+      attr_accessor policy_name: ::String
+      attr_accessor issuing_source: ::String
+      attr_accessor condition: Types::Condition
+      SENSITIVE: []
+    end
+
     class RLSPolicy
       attr_accessor catalog_id: ::String
       attr_accessor name: ::String
       attr_accessor attachment_columns: ::Array[Types::Column]
       attr_accessor filter_expression: ::String
+      attr_accessor status: ("VALID" | "INVALID")
+      attr_accessor status_reason: ("REFERENCED_UDF_DELETED" | "REFERENCED_LOOKUP_TABLE_DELETED")
       SENSITIVE: []
     end
 
@@ -1156,6 +1229,13 @@ module Aws::LakeFormation
     class SearchTablesByLFTagsResponse
       attr_accessor next_token: ::String
       attr_accessor table_list: ::Array[Types::TaggedTable]
+      SENSITIVE: []
+    end
+
+    class SelectActionDetails
+      attr_accessor authorized_columns: ::Array[::String]
+      attr_accessor row_filter: Types::RowFilter
+      attr_accessor cell_filters: ::Array[Types::CellFilter]
       SENSITIVE: []
     end
 

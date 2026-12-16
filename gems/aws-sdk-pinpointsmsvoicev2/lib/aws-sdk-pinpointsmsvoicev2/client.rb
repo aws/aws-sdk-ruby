@@ -491,9 +491,9 @@ module Aws::PinpointSMSVoiceV2
 
     # Associates the specified origination identity with a pool.
     #
-    # If the origination identity is a phone number and is already
-    # associated with another pool, an error is returned. A sender ID can be
-    # associated with multiple pools.
+    # If the origination identity is a phone number or an Amazon Web
+    # Services RCS Agent and is already associated with another pool, an
+    # error is returned. A sender ID can be associated with multiple pools.
     #
     # If the origination identity configuration doesn't match the pool's
     # configuration, an error is returned.
@@ -512,10 +512,11 @@ module Aws::PinpointSMSVoiceV2
     #
     # @option params [required, String] :origination_identity
     #   The origination identity to use, such as PhoneNumberId,
-    #   PhoneNumberArn, SenderId, or SenderIdArn. You can use
-    #   DescribePhoneNumbers to find the values for PhoneNumberId and
-    #   PhoneNumberArn, while DescribeSenderIds can be used to get the values
-    #   for SenderId and SenderIdArn.
+    #   PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS
+    #   Agent ARN. You can use DescribePhoneNumbers to find the values for
+    #   PhoneNumberId and PhoneNumberArn, DescribeSenderIds to get the values
+    #   for SenderId and SenderIdArn, and DescribeRcsAgents to get the Amazon
+    #   Web Services RCS Agent ARN.
     #
     #   If you are using a shared End User Messaging SMS resource then you
     #   must use the full Amazon Resource Name(ARN).
@@ -1103,9 +1104,10 @@ module Aws::PinpointSMSVoiceV2
     # protection isn't inherited from the origination identity and defaults
     # to false.
     #
-    # If the origination identity is a phone number and is already
-    # associated with another pool, an error is returned. A sender ID can be
-    # associated with multiple pools.
+    # A phone number or an Amazon Web Services RCS Agent can belong to only
+    # one pool. If the origination identity you specify already belongs to
+    # another pool, this operation returns an error. A sender ID can belong
+    # to multiple pools.
     #
     # @option params [required, String] :origination_identity
     #   The origination identity to use such as a PhoneNumberId,
@@ -1417,7 +1419,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_arn #=> String
     #   resp.registration_id #=> String
     #   resp.registration_type #=> String
-    #   resp.registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "CLOSED", "DELETED"
+    #   resp.registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "ARCHIVED", "CLOSED", "DELETED"
     #   resp.current_version_number #=> Integer
     #   resp.additional_attributes #=> Hash
     #   resp.additional_attributes["String"] #=> String
@@ -1579,7 +1581,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_arn #=> String
     #   resp.registration_id #=> String
     #   resp.version_number #=> Integer
-    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW"
+    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW", "PARTIALLY_APPROVED"
     #   resp.registration_version_status_history.draft_timestamp #=> Time
     #   resp.registration_version_status_history.submitted_timestamp #=> Time
     #   resp.registration_version_status_history.aws_reviewing_timestamp #=> Time
@@ -2425,7 +2427,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_arn #=> String
     #   resp.registration_id #=> String
     #   resp.registration_type #=> String
-    #   resp.registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "CLOSED", "DELETED"
+    #   resp.registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "ARCHIVED", "CLOSED", "DELETED"
     #   resp.current_version_number #=> Integer
     #   resp.approved_version_number #=> Integer
     #   resp.latest_denied_version_number #=> Integer
@@ -4097,7 +4099,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_id #=> String
     #   resp.registration_versions #=> Array
     #   resp.registration_versions[0].version_number #=> Integer
-    #   resp.registration_versions[0].registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW"
+    #   resp.registration_versions[0].registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW", "PARTIALLY_APPROVED"
     #   resp.registration_versions[0].registration_version_status_history.draft_timestamp #=> Time
     #   resp.registration_versions[0].registration_version_status_history.submitted_timestamp #=> Time
     #   resp.registration_versions[0].registration_version_status_history.aws_reviewing_timestamp #=> Time
@@ -4168,7 +4170,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registrations[0].registration_arn #=> String
     #   resp.registrations[0].registration_id #=> String
     #   resp.registrations[0].registration_type #=> String
-    #   resp.registrations[0].registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "CLOSED", "DELETED"
+    #   resp.registrations[0].registration_status #=> String, one of "CREATED", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "PROVISIONING", "COMPLETE", "REQUIRES_UPDATES", "ARCHIVED", "CLOSED", "DELETED"
     #   resp.registrations[0].current_version_number #=> Integer
     #   resp.registrations[0].approved_version_number #=> Integer
     #   resp.registrations[0].latest_denied_version_number #=> Integer
@@ -4518,7 +4520,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_arn #=> String
     #   resp.registration_id #=> String
     #   resp.version_number #=> Integer
-    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW"
+    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW", "PARTIALLY_APPROVED"
     #   resp.registration_version_status_history.draft_timestamp #=> Time
     #   resp.registration_version_status_history.submitted_timestamp #=> Time
     #   resp.registration_version_status_history.aws_reviewing_timestamp #=> Time
@@ -6981,7 +6983,7 @@ module Aws::PinpointSMSVoiceV2
     #   resp.registration_arn #=> String
     #   resp.registration_id #=> String
     #   resp.version_number #=> Integer
-    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW"
+    #   resp.registration_version_status #=> String, one of "DRAFT", "SUBMITTED", "AWS_REVIEWING", "REVIEWING", "REQUIRES_AUTHENTICATION", "APPROVED", "DISCARDED", "DENIED", "REVOKED", "ARCHIVED", "REQUIRES_OFFLINE_REVIEW", "PARTIALLY_APPROVED"
     #   resp.registration_version_status_history.draft_timestamp #=> Time
     #   resp.registration_version_status_history.submitted_timestamp #=> Time
     #   resp.registration_version_status_history.aws_reviewing_timestamp #=> Time
@@ -7835,7 +7837,7 @@ module Aws::PinpointSMSVoiceV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-pinpointsmsvoicev2'
-      context[:gem_version] = '1.77.0'
+      context[:gem_version] = '1.81.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

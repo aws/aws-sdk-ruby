@@ -236,6 +236,7 @@ module Aws
 
       type environment_configuration_user_parameter = {
       environment_id: ::String?,
+      environment_blueprint_id: ::String?,
       environment_resolved_account: {
         aws_account_id: ::String,
         region_name: ::String,
@@ -310,6 +311,21 @@ module Aws
       }?,
       glossary_term_enforcement_detail: {
         required_glossary_term_ids: Array[::String]?
+      }?
+    }
+
+      type subscribed_principal_input = {
+      project: {
+        identifier: ::String?
+      }?,
+      user: {
+        identifier: ::String?
+      }?,
+      group: {
+        identifier: ::String?
+      }?,
+      iam: {
+        identifier: ::String?
       }?
     }
 

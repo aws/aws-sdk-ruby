@@ -63,7 +63,32 @@ module Aws::RDS
       data[:allocated_storage]
     end
 
-    # Specifies the status of this DB snapshot.
+    # The status of this DB snapshot. Valid statuses are the following:
+    #
+    # * `available` - The DB snapshot is complete. You can restore from it,
+    #   copy it, or share it.
+    #
+    # * `creating` - Amazon RDS is creating the DB snapshot or copying data
+    #   into it.
+    #
+    # * `pending` - A cross-Region copy of the DB snapshot is scheduled but
+    #   hasn't started yet.
+    #
+    # * `upgrading` - Amazon RDS is upgrading the engine version of the DB
+    #   snapshot.
+    #
+    # * `sharing` - Amazon RDS is modifying the accounts that the RDS Custom
+    #   DB snapshot is shared with.
+    #
+    # * `deleted` - Amazon RDS is deleting the DB snapshot. The
+    #   `DeleteDBSnapshot` operation returns this status.
+    #
+    # * `failed` - The DB snapshot couldn't be created, copied, or
+    #   upgraded. You can delete the DB snapshot.
+    #
+    # * `unavailable` - The DB snapshot can't be used, for example because
+    #   the snapshot is corrupted. You can't recover the DB snapshot from
+    #   this state.
     # @return [String]
     def status
       data[:status]
@@ -840,6 +865,7 @@ module Aws::RDS
     #         ],
     #       },
     #     ],
+    #     kms_key_id: "String",
     #     manage_master_user_password: false,
     #     master_user_secret_kms_key_id: "String",
     #   })
@@ -1481,6 +1507,40 @@ module Aws::RDS
     #   * `auto-backup` - The DB instance's automated backup.
     #
     #   ^
+    # @option options [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier to use to encrypt the
+    #   restored DB instance.
+    #
+    #   The Amazon Web Services KMS key identifier is the key ARN, key ID,
+    #   alias ARN, or alias name for the KMS key. To use a KMS key in a
+    #   different Amazon Web Services account, specify the key ARN or alias
+    #   ARN.
+    #
+    #   If you specify a value for the `KmsKeyId` parameter, Amazon RDS
+    #   encrypts the restored DB instance with the specified KMS key. You can
+    #   use this parameter to do the following:
+    #
+    #   * Encrypt a DB instance that you restore from an unencrypted DB
+    #     snapshot.
+    #
+    #   * Re-encrypt the restored DB instance with a different KMS key from
+    #     the one that encrypts the DB snapshot.
+    #
+    #   If you don't specify a value for the `KmsKeyId` parameter, the
+    #   following occurs:
+    #
+    #   * If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then
+    #     Amazon RDS encrypts the restored DB instance with the KMS key that
+    #     was used to encrypt the DB snapshot.
+    #
+    #   * If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then
+    #     the restored DB instance isn't encrypted.
+    #
+    #   <note markdown="1"> If you restore from an encrypted DB snapshot that's shared from
+    #   another Amazon Web Services account, then you must specify a value for
+    #   this parameter.
+    #
+    #    </note>
     # @option options [Boolean] :manage_master_user_password
     #   Specifies whether to manage the master user password with Amazon Web
     #   Services Secrets Manager in the restored DB instance.

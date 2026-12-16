@@ -105,6 +105,59 @@ module Aws
                                                              ) -> _AssociateAwsTrainingCertificationEmailDomainResponseSuccess
                                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateAwsTrainingCertificationEmailDomainResponseSuccess
 
+      interface _AssociateBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateBusinessPlanResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#associate_business_plan-instance_method
+      def associate_business_plan: (
+                                     catalog: ::String,
+                                     plan_identifier: ::String,
+                                     plan_item_id: ::String,
+                                     association_resource_identifier: ::String
+                                   ) -> _AssociateBusinessPlanResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateBusinessPlanResponseSuccess
+
+      interface _CancelBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelBusinessPlanResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def name: () -> ::String
+        def ended_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def analysis_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#cancel_business_plan-instance_method
+      def cancel_business_plan: (
+                                  catalog: ::String,
+                                  identifier: ::String,
+                                  ?client_token: ::String
+                                ) -> _CancelBusinessPlanResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelBusinessPlanResponseSuccess
+
+      interface _CancelBusinessPlanSubmissionTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelBusinessPlanSubmissionTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def task_id: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def error_detail_list: () -> ::Array[Types::BusinessPlanErrorDetail]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#cancel_business_plan_submission_task-instance_method
+      def cancel_business_plan_submission_task: (
+                                                  catalog: ::String,
+                                                  plan_identifier: ::String,
+                                                  ?client_token: ::String,
+                                                  task_id: ::String
+                                                ) -> _CancelBusinessPlanSubmissionTaskResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelBusinessPlanSubmissionTaskResponseSuccess
+
       interface _CancelConnectionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CancelConnectionResponse]
         def catalog: () -> ::String
@@ -170,6 +223,77 @@ module Aws
                                       ) -> _CancelProfileUpdateTaskResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelProfileUpdateTaskResponseSuccess
 
+      interface _CreateBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateBusinessPlanResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def name: () -> ::String
+        def ended_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def analysis_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#create_business_plan-instance_method
+      def create_business_plan: (
+                                  catalog: ::String,
+                                  ?client_token: ::String,
+                                  name: ::String,
+                                  ?ended_at: ::Time,
+                                  location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                  ?analysis_document: ::String,
+                                  ?tags: Array[
+                                    {
+                                      key: ::String,
+                                      value: ::String
+                                    }
+                                  ]
+                                ) -> _CreateBusinessPlanResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBusinessPlanResponseSuccess
+
+      interface _CreateBusinessPlanItemResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateBusinessPlanItemResponse]
+        def plan_id: () -> ::String
+        def plan_arn: () -> ::String
+        def plan_item_id: () -> ::String
+        def catalog: () -> ::String
+        def type: () -> ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+        def name: () -> ::String
+        def owner: () -> ::String
+        def status: () -> ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+        def completion_status: () -> ("COMPLETED" | "DID_NOT_MEET")
+        def stage: () -> ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+        def due_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def parent_item_id: () -> ::String
+        def contributes_to_item_ids: () -> ::Array[::String]
+        def keywords: () -> ::Array[::String]
+        def detail: () -> untyped
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#create_business_plan_item-instance_method
+      def create_business_plan_item: (
+                                       catalog: ::String,
+                                       plan_identifier: ::String,
+                                       type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL"),
+                                       name: ::String,
+                                       ?status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE"),
+                                       ?owner: ::String,
+                                       ?location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                       ?stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD"),
+                                       ?due_at: ::Time,
+                                       ?parent_item_id: ::String,
+                                       ?contributes_to_item_ids: Array[::String],
+                                       ?keywords: Array[::String],
+                                       detail: {
+                                       },
+                                       ?client_token: ::String
+                                     ) -> _CreateBusinessPlanItemResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBusinessPlanItemResponseSuccess
+
       interface _CreateConnectionInvitationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateConnectionInvitationResponse]
         def catalog: () -> ::String
@@ -232,6 +356,33 @@ module Aws
                           ) -> _CreatePartnerResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePartnerResponseSuccess
 
+      interface _DeleteBusinessPlanAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBusinessPlanAttachmentResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def attachment: () -> Types::AttachmentSummary
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#delete_business_plan_attachment-instance_method
+      def delete_business_plan_attachment: (
+                                             catalog: ::String,
+                                             plan_identifier: ::String,
+                                             file_name: ::String,
+                                             ?client_token: ::String
+                                           ) -> _DeleteBusinessPlanAttachmentResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBusinessPlanAttachmentResponseSuccess
+
+      interface _DeleteBusinessPlanItemResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBusinessPlanItemResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#delete_business_plan_item-instance_method
+      def delete_business_plan_item: (
+                                       catalog: ::String,
+                                       plan_identifier: ::String,
+                                       plan_item_id: ::String
+                                     ) -> _DeleteBusinessPlanItemResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBusinessPlanItemResponseSuccess
+
       interface _DisassociateAwsTrainingCertificationEmailDomainResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateAwsTrainingCertificationEmailDomainResponse]
       end
@@ -243,6 +394,18 @@ module Aws
                                                                   domain_name: ::String
                                                                 ) -> _DisassociateAwsTrainingCertificationEmailDomainResponseSuccess
                                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateAwsTrainingCertificationEmailDomainResponseSuccess
+
+      interface _DisassociateBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateBusinessPlanResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#disassociate_business_plan-instance_method
+      def disassociate_business_plan: (
+                                        catalog: ::String,
+                                        plan_identifier: ::String,
+                                        plan_item_id: ::String,
+                                        association_resource_identifier: ::String
+                                      ) -> _DisassociateBusinessPlanResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateBusinessPlanResponseSuccess
 
       interface _GetAllianceLeadContactResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetAllianceLeadContactResponse]
@@ -257,6 +420,136 @@ module Aws
                                        identifier: ::String
                                      ) -> _GetAllianceLeadContactResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAllianceLeadContactResponseSuccess
+
+      interface _GetBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def name: () -> ::String
+        def ended_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def analysis_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan-instance_method
+      def get_business_plan: (
+                               catalog: ::String,
+                               identifier: ::String
+                             ) -> _GetBusinessPlanResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanResponseSuccess
+
+      interface _GetBusinessPlanAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanAttachmentResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def attachment: () -> Types::AttachmentDetail
+        def download_url: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_attachment-instance_method
+      def get_business_plan_attachment: (
+                                          catalog: ::String,
+                                          plan_identifier: ::String,
+                                          file_name: ::String
+                                        ) -> _GetBusinessPlanAttachmentResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanAttachmentResponseSuccess
+
+      interface _GetBusinessPlanAttachmentImportTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanAttachmentImportTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def task_id: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+        def file_name: () -> ::String
+        def plan_item_id: () -> ::String
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def error_detail_list: () -> ::Array[Types::BusinessPlanErrorDetail]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_attachment_import_task-instance_method
+      def get_business_plan_attachment_import_task: (
+                                                      catalog: ::String,
+                                                      plan_identifier: ::String,
+                                                      task_id: ::String
+                                                    ) -> _GetBusinessPlanAttachmentImportTaskResponseSuccess
+                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanAttachmentImportTaskResponseSuccess
+
+      interface _GetBusinessPlanItemResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanItemResponse]
+        def plan_id: () -> ::String
+        def plan_arn: () -> ::String
+        def plan_item_id: () -> ::String
+        def catalog: () -> ::String
+        def type: () -> ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+        def name: () -> ::String
+        def owner: () -> ::String
+        def status: () -> ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+        def completion_status: () -> ("COMPLETED" | "DID_NOT_MEET")
+        def stage: () -> ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+        def due_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def parent_item_id: () -> ::String
+        def contributes_to_item_ids: () -> ::Array[::String]
+        def keywords: () -> ::Array[::String]
+        def detail: () -> untyped
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_item-instance_method
+      def get_business_plan_item: (
+                                    catalog: ::String,
+                                    plan_identifier: ::String,
+                                    plan_item_id: ::String
+                                  ) -> _GetBusinessPlanItemResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanItemResponseSuccess
+
+      interface _GetBusinessPlanItemSchemaResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanItemSchemaResponse]
+        def plan_id: () -> ::String
+        def plan_arn: () -> ::String
+        def catalog: () -> ::String
+        def schema: () -> untyped
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_item_schema-instance_method
+      def get_business_plan_item_schema: (
+                                           catalog: ::String,
+                                           plan_identifier: ::String
+                                         ) -> _GetBusinessPlanItemSchemaResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanItemSchemaResponseSuccess
+
+      interface _GetBusinessPlanSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanSettingsResponse]
+        def allow_aws_engagement: () -> ("ENABLED" | "DISABLED")
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_settings-instance_method
+      def get_business_plan_settings: (
+                                        catalog: ::String
+                                      ) -> _GetBusinessPlanSettingsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanSettingsResponseSuccess
+
+      interface _GetBusinessPlanSubmissionTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetBusinessPlanSubmissionTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def task_id: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def error_detail_list: () -> ::Array[Types::BusinessPlanErrorDetail]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#get_business_plan_submission_task-instance_method
+      def get_business_plan_submission_task: (
+                                               catalog: ::String,
+                                               plan_identifier: ::String,
+                                               task_id: ::String
+                                             ) -> _GetBusinessPlanSubmissionTaskResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBusinessPlanSubmissionTaskResponseSuccess
 
       interface _GetConnectionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetConnectionResponse]
@@ -432,6 +725,119 @@ module Aws
                             ) -> _GetVerificationResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetVerificationResponseSuccess
 
+      interface _ListBusinessPlanAssociationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanAssociationsResponse]
+        def associations: () -> ::Array[Types::AssociationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_associations-instance_method
+      def list_business_plan_associations: (
+                                             catalog: ::String,
+                                             ?max_results: ::Integer,
+                                             ?next_token: ::String,
+                                             ?plan_identifier: ::String,
+                                             ?association_resource_identifier: ::String
+                                           ) -> _ListBusinessPlanAssociationsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanAssociationsResponseSuccess
+
+      interface _ListBusinessPlanAttachmentImportTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanAttachmentImportTasksResponse]
+        def tasks: () -> ::Array[Types::BusinessPlanAttachmentImportTask]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_attachment_import_tasks-instance_method
+      def list_business_plan_attachment_import_tasks: (
+                                                        catalog: ::String,
+                                                        plan_identifier: ::String,
+                                                        ?max_results: ::Integer,
+                                                        ?next_token: ::String
+                                                      ) -> _ListBusinessPlanAttachmentImportTasksResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanAttachmentImportTasksResponseSuccess
+
+      interface _ListBusinessPlanAttachmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanAttachmentsResponse]
+        def attachment_summary_list: () -> ::Array[Types::AttachmentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_attachments-instance_method
+      def list_business_plan_attachments: (
+                                            catalog: ::String,
+                                            plan_identifier: ::String,
+                                            ?plan_item_id: ::String,
+                                            ?max_results: ::Integer,
+                                            ?next_token: ::String
+                                          ) -> _ListBusinessPlanAttachmentsResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanAttachmentsResponseSuccess
+
+      interface _ListBusinessPlanHistoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanHistoryResponse]
+        def entries: () -> ::Array[Types::BusinessPlanHistoryEntry]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_history-instance_method
+      def list_business_plan_history: (
+                                        catalog: ::String,
+                                        plan_identifier: ::String,
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String,
+                                        ?scope: ("PLAN" | "ITEM"),
+                                        ?plan_item_id: ::String,
+                                        ?type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+                                      ) -> _ListBusinessPlanHistoryResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanHistoryResponseSuccess
+
+      interface _ListBusinessPlanItemsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanItemsResponse]
+        def business_plan_item_summary_list: () -> ::Array[Types::BusinessPlanItemSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_items-instance_method
+      def list_business_plan_items: (
+                                      catalog: ::String,
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String,
+                                      ?plan_identifier: ::String,
+                                      ?type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL"),
+                                      ?status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE"),
+                                      ?location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                      ?parent_item_id: ::String,
+                                      ?contribution_by_item_id: ::String,
+                                      ?contribution_to_item_id: ::String
+                                    ) -> _ListBusinessPlanItemsResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanItemsResponseSuccess
+
+      interface _ListBusinessPlanSubmissionTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlanSubmissionTasksResponse]
+        def tasks: () -> ::Array[Types::BusinessPlanSubmissionTask]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plan_submission_tasks-instance_method
+      def list_business_plan_submission_tasks: (
+                                                 catalog: ::String,
+                                                 plan_identifier: ::String,
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String
+                                               ) -> _ListBusinessPlanSubmissionTasksResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlanSubmissionTasksResponseSuccess
+
+      interface _ListBusinessPlansResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListBusinessPlansResponse]
+        def business_plan_summary_list: () -> ::Array[Types::BusinessPlanSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#list_business_plans-instance_method
+      def list_business_plans: (
+                                 catalog: ::String,
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String,
+                                 ?status: ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW"),
+                                 ?name: ::String,
+                                 ?location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                 ?ended_after: ::Time,
+                                 ?ended_before: ::Time
+                               ) -> _ListBusinessPlansResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListBusinessPlansResponseSuccess
+
       interface _ListConnectionInvitationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListConnectionInvitationsResponse]
         def connection_invitation_summaries: () -> ::Array[Types::ConnectionInvitationSummary]
@@ -508,6 +914,19 @@ module Aws
                                      ) -> _PutAllianceLeadContactResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAllianceLeadContactResponseSuccess
 
+      interface _PutBusinessPlanSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutBusinessPlanSettingsResponse]
+        def allow_aws_engagement: () -> ("ENABLED" | "DISABLED")
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#put_business_plan_settings-instance_method
+      def put_business_plan_settings: (
+                                        catalog: ::String,
+                                        ?allow_aws_engagement: ("ENABLED" | "DISABLED"),
+                                        ?client_token: ::String
+                                      ) -> _PutBusinessPlanSettingsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutBusinessPlanSettingsResponseSuccess
+
       interface _PutProfileVisibilityResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutProfileVisibilityResponse]
         def catalog: () -> ::String
@@ -559,6 +978,48 @@ module Aws
                                           email: ::String
                                         ) -> _SendEmailVerificationCodeResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SendEmailVerificationCodeResponseSuccess
+
+      interface _StartBusinessPlanAttachmentImportTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartBusinessPlanAttachmentImportTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def task_id: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+        def file_name: () -> ::String
+        def plan_item_id: () -> ::String
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def error_detail_list: () -> ::Array[Types::BusinessPlanErrorDetail]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#start_business_plan_attachment_import_task-instance_method
+      def start_business_plan_attachment_import_task: (
+                                                        catalog: ::String,
+                                                        plan_identifier: ::String,
+                                                        file_url: ::String,
+                                                        ?plan_item_id: ::String,
+                                                        ?client_token: ::String
+                                                      ) -> _StartBusinessPlanAttachmentImportTaskResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartBusinessPlanAttachmentImportTaskResponseSuccess
+
+      interface _StartBusinessPlanSubmissionTaskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartBusinessPlanSubmissionTaskResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def task_id: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "CANCELED")
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def error_detail_list: () -> ::Array[Types::BusinessPlanErrorDetail]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#start_business_plan_submission_task-instance_method
+      def start_business_plan_submission_task: (
+                                                 catalog: ::String,
+                                                 plan_identifier: ::String,
+                                                 ?client_token: ::String
+                                               ) -> _StartBusinessPlanSubmissionTaskResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartBusinessPlanSubmissionTaskResponseSuccess
 
       interface _StartProfileUpdateTaskResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartProfileUpdateTaskResponse]
@@ -695,6 +1156,71 @@ module Aws
                             tag_keys: Array[::String]
                           ) -> _UntagResourceResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateBusinessPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateBusinessPlanResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def catalog: () -> ::String
+        def name: () -> ::String
+        def ended_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def analysis_document: () -> ::String
+        def status: () -> ("DRAFT" | "ACTIVE" | "CANCELED" | "COMPLETED" | "IN_REVIEW")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#update_business_plan-instance_method
+      def update_business_plan: (
+                                  catalog: ::String,
+                                  identifier: ::String,
+                                  ?name: ::String,
+                                  ?ended_at: ::Time,
+                                  ?location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                  ?analysis_document: ::String
+                                ) -> _UpdateBusinessPlanResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateBusinessPlanResponseSuccess
+
+      interface _UpdateBusinessPlanItemResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateBusinessPlanItemResponse]
+        def plan_id: () -> ::String
+        def plan_arn: () -> ::String
+        def plan_item_id: () -> ::String
+        def catalog: () -> ::String
+        def type: () -> ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL")
+        def name: () -> ::String
+        def owner: () -> ::String
+        def status: () -> ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE")
+        def completion_status: () -> ("COMPLETED" | "DID_NOT_MEET")
+        def stage: () -> ("BUILD" | "MARKET" | "SELL" | "ONBOARD")
+        def due_at: () -> ::Time
+        def location: () -> ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW")
+        def parent_item_id: () -> ::String
+        def contributes_to_item_ids: () -> ::Array[::String]
+        def keywords: () -> ::Array[::String]
+        def detail: () -> untyped
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/PartnerCentralAccount/Client.html#update_business_plan_item-instance_method
+      def update_business_plan_item: (
+                                       catalog: ::String,
+                                       plan_identifier: ::String,
+                                       ?type: ("GOAL" | "KPI" | "INITIATIVE" | "ACTIVITY" | "PARTNERSHIP_GOAL" | "STRATEGIC_GOAL"),
+                                       name: ::String,
+                                       ?status: ("NOT_STARTED" | "ON_TRACK" | "AT_RISK" | "DROPPED" | "COMPLETED" | "MISSED" | "NOT_COMPLETE"),
+                                       ?owner: ::String,
+                                       ?location: ("GLOBAL" | "ASIA_PACIFIC_AND_JAPAN" | "EUROPE_MIDDLE_EAST_AND_AFRICA" | "GREATER_CHINA" | "LATIN_AMERICA" | "NORTH_AMERICA" | "AUSTRALIA_AND_NEW_ZEALAND" | "BRAZIL_SUB_REGION" | "CANADA_SUB_REGION" | "CHINA_MAINLAND_AND_HONG_KONG" | "EUROPE_CENTRAL" | "EUROPE_NORTH" | "EUROPE_SOUTH" | "FRANCE_SUB_REGION" | "GERMANY_SUB_REGION" | "INDIA_SUB_REGION" | "ISRAEL_SUB_REGION" | "JAPAN_SUB_REGION" | "KOREA_SUB_REGION" | "MEXICO_SUB_REGION" | "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY" | "NORTHERN_LATIN_AMERICA" | "SOUTHEAST_ASIA" | "SOUTHERN_LATIN_AMERICA" | "SUB_SAHARAN_AFRICA" | "TAIWAN_SUB_REGION" | "UNITED_KINGDOM_AND_IRELAND" | "UNITED_STATES_SUB_REGION" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CD" | "CF" | "CG" | "CH" | "CI" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"),
+                                       ?stage: ("BUILD" | "MARKET" | "SELL" | "ONBOARD"),
+                                       ?due_at: ::Time,
+                                       ?parent_item_id: ::String,
+                                       ?contributes_to_item_ids: Array[::String],
+                                       ?keywords: Array[::String],
+                                       ?detail: {
+                                       },
+                                       plan_item_id: ::String
+                                     ) -> _UpdateBusinessPlanItemResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateBusinessPlanItemResponseSuccess
 
       interface _UpdateConnectionPreferencesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateConnectionPreferencesResponse]

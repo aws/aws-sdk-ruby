@@ -184,6 +184,8 @@ module Aws::MediaTailor
     PrefetchRetrieval = Shapes::StructureShape.new(name: 'PrefetchRetrieval')
     PrefetchSchedule = Shapes::StructureShape.new(name: 'PrefetchSchedule')
     PrefetchScheduleType = Shapes::StringShape.new(name: 'PrefetchScheduleType')
+    ProgramStartEndMarkers = Shapes::StructureShape.new(name: 'ProgramStartEndMarkers')
+    ProgramStartEndMarkersSegmentationUpidString = Shapes::StringShape.new(name: 'ProgramStartEndMarkersSegmentationUpidString')
     PutChannelPolicyRequest = Shapes::StructureShape.new(name: 'PutChannelPolicyRequest')
     PutChannelPolicyResponse = Shapes::StructureShape.new(name: 'PutChannelPolicyResponse')
     PutFunctionRequest = Shapes::StructureShape.new(name: 'PutFunctionRequest')
@@ -203,10 +205,12 @@ module Aws::MediaTailor
     ScheduleConfiguration = Shapes::StructureShape.new(name: 'ScheduleConfiguration')
     ScheduleEntry = Shapes::StructureShape.new(name: 'ScheduleEntry')
     ScheduleEntryType = Shapes::StringShape.new(name: 'ScheduleEntryType')
+    Scte35Markers = Shapes::StructureShape.new(name: 'Scte35Markers')
     SecretsManagerAccessTokenConfiguration = Shapes::StructureShape.new(name: 'SecretsManagerAccessTokenConfiguration')
     SegmentDeliveryConfiguration = Shapes::StructureShape.new(name: 'SegmentDeliveryConfiguration')
     SegmentationDescriptor = Shapes::StructureShape.new(name: 'SegmentationDescriptor')
     SegmentationDescriptorList = Shapes::ListShape.new(name: 'SegmentationDescriptorList')
+    SegmentationUpidTypeValue = Shapes::IntegerShape.new(name: 'SegmentationUpidTypeValue')
     SequentialExecutorConfiguration = Shapes::StructureShape.new(name: 'SequentialExecutorConfiguration')
     SlateSource = Shapes::StructureShape.new(name: 'SlateSource')
     SourceLocation = Shapes::StructureShape.new(name: 'SourceLocation')
@@ -336,6 +340,7 @@ module Aws::MediaTailor
     AlternateMedia.add_member(:scheduled_start_time_millis, Shapes::ShapeRef.new(shape: __long, location_name: "ScheduledStartTimeMillis"))
     AlternateMedia.add_member(:ad_breaks, Shapes::ShapeRef.new(shape: __listOfAdBreak, location_name: "AdBreaks"))
     AlternateMedia.add_member(:duration_millis, Shapes::ShapeRef.new(shape: __long, location_name: "DurationMillis"))
+    AlternateMedia.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     AlternateMedia.struct_class = Types::AlternateMedia
 
     AudienceMedia.add_member(:audience, Shapes::ShapeRef.new(shape: __string, location_name: "Audience"))
@@ -506,6 +511,7 @@ module Aws::MediaTailor
     CreateProgramRequest.add_member(:source_location_name, Shapes::ShapeRef.new(shape: __string, required: true, location_name: "SourceLocationName"))
     CreateProgramRequest.add_member(:vod_source_name, Shapes::ShapeRef.new(shape: __string, location_name: "VodSourceName"))
     CreateProgramRequest.add_member(:audience_media, Shapes::ShapeRef.new(shape: __listOfAudienceMedia, location_name: "AudienceMedia"))
+    CreateProgramRequest.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     CreateProgramRequest.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     CreateProgramRequest.struct_class = Types::CreateProgramRequest
 
@@ -521,6 +527,7 @@ module Aws::MediaTailor
     CreateProgramResponse.add_member(:clip_range, Shapes::ShapeRef.new(shape: ClipRange, location_name: "ClipRange"))
     CreateProgramResponse.add_member(:duration_millis, Shapes::ShapeRef.new(shape: __long, location_name: "DurationMillis"))
     CreateProgramResponse.add_member(:audience_media, Shapes::ShapeRef.new(shape: __listOfAudienceMedia, location_name: "AudienceMedia"))
+    CreateProgramResponse.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     CreateProgramResponse.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     CreateProgramResponse.struct_class = Types::CreateProgramResponse
 
@@ -677,6 +684,7 @@ module Aws::MediaTailor
     DescribeProgramResponse.add_member(:clip_range, Shapes::ShapeRef.new(shape: ClipRange, location_name: "ClipRange"))
     DescribeProgramResponse.add_member(:duration_millis, Shapes::ShapeRef.new(shape: Long, location_name: "DurationMillis"))
     DescribeProgramResponse.add_member(:audience_media, Shapes::ShapeRef.new(shape: __listOfAudienceMedia, location_name: "AudienceMedia"))
+    DescribeProgramResponse.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     DescribeProgramResponse.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     DescribeProgramResponse.struct_class = Types::DescribeProgramResponse
 
@@ -1031,6 +1039,10 @@ module Aws::MediaTailor
     PrefetchSchedule.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     PrefetchSchedule.struct_class = Types::PrefetchSchedule
 
+    ProgramStartEndMarkers.add_member(:segmentation_upid_type, Shapes::ShapeRef.new(shape: SegmentationUpidTypeValue, required: true, location_name: "SegmentationUpidType"))
+    ProgramStartEndMarkers.add_member(:segmentation_upid, Shapes::ShapeRef.new(shape: ProgramStartEndMarkersSegmentationUpidString, required: true, location_name: "SegmentationUpid"))
+    ProgramStartEndMarkers.struct_class = Types::ProgramStartEndMarkers
+
     PutChannelPolicyRequest.add_member(:channel_name, Shapes::ShapeRef.new(shape: __string, required: true, location: "uri", location_name: "ChannelName"))
     PutChannelPolicyRequest.add_member(:policy, Shapes::ShapeRef.new(shape: __string, required: true, location_name: "Policy"))
     PutChannelPolicyRequest.struct_class = Types::PutChannelPolicyRequest
@@ -1175,7 +1187,11 @@ module Aws::MediaTailor
     ScheduleEntry.add_member(:source_location_name, Shapes::ShapeRef.new(shape: __string, required: true, location_name: "SourceLocationName"))
     ScheduleEntry.add_member(:vod_source_name, Shapes::ShapeRef.new(shape: __string, location_name: "VodSourceName"))
     ScheduleEntry.add_member(:audiences, Shapes::ShapeRef.new(shape: Audiences, location_name: "Audiences"))
+    ScheduleEntry.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     ScheduleEntry.struct_class = Types::ScheduleEntry
+
+    Scte35Markers.add_member(:program_start_end_markers, Shapes::ShapeRef.new(shape: ProgramStartEndMarkers, location_name: "ProgramStartEndMarkers"))
+    Scte35Markers.struct_class = Types::Scte35Markers
 
     SecretsManagerAccessTokenConfiguration.add_member(:header_name, Shapes::ShapeRef.new(shape: __string, location_name: "HeaderName"))
     SecretsManagerAccessTokenConfiguration.add_member(:secret_arn, Shapes::ShapeRef.new(shape: __string, location_name: "SecretArn"))
@@ -1308,6 +1324,7 @@ module Aws::MediaTailor
     UpdateProgramRequest.add_member(:program_name, Shapes::ShapeRef.new(shape: __string, required: true, location: "uri", location_name: "ProgramName"))
     UpdateProgramRequest.add_member(:schedule_configuration, Shapes::ShapeRef.new(shape: UpdateProgramScheduleConfiguration, required: true, location_name: "ScheduleConfiguration"))
     UpdateProgramRequest.add_member(:audience_media, Shapes::ShapeRef.new(shape: __listOfAudienceMedia, location_name: "AudienceMedia"))
+    UpdateProgramRequest.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     UpdateProgramRequest.struct_class = Types::UpdateProgramRequest
 
     UpdateProgramResponse.add_member(:ad_breaks, Shapes::ShapeRef.new(shape: __listOfAdBreak, location_name: "AdBreaks"))
@@ -1322,6 +1339,7 @@ module Aws::MediaTailor
     UpdateProgramResponse.add_member(:duration_millis, Shapes::ShapeRef.new(shape: __long, location_name: "DurationMillis"))
     UpdateProgramResponse.add_member(:scheduled_start_time, Shapes::ShapeRef.new(shape: __timestampUnix, location_name: "ScheduledStartTime"))
     UpdateProgramResponse.add_member(:audience_media, Shapes::ShapeRef.new(shape: __listOfAudienceMedia, location_name: "AudienceMedia"))
+    UpdateProgramResponse.add_member(:scte_35_markers, Shapes::ShapeRef.new(shape: Scte35Markers, location_name: "Scte35Markers"))
     UpdateProgramResponse.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     UpdateProgramResponse.struct_class = Types::UpdateProgramResponse
 

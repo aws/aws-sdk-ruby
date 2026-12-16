@@ -1068,16 +1068,16 @@ module Aws::CloudFormation
     #   [ExecuteChangeSet][1] API operation must not be specified. This must
     #   be one of these values:
     #
-    #   * `DELETE` - Deletes the change set if the stack creation fails.
-    #     This is only valid when the `ChangeSetType` parameter is set to
-    #     `CREATE`. If the deletion of the stack fails, the status of the
-    #     stack is `DELETE_FAILED`.
+    #   * `DELETE` – Deletes the stack if the stack creation fails. This is
+    #     only valid when the `ChangeSetType` parameter is set to `CREATE`.
+    #     If the deletion of the stack fails, the status of the stack is
+    #     `DELETE_FAILED`.
     #
-    #   * `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    #   * `DO_NOTHING` – If the stack creation fails, do nothing. This is
     #     equivalent to specifying `true` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
-    #   * `ROLLBACK` - if the stack creation fails, roll back the stack.
+    #   * `ROLLBACK` – If the stack creation fails, roll back the stack.
     #     This is equivalent to specifying `false` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
@@ -1857,13 +1857,19 @@ module Aws::CloudFormation
     #     information, see [Perform custom processing on CloudFormation
     #     templates with template macros][9].
     #
-    #     StackSets with service-managed permissions don't currently
-    #     support the use of macros in templates. (This includes the
-    #     [AWS::Include][10] and [AWS::Serverless][11] transforms, which are
-    #     macros hosted by CloudFormation.) Even if you specify this
-    #     capability for a StackSet with service-managed permissions, if you
-    #     reference a macro in your template the StackSet operation will
-    #     fail.
+    #     With service-managed permissions, CloudFormation can process
+    #     macros, nested stacks, and transforms in your StackSet template
+    #     only when you provide a custom execution role template. (Macros
+    #     include the [AWS::Include][10] and [AWS::Serverless][11]
+    #     transforms, which are macros hosted by CloudFormation.) The
+    #     default service-managed execution role can't provision them: if
+    #     you reference a macro in your template, the StackSet operation
+    #     fails even when you specify this capability.
+    #
+    #      To use macros, nested stacks, or transforms with service-managed
+    #     permissions, specify a custom execution role template in
+    #     `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and
+    #     specify both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     #
     #
     #
@@ -1911,16 +1917,20 @@ module Aws::CloudFormation
     #   @return [String]
     #
     # @!attribute [rw] execution_role_name
-    #   The name of the IAM execution role to use to create the StackSet. If
-    #   you do not specify an execution role, CloudFormation uses the
+    #   The name of the IAM execution role that CloudFormation uses for
+    #   StackSet operations in your target accounts.
+    #
+    #   \[Self-managed permissions\] If you do not specify an execution
+    #   role, CloudFormation uses the
     #   `AWSCloudFormationStackSetExecutionRole` role for the StackSet
-    #   operation.
+    #   operation. Specify an IAM role only if you are using customized
+    #   execution roles to control which stack resources users and groups
+    #   can include in their StackSets.
     #
-    #   Specify an IAM role only if you are using customized execution roles
-    #   to control which stack resources users and groups can include in
-    #   their StackSets.
-    #
-    #   Valid only if the permissions model is `SELF_MANAGED`.
+    #   \[Service-managed permissions\] Set this name when you use custom
+    #   execution roles. The role that your custom execution role template
+    #   provisions in your target accounts must have this same name, and the
+    #   name must begin with `stacksets-exec-custom-`.
     #   @return [String]
     #
     # @!attribute [rw] permission_model
@@ -2007,6 +2017,34 @@ module Aws::CloudFormation
     #   concurrently and queues conflicting operations.
     #   @return [Types::ManagedExecution]
     #
+    # @!attribute [rw] execution_role_template_body
+    #   The body of the template that creates a custom execution role in
+    #   target accounts. This parameter applies only when the permissions
+    #   model is `SERVICE_MANAGED`.
+    #
+    #   Conditional: Specify either `ExecutionRoleTemplateBody` or
+    #   `ExecutionRoleTemplateUrl`, but not both. If you don't specify
+    #   either, CloudFormation uses the default service-managed execution
+    #   role in target accounts.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_role_template_url
+    #   The URL of an Amazon S3 object that contains the template that
+    #   creates a custom execution role in target accounts. This parameter
+    #   applies only when the permissions model is `SERVICE_MANAGED`.
+    #
+    #   Conditional: Specify either `ExecutionRoleTemplateBody` or
+    #   `ExecutionRoleTemplateUrl`, but not both. If you don't specify
+    #   either, CloudFormation uses the default service-managed execution
+    #   role in target accounts.
+    #   @return [String]
+    #
+    # @!attribute [rw] stack_set_output_bucket
+    #   The name of the Amazon S3 bucket that stores the execution role
+    #   stack template body. CloudFormation uses this bucket only when you
+    #   specify a custom execution role template.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateStackSetInput AWS API Documentation
     #
     class CreateStackSetInput < Struct.new(
@@ -2024,7 +2062,10 @@ module Aws::CloudFormation
       :auto_deployment,
       :call_as,
       :client_request_token,
-      :managed_execution)
+      :managed_execution,
+      :execution_role_template_body,
+      :execution_role_template_url,
+      :stack_set_output_bucket)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2360,6 +2401,28 @@ module Aws::CloudFormation
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteStackSetOutput AWS API Documentation
     #
     class DeleteStackSetOutput < Aws::EmptyStructure; end
+
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type whose type policy you want to
+    #   delete, for example `MyOrg::Storage::Bucket`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicyInput AWS API Documentation
+    #
+    class DeleteTypePolicyInput < Struct.new(
+      :type,
+      :type_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicyOutput AWS API Documentation
+    #
+    class DeleteTypePolicyOutput < Aws::EmptyStructure; end
 
     # The deployment configuration for a stack operation, including the
     # deployment mode.
@@ -2782,16 +2845,16 @@ module Aws::CloudFormation
     #   [ExecuteChangeSet][1] API operation must not be specified. This must
     #   be one of these values:
     #
-    #   * `DELETE` - Deletes the change set if the stack creation fails.
-    #     This is only valid when the `ChangeSetType` parameter is set to
-    #     `CREATE`. If the deletion of the stack fails, the status of the
-    #     stack is `DELETE_FAILED`.
+    #   * `DELETE` – Deletes the stack if the stack creation fails. This is
+    #     only valid when the `ChangeSetType` parameter is set to `CREATE`.
+    #     If the deletion of the stack fails, the status of the stack is
+    #     `DELETE_FAILED`.
     #
-    #   * `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    #   * `DO_NOTHING` – If the stack creation fails, do nothing. This is
     #     equivalent to specifying `true` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
-    #   * `ROLLBACK` - if the stack creation fails, roll back the stack.
+    #   * `ROLLBACK` – If the stack creation fails, roll back the stack.
     #     This is equivalent to specifying `false` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
@@ -5007,6 +5070,56 @@ module Aws::CloudFormation
       include Aws::Structure
     end
 
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type whose type policy you want to
+    #   return, for example `MyOrg::Storage::Bucket`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicyInput AWS API Documentation
+    #
+    class GetTypePolicyInput < Struct.new(
+      :type,
+      :type_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_document
+    #   The type policy document, in JSON format. CloudFormation returns the
+    #   policy in a normalized form, so key order and whitespace might
+    #   differ from the document that you specified in PutTypePolicy.
+    #   @return [String]
+    #
+    # @!attribute [rw] organization_id
+    #   The ID of the organization in Organizations that the type policy
+    #   applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account_id
+    #   The ID of the Amazon Web Services account that owns the resource
+    #   type and the type policy. This is the management account of the
+    #   organization.
+    #   @return [String]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the type policy was created or last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicyOutput AWS API Documentation
+    #
+    class GetTypePolicyOutput < Struct.new(
+      :policy_document,
+      :organization_id,
+      :owner_account_id,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The specified target doesn't have any requested Hook invocations.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/HookResultNotFoundException AWS API Documentation
@@ -5086,6 +5199,10 @@ module Aws::CloudFormation
     #   `TargetType` and `TargetId` filters.
     #   @return [String]
     #
+    # @!attribute [rw] hook_category
+    #   The category of the Hook, either `MANAGED` or `CUSTOM`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/HookResultSummary AWS API Documentation
     #
     class HookResultSummary < Struct.new(
@@ -5101,7 +5218,8 @@ module Aws::CloudFormation
       :target_type,
       :target_id,
       :type_arn,
-      :hook_execution_target)
+      :hook_execution_target,
+      :hook_category)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5422,6 +5540,21 @@ module Aws::CloudFormation
     #   token from a previous call.)
     #   @return [String]
     #
+    # @!attribute [rw] hook_category
+    #   Filters results by Hook category. Can be used alone or with a
+    #   `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`.
+    #   Valid values are:
+    #
+    #   MANAGED
+    #
+    #   : Results from Hooks managed by Amazon Web Services.
+    #
+    #   CUSTOM
+    #
+    #   : Results from all other Hooks, including Amazon Web Services
+    #     published Hooks that you activate.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ListHookResultsInput AWS API Documentation
     #
     class ListHookResultsInput < Struct.new(
@@ -5429,7 +5562,8 @@ module Aws::CloudFormation
       :target_id,
       :type_arn,
       :status,
-      :next_token)
+      :next_token,
+      :hook_category)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7273,6 +7407,43 @@ module Aws::CloudFormation
       include Aws::Structure
     end
 
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type to share, for example
+    #   `MyOrg::Storage::Bucket`. The resource type must be registered in
+    #   the management account in the current Region and must not be
+    #   deprecated.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_document
+    #   The type policy document, in JSON format, that specifies which
+    #   accounts in your organization can use the resource type. The
+    #   document can be up to 8,192 characters.
+    #
+    #   Each statement's `Resource` must be exactly the unversioned ARN of
+    #   the resource type, for example
+    #   `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`,
+    #   with no version ID and no trailing wildcard. For the full list of
+    #   policy requirements, see PutTypePolicy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicyInput AWS API Documentation
+    #
+    class PutTypePolicyInput < Struct.new(
+      :type,
+      :type_name,
+      :policy_document)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicyOutput AWS API Documentation
+    #
+    class PutTypePolicyOutput < Aws::EmptyStructure; end
+
     # @!attribute [rw] bearer_token
     #   Reserved for use by the [CloudFormation CLI][1].
     #
@@ -7346,6 +7517,124 @@ module Aws::CloudFormation
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/RecordHandlerProgressOutput AWS API Documentation
     #
     class RecordHandlerProgressOutput < Aws::EmptyStructure; end
+
+    # Provides visibility into the stack instances deployment stage for a
+    # single Region, including per-stack-instance progress counts and a
+    # completion percentage for that Region.
+    #
+    # @!attribute [rw] status
+    #   The status of the stack instances deployment stage can be one of the
+    #   following values:
+    #
+    #   * `NOT_APPLICABLE`: The operation does not deploy stack instances,
+    #     such as a drift detection operation.
+    #
+    #   * `NOT_STARTED`: Stack instances deployment has not started. The
+    #     operation is still provisioning roles, has not begun, or failed
+    #     before this stage was reached.
+    #
+    #   * `IN_PROGRESS`: At least one stack instance has started deploying.
+    #
+    #   * `SUCCEEDED`: Deployment finished and succeeded for all stack
+    #     instances that were not skipped.
+    #
+    #   * `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
+    #     failed, and canceled stack instances.
+    #
+    #   * `FAILED`: Deployment finished and every stack instance that was
+    #     not skipped failed or was canceled.
+    #   @return [String]
+    #
+    # @!attribute [rw] succeeded_stack_instances_count
+    #   The number of stack instances that deployed successfully in this
+    #   Region.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] failed_stack_instances_count
+    #   The number of stack instances that failed to deploy in this Region.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] completed_stack_instances_count
+    #   The number of stack instances in this Region that have reached a
+    #   final state. This count includes stack instances that succeeded,
+    #   failed, were skipped, or were canceled.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pending_stack_instances_count
+    #   The number of stack instances in this Region that have not reached a
+    #   final state. This is the total number of stack instances in this
+    #   Region minus the completed count.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] cancelled_stack_instances_count
+    #   The number of stack instances in this Region that were canceled
+    #   because the operation exceeded its failure tolerance or was stopped.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] skipped_stack_instances_count
+    #   The number of stack instances in this Region that were skipped
+    #   because role provisioning failed for their target account.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_stack_instances_count
+    #   The total number of stack instances targeted by this operation in
+    #   this Region.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] percentage_completed
+    #   The percentage of stack instances in this Region that have reached a
+    #   final state.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/RegionalStackInstancesDeployment AWS API Documentation
+    #
+    class RegionalStackInstancesDeployment < Struct.new(
+      :status,
+      :succeeded_stack_instances_count,
+      :failed_stack_instances_count,
+      :completed_stack_instances_count,
+      :pending_stack_instances_count,
+      :cancelled_stack_instances_count,
+      :skipped_stack_instances_count,
+      :total_stack_instances_count,
+      :percentage_completed)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the progress information for the individual stages of a
+    # StackSet operation in a single Region. Currently reports the stack
+    # instances deployment stage for the Region.
+    #
+    # @!attribute [rw] regional_stack_instances_deployment
+    #   The progress detail for the stack instances deployment stage in this
+    #   Region.
+    #   @return [Types::RegionalStackInstancesDeployment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/RegionalStages AWS API Documentation
+    #
+    class RegionalStages < Struct.new(
+      :regional_stack_instances_deployment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the progress detail for a single Region of a StackSet
+    # operation. This information is returned only by
+    # DescribeStackSetOperation.
+    #
+    # @!attribute [rw] stages
+    #   The progress information for the individual stages of the operation
+    #   in this Region.
+    #   @return [Types::RegionalStages]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/RegionalStatusDetail AWS API Documentation
+    #
+    class RegionalStatusDetail < Struct.new(
+      :stages)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] accept_terms_and_conditions
     #   Whether you accept the [Terms and Conditions][1] for publishing
@@ -8254,6 +8543,71 @@ module Aws::CloudFormation
       :resource_type,
       :logical_resource_id,
       :resource_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Provides visibility into the role provisioning stage of a StackSet
+    # operation, including per-account progress counts and a completion
+    # percentage. For operations that do not provision IAM roles in target
+    # accounts, the `Status` is `NOT_APPLICABLE` and the progress counts are
+    # omitted.
+    #
+    # @!attribute [rw] status
+    #   The status of the role provisioning stage can be one of the
+    #   following values:
+    #
+    #   * `NOT_APPLICABLE`: The operation does not provision roles. This
+    #     includes self-managed operations and service-managed operations
+    #     whose configuration does not require role provisioning.
+    #
+    #   * `NOT_STARTED`: Role provisioning has not started. The operation
+    #     has not begun resolving target accounts, or it failed or stopped
+    #     before the total number of target accounts was resolved.
+    #
+    #   * `IN_PROGRESS`: Role provisioning is actively processing target
+    #     accounts.
+    #
+    #   * `SUCCEEDED`: Role provisioning finished and succeeded for all
+    #     target accounts.
+    #
+    #   * `PARTIAL_SUCCESS`: Role provisioning finished, but succeeded for
+    #     only a subset of target accounts; one or more accounts failed.
+    #
+    #   * `FAILED`: Role provisioning finished and failed for all target
+    #     accounts.
+    #   @return [String]
+    #
+    # @!attribute [rw] succeeded_accounts_count
+    #   The number of accounts for which role provisioning succeeded.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] failed_accounts_count
+    #   The number of accounts for which role provisioning failed.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] completed_accounts_count
+    #   The number of accounts that have finished role provisioning,
+    #   including both succeeded and failed accounts.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pending_accounts_count
+    #   The number of accounts that are still awaiting role provisioning.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] percentage_completed
+    #   The percentage of accounts that have completed role provisioning.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/RoleProvisioning AWS API Documentation
+    #
+    class RoleProvisioning < Struct.new(
+      :status,
+      :succeeded_accounts_count,
+      :failed_accounts_count,
+      :completed_accounts_count,
+      :pending_accounts_count,
+      :percentage_completed)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9623,6 +9977,83 @@ module Aws::CloudFormation
       include Aws::Structure
     end
 
+    # Provides visibility into the stack instances deployment stage of a
+    # StackSet operation, including per-stack-instance progress counts and a
+    # completion percentage. For service-managed operations that provision
+    # roles, this stage begins after role provisioning finishes.
+    #
+    # @!attribute [rw] status
+    #   The status of the stack instances deployment stage can be one of the
+    #   following values:
+    #
+    #   * `NOT_APPLICABLE`: The operation does not deploy stack instances,
+    #     such as a drift detection operation.
+    #
+    #   * `NOT_STARTED`: Stack instances deployment has not started. The
+    #     operation is still provisioning roles, has not begun, or failed
+    #     before this stage was reached.
+    #
+    #   * `IN_PROGRESS`: At least one stack instance has started deploying.
+    #
+    #   * `SUCCEEDED`: Deployment finished and succeeded for all stack
+    #     instances that were not skipped.
+    #
+    #   * `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
+    #     failed, and canceled stack instances.
+    #
+    #   * `FAILED`: Deployment finished and every stack instance that was
+    #     not skipped failed or was canceled.
+    #   @return [String]
+    #
+    # @!attribute [rw] succeeded_stack_instances_count
+    #   The number of stack instances that deployed successfully.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] failed_stack_instances_count
+    #   The number of stack instances that failed to deploy.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] completed_stack_instances_count
+    #   The number of stack instances that have reached a final state. This
+    #   count includes stack instances that succeeded, failed, were skipped,
+    #   or were canceled.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pending_stack_instances_count
+    #   The number of stack instances that have not reached a final state.
+    #   This is the total number of stack instances minus the completed
+    #   count.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] cancelled_stack_instances_count
+    #   The number of stack instances that were canceled because the
+    #   operation exceeded its failure tolerance or was stopped.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] skipped_stack_instances_count
+    #   The number of stack instances that were skipped because role
+    #   provisioning failed for their target account.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] percentage_completed
+    #   The percentage of stack instances that have reached a final state.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/StackInstancesDeployment AWS API Documentation
+    #
+    class StackInstancesDeployment < Struct.new(
+      :status,
+      :succeeded_stack_instances_count,
+      :failed_stack_instances_count,
+      :completed_stack_instances_count,
+      :pending_stack_instances_count,
+      :cancelled_stack_instances_count,
+      :skipped_stack_instances_count,
+      :percentage_completed)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The specified stack ARN doesn't exist or stack doesn't exist
     # corresponding to the ARN in input.
     #
@@ -10340,6 +10771,12 @@ module Aws::CloudFormation
     #   list output is in no particular order.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] stack_set_output_bucket_path
+    #   The Amazon S3 bucket path where CloudFormation stores the execution
+    #   role stack template body. CloudFormation uses this bucket only when
+    #   you specify a custom execution role template.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/StackSet AWS API Documentation
     #
     class StackSet < Struct.new(
@@ -10359,7 +10796,8 @@ module Aws::CloudFormation
       :permission_model,
       :organizational_unit_ids,
       :managed_execution,
-      :regions)
+      :regions,
+      :stack_set_output_bucket_path)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10641,6 +11079,14 @@ module Aws::CloudFormation
     #   Detailed information about the StackSet operation.
     #   @return [Types::StackSetOperationStatusDetails]
     #
+    # @!attribute [rw] regional_status_details
+    #   The progress detail for each Region of the operation, keyed by
+    #   Region. Each entry reports the stack instances deployment progress
+    #   for that Region. This field is returned only by
+    #   DescribeStackSetOperation. It is not included in the
+    #   ListStackSetOperations summary.
+    #   @return [Hash<String,Types::RegionalStatusDetail>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/StackSetOperation AWS API Documentation
     #
     class StackSetOperation < Struct.new(
@@ -10657,7 +11103,8 @@ module Aws::CloudFormation
       :deployment_targets,
       :stack_set_drift_detection_details,
       :status_reason,
-      :status_details)
+      :status_details,
+      :regional_status_details)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10861,6 +11308,26 @@ module Aws::CloudFormation
 
     # Detailed information about the StackSet operation.
     #
+    # @!attribute [rw] stages
+    #   The detailed progress information for the individual stages of the
+    #   StackSet operation: the role provisioning stage and the stack
+    #   instances deployment stage.
+    #   @return [Types::Stages]
+    #
+    # @!attribute [rw] total_accounts_count
+    #   The total number of accounts targeted by this StackSet operation.
+    #   Self-managed operations and service-managed operations that do not
+    #   provision roles also report this value when it is known.
+    #   CloudFormation populates this value after it resolves the target
+    #   accounts. Until then, this field is not present.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_stack_instances_count
+    #   The total number of stack instances targeted by this StackSet
+    #   operation. CloudFormation populates this value after it resolves the
+    #   target stack instances. Until then, this field is not present.
+    #   @return [Integer]
+    #
     # @!attribute [rw] failed_stack_instances_count
     #   The number of stack instances for which the StackSet operation
     #   failed.
@@ -10869,6 +11336,9 @@ module Aws::CloudFormation
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/StackSetOperationStatusDetails AWS API Documentation
     #
     class StackSetOperationStatusDetails < Struct.new(
+      :stages,
+      :total_accounts_count,
+      :total_stack_instances_count,
       :failed_stack_instances_count)
       SENSITIVE = []
       include Aws::Structure
@@ -11155,6 +11625,32 @@ module Aws::CloudFormation
       :root_id,
       :drift_information,
       :last_operations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains detailed progress information for the individual stages of a
+    # StackSet operation: the role provisioning stage and the stack
+    # instances deployment stage.
+    #
+    # @!attribute [rw] role_provisioning
+    #   The progress detail for the role provisioning stage. For operations
+    #   that do not provision roles, this stage is present with a `Status`
+    #   of `NOT_APPLICABLE`.
+    #   @return [Types::RoleProvisioning]
+    #
+    # @!attribute [rw] stack_instances_deployment
+    #   The progress detail for the stack instances deployment stage. This
+    #   stage reports the deployment of stack instances to the target
+    #   accounts and Amazon Web Services Regions, after any role
+    #   provisioning has finished.
+    #   @return [Types::StackInstancesDeployment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/Stages AWS API Documentation
+    #
+    class Stages < Struct.new(
+      :role_provisioning,
+      :stack_instances_deployment)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11671,20 +12167,34 @@ module Aws::CloudFormation
     # @!attribute [rw] category
     #   The category of extensions to return.
     #
-    #   * `REGISTERED`: Private extensions that have been registered for
-    #     this account and Region.
+    #   REGISTERED
     #
-    #   * `ACTIVATED`: Public extensions that have been activated for this
-    #     account and Region.
+    #   : Private extensions that have been registered for this account and
+    #     Region.
     #
-    #   * `THIRD_PARTY`: Extensions available for use from publishers other
-    #     than Amazon. This includes:
+    #   ACTIVATED
+    #
+    #   : Public extensions that have been activated for this account and
+    #     Region.
+    #
+    #   THIRD\_PARTY
+    #
+    #   : Extensions available for use from publishers other than Amazon.
+    #     This includes:
     #
     #     * Private extensions registered in the account.
     #
     #     * Public extensions from publishers other than Amazon, whether
     #       activated or not.
-    #   * `AWS_TYPES`: Extensions available for use from Amazon.
+    #
+    #   AWS\_TYPES
+    #
+    #   : Extensions available for use from Amazon.
+    #
+    #   AWS\_MANAGED
+    #
+    #   : Hooks managed by Amazon. Use with `Type` set to `HOOK` and
+    #     `Visibility` set to `PUBLIC`.
     #   @return [String]
     #
     # @!attribute [rw] publisher_id
@@ -11714,6 +12224,13 @@ module Aws::CloudFormation
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/TypeNotFoundException AWS API Documentation
     #
     class TypeNotFoundException < Aws::EmptyStructure; end
+
+    # The specified resource type doesn't have a type policy. To create
+    # one, use PutTypePolicy.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/TypePolicyNotFoundException AWS API Documentation
+    #
+    class TypePolicyNotFoundException < Aws::EmptyStructure; end
 
     # Contains summary information about the specified CloudFormation
     # extension.
@@ -12603,13 +13120,19 @@ module Aws::CloudFormation
     #     information, see [Perform custom processing on CloudFormation
     #     templates with template macros][9].
     #
-    #     StackSets with service-managed permissions do not currently
-    #     support the use of macros in templates. (This includes the
-    #     [AWS::Include][10] and [AWS::Serverless][11] transforms, which are
-    #     macros hosted by CloudFormation.) Even if you specify this
-    #     capability for a StackSet with service-managed permissions, if you
-    #     reference a macro in your template the StackSet operation will
-    #     fail.
+    #     With service-managed permissions, CloudFormation can process
+    #     macros, nested stacks, and transforms in your StackSet template
+    #     only when you provide a custom execution role template. (Macros
+    #     include the [AWS::Include][10] and [AWS::Serverless][11]
+    #     transforms, which are macros hosted by CloudFormation.) The
+    #     default service-managed execution role can't provision them: if
+    #     you reference a macro in your template, the StackSet operation
+    #     fails even when you specify this capability.
+    #
+    #      To use macros, nested stacks, or transforms with service-managed
+    #     permissions, specify a custom execution role template in
+    #     `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and
+    #     specify both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     #
     #
     #
@@ -12686,21 +13209,29 @@ module Aws::CloudFormation
     #   @return [String]
     #
     # @!attribute [rw] execution_role_name
+    #   The name of the IAM execution role that CloudFormation uses for
+    #   StackSet operations in your target accounts.
+    #
     #   \[Self-managed permissions\] The name of the IAM execution role to
     #   use to update the stack set. If you do not specify an execution
     #   role, CloudFormation uses the
     #   `AWSCloudFormationStackSetExecutionRole` role for the StackSet
-    #   operation.
-    #
-    #   Specify an IAM role only if you are using customized execution roles
-    #   to control which stack resources users and groups can include in
-    #   their StackSets.
+    #   operation. Specify an IAM role only if you are using customized
+    #   execution roles to control which stack resources users and groups
+    #   can include in their StackSets.
     #
     #   If you specify a customized execution role, CloudFormation uses that
     #   role to update the stack. If you do not specify a customized
     #   execution role, CloudFormation performs the update using the role
     #   previously associated with the StackSet, so long as you have
     #   permissions to perform operations on the StackSet.
+    #
+    #   \[Service-managed permissions\] Set this name when you use custom
+    #   execution roles. The role that your custom execution role template
+    #   provisions in your target accounts must have this same name, and the
+    #   name must begin with `stacksets-exec-custom-`. You don't need to
+    #   specify this parameter if an execution role name is already
+    #   configured for the StackSet and you aren't changing it.
     #   @return [String]
     #
     # @!attribute [rw] deployment_targets
@@ -12841,6 +13372,43 @@ module Aws::CloudFormation
     #   concurrently and queues conflicting operations.
     #   @return [Types::ManagedExecution]
     #
+    # @!attribute [rw] execution_role_template_body
+    #   The body of the template that creates or updates a custom execution
+    #   role in target accounts. This parameter applies only when the
+    #   permissions model is `SERVICE_MANAGED`.
+    #
+    #   Conditional: Specify either `ExecutionRoleTemplateBody` or
+    #   `ExecutionRoleTemplateUrl`, but not both. If you don't specify
+    #   either, CloudFormation uses the default service-managed execution
+    #   role in target accounts.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_role_template_url
+    #   The URL of an Amazon S3 object that contains the template that
+    #   creates or updates a custom execution role in target accounts. This
+    #   parameter applies only when the permissions model is
+    #   `SERVICE_MANAGED`.
+    #
+    #   Conditional: Specify either `ExecutionRoleTemplateBody` or
+    #   `ExecutionRoleTemplateUrl`, but not both. If you don't specify
+    #   either, CloudFormation uses the default service-managed execution
+    #   role in target accounts.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_admin_execution_role
+    #   Specifies whether CloudFormation uses the default service-managed
+    #   execution role instead of a custom execution role in target
+    #   accounts. If you set this to `true`, CloudFormation ignores any
+    #   custom execution role template specified in
+    #   `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] stack_set_output_bucket
+    #   The name of the Amazon S3 bucket that stores the execution role
+    #   stack template body. CloudFormation uses this bucket only when you
+    #   specify a custom execution role template.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/UpdateStackSetInput AWS API Documentation
     #
     class UpdateStackSetInput < Struct.new(
@@ -12862,7 +13430,11 @@ module Aws::CloudFormation
       :accounts,
       :regions,
       :call_as,
-      :managed_execution)
+      :managed_execution,
+      :execution_role_template_body,
+      :execution_role_template_url,
+      :use_admin_execution_role,
+      :stack_set_output_bucket)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12983,6 +13555,13 @@ module Aws::CloudFormation
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # The request isn't valid. For example, the type policy document
+    # doesn't meet the requirements for PutTypePolicy.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ValidationException AWS API Documentation
+    #
+    class ValidationException < Aws::EmptyStructure; end
 
     # The warnings generated for a specific resource for this generated
     # template.

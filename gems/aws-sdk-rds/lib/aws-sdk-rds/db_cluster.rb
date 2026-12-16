@@ -812,10 +812,11 @@ module Aws::RDS
       data[:engine_lifecycle_support]
     end
 
-    # Indicates whether the DB cluster uses VPC-based networking.
+    # Indicates whether the DB cluster uses VPC-based networking. The value
+    # is `false` only for an Aurora PostgreSQL DB cluster without VPC
+    # networking.
     #
-    # This setting is applicable only for Aurora PostgreSQL clusters created
-    # through express configuration.
+    # Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     # @return [Boolean]
     def vpc_networking_enabled
       data[:vpc_networking_enabled]
@@ -824,11 +825,45 @@ module Aws::RDS
     # Indicates whether the DB cluster has internet-based connectivity
     # enabled through an internet access gateway.
     #
-    # This setting is applicable only for Aurora PostgreSQL clusters created
-    # through express configuration.
+    # Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     # @return [Boolean]
     def internet_access_gateway_enabled
       data[:internet_access_gateway_enabled]
+    end
+
+    # The identifier of the DB cluster group that the DB cluster belongs to.
+    #
+    # This value is returned only for a DB cluster that belongs to a DB
+    # cluster group.
+    # @return [String]
+    def db_cluster_group_identifier
+      data[:db_cluster_group_identifier]
+    end
+
+    # The upgrade wave of the DB cluster in its DB cluster group. When the
+    # DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    # clusters in waves, in ascending order of wave number.
+    #
+    # This value is returned only for a DB cluster that belongs to a DB
+    # cluster group.
+    # @return [Integer]
+    def db_cluster_group_upgrade_wave
+      data[:db_cluster_group_upgrade_wave]
+    end
+
+    # Specifies whether the DB cluster contains data groups that you
+    # created.
+    # @return [Boolean]
+    def custom_data_group_present
+      data[:custom_data_group_present]
+    end
+
+    # The identifier of the data group domain of the DB cluster. You can
+    # move data groups only between DB clusters in the same data group
+    # domain.
+    # @return [String]
+    def data_group_domain_identifier
+      data[:data_group_domain_identifier]
     end
 
     # @!endgroup
@@ -1059,7 +1094,9 @@ module Aws::RDS
     #       },
     #     ],
     #     master_user_authentication_type: "password", # accepts password, iam-db-auth
+    #     enable_vpc_networking: false,
     #     with_express_configuration: false,
+    #     enable_internet_access_gateway: false,
     #     associated_roles: [
     #       {
     #         role_arn: "IAMRoleArn", # required
@@ -1137,11 +1174,17 @@ module Aws::RDS
     # @option options [Array<String>] :vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
     #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     # @option options [String] :db_subnet_group_name
     #   A DB subnet group to associate with this DB cluster.
     #
     #   This setting is required to create a Multi-AZ DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #
@@ -1699,6 +1742,8 @@ module Aws::RDS
     #   For more information, see [ Working with a DB instance in a VPC][1] in
     #   the *Amazon Aurora User Guide.*
     #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters only
     #
     #   Valid Values: `IPV4 | DUAL`
@@ -1940,13 +1985,54 @@ module Aws::RDS
     #
     #   This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
     #   engines.
+    # @option options [Boolean] :enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set to
+    #   `false` to create a DB cluster without VPC networking.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway` and
+    #   `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Default: `true`. With `WithExpressConfiguration`, the default is
+    #   `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     # @option options [Boolean] :with_express_configuration
     #   Specifies to create an Aurora DB Cluster with express configuration in
     #   seconds. Express configuration provides a cluster with a writer
     #   instance and feature specific values set to all other input parameters
     #   of this API.
     #
+    #   By default, a DB cluster with express configuration doesn't use VPC
+    #   networking. You connect to it over the internet through an internet
+    #   access gateway.
+    #
+    #   To create the DB cluster in a VPC instead, set `EnableVPCNetworking`
+    #   to `true` and `EnableInternetAccessGateway` to `false`. You can also
+    #   specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.
+    #   If you don't specify `DBSubnetGroupName`, the DB cluster uses the
+    #   default DB subnet group for your Amazon Web Services account, in your
+    #   default VPC.
+    #
+    #   A DB cluster with express configuration in a VPC takes longer to
+    #   become available than one without VPC networking.
+    #
     #   Valid for Cluster Type: Aurora DB clusters
+    # @option options [Boolean] :enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway. With
+    #   an internet access gateway, you connect to the DB cluster over the
+    #   internet without a VPC.
+    #
+    #   Set to `true` only when you set `EnableVPCNetworking` to `false`. A DB
+    #   cluster can't use VPC networking and an internet access gateway at
+    #   the same time.
+    #
+    #   Default: `false`. With `WithExpressConfiguration`, the default is
+    #   `true`. To create a DB cluster with express configuration in a VPC,
+    #   set this parameter to `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     # @option options [Array<Types::DBClusterAssociatedRole>] :associated_roles
     #   A list of Amazon Web Services Identity and Access Management (IAM)
     #   roles to associate with the DB cluster. Each role grants the DB
@@ -2018,6 +2104,7 @@ module Aws::RDS
     #     skip_final_snapshot: false,
     #     final_db_snapshot_identifier: "String",
     #     delete_automated_backups: false,
+    #     delete_db_instances: false,
     #   })
     # @param [Hash] options ({})
     # @option options [Boolean] :skip_final_snapshot
@@ -2055,6 +2142,48 @@ module Aws::RDS
     #   is to remove automated backups immediately after the DB cluster is
     #   deleted, unless the Amazon Web Services Backup policy specifies a
     #   point-in-time restore rule.
+    # @option options [Boolean] :delete_db_instances
+    #   Specifies whether to delete all DB instances in the DB cluster
+    #   together with the DB cluster. If you set this value to `true`, RDS
+    #   deletes every DB instance in the DB cluster and then deletes the DB
+    #   cluster. You don't need to call `DeleteDBInstance` for each DB
+    #   instance first. If you set this value to `false` or don't specify it,
+    #   RDS deletes the DB cluster only after you delete each of its DB
+    #   instances.
+    #
+    #   You must have permission to call `DeleteDBInstance` on every DB
+    #   instance in the DB cluster. If RDS can't delete a DB instance in the
+    #   DB cluster, the request fails and RDS doesn't delete the DB cluster
+    #   or any of its DB instances.
+    #
+    #   Constraints:
+    #
+    #   * You can't specify this parameter for a DB cluster that is a member
+    #     of an Aurora global database. Remove the DB cluster from the global
+    #     database first.
+    #
+    #   * You can't specify this parameter for an Aurora Limitless Database
+    #     DB cluster.
+    #
+    #   * Deletion protection must be turned off for the DB cluster.
+    #
+    #   * No DB instance in the DB cluster can be in the `deleting` state or
+    #     be switching over, be the blue DB instance of an active blue/green
+    #     deployment, or have an active zero-ETL integration.
+    #
+    #   * No DB instance in the DB cluster can be the source of an Aurora read
+    #     replica DB cluster, or have a read replica that is being created or
+    #     a cross-Region read replica that is being restored.
+    #
+    #   * The DB cluster can't be in the `stopping` state.
+    #
+    #   If the DB cluster doesn't contain any DB instances, RDS deletes the
+    #   DB cluster the same way as when you don't specify this parameter.
+    #
+    #   Default: `false`
+    #
+    #   Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters
+    #   only
     # @return [DBCluster]
     def delete(options = {})
       options = options.merge(db_cluster_identifier: @id)
@@ -2159,6 +2288,10 @@ module Aws::RDS
     #     ca_certificate_identifier: "String",
     #     master_user_authentication_type: "password", # accepts password, iam-db-auth
     #     engine_lifecycle_support: "String",
+    #     enable_internet_access_gateway: false,
+    #     enable_vpc_networking: false,
+    #     db_subnet_group_name: "String",
+    #     db_cluster_group_upgrade_wave: 1,
     #   })
     # @param [Hash] options ({})
     # @option options [String] :new_db_cluster_identifier
@@ -2210,6 +2343,19 @@ module Aws::RDS
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     # @option options [Array<String>] :vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. For a DB cluster that uses an
+    #   internet access gateway, specify this parameter only when you
+    #   re-enable VPC networking. Set `EnableVPCNetworking` to `true` and
+    #   `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move the DB cluster to a different DB subnet group with
+    #   `DBSubnetGroupName`, or re-enable VPC networking, the security groups
+    #   must belong to the VPC of the DB subnet group. If you leave out this
+    #   parameter in those requests, the DB cluster uses the default security
+    #   group of that VPC, even for a move within the same VPC. To keep the
+    #   current security groups, specify their IDs. If the VPC is a shared
+    #   VPC, you must specify this parameter.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     # @option options [Integer] :port
@@ -2577,6 +2723,17 @@ module Aws::RDS
     #   the DB cluster. A `DBSubnetGroup` can support only the IPv4 protocol
     #   or the IPv4 and the IPv6 protocols (`DUAL`).
     #
+    #   If the subnets in the DB subnet group support only the IPv4 protocol,
+    #   you can't set this parameter to `DUAL`.
+    #
+    #   If you don't specify this parameter when you move the DB cluster to a
+    #   different DB subnet group with `DBSubnetGroupName`, the DB cluster
+    #   uses `IPV4`, even if it currently uses `DUAL`. To keep dual-stack
+    #   mode, specify `DUAL`. The new DB subnet group must support the network
+    #   type.
+    #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   For more information, see [ Working with a DB instance in a VPC][1] in
     #   the *Amazon Aurora User Guide.*
     #
@@ -2867,6 +3024,125 @@ module Aws::RDS
     #
     #   [1]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
+    # @option options [Boolean] :enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway. With
+    #   an internet access gateway, you connect to the DB cluster over the
+    #   internet without a VPC.
+    #
+    #   Set to `true` together with `EnableVPCNetworking` set to `false` to
+    #   move the DB cluster out of its VPC. Set to `false` together with
+    #   `EnableVPCNetworking` set to `true` to move the DB cluster into a VPC.
+    #   A DB cluster can't use VPC networking and an internet access gateway
+    #   at the same time.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    # @option options [Boolean] :enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set to
+    #   `false` to disable VPC networking for the DB cluster.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway` and
+    #   `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Set to `true` to re-enable VPC networking for a DB cluster that uses
+    #   an internet access gateway. You can also specify `DBSubnetGroupName`,
+    #   `VpcSecurityGroupIds`, and `NetworkType`.
+    #
+    #   The change is applied during the next maintenance window unless
+    #   `ApplyImmediately` is enabled.
+    #
+    #   To move a DB cluster that already uses VPC networking to a different
+    #   DB subnet group, you don't need to set this parameter. Specify
+    #   `DBSubnetGroupName` instead.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    # @option options [String] :db_subnet_group_name
+    #   The DB subnet group for the DB cluster.
+    #
+    #   Specify this parameter for one of these purposes:
+    #
+    #   * To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses
+    #     VPC networking to a different DB subnet group. The new DB subnet
+    #     group can be in the same VPC or in a different VPC.
+    #
+    #   * To enable VPC networking for an Aurora PostgreSQL DB cluster that
+    #     uses an internet access gateway. Set `EnableVPCNetworking` to `true`
+    #     and `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move a DB cluster to a different DB subnet group, you don't
+    #   need to set `EnableVPCNetworking`. If you set it to `false`, Aurora
+    #   rejects the request. Security groups in `VpcSecurityGroupIds` must
+    #   belong to the VPC of the new DB subnet group. If you don't specify
+    #   `VpcSecurityGroupIds`, the DB cluster uses the default security group
+    #   of that VPC. If you don't specify `NetworkType`, the DB cluster uses
+    #   `IPV4`. Both defaults apply even if the DB cluster stays in the same
+    #   VPC.
+    #
+    #   An outage occurs during the move. The DB cluster uses VPC networking
+    #   before, during, and after the move, and the move doesn't turn on an
+    #   internet access gateway. If you specify the DB subnet group that the
+    #   DB cluster already uses, the DB cluster isn't moved. The change is
+    #   applied during the next maintenance window unless `ApplyImmediately`
+    #   is enabled.
+    #
+    #   Aurora rejects the move if the DB cluster:
+    #
+    #   * Is a member of an Aurora global database.
+    #
+    #   * Uses Aurora Limitless Database.
+    #
+    #   * Is a cross-Region or in-Region read replica, or is the source of
+    #     one. Aurora Replicas in the DB cluster don't block the move.
+    #
+    #   * Has enhanced binlog (Aurora MySQL), enhanced logical replication
+    #     (Aurora PostgreSQL), or Babelfish turned on.
+    #
+    #   * Is a target of an RDS Proxy.
+    #
+    #   * Is part of a blue/green deployment.
+    #
+    #   * Is the source of a zero-ETL integration.
+    #
+    #   * Has a database activity stream that isn't stopped.
+    #
+    #   The move also fails if the DB cluster is switching to a different DB
+    #   cluster parameter group, or if a change to enhanced binlog, enhanced
+    #   logical replication, or Babelfish is pending in its DB cluster
+    #   parameter group. Apply the change, and reboot if required, before you
+    #   move the DB cluster.
+    #
+    #   If the move fails, Aurora returns the DB cluster to its original DB
+    #   subnet group and cancels the change. To try again, call
+    #   `ModifyDBCluster` again.
+    #
+    #   Aurora can't always return the DB cluster. If the move fails after
+    #   Aurora starts to update the DB cluster endpoints, or if the rollback
+    #   fails, the change doesn't complete. If Aurora can't restore the
+    #   original network configuration, the DB instances in the DB cluster
+    #   enter the `incompatible-network` state. In these cases, contact Amazon
+    #   Web Services Support.
+    #
+    #   Valid for Cluster Type: Aurora DB clusters only
+    #
+    #   Default: If you don't specify this parameter when you enable VPC
+    #   networking, the DB cluster uses the default DB subnet group for your
+    #   Amazon Web Services account.
+    #
+    #   Constraints: The DB subnet group must contain a subnet in each
+    #   Availability Zone that the DB instances in the DB cluster are located
+    #   in.
+    #
+    #   Example: `mydbsubnetgroup`
+    # @option options [Integer] :db_cluster_group_upgrade_wave
+    #   The upgrade wave of the DB cluster in its DB cluster group. When the
+    #   DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    #   clusters in waves, in ascending order of wave number.
+    #
+    #   You can set this only for a DB cluster that belongs to a DB cluster
+    #   group.
+    #
+    #   Constraints: Must be a value from 1 to 10.
     # @return [DBCluster]
     def modify(options = {})
       options = options.merge(db_cluster_identifier: @id)
@@ -2956,6 +3232,15 @@ module Aws::RDS
     #       {
     #         role_arn: "IAMRoleArn", # required
     #         feature_name: "String",
+    #       },
+    #     ],
+    #     data_group_restore_configurations: [
+    #       {
+    #         data_group_identifier: "DataGroupIdentifier", # required
+    #         additional_encryption_context: {
+    #           "String" => "String",
+    #         },
+    #         kms_key_id: "KmsKeyIdOrArn",
     #       },
     #     ],
     #   })
@@ -3487,6 +3772,13 @@ module Aws::RDS
     #   `Lambda`).
     #
     #   Valid for Cluster Type: Aurora DB clusters only
+    # @option options [Array<Types::DataGroupRestoreConfiguration>] :data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
     # @return [DBCluster]
     def restore(options = {})
       options = options.merge(source_db_cluster_identifier: @id)

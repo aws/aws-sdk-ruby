@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.96.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.95.0 (2026-12-07)
+------------------
+
+* Feature - Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+
+1.94.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.93.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.92.0 (2026-11-16)
 ------------------
 

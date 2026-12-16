@@ -1,6 +1,116 @@
 {
   "version" : 2,
   "testCases" : [ {
+    "id" : "ListTagsForResourceUnauthorized",
+    "operationName" : "ListTagsForResource",
+    "input" : {
+      "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "TagResourceUnauthorized",
+    "operationName" : "TagResource",
+    "input" : {
+      "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+      "tags" : {
+        "team" : "analytics"
+      }
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListDataSubscriptionsUnauthorized",
+    "operationName" : "ListDataSubscriptions",
+    "input" : { },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "DeleteDataSubscriptionUnauthorized",
+    "operationName" : "DeleteDataSubscription",
+    "input" : {
+      "dataSubscriptionIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetDataSubscriptionUnauthorized",
+    "operationName" : "GetDataSubscription",
+    "input" : {
+      "dataSubscriptionIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "UntagResourceUnauthorized",
+    "operationName" : "UntagResource",
+    "input" : {
+      "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+      "tagKeys" : [ "team" ]
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "CreateDataSubscriptionUnauthorized",
+    "operationName" : "CreateDataSubscription",
+    "input" : {
+      "datasetIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1",
+      "deliveryMethod" : "S3",
+      "s3Arn" : "arn:aws:s3:::example-seller-reporting-bucket",
+      "kmsKeyArn" : "arn:aws:kms:us-east-1:021234567890:key/12345678-1234-1234-1234-123456789012"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
     "id" : "GetBuyerDashboardUnauthorized",
     "operationName" : "GetBuyerDashboard",
     "input" : {

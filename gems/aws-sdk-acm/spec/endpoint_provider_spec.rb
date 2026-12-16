@@ -671,29 +671,31 @@ module Aws::ACM
       end
     end
 
-    context "ACM-ACME in cn-north-1 returns partition error" do
+    context "ACM-ACME standard endpoint for cn-north-1" do
       let(:expected) do
-        {"error" => "ACME operations are only available in the aws and aws-us-gov partitions"}
+        {"endpoint" => {"url" => "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"}}
       end
 
       it 'produces the expected output from the EndpointProvider' do
         params = EndpointParameters.new(**{region: "cn-north-1", use_fips: false, use_dual_stack: false, service_type: "ACM-ACME"})
-        expect do
-          subject.resolve_endpoint(params)
-        end.to raise_error(ArgumentError, expected['error'])
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
       end
     end
 
-    context "ACM-ACME in cn-northwest-1 returns partition error" do
+    context "ACM-ACME standard endpoint for cn-northwest-1" do
       let(:expected) do
-        {"error" => "ACME operations are only available in the aws and aws-us-gov partitions"}
+        {"endpoint" => {"url" => "https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn"}}
       end
 
       it 'produces the expected output from the EndpointProvider' do
         params = EndpointParameters.new(**{region: "cn-northwest-1", use_fips: false, use_dual_stack: false, service_type: "ACM-ACME"})
-        expect do
-          subject.resolve_endpoint(params)
-        end.to raise_error(ArgumentError, expected['error'])
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
       end
     end
 
@@ -721,6 +723,201 @@ module Aws::ACM
         expect do
           subject.resolve_endpoint(params)
         end.to raise_error(ArgumentError, expected['error'])
+      end
+    end
+
+    context "ACM-INVENTORY standard endpoint for us-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.us-east-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-east-1", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY standard endpoint for us-west-2" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.us-west-2.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-west-2", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY with DualStack enabled for us-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.us-east-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-east-1", use_fips: false, use_dual_stack: true, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY FIPS endpoint for us-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory-fips.us-east-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-east-1", use_fips: true, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY FIPS with DualStack enabled for us-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory-fips.us-east-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-east-1", use_fips: true, use_dual_stack: true, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY custom endpoint" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://custom.example.com"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-east-1", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY", endpoint: "https://custom.example.com"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY standard endpoint for us-gov-west-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.us-gov-west-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-gov-west-1", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY standard endpoint for cn-north-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "cn-north-1", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-ACME FIPS in cn-north-1 returns error" do
+      let(:expected) do
+        {"error" => "FIPS endpoints are not available for ACME operations"}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "cn-north-1", use_fips: true, use_dual_stack: false, service_type: "ACM-ACME"})
+        expect do
+          subject.resolve_endpoint(params)
+        end.to raise_error(ArgumentError, expected['error'])
+      end
+    end
+
+    context "ACM-ACME with DualStack enabled for cn-north-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "cn-north-1", use_fips: false, use_dual_stack: true, service_type: "ACM-ACME"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY FIPS endpoint for us-gov-west-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory-fips.us-gov-west-1.api.aws"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-gov-west-1", use_fips: true, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-INVENTORY standard endpoint for us-iso-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-inventory.us-iso-east-1.api.aws.ic.gov"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-iso-east-1", use_fips: false, use_dual_stack: false, service_type: "ACM-INVENTORY"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-ACME standard endpoint for eusc-de-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "eusc-de-east-1", use_fips: false, use_dual_stack: false, service_type: "ACM-ACME"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
+      end
+    end
+
+    context "ACM-ACME standard endpoint for us-iso-east-1" do
+      let(:expected) do
+        {"endpoint" => {"url" => "https://acm-acme.us-iso-east-1.api.aws.ic.gov"}}
+      end
+
+      it 'produces the expected output from the EndpointProvider' do
+        params = EndpointParameters.new(**{region: "us-iso-east-1", use_fips: false, use_dual_stack: false, service_type: "ACM-ACME"})
+        endpoint = subject.resolve_endpoint(params)
+        expect(endpoint.url).to eq(expected['endpoint']['url'])
+        expect(endpoint.headers).to eq(expected['endpoint']['headers'] || {})
+        expect(endpoint.properties).to eq(expected['endpoint']['properties'] || {})
       end
     end
 

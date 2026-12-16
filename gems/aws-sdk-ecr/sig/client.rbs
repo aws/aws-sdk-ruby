@@ -163,9 +163,10 @@ module Aws
         def upstream_registry_url: () -> ::String
         def created_at: () -> ::Time
         def registry_id: () -> ::String
-        def upstream_registry: () -> ("ecr" | "ecr-public" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
+        def upstream_registry: () -> ("ecr" | "ecr-public" | "ecr-public-premium" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
         def credential_arn: () -> ::String
         def custom_role_arn: () -> ::String
+        def upstream_role_arn: () -> ::String
         def upstream_repository_prefix: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECR/Client.html#create_pull_through_cache_rule-instance_method
@@ -173,9 +174,10 @@ module Aws
                                             ecr_repository_prefix: ::String,
                                             upstream_registry_url: ::String,
                                             ?registry_id: ::String,
-                                            ?upstream_registry: ("ecr" | "ecr-public" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard"),
+                                            ?upstream_registry: ("ecr" | "ecr-public" | "ecr-public-premium" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard"),
                                             ?credential_arn: ::String,
                                             ?custom_role_arn: ::String,
+                                            ?upstream_role_arn: ::String,
                                             ?upstream_repository_prefix: ::String
                                           ) -> _CreatePullThroughCacheRuleResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePullThroughCacheRuleResponseSuccess
@@ -266,6 +268,7 @@ module Aws
         def registry_id: () -> ::String
         def credential_arn: () -> ::String
         def custom_role_arn: () -> ::String
+        def upstream_role_arn: () -> ::String
         def upstream_repository_prefix: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECR/Client.html#delete_pull_through_cache_rule-instance_method
@@ -1008,6 +1011,7 @@ module Aws
         def updated_at: () -> ::Time
         def credential_arn: () -> ::String
         def custom_role_arn: () -> ::String
+        def upstream_role_arn: () -> ::String
         def upstream_repository_prefix: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECR/Client.html#update_pull_through_cache_rule-instance_method
@@ -1015,7 +1019,8 @@ module Aws
                                             ?registry_id: ::String,
                                             ecr_repository_prefix: ::String,
                                             ?credential_arn: ::String,
-                                            ?custom_role_arn: ::String
+                                            ?custom_role_arn: ::String,
+                                            ?upstream_role_arn: ::String
                                           ) -> _UpdatePullThroughCacheRuleResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePullThroughCacheRuleResponseSuccess
 
@@ -1077,6 +1082,7 @@ module Aws
         def upstream_registry_url: () -> ::String
         def credential_arn: () -> ::String
         def custom_role_arn: () -> ::String
+        def upstream_role_arn: () -> ::String
         def upstream_repository_prefix: () -> ::String
         def is_valid: () -> bool
         def failure: () -> ::String

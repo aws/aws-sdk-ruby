@@ -9,6 +9,82 @@ module Aws
   module RDS
     module Waiters
 
+      class BranchAvailable
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?branch_name: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?marker: ::String,
+                    ?max_records: ::Integer
+                  ) -> Client::_DescribeBranchesResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeBranchesResponseSuccess
+      end
+
+      class BranchDeleted
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?branch_name: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?marker: ::String,
+                    ?max_records: ::Integer
+                  ) -> Client::_DescribeBranchesResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeBranchesResponseSuccess
+      end
+
+      class DataGroupActive
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?data_group_identifier: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?max_records: ::Integer,
+                    ?marker: ::String
+                  ) -> Client::_DescribeDataGroupsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeDataGroupsResponseSuccess
+      end
+
+      class DataGroupDeleted
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?data_group_identifier: ::String,
+                    ?db_cluster_identifier: ::String,
+                    ?filters: Array[
+                      {
+                        name: ::String,
+                        values: Array[::String]
+                      }
+                    ],
+                    ?max_records: ::Integer,
+                    ?marker: ::String
+                  ) -> Client::_DescribeDataGroupsResponseSuccess
+                | (?Hash[Symbol, untyped]) -> Client::_DescribeDataGroupsResponseSuccess
+      end
+
       class DBClusterAvailable
         def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
                       | (?Hash[Symbol, untyped]) -> void

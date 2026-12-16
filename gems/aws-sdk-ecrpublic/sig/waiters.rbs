@@ -8,6 +8,24 @@
 module Aws
   module ECRPublic
     module Waiters
+
+      class ImageScanComplete
+        def initialize: (?client: Client, ?max_attempts: Integer, ?delay: Integer, ?before_attempt: Proc, ?before_wait: Proc) -> void
+                      | (?Hash[Symbol, untyped]) -> void
+
+        def wait: (
+                    ?registry_id: ::String,
+                    repository_name: ::String,
+                    ?repository_type: ("FREE" | "PREMIUM"),
+                    image_id: {
+                      image_digest: ::String?,
+                      image_tag: ::String?
+                    },
+                    ?next_token: ::String,
+                    ?max_results: ::Integer
+                  ) -> Client::_DescribeImageScanFindingsResponseSuccess
+                | (Hash[Symbol, untyped]) -> Client::_DescribeImageScanFindingsResponseSuccess
+      end
     end
   end
 end

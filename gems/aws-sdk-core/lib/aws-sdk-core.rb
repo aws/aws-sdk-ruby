@@ -17,6 +17,7 @@ module Aws
   autoload :Credentials, 'aws-sdk-core/credentials'
   autoload :CredentialProvider, 'aws-sdk-core/credential_provider'
   autoload :RefreshingCredentials, 'aws-sdk-core/refreshing_credentials'
+  autoload :ResilientRefreshingCredentials, 'aws-sdk-core/resilient_refreshing_credentials'
   autoload :AssumeRoleCredentials, 'aws-sdk-core/assume_role_credentials'
   autoload :AssumeRoleWebIdentityCredentials, 'aws-sdk-core/assume_role_web_identity_credentials'
   autoload :CredentialProviderChain, 'aws-sdk-core/credential_provider_chain'
@@ -152,6 +153,35 @@ module Aws
       Seahorse::Client::NetHttp::ConnectionPool.pools.each do |pool|
         pool.empty!
       end
+    end
+
+    # Eager loads SDK constants from gems that have already been required.
+    #
+    # Call this method during application startup, after requiring the service
+    # gems your application uses:
+    #
+    #     require 'aws-sdk-s3'
+    #     require 'aws-sdk-sqs'
+    #
+    #     Aws.eager_load!
+    #
+    # Service gems required after this call are not eager loaded. This method
+    # loads Ruby code but does not make any AWS service requests. Eager loading
+    # can increase memory usage, so applications should require only the
+    # service gems they use.
+    #
+    # @return [void]
+    def eager_load!
+      Aws.constants.each do |name|
+        namespace = Aws.const_get(name)
+        next unless namespace.is_a?(Module)
+
+        namespace.constants.each do |constant|
+          namespace.const_get(constant)
+        end
+      end
+
+      nil
     end
 
     # @api private

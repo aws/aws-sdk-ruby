@@ -90,10 +90,11 @@ module Aws::PinpointSMSVoiceV2
     #
     # @!attribute [rw] origination_identity
     #   The origination identity to use, such as PhoneNumberId,
-    #   PhoneNumberArn, SenderId, or SenderIdArn. You can use
-    #   DescribePhoneNumbers to find the values for PhoneNumberId and
-    #   PhoneNumberArn, while DescribeSenderIds can be used to get the
-    #   values for SenderId and SenderIdArn.
+    #   PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS
+    #   Agent ARN. You can use DescribePhoneNumbers to find the values for
+    #   PhoneNumberId and PhoneNumberArn, DescribeSenderIds to get the
+    #   values for SenderId and SenderIdArn, and DescribeRcsAgents to get
+    #   the Amazon Web Services RCS Agent ARN.
     #
     #   If you are using a shared End User Messaging SMS resource then you
     #   must use the full Amazon Resource Name(ARN).

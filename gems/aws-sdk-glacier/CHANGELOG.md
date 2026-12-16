@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.112.1 (2026-12-15)
+------------------
+
+* Issue - Fix `Aws::Glacier::TreeHash#digest` looping forever when no chunks were added. It now returns the SHA-256 tree hash of empty data.
+
+1.112.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.111.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.110.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.109.0 (2026-11-16)
 ------------------
 

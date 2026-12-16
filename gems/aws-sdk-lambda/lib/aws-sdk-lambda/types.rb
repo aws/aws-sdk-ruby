@@ -11,12 +11,15 @@ module Aws::Lambda
   module Types
 
     # The accelerator resource settings for a Lambda execution environment,
-    # including the amount of accelerator memory to allocate.
+    # including the amount of accelerator memory to allocate. To use an
+    # accelerator, the function must also have a capacity provider
+    # configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
     #
     # @!attribute [rw] accelerator_memory_size
     #   The minimum amount of memory (in GB) of each accelerator device
     #   exposed to the execution environment. Lambda might allocate more,
-    #   depending on the accelerator instance types available.
+    #   depending on the accelerator instance types available. Valid values:
+    #   3, 6, 12, 16, 24, 48.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/AcceleratorConfig AWS API Documentation
@@ -88,7 +91,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -549,6 +553,65 @@ module Aws::Lambda
       include Aws::Structure
     end
 
+    # @!attribute [rw] function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also
+    #   append `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    #   You don't need to specify a version. If you do, and the job wasn't
+    #   started for that version or covers all versions, this operation
+    #   returns a `ResourceNotFoundException`.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_id
+    #   The ID of the job. `StopDurableExecutionsByFunction` returns this ID
+    #   when it starts the job.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJobRequest AWS API Documentation
+    #
+    class CancelDurableExecutionJobRequest < Struct.new(
+      :function_name,
+      :job_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] job_id
+    #   The ID of the job.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_status
+    #   The status of the job: `CANCELLING` or `CANCELLED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   The type of job.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJobResponse AWS API Documentation
+    #
+    class CancelDurableExecutionJobResponse < Struct.new(
+      :job_id,
+      :job_status,
+      :job_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A capacity provider manages compute resources for Lambda functions.
     #
     # @!attribute [rw] capacity_provider_arn
@@ -806,6 +869,11 @@ module Aws::Lambda
     #   The tenant identifier for the chained invocation.
     #   @return [String]
     #
+    # @!attribute [rw] client_context
+    #   Up to 3,583 bytes of base64-encoded data about the invoking durable
+    #   function to pass to the invoked function in the context object.
+    #   @return [String]
+    #
     # @!attribute [rw] x_amzn_trace_id
     #   The X-Ray trace header to use when starting the chained invocation.
     #   This parameter is optional. If you omit this value, the child
@@ -825,6 +893,7 @@ module Aws::Lambda
     class ChainedInvokeOptions < Struct.new(
       :function_name,
       :tenant_id,
+      :client_context,
       :x_amzn_trace_id)
       SENSITIVE = []
       include Aws::Structure
@@ -1560,7 +1629,8 @@ module Aws::Lambda
     #   * **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     #
     #   * **Amazon Simple Queue Service** – Default 10. For standard queues
-    #     the max is 10,000. For FIFO queues the max is 10.
+    #     the max is 10,000. For FIFO queues, the max is 10,000 if the event
+    #     source mapping uses provisioned mode. Otherwise, the max is 10.
     #
     #   * **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
     #     10,000.
@@ -1641,6 +1711,10 @@ module Aws::Lambda
     #   Related setting: For Kinesis, DynamoDB, and Amazon SQS event
     #   sources, when you set `BatchSize` to a value greater than 10, you
     #   must set `MaximumBatchingWindowInSeconds` to at least 1.
+    #
+    #   For Amazon SQS FIFO queues, you can set a batching window greater
+    #   than 0 seconds only if the event source mapping uses provisioned
+    #   mode.
     #
     #   Not supported for Kafka event source mappings when `ConsumptionMode`
     #   is `Queue`.
@@ -1857,7 +1931,7 @@ module Aws::Lambda
     # @!attribute [rw] timeout
     #   The amount of time (in seconds) that Lambda allows a function to run
     #   before stopping it. The default is 3 seconds, and the maximum
-    #   allowed value is 900 seconds. For functions using Lambda Managed
+    #   allowed value is 1,800 seconds. For functions using Lambda Managed
     #   Instances, asynchronous invocations and event source mapping
     #   invocations (except Amazon MQ and Amazon DocumentDB) support a
     #   maximum allowed value of 5,400 seconds (90 minutes). For more
@@ -2054,7 +2128,10 @@ module Aws::Lambda
     #
     # @!attribute [rw] accelerator_config
     #   The accelerator resource settings for a Lambda execution
-    #   environment.
+    #   environment, including the amount of accelerator memory to allocate.
+    #   To use an accelerator, the function must also have a capacity
+    #   provider configuration (`CapacityProviderConfig`) for Lambda Managed
+    #   Instances.
     #   @return [Types::AcceleratorConfig]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateFunctionRequest AWS API Documentation
@@ -2222,6 +2299,92 @@ module Aws::Lambda
       :cors,
       :creation_time,
       :invoke_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of tags to apply to the layer.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayerRequest AWS API Documentation
+    #
+    class CreateLayerRequest < Struct.new(
+      :layer_name,
+      :description,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer. CreateLayer doesn't
+    #   return this value.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayerResponse AWS API Documentation
+    #
+    class CreateLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2505,7 +2668,54 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayerRequest AWS API Documentation
+    #
+    class DeleteLayerRequest < Struct.new(
+      :layer_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayerResponse AWS API Documentation
+    #
+    class DeleteLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -2684,6 +2894,74 @@ module Aws::Lambda
     class DurableExecutionAlreadyStartedException < Struct.new(
       :type,
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A summary of a job, including its ID, status, type, start and end
+    # times, function version, and whether it's a dry run. To get the
+    # job's details, call `GetDurableExecutionJob`.
+    #
+    # @!attribute [rw] job_id
+    #   The ID of the job.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_status
+    #   The job has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` – The job is running. A job is active while its
+    #     status is `IN_PROGRESS` or `CANCELLING`.
+    #
+    #   * `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling
+    #     the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+    #     `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes
+    #     the cancellation.
+    #
+    #   * `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the
+    #     job.
+    #
+    #   * `COMPLETED` – The job processed every matching execution that it
+    #     found.
+    #
+    #   * `FAILED` – The job failed. For details, see `FailureReason` in the
+    #     `GetDurableExecutionJob` response.
+    #
+    #   * `TIMED_OUT` – The job didn't finish within 12 hours.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   The type of job.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_timestamp
+    #   The date and time when the job started, in Unix timestamp format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_timestamp
+    #   The date and time when the job finished, in Unix timestamp format.
+    #   This field isn't present until the job reaches a final status.
+    #   @return [Time]
+    #
+    # @!attribute [rw] qualifier
+    #   The function version that you started the job for. This field isn't
+    #   present for a job that covers all versions.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Specifies whether the job is a dry run, which counts the matching
+    #   executions without stopping them.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DurableExecutionJob AWS API Documentation
+    #
+    class DurableExecutionJob < Struct.new(
+      :job_id,
+      :job_status,
+      :job_type,
+      :start_timestamp,
+      :end_timestamp,
+      :qualifier,
+      :dry_run)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3321,6 +3599,10 @@ module Aws::Lambda
     #   Related setting: For streams and Amazon SQS event sources, when you
     #   set `BatchSize` to a value greater than 10, you must set
     #   `MaximumBatchingWindowInSeconds` to at least 1.
+    #
+    #   For Amazon SQS FIFO queues, you can set a batching window greater
+    #   than 0 seconds only if the event source mapping uses provisioned
+    #   mode.
     #   @return [Integer]
     #
     # @!attribute [rw] parallelization_factor
@@ -4333,7 +4615,10 @@ module Aws::Lambda
     #
     # @!attribute [rw] accelerator_config
     #   The accelerator resource settings for a Lambda execution
-    #   environment.
+    #   environment, including the amount of accelerator memory to allocate.
+    #   To use an accelerator, the function must also have a capacity
+    #   provider configuration (`CapacityProviderConfig`) for Lambda Managed
+    #   Instances.
     #   @return [Types::AcceleratorConfig]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/FunctionConfiguration AWS API Documentation
@@ -4769,6 +5054,111 @@ module Aws::Lambda
     class GetDurableExecutionHistoryResponse < Struct.new(
       :events,
       :next_marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also
+    #   append `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #
+    #   You don't need to specify a version. If you do, and the job wasn't
+    #   started for that version or covers all versions, this operation
+    #   returns a `ResourceNotFoundException`.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_id
+    #   The ID of the job. `StopDurableExecutionsByFunction` returns this ID
+    #   when it starts the job.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJobRequest AWS API Documentation
+    #
+    class GetDurableExecutionJobRequest < Struct.new(
+      :function_name,
+      :job_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] job_id
+    #   The ID of the job.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_status
+    #   The job has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` – The job is running. A job is active while its
+    #     status is `IN_PROGRESS` or `CANCELLING`.
+    #
+    #   * `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling
+    #     the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+    #     `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes
+    #     the cancellation.
+    #
+    #   * `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the
+    #     job.
+    #
+    #   * `COMPLETED` – The job processed every matching execution that it
+    #     found.
+    #
+    #   * `FAILED` – The job failed. For details, see `FailureReason` in the
+    #     `GetDurableExecutionJob` response.
+    #
+    #   * `TIMED_OUT` – The job didn't finish within 12 hours.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   The type of job.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_timestamp
+    #   The date and time when the job started, in Unix timestamp format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_timestamp
+    #   The date and time when the job finished, in Unix timestamp format.
+    #   This field isn't present until the job reaches a final status.
+    #   @return [Time]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that the job failed or timed out. This field is only
+    #   present when the job status is `FAILED` or `TIMED_OUT`. For more
+    #   information, see [Find out why a job failed][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-why-failed
+    #   @return [String]
+    #
+    # @!attribute [rw] stop_durable_executions_by_function_details
+    #   The filters and progress of a `StopDurableExecutionsByFunction` job.
+    #   @return [Types::StopDurableExecutionsByFunctionDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJobResponse AWS API Documentation
+    #
+    class GetDurableExecutionJobResponse < Struct.new(
+      :job_id,
+      :job_status,
+      :job_type,
+      :start_timestamp,
+      :end_timestamp,
+      :failure_reason,
+      :stop_durable_executions_by_function_details)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5407,6 +5797,81 @@ module Aws::Lambda
       include Aws::Structure
     end
 
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayerRequest AWS API Documentation
+    #
+    class GetLayerRequest < Struct.new(
+      :layer_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayerResponse AWS API Documentation
+    #
+    class GetLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] arn
     #   The ARN of the layer version.
     #   @return [String]
@@ -5420,7 +5885,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -5454,7 +5920,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -5833,12 +6300,15 @@ module Aws::Lambda
     #
     # @!attribute [rw] allowed_instance_types
     #   A list of EC2 instance types that the capacity provider is allowed
-    #   to use. If not specified, all compatible instance types are allowed.
+    #   to use. You can use wildcards to specify an instance family, for
+    #   example `g6.*`. If not specified, all compatible instance types are
+    #   allowed.
     #   @return [Array<String>]
     #
     # @!attribute [rw] excluded_instance_types
     #   A list of EC2 instance types that the capacity provider should not
-    #   use, even if they meet other requirements.
+    #   use, even if they meet other requirements. You can use wildcards to
+    #   specify an instance family, for example `g6.*`.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/InstanceRequirements AWS API Documentation
@@ -6063,6 +6533,8 @@ module Aws::Lambda
     #   to pass to the function in the context object. Lambda passes the
     #   `ClientContext` object to your function for synchronous invocations
     #   only.
+    #
+    #   `ClientContext` is logged to CloudTrail if you turn on data events.
     #   @return [String]
     #
     # @!attribute [rw] durable_execution_name
@@ -6268,6 +6740,8 @@ module Aws::Lambda
     # @!attribute [rw] client_context
     #   Up to 3,583 bytes of base64-encoded data about the invoking client
     #   to pass to the function in the context object.
+    #
+    #   `ClientContext` is logged to CloudTrail if you turn on data events.
     #   @return [String]
     #
     # @!attribute [rw] qualifier
@@ -6761,8 +7235,20 @@ module Aws::Lambda
     #   The Amazon Resource Name (ARN) of the function layer.
     #   @return [String]
     #
+    # @!attribute [rw] description
+    #   The description of the layer. Not returned for layer versions that
+    #   have no parent layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`. Not returned for layer versions
+    #   that have no parent layer.
+    #   @return [String]
+    #
     # @!attribute [rw] latest_matching_version
-    #   The newest version of the layer.
+    #   The newest version of the layer. Not returned when the layer has no
+    #   versions or is in the `Deleting` state.
     #   @return [Types::LayerVersionsListItem]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/LayersListItem AWS API Documentation
@@ -6770,6 +7256,8 @@ module Aws::Lambda
     class LayersListItem < Struct.new(
       :layer_name,
       :layer_arn,
+      :description,
+      :state,
       :latest_matching_version)
       SENSITIVE = []
       include Aws::Structure
@@ -6904,6 +7392,109 @@ module Aws::Lambda
     class ListCodeSigningConfigsResponse < Struct.new(
       :next_marker,
       :code_signing_configs)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also
+    #   append `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] qualifier
+    #   Return only the jobs that you started for this function version.
+    #   Specify a version number or `$LATEST`. For a function that uses
+    #   Lambda Managed Instances, you can also specify `$LATEST.PUBLISHED`.
+    #   You can't specify an alias. If you also specify a version in
+    #   `FunctionName`, the two values must match.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_statuses
+    #   Return only the jobs that have one of these statuses. Each status
+    #   can appear only once. Specify any of the following values:
+    #
+    #   * `IN_PROGRESS` – The job is running. A job is active while its
+    #     status is `IN_PROGRESS` or `CANCELLING`.
+    #
+    #   * `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling
+    #     the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+    #     `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes
+    #     the cancellation.
+    #
+    #   * `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the
+    #     job.
+    #
+    #   * `COMPLETED` – The job processed every matching execution that it
+    #     found.
+    #
+    #   * `FAILED` – The job failed. For details, see `FailureReason` in the
+    #     `GetDurableExecutionJob` response.
+    #
+    #   * `TIMED_OUT` – The job didn't finish within 12 hours.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] job_type
+    #   Return only the jobs of this type.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Specifies whether to return only dry-run jobs (`true`) or only jobs
+    #   that stop executions (`false`). If you don't specify this
+    #   parameter, the response includes both.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   Specify the pagination token that's returned by a previous request
+    #   to retrieve the next page of results. Use the same `FunctionName`,
+    #   `Qualifier`, and filters as the previous request. A pagination token
+    #   expires after 24 hours.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   The maximum number of jobs to return (1-1000). The default is 100.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobsRequest AWS API Documentation
+    #
+    class ListDurableExecutionJobsRequest < Struct.new(
+      :function_name,
+      :qualifier,
+      :job_statuses,
+      :job_type,
+      :dry_run,
+      :marker,
+      :max_items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] jobs
+    #   A list of jobs.
+    #   @return [Array<Types::DurableExecutionJob>]
+    #
+    # @!attribute [rw] next_marker
+    #   The pagination token that's included if more results are available.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobsResponse AWS API Documentation
+    #
+    class ListDurableExecutionJobsResponse < Struct.new(
+      :jobs,
+      :next_marker)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7363,7 +7954,8 @@ module Aws::Lambda
     #   @return [String]
     #
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] marker
@@ -7435,13 +8027,21 @@ module Aws::Lambda
     #   The maximum number of layers to return.
     #   @return [Integer]
     #
+    # @!attribute [rw] states
+    #   Filters the list by layer state. Use `None` to list only layers that
+    #   have versions but no layer resource. If you don't specify a state,
+    #   the list includes every layer, including layers that have versions
+    #   but no layer resource.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListLayersRequest AWS API Documentation
     #
     class ListLayersRequest < Struct.new(
       :compatible_architecture,
       :compatible_runtime,
       :marker,
-      :max_items)
+      :max_items,
+      :states)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7518,7 +8118,8 @@ module Aws::Lambda
 
     # @!attribute [rw] resource
     #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    #   support adding tags to function aliases or versions.
+    #   support tags on versions or aliases, for example function versions
+    #   or function aliases.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTagsRequest AWS API Documentation
@@ -7530,7 +8131,7 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] tags
-    #   The function's tags.
+    #   The resource's tags.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTagsResponse AWS API Documentation
@@ -8225,7 +8826,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] description
@@ -8930,7 +9532,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -9924,6 +10527,168 @@ module Aws::Lambda
       include Aws::Structure
     end
 
+    # The filters and progress of a job that
+    # `StopDurableExecutionsByFunction` started. For more information, see
+    # [Stop job progress][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress
+    #
+    # @!attribute [rw] qualifier
+    #   The function version whose executions the job stops. This field
+    #   isn't present for a job that covers all versions.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_statuses
+    #   The statuses of the executions that the job stops.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] started_before
+    #   The job stops only executions that started before this time. If you
+    #   didn't specify `StartedBefore` in the request, this is the time
+    #   when Lambda received the request.
+    #   @return [Time]
+    #
+    # @!attribute [rw] dry_run
+    #   Specifies whether the job is a dry run, which counts the matching
+    #   executions without stopping them.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] approximate_executions_to_stop_count
+    #   The approximate number of executions that matched the filters when
+    #   the job counted them, before it started stopping executions. While
+    #   the job is counting, this value increases. Because executions can
+    #   start, finish, or change status while the job runs, the number of
+    #   executions that the job stops can differ from this count.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] stopped_execution_count
+    #   The number of executions that the job has stopped. This count also
+    #   includes executions that had already finished when the job reached
+    #   them, so it can be higher than the number of executions that the job
+    #   changed to `STOPPED`. For a dry run, this value is 0.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] stop_reason
+    #   The reason that you specified when you started the job.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunctionDetails AWS API Documentation
+    #
+    class StopDurableExecutionsByFunctionDetails < Struct.new(
+      :qualifier,
+      :execution_statuses,
+      :started_before,
+      :dry_run,
+      :approximate_executions_to_stop_count,
+      :stopped_execution_count,
+      :stop_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] function_name
+    #   The name or ARN of the Lambda durable function. You can specify the
+    #   function in one of the following formats:
+    #
+    #   * Function name, such as `my-function` or `my-function:1` with a
+    #     version.
+    #
+    #   * Function ARN, such as
+    #     `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+    #
+    #   * Partial ARN, such as `123456789012:function:my-function`.
+    #
+    #   You can append a version number or `$LATEST` to any of the formats.
+    #   For a function that uses Lambda Managed Instances, you can also
+    #   append `$LATEST.PUBLISHED`. You can't specify an alias. The length
+    #   constraint applies only to the full ARN. If you specify only the
+    #   function name, it is limited to 64 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_statuses
+    #   The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`,
+    #   or both. Each status can appear only once. The job doesn't stop
+    #   executions in other statuses, including `PAUSING`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] qualifier
+    #   The function version whose executions to stop. Specify a version
+    #   number or `$LATEST`. For a function that uses Lambda Managed
+    #   Instances, you can also specify `$LATEST.PUBLISHED`. You can't
+    #   specify an alias. If you also specify a version in `FunctionName`,
+    #   the two values must match. If you don't specify a version, the job
+    #   stops the executions of all versions.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_before
+    #   Stop only executions that started before this time. The default is
+    #   the time when Lambda receives the request, so the job doesn't stop
+    #   executions that start after you call this operation. Specify the
+    #   time in Unix timestamp format. To allow for clock differences, the
+    #   value can be up to 15 minutes later than the current time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] stop_reason
+    #   A description of why you're stopping the executions.
+    #   `GetDurableExecutionJob` returns this value. Lambda doesn't add it
+    #   to the stopped executions. Don't include sensitive information.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Specifies whether to count the executions that match the filters
+    #   without stopping them. `GetDurableExecutionJob` returns the count in
+    #   `ApproximateExecutionsToStopCount`. A dry-run job counts toward the
+    #   same job limits as a job that stops executions. The default value is
+    #   `false`. For more information, see [Preview a stop job with a dry
+    #   run][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunctionRequest AWS API Documentation
+    #
+    class StopDurableExecutionsByFunctionRequest < Struct.new(
+      :function_name,
+      :execution_statuses,
+      :qualifier,
+      :started_before,
+      :stop_reason,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] job_id
+    #   The ID of the job. Use this ID to get or cancel the job.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_status
+    #   The status of the job. A new job has the status `IN_PROGRESS`.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   The type of job.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_timestamp
+    #   The date and time when the job started, in Unix timestamp format.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunctionResponse AWS API Documentation
+    #
+    class StopDurableExecutionsByFunctionResponse < Struct.new(
+      :job_id,
+      :job_status,
+      :job_type,
+      :start_timestamp)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Lambda couldn't set up VPC access for the Lambda function because one
     # or more configured subnets has no available IP addresses.
     #
@@ -9943,7 +10708,9 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support adding tags to versions or aliases, for example function
+    #   versions or function aliases.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -9983,7 +10750,11 @@ module Aws::Lambda
     # capacity to maintain a target value for a specific metric.
     #
     # @!attribute [rw] predefined_metric_type
-    #   The predefined metric type to track for scaling decisions.
+    #   The predefined metric type to track for scaling decisions. Use
+    #   `LambdaCapacityProviderAverageCPUUtilization` to scale on the
+    #   average CPU utilization of compute instances, or
+    #   `LambdaCapacityProviderAverageGPUUtilization` to scale on the
+    #   average GPU utilization of GPU instances.
     #   @return [String]
     #
     # @!attribute [rw] target_value
@@ -10115,7 +10886,9 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support removing tags from versions or aliases, for example function
+    #   versions or function aliases.
     #   @return [String]
     #
     # @!attribute [rw] tag_keys
@@ -10307,7 +11080,8 @@ module Aws::Lambda
     #   * **Amazon DynamoDB Streams** – Default 100. Max 10,000.
     #
     #   * **Amazon Simple Queue Service** – Default 10. For standard queues
-    #     the max is 10,000. For FIFO queues the max is 10.
+    #     the max is 10,000. For FIFO queues, the max is 10,000 if the event
+    #     source mapping uses provisioned mode. Otherwise, the max is 10.
     #
     #   * **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
     #     10,000.
@@ -10384,6 +11158,10 @@ module Aws::Lambda
     #   Related setting: For Kinesis, DynamoDB, and Amazon SQS event
     #   sources, when you set `BatchSize` to a value greater than 10, you
     #   must set `MaximumBatchingWindowInSeconds` to at least 1.
+    #
+    #   For Amazon SQS FIFO queues, you can set a batching window greater
+    #   than 0 seconds only if the event source mapping uses provisioned
+    #   mode.
     #
     #   Not supported for Kafka event source mappings when `ConsumptionMode`
     #   is `Queue`.
@@ -10642,7 +11420,7 @@ module Aws::Lambda
     # @!attribute [rw] timeout
     #   The amount of time (in seconds) that Lambda allows a function to run
     #   before stopping it. The default is 3 seconds, and the maximum
-    #   allowed value is 900 seconds. For functions using Lambda Managed
+    #   allowed value is 1,800 seconds. For functions using Lambda Managed
     #   Instances, asynchronous invocations and event source mapping
     #   invocations (except Amazon MQ and Amazon DocumentDB) support a
     #   maximum allowed value of 5,400 seconds (90 minutes). For more
@@ -10831,7 +11609,10 @@ module Aws::Lambda
     #
     # @!attribute [rw] accelerator_config
     #   The accelerator resource settings for a Lambda execution
-    #   environment.
+    #   environment, including the amount of accelerator memory to allocate.
+    #   To use an accelerator, the function must also have a capacity
+    #   provider configuration (`CapacityProviderConfig`) for Lambda Managed
+    #   Instances.
     #   @return [Types::AcceleratorConfig]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateFunctionConfigurationRequest AWS API Documentation
@@ -11069,6 +11850,88 @@ module Aws::Lambda
       :creation_time,
       :last_modified_time,
       :invoke_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the layer. If you don't specify a description,
+    #   Lambda keeps the current one. To remove the description, specify an
+    #   empty string.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayerRequest AWS API Documentation
+    #
+    class UpdateLayerRequest < Struct.new(
+      :layer_name,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayerResponse AWS API Documentation
+    #
+    class UpdateLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
       SENSITIVE = []
       include Aws::Structure
     end

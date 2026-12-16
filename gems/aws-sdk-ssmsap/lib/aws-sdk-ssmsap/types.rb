@@ -25,7 +25,9 @@ module Aws::SsmSap
     #   @return [String]
     #
     # @!attribute [rw] app_registry_arn
-    #   The Amazon Resource Name (ARN) of the Application Registry.
+    #   The Amazon Resource Name (ARN) of the AWS Service Catalog
+    #   AppRegistry application. This member is deprecated. Use Id or Arn
+    #   instead.
     #   @return [String]
     #
     # @!attribute [rw] status
@@ -707,7 +709,9 @@ module Aws::SsmSap
     #   @return [String]
     #
     # @!attribute [rw] app_registry_arn
-    #   The Amazon Resource Name (ARN) of the application registry.
+    #   The Amazon Resource Name (ARN) of the AWS Service Catalog
+    #   AppRegistry application. This member is deprecated. Use
+    #   ApplicationId or ApplicationArn instead.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ssm-sap-2018-05-10/GetApplicationInput AWS API Documentation

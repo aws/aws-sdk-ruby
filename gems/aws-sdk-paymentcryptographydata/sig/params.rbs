@@ -33,7 +33,17 @@ module Aws
         dukpt_key_variant: ("BIDIRECTIONAL" | "REQUEST" | "RESPONSE")?,
         initialization_vector: ::String?
       }?,
-      emv: Params::emv_encryption_attributes?
+      emv: Params::emv_encryption_attributes?,
+      zka_encrypt: {
+        mode: ("CBC"),
+        random_value: ::String?,
+        initialization_vector: ::String?
+      }?,
+      zka_decrypt: {
+        mode: ("CBC"),
+        random_value: ::String,
+        initialization_vector: ::String?
+      }?
     }
 
       type ecdh_derivation_attributes = {
@@ -115,6 +125,14 @@ module Aws
         key_serial_number: ::String,
         dukpt_key_variant: ("BIDIRECTIONAL" | "REQUEST" | "RESPONSE"),
         dukpt_derivation_type: ("TDES_2KEY" | "TDES_3KEY" | "AES_128" | "AES_192" | "AES_256")?
+      }?,
+      zka_generate: {
+        algorithm: ("ISO9797_ALGORITHM3"),
+        random_value: ::String?
+      }?,
+      zka_verify: {
+        algorithm: ("ISO9797_ALGORITHM3"),
+        random_value: ::String
       }?
     }
 

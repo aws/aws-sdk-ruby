@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:marketplacediscovery)
 # structure.
 #
 #     marketplace_discovery = Aws::MarketplaceDiscovery::Client.new
-#     resp = marketplace_discovery.get_listing(params)
+#     resp = marketplace_discovery.batch_get_offer(params)
 #
 # See {Client} for more information.
 #
@@ -55,7 +55,7 @@ module Aws::MarketplaceDiscovery
   autoload :EndpointProvider, 'aws-sdk-marketplacediscovery/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-marketplacediscovery/endpoints'
 
-  GEM_VERSION = '1.21.0'
+  GEM_VERSION = '1.27.0'
 
 end
 

@@ -125,14 +125,12 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#create_configuration_set-instance_method
       def create_configuration_set: (
                                       configuration_set_name: ::String,
-                                      ?tracking_options: {
-                                        custom_redirect_domain: ::String,
-                                        https_policy: ("REQUIRE" | "REQUIRE_OPEN_ONLY" | "OPTIONAL")?
-                                      },
+                                      ?tracking_options: Params::tracking_options,
                                       ?delivery_options: {
                                         tls_policy: ("REQUIRE" | "OPTIONAL")?,
                                         sending_pool_name: ::String?,
-                                        max_delivery_seconds: ::Integer?
+                                        max_delivery_seconds: ::Integer?,
+                                        shared_pool_delivery_mode: ("GLOBAL" | "REGIONAL" | "ACCOUNT")?
                                       },
                                       ?reputation_options: {
                                         reputation_metrics_enabled: bool?,
@@ -156,7 +154,8 @@ module Aws
                                       ?archiving_options: {
                                         archive_arn: ::String?
                                       },
-                                      ?message_security_options: Params::message_security_options
+                                      ?message_security_options: Params::message_security_options,
+                                      ?contact_list_options: Params::contact_list_options
                                     ) -> _CreateConfigurationSetResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateConfigurationSetResponseSuccess
 
@@ -185,7 +184,8 @@ module Aws
                               }
                             ],
                             ?unsubscribe_all: bool,
-                            ?attributes_data: ::String
+                            ?attributes_data: ::String,
+                            ?default_subscription_status: ("INHERIT" | "OPT_OUT")
                           ) -> _CreateContactResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateContactResponseSuccess
 
@@ -200,7 +200,8 @@ module Aws
                                      topic_name: ::String,
                                      display_name: ::String,
                                      description: ::String?,
-                                     default_subscription_status: ("OPT_IN" | "OPT_OUT")
+                                     default_subscription_status: ("OPT_IN" | "OPT_OUT"),
+                                     subscription_management: ("ENABLED" | "DISABLED")?
                                    }
                                  ],
                                  ?description: ::String,
@@ -209,7 +210,8 @@ module Aws
                                      key: ::String,
                                      value: ::String
                                    }
-                                 ]
+                                 ],
+                                 ?attributes_schema: Hash[::String, ("STRING" | "NUMBER" | "BOOLEAN" | "DATE")]
                                ) -> _CreateContactListResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateContactListResponseSuccess
 
@@ -267,6 +269,31 @@ module Aws
                                                ]
                                              ) -> _CreateDeliverabilityTestReportResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDeliverabilityTestReportResponseSuccess
+
+      interface _CreateDnsSetupUrlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDnsSetupUrlResponse]
+        def setup_url: () -> ::String
+        def setup_records: () -> Types::DnsSetupRecords
+        def dns_provider: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#create_dns_setup_url-instance_method
+      def create_dns_setup_url: (
+                                  email_identity: ::String,
+                                  ?dkim: {
+                                  },
+                                  ?mail_from: {
+                                  },
+                                  ?dmarc: {
+                                  },
+                                  ?tracking: {
+                                    subdomain_prefix: ::String
+                                  },
+                                  ?bimi: {
+                                    logo_url: ::String,
+                                    certificate_url: ::String?
+                                  }
+                                ) -> _CreateDnsSetupUrlResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDnsSetupUrlResponseSuccess
 
       interface _CreateEmailIdentityResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateEmailIdentityResponse]
@@ -370,7 +397,11 @@ module Aws
                                  }?,
                                  contact_list_destination: {
                                    contact_list_name: ::String,
-                                   contact_list_import_action: ("DELETE" | "PUT")
+                                   contact_list_import_action: ("DELETE" | "PUT"),
+                                   email_address_validation: {
+                                     status: ("ENABLED" | "DISABLED"),
+                                     confidence_verdict_threshold: ("MEDIUM" | "HIGH" | "MANAGED")?
+                                   }?
                                  }?
                                },
                                import_data_source: {
@@ -584,6 +615,7 @@ module Aws
         def details: () -> Types::AccountDetails
         def vdm_attributes: () -> Types::VdmAttributes
         def pricing_attributes: () -> Types::PricingAttributes
+        def delivery_attributes: () -> Types::DeliveryAttributes
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_account-instance_method
       def get_account: (
@@ -612,6 +644,7 @@ module Aws
         def vdm_options: () -> Types::VdmOptions
         def archiving_options: () -> Types::ArchivingOptions
         def message_security_options: () -> Types::MessageSecurityOptions
+        def contact_list_options: () -> Types::ContactListOptions
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_configuration_set-instance_method
       def get_configuration_set: (
@@ -639,6 +672,8 @@ module Aws
         def attributes_data: () -> ::String
         def created_timestamp: () -> ::Time
         def last_updated_timestamp: () -> ::Time
+        def contact_expiry_time: () -> ::Time
+        def default_subscription_status: () -> ("INHERIT" | "OPT_OUT")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_contact-instance_method
       def get_contact: (
@@ -655,6 +690,7 @@ module Aws
         def created_timestamp: () -> ::Time
         def last_updated_timestamp: () -> ::Time
         def tags: () -> ::Array[Types::Tag]
+        def attributes_schema_details: () -> ::Hash[::String, Types::ContactAttributesSchemaDetail]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_contact_list-instance_method
       def get_contact_list: (
@@ -830,6 +866,18 @@ module Aws
                           ) -> _GetExportJobResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetExportJobResponseSuccess
 
+      interface _GetHealthResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetHealthResponse]
+        def score: () -> ::Integer
+        def status: () -> ("HEALTHY" | "INFO" | "WARNING" | "INSUFFICIENT_DATA" | "DISABLED")
+        def last_updated_timestamp: () -> ::Time
+        def vitals: () -> ::Array[Types::HealthVital]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_health-instance_method
+      def get_health: (
+                      ) -> _GetHealthResponseSuccess
+                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetHealthResponseSuccess
+
       interface _GetImportJobResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetImportJobResponse]
         def job_id: () -> ::String
@@ -876,6 +924,16 @@ module Aws
                                        endpoint_name: ::String
                                      ) -> _GetMultiRegionEndpointResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetMultiRegionEndpointResponseSuccess
+
+      interface _GetRecommendationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetRecommendationResponse]
+        def recommendation: () -> Types::RecommendationDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#get_recommendation-instance_method
+      def get_recommendation: (
+                                recommendation_id: ::String
+                              ) -> _GetRecommendationResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetRecommendationResponseSuccess
 
       interface _GetReputationEntityResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetReputationEntityResponse]
@@ -947,10 +1005,47 @@ module Aws
                              topic_filter: {
                                topic_name: ::String?,
                                use_default_if_preference_unavailable: bool?
+                             }?,
+                             attribute_filter: {
+                               logical_operator: ("AND" | "OR"),
+                               filter_groups: Array[
+                                 {
+                                   logical_operator: ("AND" | "OR"),
+                                   expressions: Array[
+                                     {
+                                       string_expression: {
+                                         attribute_name: ::String,
+                                         operator: ("EQUALS" | "NOT_EQUALS" | "CONTAINS" | "NOT_CONTAINS"),
+                                         values: Array[::String]
+                                       }?,
+                                       number_expression: {
+                                         attribute_name: ::String,
+                                         operator: ("EQUALS" | "NOT_EQUALS" | "GREATER_THAN" | "GREATER_THAN_OR_EQUAL" | "LESS_THAN" | "LESS_THAN_OR_EQUAL"),
+                                         values: Array[::Float]?,
+                                         value: ::Float?
+                                       }?,
+                                       boolean_expression: {
+                                         attribute_name: ::String,
+                                         operator: ("IS_TRUE" | "IS_FALSE")
+                                       }?,
+                                       date_expression: {
+                                         attribute_name: ::String,
+                                         operator: ("BEFORE" | "AFTER"),
+                                         value: ::Time
+                                       }?,
+                                       existence_expression: {
+                                         attribute_name: ::String,
+                                         operator: ("EXISTS" | "NOT_EXISTS")
+                                       }?
+                                     }
+                                   ]
+                                 }
+                               ]
                              }?
                            },
                            ?page_size: ::Integer,
-                           ?next_token: ::String
+                           ?next_token: ::String,
+                           ?attributes_to_get: Array[::String]
                          ) -> _ListContactsResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListContactsResponseSuccess
 
@@ -1082,6 +1177,21 @@ module Aws
                                        ) -> _ListMultiRegionEndpointsResponseSuccess
                                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListMultiRegionEndpointsResponseSuccess
 
+      interface _ListRecommendationEventsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListRecommendationEventsResponse]
+        def events: () -> ::Array[Types::RecommendationEvent]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#list_recommendation_events-instance_method
+      def list_recommendation_events: (
+                                        recommendation_id: ::String,
+                                        ?type: ("EVIDENCE" | "ACTION" | "OUTCOME"),
+                                        ?sort_order: ("ASCENDING" | "DESCENDING"),
+                                        ?next_token: ::String,
+                                        ?page_size: ::Integer
+                                      ) -> _ListRecommendationEventsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListRecommendationEventsResponseSuccess
+
       interface _ListRecommendationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListRecommendationsResponse]
         def recommendations: () -> ::Array[Types::Recommendation]
@@ -1089,7 +1199,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#list_recommendations-instance_method
       def list_recommendations: (
-                                  ?filter: Hash[("TYPE" | "IMPACT" | "STATUS" | "RESOURCE_ARN"), ::String],
+                                  ?filter: Hash[("TYPE" | "IMPACT" | "STATUS" | "RESOURCE_ARN" | "VITAL"), ::String],
                                   ?next_token: ::String,
                                   ?page_size: ::Integer
                                 ) -> _ListRecommendationsResponseSuccess
@@ -1183,6 +1293,15 @@ module Aws
                                                       ) -> _PutAccountDedicatedIpWarmupAttributesResponseSuccess
                                                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAccountDedicatedIpWarmupAttributesResponseSuccess
 
+      interface _PutAccountDeliveryAttributesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutAccountDeliveryAttributesResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#put_account_delivery_attributes-instance_method
+      def put_account_delivery_attributes: (
+                                             shared_pool_delivery_mode: ("GLOBAL" | "REGIONAL")
+                                           ) -> _PutAccountDeliveryAttributesResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAccountDeliveryAttributesResponseSuccess
+
       interface _PutAccountDetailsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutAccountDetailsResponse]
       end
@@ -1243,7 +1362,8 @@ module Aws
                                             engagement_metrics: ("ENABLED" | "DISABLED")?
                                           }?,
                                           guardian_attributes: {
-                                            optimized_shared_delivery: ("ENABLED" | "DISABLED")?
+                                            optimized_shared_delivery: ("ENABLED" | "DISABLED")?,
+                                            action_mode: ("MANUAL" | "AUTO")?
                                           }?
                                         }
                                       ) -> _PutAccountVdmAttributesResponseSuccess
@@ -1267,7 +1387,8 @@ module Aws
                                                     configuration_set_name: ::String,
                                                     ?tls_policy: ("REQUIRE" | "OPTIONAL"),
                                                     ?sending_pool_name: ::String,
-                                                    ?max_delivery_seconds: ::Integer
+                                                    ?max_delivery_seconds: ::Integer,
+                                                    ?shared_pool_delivery_mode: ("GLOBAL" | "REGIONAL" | "ACCOUNT")
                                                   ) -> _PutConfigurationSetDeliveryOptionsResponseSuccess
                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutConfigurationSetDeliveryOptionsResponseSuccess
 
@@ -1606,7 +1727,9 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#update_configuration_set-instance_method
       def update_configuration_set: (
                                       configuration_set_name: ::String,
-                                      ?message_security_options: Params::message_security_options
+                                      ?message_security_options: Params::message_security_options,
+                                      ?tracking_options: Params::tracking_options,
+                                      ?contact_list_options: Params::contact_list_options
                                     ) -> _UpdateConfigurationSetResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateConfigurationSetResponseSuccess
 
@@ -1635,7 +1758,8 @@ module Aws
                               }
                             ],
                             ?unsubscribe_all: bool,
-                            ?attributes_data: ::String
+                            ?attributes_data: ::String,
+                            ?default_subscription_status: ("INHERIT" | "OPT_OUT")
                           ) -> _UpdateContactResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateContactResponseSuccess
 
@@ -1650,10 +1774,12 @@ module Aws
                                      topic_name: ::String,
                                      display_name: ::String,
                                      description: ::String?,
-                                     default_subscription_status: ("OPT_IN" | "OPT_OUT")
+                                     default_subscription_status: ("OPT_IN" | "OPT_OUT"),
+                                     subscription_management: ("ENABLED" | "DISABLED")?
                                    }
                                  ],
-                                 ?description: ::String
+                                 ?description: ::String,
+                                 ?attributes_schema: Hash[::String, ("STRING" | "NUMBER" | "BOOLEAN" | "DATE")]
                                ) -> _UpdateContactListResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateContactListResponseSuccess
 
@@ -1695,6 +1821,16 @@ module Aws
                                    }
                                  ) -> _UpdateEmailTemplateResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEmailTemplateResponseSuccess
+
+      interface _UpdateRecommendationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateRecommendationResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SESV2/Client.html#update_recommendation-instance_method
+      def update_recommendation: (
+                                   recommendation_id: ::String,
+                                   ?status: ("ACCEPTED" | "REJECTED" | "REVERTED")
+                                 ) -> _UpdateRecommendationResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateRecommendationResponseSuccess
 
       interface _UpdateReputationEntityCustomerManagedStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateReputationEntityCustomerManagedStatusResponse]

@@ -134,7 +134,10 @@ module Aws
                                             security_groups: Array[::String]?
                                           },
                                           storage_configuration: {
-                                            storage_size_gi_b: ::Integer?
+                                            storage_size_gi_b: ::Integer?,
+                                            volume_type: ::String?,
+                                            iops: ::Integer?,
+                                            throughput_mi_bps: ::Integer?
                                           }?,
                                           local_storage_configuration: {
                                             use_local_storage: bool?
@@ -1855,7 +1858,10 @@ module Aws
                                             security_groups: Array[::String]?
                                           }?,
                                           storage_configuration: {
-                                            storage_size_gi_b: ::Integer?
+                                            storage_size_gi_b: ::Integer?,
+                                            volume_type: ::String?,
+                                            iops: ::Integer?,
+                                            throughput_mi_bps: ::Integer?
                                           }?,
                                           instance_metadata_tags_propagation: bool?,
                                           local_storage_configuration: {

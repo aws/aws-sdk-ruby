@@ -85,6 +85,10 @@ module Aws::RDS
     # * `copying`
     #
     # * `creating`
+    #
+    # * `deleted`
+    #
+    # * `failed`
     # @return [String]
     def status
       data[:status]
@@ -257,6 +261,13 @@ module Aws::RDS
     # @return [String]
     def db_system_id
       data[:db_system_id]
+    end
+
+    # Specifies whether the DB cluster snapshot contains data groups that
+    # you created.
+    # @return [Boolean]
+    def custom_data_group_present
+      data[:custom_data_group_present]
     end
 
     # @!endgroup
@@ -661,6 +672,15 @@ module Aws::RDS
     #       {
     #         role_arn: "IAMRoleArn", # required
     #         feature_name: "String",
+    #       },
+    #     ],
+    #     data_group_restore_configurations: [
+    #       {
+    #         data_group_identifier: "DataGroupIdentifier", # required
+    #         additional_encryption_context: {
+    #           "String" => "String",
+    #         },
+    #         kms_key_id: "KmsKeyIdOrArn",
     #       },
     #     ],
     #   })
@@ -1208,6 +1228,13 @@ module Aws::RDS
     #   `Lambda`).
     #
     #   Valid for Cluster Type: Aurora DB clusters only
+    # @option options [Array<Types::DataGroupRestoreConfiguration>] :data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
     # @return [DBCluster]
     def restore(options = {})
       options = options.merge(snapshot_identifier: @snapshot_id)

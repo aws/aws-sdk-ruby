@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.97.0 (2026-12-16)
+------------------
+
+* Feature - This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+
+1.96.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.95.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.94.0 (2026-11-18)
+------------------
+
+* Feature - Adds support for populating intermediate tables with results from PySpark analysis templates.
+
 1.93.0 (2026-11-16)
 ------------------
 

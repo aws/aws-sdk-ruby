@@ -139,6 +139,19 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class CancelDurableExecutionJobRequest
+      attr_accessor function_name: ::String
+      attr_accessor job_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelDurableExecutionJobResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      SENSITIVE: []
+    end
+
     class CapacityProvider
       attr_accessor capacity_provider_arn: ::String
       attr_accessor state: ("Pending" | "Active" | "Failed" | "Deleting")
@@ -207,6 +220,7 @@ module Aws::Lambda
     class ChainedInvokeOptions
       attr_accessor function_name: ::String
       attr_accessor tenant_id: ::String
+      attr_accessor client_context: ::String
       attr_accessor x_amzn_trace_id: ::String
       SENSITIVE: []
     end
@@ -471,6 +485,27 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class CreateLayerRequest
+      attr_accessor layer_name: ::String
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
+      SENSITIVE: []
+    end
+
     class DeadLetterConfig
       attr_accessor target_arn: ::String
       SENSITIVE: []
@@ -548,6 +583,20 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class DeleteLayerRequest
+      attr_accessor layer_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      SENSITIVE: []
+    end
+
     class DeleteLayerVersionRequest
       attr_accessor layer_name: ::String
       attr_accessor version_number: ::Integer
@@ -589,6 +638,17 @@ module Aws::Lambda
     class DurableExecutionAlreadyStartedException
       attr_accessor type: ::String
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class DurableExecutionJob
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      attr_accessor end_timestamp: ::Time
+      attr_accessor qualifier: ::String
+      attr_accessor dry_run: bool
       SENSITIVE: []
     end
 
@@ -1037,6 +1097,23 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class GetDurableExecutionJobRequest
+      attr_accessor function_name: ::String
+      attr_accessor job_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetDurableExecutionJobResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      attr_accessor end_timestamp: ::Time
+      attr_accessor failure_reason: ::String
+      attr_accessor stop_durable_executions_by_function_details: Types::StopDurableExecutionsByFunctionDetails
+      SENSITIVE: []
+    end
+
     class GetDurableExecutionRequest
       attr_accessor durable_execution_arn: ::String
       attr_accessor include_execution_data: bool
@@ -1166,6 +1243,25 @@ module Aws::Lambda
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor invoke_mode: ("BUFFERED" | "RESPONSE_STREAM")
+      SENSITIVE: []
+    end
+
+    class GetLayerRequest
+      attr_accessor layer_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
       SENSITIVE: []
     end
 
@@ -1490,6 +1586,8 @@ module Aws::Lambda
     class LayersListItem
       attr_accessor layer_name: ::String
       attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
       attr_accessor latest_matching_version: Types::LayerVersionsListItem
       SENSITIVE: []
     end
@@ -1530,6 +1628,23 @@ module Aws::Lambda
     class ListCodeSigningConfigsResponse
       attr_accessor next_marker: ::String
       attr_accessor code_signing_configs: ::Array[Types::CodeSigningConfig]
+      SENSITIVE: []
+    end
+
+    class ListDurableExecutionJobsRequest
+      attr_accessor function_name: ::String
+      attr_accessor qualifier: ::String
+      attr_accessor job_statuses: ::Array[("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")]
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor dry_run: bool
+      attr_accessor marker: ::String
+      attr_accessor max_items: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListDurableExecutionJobsResponse
+      attr_accessor jobs: ::Array[Types::DurableExecutionJob]
+      attr_accessor next_marker: ::String
       SENSITIVE: []
     end
 
@@ -1653,6 +1768,7 @@ module Aws::Lambda
       attr_accessor compatible_runtime: ("nodejs" | "nodejs4.3" | "nodejs6.10" | "nodejs8.10" | "nodejs10.x" | "nodejs12.x" | "nodejs14.x" | "nodejs16.x" | "nodejs18.x" | "nodejs20.x" | "nodejs22.x" | "nodejs24.x" | "java8" | "java8.al2" | "java11" | "java17" | "java21" | "java25" | "python2.7" | "python3.6" | "python3.7" | "python3.8" | "python3.9" | "python3.10" | "python3.11" | "python3.12" | "python3.13" | "python3.14" | "dotnetcore1.0" | "dotnetcore2.0" | "dotnetcore2.1" | "dotnetcore3.1" | "dotnet6" | "dotnet8" | "dotnet10" | "nodejs4.3-edge" | "go1.x" | "ruby2.5" | "ruby2.7" | "ruby3.2" | "ruby3.3" | "ruby3.4" | "ruby4.0" | "provided" | "provided.al2" | "provided.al2023" | "nodejs26.x" | "python3.15" | "java8.al2023" | "java11.al2023" | "java17.al2023" | "custom")
       attr_accessor marker: ::String
       attr_accessor max_items: ::Integer
+      attr_accessor states: ::Array[("None" | "Active" | "Deleting" | "Failed" | "Pending")]
       SENSITIVE: []
     end
 
@@ -2219,6 +2335,35 @@ module Aws::Lambda
       SENSITIVE: []
     end
 
+    class StopDurableExecutionsByFunctionDetails
+      attr_accessor qualifier: ::String
+      attr_accessor execution_statuses: ::Array[("RUNNING" | "PAUSED")]
+      attr_accessor started_before: ::Time
+      attr_accessor dry_run: bool
+      attr_accessor approximate_executions_to_stop_count: ::Integer
+      attr_accessor stopped_execution_count: ::Integer
+      attr_accessor stop_reason: ::String
+      SENSITIVE: []
+    end
+
+    class StopDurableExecutionsByFunctionRequest
+      attr_accessor function_name: ::String
+      attr_accessor execution_statuses: ::Array[("RUNNING" | "PAUSED")]
+      attr_accessor qualifier: ::String
+      attr_accessor started_before: ::Time
+      attr_accessor stop_reason: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class StopDurableExecutionsByFunctionResponse
+      attr_accessor job_id: ::String
+      attr_accessor job_status: ("IN_PROGRESS" | "CANCELLING" | "CANCELLED" | "COMPLETED" | "FAILED" | "TIMED_OUT")
+      attr_accessor job_type: ("StopDurableExecutionsByFunction")
+      attr_accessor start_timestamp: ::Time
+      SENSITIVE: []
+    end
+
     class SubnetIPAddressLimitReachedException
       attr_accessor type: ::String
       attr_accessor message: ::String
@@ -2252,7 +2397,7 @@ module Aws::Lambda
       attr_accessor retry_after_seconds: ::String
       attr_accessor type: ::String
       attr_accessor message: ::String
-      attr_accessor reason: ("ConcurrentInvocationLimitExceeded" | "FunctionInvocationRateLimitExceeded" | "ReservedFunctionConcurrentInvocationLimitExceeded" | "ReservedFunctionInvocationRateLimitExceeded" | "CallerRateLimitExceeded" | "ConcurrentSnapshotCreateLimitExceeded")
+      attr_accessor reason: ("ConcurrentInvocationLimitExceeded" | "FunctionInvocationRateLimitExceeded" | "ReservedFunctionConcurrentInvocationLimitExceeded" | "ReservedFunctionInvocationRateLimitExceeded" | "CallerRateLimitExceeded" | "ConcurrentSnapshotCreateLimitExceeded" | "ConcurrentJobLimitExceeded")
       SENSITIVE: []
     end
 
@@ -2415,6 +2560,26 @@ module Aws::Lambda
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor invoke_mode: ("BUFFERED" | "RESPONSE_STREAM")
+      SENSITIVE: []
+    end
+
+    class UpdateLayerRequest
+      attr_accessor layer_name: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateLayerResponse
+      attr_accessor layer_name: ::String
+      attr_accessor layer_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor state: ("Active" | "Deleting" | "Failed" | "Pending")
+      attr_accessor last_modified: ::Time
+      attr_accessor state_reason: ::String
+      attr_accessor state_reason_code: ("InternalError")
+      attr_accessor last_update_status: ("Successful" | "Failed" | "InProgress")
+      attr_accessor last_update_status_reason: ::String
+      attr_accessor last_update_status_reason_code: ("InternalError")
       SENSITIVE: []
     end
 

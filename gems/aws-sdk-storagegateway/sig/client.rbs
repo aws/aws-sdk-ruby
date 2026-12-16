@@ -759,6 +759,7 @@ module Aws
         def smb_security_strategy: () -> ("ClientSpecified" | "MandatorySigning" | "MandatoryEncryption" | "MandatoryEncryptionNoAes128")
         def file_shares_visible: () -> bool
         def smb_local_groups: () -> Types::SMBLocalGroups
+        def smb_ldaps_settings: () -> Types::SMBLdapsSettings
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/StorageGateway/Client.html#describe_smb_settings-instance_method
       def describe_smb_settings: (
@@ -1332,10 +1333,12 @@ module Aws
       interface _UpdateGatewaySoftwareNowResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateGatewaySoftwareNowOutput]
         def gateway_arn: () -> ::String
+        def target_software_version: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/StorageGateway/Client.html#update_gateway_software_now-instance_method
       def update_gateway_software_now: (
-                                         gateway_arn: ::String
+                                         gateway_arn: ::String,
+                                         ?target_software_version: ::String
                                        ) -> _UpdateGatewaySoftwareNowResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateGatewaySoftwareNowResponseSuccess
 
@@ -1429,6 +1432,18 @@ module Aws
                                               file_shares_visible: bool
                                             ) -> _UpdateSMBFileShareVisibilityResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSMBFileShareVisibilityResponseSuccess
+
+      interface _UpdateSMBLdapsSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSMBLdapsSettingsOutput]
+        def gateway_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/StorageGateway/Client.html#update_smb_ldaps_settings-instance_method
+      def update_smb_ldaps_settings: (
+                                       gateway_arn: ::String,
+                                       transport: ("LDAP" | "LDAPS"),
+                                       ?ldaps_ca_certificate_bundle: ::String
+                                     ) -> _UpdateSMBLdapsSettingsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSMBLdapsSettingsResponseSuccess
 
       interface _UpdateSMBLocalGroupsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSMBLocalGroupsOutput]

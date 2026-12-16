@@ -1,8 +1,8 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "SearchCertificatesSuccess",
-    "operationName" : "SearchCertificates",
+    "id" : "ListCertificatesSuccess",
+    "operationName" : "ListCertificates",
     "input" : { },
     "expectation" : {
       "success" : { }
@@ -29,8 +29,8 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "ListCertificatesSuccess",
-    "operationName" : "ListCertificates",
+    "id" : "SearchCertificatesSuccess",
+    "operationName" : "SearchCertificates",
     "input" : { },
     "expectation" : {
       "success" : { }

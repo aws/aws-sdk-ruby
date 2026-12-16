@@ -14,7 +14,8 @@ module Aws
       operating_systems: Array[::String]?,
       logo_image_blob: ::String?,
       about_text: ::String?,
-      usage_text: ::String?
+      usage_text: ::String?,
+      categories: Array[("BASE_IMAGES" | "APPLICATION_RUNTIMES" | "DATABASES" | "AI_ML" | "NETWORKING" | "SECURITY" | "MONITORING" | "CI_CD_TOOLS" | "KUBERNETES_EXTENSIONS" | "WEB_SERVERS" | "STREAMING")]?
     }
 
     end

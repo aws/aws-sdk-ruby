@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.98.0 (2026-12-14)
+------------------
+
+* Feature - Amazon HealthOmics adds support for task level VPC Configurations
+
+1.97.0 (2026-12-10)
+------------------
+
+* Feature - Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.
+
+1.96.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.95.0 (2026-11-20)
+------------------
+
+* Feature - Adds the parametersUri field to StartRun, which lets you provide run parameters in a JSON file in Amazon S3 instead of inline. GetRun returns parametersUri for runs started this way.
+
+1.94.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.93.0 (2026-11-16)
 ------------------
 

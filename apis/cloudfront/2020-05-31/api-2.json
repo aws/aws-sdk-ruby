@@ -2768,6 +2768,7 @@
         {"shape":"InvalidFunctionAssociation"},
         {"shape":"TooManyDistributionsWithLambdaAssociations"},
         {"shape":"TooManyDistributionsAssociatedToKeyGroup"},
+        {"shape":"EntityLimitExceeded"},
         {"shape":"NoSuchOrigin"},
         {"shape":"TooManyCacheBehaviors"}
       ]
@@ -2889,6 +2890,8 @@
         {"shape":"PreconditionFailed"},
         {"shape":"AccessDenied"},
         {"shape":"EntityNotFound"},
+        {"shape":"InvalidAssociation"},
+        {"shape":"EntityLimitExceeded"},
         {"shape":"IllegalUpdate"},
         {"shape":"InvalidArgument"},
         {"shape":"InvalidIfMatchVersion"}
@@ -3510,7 +3513,7 @@
       "type":"string",
       "max":32,
       "min":1,
-      "pattern":"[a-z]{2}-[a-z]+-\\d"
+      "pattern":"([a-z]+-){2,3}\\d+"
     },
     "CaCertificatesBundleSource":{
       "type":"structure",
@@ -3957,7 +3960,8 @@
         "AnycastIpListId":{"shape":"string"},
         "Status":{"shape":"string"},
         "Enabled":{"shape":"boolean"},
-        "IsDefault":{"shape":"boolean"}
+        "IsDefault":{"shape":"boolean"},
+        "ViewerFallback":{"shape":"ViewerFallback"}
       }
     },
     "ConnectionGroupAssociationFilter":{
@@ -3988,7 +3992,8 @@
         "AnycastIpListId":{"shape":"string"},
         "Enabled":{"shape":"boolean"},
         "Status":{"shape":"string"},
-        "IsDefault":{"shape":"boolean"}
+        "IsDefault":{"shape":"boolean"},
+        "ViewerFallback":{"shape":"ViewerFallback"}
       }
     },
     "ConnectionGroupSummaryList":{
@@ -4329,7 +4334,8 @@
         "Ipv6Enabled":{"shape":"boolean"},
         "Tags":{"shape":"Tags"},
         "AnycastIpListId":{"shape":"string"},
-        "Enabled":{"shape":"boolean"}
+        "Enabled":{"shape":"boolean"},
+        "ViewerFallback":{"shape":"ViewerFallback"}
       }
     },
     "CreateConnectionGroupResult":{
@@ -4418,7 +4424,8 @@
         "Parameters":{"shape":"Parameters"},
         "ConnectionGroupId":{"shape":"string"},
         "ManagedCertificateRequest":{"shape":"ManagedCertificateRequest"},
-        "Enabled":{"shape":"boolean"}
+        "Enabled":{"shape":"boolean"},
+        "OnDomainTakeover":{"shape":"OnDomainTakeover"}
       }
     },
     "CreateDistributionTenantRequestNameString":{
@@ -4995,7 +5002,8 @@
         "OriginReadTimeout":{"shape":"integer"},
         "OriginKeepaliveTimeout":{"shape":"integer"},
         "IpAddressType":{"shape":"IpAddressType"},
-        "OriginMtlsConfig":{"shape":"OriginMtlsConfig"}
+        "OriginMtlsConfig":{"shape":"OriginMtlsConfig"},
+        "OriginHttpVersion":{"shape":"OriginHttpVersion"}
       }
     },
     "CustomizationActionType":{
@@ -5926,7 +5934,8 @@
       "type":"structure",
       "required":["Domain"],
       "members":{
-        "Domain":{"shape":"string"}
+        "Domain":{"shape":"string"},
+        "ServeOn":{"shape":"ServeOn"}
       }
     },
     "DomainList":{
@@ -5938,7 +5947,8 @@
       "required":["Domain"],
       "members":{
         "Domain":{"shape":"string"},
-        "Status":{"shape":"DomainStatus"}
+        "Status":{"shape":"DomainStatus"},
+        "ServeOn":{"shape":"ServeOn"}
       }
     },
     "DomainResultList":{
@@ -6268,9 +6278,9 @@
     },
     "FunctionARN":{
       "type":"string",
-      "max":108,
+      "max":111,
       "min":0,
-      "pattern":"arn:aws:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}"
+      "pattern":"arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}"
     },
     "FunctionAlreadyExists":{
       "type":"structure",
@@ -7994,9 +8004,9 @@
     },
     "KeyValueStoreARN":{
       "type":"string",
-      "max":85,
+      "max":90,
       "min":0,
-      "pattern":"arn:aws:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}"
+      "pattern":"arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}"
     },
     "KeyValueStoreAssociation":{
       "type":"structure",
@@ -9322,6 +9332,13 @@
       },
       "exception":true
     },
+    "OnDomainTakeover":{
+      "type":"string",
+      "enum":[
+        "allow",
+        "reject"
+      ]
+    },
     "Origin":{
       "type":"structure",
       "required":[
@@ -9545,6 +9562,13 @@
         "Items":{"shape":"OriginGroupList"}
       }
     },
+    "OriginHttpVersion":{
+      "type":"string",
+      "enum":[
+        "http1.1",
+        "http2"
+      ]
+    },
     "OriginList":{
       "type":"list",
       "member":{
@@ -9721,7 +9745,7 @@
       "type":"string",
       "max":32,
       "min":1,
-      "pattern":"[a-z]{2}-[a-z]+-\\d"
+      "pattern":"([a-z]+-){2,3}\\d+"
     },
     "OriginSslProtocols":{
       "type":"structure",
@@ -10177,7 +10201,7 @@
     },
     "ResourceARN":{
       "type":"string",
-      "pattern":"arn:aws(-cn)?:cloudfront::[0-9]+:.*"
+      "pattern":"arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:.*"
     },
     "ResourceId":{
       "type":"string",
@@ -10539,6 +10563,13 @@
       "box":true,
       "max":100.0,
       "min":0.0
+    },
+    "ServeOn":{
+      "type":"string",
+      "enum":[
+        "any",
+        "anycast-ip-list-only"
+      ]
     },
     "ServerCertificateId":{
       "type":"string",
@@ -11813,7 +11844,8 @@
           "locationName":"If-Match"
         },
         "AnycastIpListId":{"shape":"string"},
-        "Enabled":{"shape":"boolean"}
+        "Enabled":{"shape":"boolean"},
+        "ViewerFallback":{"shape":"ViewerFallback"}
       }
     },
     "UpdateConnectionGroupResult":{
@@ -11925,7 +11957,8 @@
           "locationName":"If-Match"
         },
         "ManagedCertificateRequest":{"shape":"ManagedCertificateRequest"},
-        "Enabled":{"shape":"boolean"}
+        "Enabled":{"shape":"boolean"},
+        "OnDomainTakeover":{"shape":"OnDomainTakeover"}
       }
     },
     "UpdateDistributionTenantResult":{
@@ -12513,6 +12546,12 @@
         }
       }
     },
+    "ViewerFallback":{
+      "type":"structure",
+      "members":{
+        "DistributionId":{"shape":"string"}
+      }
+    },
     "ViewerMtlsConfig":{
       "type":"structure",
       "members":{
@@ -12570,7 +12609,8 @@
         "VpcOriginId":{"shape":"string"},
         "OwnerAccountId":{"shape":"string"},
         "OriginReadTimeout":{"shape":"integer"},
-        "OriginKeepaliveTimeout":{"shape":"integer"}
+        "OriginKeepaliveTimeout":{"shape":"integer"},
+        "OriginHttpVersion":{"shape":"OriginHttpVersion"}
       }
     },
     "VpcOriginEndpointConfig":{

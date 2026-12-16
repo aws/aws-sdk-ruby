@@ -23,6 +23,9 @@ module Aws::InspectorScan
     class ScanSbomRequest
       attr_accessor sbom: untyped
       attr_accessor output_format: ("CYCLONE_DX_1_5" | "INSPECTOR" | "INSPECTOR_ALT")
+      attr_accessor truncated: bool
+      attr_accessor scan_duplicates: bool
+      attr_accessor use_vendor_advisories: bool
       SENSITIVE: []
     end
 

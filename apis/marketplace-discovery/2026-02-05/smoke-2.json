@@ -1,8 +1,8 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "ListFulfillmentOptionsFailure",
-    "operationName" : "ListFulfillmentOptions",
+    "id" : "GetProductFailure",
+    "operationName" : "GetProduct",
     "input" : {
       "productId" : "non-existent-product-id"
     },
@@ -18,42 +18,11 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetOfferFailure",
-    "operationName" : "GetOffer",
+    "id" : "BatchGetOfferSuccess",
+    "operationName" : "BatchGetOffer",
     "input" : {
-      "offerId" : "non-existent-offer-id"
-    },
-    "expectation" : {
-      "failure" : {
-        "errorId" : "ResourceNotFoundException"
-      }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "SearchFacetsSuccess",
-    "operationName" : "SearchFacets",
-    "input" : { },
-    "expectation" : {
-      "success" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "ListPurchaseOptionsSuccess",
-    "operationName" : "ListPurchaseOptions",
-    "input" : {
-      "filters" : [ {
-        "filterType" : "PRODUCT_ID",
-        "filterValues" : [ "non-existent-product-id" ]
+      "requests" : [ {
+        "offerId" : "non-existent-offer-id"
       } ]
     },
     "expectation" : {
@@ -66,27 +35,11 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetOfferTermsFailure",
-    "operationName" : "GetOfferTerms",
+    "id" : "ListListingAttributesFailure",
+    "operationName" : "ListListingAttributes",
     "input" : {
-      "offerId" : "non-existent-offer-id"
-    },
-    "expectation" : {
-      "failure" : {
-        "errorId" : "ResourceNotFoundException"
-      }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetOfferSetFailure",
-    "operationName" : "GetOfferSet",
-    "input" : {
-      "offerSetId" : "non-existent-offerset-id"
+      "listingId" : "non-existent-listing-id",
+      "attributeTypes" : [ "CASE_STUDY" ]
     },
     "expectation" : {
       "failure" : {
@@ -117,6 +70,138 @@
       "useAccountIdRouting" : true
     }
   }, {
+    "id" : "BatchGetProductSuccess",
+    "operationName" : "BatchGetProduct",
+    "input" : {
+      "requests" : [ {
+        "productId" : "non-existent-product-id"
+      } ]
+    },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOfferSetFailure",
+    "operationName" : "GetOfferSet",
+    "input" : {
+      "offerSetId" : "non-existent-offerset-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetPrincipalOfferFailure",
+    "operationName" : "GetPrincipalOffer",
+    "input" : {
+      "principalOfferId" : "non-existent-principal-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOfferFailure",
+    "operationName" : "GetOffer",
+    "input" : {
+      "offerId" : "non-existent-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOfferTermsFailure",
+    "operationName" : "GetOfferTerms",
+    "input" : {
+      "offerId" : "non-existent-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListFulfillmentOptionsFailure",
+    "operationName" : "ListFulfillmentOptions",
+    "input" : {
+      "productId" : "non-existent-product-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "SearchFacetsSuccess",
+    "operationName" : "SearchFacets",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetPrincipalOfferTermsFailure",
+    "operationName" : "GetPrincipalOfferTerms",
+    "input" : {
+      "principalOfferId" : "non-existent-principal-offer-id"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "ResourceNotFoundException"
+      }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
     "id" : "SearchListingsSuccess",
     "operationName" : "SearchListings",
     "input" : { },
@@ -130,15 +215,16 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetProductFailure",
-    "operationName" : "GetProduct",
+    "id" : "ListPurchaseOptionsSuccess",
+    "operationName" : "ListPurchaseOptions",
     "input" : {
-      "productId" : "non-existent-product-id"
+      "filters" : [ {
+        "filterType" : "PRODUCT_ID",
+        "filterValues" : [ "non-existent-product-id" ]
+      } ]
     },
     "expectation" : {
-      "failure" : {
-        "errorId" : "ResourceNotFoundException"
-      }
+      "success" : { }
     },
     "config" : {
       "region" : "us-east-1",

@@ -1,94 +1,6 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "GetOpentdfConfigUnauthorized",
-    "operationName" : "GetOpentdfConfig",
-    "input" : {
-      "networkId" : "00000000"
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "ListNetworksSuccess",
-    "operationName" : "ListNetworks",
-    "input" : { },
-    "expectation" : {
-      "success" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetNetworkSettingsUnauthorized",
-    "operationName" : "GetNetworkSettings",
-    "input" : {
-      "networkId" : "00000000"
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetNetworkUnauthorized",
-    "operationName" : "GetNetwork",
-    "input" : {
-      "networkId" : "12345678"
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetGuestUserHistoryCountUnauthorized",
-    "operationName" : "GetGuestUserHistoryCount",
-    "input" : {
-      "networkId" : "00000000"
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetOidcInfoUnauthorized",
-    "operationName" : "GetOidcInfo",
-    "input" : {
-      "networkId" : "00000000"
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
     "id" : "ListBlockedGuestUsersUnauthorized",
     "operationName" : "ListBlockedGuestUsers",
     "input" : {
@@ -105,11 +17,10 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "ListUsersUnauthorized",
-    "operationName" : "ListUsers",
+    "id" : "GetOidcInfoUnauthorized",
+    "operationName" : "GetOidcInfo",
     "input" : {
-      "networkId" : "00000000",
-      "maxResults" : 10
+      "networkId" : "00000000"
     },
     "expectation" : {
       "failure" : { }
@@ -138,8 +49,99 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "ListGuestUsersUnauthorized",
-    "operationName" : "ListGuestUsers",
+    "id" : "GetGuestUserHistoryCountUnauthorized",
+    "operationName" : "GetGuestUserHistoryCount",
+    "input" : {
+      "networkId" : "00000000"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetNetworkUnauthorized",
+    "operationName" : "GetNetwork",
+    "input" : {
+      "networkId" : "12345678"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetNetworkSettingsUnauthorized",
+    "operationName" : "GetNetworkSettings",
+    "input" : {
+      "networkId" : "00000000"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetBotUnauthorized",
+    "operationName" : "GetBot",
+    "input" : {
+      "networkId" : "00000000",
+      "botId" : "00000000"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetOpentdfConfigUnauthorized",
+    "operationName" : "GetOpentdfConfig",
+    "input" : {
+      "networkId" : "00000000"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "GetDataRetentionBotUnauthorized",
+    "operationName" : "GetDataRetentionBot",
+    "input" : {
+      "networkId" : "00000000"
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListBotsUnauthorized",
+    "operationName" : "ListBots",
     "input" : {
       "networkId" : "00000000",
       "maxResults" : 10
@@ -170,26 +172,11 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "ListBotsUnauthorized",
-    "operationName" : "ListBots",
+    "id" : "ListUsersUnauthorized",
+    "operationName" : "ListUsers",
     "input" : {
       "networkId" : "00000000",
       "maxResults" : 10
-    },
-    "expectation" : {
-      "failure" : { }
-    },
-    "config" : {
-      "region" : "us-east-1",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "GetDataRetentionBotUnauthorized",
-    "operationName" : "GetDataRetentionBot",
-    "input" : {
-      "networkId" : "00000000"
     },
     "expectation" : {
       "failure" : { }
@@ -217,14 +204,27 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetBotUnauthorized",
-    "operationName" : "GetBot",
+    "id" : "ListGuestUsersUnauthorized",
+    "operationName" : "ListGuestUsers",
     "input" : {
       "networkId" : "00000000",
-      "botId" : "00000000"
+      "maxResults" : 10
     },
     "expectation" : {
       "failure" : { }
+    },
+    "config" : {
+      "region" : "us-east-1",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListNetworksSuccess",
+    "operationName" : "ListNetworks",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
     },
     "config" : {
       "region" : "us-east-1",

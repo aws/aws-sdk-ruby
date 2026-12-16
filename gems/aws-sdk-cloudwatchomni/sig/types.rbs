@@ -10,6 +10,7 @@ module Aws::CloudWatchOmni
 
     class AccessDeniedException
       attr_accessor message: ::String
+      attr_accessor error_code: ::String
       SENSITIVE: []
     end
 
@@ -31,7 +32,7 @@ module Aws::CloudWatchOmni
     end
 
     class AccessGrantPrincipal
-      attr_accessor principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT")
+      attr_accessor principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT" | "SLO")
       attr_accessor principal_id: ::String
       attr_accessor principal_attributes: ::Array[Types::AccessGrantPrincipalAttribute]
       SENSITIVE: []
@@ -77,6 +78,26 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class AgentCoreEvaluationRole
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class AgentCoreEvaluationRoleConfiguration < Aws::EmptyStructure
+    end
+
+    class AgentCoreRuntimeDefinition
+      attr_accessor runtime_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AgentCoreRuntimeTarget
+      attr_accessor endpoint_arn: ::String
+      attr_accessor request_template: ::String
+      attr_accessor version: ::String
+      SENSITIVE: [:request_template]
+    end
+
     class Alert
       attr_accessor name: ::String
       attr_accessor alert_id: ::String
@@ -116,6 +137,7 @@ module Aws::CloudWatchOmni
       attr_accessor ids: ::Array[::String]
       attr_accessor state_value: ::Array[("OK" | "WARNING" | "CRITICAL" | "NODATA")]
       attr_accessor notifications_enabled: bool
+      attr_accessor slo_ids: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -142,6 +164,7 @@ module Aws::CloudWatchOmni
       attr_accessor name: ::String
       attr_accessor alert_id: ::String
       attr_accessor space_id: ::String
+      attr_accessor slo_id: ::String
       attr_accessor profile_id: ::String
       attr_accessor notification_status: ("ENABLED" | "DISABLED")
       attr_accessor state: Types::AlertStateInfo
@@ -151,9 +174,36 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class Anomaly
+      attr_accessor anomaly_id: ::String
+      attr_accessor service: ::String
+      attr_accessor signal_type: ("logs" | "metrics" | "traces")
+      attr_accessor anomaly_type: ::String
+      attr_accessor severity: ("info" | "low" | "medium" | "high" | "critical")
+      attr_accessor description: ::String
+      attr_accessor last_seen_at: ::Time
+      attr_accessor first_seen_at: ::Time
+      attr_accessor details: ::Hash[::String, ::String]
+      attr_accessor title: ::String
+      attr_accessor occurrence_count: ::Integer
+      attr_accessor source_account_id: ::String
+      attr_accessor source_region: ::String
+      attr_accessor node_id: ::String
+      attr_accessor node_type: ("SERVICE" | "RESOURCE" | "REMOTE_SERVICE")
+      attr_accessor cloud_provider: ::String
+      attr_accessor evidence_samples: ::Array[Types::Evidence]
+      SENSITIVE: [:description, :details, :title, :evidence_samples]
+    end
+
     class ApiKeyCredential
       attr_accessor api_key_value: ::String
       SENSITIVE: [:api_key_value]
+    end
+
+    class AutoInvestigationEntry
+      attr_accessor integration_arn: ::String
+      attr_accessor minimum_severity: ("LOW" | "MEDIUM" | "HIGH")
+      SENSITIVE: []
     end
 
     class AwsCredentials
@@ -162,6 +212,76 @@ module Aws::CloudWatchOmni
       attr_accessor session_token: ::String
       attr_accessor expiration: ::Time
       SENSITIVE: [:access_key_id, :secret_access_key, :session_token]
+    end
+
+    class BatchEvaluationProgress
+      attr_accessor batch_evaluation_arn: ::String
+      attr_accessor total_sessions: ::Integer
+      attr_accessor sessions_completed: ::Integer
+      attr_accessor sessions_in_progress: ::Integer
+      attr_accessor sessions_failed: ::Integer
+      attr_accessor sessions_ignored: ::Integer
+      SENSITIVE: []
+    end
+
+    class BatchGetOmniSloReportInput
+      attr_accessor space_id: ::String
+      attr_accessor slo_ids: ::Array[::String]
+      attr_accessor burn_rate: Types::SloReportBurnRateInput
+      SENSITIVE: []
+    end
+
+    class BatchGetOmniSloReportOutput
+      attr_accessor reports: ::Array[Types::SloReport]
+      attr_accessor errors: ::Array[Types::SloReportError]
+      SENSITIVE: []
+    end
+
+    class CaseCriterion
+      attr_accessor evaluator: Types::EvaluatorCriterion
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Evaluator < CaseCriterion
+      end
+      class Unknown < CaseCriterion
+      end
+    end
+
+    class CaseEvaluatorResult
+      attr_accessor evaluator_id: ::String
+      attr_accessor score: ::Float
+      attr_accessor label: ::String
+      attr_accessor explanation: ::String
+      attr_accessor explanation_truncated: bool
+      attr_accessor error: Types::ScoringError
+      SENSITIVE: [:label, :explanation]
+    end
+
+    class CaseTurn
+      attr_accessor trace_id: ::String
+      attr_accessor input: ::String
+      attr_accessor output: ::String
+      attr_accessor truncated: ::Array[("input" | "output")]
+      SENSITIVE: [:input, :output]
+    end
+
+    class CaseWriteResult
+      attr_accessor case_id: ::String
+      attr_accessor status: ("PASSED" | "FAILED" | "COMPLETED" | "TARGET_ERROR" | "TIMED_OUT" | "NOT_SCORED" | "NOT_RUN")
+      attr_accessor status_reason: ("TARGET_INVOKE_ERROR" | "TARGET_RESPONSE_INVALID" | "TURN_TIME_LIMIT" | "RUN_STOPPED" | "SCORING_THROTTLED" | "SCORING_ERROR" | "EVALUATOR_ERROR" | "SPANS_MISSING")
+      SENSITIVE: []
+    end
+
+    class CompleteExperimentRunInput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      SENSITIVE: []
+    end
+
+    class CompleteExperimentRunOutput
+      attr_accessor run: Types::ExperimentRunDetails
+      SENSITIVE: []
     end
 
     class ConflictException
@@ -177,6 +297,29 @@ module Aws::CloudWatchOmni
       attr_accessor warning_count: ::Integer
       attr_accessor critical_count: ::Integer
       SENSITIVE: []
+    end
+
+    class ControlBound
+      attr_accessor min_delta: ::Float
+      attr_accessor mode: ("ABSOLUTE" | "RATIO")
+      SENSITIVE: []
+    end
+
+    class ControlSource
+      attr_accessor target: Types::TargetConfig
+      attr_accessor run_id: ::String
+      attr_accessor latest_passed: Types::LatestPassedFilter
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Target < ControlSource
+      end
+      class RunId < ControlSource
+      end
+      class LatestPassed < ControlSource
+      end
+      class Unknown < ControlSource
+      end
     end
 
     class CreateAccessGrantInput
@@ -273,8 +416,24 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class CreateExperimentInput
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor target: Types::ExperimentTarget
+      attr_accessor experiment_type: ("DATASET")
+      attr_accessor experiment_config: Types::ExperimentConfig
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: [:description]
+    end
+
+    class CreateExperimentOutput
+      attr_accessor experiment: Types::ExperimentDetails
+      SENSITIVE: []
+    end
+
     class CreateIntegrationInput
-      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION")
+      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "GITHUB" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION" | "PAGERDUTY" | "GITHUB_ENTERPRISE")
       attr_accessor name: ::String
       attr_accessor credential: Types::IntegrationCredential
       attr_accessor integration_attributes: ::Hash[::String, ::String]
@@ -286,6 +445,23 @@ module Aws::CloudWatchOmni
 
     class CreateIntegrationOutput
       attr_accessor integration: Types::Integration
+      SENSITIVE: []
+    end
+
+    class CreateLookupRequest
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor body: ::String
+      attr_accessor query_id: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor client_token: ::String
+      SENSITIVE: [:body]
+    end
+
+    class CreateLookupResponse
+      attr_accessor arn: ::String
+      attr_accessor created_at: ::Time
       SENSITIVE: []
     end
 
@@ -304,6 +480,23 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class CreateOmniSloInput
+      attr_accessor space_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor service_attributes: Types::SloServiceAttributes
+      attr_accessor sli: Types::Sli
+      attr_accessor objective: Types::SloObjective
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateOmniSloOutput
+      attr_accessor slo: Types::OmniSlo
+      SENSITIVE: []
+    end
+
     class CreateOneTimeDeepLinkCodeInput
       attr_accessor domain_id: ::String
       attr_accessor ttl_seconds: ::Integer
@@ -318,9 +511,27 @@ module Aws::CloudWatchOmni
       SENSITIVE: [:code, :deep_link_url]
     end
 
+    class CreateProvisioningRolesForOrganizationInput
+      attr_accessor domain_id: ::String
+      attr_accessor target_account_id: ::String
+      attr_accessor space_data_access_role_configuration: Types::SpaceDataAccessRoleConfiguration
+      attr_accessor agent_core_evaluation_role_configuration: Types::AgentCoreEvaluationRoleConfiguration
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateProvisioningRolesForOrganizationOutput
+      attr_accessor provisioning_role: Types::ProvisioningRole
+      attr_accessor space_data_access_role: Types::SpaceDataAccessRole
+      attr_accessor dataset_integration_role: Types::DatasetIntegrationRole
+      attr_accessor agent_core_evaluation_role: Types::AgentCoreEvaluationRole
+      SENSITIVE: []
+    end
+
     class CreateSpaceInput
       attr_accessor name: ::String
       attr_accessor domain_id: ::String
+      attr_accessor identity_center_configuration: Types::SpaceIdentityCenterConfiguration
       attr_accessor data_access_role_arn: ::String
       attr_accessor agent_core_evaluation_role_arn: ::String
       attr_accessor encryption_configuration: Types::EncryptionConfiguration
@@ -354,8 +565,27 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class CustomTarget
+      attr_accessor version: ::String
+      attr_accessor endpoint: ::String
+      SENSITIVE: []
+    end
+
     class DataAccessTarget
       attr_accessor actions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DatasetExperimentConfig
+      attr_accessor execution_role_arn: ::String
+      attr_accessor results_log_group: ::String
+      attr_accessor trace_log_groups: ::Array[::String]
+      attr_accessor collect_trace_stats: bool
+      SENSITIVE: []
+    end
+
+    class DatasetIntegrationRole
+      attr_accessor arn: ::String
       SENSITIVE: []
     end
 
@@ -409,12 +639,37 @@ module Aws::CloudWatchOmni
     class DeleteDomainOutput < Aws::EmptyStructure
     end
 
+    class DeleteExperimentInput
+      attr_accessor experiment_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteExperimentOutput < Aws::EmptyStructure
+    end
+
+    class DeleteExperimentRunInput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteExperimentRunOutput < Aws::EmptyStructure
+    end
+
     class DeleteIntegrationInput
       attr_accessor identifier: Types::IntegrationIdentifier
       SENSITIVE: []
     end
 
     class DeleteIntegrationOutput < Aws::EmptyStructure
+    end
+
+    class DeleteLookupRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteLookupResponse < Aws::EmptyStructure
     end
 
     class DeleteOmniDashboardInput
@@ -424,6 +679,16 @@ module Aws::CloudWatchOmni
     end
 
     class DeleteOmniDashboardOutput < Aws::EmptyStructure
+    end
+
+    class DeleteOmniSloInput
+      attr_accessor space_id: ::String
+      attr_accessor slo_id: ::String
+      attr_accessor force: bool
+      SENSITIVE: []
+    end
+
+    class DeleteOmniSloOutput < Aws::EmptyStructure
     end
 
     class DeleteSpaceInput
@@ -478,7 +743,7 @@ module Aws::CloudWatchOmni
       attr_accessor operations: ::Array[::String]
       attr_accessor edge_properties: Types::EdgeProperties
       attr_accessor telemetry_attributes: ::Hash[::String, ::String]
-      attr_accessor signal_types: ::Array[("LOGS" | "METRICS" | "TRACES" | "CONFIG" | "UNKNOWN")]
+      attr_accessor signal_types: ::Array[("LOGS" | "METRICS" | "TRACES" | "CONFIG" | "UNKNOWN" | "PROFILES")]
       attr_accessor sources: ::Array[("VPC_FLOW_LOG" | "CLOUDTRAIL" | "IAM_POLICY" | "CODE_SEMANTICS" | "TELEMETRY" | "AZURE_VNET_FLOW_LOG" | "ELB_ACCESS_LOG" | "CLOUDFRONT_ACCESS_LOG" | "S3_ACCESS_LOG" | "WAF_ACCESS_LOG" | "AWS_INTEGRATION" | "CONFIG")]
       attr_accessor metadata: Types::Metadata
       attr_accessor first_observed_at: ::Time
@@ -525,10 +790,278 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class EvaluatorCount
+      attr_accessor evaluator_id: ::String
+      attr_accessor count: ::Integer
+      SENSITIVE: []
+    end
+
+    class EvaluatorCriterion
+      attr_accessor evaluator_id: ::String
+      attr_accessor threshold: Types::RuleThreshold
+      SENSITIVE: []
+    end
+
+    class EvaluatorMetric
+      attr_accessor evaluator_id: ::String
+      attr_accessor average: ::Float
+      attr_accessor min: ::Float
+      attr_accessor max: ::Float
+      attr_accessor label_counts: ::Hash[::String, ::Integer]
+      attr_accessor scored_count: ::Integer
+      attr_accessor passed_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class EvaluatorRef
+      attr_accessor evaluator_id: ::String
+      SENSITIVE: []
+    end
+
+    class Evidence
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor measurement: Types::EvidenceMeasurement
+      attr_accessor detector: ::String
+      attr_accessor source: ::String
+      attr_accessor sampled_fraction: ::Float
+      attr_accessor top_contributors: ::Array[Types::TopContributor]
+      attr_accessor omitted_contributors: ::Integer
+      attr_accessor telemetry_samples: ::Array[Types::TelemetrySample]
+      attr_accessor signal_details: Types::EvidenceDetails
+      SENSITIVE: [:top_contributors, :telemetry_samples]
+    end
+
+    class EvidenceDetails
+      attr_accessor log: Types::LogEvidenceDetails
+      attr_accessor metric: Types::MetricEvidenceDetails
+      attr_accessor trace: Types::TraceEvidenceDetails
+      attr_accessor unknown: untyped
+      SENSITIVE: [:log, :metric, :trace]
+
+      class Log < EvidenceDetails
+      end
+      class Metric < EvidenceDetails
+      end
+      class Trace < EvidenceDetails
+      end
+      class Unknown < EvidenceDetails
+      end
+    end
+
+    class EvidenceMeasurement
+      attr_accessor quantity: ::String
+      attr_accessor statistic: ::String
+      attr_accessor unit: ::String
+      attr_accessor transform: ::String
+      attr_accessor current_value: ::Float
+      attr_accessor expected_value: ::Float
+      attr_accessor expected_lower: ::Float
+      attr_accessor expected_upper: ::Float
+      attr_accessor threshold: ::Float
+      attr_accessor sample_count: ::Integer
+      attr_accessor period_minutes: ::Integer
+      attr_accessor baseline_is_new: bool
+      SENSITIVE: []
+    end
+
+    class ExperimentCaseResult
+      attr_accessor case_id: ::String
+      attr_accessor session_id: ::String
+      attr_accessor execution_status: ("COMPLETED" | "TARGET_ERROR" | "TIMED_OUT" | "NOT_RUN")
+      attr_accessor status_reason: ("TARGET_INVOKE_ERROR" | "TARGET_RESPONSE_INVALID" | "TURN_TIME_LIMIT" | "RUN_STOPPED" | "SCORING_THROTTLED" | "SCORING_ERROR" | "EVALUATOR_ERROR" | "SPANS_MISSING")
+      attr_accessor turns: ::Array[Types::CaseTurn]
+      attr_accessor evaluators: ::Array[Types::CaseEvaluatorResult]
+      SENSITIVE: []
+    end
+
+    class ExperimentCaseSummary
+      attr_accessor cases_total: ::Integer
+      attr_accessor cases_reported: ::Integer
+      attr_accessor cases_done: ::Integer
+      attr_accessor passed: ::Integer
+      attr_accessor failed: ::Integer
+      attr_accessor completed: ::Integer
+      attr_accessor target_error: ::Integer
+      attr_accessor timed_out: ::Integer
+      attr_accessor not_scored: ::Integer
+      attr_accessor not_run: ::Integer
+      attr_accessor pass_rate: ::Float
+      attr_accessor not_scored_rate: ::Float
+      SENSITIVE: []
+    end
+
+    class ExperimentConfig
+      attr_accessor dataset: Types::DatasetExperimentConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Dataset < ExperimentConfig
+      end
+      class Unknown < ExperimentConfig
+      end
+    end
+
+    class ExperimentDetails
+      attr_accessor experiment_id: ::String
+      attr_accessor experiment_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor target: Types::ExperimentTarget
+      attr_accessor experiment_type: ("DATASET")
+      attr_accessor experiment_config: Types::ExperimentConfig
+      attr_accessor run_count: ::Integer
+      attr_accessor target_run_count: ::Integer
+      attr_accessor latest_run: Types::ExperimentRunSummary
+      attr_accessor baseline_run_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:description]
+    end
+
+    class ExperimentEvaluator
+      attr_accessor evaluator_id: ::String
+      attr_accessor rating_scale: ("NUMERIC" | "CATEGORICAL")
+      attr_accessor score_direction: ("HIGHER_IS_BETTER" | "LOWER_IS_BETTER")
+      SENSITIVE: []
+    end
+
+    class ExperimentProducer
+      attr_accessor kind: ("SDK" | "CUSTOM")
+      attr_accessor name: ::String
+      attr_accessor version: ::String
+      attr_accessor external_id: ::String
+      SENSITIVE: []
+    end
+
+    class ExperimentRule
+      attr_accessor source: ("FILE" | "INLINE")
+      attr_accessor name: ::String
+      attr_accessor case_criteria: ::Array[Types::CaseCriterion]
+      attr_accessor gates: ::Array[Types::RunGate]
+      attr_accessor content_hash: ::String
+      SENSITIVE: []
+    end
+
+    class ExperimentRunDataset
+      attr_accessor source: ("AGENTCORE" | "FILE" | "OTHER")
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor version: ::String
+      attr_accessor case_count: ::Integer
+      attr_accessor content_hash: ::String
+      SENSITIVE: []
+    end
+
+    class ExperimentRunDetails
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      attr_accessor source: ("REPORTED" | "HOSTED")
+      attr_accessor status: ("RUNNING" | "STOPPING" | "COMPLETED" | "DID_NOT_FINISH")
+      attr_accessor status_reason: ("STOPPED" | "RUNNER_FAILED" | "RESULTS_WRITE_DENIED" | "INTERNAL_ERROR" | "RESULTS_WRITE_FAILED")
+      attr_accessor status_detail: ::String
+      attr_accessor producer: Types::ExperimentProducer
+      attr_accessor producer_principal: ::String
+      attr_accessor target: Types::TargetConfig
+      attr_accessor control: Types::ControlSource
+      attr_accessor control_run_id: ::String
+      attr_accessor role: ("TARGET" | "CONTROL")
+      attr_accessor target_run_id: ::String
+      attr_accessor dataset: Types::ExperimentRunDataset
+      attr_accessor evaluators: ::Array[Types::ExperimentEvaluator]
+      attr_accessor rule: Types::ExperimentRule
+      attr_accessor metadata: ::Hash[::String, ::String]
+      attr_accessor description: ::String
+      attr_accessor trace_stats: Types::RunTraceStats
+      attr_accessor batch_evaluation: Types::BatchEvaluationProgress
+      attr_accessor summary: Types::ExperimentCaseSummary
+      attr_accessor metrics: ::Array[Types::EvaluatorMetric]
+      attr_accessor case_records_written: ::Integer
+      attr_accessor verdict: ("PASSED" | "FAILED" | "DID_NOT_FINISH")
+      attr_accessor verdict_reason_code: ("PASSED" | "NOT_SCORED_RATE_ABOVE_MAX" | "PASS_RATE_BELOW_MIN" | "AVERAGE_BELOW_MIN" | "AVERAGE_ABOVE_MAX" | "STOPPED" | "RUNNER_FAILED" | "RESULTS_WRITE_DENIED" | "INTERNAL_ERROR" | "BELOW_CONTROL" | "REGRESSED_CASES_ABOVE_MAX" | "FIXED_CASES_BELOW_MIN" | "UNPAIRED_CASE_RATE_ABOVE_MAX" | "SCORE_REGRESSED" | "CONTROL_DID_NOT_FINISH" | "RESULTS_WRITE_FAILED")
+      attr_accessor verdict_reason: ::String
+      attr_accessor checks: ::Array[Types::VerdictCheck]
+      attr_accessor created_at: ::Time
+      attr_accessor started_at: ::Time
+      attr_accessor completed_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:status_detail, :metadata, :description]
+    end
+
+    class ExperimentRunSummary
+      attr_accessor run_id: ::String
+      attr_accessor source: ("REPORTED" | "HOSTED")
+      attr_accessor status: ("RUNNING" | "STOPPING" | "COMPLETED" | "DID_NOT_FINISH")
+      attr_accessor status_reason: ("STOPPED" | "RUNNER_FAILED" | "RESULTS_WRITE_DENIED" | "INTERNAL_ERROR" | "RESULTS_WRITE_FAILED")
+      attr_accessor producer_kind: ("SDK" | "CUSTOM")
+      attr_accessor target_version: ::String
+      attr_accessor dataset_source: ("AGENTCORE" | "FILE" | "OTHER")
+      attr_accessor dataset_id: ::String
+      attr_accessor dataset_name: ::String
+      attr_accessor dataset_version: ::String
+      attr_accessor rule_name: ::String
+      attr_accessor rule_content_hash: ::String
+      attr_accessor metadata: ::Hash[::String, ::String]
+      attr_accessor description: ::String
+      attr_accessor trace_stats: Types::RunTraceStats
+      attr_accessor verdict: ("PASSED" | "FAILED" | "DID_NOT_FINISH")
+      attr_accessor verdict_reason_code: ("PASSED" | "NOT_SCORED_RATE_ABOVE_MAX" | "PASS_RATE_BELOW_MIN" | "AVERAGE_BELOW_MIN" | "AVERAGE_ABOVE_MAX" | "STOPPED" | "RUNNER_FAILED" | "RESULTS_WRITE_DENIED" | "INTERNAL_ERROR" | "BELOW_CONTROL" | "REGRESSED_CASES_ABOVE_MAX" | "FIXED_CASES_BELOW_MIN" | "UNPAIRED_CASE_RATE_ABOVE_MAX" | "SCORE_REGRESSED" | "CONTROL_DID_NOT_FINISH" | "RESULTS_WRITE_FAILED")
+      attr_accessor verdict_reason: ::String
+      attr_accessor pass_rate: ::Float
+      attr_accessor control_pass_rate: ::Float
+      attr_accessor role: ("TARGET" | "CONTROL")
+      attr_accessor control_run_id: ::String
+      attr_accessor cases_total: ::Integer
+      attr_accessor passed: ::Integer
+      attr_accessor created_at: ::Time
+      attr_accessor completed_at: ::Time
+      SENSITIVE: [:metadata, :description]
+    end
+
+    class ExperimentSummary
+      attr_accessor experiment_id: ::String
+      attr_accessor experiment_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor target: Types::ExperimentTarget
+      attr_accessor experiment_type: ("DATASET")
+      attr_accessor experiment_config: Types::ExperimentConfig
+      attr_accessor run_count: ::Integer
+      attr_accessor target_run_count: ::Integer
+      attr_accessor latest_run: Types::ExperimentRunSummary
+      attr_accessor baseline_run_id: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ExperimentTarget
+      attr_accessor name: ::String
+      attr_accessor service_name: ::String
+      attr_accessor environment: ::String
+      attr_accessor definition: Types::TargetDefinition
+      SENSITIVE: []
+    end
+
     class Field
       attr_accessor name: ::String
       attr_accessor children: ::Array[Types::Field]
       SENSITIVE: []
+    end
+
+    class GateBound
+      attr_accessor min: ::Float
+      attr_accessor max: ::Float
+      attr_accessor vs_control: Types::ControlBound
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Min < GateBound
+      end
+      class Max < GateBound
+      end
+      class VsControl < GateBound
+      end
+      class Unknown < GateBound
+      end
     end
 
     class GetAccessGrantInput
@@ -612,6 +1145,27 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class GetExperimentInput
+      attr_accessor experiment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetExperimentOutput
+      attr_accessor experiment: Types::ExperimentDetails
+      SENSITIVE: []
+    end
+
+    class GetExperimentRunInput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetExperimentRunOutput
+      attr_accessor run: Types::ExperimentRunDetails
+      SENSITIVE: []
+    end
+
     class GetIntegrationInput
       attr_accessor identifier: Types::IntegrationIdentifier
       SENSITIVE: []
@@ -627,9 +1181,40 @@ module Aws::CloudWatchOmni
 
     class GetIntelligenceConfigurationOutput
       attr_accessor account_id: ::String
+      attr_accessor intelligence_enabled: bool
       attr_accessor kms_key_arn: ::String
       attr_accessor updated_at: ::Time
       attr_accessor created_at: ::Time
+      attr_accessor notification_targets: ::Array[Types::IntelligenceNotificationTargetEntry]
+      attr_accessor auto_investigations: ::Array[Types::AutoInvestigationEntry]
+      SENSITIVE: []
+    end
+
+    class GetLookupDataRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetLookupDataResponse
+      attr_accessor rows: ::String
+      SENSITIVE: [:rows]
+    end
+
+    class GetLookupRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetLookupResponse
+      attr_accessor name: ::String
+      attr_accessor arn: ::String
+      attr_accessor description: ::String
+      attr_accessor columns: ::Array[::String]
+      attr_accessor row_count: ::Integer
+      attr_accessor size_bytes: ::Integer
+      attr_accessor kms_key_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -644,9 +1229,20 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class GetOmniSloInput
+      attr_accessor space_id: ::String
+      attr_accessor slo_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetOmniSloOutput
+      attr_accessor slo: Types::OmniSlo
+      SENSITIVE: []
+    end
+
     class GetSpaceCredentialsForOrganizationInput
       attr_accessor context: Types::SpaceCredentialRequestContext
-      attr_accessor credential_type: ("SPACE_OPERATION")
+      attr_accessor credential_type: ("SPACE_OPERATION" | "PROVISIONING")
       SENSITIVE: []
     end
 
@@ -709,8 +1305,25 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class HttpsEndpointDefinition
+      attr_accessor base_url: ::String
+      SENSITIVE: []
+    end
+
+    class HttpsEndpointTarget
+      attr_accessor url: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
     class IdentityCenterConfiguration
       attr_accessor identity_center_instance_arn: ::String
+      attr_accessor cross_region_configuration: Types::IdentityCenterCrossRegionConfiguration
+      SENSITIVE: []
+    end
+
+    class IdentityCenterCrossRegionConfiguration
+      attr_accessor enabled: bool
       SENSITIVE: []
     end
 
@@ -722,7 +1335,7 @@ module Aws::CloudWatchOmni
     class Integration
       attr_accessor integration_id: ::String
       attr_accessor integration_arn: ::String
-      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION")
+      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "GITHUB" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION" | "PAGERDUTY" | "GITHUB_ENTERPRISE")
       attr_accessor name: ::String
       attr_accessor status: ("ACTIVE" | "DELETED" | "PENDING" | "PENDING_OAUTH" | "ERROR" | "FAILED")
       attr_accessor auth_type: ("NONE" | "OAUTH2" | "API_KEY")
@@ -771,6 +1384,32 @@ module Aws::CloudWatchOmni
       end
     end
 
+    class IntelligenceNotificationFilter
+      attr_accessor services: ::Array[::String]
+      attr_accessor minimum_severity: ("LOW" | "MEDIUM" | "HIGH")
+      SENSITIVE: []
+    end
+
+    class IntelligenceNotificationTarget
+      attr_accessor type: ("sns" | "slack" | "pagerduty")
+      attr_accessor arn: ::String
+      attr_accessor metadata: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class IntelligenceNotificationTargetEntry
+      attr_accessor target_id: ::String
+      attr_accessor target: Types::IntelligenceNotificationTarget
+      attr_accessor filter: Types::IntelligenceNotificationFilter
+      SENSITIVE: []
+    end
+
+    class IntelligenceTimeRange
+      attr_accessor start: ::Time
+      attr_accessor end: ::Time
+      SENSITIVE: []
+    end
+
     class InternalServerException
       attr_accessor message: ::String
       attr_accessor error_code: ::String
@@ -783,11 +1422,16 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class LatestPassedFilter
+      attr_accessor endpoint_arn: ::String
+      SENSITIVE: []
+    end
+
     class ListAccessGrantsInput
       attr_accessor domain_id: ::String
       attr_accessor space_id: ::String
       attr_accessor principal_id: ::String
-      attr_accessor principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT")
+      attr_accessor principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT" | "SLO")
       attr_accessor permission: ("SPACE_ADMIN" | "READ" | "READ_WRITE_DELETE" | "CUSTOM")
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
@@ -829,6 +1473,24 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class ListAnomaliesInput
+      attr_accessor time_range: Types::IntelligenceTimeRange
+      attr_accessor services: ::Array[::String]
+      attr_accessor signal_types: ::Array[("logs" | "metrics" | "traces")]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor severity: ("info" | "low" | "medium" | "high" | "critical")
+      attr_accessor source_account_id: ::Array[::String]
+      attr_accessor anomaly_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ListAnomaliesOutput
+      attr_accessor items: ::Array[Types::Anomaly]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListDomainAccessGrantsForOrganizationInput
       attr_accessor domain_id: ::String
       attr_accessor principal_id: ::String
@@ -857,8 +1519,37 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class ListExperimentRunsInput
+      attr_accessor experiment_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListExperimentRunsOutput
+      attr_accessor items: ::Array[Types::ExperimentRunSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListExperimentsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor experiment_type: ("DATASET")
+      attr_accessor target_service_name: ::String
+      attr_accessor created_after: ::Time
+      attr_accessor created_before: ::Time
+      SENSITIVE: []
+    end
+
+    class ListExperimentsOutput
+      attr_accessor items: ::Array[Types::ExperimentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListIntegrationsInput
-      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION")
+      attr_accessor integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "GITHUB" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION" | "PAGERDUTY" | "GITHUB_ENTERPRISE")
       attr_accessor status: ("ACTIVE" | "DELETED" | "PENDING" | "PENDING_OAUTH" | "ERROR" | "FAILED")
       attr_accessor name: ::String
       attr_accessor next_token: ::String
@@ -868,6 +1559,32 @@ module Aws::CloudWatchOmni
 
     class ListIntegrationsOutput
       attr_accessor items: ::Array[Types::Integration]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListLookupsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListLookupsResponse
+      attr_accessor items: ::Array[Types::LookupSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListObservationsInput
+      attr_accessor filters: Types::ObservationFilters
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor observation_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ListObservationsOutput
+      attr_accessor items: ::Array[Types::Observation]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -882,6 +1599,22 @@ module Aws::CloudWatchOmni
 
     class ListOmniDashboardsOutput
       attr_accessor items: ::Array[Types::OmniDashboardSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOmniSlosInput
+      attr_accessor space_id: ::String
+      attr_accessor filter_criteria: Types::SloFilterCriteria
+      attr_accessor sort_by: ("NAME" | "STATE")
+      attr_accessor sort_order: ("ASC" | "DESC")
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListOmniSlosOutput
+      attr_accessor items: ::Array[Types::OmniSloSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -951,8 +1684,26 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class LogEvidenceDetails
+      attr_accessor status_class: ::String
+      attr_accessor status_code_field: ::String
+      SENSITIVE: []
+    end
+
     class LogMetadata
       attr_accessor attributes: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class LookupSummary
+      attr_accessor name: ::String
+      attr_accessor arn: ::String
+      attr_accessor description: ::String
+      attr_accessor columns: ::Array[::String]
+      attr_accessor row_count: ::Integer
+      attr_accessor size_bytes: ::Integer
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -961,6 +1712,20 @@ module Aws::CloudWatchOmni
       attr_accessor semantics: Types::NodeSemantics
       attr_accessor logs: ::Array[Types::LogMetadata]
       attr_accessor traces: ::Array[Types::TraceMetadata]
+      attr_accessor profiles: ::Array[Types::ProfileMetadata]
+      SENSITIVE: []
+    end
+
+    class MetricCountDrop
+      attr_accessor zero_count: ::Integer
+      attr_accessor tail_probability: ::Float
+      SENSITIVE: []
+    end
+
+    class MetricEvidenceDetails
+      attr_accessor signal_loss: Types::MetricSignalLoss
+      attr_accessor signal_onset: Types::MetricSignalOnset
+      attr_accessor count_drop: Types::MetricCountDrop
       SENSITIVE: []
     end
 
@@ -972,12 +1737,26 @@ module Aws::CloudWatchOmni
       attr_accessor semantics: Types::MetricSemantics
       attr_accessor aggregation_temporality: ("delta" | "cumulative")
       attr_accessor monotonicity: ("monotonic" | "non_monotonic")
+      attr_accessor operations: ::Array[::String]
       SENSITIVE: []
     end
 
     class MetricSemantics
       attr_accessor description: ::String
       attr_accessor unit: ::String
+      SENSITIVE: []
+    end
+
+    class MetricSignalLoss
+      attr_accessor last_reported_at: ::Time
+      attr_accessor missing_minutes: ::Integer
+      attr_accessor last_value: ::Float
+      SENSITIVE: []
+    end
+
+    class MetricSignalOnset
+      attr_accessor first_value: ::Float
+      attr_accessor absent_minutes: ::Integer
       SENSITIVE: []
     end
 
@@ -995,7 +1774,7 @@ module Aws::CloudWatchOmni
       attr_accessor node_properties: Types::NodeProperties
       attr_accessor telemetry_attributes: ::Hash[::String, ::String]
       attr_accessor operation_details: ::Hash[::String, ::Array[::Hash[::String, ::String]]]
-      attr_accessor signal_types: ::Array[("LOGS" | "METRICS" | "TRACES" | "CONFIG" | "UNKNOWN")]
+      attr_accessor signal_types: ::Array[("LOGS" | "METRICS" | "TRACES" | "CONFIG" | "UNKNOWN" | "PROFILES")]
       attr_accessor sources: ::Array[("VPC_FLOW_LOG" | "CLOUDTRAIL" | "IAM_POLICY" | "CODE_SEMANTICS" | "TELEMETRY" | "AZURE_VNET_FLOW_LOG" | "ELB_ACCESS_LOG" | "CLOUDFRONT_ACCESS_LOG" | "S3_ACCESS_LOG" | "WAF_ACCESS_LOG" | "AWS_INTEGRATION" | "CONFIG")]
       attr_accessor metadata: Types::Metadata
       attr_accessor first_observed_at: ::Time
@@ -1046,7 +1825,7 @@ module Aws::CloudWatchOmni
     end
 
     class NotificationTarget
-      attr_accessor type: ("sns" | "slack" | "pagerduty")
+      attr_accessor type: ("sns" | "slack" | "pagerduty" | "investigation")
       attr_accessor arn: ::String
       attr_accessor metadata: ::Hash[::String, ::String]
       SENSITIVE: []
@@ -1066,6 +1845,41 @@ module Aws::CloudWatchOmni
 
     class OAuthCodeCredential
       attr_accessor auth_code: ::String
+      SENSITIVE: []
+    end
+
+    class Observation
+      attr_accessor observation_id: ::String
+      attr_accessor account_id: ::String
+      attr_accessor title: ::String
+      attr_accessor summary: ::String
+      attr_accessor severity: ("LOW" | "MEDIUM" | "HIGH")
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor reasoning: ::String
+      attr_accessor anomalies: ::Array[::String]
+      attr_accessor affected_nodes: ::Array[Types::ObservationNode]
+      attr_accessor related_changes: ::Array[Types::RelatedChange]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:title, :summary, :reasoning, :anomalies, :affected_nodes, :related_changes]
+    end
+
+    class ObservationFilters
+      attr_accessor status: ::Array[("ACTIVE" | "INACTIVE")]
+      attr_accessor severity: ::Array[("LOW" | "MEDIUM" | "HIGH")]
+      attr_accessor services: ::Array[::String]
+      attr_accessor time_range: Types::IntelligenceTimeRange
+      SENSITIVE: []
+    end
+
+    class ObservationNode
+      attr_accessor name: ::String
+      attr_accessor node_type: ("SERVICE" | "RESOURCE" | "REMOTE_SERVICE")
+      attr_accessor account_id: ::String
+      attr_accessor source_account_id: ::String
+      attr_accessor region: ::String
+      attr_accessor cloud_provider: ::String
+      attr_accessor node_id: ::String
       SENSITIVE: []
     end
 
@@ -1091,6 +1905,34 @@ module Aws::CloudWatchOmni
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class OmniSlo
+      attr_accessor name: ::String
+      attr_accessor slo_id: ::String
+      attr_accessor description: ::String
+      attr_accessor account_id: ::String
+      attr_accessor space_id: ::String
+      attr_accessor service_attributes: Types::SloServiceAttributes
+      attr_accessor sli: Types::Sli
+      attr_accessor objective: Types::SloObjective
+      attr_accessor revision: ::Integer
+      attr_accessor state: Types::SloStateInfo
+      attr_accessor updated_at: ::Time
+      attr_accessor slo_arn: ::String
+      SENSITIVE: []
+    end
+
+    class OmniSloSummary
+      attr_accessor name: ::String
+      attr_accessor slo_id: ::String
+      attr_accessor space_id: ::String
+      attr_accessor service_attributes: Types::SloServiceAttributes
+      attr_accessor objective: Types::SloObjective
+      attr_accessor state: Types::SloStateInfo
+      attr_accessor updated_at: ::Time
+      attr_accessor slo_arn: ::String
       SENSITIVE: []
     end
 
@@ -1166,18 +2008,51 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class ProfileMetadata
+      attr_accessor attributes: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ProvisioningRole
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class PutExperimentRunResultsInput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor run: Types::ReportedRunInfo
+      attr_accessor results: ::Array[Types::ExperimentCaseResult]
+      SENSITIVE: []
+    end
+
+    class PutExperimentRunResultsOutput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      attr_accessor case_writes: ::Array[Types::CaseWriteResult]
+      attr_accessor run_created: bool
+      SENSITIVE: []
+    end
+
     class PutIntelligenceConfigurationInput
+      attr_accessor intelligence_enabled: bool
       attr_accessor kms_key_arn: ::String
       attr_accessor remove_kms_key: bool
       attr_accessor client_token: ::String
+      attr_accessor notification_targets: ::Array[Types::IntelligenceNotificationTargetEntry]
+      attr_accessor auto_investigations: ::Array[Types::AutoInvestigationEntry]
       SENSITIVE: []
     end
 
     class PutIntelligenceConfigurationOutput
       attr_accessor account_id: ::String
+      attr_accessor intelligence_enabled: bool
       attr_accessor kms_key_arn: ::String
       attr_accessor updated_at: ::Time
       attr_accessor created_at: ::Time
+      attr_accessor notification_targets: ::Array[Types::IntelligenceNotificationTargetEntry]
+      attr_accessor auto_investigations: ::Array[Types::AutoInvestigationEntry]
       SENSITIVE: []
     end
 
@@ -1188,6 +2063,29 @@ module Aws::CloudWatchOmni
       attr_accessor records_matched: ::Integer
       attr_accessor partial_results: Types::PartialResults
       SENSITIVE: []
+    end
+
+    class RelatedChange
+      attr_accessor change_id: ::String
+      attr_accessor changed_at: ::Time
+      attr_accessor type: ("DEPLOY" | "CONFIG_CHANGE")
+      attr_accessor source: ::String
+      attr_accessor summary: ::String
+      attr_accessor node: Types::ObservationNode
+      SENSITIVE: [:summary]
+    end
+
+    class ReportedRunInfo
+      attr_accessor producer: Types::ExperimentProducer
+      attr_accessor rule: Types::ExperimentRule
+      attr_accessor control: Types::ControlSource
+      attr_accessor evaluators: ::Array[Types::ExperimentEvaluator]
+      attr_accessor target: Types::TargetConfig
+      attr_accessor dataset: Types::ExperimentRunDataset
+      attr_accessor metadata: ::Hash[::String, ::String]
+      attr_accessor description: ::String
+      attr_accessor started_at: ::Time
+      SENSITIVE: [:metadata, :description]
     end
 
     class ResourceNotFoundException
@@ -1216,19 +2114,91 @@ module Aws::CloudWatchOmni
 
     class Rule
       attr_accessor telemetry_rule: Types::TelemetryRule
+      attr_accessor slo_rule: Types::SloRule
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class TelemetryRule < Rule
       end
+      class SloRule < Rule
+      end
       class Unknown < Rule
       end
+    end
+
+    class RuleThreshold
+      attr_accessor min_score: ::Float
+      attr_accessor max_score: ::Float
+      attr_accessor pass_labels: ::Array[::String]
+      attr_accessor unknown: untyped
+      SENSITIVE: [:pass_labels]
+
+      class MinScore < RuleThreshold
+      end
+      class MaxScore < RuleThreshold
+      end
+      class PassLabels < RuleThreshold
+      end
+      class Unknown < RuleThreshold
+      end
+    end
+
+    class RunGate
+      attr_accessor metric: Types::RunMetric
+      attr_accessor bound: Types::GateBound
+      SENSITIVE: []
+    end
+
+    class RunMetric
+      attr_accessor pass_rate: Types::Unit
+      attr_accessor not_scored_rate: Types::Unit
+      attr_accessor evaluator_average: Types::EvaluatorRef
+      attr_accessor regressed_cases: Types::Unit
+      attr_accessor fixed_cases: Types::Unit
+      attr_accessor regressed_scores: Types::Unit
+      attr_accessor unpaired_case_rate: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PassRate < RunMetric
+      end
+      class NotScoredRate < RunMetric
+      end
+      class EvaluatorAverage < RunMetric
+      end
+      class RegressedCases < RunMetric
+      end
+      class FixedCases < RunMetric
+      end
+      class RegressedScores < RunMetric
+      end
+      class UnpairedCaseRate < RunMetric
+      end
+      class Unknown < RunMetric
+      end
+    end
+
+    class RunTraceStats
+      attr_accessor status: ("PENDING" | "AVAILABLE" | "UNAVAILABLE")
+      attr_accessor status_reason: ("NO_TRACES" | "SPANS_NOT_FOUND" | "ACCESS_DENIED" | "SCAN_LIMIT" | "QUERY_FAILED" | "INTERNAL_ERROR")
+      attr_accessor cases_read: ::Integer
+      attr_accessor sampled: bool
+      attr_accessor cases_with_spans: ::Integer
+      attr_accessor attributes: ::Array[Types::TraceAttributeStats]
+      attr_accessor metrics: ::Array[Types::TraceMetricStats]
+      attr_accessor computed_at: ::Time
+      SENSITIVE: []
     end
 
     class ScopedActions
       attr_accessor actions: ::Array[::String]
       attr_accessor resources: ::Array[Types::ResourceScope]
       attr_accessor context_conditions: ::Hash[::String, ::Array[::String]]
+      SENSITIVE: []
+    end
+
+    class ScoringError
+      attr_accessor code: ("SCORING_THROTTLED" | "SCORING_ERROR" | "EVALUATOR_ERROR" | "SPANS_MISSING")
       SENSITIVE: []
     end
 
@@ -1259,12 +2229,193 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class Sli
+      attr_accessor events: Types::SliEvents
+      attr_accessor periods: Types::SliPeriods
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Events < Sli
+      end
+      class Periods < Sli
+      end
+      class Unknown < Sli
+      end
+    end
+
+    class SliEvents
+      attr_accessor bad: Types::AlertRuleQuery
+      attr_accessor good: Types::AlertRuleQuery
+      attr_accessor total: Types::AlertRuleQuery
+      SENSITIVE: []
+    end
+
+    class SliPeriodCondition
+      attr_accessor comparator: ("GT" | "LT" | "GTE" | "LTE")
+      attr_accessor threshold: ::Float
+      SENSITIVE: []
+    end
+
+    class SliPeriods
+      attr_accessor period_minutes: ::Integer
+      attr_accessor query: Types::AlertRuleQuery
+      attr_accessor good: Types::SliPeriodCondition
+      attr_accessor bad: Types::SliPeriodCondition
+      SENSITIVE: []
+    end
+
+    class SloAlertCondition
+      attr_accessor burn_rate: Types::SloBurnRateCondition
+      attr_accessor error_budget: Types::SloErrorBudgetCondition
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class BurnRate < SloAlertCondition
+      end
+      class ErrorBudget < SloAlertCondition
+      end
+      class Unknown < SloAlertCondition
+      end
+    end
+
+    class SloBurnRateCondition
+      attr_accessor window_minutes: ::Integer
+      attr_accessor short_window_minutes: ::Integer
+      attr_accessor warning_threshold: ::Float
+      attr_accessor critical_threshold: ::Float
+      SENSITIVE: []
+    end
+
+    class SloCalendarWindow
+      attr_accessor unit: ("WEEK" | "MONTH")
+      attr_accessor week_start_day: ("MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY")
+      attr_accessor time_zone: ::String
+      SENSITIVE: []
+    end
+
+    class SloErrorBudget
+      attr_accessor unit: ("EVENTS" | "PERIODS")
+      attr_accessor total: ::Float
+      attr_accessor consumed: ::Float
+      SENSITIVE: []
+    end
+
+    class SloErrorBudgetCondition
+      attr_accessor warning_threshold: ::Float
+      attr_accessor critical_threshold: ::Float
+      SENSITIVE: []
+    end
+
+    class SloFilterCriteria
+      attr_accessor name_prefix: ::String
+      attr_accessor names: ::Array[::String]
+      attr_accessor ids: ::Array[::String]
+      attr_accessor state_value: ::Array[("OK" | "WARNING" | "CRITICAL" | "NODATA")]
+      SENSITIVE: []
+    end
+
+    class SloObjective
+      attr_accessor target: ::Float
+      attr_accessor warning_budget_consumed_ratio: ::Float
+      attr_accessor time_window: Types::SloTimeWindow
+      SENSITIVE: []
+    end
+
+    class SloReport
+      attr_accessor slo_id: ::String
+      attr_accessor state: Types::SloReportState
+      attr_accessor measured_at: ::Time
+      attr_accessor attainment: ::Float
+      attr_accessor error_budget_consumed_ratio: ::Float
+      attr_accessor burn_rate: Types::SloReportBurnRate
+      SENSITIVE: []
+    end
+
+    class SloReportBurnRate
+      attr_accessor window_minutes: ::Integer
+      attr_accessor value: ::Float
+      attr_accessor estimated_exhaustion_time: ::Time
+      SENSITIVE: []
+    end
+
+    class SloReportBurnRateInput
+      attr_accessor window_minutes: ::Integer
+      SENSITIVE: []
+    end
+
+    class SloReportError
+      attr_accessor slo_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SloReportState
+      attr_accessor value: ("OK" | "WARNING" | "CRITICAL" | "NODATA")
+      attr_accessor no_data_reason: ::String
+      attr_accessor transitioned_at: ::Time
+      SENSITIVE: []
+    end
+
+    class SloRollingWindow
+      attr_accessor days: ::Integer
+      SENSITIVE: []
+    end
+
+    class SloRule
+      attr_accessor slo_id: ::String
+      attr_accessor condition: Types::SloAlertCondition
+      attr_accessor evaluation: Types::AlertEvaluation
+      attr_accessor no_data: Types::NoData
+      SENSITIVE: []
+    end
+
+    class SloServiceAttributes
+      attr_accessor service_name: ::String
+      attr_accessor service_namespace: ::String
+      attr_accessor cloud_provider: ::String
+      attr_accessor cloud_account_id: ::String
+      attr_accessor cloud_region: ::String
+      attr_accessor deployment_environment_name: ::String
+      SENSITIVE: []
+    end
+
+    class SloStateInfo
+      attr_accessor value: ("OK" | "WARNING" | "CRITICAL" | "NODATA")
+      attr_accessor no_data_reason: ::String
+      attr_accessor transitioned_at: ::Time
+      attr_accessor state_transition_measurement: Types::SloStateTransitionMeasurement
+      SENSITIVE: []
+    end
+
+    class SloStateTransitionMeasurement
+      attr_accessor attainment: ::Float
+      attr_accessor error_budget_consumed_ratio: ::Float
+      attr_accessor error_budget: Types::SloErrorBudget
+      SENSITIVE: []
+    end
+
+    class SloTimeWindow
+      attr_accessor rolling: Types::SloRollingWindow
+      attr_accessor calendar: Types::SloCalendarWindow
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Rolling < SloTimeWindow
+      end
+      class Calendar < SloTimeWindow
+      end
+      class Unknown < SloTimeWindow
+      end
+    end
+
     class Space
       attr_accessor space_id: ::String
       attr_accessor name: ::String
       attr_accessor space_arn: ::String
       attr_accessor domain_arn: ::String
       attr_accessor region: ::String
+      attr_accessor identity_center_configuration: Types::SpaceIdentityCenterConfiguration
       attr_accessor owner_account_id: ::String
       attr_accessor data_access_role_arn: ::String
       attr_accessor created_at: ::Time
@@ -1283,6 +2434,21 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class SpaceDataAccessRole
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class SpaceDataAccessRoleConfiguration
+      attr_accessor include_policies: ::Array[("MODEL_INFERENCE" | "DEVOPS_AGENT" | "AWS_INTEGRATION")]
+      SENSITIVE: []
+    end
+
+    class SpaceIdentityCenterConfiguration
+      attr_accessor region: ::String
+      SENSITIVE: []
+    end
+
     class SpaceSummary
       attr_accessor space_id: ::String
       attr_accessor name: ::String
@@ -1294,6 +2460,24 @@ module Aws::CloudWatchOmni
       attr_accessor status_reason: ::String
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class StartExperimentRunInput
+      attr_accessor experiment_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor rule: Types::ExperimentRule
+      attr_accessor evaluators: ::Array[Types::ExperimentEvaluator]
+      attr_accessor target: Types::TargetConfig
+      attr_accessor dataset: Types::ExperimentRunDataset
+      attr_accessor control: Types::ControlSource
+      attr_accessor metadata: ::Hash[::String, ::String]
+      attr_accessor description: ::String
+      SENSITIVE: [:metadata, :description]
+    end
+
+    class StartExperimentRunOutput
+      attr_accessor run: Types::ExperimentRunDetails
       SENSITIVE: []
     end
 
@@ -1319,6 +2503,18 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class StopExperimentRunInput
+      attr_accessor experiment_id: ::String
+      attr_accessor run_id: ::String
+      attr_accessor detail: ::String
+      SENSITIVE: [:detail]
+    end
+
+    class StopExperimentRunOutput
+      attr_accessor run: Types::ExperimentRunDetails
+      SENSITIVE: []
+    end
+
     class StopTelemetryQueryRequest
       attr_accessor query_id: ::String
       SENSITIVE: []
@@ -1335,6 +2531,48 @@ module Aws::CloudWatchOmni
     class StopTelemetryQuerySessionResponse < Aws::EmptyStructure
     end
 
+    class SubmitFeedbackInput
+      attr_accessor text: ::String
+      SENSITIVE: [:text]
+    end
+
+    class SubmitFeedbackOutput < Aws::EmptyStructure
+    end
+
+    class TargetConfig
+      attr_accessor agent_core_runtime: Types::AgentCoreRuntimeTarget
+      attr_accessor https_endpoint: Types::HttpsEndpointTarget
+      attr_accessor custom: Types::CustomTarget
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class AgentCoreRuntime < TargetConfig
+      end
+      class HttpsEndpoint < TargetConfig
+      end
+      class Custom < TargetConfig
+      end
+      class Unknown < TargetConfig
+      end
+    end
+
+    class TargetDefinition
+      attr_accessor agent_core_runtime: Types::AgentCoreRuntimeDefinition
+      attr_accessor https_endpoint: Types::HttpsEndpointDefinition
+      attr_accessor custom: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class AgentCoreRuntime < TargetDefinition
+      end
+      class HttpsEndpoint < TargetDefinition
+      end
+      class Custom < TargetDefinition
+      end
+      class Unknown < TargetDefinition
+      end
+    end
+
     class TelemetryRule
       attr_accessor query: Types::AlertRuleQuery
       attr_accessor condition: Types::AlertCondition
@@ -1343,15 +2581,63 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class TelemetrySample
+      attr_accessor recorded_at: ::Time
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
     class ThrottlingException
       attr_accessor message: ::String
       attr_accessor retry_after_seconds: ::Integer
       SENSITIVE: []
     end
 
+    class TopContributor
+      attr_accessor dimension: ::String
+      attr_accessor name: ::String
+      attr_accessor share: ::Float
+      SENSITIVE: [:name]
+    end
+
+    class TraceAttributeStats
+      attr_accessor name: ("MODEL" | "TOOL_NAME" | "SYSTEM_INSTRUCTIONS")
+      attr_accessor version: ::Integer
+      attr_accessor distinct: ::Integer
+      attr_accessor values_hash: ::String
+      attr_accessor values: ::Array[Types::TraceAttributeValue]
+      SENSITIVE: []
+    end
+
+    class TraceAttributeValue
+      attr_accessor value: ::String
+      attr_accessor cases: ::Integer
+      SENSITIVE: []
+    end
+
+    class TraceEvidenceDetails
+      attr_accessor error_count: ::Integer
+      attr_accessor alarmed_tools: ::Array[::String]
+      attr_accessor alarmed_tools_omitted: ::Integer
+      SENSITIVE: [:alarmed_tools]
+    end
+
     class TraceMetadata
       attr_accessor attributes: ::Hash[::String, ::String]
       SENSITIVE: []
+    end
+
+    class TraceMetricStats
+      attr_accessor name: ("MODEL_CALLS" | "TOOL_CALLS" | "INPUT_TOKENS" | "OUTPUT_TOKENS" | "TURN_LATENCY_MS" | "FAILED")
+      attr_accessor version: ::Integer
+      attr_accessor count: ::Integer
+      attr_accessor mean: ::Float
+      attr_accessor p50: ::Float
+      attr_accessor p90: ::Float
+      SENSITIVE: []
+    end
+
+    class Unit < Aws::EmptyStructure
     end
 
     class UpdateAccessProfileInput
@@ -1408,6 +2694,20 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class UpdateExperimentInput
+      attr_accessor experiment_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor experiment_config: Types::ExperimentConfig
+      attr_accessor baseline_run_id: ::String
+      SENSITIVE: [:description]
+    end
+
+    class UpdateExperimentOutput
+      attr_accessor experiment: Types::ExperimentDetails
+      SENSITIVE: []
+    end
+
     class UpdateIntegrationInput
       attr_accessor identifier: Types::IntegrationIdentifier
       attr_accessor credential: Types::IntegrationCredential
@@ -1418,6 +2718,21 @@ module Aws::CloudWatchOmni
 
     class UpdateIntegrationOutput
       attr_accessor integration: Types::Integration
+      SENSITIVE: []
+    end
+
+    class UpdateLookupRequest
+      attr_accessor identifier: ::String
+      attr_accessor description: ::String
+      attr_accessor body: ::String
+      attr_accessor query_id: ::String
+      attr_accessor kms_key_arn: ::String
+      SENSITIVE: [:body]
+    end
+
+    class UpdateLookupResponse
+      attr_accessor arn: ::String
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -1435,8 +2750,23 @@ module Aws::CloudWatchOmni
       SENSITIVE: []
     end
 
+    class UpdateOmniSloInput
+      attr_accessor space_id: ::String
+      attr_accessor slo_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor service_attributes: Types::SloServiceAttributes
+      attr_accessor sli: Types::Sli
+      attr_accessor objective: Types::SloObjective
+      SENSITIVE: []
+    end
+
+    class UpdateOmniSloOutput < Aws::EmptyStructure
+    end
+
     class UpdateSpaceInput
       attr_accessor space_id: ::String
+      attr_accessor identity_center_configuration: Types::SpaceIdentityCenterConfiguration
       attr_accessor name: ::String
       attr_accessor agent_core_evaluation_role_arn: ::String
       attr_accessor encryption_configuration: Types::EncryptionConfiguration
@@ -1469,6 +2799,18 @@ module Aws::CloudWatchOmni
     class ValidationException
       attr_accessor message: ::String
       attr_accessor error_code: ::String
+      SENSITIVE: []
+    end
+
+    class VerdictCheck
+      attr_accessor metric: Types::RunMetric
+      attr_accessor bound: Types::GateBound
+      attr_accessor observed: ::Float
+      attr_accessor control_observed: ::Float
+      attr_accessor delta: ::Float
+      attr_accessor passed: bool
+      attr_accessor decisive: bool
+      attr_accessor observed_by_evaluator: ::Array[Types::EvaluatorCount]
       SENSITIVE: []
     end
 

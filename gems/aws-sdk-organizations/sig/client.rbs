@@ -86,7 +86,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Organizations/Client.html#accept_handshake-instance_method
       def accept_handshake: (
-                              handshake_id: ::String
+                              handshake_id: ::String,
+                              ?one_time_passcode: ::String
                             ) -> _AcceptHandshakeResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptHandshakeResponseSuccess
 
@@ -725,6 +726,16 @@ module Aws
                                               account_id: ::String
                                             ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _ResendOneTimePasscodeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ResendOneTimePasscodeResponse]
+        def passcodes_remaining: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Organizations/Client.html#resend_one_time_passcode-instance_method
+      def resend_one_time_passcode: (
+                                      resource_id: ::String
+                                    ) -> _ResendOneTimePasscodeResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ResendOneTimePasscodeResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Organizations/Client.html#tag_resource-instance_method
       def tag_resource: (

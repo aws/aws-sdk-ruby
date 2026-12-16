@@ -715,6 +715,12 @@ module Aws::BedrockAgentCoreControl
     #   compute type, which provisions Amazon Web Services managed compute in
     #   your account.
     #
+    # @option params [Array<Types::CpuConfiguration>] :cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Defaults to a single
+    #   ARM64 configuration when omitted. At most one entry is permitted.
+    #   Immutable after creation. Supported only with Runtime platform version
+    #   V2.
+    #
     # @option params [Hash<String,String>] :tags
     #   A map of tag keys and values to assign to the agent runtime. Tags
     #   enable you to categorize your resources in different ways, for
@@ -735,10 +741,20 @@ module Aws::BedrockAgentCoreControl
     #   minimum amount of memory to allocate to the runtime. You can specify
     #   at most one resource configuration.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template that
+    #   gives the AgentCore Runtime an identity, so that the agent's AWS
+    #   calls carry that identity. The template must be in your own account or
+    #   owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported
+    #   only on a runtime that uses platform version V2 or the Instances
+    #   compute type. Agent and workload identity is in preview.
+    #
     # @return [Types::CreateAgentRuntimeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_arn #agent_runtime_arn} => String
     #   * {Types::CreateAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::CreateAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_id #agent_runtime_id} => String
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_version #agent_runtime_version} => String
     #   * {Types::CreateAgentRuntimeResponse#created_at #created_at} => Time
@@ -897,11 +913,28 @@ module Aws::BedrockAgentCoreControl
     #           volume_name: "CapacityProviderVolumeName", # required
     #           mount_path: "MountPath", # required
     #         },
+    #         s3_bucket_mount: {
+    #           bucket: "S3BucketMountConfigurationBucketString", # required
+    #           mount_path: "MountPath", # required
+    #           prefix: "S3BucketMountConfigurationPrefixString",
+    #           s3_bucket_owner: "S3BucketMountConfigurationS3BucketOwnerString",
+    #           s3_bucket_region: "S3BucketMountConfigurationS3BucketRegionString",
+    #         },
     #       },
     #     ],
     #     capacity_provider_configuration: {
     #       capacity_provider_arn: "CapacityProviderArn", # required
+    #       operating_system_configuration: {
+    #         linux: {
+    #           privilege_mode: "STANDARD", # accepts STANDARD, PRIVILEGED
+    #         },
+    #       },
     #     },
+    #     cpu_configurations: [
+    #       {
+    #         architecture: "ARM64", # required, accepts ARM64, X86_64
+    #       },
+    #     ],
     #     tags: {
     #       "TagKey" => "TagValue",
     #     },
@@ -920,12 +953,14 @@ module Aws::BedrockAgentCoreControl
     #         minimum_memory_in_mi_b: 1, # required
     #       },
     #     ],
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
     #
     #   resp.agent_runtime_arn #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_id #=> String
     #   resp.agent_runtime_version #=> String
     #   resp.created_at #=> Time
@@ -1386,6 +1421,9 @@ module Aws::BedrockAgentCoreControl
     #             instance_profile_arn: "InstanceProfileArn",
     #             propagated_tags: {
     #               "TagKey" => "TagValue",
+    #             },
+    #             cpu_options: {
+    #               nested_virtualization: "ENABLED", # accepts ENABLED, DISABLED
     #             },
     #           },
     #         },
@@ -2146,6 +2184,12 @@ module Aws::BedrockAgentCoreControl
     #   discovery URLs instead of the inbound Host header. Specify this when
     #   clients reach the gateway through your own proxy or custom domain.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format of
+    #   the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #
     # @return [Types::CreateGatewayResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateGatewayResponse#gateway_arn #gateway_arn} => String
@@ -2171,6 +2215,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::CreateGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::CreateGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::CreateGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::CreateGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2192,6 +2237,7 @@ module Aws::BedrockAgentCoreControl
     #           enable_response_streaming: false,
     #         },
     #         disable_mcp_list_tools_pagination: false,
+    #         listing_failure_mode: "FAIL_FAST", # accepts FAIL_FAST, SKIP_FAILED
     #       },
     #     },
     #     authorizer_type: "CUSTOM_JWT", # required, accepts CUSTOM_JWT, AWS_IAM, NONE, AUTHENTICATE_ONLY
@@ -2292,6 +2338,10 @@ module Aws::BedrockAgentCoreControl
     #             ],
     #           },
     #         },
+    #         response_interception_mode: "BUFFERED", # accepts BUFFERED, STREAM
+    #         response_streaming_configuration: {
+    #           max_events_per_invocation: 1,
+    #         },
     #       },
     #     ],
     #     policy_engine_configuration: {
@@ -2306,6 +2356,7 @@ module Aws::BedrockAgentCoreControl
     #       default_domain: "PublicDomainName", # required
     #       alternate_domains: ["PublicDomainName"],
     #     },
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -2329,6 +2380,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -2385,6 +2437,8 @@ module Aws::BedrockAgentCoreControl
     #   resp.interceptor_configurations[0].input_configuration.pass_request_headers #=> Boolean
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude #=> Array
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude[0].field #=> String, one of "RESPONSE_BODY"
+    #   resp.interceptor_configurations[0].response_interception_mode #=> String, one of "BUFFERED", "STREAM"
+    #   resp.interceptor_configurations[0].response_streaming_configuration.max_events_per_invocation #=> Integer
     #   resp.policy_engine_configuration.arn #=> String
     #   resp.policy_engine_configuration.mode #=> String, one of "LOG_ONLY", "ENFORCE"
     #   resp.workload_identity_details.workload_identity_arn #=> String
@@ -2394,6 +2448,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateGateway AWS API Documentation
     #
@@ -3032,7 +3087,7 @@ module Aws::BedrockAgentCoreControl
     #     },
     #     credential_provider_configurations: [
     #       {
-    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH
+    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH, JWT_SVID
     #         credential_provider: {
     #           oauth_credential_provider: {
     #             provider_arn: "OAuthCredentialProviderArn", # required
@@ -3042,6 +3097,7 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #             default_return_url: "OAuthDefaultReturnUrl",
+    #             enable_scope_discovery: false,
     #           },
     #           api_key_credential_provider: {
     #             provider_arn: "ApiKeyCredentialProviderArn", # required
@@ -3052,6 +3108,10 @@ module Aws::BedrockAgentCoreControl
     #           iam_credential_provider: {
     #             service: "IamCredentialProviderServiceString", # required
     #             region: "IamCredentialProviderRegionString",
+    #           },
+    #           svid_credential_provider: {
+    #             audiences: ["JWTSvidAudience"],
+    #             signing_algorithm: "RS256", # accepts RS256, ES384
     #           },
     #         },
     #       },
@@ -3184,7 +3244,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -3192,12 +3252,16 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -3356,6 +3420,13 @@ module Aws::BedrockAgentCoreControl
     #             capacity_provider_volume: {
     #               volume_name: "CapacityProviderVolumeName", # required
     #               mount_path: "MountPath", # required
+    #             },
+    #             s3_bucket_mount: {
+    #               bucket: "S3BucketMountConfigurationBucketString", # required
+    #               mount_path: "MountPath", # required
+    #               prefix: "S3BucketMountConfigurationPrefixString",
+    #               s3_bucket_owner: "S3BucketMountConfigurationS3BucketOwnerString",
+    #               s3_bucket_region: "S3BucketMountConfigurationS3BucketRegionString",
     #             },
     #           },
     #         ],
@@ -3531,6 +3602,7 @@ module Aws::BedrockAgentCoreControl
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -3729,6 +3801,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -3766,6 +3839,11 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].efs_access_point.mount_path #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.volume_name #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.bucket #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.prefix #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_owner #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_region #=> String
     #   resp.harness.environment_artifact.container_configuration.container_uri #=> String
     #   resp.harness.environment_variables #=> Hash
     #   resp.harness.environment_variables["EnvironmentVariableKey"] #=> String
@@ -4533,6 +4611,9 @@ module Aws::BedrockAgentCoreControl
     #             client_authentication_method: "NO_CLIENT", # required, accepts NO_CLIENT
     #           },
     #         },
+    #         token_refresh_config: {
+    #           refresh_before_expiry_seconds: 1, # required
+    #         },
     #         client_authentication_method: "CLIENT_SECRET_BASIC", # accepts CLIENT_SECRET_BASIC, CLIENT_SECRET_POST, AWS_IAM_ID_TOKEN_JWT, PRIVATE_KEY_JWT
     #         private_key_jwt_config: {
     #           private_key_source: {
@@ -4699,6 +4780,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes #=> Array
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes[0] #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.on_behalf_of_authentication_config.client_authentication_method #=> String, one of "NO_CLIENT"
+    #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.token_refresh_config.refresh_before_expiry_seconds #=> Integer
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.client_authentication_method #=> String, one of "CLIENT_SECRET_BASIC", "CLIENT_SECRET_POST", "AWS_IAM_ID_TOKEN_JWT", "PRIVATE_KEY_JWT"
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.self_managed_lattice_resource.resource_configuration_identifier #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.managed_vpc_resource.vpc_identifier #=> String
@@ -4996,10 +5078,16 @@ module Aws::BedrockAgentCoreControl
     #   The type of payment connector, which determines the payment provider
     #   integration.
     #
-    # @option params [required, Array<Types::CredentialsProviderConfiguration>] :credential_provider_configurations
+    # @option params [Array<Types::CredentialsProviderConfiguration>] :credential_provider_configurations
     #   The credential provider configurations for the payment connector.
     #   These configurations specify how the connector authenticates with the
     #   payment provider.
+    #
+    #   For an `AwsBilling` payment connector, omit this parameter or specify
+    #   an empty list. The service uses the Amazon Web Services Marketplace
+    #   service-linked role in your account, which must exist before you
+    #   create the connector, and you must have permission to call
+    #   `iam:GetRole` on it.
     #
     # @option params [String] :provision_mode
     #   The provision mode for creating the payment connector. If you don't
@@ -5042,14 +5130,26 @@ module Aws::BedrockAgentCoreControl
     #     payment_manager_id: "PaymentManagerId", # required
     #     name: "PaymentConnectorName", # required
     #     description: "PaymentsDescription",
-    #     type: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy
-    #     credential_provider_configurations: [ # required
+    #     type: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay, AwsBilling
+    #     credential_provider_configurations: [
     #       {
     #         coinbase_cdp: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
     #         },
     #         stripe_privy: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         stripe: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         pay_pal: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         amazon_pay: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         aws_billing: {
+    #           iam_role_arn: "RoleArn", # required
     #         },
     #       },
     #     ],
@@ -5062,10 +5162,14 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.payment_manager_id #=> String
     #   resp.name #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.created_at #=> Time
     #   resp.status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
     #   resp.authorization_url #=> String
@@ -5107,7 +5211,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp = client.create_payment_credential_provider({
     #     name: "CredentialProviderName", # required
-    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy
+    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay
     #     provider_configuration_input: { # required
     #       coinbase_cdp_configuration: {
     #         api_key_id: "CoinbaseCdpApiKeyIdType", # required
@@ -5140,6 +5244,37 @@ module Aws::BedrockAgentCoreControl
     #         },
     #         authorization_id: "StripePrivyAuthorizationIdType", # required
     #       },
+    #       stripe_configuration: {
+    #         restricted_key: "DefaultStripeRestrictedKeyType",
+    #         restricted_key_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         restricted_key_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         publishable_key: "StripePublishableKeyType",
+    #       },
+    #       pay_pal_configuration: {
+    #         client_id: "PayPalClientIdType", # required
+    #         client_secret: "DefaultPayPalClientSecretType",
+    #         client_secret_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         client_secret_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #       },
+    #       amazon_pay_configuration: {
+    #         merchant_id: "AmazonPayMerchantIdType", # required
+    #         store_id: "AmazonPayStoreIdType", # required
+    #         authorization_token: "DefaultAmazonPayAuthorizationTokenType",
+    #         authorization_token_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         authorization_token_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #         amazon_pay_region: "NA", # required, accepts NA, EU
+    #       },
     #     },
     #     tags: {
     #       "TagKey" => "TagValue",
@@ -5149,7 +5284,7 @@ module Aws::BedrockAgentCoreControl
     # @example Response structure
     #
     #   resp.name #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_provider_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
@@ -5166,6 +5301,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePaymentCredentialProvider AWS API Documentation
     #
@@ -5589,6 +5741,41 @@ module Aws::BedrockAgentCoreControl
     #   enable you to categorize your resources in different ways, for
     #   example, by purpose, owner, or environment.
     #
+    # @option params [Hash<String,Types::CreatePolicyInformationProviderConfiguration>] :policy_information_provider_configuration
+    #   The third-party guardrail providers to register on the policy engine,
+    #   keyed by provider ID. After you register a provider, the policies in
+    #   the policy engine can call its checks in a guardrails condition block
+    #   (`when guardrails` or `unless guardrails`). Valid provider IDs:
+    #
+    #   CheckPoint
+    #
+    #   : Check Point AI Guardrails
+    #
+    #   Netskope
+    #
+    #   : Netskope AI Guardrails
+    #
+    #   PromptSecurity
+    #
+    #   : Prompt Security
+    #
+    #   Rubrik
+    #
+    #   : Rubrik Agent Cloud
+    #
+    #   Zscaler
+    #
+    #   : Zscaler AI Guard
+    #
+    #   For more information about each provider, see [Supported
+    #   providers][1]. Amazon Bedrock Guardrails (`BedrockGuardrails`) is a
+    #   built-in provider on every policy engine. You can't include it in
+    #   this map.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers
+    #
     # @return [Types::CreatePolicyEngineResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreatePolicyEngineResponse#policy_engine_id #policy_engine_id} => String
@@ -5600,6 +5787,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::CreatePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::CreatePolicyEngineResponse#description #description} => String
     #   * {Types::CreatePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::CreatePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -5610,6 +5798,18 @@ module Aws::BedrockAgentCoreControl
     #     encryption_key_arn: "KmsKeyArn",
     #     tags: {
     #       "TagKey" => "TagValue",
+    #     },
+    #     policy_information_provider_configuration: {
+    #       "PolicyInformationProviderTemplateId" => {
+    #         credential_provider: { # required
+    #           api_key: {
+    #             arn: "ApiKeyCredentialProviderArn", # required
+    #           },
+    #           iam: {
+    #           },
+    #         },
+    #         url: "PolicyInformationProviderUrl",
+    #       },
     #     },
     #   })
     #
@@ -5625,6 +5825,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePolicyEngine AWS API Documentation
     #
@@ -6690,6 +6928,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -6727,6 +6966,11 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].efs_access_point.mount_path #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.volume_name #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.bucket #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.prefix #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_owner #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_region #=> String
     #   resp.harness.environment_artifact.container_configuration.container_uri #=> String
     #   resp.harness.environment_variables #=> Hash
     #   resp.harness.environment_variables["EnvironmentVariableKey"] #=> String
@@ -7177,6 +7421,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::DeletePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::DeletePolicyEngineResponse#description #description} => String
     #   * {Types::DeletePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::DeletePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -7196,6 +7441,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeletePolicyEngine AWS API Documentation
     #
@@ -7386,6 +7669,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeResponse#failure_reason #failure_reason} => String
     #   * {Types::GetAgentRuntimeResponse#description #description} => String
     #   * {Types::GetAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::GetAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::GetAgentRuntimeResponse#agent_runtime_artifact #agent_runtime_artifact} => Types::AgentRuntimeArtifact
     #   * {Types::GetAgentRuntimeResponse#protocol_configuration #protocol_configuration} => Types::ProtocolConfiguration
     #   * {Types::GetAgentRuntimeResponse#environment_variables #environment_variables} => Hash&lt;String,String&gt;
@@ -7397,6 +7681,8 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeResponse#platform_version #platform_version} => String
     #   * {Types::GetAgentRuntimeResponse#allowed_ports #allowed_ports} => Array&lt;Types::AllowedPort&gt;
     #   * {Types::GetAgentRuntimeResponse#resource_configurations #resource_configurations} => Array&lt;Types::ResourceConfiguration&gt;
+    #   * {Types::GetAgentRuntimeResponse#cpu_configurations #cpu_configurations} => Array&lt;Types::CpuConfiguration&gt;
+    #   * {Types::GetAgentRuntimeResponse#quarantine_status #quarantine_status} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -7428,6 +7714,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.failure_reason #=> String
     #   resp.description #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_artifact.container_configuration.container_uri #=> String
     #   resp.agent_runtime_artifact.code_configuration.code.s3.bucket #=> String
     #   resp.agent_runtime_artifact.code_configuration.code.s3.prefix #=> String
@@ -7497,7 +7784,13 @@ module Aws::BedrockAgentCoreControl
     #   resp.filesystem_configurations[0].efs_access_point.mount_path #=> String
     #   resp.filesystem_configurations[0].capacity_provider_volume.volume_name #=> String
     #   resp.filesystem_configurations[0].capacity_provider_volume.mount_path #=> String
+    #   resp.filesystem_configurations[0].s3_bucket_mount.bucket #=> String
+    #   resp.filesystem_configurations[0].s3_bucket_mount.mount_path #=> String
+    #   resp.filesystem_configurations[0].s3_bucket_mount.prefix #=> String
+    #   resp.filesystem_configurations[0].s3_bucket_mount.s3_bucket_owner #=> String
+    #   resp.filesystem_configurations[0].s3_bucket_mount.s3_bucket_region #=> String
     #   resp.capacity_provider_configuration.capacity_provider_arn #=> String
+    #   resp.capacity_provider_configuration.operating_system_configuration.linux.privilege_mode #=> String, one of "STANDARD", "PRIVILEGED"
     #   resp.platform_version #=> String
     #   resp.allowed_ports #=> Array
     #   resp.allowed_ports[0].port #=> Integer
@@ -7505,6 +7798,9 @@ module Aws::BedrockAgentCoreControl
     #   resp.allowed_ports[0].port_range.to #=> Integer
     #   resp.resource_configurations #=> Array
     #   resp.resource_configurations[0].minimum_memory_in_mi_b #=> Integer
+    #   resp.cpu_configurations #=> Array
+    #   resp.cpu_configurations[0].architecture #=> String, one of "ARM64", "X86_64"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntime AWS API Documentation
     #
@@ -7537,6 +7833,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeEndpointResponse#failure_reason #failure_reason} => String
     #   * {Types::GetAgentRuntimeEndpointResponse#name #name} => String
     #   * {Types::GetAgentRuntimeEndpointResponse#id #id} => String
+    #   * {Types::GetAgentRuntimeEndpointResponse#quarantine_status #quarantine_status} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -7558,6 +7855,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.failure_reason #=> String
     #   resp.name #=> String
     #   resp.id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntimeEndpoint AWS API Documentation
     #
@@ -7790,6 +8088,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.compute_configuration.ec2_configuration.launch_template_source.launch_parameters.instance_profile_arn #=> String
     #   resp.compute_configuration.ec2_configuration.launch_template_source.launch_parameters.propagated_tags #=> Hash
     #   resp.compute_configuration.ec2_configuration.launch_template_source.launch_parameters.propagated_tags["TagKey"] #=> String
+    #   resp.compute_configuration.ec2_configuration.launch_template_source.launch_parameters.cpu_options.nested_virtualization #=> String, one of "ENABLED", "DISABLED"
     #   resp.compute_configuration.ec2_configuration.vpc_configuration.subnets #=> Array
     #   resp.compute_configuration.ec2_configuration.vpc_configuration.subnets[0] #=> String
     #   resp.compute_configuration.ec2_configuration.vpc_configuration.security_groups #=> Array
@@ -8263,6 +8562,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::GetGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::GetGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::GetGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -8291,6 +8591,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -8347,6 +8648,8 @@ module Aws::BedrockAgentCoreControl
     #   resp.interceptor_configurations[0].input_configuration.pass_request_headers #=> Boolean
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude #=> Array
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude[0].field #=> String, one of "RESPONSE_BODY"
+    #   resp.interceptor_configurations[0].response_interception_mode #=> String, one of "BUFFERED", "STREAM"
+    #   resp.interceptor_configurations[0].response_streaming_configuration.max_events_per_invocation #=> Integer
     #   resp.policy_engine_configuration.arn #=> String
     #   resp.policy_engine_configuration.mode #=> String, one of "LOG_ONLY", "ENFORCE"
     #   resp.workload_identity_details.workload_identity_arn #=> String
@@ -8356,6 +8659,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetGateway AWS API Documentation
     #
@@ -8660,7 +8964,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -8668,12 +8972,16 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -8785,6 +9093,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -8822,6 +9131,11 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].efs_access_point.mount_path #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.volume_name #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.bucket #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.prefix #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_owner #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_region #=> String
     #   resp.harness.environment_artifact.container_configuration.container_uri #=> String
     #   resp.harness.environment_variables #=> Hash
     #   resp.harness.environment_variables["EnvironmentVariableKey"] #=> String
@@ -9158,6 +9472,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes #=> Array
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes[0] #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.on_behalf_of_authentication_config.client_authentication_method #=> String, one of "NO_CLIENT"
+    #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.token_refresh_config.refresh_before_expiry_seconds #=> Integer
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.client_authentication_method #=> String, one of "CLIENT_SECRET_BASIC", "CLIENT_SECRET_POST", "AWS_IAM_ID_TOKEN_JWT", "PRIVATE_KEY_JWT"
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.self_managed_lattice_resource.resource_configuration_identifier #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.managed_vpc_resource.vpc_identifier #=> String
@@ -9389,11 +9704,15 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.name #=> String
     #   resp.description #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.provision_mode #=> String, one of "MANUAL", "QUICK_CREATE"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.created_at #=> Time
     #   resp.last_updated_at #=> Time
     #   resp.status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
@@ -9434,7 +9753,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp.name #=> String
     #   resp.credential_provider_arn #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_json_key #=> String
@@ -9450,6 +9769,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #   resp.created_time #=> Time
     #   resp.last_updated_time #=> Time
     #   resp.tags #=> Hash
@@ -9649,6 +9985,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetPolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::GetPolicyEngineResponse#description #description} => String
     #   * {Types::GetPolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::GetPolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -9668,6 +10005,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -11345,6 +11720,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.items[0].updated_at #=> Time
     #   resp.items[0].authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.items[0].protocol_type #=> String, one of "MCP"
+    #   resp.items[0].workload_identity_template_arn #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListGateways AWS API Documentation
@@ -11674,7 +12050,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connectors #=> Array
     #   resp.payment_connectors[0].payment_connector_id #=> String
     #   resp.payment_connectors[0].name #=> String
-    #   resp.payment_connectors[0].type #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.payment_connectors[0].type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.payment_connectors[0].provision_mode #=> String, one of "MANUAL", "QUICK_CREATE"
     #   resp.payment_connectors[0].status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
     #   resp.payment_connectors[0].last_updated_at #=> Time
@@ -11715,7 +12091,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp.credential_providers #=> Array
     #   resp.credential_providers[0].name #=> String
-    #   resp.credential_providers[0].credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_providers[0].credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_providers[0].credential_provider_arn #=> String
     #   resp.credential_providers[0].created_time #=> Time
     #   resp.credential_providers[0].last_updated_time #=> Time
@@ -11957,6 +12333,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.policy_engines[0].description #=> String
     #   resp.policy_engines[0].status_reasons #=> Array
     #   resp.policy_engines[0].status_reasons[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListPolicyEngines AWS API Documentation
@@ -12925,7 +13339,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.targets[0].target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.targets[0].credential_provider_configurations #=> Array
-    #   resp.targets[0].credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -12933,12 +13347,16 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.targets[0].last_synchronized_at #=> Time
     #   resp.targets[0].metadata_configuration.allowed_request_headers #=> Array
     #   resp.targets[0].metadata_configuration.allowed_request_headers[0] #=> String
@@ -13186,11 +13604,25 @@ module Aws::BedrockAgentCoreControl
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
+    # @option params [Array<Types::CpuConfiguration>] :cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Immutable after
+    #   creation. Supported only with Runtime platform version V2.
+    #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template to
+    #   replace the runtime's current template. You can change the template
+    #   only on a runtime that was created with one; a runtime created without
+    #   a template can't have one added. Omit this field to keep the
+    #   runtime's current template. The new template must be in your own
+    #   account or owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it.
+    #
     # @return [Types::UpdateAgentRuntimeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_arn #agent_runtime_arn} => String
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_id #agent_runtime_id} => String
     #   * {Types::UpdateAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::UpdateAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_version #agent_runtime_version} => String
     #   * {Types::UpdateAgentRuntimeResponse#created_at #created_at} => Time
     #   * {Types::UpdateAgentRuntimeResponse#last_updated_at #last_updated_at} => Time
@@ -13351,10 +13783,22 @@ module Aws::BedrockAgentCoreControl
     #           volume_name: "CapacityProviderVolumeName", # required
     #           mount_path: "MountPath", # required
     #         },
+    #         s3_bucket_mount: {
+    #           bucket: "S3BucketMountConfigurationBucketString", # required
+    #           mount_path: "MountPath", # required
+    #           prefix: "S3BucketMountConfigurationPrefixString",
+    #           s3_bucket_owner: "S3BucketMountConfigurationS3BucketOwnerString",
+    #           s3_bucket_region: "S3BucketMountConfigurationS3BucketRegionString",
+    #         },
     #       },
     #     ],
     #     capacity_provider_configuration: {
     #       capacity_provider_arn: "CapacityProviderArn", # required
+    #       operating_system_configuration: {
+    #         linux: {
+    #           privilege_mode: "STANDARD", # accepts STANDARD, PRIVILEGED
+    #         },
+    #       },
     #     },
     #     platform_version: "PlatformVersion",
     #     allowed_ports: [
@@ -13372,6 +13816,12 @@ module Aws::BedrockAgentCoreControl
     #       },
     #     ],
     #     client_token: "ClientToken",
+    #     cpu_configurations: [
+    #       {
+    #         architecture: "ARM64", # required, accepts ARM64, X86_64
+    #       },
+    #     ],
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -13379,6 +13829,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.agent_runtime_arn #=> String
     #   resp.agent_runtime_id #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_version #=> String
     #   resp.created_at #=> Time
     #   resp.last_updated_at #=> Time
@@ -14116,6 +14567,12 @@ module Aws::BedrockAgentCoreControl
     #   when clients reach the gateway through your own proxy or custom
     #   domain.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The updated Amazon Resource Name (ARN) of the IAM workload identity
+    #   template for the gateway. The template defines the workload identity
+    #   format of the gateway and grants permission for the gateway to render
+    #   the workload identity.
+    #
     # @return [Types::UpdateGatewayResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateGatewayResponse#gateway_arn #gateway_arn} => String
@@ -14141,6 +14598,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::UpdateGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::UpdateGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::UpdateGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::UpdateGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -14162,6 +14620,7 @@ module Aws::BedrockAgentCoreControl
     #           enable_response_streaming: false,
     #         },
     #         disable_mcp_list_tools_pagination: false,
+    #         listing_failure_mode: "FAIL_FAST", # accepts FAIL_FAST, SKIP_FAILED
     #       },
     #     },
     #     authorizer_type: "CUSTOM_JWT", # required, accepts CUSTOM_JWT, AWS_IAM, NONE, AUTHENTICATE_ONLY
@@ -14267,6 +14726,10 @@ module Aws::BedrockAgentCoreControl
     #             ],
     #           },
     #         },
+    #         response_interception_mode: "BUFFERED", # accepts BUFFERED, STREAM
+    #         response_streaming_configuration: {
+    #           max_events_per_invocation: 1,
+    #         },
     #       },
     #     ],
     #     policy_engine_configuration: {
@@ -14281,6 +14744,7 @@ module Aws::BedrockAgentCoreControl
     #       default_domain: "PublicDomainName", # required
     #       alternate_domains: ["PublicDomainName"],
     #     },
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -14304,6 +14768,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.protocol_configuration.mcp.session_configuration.session_timeout_in_seconds #=> Integer
     #   resp.protocol_configuration.mcp.streaming_configuration.enable_response_streaming #=> Boolean
     #   resp.protocol_configuration.mcp.disable_mcp_list_tools_pagination #=> Boolean
+    #   resp.protocol_configuration.mcp.listing_failure_mode #=> String, one of "FAIL_FAST", "SKIP_FAILED"
     #   resp.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -14360,6 +14825,8 @@ module Aws::BedrockAgentCoreControl
     #   resp.interceptor_configurations[0].input_configuration.pass_request_headers #=> Boolean
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude #=> Array
     #   resp.interceptor_configurations[0].input_configuration.payload_filter.exclude[0].field #=> String, one of "RESPONSE_BODY"
+    #   resp.interceptor_configurations[0].response_interception_mode #=> String, one of "BUFFERED", "STREAM"
+    #   resp.interceptor_configurations[0].response_streaming_configuration.max_events_per_invocation #=> Integer
     #   resp.policy_engine_configuration.arn #=> String
     #   resp.policy_engine_configuration.mode #=> String, one of "LOG_ONLY", "ENFORCE"
     #   resp.workload_identity_details.workload_identity_arn #=> String
@@ -14369,6 +14836,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateGateway AWS API Documentation
     #
@@ -14962,7 +15430,7 @@ module Aws::BedrockAgentCoreControl
     #     },
     #     credential_provider_configurations: [
     #       {
-    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH
+    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH, JWT_SVID
     #         credential_provider: {
     #           oauth_credential_provider: {
     #             provider_arn: "OAuthCredentialProviderArn", # required
@@ -14972,6 +15440,7 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #             default_return_url: "OAuthDefaultReturnUrl",
+    #             enable_scope_discovery: false,
     #           },
     #           api_key_credential_provider: {
     #             provider_arn: "ApiKeyCredentialProviderArn", # required
@@ -14982,6 +15451,10 @@ module Aws::BedrockAgentCoreControl
     #           iam_credential_provider: {
     #             service: "IamCredentialProviderServiceString", # required
     #             region: "IamCredentialProviderRegionString",
+    #           },
+    #           svid_credential_provider: {
+    #             audiences: ["JWTSvidAudience"],
+    #             signing_algorithm: "RS256", # accepts RS256, ES384
     #           },
     #         },
     #       },
@@ -15114,7 +15587,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -15122,12 +15595,16 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.default_return_url #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.enable_scope_discovery #=> Boolean
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_parameter_name #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_prefix #=> String
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -15291,6 +15768,13 @@ module Aws::BedrockAgentCoreControl
     #             capacity_provider_volume: {
     #               volume_name: "CapacityProviderVolumeName", # required
     #               mount_path: "MountPath", # required
+    #             },
+    #             s3_bucket_mount: {
+    #               bucket: "S3BucketMountConfigurationBucketString", # required
+    #               mount_path: "MountPath", # required
+    #               prefix: "S3BucketMountConfigurationPrefixString",
+    #               s3_bucket_owner: "S3BucketMountConfigurationS3BucketOwnerString",
+    #               s3_bucket_region: "S3BucketMountConfigurationS3BucketRegionString",
     #             },
     #           },
     #         ],
@@ -15470,6 +15954,7 @@ module Aws::BedrockAgentCoreControl
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -15667,6 +16152,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.custom_parameters["OAuthCustomParametersKey"] #=> String
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE", "TOKEN_EXCHANGE"
     #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.default_return_url #=> String
+    #   resp.harness.tools[0].config.agent_core_gateway.outbound_auth.oauth.enable_scope_discovery #=> Boolean
     #   resp.harness.tools[0].config.inline_function.description #=> String
     #   resp.harness.tools[0].config.agent_core_code_interpreter.code_interpreter_arn #=> String
     #   resp.harness.skills #=> Array
@@ -15704,6 +16190,11 @@ module Aws::BedrockAgentCoreControl
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].efs_access_point.mount_path #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.volume_name #=> String
     #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].capacity_provider_volume.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.bucket #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.mount_path #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.prefix #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_owner #=> String
+    #   resp.harness.environment.agent_core_runtime_environment.filesystem_configurations[0].s3_bucket_mount.s3_bucket_region #=> String
     #   resp.harness.environment_artifact.container_configuration.container_uri #=> String
     #   resp.harness.environment_variables #=> Hash
     #   resp.harness.environment_variables["EnvironmentVariableKey"] #=> String
@@ -16621,6 +17112,9 @@ module Aws::BedrockAgentCoreControl
     #             client_authentication_method: "NO_CLIENT", # required, accepts NO_CLIENT
     #           },
     #         },
+    #         token_refresh_config: {
+    #           refresh_before_expiry_seconds: 1, # required
+    #         },
     #         client_authentication_method: "CLIENT_SECRET_BASIC", # accepts CLIENT_SECRET_BASIC, CLIENT_SECRET_POST, AWS_IAM_ID_TOKEN_JWT, PRIVATE_KEY_JWT
     #         private_key_jwt_config: {
     #           private_key_source: {
@@ -16785,6 +17279,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes #=> Array
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.token_exchange_grant_type_config.actor_token_scopes[0] #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.on_behalf_of_token_exchange_config.on_behalf_of_authentication_config.client_authentication_method #=> String, one of "NO_CLIENT"
+    #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.token_refresh_config.refresh_before_expiry_seconds #=> Integer
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.client_authentication_method #=> String, one of "CLIENT_SECRET_BASIC", "CLIENT_SECRET_POST", "AWS_IAM_ID_TOKEN_JWT", "PRIVATE_KEY_JWT"
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.self_managed_lattice_resource.resource_configuration_identifier #=> String
     #   resp.oauth2_provider_config_output.custom_oauth_2_provider_config.private_endpoint.managed_vpc_resource.vpc_identifier #=> String
@@ -17090,7 +17585,7 @@ module Aws::BedrockAgentCoreControl
     #     payment_manager_id: "PaymentManagerId", # required
     #     payment_connector_id: "PaymentConnectorId", # required
     #     description: "PaymentsDescription",
-    #     type: "CoinbaseCDP", # accepts CoinbaseCDP, StripePrivy
+    #     type: "CoinbaseCDP", # accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay, AwsBilling
     #     credential_provider_configurations: [
     #       {
     #         coinbase_cdp: {
@@ -17098,6 +17593,18 @@ module Aws::BedrockAgentCoreControl
     #         },
     #         stripe_privy: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         stripe: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         pay_pal: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         amazon_pay: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         aws_billing: {
+    #           iam_role_arn: "RoleArn", # required
     #         },
     #       },
     #     ],
@@ -17109,10 +17616,14 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.payment_manager_id #=> String
     #   resp.name #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.last_updated_at #=> Time
     #   resp.status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
     #   resp.authorization_url #=> String
@@ -17152,7 +17663,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp = client.update_payment_credential_provider({
     #     name: "CredentialProviderName", # required
-    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy
+    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay
     #     provider_configuration_input: { # required
     #       coinbase_cdp_configuration: {
     #         api_key_id: "CoinbaseCdpApiKeyIdType", # required
@@ -17185,13 +17696,44 @@ module Aws::BedrockAgentCoreControl
     #         },
     #         authorization_id: "StripePrivyAuthorizationIdType", # required
     #       },
+    #       stripe_configuration: {
+    #         restricted_key: "DefaultStripeRestrictedKeyType",
+    #         restricted_key_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         restricted_key_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         publishable_key: "StripePublishableKeyType",
+    #       },
+    #       pay_pal_configuration: {
+    #         client_id: "PayPalClientIdType", # required
+    #         client_secret: "DefaultPayPalClientSecretType",
+    #         client_secret_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         client_secret_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #       },
+    #       amazon_pay_configuration: {
+    #         merchant_id: "AmazonPayMerchantIdType", # required
+    #         store_id: "AmazonPayStoreIdType", # required
+    #         authorization_token: "DefaultAmazonPayAuthorizationTokenType",
+    #         authorization_token_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         authorization_token_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #         amazon_pay_region: "NA", # required, accepts NA, EU
+    #       },
     #     },
     #   })
     #
     # @example Response structure
     #
     #   resp.name #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_provider_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
@@ -17208,6 +17750,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #   resp.created_time #=> Time
     #   resp.last_updated_time #=> Time
     #
@@ -17511,6 +18070,23 @@ module Aws::BedrockAgentCoreControl
     # @option params [Types::UpdatedDescription] :description
     #   The new description for the policy engine.
     #
+    # @option params [Hash<String,Types::UpdatedPolicyInformationProviderConfiguration>] :policy_information_provider_configuration
+    #   Specifies the changes to make to the third-party guardrail providers
+    #   registered on the policy engine, keyed by provider ID. Only the
+    #   providers and fields that you include change. For each provider ID, do
+    #   one of the following:
+    #
+    #   * To register the provider or change its configuration, set the
+    #     `providerConfiguration` field of the entry.
+    #
+    #   * To remove the provider from the policy engine, send an empty object
+    #     as the entry. You can't remove a provider while a policy in the
+    #     policy engine depends on it.
+    #
+    #   Valid provider IDs are `CheckPoint`, `Netskope`, `PromptSecurity`,
+    #   `Rubrik`, and `Zscaler`. You can't include the built-in
+    #   `BedrockGuardrails` provider in this map.
+    #
     # @return [Types::UpdatePolicyEngineResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdatePolicyEngineResponse#policy_engine_id #policy_engine_id} => String
@@ -17522,6 +18098,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::UpdatePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::UpdatePolicyEngineResponse#description #description} => String
     #   * {Types::UpdatePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::UpdatePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -17529,6 +18106,22 @@ module Aws::BedrockAgentCoreControl
     #     policy_engine_id: "ResourceId", # required
     #     description: {
     #       optional_value: "Description",
+    #     },
+    #     policy_information_provider_configuration: {
+    #       "PolicyInformationProviderTemplateId" => {
+    #         provider_configuration: {
+    #           credential_provider: {
+    #             api_key: {
+    #               arn: "ApiKeyCredentialProviderArn", # required
+    #             },
+    #             iam: {
+    #             },
+    #           },
+    #           url: {
+    #             optional_value: "PolicyInformationProviderUrl",
+    #           },
+    #         },
+    #       },
     #     },
     #   })
     #
@@ -17544,6 +18137,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatePolicyEngine AWS API Documentation
     #
@@ -18073,7 +18704,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.94.0'
+      context[:gem_version] = '1.103.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

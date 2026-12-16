@@ -131,6 +131,14 @@ module Aws::SocialMessaging
     class DeleteWhatsAppMessageTemplateOutput < Aws::EmptyStructure
     end
 
+    class DeleteWhatsAppUsernameInput
+      attr_accessor origination_phone_number_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWhatsAppUsernameOutput < Aws::EmptyStructure
+    end
+
     class DependencyException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -423,6 +431,16 @@ module Aws::SocialMessaging
       SENSITIVE: []
     end
 
+    class ListWhatsAppUsernameSuggestionsInput
+      attr_accessor origination_phone_number_id: ::String
+      SENSITIVE: []
+    end
+
+    class ListWhatsAppUsernameSuggestionsOutput
+      attr_accessor meta_username_suggestions: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class MetaFlowApplicationInfo
       attr_accessor link: ::String
       attr_accessor name: ::String
@@ -688,6 +706,18 @@ module Aws::SocialMessaging
     class UpdateWhatsAppMessageTemplateOutput < Aws::EmptyStructure
     end
 
+    class UpdateWhatsAppUsernameInput
+      attr_accessor origination_phone_number_id: ::String
+      attr_accessor username: ::String
+      attr_accessor transfer_action: ::String
+      SENSITIVE: [:username]
+    end
+
+    class UpdateWhatsAppUsernameOutput
+      attr_accessor status: ::String
+      SENSITIVE: []
+    end
+
     class ValidationException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -767,6 +797,8 @@ module Aws::SocialMessaging
       attr_accessor display_phone_number: ::String
       attr_accessor quality_rating: ::String
       attr_accessor data_localization_region: ::String
+      attr_accessor username: ::String
+      attr_accessor username_status: ::String
       SENSITIVE: []
     end
 

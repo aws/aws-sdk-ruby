@@ -63,6 +63,14 @@ module BuildTools
       end
     end
 
+    # The ChatEventStream `error` event member collides with the built-in
+    # `:error` event used for unmodeled stream errors (`on_error_event`).
+    # Rename the member while keeping its wire name.
+    api('Assurance') do |api|
+      members = api['shapes']['ChatEventStream']['members']
+      members['chatError'] = members.delete('error').merge('locationName' => 'error')
+    end
+
     api('CloudFront') do |api|
       api['shapes'].each do |_, shape|
         if shape['members'] && shape['members']['MaxItems'] && shape['members']['MaxItems']['shape'] == 'string'

@@ -1199,6 +1199,12 @@ module Aws::AppStream
     # @!attribute [rw] disable_imdsv1
     #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
     #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
+    #
+    #   <note markdown="1"> Starting July 8, 2026, app block builders default to IMDSv2 only
+    #   when this parameter is not explicitly set. To retain IMDSv1 access,
+    #   explicitly set this parameter to false.
+    #
+    #    </note>
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateAppBlockBuilderRequest AWS API Documentation
@@ -1220,7 +1226,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] app_block_builder
-    #   Describes an app block builder.
+    #   The app block builder.
     #   @return [Types::AppBlockBuilder]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateAppBlockBuilderResult AWS API Documentation
@@ -1397,7 +1403,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] application
-    #   Describes an application in the application catalog.
+    #   The application.
     #   @return [Types::Application]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateApplicationResult AWS API Documentation
@@ -1739,7 +1745,7 @@ module Aws::AppStream
     #   interval, they are connected to their previous session. Otherwise,
     #   they are connected to a new session with a new streaming instance.
     #
-    #   Specify a value between 60 and 36000.
+    #   Specify a value between 60 and 432000.
     #   @return [Integer]
     #
     # @!attribute [rw] description
@@ -1865,22 +1871,25 @@ module Aws::AppStream
     #   applies to multi-session fleets.
     #   @return [Integer]
     #
+    # @!attribute [rw] disable_imdsv1
+    #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
+    #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
+    #
+    #   <note markdown="1"> Starting July 8, 2026, resources default to IMDSv2 only when this
+    #   parameter is not explicitly set, if the fleet uses a compatible
+    #   image or is an elastic fleet. A compatible image uses a base image
+    #   or managed image update released on or after January 16, 2024.
+    #   Elastic fleets always use compatible base images. To retain IMDSv1
+    #   access, explicitly set this parameter to false.
+    #
+    #    </note>
+    #   @return [Boolean]
+    #
     # @!attribute [rw] root_volume_config
     #   The configuration for the root volume of fleet instances. Use this
     #   to customize storage capacity from 200 GB up to 500 GB based on your
     #   application requirements.
     #   @return [Types::VolumeConfig]
-    #
-    # @!attribute [rw] disable_imdsv1
-    #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
-    #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
-    #
-    #   <note markdown="1"> Before disabling IMDSv1, ensure your WorkSpaces Applications images
-    #   are running the agent version or managed image update released on or
-    #   after January 16, 2024 to support IMDSv2 enforcement.
-    #
-    #    </note>
-    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateFleetRequest AWS API Documentation
     #
@@ -1907,8 +1916,8 @@ module Aws::AppStream
       :usb_device_filter_strings,
       :session_script_s3_location,
       :max_sessions_per_instance,
-      :root_volume_config,
-      :disable_imdsv1)
+      :disable_imdsv1,
+      :root_volume_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2125,6 +2134,19 @@ module Aws::AppStream
     #   application installation requirements.
     #   @return [Types::VolumeConfig]
     #
+    # @!attribute [rw] disable_imdsv1
+    #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
+    #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
+    #
+    #   <note markdown="1"> Starting July 8, 2026, resources created with compatible images
+    #   default to IMDSv2 only when this parameter is not explicitly set. A
+    #   compatible image uses a base image or managed image update released
+    #   on or after January 16, 2024. To retain IMDSv1 access, explicitly
+    #   set this parameter to false.
+    #
+    #    </note>
+    #   @return [Boolean]
+    #
     # @!attribute [rw] softwares_to_install
     #   The list of license included applications to install on the image
     #   builder during creation.
@@ -2235,17 +2257,6 @@ module Aws::AppStream
     #   * Microsoft\_Project\_2024\_Standard\_64Bit
     #   @return [Array<String>]
     #
-    # @!attribute [rw] disable_imdsv1
-    #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
-    #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
-    #
-    #   <note markdown="1"> Before disabling IMDSv1, ensure your WorkSpaces Applications images
-    #   are running the agent version or managed image update released on or
-    #   after January 16, 2024 to support IMDSv2 enforcement.
-    #
-    #    </note>
-    #   @return [Boolean]
-    #
     # @!attribute [rw] agent_access_config
     #   The configuration for agent access on the image builder. If
     #   specified, agent access is enabled for the image builder.
@@ -2268,9 +2279,9 @@ module Aws::AppStream
       :tags,
       :access_endpoints,
       :root_volume_config,
+      :disable_imdsv1,
       :softwares_to_install,
       :softwares_to_uninstall,
-      :disable_imdsv1,
       :agent_access_config)
       SENSITIVE = []
       include Aws::Structure
@@ -2406,7 +2417,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] image
-    #   Describes an image.
+    #   Information about the image.
     #   @return [Types::Image]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateImportedImageResult AWS API Documentation
@@ -2500,6 +2511,13 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The configuration for agent access on the stack. If specified, agent
     #   access is enabled for the stack.
@@ -2513,6 +2531,12 @@ module Aws::AppStream
     #   ends. The user links their cloud storage again on their next
     #   session. The default is REUSE\_CREDENTIALS.
     #   @return [String]
+    #
+    # @!attribute [rw] network_optimizer_configuration
+    #   The network optimization configuration for the stack. If you omit
+    #   this parameter, the AWS default applies. The AWS default is
+    #   currently disabled.
+    #   @return [Types::NetworkOptimizerConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/CreateStackRequest AWS API Documentation
     #
@@ -2530,8 +2554,10 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
-      :storage_connector_authentication)
+      :storage_connector_authentication,
+      :network_optimizer_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2733,7 +2759,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] image
-    #   Describes an image.
+    #   Information about the image.
     #   @return [Types::Image]
     #
     # @!attribute [rw] can_update_image
@@ -4644,7 +4670,7 @@ module Aws::AppStream
     #   this time elapses, the instance is terminated and replaced by a new
     #   instance.
     #
-    #   Specify a value between 600 and 360000.
+    #   Specify a value between 600 and 432000.
     #   @return [Integer]
     #
     # @!attribute [rw] disconnect_timeout_in_seconds
@@ -4654,7 +4680,7 @@ module Aws::AppStream
     #   interval, they are connected to their previous session. Otherwise,
     #   they are connected to a new session with a new streaming instance.
     #
-    #   Specify a value between 60 and 36000.
+    #   Specify a value between 60 and 432000.
     #   @return [Integer]
     #
     # @!attribute [rw] state
@@ -4763,15 +4789,15 @@ module Aws::AppStream
     #   applies to multi-session fleets.
     #   @return [Integer]
     #
-    # @!attribute [rw] root_volume_config
-    #   The current configuration of the root volume for fleet instances,
-    #   including the storage size in GB.
-    #   @return [Types::VolumeConfig]
-    #
     # @!attribute [rw] disable_imdsv1
     #   Indicates whether Instance Metadata Service Version 1 (IMDSv1) is
     #   disabled for the fleet.
     #   @return [Boolean]
+    #
+    # @!attribute [rw] root_volume_config
+    #   The current configuration of the root volume for fleet instances,
+    #   including the storage size in GB.
+    #   @return [Types::VolumeConfig]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/Fleet AWS API Documentation
     #
@@ -4801,8 +4827,8 @@ module Aws::AppStream
       :usb_device_filter_strings,
       :session_script_s3_location,
       :max_sessions_per_instance,
-      :root_volume_config,
-      :disable_imdsv1)
+      :disable_imdsv1,
+      :root_volume_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4926,6 +4952,11 @@ module Aws::AppStream
     #   specified image.
     #   @return [Types::ImagePermissions]
     #
+    # @!attribute [rw] root_volume_config
+    #   The configuration of the root volume for the image, including the
+    #   storage size in GB.
+    #   @return [Types::VolumeConfig]
+    #
     # @!attribute [rw] image_errors
     #   Describes the errors that are returned when a new image can't be
     #   created.
@@ -4963,10 +4994,6 @@ module Aws::AppStream
     #   Indicates whether the image is shared with another account ID.
     #   @return [String]
     #
-    # @!attribute [rw] managed_software_included
-    #   Indicates whether the image includes license-included applications.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] image_type
     #   The type of the image. Images created through AMI import have type
     #   "custom", while WorkSpaces Applications provided images have type
@@ -4978,6 +5005,10 @@ module Aws::AppStream
     # @!attribute [rw] image_software_metadata
     #   The software metadata associated with the image.
     #   @return [Types::ImageSoftwareMetadata]
+    #
+    # @!attribute [rw] managed_software_included
+    #   Indicates whether the image includes license-included applications.
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/Image AWS API Documentation
     #
@@ -4998,14 +5029,15 @@ module Aws::AppStream
       :public_base_image_released_date,
       :appstream_agent_version,
       :image_permissions,
+      :root_volume_config,
       :image_errors,
       :latest_appstream_agent_version,
       :supported_instance_families,
       :dynamic_app_providers_enabled,
       :image_shared_with_others,
-      :managed_software_included,
       :image_type,
-      :image_software_metadata)
+      :image_software_metadata,
+      :managed_software_included)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5190,8 +5222,7 @@ module Aws::AppStream
     #   @return [Types::DomainJoinInfo]
     #
     # @!attribute [rw] network_access_configuration
-    #   Describes the network details of the fleet or image builder
-    #   instance.
+    #   The network details for the image builder.
     #   @return [Types::NetworkAccessConfiguration]
     #
     # @!attribute [rw] image_builder_errors
@@ -5214,15 +5245,15 @@ module Aws::AppStream
     #   including the storage size in GB.
     #   @return [Types::VolumeConfig]
     #
-    # @!attribute [rw] latest_appstream_agent_version
-    #   Indicates whether the image builder is using the latest WorkSpaces
-    #   Applications agent version or not.
-    #   @return [String]
-    #
     # @!attribute [rw] disable_imdsv1
     #   Indicates whether Instance Metadata Service Version 1 (IMDSv1) is
     #   disabled for the image builder.
     #   @return [Boolean]
+    #
+    # @!attribute [rw] latest_appstream_agent_version
+    #   Indicates whether the image builder is using the latest WorkSpaces
+    #   Applications agent version or not.
+    #   @return [String]
     #
     # @!attribute [rw] agent_access_config
     #   The agent access configuration of the image builder, if agent access
@@ -5251,8 +5282,8 @@ module Aws::AppStream
       :appstream_agent_version,
       :access_endpoints,
       :root_volume_config,
-      :latest_appstream_agent_version,
       :disable_imdsv1,
+      :latest_appstream_agent_version,
       :agent_access_config)
       SENSITIVE = []
       include Aws::Structure
@@ -5768,6 +5799,29 @@ module Aws::AppStream
       include Aws::Structure
     end
 
+    # Describes the network optimization configuration for a stack. When
+    # network optimization is enabled, WorkSpaces Applications automatically
+    # routes streaming traffic over the AWS global network if the connection
+    # can benefit. Traffic may be routed through other AWS Regions,
+    # including commercial and opt-in Regions.
+    #
+    # If you don't specify a network optimization configuration for a
+    # stack, the AWS default applies. The AWS default is currently disabled.
+    #
+    # @!attribute [rw] status
+    #   Specifies whether network optimization is enabled for the stack.
+    #   ENABLED corresponds to Always on in the console, and DISABLED
+    #   corresponds to Always off.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/NetworkOptimizerConfiguration AWS API Documentation
+    #
+    class NetworkOptimizerConfiguration < Struct.new(
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The attempted operation is not permitted.
     #
     # @!attribute [rw] message
@@ -5782,9 +5836,8 @@ module Aws::AppStream
       include Aws::Structure
     end
 
-    # WorkSpaces Applications can’t process the request right now because
-    # the Describe calls from your AWS account are being throttled by Amazon
-    # EC2. Try again later.
+    # WorkSpaces Applications can't process the request right now because
+    # this operation is being throttled. Try again later.
     #
     # @!attribute [rw] message
     #   The error message in the exception.
@@ -6233,6 +6286,13 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The agent access configuration of the stack, if agent access is
     #   enabled.
@@ -6246,6 +6306,12 @@ module Aws::AppStream
     #   when a user's session ends. The user links their cloud storage
     #   again on their next session. The default is REUSE\_CREDENTIALS.
     #   @return [String]
+    #
+    # @!attribute [rw] network_optimizer_configuration
+    #   The network optimization configuration of the stack. This value is
+    #   returned only if network optimization is configured for the stack.
+    #   If it isn't returned, the AWS default applies.
+    #   @return [Types::NetworkOptimizerConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/Stack AWS API Documentation
     #
@@ -6265,8 +6331,10 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
-      :storage_connector_authentication)
+      :storage_connector_authentication,
+      :network_optimizer_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6303,7 +6371,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] app_block_builder
-    #   Describes an app block builder.
+    #   The app block builder.
     #   @return [Types::AppBlockBuilder]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/StartAppBlockBuilderResult AWS API Documentation
@@ -6396,7 +6464,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] app_block_builder
-    #   Describes an app block builder.
+    #   The app block builder.
     #   @return [Types::AppBlockBuilder]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/StopAppBlockBuilderResult AWS API Documentation
@@ -6715,7 +6783,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] app_block_builder
-    #   Describes an app block builder.
+    #   The app block builder.
     #   @return [Types::AppBlockBuilder]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/UpdateAppBlockBuilderResult AWS API Documentation
@@ -6781,7 +6849,7 @@ module Aws::AppStream
     end
 
     # @!attribute [rw] application
-    #   Describes an application in the application catalog.
+    #   The application.
     #   @return [Types::Application]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/UpdateApplicationResult AWS API Documentation
@@ -7053,7 +7121,7 @@ module Aws::AppStream
     #   interval, they are connected to their previous session. Otherwise,
     #   they are connected to a new session with a new streaming instance.
     #
-    #   Specify a value between 60 and 36000.
+    #   Specify a value between 60 and 432000.
     #   @return [Integer]
     #
     # @!attribute [rw] delete_vpc_config
@@ -7165,12 +7233,6 @@ module Aws::AppStream
     #   applies to multi-session fleets.
     #   @return [Integer]
     #
-    # @!attribute [rw] root_volume_config
-    #   The updated configuration for the root volume of fleet instances.
-    #   Note that volume size cannot be decreased below the image volume
-    #   size.
-    #   @return [Types::VolumeConfig]
-    #
     # @!attribute [rw] disable_imdsv1
     #   Set to true to disable Instance Metadata Service Version 1 (IMDSv1)
     #   and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
@@ -7181,6 +7243,12 @@ module Aws::AppStream
     #
     #    </note>
     #   @return [Boolean]
+    #
+    # @!attribute [rw] root_volume_config
+    #   The updated configuration for the root volume of fleet instances.
+    #   Note that volume size cannot be decreased below the image volume
+    #   size.
+    #   @return [Types::VolumeConfig]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/UpdateFleetRequest AWS API Documentation
     #
@@ -7207,8 +7275,8 @@ module Aws::AppStream
       :usb_device_filter_strings,
       :session_script_s3_location,
       :max_sessions_per_instance,
-      :root_volume_config,
-      :disable_imdsv1)
+      :disable_imdsv1,
+      :root_volume_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7369,6 +7437,14 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets. To remove WebAuthn redirection, use AttributesToDelete with
+    #   the WEB\_AUTHN\_REDIRECTION value.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The configuration for agent access on the stack. Specify this to
     #   update agent access settings. To remove agent access, use
@@ -7384,6 +7460,13 @@ module Aws::AppStream
     #   session. To clear this attribute, add
     #   STORAGE\_CONNECTOR\_AUTHENTICATION to AttributesToDelete.
     #   @return [String]
+    #
+    # @!attribute [rw] network_optimizer_configuration
+    #   The network optimization configuration for the stack. If you omit
+    #   this parameter, the current configuration is unchanged. To return
+    #   the stack to the AWS default, use AttributesToDelete with the
+    #   NETWORK\_OPTIMIZER\_CONFIGURATION value.
+    #   @return [Types::NetworkOptimizerConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/UpdateStackRequest AWS API Documentation
     #
@@ -7402,8 +7485,10 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
-      :storage_connector_authentication)
+      :storage_connector_authentication,
+      :network_optimizer_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7817,6 +7902,29 @@ module Aws::AppStream
     class VpcConfig < Struct.new(
       :subnet_ids,
       :security_group_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the WebAuthn redirection configuration for a stack. With
+    # WebAuthn redirection, your users can complete passkey and security-key
+    # authentication from a streaming session by using an authenticator
+    # attached to their local device.
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether WebAuthn redirection is enabled for the stack.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] process_compatibility_list
+    #   The list of process executable names for which you enable WebAuthn
+    #   redirection. For example, chrome.exe.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/WebAuthnRedirection AWS API Documentation
+    #
+    class WebAuthnRedirection < Struct.new(
+      :enabled,
+      :process_compatibility_list)
       SENSITIVE = []
       include Aws::Structure
     end

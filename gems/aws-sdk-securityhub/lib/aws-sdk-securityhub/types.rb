@@ -24918,12 +24918,28 @@ module Aws::SecurityHub
     #   the account in the current Region.
     #   @return [Hash<String,Types::FeatureDetail>]
     #
+    # @!attribute [rw] security_hub_plan
+    #   The Security Hub plan for the account in the current Amazon Web
+    #   Services Region. Valid values are the following:
+    #
+    #   * `SECURITYHUB` - The standard Security Hub plan.
+    #
+    #   * `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which
+    #     includes opt-in capabilities you can use, such as network scanning
+    #     (`NETWORK_SCANNING`), that aren't available with the
+    #     `SECURITYHUB` plan.
+    #
+    #   After a call to `UpdateSecurityHubV2`, this value can take a short
+    #   time to show the new plan.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DescribeSecurityHubV2Response AWS API Documentation
     #
     class DescribeSecurityHubV2Response < Struct.new(
       :hub_v2_arn,
       :subscribed_at,
-      :features)
+      :features,
+      :security_hub_plan)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -25342,10 +25358,31 @@ module Aws::SecurityHub
     #   The tags to add to the hub V2 resource when you enable Security Hub.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] security_hub_plan
+    #   The Security Hub plan to enable for the account in the current
+    #   Amazon Web Services Region. Valid values are the following:
+    #
+    #   * `SECURITYHUB` - The standard Security Hub plan.
+    #
+    #   * `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which
+    #     includes opt-in capabilities you can use, such as network scanning
+    #     (`NETWORK_SCANNING`), that aren't available with the
+    #     `SECURITYHUB` plan.
+    #
+    #   If you omit this parameter, the default is `SECURITYHUB_ESSENTIALS`.
+    #
+    #   If Security Hub is already enabled with a different plan, the
+    #   request fails with a `ConflictException`. To change the plan of an
+    #   enabled account, use `UpdateSecurityHubV2`. If an organization
+    #   policy sets a plan for the account in the current Amazon Web
+    #   Services Region, the plan that you specify must match it.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/EnableSecurityHubV2Request AWS API Documentation
     #
     class EnableSecurityHubV2Request < Struct.new(
-      :tags)
+      :tags,
+      :security_hub_plan)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -37197,6 +37234,38 @@ module Aws::SecurityHub
     # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubConfigurationResponse AWS API Documentation
     #
     class UpdateSecurityHubConfigurationResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] security_hub_plan
+    #   The Security Hub plan to use for the account in the current Amazon
+    #   Web Services Region. Valid values are the following:
+    #
+    #   * `SECURITYHUB` - The standard Security Hub plan.
+    #
+    #   * `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which
+    #     includes opt-in capabilities you can use, such as network scanning
+    #     (`NETWORK_SCANNING`), that aren't available with the
+    #     `SECURITYHUB` plan.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2Request AWS API Documentation
+    #
+    class UpdateSecurityHubV2Request < Struct.new(
+      :security_hub_plan)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] hub_v2_arn
+    #   The ARN of the service resource.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2Response AWS API Documentation
+    #
+    class UpdateSecurityHubV2Response < Struct.new(
+      :hub_v2_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] standards_control_arn
     #   The ARN of the security standard control to enable or disable.

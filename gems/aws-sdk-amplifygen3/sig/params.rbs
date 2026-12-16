@@ -1,0 +1,52 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module AmplifyGen3
+    module Params
+      type routing = {
+      alias: {
+        alias_arn: ::String
+      }?,
+      redirect: {
+        target_url: ::String,
+        status_code: ("HTTP_301" | "HTTP_302" | "HTTP_307" | "HTTP_308")
+      }?
+    }
+
+      type resource_configuration = {
+      s3: {
+        bucket_arn: ::String
+      }?,
+      dsql: {
+        cluster_arn: ::String,
+        database_user: ::String
+      }?,
+      bedrock: {
+        region_name: ::String,
+        model_id: ::String?
+      }?,
+      custom: {
+        resource_arn: ::String?
+      }?
+    }
+
+      type access_control_rule = {
+      any_authenticated_user: {
+      }?,
+      user_claims: Array[
+        {
+          key: ::String,
+          operator: ("EQUALS" | "CONTAINS" | "BEGINS_WITH" | "ENDS_WITH")?,
+          value: ::String
+        }
+      ]?
+    }
+
+    end
+  end
+end

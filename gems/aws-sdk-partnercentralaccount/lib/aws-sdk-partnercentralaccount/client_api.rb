@@ -21,14 +21,73 @@ module Aws::PartnerCentralAccount
     AccessType = Shapes::StringShape.new(name: 'AccessType')
     AccountSummary = Shapes::StructureShape.new(name: 'AccountSummary')
     AllianceLeadContact = Shapes::StructureShape.new(name: 'AllianceLeadContact')
+    AnalysisDocument = Shapes::StringShape.new(name: 'AnalysisDocument')
     AssociateAwsTrainingCertificationEmailDomainRequest = Shapes::StructureShape.new(name: 'AssociateAwsTrainingCertificationEmailDomainRequest')
     AssociateAwsTrainingCertificationEmailDomainResponse = Shapes::StructureShape.new(name: 'AssociateAwsTrainingCertificationEmailDomainResponse')
+    AssociateBusinessPlanRequest = Shapes::StructureShape.new(name: 'AssociateBusinessPlanRequest')
+    AssociateBusinessPlanResponse = Shapes::StructureShape.new(name: 'AssociateBusinessPlanResponse')
     AssociatedPartnerList = Shapes::ListShape.new(name: 'AssociatedPartnerList')
+    AssociationResourceIdentifier = Shapes::StringShape.new(name: 'AssociationResourceIdentifier')
+    AssociationSummary = Shapes::StructureShape.new(name: 'AssociationSummary')
+    AssociationSummaryList = Shapes::ListShape.new(name: 'AssociationSummaryList')
+    AttachmentDetail = Shapes::StructureShape.new(name: 'AttachmentDetail')
+    AttachmentDownloadUrl = Shapes::StringShape.new(name: 'AttachmentDownloadUrl')
+    AttachmentSize = Shapes::IntegerShape.new(name: 'AttachmentSize')
+    AttachmentSource = Shapes::StringShape.new(name: 'AttachmentSource')
+    AttachmentSummary = Shapes::StructureShape.new(name: 'AttachmentSummary')
+    AttachmentSummaryList = Shapes::ListShape.new(name: 'AttachmentSummaryList')
     AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
+    AwsEngagement = Shapes::StringShape.new(name: 'AwsEngagement')
+    BusinessPlanArn = Shapes::StringShape.new(name: 'BusinessPlanArn')
+    BusinessPlanAttachmentImportTask = Shapes::StructureShape.new(name: 'BusinessPlanAttachmentImportTask')
+    BusinessPlanAttachmentImportTaskId = Shapes::StringShape.new(name: 'BusinessPlanAttachmentImportTaskId')
+    BusinessPlanAttachmentImportTaskList = Shapes::ListShape.new(name: 'BusinessPlanAttachmentImportTaskList')
+    BusinessPlanAttachmentImportTaskStatus = Shapes::StringShape.new(name: 'BusinessPlanAttachmentImportTaskStatus')
+    BusinessPlanErrorDetail = Shapes::StructureShape.new(name: 'BusinessPlanErrorDetail')
+    BusinessPlanErrorDetailList = Shapes::ListShape.new(name: 'BusinessPlanErrorDetailList')
+    BusinessPlanHistoryAction = Shapes::StringShape.new(name: 'BusinessPlanHistoryAction')
+    BusinessPlanHistoryAttributeChange = Shapes::StructureShape.new(name: 'BusinessPlanHistoryAttributeChange')
+    BusinessPlanHistoryAttributeChangeList = Shapes::ListShape.new(name: 'BusinessPlanHistoryAttributeChangeList')
+    BusinessPlanHistoryAttributeName = Shapes::StringShape.new(name: 'BusinessPlanHistoryAttributeName')
+    BusinessPlanHistoryAttributeValue = Shapes::DocumentShape.new(name: 'BusinessPlanHistoryAttributeValue', document: true)
+    BusinessPlanHistoryChangeActor = Shapes::StringShape.new(name: 'BusinessPlanHistoryChangeActor')
+    BusinessPlanHistoryEntry = Shapes::StructureShape.new(name: 'BusinessPlanHistoryEntry')
+    BusinessPlanHistoryEntryId = Shapes::StringShape.new(name: 'BusinessPlanHistoryEntryId')
+    BusinessPlanHistoryEntryList = Shapes::ListShape.new(name: 'BusinessPlanHistoryEntryList')
+    BusinessPlanHistoryScope = Shapes::StringShape.new(name: 'BusinessPlanHistoryScope')
+    BusinessPlanId = Shapes::StringShape.new(name: 'BusinessPlanId')
+    BusinessPlanIdentifier = Shapes::StringShape.new(name: 'BusinessPlanIdentifier')
+    BusinessPlanItemDetail = Shapes::DocumentShape.new(name: 'BusinessPlanItemDetail', document: true)
+    BusinessPlanItemDisplayName = Shapes::StringShape.new(name: 'BusinessPlanItemDisplayName')
+    BusinessPlanItemId = Shapes::StringShape.new(name: 'BusinessPlanItemId')
+    BusinessPlanItemIdList = Shapes::ListShape.new(name: 'BusinessPlanItemIdList')
+    BusinessPlanItemKeyword = Shapes::StringShape.new(name: 'BusinessPlanItemKeyword')
+    BusinessPlanItemKeywordList = Shapes::ListShape.new(name: 'BusinessPlanItemKeywordList')
+    BusinessPlanItemName = Shapes::StringShape.new(name: 'BusinessPlanItemName')
+    BusinessPlanItemOwner = Shapes::StringShape.new(name: 'BusinessPlanItemOwner')
+    BusinessPlanItemSchema = Shapes::DocumentShape.new(name: 'BusinessPlanItemSchema', document: true)
+    BusinessPlanItemStage = Shapes::StringShape.new(name: 'BusinessPlanItemStage')
+    BusinessPlanItemStatus = Shapes::StringShape.new(name: 'BusinessPlanItemStatus')
+    BusinessPlanItemSummary = Shapes::StructureShape.new(name: 'BusinessPlanItemSummary')
+    BusinessPlanItemSummaryList = Shapes::ListShape.new(name: 'BusinessPlanItemSummaryList')
+    BusinessPlanItemType = Shapes::StringShape.new(name: 'BusinessPlanItemType')
+    BusinessPlanLocation = Shapes::StringShape.new(name: 'BusinessPlanLocation')
+    BusinessPlanName = Shapes::StringShape.new(name: 'BusinessPlanName')
+    BusinessPlanStatus = Shapes::StringShape.new(name: 'BusinessPlanStatus')
+    BusinessPlanSubmissionTask = Shapes::StructureShape.new(name: 'BusinessPlanSubmissionTask')
+    BusinessPlanSubmissionTaskId = Shapes::StringShape.new(name: 'BusinessPlanSubmissionTaskId')
+    BusinessPlanSubmissionTaskList = Shapes::ListShape.new(name: 'BusinessPlanSubmissionTaskList')
+    BusinessPlanSubmissionTaskStatus = Shapes::StringShape.new(name: 'BusinessPlanSubmissionTaskStatus')
+    BusinessPlanSummary = Shapes::StructureShape.new(name: 'BusinessPlanSummary')
+    BusinessPlanSummaryList = Shapes::ListShape.new(name: 'BusinessPlanSummaryList')
     BusinessValidationCode = Shapes::StringShape.new(name: 'BusinessValidationCode')
     BusinessValidationError = Shapes::StructureShape.new(name: 'BusinessValidationError')
     BusinessVerificationDetails = Shapes::StructureShape.new(name: 'BusinessVerificationDetails')
     BusinessVerificationResponse = Shapes::StructureShape.new(name: 'BusinessVerificationResponse')
+    CancelBusinessPlanRequest = Shapes::StructureShape.new(name: 'CancelBusinessPlanRequest')
+    CancelBusinessPlanResponse = Shapes::StructureShape.new(name: 'CancelBusinessPlanResponse')
+    CancelBusinessPlanSubmissionTaskRequest = Shapes::StructureShape.new(name: 'CancelBusinessPlanSubmissionTaskRequest')
+    CancelBusinessPlanSubmissionTaskResponse = Shapes::StructureShape.new(name: 'CancelBusinessPlanSubmissionTaskResponse')
     CancelConnectionInvitationRequest = Shapes::StructureShape.new(name: 'CancelConnectionInvitationRequest')
     CancelConnectionInvitationResponse = Shapes::StructureShape.new(name: 'CancelConnectionInvitationResponse')
     CancelConnectionInvitationResponseInvitationMessageString = Shapes::StringShape.new(name: 'CancelConnectionInvitationResponseInvitationMessageString')
@@ -39,6 +98,7 @@ module Aws::PartnerCentralAccount
     CancelProfileUpdateTaskResponse = Shapes::StructureShape.new(name: 'CancelProfileUpdateTaskResponse')
     Catalog = Shapes::StringShape.new(name: 'Catalog')
     ClientToken = Shapes::StringShape.new(name: 'ClientToken')
+    CompletionStatus = Shapes::StringShape.new(name: 'CompletionStatus')
     CompletionUrl = Shapes::StringShape.new(name: 'CompletionUrl')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     ConflictExceptionReason = Shapes::StringShape.new(name: 'ConflictExceptionReason')
@@ -59,7 +119,12 @@ module Aws::PartnerCentralAccount
     ConnectionTypeStatus = Shapes::StringShape.new(name: 'ConnectionTypeStatus')
     ConnectionTypeSummary = Shapes::StructureShape.new(name: 'ConnectionTypeSummary')
     ConnectionTypeSummaryMap = Shapes::MapShape.new(name: 'ConnectionTypeSummaryMap')
+    ContentType = Shapes::StringShape.new(name: 'ContentType')
     CountryCode = Shapes::StringShape.new(name: 'CountryCode')
+    CreateBusinessPlanItemRequest = Shapes::StructureShape.new(name: 'CreateBusinessPlanItemRequest')
+    CreateBusinessPlanItemResponse = Shapes::StructureShape.new(name: 'CreateBusinessPlanItemResponse')
+    CreateBusinessPlanRequest = Shapes::StructureShape.new(name: 'CreateBusinessPlanRequest')
+    CreateBusinessPlanResponse = Shapes::StructureShape.new(name: 'CreateBusinessPlanResponse')
     CreateConnectionInvitationRequest = Shapes::StructureShape.new(name: 'CreateConnectionInvitationRequest')
     CreateConnectionInvitationRequestMessageString = Shapes::StringShape.new(name: 'CreateConnectionInvitationRequestMessageString')
     CreateConnectionInvitationResponse = Shapes::StructureShape.new(name: 'CreateConnectionInvitationResponse')
@@ -67,8 +132,14 @@ module Aws::PartnerCentralAccount
     CreatePartnerRequest = Shapes::StructureShape.new(name: 'CreatePartnerRequest')
     CreatePartnerResponse = Shapes::StructureShape.new(name: 'CreatePartnerResponse')
     DateTime = Shapes::TimestampShape.new(name: 'DateTime', timestampFormat: "iso8601")
+    DeleteBusinessPlanAttachmentRequest = Shapes::StructureShape.new(name: 'DeleteBusinessPlanAttachmentRequest')
+    DeleteBusinessPlanAttachmentResponse = Shapes::StructureShape.new(name: 'DeleteBusinessPlanAttachmentResponse')
+    DeleteBusinessPlanItemRequest = Shapes::StructureShape.new(name: 'DeleteBusinessPlanItemRequest')
+    DeleteBusinessPlanItemResponse = Shapes::StructureShape.new(name: 'DeleteBusinessPlanItemResponse')
     DisassociateAwsTrainingCertificationEmailDomainRequest = Shapes::StructureShape.new(name: 'DisassociateAwsTrainingCertificationEmailDomainRequest')
     DisassociateAwsTrainingCertificationEmailDomainResponse = Shapes::StructureShape.new(name: 'DisassociateAwsTrainingCertificationEmailDomainResponse')
+    DisassociateBusinessPlanRequest = Shapes::StructureShape.new(name: 'DisassociateBusinessPlanRequest')
+    DisassociateBusinessPlanResponse = Shapes::StructureShape.new(name: 'DisassociateBusinessPlanResponse')
     DomainName = Shapes::StringShape.new(name: 'DomainName')
     Email = Shapes::StringShape.new(name: 'Email')
     EmailVerificationCode = Shapes::StringShape.new(name: 'EmailVerificationCode')
@@ -76,8 +147,24 @@ module Aws::PartnerCentralAccount
     ErrorDetailList = Shapes::ListShape.new(name: 'ErrorDetailList')
     FieldValidationCode = Shapes::StringShape.new(name: 'FieldValidationCode')
     FieldValidationError = Shapes::StructureShape.new(name: 'FieldValidationError')
+    FileName = Shapes::StringShape.new(name: 'FileName')
+    FileUrl = Shapes::StringShape.new(name: 'FileUrl')
     GetAllianceLeadContactRequest = Shapes::StructureShape.new(name: 'GetAllianceLeadContactRequest')
     GetAllianceLeadContactResponse = Shapes::StructureShape.new(name: 'GetAllianceLeadContactResponse')
+    GetBusinessPlanAttachmentImportTaskRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanAttachmentImportTaskRequest')
+    GetBusinessPlanAttachmentImportTaskResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanAttachmentImportTaskResponse')
+    GetBusinessPlanAttachmentRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanAttachmentRequest')
+    GetBusinessPlanAttachmentResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanAttachmentResponse')
+    GetBusinessPlanItemRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanItemRequest')
+    GetBusinessPlanItemResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanItemResponse')
+    GetBusinessPlanItemSchemaRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanItemSchemaRequest')
+    GetBusinessPlanItemSchemaResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanItemSchemaResponse')
+    GetBusinessPlanRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanRequest')
+    GetBusinessPlanResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanResponse')
+    GetBusinessPlanSettingsRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanSettingsRequest')
+    GetBusinessPlanSettingsResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanSettingsResponse')
+    GetBusinessPlanSubmissionTaskRequest = Shapes::StructureShape.new(name: 'GetBusinessPlanSubmissionTaskRequest')
+    GetBusinessPlanSubmissionTaskResponse = Shapes::StructureShape.new(name: 'GetBusinessPlanSubmissionTaskResponse')
     GetConnectionInvitationRequest = Shapes::StructureShape.new(name: 'GetConnectionInvitationRequest')
     GetConnectionInvitationResponse = Shapes::StructureShape.new(name: 'GetConnectionInvitationResponse')
     GetConnectionInvitationResponseInvitationMessageString = Shapes::StringShape.new(name: 'GetConnectionInvitationResponseInvitationMessageString')
@@ -106,6 +193,20 @@ module Aws::PartnerCentralAccount
     InvitationStatus = Shapes::StringShape.new(name: 'InvitationStatus')
     JurisdictionCode = Shapes::StringShape.new(name: 'JurisdictionCode')
     LegalName = Shapes::StringShape.new(name: 'LegalName')
+    ListBusinessPlanAssociationsRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanAssociationsRequest')
+    ListBusinessPlanAssociationsResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanAssociationsResponse')
+    ListBusinessPlanAttachmentImportTasksRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanAttachmentImportTasksRequest')
+    ListBusinessPlanAttachmentImportTasksResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanAttachmentImportTasksResponse')
+    ListBusinessPlanAttachmentsRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanAttachmentsRequest')
+    ListBusinessPlanAttachmentsResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanAttachmentsResponse')
+    ListBusinessPlanHistoryRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanHistoryRequest')
+    ListBusinessPlanHistoryResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanHistoryResponse')
+    ListBusinessPlanItemsRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanItemsRequest')
+    ListBusinessPlanItemsResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanItemsResponse')
+    ListBusinessPlanSubmissionTasksRequest = Shapes::StructureShape.new(name: 'ListBusinessPlanSubmissionTasksRequest')
+    ListBusinessPlanSubmissionTasksResponse = Shapes::StructureShape.new(name: 'ListBusinessPlanSubmissionTasksResponse')
+    ListBusinessPlansRequest = Shapes::StructureShape.new(name: 'ListBusinessPlansRequest')
+    ListBusinessPlansResponse = Shapes::StructureShape.new(name: 'ListBusinessPlansResponse')
     ListConnectionInvitationsRequest = Shapes::StructureShape.new(name: 'ListConnectionInvitationsRequest')
     ListConnectionInvitationsRequestOtherParticipantIdentifiersList = Shapes::ListShape.new(name: 'ListConnectionInvitationsRequestOtherParticipantIdentifiersList')
     ListConnectionInvitationsResponse = Shapes::StructureShape.new(name: 'ListConnectionInvitationsResponse')
@@ -144,6 +245,8 @@ module Aws::PartnerCentralAccount
     ProfileVisibility = Shapes::StringShape.new(name: 'ProfileVisibility')
     PutAllianceLeadContactRequest = Shapes::StructureShape.new(name: 'PutAllianceLeadContactRequest')
     PutAllianceLeadContactResponse = Shapes::StructureShape.new(name: 'PutAllianceLeadContactResponse')
+    PutBusinessPlanSettingsRequest = Shapes::StructureShape.new(name: 'PutBusinessPlanSettingsRequest')
+    PutBusinessPlanSettingsResponse = Shapes::StructureShape.new(name: 'PutBusinessPlanSettingsResponse')
     PutProfileVisibilityRequest = Shapes::StructureShape.new(name: 'PutProfileVisibilityRequest')
     PutProfileVisibilityResponse = Shapes::StructureShape.new(name: 'PutProfileVisibilityResponse')
     QualificationsAssociationPartner = Shapes::StructureShape.new(name: 'QualificationsAssociationPartner')
@@ -169,6 +272,10 @@ module Aws::PartnerCentralAccount
     SensitiveUnicodeString = Shapes::StringShape.new(name: 'SensitiveUnicodeString')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     ServiceQuotaExceededExceptionReason = Shapes::StringShape.new(name: 'ServiceQuotaExceededExceptionReason')
+    StartBusinessPlanAttachmentImportTaskRequest = Shapes::StructureShape.new(name: 'StartBusinessPlanAttachmentImportTaskRequest')
+    StartBusinessPlanAttachmentImportTaskResponse = Shapes::StructureShape.new(name: 'StartBusinessPlanAttachmentImportTaskResponse')
+    StartBusinessPlanSubmissionTaskRequest = Shapes::StructureShape.new(name: 'StartBusinessPlanSubmissionTaskRequest')
+    StartBusinessPlanSubmissionTaskResponse = Shapes::StructureShape.new(name: 'StartBusinessPlanSubmissionTaskResponse')
     StartProfileUpdateTaskRequest = Shapes::StructureShape.new(name: 'StartProfileUpdateTaskRequest')
     StartProfileUpdateTaskResponse = Shapes::StructureShape.new(name: 'StartProfileUpdateTaskResponse')
     StartQualificationsAssociationTaskRequest = Shapes::StructureShape.new(name: 'StartQualificationsAssociationTaskRequest')
@@ -193,6 +300,10 @@ module Aws::PartnerCentralAccount
     UnicodeString = Shapes::StringShape.new(name: 'UnicodeString')
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UntagResourceResponse = Shapes::StructureShape.new(name: 'UntagResourceResponse')
+    UpdateBusinessPlanItemRequest = Shapes::StructureShape.new(name: 'UpdateBusinessPlanItemRequest')
+    UpdateBusinessPlanItemResponse = Shapes::StructureShape.new(name: 'UpdateBusinessPlanItemResponse')
+    UpdateBusinessPlanRequest = Shapes::StructureShape.new(name: 'UpdateBusinessPlanRequest')
+    UpdateBusinessPlanResponse = Shapes::StructureShape.new(name: 'UpdateBusinessPlanResponse')
     UpdateConnectionPreferencesRequest = Shapes::StructureShape.new(name: 'UpdateConnectionPreferencesRequest')
     UpdateConnectionPreferencesRequestExcludedParticipantIdentifiersList = Shapes::ListShape.new(name: 'UpdateConnectionPreferencesRequestExcludedParticipantIdentifiersList')
     UpdateConnectionPreferencesResponse = Shapes::StructureShape.new(name: 'UpdateConnectionPreferencesResponse')
@@ -237,7 +348,134 @@ module Aws::PartnerCentralAccount
 
     AssociateAwsTrainingCertificationEmailDomainResponse.struct_class = Types::AssociateAwsTrainingCertificationEmailDomainResponse
 
+    AssociateBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    AssociateBusinessPlanRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    AssociateBusinessPlanRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    AssociateBusinessPlanRequest.add_member(:association_resource_identifier, Shapes::ShapeRef.new(shape: AssociationResourceIdentifier, required: true, location_name: "AssociationResourceIdentifier"))
+    AssociateBusinessPlanRequest.struct_class = Types::AssociateBusinessPlanRequest
+
+    AssociateBusinessPlanResponse.struct_class = Types::AssociateBusinessPlanResponse
+
     AssociatedPartnerList.member = Shapes::ShapeRef.new(shape: QualificationsAssociationPartner)
+
+    AssociationSummary.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    AssociationSummary.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    AssociationSummary.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    AssociationSummary.add_member(:association_resource_arn, Shapes::ShapeRef.new(shape: AssociationResourceIdentifier, required: true, location_name: "AssociationResourceArn"))
+    AssociationSummary.add_member(:associated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "AssociatedAt"))
+    AssociationSummary.struct_class = Types::AssociationSummary
+
+    AssociationSummaryList.member = Shapes::ShapeRef.new(shape: AssociationSummary)
+
+    AttachmentDetail.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    AttachmentDetail.add_member(:source, Shapes::ShapeRef.new(shape: AttachmentSource, required: true, location_name: "Source"))
+    AttachmentDetail.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    AttachmentDetail.add_member(:size_bytes, Shapes::ShapeRef.new(shape: AttachmentSize, location_name: "SizeBytes"))
+    AttachmentDetail.add_member(:content_type, Shapes::ShapeRef.new(shape: ContentType, location_name: "ContentType"))
+    AttachmentDetail.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    AttachmentDetail.struct_class = Types::AttachmentDetail
+
+    AttachmentSummary.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, location_name: "PlanId"))
+    AttachmentSummary.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, location_name: "PlanArn"))
+    AttachmentSummary.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, location_name: "Catalog"))
+    AttachmentSummary.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    AttachmentSummary.add_member(:source, Shapes::ShapeRef.new(shape: AttachmentSource, required: true, location_name: "Source"))
+    AttachmentSummary.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    AttachmentSummary.add_member(:size_bytes, Shapes::ShapeRef.new(shape: AttachmentSize, location_name: "SizeBytes"))
+    AttachmentSummary.add_member(:content_type, Shapes::ShapeRef.new(shape: ContentType, location_name: "ContentType"))
+    AttachmentSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    AttachmentSummary.struct_class = Types::AttachmentSummary
+
+    AttachmentSummaryList.member = Shapes::ShapeRef.new(shape: AttachmentSummary)
+
+    BusinessPlanAttachmentImportTask.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    BusinessPlanAttachmentImportTask.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    BusinessPlanAttachmentImportTask.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    BusinessPlanAttachmentImportTask.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskId, required: true, location_name: "TaskId"))
+    BusinessPlanAttachmentImportTask.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskStatus, required: true, location_name: "Status"))
+    BusinessPlanAttachmentImportTask.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    BusinessPlanAttachmentImportTask.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    BusinessPlanAttachmentImportTask.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    BusinessPlanAttachmentImportTask.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    BusinessPlanAttachmentImportTask.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    BusinessPlanAttachmentImportTask.struct_class = Types::BusinessPlanAttachmentImportTask
+
+    BusinessPlanAttachmentImportTaskList.member = Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTask)
+
+    BusinessPlanErrorDetail.add_member(:reason, Shapes::ShapeRef.new(shape: BusinessValidationCode, required: true, location_name: "Reason"))
+    BusinessPlanErrorDetail.add_member(:name, Shapes::ShapeRef.new(shape: String, location_name: "Name"))
+    BusinessPlanErrorDetail.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
+    BusinessPlanErrorDetail.struct_class = Types::BusinessPlanErrorDetail
+
+    BusinessPlanErrorDetailList.member = Shapes::ShapeRef.new(shape: BusinessPlanErrorDetail)
+
+    BusinessPlanHistoryAttributeChange.add_member(:attribute_name, Shapes::ShapeRef.new(shape: BusinessPlanHistoryAttributeName, required: true, location_name: "AttributeName"))
+    BusinessPlanHistoryAttributeChange.add_member(:old_value, Shapes::ShapeRef.new(shape: BusinessPlanHistoryAttributeValue, location_name: "OldValue"))
+    BusinessPlanHistoryAttributeChange.add_member(:new_value, Shapes::ShapeRef.new(shape: BusinessPlanHistoryAttributeValue, location_name: "NewValue"))
+    BusinessPlanHistoryAttributeChange.struct_class = Types::BusinessPlanHistoryAttributeChange
+
+    BusinessPlanHistoryAttributeChangeList.member = Shapes::ShapeRef.new(shape: BusinessPlanHistoryAttributeChange)
+
+    BusinessPlanHistoryEntry.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanHistoryEntryId, required: true, location_name: "Id"))
+    BusinessPlanHistoryEntry.add_member(:scope, Shapes::ShapeRef.new(shape: BusinessPlanHistoryScope, required: true, location_name: "Scope"))
+    BusinessPlanHistoryEntry.add_member(:action, Shapes::ShapeRef.new(shape: BusinessPlanHistoryAction, required: true, location_name: "Action"))
+    BusinessPlanHistoryEntry.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    BusinessPlanHistoryEntry.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    BusinessPlanHistoryEntry.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    BusinessPlanHistoryEntry.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    BusinessPlanHistoryEntry.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, location_name: "Type"))
+    BusinessPlanHistoryEntry.add_member(:changed_by, Shapes::ShapeRef.new(shape: BusinessPlanHistoryChangeActor, required: true, location_name: "ChangedBy"))
+    BusinessPlanHistoryEntry.add_member(:changed_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "ChangedAt"))
+    BusinessPlanHistoryEntry.add_member(:changes, Shapes::ShapeRef.new(shape: BusinessPlanHistoryAttributeChangeList, required: true, location_name: "Changes"))
+    BusinessPlanHistoryEntry.struct_class = Types::BusinessPlanHistoryEntry
+
+    BusinessPlanHistoryEntryList.member = Shapes::ShapeRef.new(shape: BusinessPlanHistoryEntry)
+
+    BusinessPlanItemIdList.member = Shapes::ShapeRef.new(shape: BusinessPlanItemId)
+
+    BusinessPlanItemKeywordList.member = Shapes::ShapeRef.new(shape: BusinessPlanItemKeyword)
+
+    BusinessPlanItemSummary.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    BusinessPlanItemSummary.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    BusinessPlanItemSummary.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    BusinessPlanItemSummary.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    BusinessPlanItemSummary.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, required: true, location_name: "Type"))
+    BusinessPlanItemSummary.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, location_name: "Name"))
+    BusinessPlanItemSummary.add_member(:display_name, Shapes::ShapeRef.new(shape: BusinessPlanItemDisplayName, location_name: "DisplayName"))
+    BusinessPlanItemSummary.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    BusinessPlanItemSummary.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, required: true, location_name: "Status"))
+    BusinessPlanItemSummary.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    BusinessPlanItemSummary.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    BusinessPlanItemSummary.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    BusinessPlanItemSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    BusinessPlanItemSummary.struct_class = Types::BusinessPlanItemSummary
+
+    BusinessPlanItemSummaryList.member = Shapes::ShapeRef.new(shape: BusinessPlanItemSummary)
+
+    BusinessPlanSubmissionTask.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    BusinessPlanSubmissionTask.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    BusinessPlanSubmissionTask.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    BusinessPlanSubmissionTask.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    BusinessPlanSubmissionTask.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskStatus, required: true, location_name: "Status"))
+    BusinessPlanSubmissionTask.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    BusinessPlanSubmissionTask.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    BusinessPlanSubmissionTask.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    BusinessPlanSubmissionTask.struct_class = Types::BusinessPlanSubmissionTask
+
+    BusinessPlanSubmissionTaskList.member = Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTask)
+
+    BusinessPlanSummary.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    BusinessPlanSummary.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    BusinessPlanSummary.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    BusinessPlanSummary.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    BusinessPlanSummary.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, required: true, location_name: "Status"))
+    BusinessPlanSummary.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    BusinessPlanSummary.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    BusinessPlanSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    BusinessPlanSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    BusinessPlanSummary.struct_class = Types::BusinessPlanSummary
+
+    BusinessPlanSummaryList.member = Shapes::ShapeRef.new(shape: BusinessPlanSummary)
 
     BusinessValidationError.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
     BusinessValidationError.add_member(:code, Shapes::ShapeRef.new(shape: BusinessValidationCode, required: true, location_name: "Code"))
@@ -253,6 +491,39 @@ module Aws::PartnerCentralAccount
     BusinessVerificationResponse.add_member(:completion_url, Shapes::ShapeRef.new(shape: CompletionUrl, location_name: "CompletionUrl"))
     BusinessVerificationResponse.add_member(:completion_url_expires_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CompletionUrlExpiresAt"))
     BusinessVerificationResponse.struct_class = Types::BusinessVerificationResponse
+
+    CancelBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CancelBusinessPlanRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "Identifier"))
+    CancelBusinessPlanRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CancelBusinessPlanRequest.struct_class = Types::CancelBusinessPlanRequest
+
+    CancelBusinessPlanResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    CancelBusinessPlanResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    CancelBusinessPlanResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CancelBusinessPlanResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    CancelBusinessPlanResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "EndedAt"))
+    CancelBusinessPlanResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    CancelBusinessPlanResponse.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, required: true, location_name: "AnalysisDocument"))
+    CancelBusinessPlanResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, required: true, location_name: "Status"))
+    CancelBusinessPlanResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    CancelBusinessPlanResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    CancelBusinessPlanResponse.struct_class = Types::CancelBusinessPlanResponse
+
+    CancelBusinessPlanSubmissionTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CancelBusinessPlanSubmissionTaskRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    CancelBusinessPlanSubmissionTaskRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CancelBusinessPlanSubmissionTaskRequest.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    CancelBusinessPlanSubmissionTaskRequest.struct_class = Types::CancelBusinessPlanSubmissionTaskRequest
+
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskStatus, required: true, location_name: "Status"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    CancelBusinessPlanSubmissionTaskResponse.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    CancelBusinessPlanSubmissionTaskResponse.struct_class = Types::CancelBusinessPlanSubmissionTaskResponse
 
     CancelConnectionInvitationRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     CancelConnectionInvitationRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: ConnectionInvitationId, required: true, location_name: "Identifier"))
@@ -363,6 +634,63 @@ module Aws::PartnerCentralAccount
     ConnectionTypeSummaryMap.key = Shapes::ShapeRef.new(shape: ConnectionType)
     ConnectionTypeSummaryMap.value = Shapes::ShapeRef.new(shape: ConnectionTypeSummary)
 
+    CreateBusinessPlanItemRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CreateBusinessPlanItemRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    CreateBusinessPlanItemRequest.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, required: true, location_name: "Type"))
+    CreateBusinessPlanItemRequest.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, required: true, location_name: "Name"))
+    CreateBusinessPlanItemRequest.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, location_name: "Status"))
+    CreateBusinessPlanItemRequest.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    CreateBusinessPlanItemRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    CreateBusinessPlanItemRequest.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    CreateBusinessPlanItemRequest.add_member(:due_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DueAt"))
+    CreateBusinessPlanItemRequest.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    CreateBusinessPlanItemRequest.add_member(:contributes_to_item_ids, Shapes::ShapeRef.new(shape: BusinessPlanItemIdList, location_name: "ContributesToItemIds"))
+    CreateBusinessPlanItemRequest.add_member(:keywords, Shapes::ShapeRef.new(shape: BusinessPlanItemKeywordList, location_name: "Keywords"))
+    CreateBusinessPlanItemRequest.add_member(:detail, Shapes::ShapeRef.new(shape: BusinessPlanItemDetail, required: true, location_name: "Detail"))
+    CreateBusinessPlanItemRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateBusinessPlanItemRequest.struct_class = Types::CreateBusinessPlanItemRequest
+
+    CreateBusinessPlanItemResponse.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    CreateBusinessPlanItemResponse.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    CreateBusinessPlanItemResponse.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    CreateBusinessPlanItemResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CreateBusinessPlanItemResponse.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, required: true, location_name: "Type"))
+    CreateBusinessPlanItemResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, location_name: "Name"))
+    CreateBusinessPlanItemResponse.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    CreateBusinessPlanItemResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, required: true, location_name: "Status"))
+    CreateBusinessPlanItemResponse.add_member(:completion_status, Shapes::ShapeRef.new(shape: CompletionStatus, location_name: "CompletionStatus"))
+    CreateBusinessPlanItemResponse.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    CreateBusinessPlanItemResponse.add_member(:due_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DueAt"))
+    CreateBusinessPlanItemResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    CreateBusinessPlanItemResponse.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    CreateBusinessPlanItemResponse.add_member(:contributes_to_item_ids, Shapes::ShapeRef.new(shape: BusinessPlanItemIdList, location_name: "ContributesToItemIds"))
+    CreateBusinessPlanItemResponse.add_member(:keywords, Shapes::ShapeRef.new(shape: BusinessPlanItemKeywordList, location_name: "Keywords"))
+    CreateBusinessPlanItemResponse.add_member(:detail, Shapes::ShapeRef.new(shape: BusinessPlanItemDetail, required: true, location_name: "Detail"))
+    CreateBusinessPlanItemResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    CreateBusinessPlanItemResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    CreateBusinessPlanItemResponse.struct_class = Types::CreateBusinessPlanItemResponse
+
+    CreateBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CreateBusinessPlanRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateBusinessPlanRequest.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    CreateBusinessPlanRequest.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    CreateBusinessPlanRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    CreateBusinessPlanRequest.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, location_name: "AnalysisDocument"))
+    CreateBusinessPlanRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateBusinessPlanRequest.struct_class = Types::CreateBusinessPlanRequest
+
+    CreateBusinessPlanResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    CreateBusinessPlanResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    CreateBusinessPlanResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    CreateBusinessPlanResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    CreateBusinessPlanResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "EndedAt"))
+    CreateBusinessPlanResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    CreateBusinessPlanResponse.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, required: true, location_name: "AnalysisDocument"))
+    CreateBusinessPlanResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, required: true, location_name: "Status"))
+    CreateBusinessPlanResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    CreateBusinessPlanResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    CreateBusinessPlanResponse.struct_class = Types::CreateBusinessPlanResponse
+
     CreateConnectionInvitationRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     CreateConnectionInvitationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, required: true, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateConnectionInvitationRequest.add_member(:connection_type, Shapes::ShapeRef.new(shape: ConnectionType, required: true, location_name: "ConnectionType"))
@@ -407,6 +735,25 @@ module Aws::PartnerCentralAccount
     CreatePartnerResponse.add_member(:alliance_lead_contact, Shapes::ShapeRef.new(shape: AllianceLeadContact, required: true, location_name: "AllianceLeadContact"))
     CreatePartnerResponse.struct_class = Types::CreatePartnerResponse
 
+    DeleteBusinessPlanAttachmentRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    DeleteBusinessPlanAttachmentRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    DeleteBusinessPlanAttachmentRequest.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    DeleteBusinessPlanAttachmentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteBusinessPlanAttachmentRequest.struct_class = Types::DeleteBusinessPlanAttachmentRequest
+
+    DeleteBusinessPlanAttachmentResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    DeleteBusinessPlanAttachmentResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    DeleteBusinessPlanAttachmentResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    DeleteBusinessPlanAttachmentResponse.add_member(:attachment, Shapes::ShapeRef.new(shape: AttachmentSummary, required: true, location_name: "Attachment"))
+    DeleteBusinessPlanAttachmentResponse.struct_class = Types::DeleteBusinessPlanAttachmentResponse
+
+    DeleteBusinessPlanItemRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    DeleteBusinessPlanItemRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    DeleteBusinessPlanItemRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    DeleteBusinessPlanItemRequest.struct_class = Types::DeleteBusinessPlanItemRequest
+
+    DeleteBusinessPlanItemResponse.struct_class = Types::DeleteBusinessPlanItemResponse
+
     DisassociateAwsTrainingCertificationEmailDomainRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     DisassociateAwsTrainingCertificationEmailDomainRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: PartnerIdentifier, required: true, location_name: "Identifier"))
     DisassociateAwsTrainingCertificationEmailDomainRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
@@ -414,6 +761,14 @@ module Aws::PartnerCentralAccount
     DisassociateAwsTrainingCertificationEmailDomainRequest.struct_class = Types::DisassociateAwsTrainingCertificationEmailDomainRequest
 
     DisassociateAwsTrainingCertificationEmailDomainResponse.struct_class = Types::DisassociateAwsTrainingCertificationEmailDomainResponse
+
+    DisassociateBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    DisassociateBusinessPlanRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    DisassociateBusinessPlanRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    DisassociateBusinessPlanRequest.add_member(:association_resource_identifier, Shapes::ShapeRef.new(shape: AssociationResourceIdentifier, required: true, location_name: "AssociationResourceIdentifier"))
+    DisassociateBusinessPlanRequest.struct_class = Types::DisassociateBusinessPlanRequest
+
+    DisassociateBusinessPlanResponse.struct_class = Types::DisassociateBusinessPlanResponse
 
     ErrorDetail.add_member(:locale, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Locale"))
     ErrorDetail.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
@@ -436,6 +791,108 @@ module Aws::PartnerCentralAccount
     GetAllianceLeadContactResponse.add_member(:id, Shapes::ShapeRef.new(shape: PartnerId, required: true, location_name: "Id"))
     GetAllianceLeadContactResponse.add_member(:alliance_lead_contact, Shapes::ShapeRef.new(shape: AllianceLeadContact, required: true, location_name: "AllianceLeadContact"))
     GetAllianceLeadContactResponse.struct_class = Types::GetAllianceLeadContactResponse
+
+    GetBusinessPlanAttachmentImportTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanAttachmentImportTaskRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    GetBusinessPlanAttachmentImportTaskRequest.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskId, required: true, location_name: "TaskId"))
+    GetBusinessPlanAttachmentImportTaskRequest.struct_class = Types::GetBusinessPlanAttachmentImportTaskRequest
+
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskId, required: true, location_name: "TaskId"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskStatus, required: true, location_name: "Status"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    GetBusinessPlanAttachmentImportTaskResponse.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    GetBusinessPlanAttachmentImportTaskResponse.struct_class = Types::GetBusinessPlanAttachmentImportTaskResponse
+
+    GetBusinessPlanAttachmentRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanAttachmentRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    GetBusinessPlanAttachmentRequest.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    GetBusinessPlanAttachmentRequest.struct_class = Types::GetBusinessPlanAttachmentRequest
+
+    GetBusinessPlanAttachmentResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    GetBusinessPlanAttachmentResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    GetBusinessPlanAttachmentResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanAttachmentResponse.add_member(:attachment, Shapes::ShapeRef.new(shape: AttachmentDetail, required: true, location_name: "Attachment"))
+    GetBusinessPlanAttachmentResponse.add_member(:download_url, Shapes::ShapeRef.new(shape: AttachmentDownloadUrl, required: true, location_name: "DownloadUrl"))
+    GetBusinessPlanAttachmentResponse.struct_class = Types::GetBusinessPlanAttachmentResponse
+
+    GetBusinessPlanItemRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanItemRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    GetBusinessPlanItemRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    GetBusinessPlanItemRequest.struct_class = Types::GetBusinessPlanItemRequest
+
+    GetBusinessPlanItemResponse.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    GetBusinessPlanItemResponse.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    GetBusinessPlanItemResponse.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    GetBusinessPlanItemResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanItemResponse.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, required: true, location_name: "Type"))
+    GetBusinessPlanItemResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, location_name: "Name"))
+    GetBusinessPlanItemResponse.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    GetBusinessPlanItemResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, required: true, location_name: "Status"))
+    GetBusinessPlanItemResponse.add_member(:completion_status, Shapes::ShapeRef.new(shape: CompletionStatus, location_name: "CompletionStatus"))
+    GetBusinessPlanItemResponse.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    GetBusinessPlanItemResponse.add_member(:due_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DueAt"))
+    GetBusinessPlanItemResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    GetBusinessPlanItemResponse.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    GetBusinessPlanItemResponse.add_member(:contributes_to_item_ids, Shapes::ShapeRef.new(shape: BusinessPlanItemIdList, location_name: "ContributesToItemIds"))
+    GetBusinessPlanItemResponse.add_member(:keywords, Shapes::ShapeRef.new(shape: BusinessPlanItemKeywordList, location_name: "Keywords"))
+    GetBusinessPlanItemResponse.add_member(:detail, Shapes::ShapeRef.new(shape: BusinessPlanItemDetail, required: true, location_name: "Detail"))
+    GetBusinessPlanItemResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    GetBusinessPlanItemResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    GetBusinessPlanItemResponse.struct_class = Types::GetBusinessPlanItemResponse
+
+    GetBusinessPlanItemSchemaRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanItemSchemaRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    GetBusinessPlanItemSchemaRequest.struct_class = Types::GetBusinessPlanItemSchemaRequest
+
+    GetBusinessPlanItemSchemaResponse.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    GetBusinessPlanItemSchemaResponse.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    GetBusinessPlanItemSchemaResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanItemSchemaResponse.add_member(:schema, Shapes::ShapeRef.new(shape: BusinessPlanItemSchema, required: true, location_name: "Schema"))
+    GetBusinessPlanItemSchemaResponse.struct_class = Types::GetBusinessPlanItemSchemaResponse
+
+    GetBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "Identifier"))
+    GetBusinessPlanRequest.struct_class = Types::GetBusinessPlanRequest
+
+    GetBusinessPlanResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    GetBusinessPlanResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    GetBusinessPlanResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    GetBusinessPlanResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "EndedAt"))
+    GetBusinessPlanResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    GetBusinessPlanResponse.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, required: true, location_name: "AnalysisDocument"))
+    GetBusinessPlanResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, required: true, location_name: "Status"))
+    GetBusinessPlanResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    GetBusinessPlanResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    GetBusinessPlanResponse.struct_class = Types::GetBusinessPlanResponse
+
+    GetBusinessPlanSettingsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanSettingsRequest.struct_class = Types::GetBusinessPlanSettingsRequest
+
+    GetBusinessPlanSettingsResponse.add_member(:allow_aws_engagement, Shapes::ShapeRef.new(shape: AwsEngagement, required: true, location_name: "AllowAwsEngagement"))
+    GetBusinessPlanSettingsResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    GetBusinessPlanSettingsResponse.struct_class = Types::GetBusinessPlanSettingsResponse
+
+    GetBusinessPlanSubmissionTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanSubmissionTaskRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    GetBusinessPlanSubmissionTaskRequest.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    GetBusinessPlanSubmissionTaskRequest.struct_class = Types::GetBusinessPlanSubmissionTaskRequest
+
+    GetBusinessPlanSubmissionTaskResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskStatus, required: true, location_name: "Status"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    GetBusinessPlanSubmissionTaskResponse.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    GetBusinessPlanSubmissionTaskResponse.struct_class = Types::GetBusinessPlanSubmissionTaskResponse
 
     GetConnectionInvitationRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     GetConnectionInvitationRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: ConnectionInvitationId, required: true, location_name: "Identifier"))
@@ -580,6 +1037,91 @@ module Aws::PartnerCentralAccount
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
     InternalServerException.struct_class = Types::InternalServerException
 
+    ListBusinessPlanAssociationsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAssociationsRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, location_name: "PlanIdentifier"))
+    ListBusinessPlanAssociationsRequest.add_member(:association_resource_identifier, Shapes::ShapeRef.new(shape: AssociationResourceIdentifier, location_name: "AssociationResourceIdentifier"))
+    ListBusinessPlanAssociationsRequest.struct_class = Types::ListBusinessPlanAssociationsRequest
+
+    ListBusinessPlanAssociationsResponse.add_member(:associations, Shapes::ShapeRef.new(shape: AssociationSummaryList, required: true, location_name: "Associations"))
+    ListBusinessPlanAssociationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAssociationsResponse.struct_class = Types::ListBusinessPlanAssociationsResponse
+
+    ListBusinessPlanAttachmentImportTasksRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanAttachmentImportTasksRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    ListBusinessPlanAttachmentImportTasksRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanAttachmentImportTasksRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAttachmentImportTasksRequest.struct_class = Types::ListBusinessPlanAttachmentImportTasksRequest
+
+    ListBusinessPlanAttachmentImportTasksResponse.add_member(:tasks, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskList, required: true, location_name: "Tasks"))
+    ListBusinessPlanAttachmentImportTasksResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAttachmentImportTasksResponse.struct_class = Types::ListBusinessPlanAttachmentImportTasksResponse
+
+    ListBusinessPlanAttachmentsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanAttachmentsRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    ListBusinessPlanAttachmentsRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    ListBusinessPlanAttachmentsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanAttachmentsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAttachmentsRequest.struct_class = Types::ListBusinessPlanAttachmentsRequest
+
+    ListBusinessPlanAttachmentsResponse.add_member(:attachment_summary_list, Shapes::ShapeRef.new(shape: AttachmentSummaryList, required: true, location_name: "AttachmentSummaryList"))
+    ListBusinessPlanAttachmentsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanAttachmentsResponse.struct_class = Types::ListBusinessPlanAttachmentsResponse
+
+    ListBusinessPlanHistoryRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanHistoryRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    ListBusinessPlanHistoryRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanHistoryRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanHistoryRequest.add_member(:scope, Shapes::ShapeRef.new(shape: BusinessPlanHistoryScope, location_name: "Scope"))
+    ListBusinessPlanHistoryRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    ListBusinessPlanHistoryRequest.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, location_name: "Type"))
+    ListBusinessPlanHistoryRequest.struct_class = Types::ListBusinessPlanHistoryRequest
+
+    ListBusinessPlanHistoryResponse.add_member(:entries, Shapes::ShapeRef.new(shape: BusinessPlanHistoryEntryList, required: true, location_name: "Entries"))
+    ListBusinessPlanHistoryResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanHistoryResponse.struct_class = Types::ListBusinessPlanHistoryResponse
+
+    ListBusinessPlanItemsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanItemsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanItemsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanItemsRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, location_name: "PlanIdentifier"))
+    ListBusinessPlanItemsRequest.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, location_name: "Type"))
+    ListBusinessPlanItemsRequest.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, location_name: "Status"))
+    ListBusinessPlanItemsRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    ListBusinessPlanItemsRequest.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    ListBusinessPlanItemsRequest.add_member(:contribution_by_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ContributionByItemId"))
+    ListBusinessPlanItemsRequest.add_member(:contribution_to_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ContributionToItemId"))
+    ListBusinessPlanItemsRequest.struct_class = Types::ListBusinessPlanItemsRequest
+
+    ListBusinessPlanItemsResponse.add_member(:business_plan_item_summary_list, Shapes::ShapeRef.new(shape: BusinessPlanItemSummaryList, required: true, location_name: "BusinessPlanItemSummaryList"))
+    ListBusinessPlanItemsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanItemsResponse.struct_class = Types::ListBusinessPlanItemsResponse
+
+    ListBusinessPlanSubmissionTasksRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlanSubmissionTasksRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    ListBusinessPlanSubmissionTasksRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlanSubmissionTasksRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanSubmissionTasksRequest.struct_class = Types::ListBusinessPlanSubmissionTasksRequest
+
+    ListBusinessPlanSubmissionTasksResponse.add_member(:tasks, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskList, required: true, location_name: "Tasks"))
+    ListBusinessPlanSubmissionTasksResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlanSubmissionTasksResponse.struct_class = Types::ListBusinessPlanSubmissionTasksResponse
+
+    ListBusinessPlansRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    ListBusinessPlansRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListBusinessPlansRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlansRequest.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, location_name: "Status"))
+    ListBusinessPlansRequest.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, location_name: "Name"))
+    ListBusinessPlansRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    ListBusinessPlansRequest.add_member(:ended_after, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAfter"))
+    ListBusinessPlansRequest.add_member(:ended_before, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedBefore"))
+    ListBusinessPlansRequest.struct_class = Types::ListBusinessPlansRequest
+
+    ListBusinessPlansResponse.add_member(:business_plan_summary_list, Shapes::ShapeRef.new(shape: BusinessPlanSummaryList, required: true, location_name: "BusinessPlanSummaryList"))
+    ListBusinessPlansResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListBusinessPlansResponse.struct_class = Types::ListBusinessPlansResponse
+
     ListConnectionInvitationsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     ListConnectionInvitationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListConnectionInvitationsRequest.add_member(:connection_type, Shapes::ShapeRef.new(shape: ConnectionType, location_name: "ConnectionType"))
@@ -687,6 +1229,15 @@ module Aws::PartnerCentralAccount
     PutAllianceLeadContactResponse.add_member(:alliance_lead_contact, Shapes::ShapeRef.new(shape: AllianceLeadContact, required: true, location_name: "AllianceLeadContact"))
     PutAllianceLeadContactResponse.struct_class = Types::PutAllianceLeadContactResponse
 
+    PutBusinessPlanSettingsRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    PutBusinessPlanSettingsRequest.add_member(:allow_aws_engagement, Shapes::ShapeRef.new(shape: AwsEngagement, location_name: "AllowAwsEngagement"))
+    PutBusinessPlanSettingsRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    PutBusinessPlanSettingsRequest.struct_class = Types::PutBusinessPlanSettingsRequest
+
+    PutBusinessPlanSettingsResponse.add_member(:allow_aws_engagement, Shapes::ShapeRef.new(shape: AwsEngagement, required: true, location_name: "AllowAwsEngagement"))
+    PutBusinessPlanSettingsResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    PutBusinessPlanSettingsResponse.struct_class = Types::PutBusinessPlanSettingsResponse
+
     PutProfileVisibilityRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     PutProfileVisibilityRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: PartnerIdentifier, required: true, location_name: "Identifier"))
     PutProfileVisibilityRequest.add_member(:visibility, Shapes::ShapeRef.new(shape: ProfileVisibility, required: true, location_name: "Visibility"))
@@ -748,6 +1299,40 @@ module Aws::PartnerCentralAccount
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
     ServiceQuotaExceededException.add_member(:reason, Shapes::ShapeRef.new(shape: ServiceQuotaExceededExceptionReason, required: true, location_name: "Reason"))
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
+
+    StartBusinessPlanAttachmentImportTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    StartBusinessPlanAttachmentImportTaskRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    StartBusinessPlanAttachmentImportTaskRequest.add_member(:file_url, Shapes::ShapeRef.new(shape: FileUrl, required: true, location_name: "FileUrl"))
+    StartBusinessPlanAttachmentImportTaskRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    StartBusinessPlanAttachmentImportTaskRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    StartBusinessPlanAttachmentImportTaskRequest.struct_class = Types::StartBusinessPlanAttachmentImportTaskRequest
+
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskId, required: true, location_name: "TaskId"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanAttachmentImportTaskStatus, required: true, location_name: "Status"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:file_name, Shapes::ShapeRef.new(shape: FileName, required: true, location_name: "FileName"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "PlanItemId"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    StartBusinessPlanAttachmentImportTaskResponse.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    StartBusinessPlanAttachmentImportTaskResponse.struct_class = Types::StartBusinessPlanAttachmentImportTaskResponse
+
+    StartBusinessPlanSubmissionTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    StartBusinessPlanSubmissionTaskRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    StartBusinessPlanSubmissionTaskRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    StartBusinessPlanSubmissionTaskRequest.struct_class = Types::StartBusinessPlanSubmissionTaskRequest
+
+    StartBusinessPlanSubmissionTaskResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:task_id, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskId, required: true, location_name: "TaskId"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanSubmissionTaskStatus, required: true, location_name: "Status"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "StartedAt"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    StartBusinessPlanSubmissionTaskResponse.add_member(:error_detail_list, Shapes::ShapeRef.new(shape: BusinessPlanErrorDetailList, location_name: "ErrorDetailList"))
+    StartBusinessPlanSubmissionTaskResponse.struct_class = Types::StartBusinessPlanSubmissionTaskResponse
 
     StartProfileUpdateTaskRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     StartProfileUpdateTaskRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: PartnerIdentifier, required: true, location_name: "Identifier"))
@@ -843,6 +1428,62 @@ module Aws::PartnerCentralAccount
     UntagResourceRequest.struct_class = Types::UntagResourceRequest
 
     UntagResourceResponse.struct_class = Types::UntagResourceResponse
+
+    UpdateBusinessPlanItemRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    UpdateBusinessPlanItemRequest.add_member(:plan_identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "PlanIdentifier"))
+    UpdateBusinessPlanItemRequest.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, location_name: "Type"))
+    UpdateBusinessPlanItemRequest.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, required: true, location_name: "Name"))
+    UpdateBusinessPlanItemRequest.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, location_name: "Status"))
+    UpdateBusinessPlanItemRequest.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    UpdateBusinessPlanItemRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    UpdateBusinessPlanItemRequest.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    UpdateBusinessPlanItemRequest.add_member(:due_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DueAt"))
+    UpdateBusinessPlanItemRequest.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    UpdateBusinessPlanItemRequest.add_member(:contributes_to_item_ids, Shapes::ShapeRef.new(shape: BusinessPlanItemIdList, location_name: "ContributesToItemIds"))
+    UpdateBusinessPlanItemRequest.add_member(:keywords, Shapes::ShapeRef.new(shape: BusinessPlanItemKeywordList, location_name: "Keywords"))
+    UpdateBusinessPlanItemRequest.add_member(:detail, Shapes::ShapeRef.new(shape: BusinessPlanItemDetail, location_name: "Detail"))
+    UpdateBusinessPlanItemRequest.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    UpdateBusinessPlanItemRequest.struct_class = Types::UpdateBusinessPlanItemRequest
+
+    UpdateBusinessPlanItemResponse.add_member(:plan_id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "PlanId"))
+    UpdateBusinessPlanItemResponse.add_member(:plan_arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "PlanArn"))
+    UpdateBusinessPlanItemResponse.add_member(:plan_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, required: true, location_name: "PlanItemId"))
+    UpdateBusinessPlanItemResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    UpdateBusinessPlanItemResponse.add_member(:type, Shapes::ShapeRef.new(shape: BusinessPlanItemType, required: true, location_name: "Type"))
+    UpdateBusinessPlanItemResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanItemName, location_name: "Name"))
+    UpdateBusinessPlanItemResponse.add_member(:owner, Shapes::ShapeRef.new(shape: BusinessPlanItemOwner, location_name: "Owner"))
+    UpdateBusinessPlanItemResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanItemStatus, required: true, location_name: "Status"))
+    UpdateBusinessPlanItemResponse.add_member(:completion_status, Shapes::ShapeRef.new(shape: CompletionStatus, location_name: "CompletionStatus"))
+    UpdateBusinessPlanItemResponse.add_member(:stage, Shapes::ShapeRef.new(shape: BusinessPlanItemStage, location_name: "Stage"))
+    UpdateBusinessPlanItemResponse.add_member(:due_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DueAt"))
+    UpdateBusinessPlanItemResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    UpdateBusinessPlanItemResponse.add_member(:parent_item_id, Shapes::ShapeRef.new(shape: BusinessPlanItemId, location_name: "ParentItemId"))
+    UpdateBusinessPlanItemResponse.add_member(:contributes_to_item_ids, Shapes::ShapeRef.new(shape: BusinessPlanItemIdList, location_name: "ContributesToItemIds"))
+    UpdateBusinessPlanItemResponse.add_member(:keywords, Shapes::ShapeRef.new(shape: BusinessPlanItemKeywordList, location_name: "Keywords"))
+    UpdateBusinessPlanItemResponse.add_member(:detail, Shapes::ShapeRef.new(shape: BusinessPlanItemDetail, required: true, location_name: "Detail"))
+    UpdateBusinessPlanItemResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    UpdateBusinessPlanItemResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    UpdateBusinessPlanItemResponse.struct_class = Types::UpdateBusinessPlanItemResponse
+
+    UpdateBusinessPlanRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    UpdateBusinessPlanRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: BusinessPlanIdentifier, required: true, location_name: "Identifier"))
+    UpdateBusinessPlanRequest.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, location_name: "Name"))
+    UpdateBusinessPlanRequest.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "EndedAt"))
+    UpdateBusinessPlanRequest.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, location_name: "Location"))
+    UpdateBusinessPlanRequest.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, location_name: "AnalysisDocument"))
+    UpdateBusinessPlanRequest.struct_class = Types::UpdateBusinessPlanRequest
+
+    UpdateBusinessPlanResponse.add_member(:id, Shapes::ShapeRef.new(shape: BusinessPlanId, required: true, location_name: "Id"))
+    UpdateBusinessPlanResponse.add_member(:arn, Shapes::ShapeRef.new(shape: BusinessPlanArn, required: true, location_name: "Arn"))
+    UpdateBusinessPlanResponse.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
+    UpdateBusinessPlanResponse.add_member(:name, Shapes::ShapeRef.new(shape: BusinessPlanName, required: true, location_name: "Name"))
+    UpdateBusinessPlanResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "EndedAt"))
+    UpdateBusinessPlanResponse.add_member(:location, Shapes::ShapeRef.new(shape: BusinessPlanLocation, required: true, location_name: "Location"))
+    UpdateBusinessPlanResponse.add_member(:analysis_document, Shapes::ShapeRef.new(shape: AnalysisDocument, required: true, location_name: "AnalysisDocument"))
+    UpdateBusinessPlanResponse.add_member(:status, Shapes::ShapeRef.new(shape: BusinessPlanStatus, required: true, location_name: "Status"))
+    UpdateBusinessPlanResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    UpdateBusinessPlanResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "UpdatedAt"))
+    UpdateBusinessPlanResponse.struct_class = Types::UpdateBusinessPlanResponse
 
     UpdateConnectionPreferencesRequest.add_member(:catalog, Shapes::ShapeRef.new(shape: Catalog, required: true, location_name: "Catalog"))
     UpdateConnectionPreferencesRequest.add_member(:revision, Shapes::ShapeRef.new(shape: Revision, required: true, location_name: "Revision"))
@@ -941,6 +1582,47 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
       end)
 
+      api.add_operation(:associate_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:cancel_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CancelBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CancelBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: CancelBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:cancel_business_plan_submission_task, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CancelBusinessPlanSubmissionTask"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CancelBusinessPlanSubmissionTaskRequest)
+        o.output = Shapes::ShapeRef.new(shape: CancelBusinessPlanSubmissionTaskResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:cancel_connection, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CancelConnection"
         o.http_method = "POST"
@@ -983,6 +1665,35 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:create_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
+      api.add_operation(:create_business_plan_item, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateBusinessPlanItem"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateBusinessPlanItemRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateBusinessPlanItemResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
       api.add_operation(:create_connection_invitation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateConnectionInvitation"
         o.http_method = "POST"
@@ -1011,6 +1722,34 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:delete_business_plan_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteBusinessPlanAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteBusinessPlanAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteBusinessPlanAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_business_plan_item, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteBusinessPlanItem"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteBusinessPlanItemRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteBusinessPlanItemResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:disassociate_aws_training_certification_email_domain, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisassociateAwsTrainingCertificationEmailDomain"
         o.http_method = "POST"
@@ -1024,12 +1763,115 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
+      api.add_operation(:disassociate_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_alliance_lead_contact, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetAllianceLeadContact"
         o.http_method = "POST"
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: GetAllianceLeadContactRequest)
         o.output = Shapes::ShapeRef.new(shape: GetAllianceLeadContactResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_attachment_import_task, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanAttachmentImportTask"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanAttachmentImportTaskRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanAttachmentImportTaskResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_item, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanItem"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanItemRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanItemResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_item_schema, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanItemSchema"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanItemSchemaRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanItemSchemaResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_settings, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanSettings"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanSettingsRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanSettingsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_business_plan_submission_task, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBusinessPlanSubmissionTask"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetBusinessPlanSubmissionTaskRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBusinessPlanSubmissionTaskResponse)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
@@ -1166,6 +2008,136 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:list_business_plan_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanAssociationsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plan_attachment_import_tasks, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanAttachmentImportTasks"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanAttachmentImportTasksRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanAttachmentImportTasksResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plan_attachments, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanAttachments"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanAttachmentsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanAttachmentsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plan_history, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanHistory"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanHistoryRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanHistoryResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plan_items, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanItems"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanItemsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanItemsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plan_submission_tasks, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlanSubmissionTasks"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlanSubmissionTasksRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlanSubmissionTasksResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_business_plans, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListBusinessPlans"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListBusinessPlansRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListBusinessPlansResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_connection_invitations, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListConnectionInvitations"
         o.http_method = "POST"
@@ -1245,6 +2217,19 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:put_business_plan_settings, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutBusinessPlanSettings"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutBusinessPlanSettingsRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutBusinessPlanSettingsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:put_profile_visibility, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PutProfileVisibility"
         o.http_method = "POST"
@@ -1284,6 +2269,35 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
+      api.add_operation(:start_business_plan_attachment_import_task, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartBusinessPlanAttachmentImportTask"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: StartBusinessPlanAttachmentImportTaskRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartBusinessPlanAttachmentImportTaskResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
+      api.add_operation(:start_business_plan_submission_task, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartBusinessPlanSubmissionTask"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: StartBusinessPlanSubmissionTaskRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartBusinessPlanSubmissionTaskResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:start_profile_update_task, Seahorse::Model::Operation.new.tap do |o|
@@ -1367,6 +2381,34 @@ module Aws::PartnerCentralAccount
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_business_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateBusinessPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateBusinessPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateBusinessPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_business_plan_item, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateBusinessPlanItem"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateBusinessPlanItemRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateBusinessPlanItemResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)

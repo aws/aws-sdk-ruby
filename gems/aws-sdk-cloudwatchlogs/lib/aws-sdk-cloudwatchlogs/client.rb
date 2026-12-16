@@ -3642,6 +3642,17 @@ module Aws::CloudWatchLogs
     #   resp.subscription_filters[0].field_selection_criteria #=> String
     #   resp.subscription_filters[0].emit_system_fields #=> Array
     #   resp.subscription_filters[0].emit_system_fields[0] #=> String
+    #   resp.subscription_filters[0].otlp_destination.endpoint #=> String
+    #   resp.subscription_filters[0].otlp_destination.logs_endpoint #=> String
+    #   resp.subscription_filters[0].otlp_destination.traces_endpoint #=> String
+    #   resp.subscription_filters[0].otlp_destination.max_payload_size_in_bytes #=> Integer
+    #   resp.subscription_filters[0].otlp_destination.headers #=> Hash
+    #   resp.subscription_filters[0].otlp_destination.headers["HttpHeaderName"] #=> String
+    #   resp.subscription_filters[0].otlp_destination.authentication.api_key.header_name #=> String
+    #   resp.subscription_filters[0].otlp_destination.authentication.api_key.secret_arn #=> String
+    #   resp.subscription_filters[0].otlp_destination.authentication.bearer_token.secret_arn #=> String
+    #   resp.subscription_filters[0].otlp_destination.authentication.http_basic.username #=> String
+    #   resp.subscription_filters[0].otlp_destination.authentication.http_basic.secret_arn #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/DescribeSubscriptionFilters AWS API Documentation
@@ -5988,7 +5999,7 @@ module Aws::CloudWatchLogs
     #
     # * *Subscription filters* — Account-level and log-group-level
     #   subscription filters are additive. A log group can have up to 1
-    #   account-level and up to 2 log-group-level subscription filters.
+    #   account-level and up to 5 log-group-level subscription filters.
     #
     # * *Transformers* — A log-group-level transformer overrides the
     #   account-level transformer. If a log group has its own transformer,
@@ -6426,7 +6437,7 @@ module Aws::CloudWatchLogs
     # [4]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
     # [5]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html
     # [6]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-    # [7]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+    # [7]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     # [8]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html
     # [9]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html
     # [10]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogGroupFields.html
@@ -6579,7 +6590,7 @@ module Aws::CloudWatchLogs
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html
     #   [2]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     #
     # @option params [required, String] :policy_type
     #   The type of policy that you're creating or updating.
@@ -7145,12 +7156,17 @@ module Aws::CloudWatchLogs
     #   * For Amazon Bedrock Knowledge Bases, the valid values are
     #     `APPLICATION_LOGS` and `TRACES`.
     #
+    #   * For Claude Managed Agents for Amazon Bedrock, the valid value is
+    #     `TRACES`.
+    #
     #   * For CloudFront, the valid value is `ACCESS_LOGS`.
     #
     #   * For query execution logs from CloudWatch Logs Insights, the valid
     #     value is `INSIGHTS_QUERY_LOGS`.
     #
     #   * For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
+    #
+    #   * For Config, the valid value is `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
     #
     #   * For DevOps Agent, the valid value is `APPLICATION_LOGS`.
     #
@@ -7182,6 +7198,9 @@ module Aws::CloudWatchLogs
     #   * For Amazon EventBridge Event Bus (Custom), the valid values are
     #     `INFO_LOGS` and `ERROR_LOGS`.
     #
+    #   * For Amazon GameLift Servers, the valid value is
+    #     `QUEUE_PLACEMENT_LOGS`.
+    #
     #   * For IAM Identity Center, the valid value is `ERROR_LOGS`.
     #
     #   * For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
@@ -7198,8 +7217,8 @@ module Aws::CloudWatchLogs
     #   * For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
     #
     #   * For Quick, the valid values are `AGENT_HOURS_LOGS`,
-    #     `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
-    #     `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
+    #     `AGENT_METADATA_LOGS`, `APPS_LOGS`, `CHAT_LOGS`, `DLP_LOGS`,
+    #     `FEEDBACK_LOGS`, `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
     #
     #   * For Route 53 Global Resolver, the valid value is
     #     `GLOBAL_RESOLVER_LOGS`.
@@ -7227,6 +7246,8 @@ module Aws::CloudWatchLogs
     #     `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
     #     `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
     #     `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
+    #
+    #   * For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
     #
     # @option params [Hash<String,String>] :tags
     #   An optional list of key-value pairs to associate with the resource.
@@ -8217,9 +8238,11 @@ module Aws::CloudWatchLogs
     # Creates or updates a subscription filter and associates it with the
     # specified log group. With subscription filters, you can subscribe to a
     # real-time stream of log events ingested through [PutLogEvents][1] and
-    # have them delivered to a specific destination. When log events are
-    # sent to the receiving service, they are Base64 encoded and compressed
-    # with the GZIP format.
+    # have them delivered to a specific destination. CloudWatch Logs Base64
+    # encodes log events and compresses them with the GZIP format before it
+    # sends them to an Amazon Web Services destination. For an OpenTelemetry
+    # Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads
+    # compressed with the GZIP format.
     #
     # The following destinations are supported for subscription filters:
     #
@@ -8236,21 +8259,29 @@ module Aws::CloudWatchLogs
     # * An Lambda function that belongs to the same account as the
     #   subscription filter, for same-account delivery.
     #
-    # Each log group can have up to two subscription filters associated with
-    # it. If you are updating an existing filter, you must specify the
+    # * An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data,
+    #   such as a third-party observability platform. Specify it with
+    #   `otlpDestination` instead of `destinationArn`.
+    #
+    # Each log group can have up to five subscription filters associated
+    # with it. If you are updating an existing filter, you must specify the
     # correct name in `filterName`.
     #
     # Using regular expressions in filter patterns is supported. For these
-    # filters, there is a quotas of quota of two regular expression patterns
-    # within a single filter pattern. There is also a quota of five regular
+    # filters, there is a quota of two regular expression patterns within a
+    # single filter pattern. There is also a quota of five regular
     # expression patterns per log group. For more information about using
     # regular expressions in filter patterns, see [ Filter pattern syntax
     # for metric filters, subscription filters, filter log events, and Live
     # Tail][3].
     #
     # To perform a `PutSubscriptionFilter` operation for any destination
-    # except a Lambda function, you must also have the `iam:PassRole`
-    # permission.
+    # except a Lambda function or an OTLP endpoint, you must also have the
+    # `iam:PassRole` permission. For an OTLP endpoint, you don't need
+    # `iam:PassRole`. Instead, you must also have permission to read the
+    # secret referenced in `otlpDestination`:
+    # `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its
+    # key.
     #
     #
     #
@@ -8274,9 +8305,10 @@ module Aws::CloudWatchLogs
     # @option params [required, String] :filter_pattern
     #   A filter pattern for subscribing to a filtered stream of log events.
     #
-    # @option params [required, String] :destination_arn
-    #   The ARN of the destination to deliver matching log events to.
-    #   Currently, the supported destinations are:
+    # @option params [String] :destination_arn
+    #   The ARN of the destination to deliver matching log events to. You must
+    #   specify exactly one of `destinationArn` and `otlpDestination`. The
+    #   supported destinations for `destinationArn` are:
     #
     #   * An Amazon Kinesis stream belonging to the same account as the
     #     subscription filter, for same-account delivery.
@@ -8303,13 +8335,15 @@ module Aws::CloudWatchLogs
     #   The ARN of an IAM role that grants CloudWatch Logs permissions to
     #   deliver ingested log events to the destination stream. You don't need
     #   to provide the ARN when you are working with a logical destination for
-    #   cross-account delivery.
+    #   cross-account delivery. Don't specify `roleArn` with
+    #   `otlpDestination`.
     #
     # @option params [String] :distribution
     #   The method used to distribute log data to the destination. By default,
     #   log data is grouped by log stream, but the grouping can be set to
     #   random for a more even distribution. This property is only applicable
-    #   when the destination is an Amazon Kinesis data stream.
+    #   when the destination is an Amazon Kinesis data stream. It is ignored
+    #   with `otlpDestination`.
     #
     # @option params [Boolean] :apply_on_transformed_logs
     #   This parameter is valid only for log groups that have an active log
@@ -8333,11 +8367,35 @@ module Aws::CloudWatchLogs
     #   `@aws.region NOT IN ["cn-north-1"]` or `@aws.account = "123456789012"
     #   AND @aws.region = "us-east-1"`. Maximum length: 2000 characters.
     #
+    #   With `otlpDestination`, you can also select on `@data_format`. For
+    #   example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans, and
+    #   `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events. You
+    #   can't use `@data_format` with `destinationArn`.
+    #
     # @option params [Array<String>] :emit_system_fields
     #   A list of system fields to include in the log events sent to the
     #   subscription destination. Valid values are `@aws.account`,
     #   `@aws.region`, and `@source.log`. These fields provide source
-    #   information for centralized log data in the forwarded payload.
+    #   information for centralized log data in the forwarded payload. Don't
+    #   specify `emitSystemFields` with `otlpDestination`.
+    #
+    # @option params [Types::OtlpDestinationConfiguration] :otlp_destination
+    #   The configuration for delivering matching log events to an HTTPS
+    #   endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+    #   third-party observability platform. You must specify exactly one of
+    #   `destinationArn` and `otlpDestination`.
+    #
+    #   When you specify `otlpDestination`, don't specify `roleArn` or
+    #   `emitSystemFields`. The request fails if you do. `distribution`
+    #   doesn't apply.
+    #
+    #   Each time you create or update the subscription filter, CloudWatch
+    #   Logs validates the configuration. It checks that both you and
+    #   CloudWatch Logs can read the secret referenced in `authentication`. It
+    #   then sends a small test record to the URL of each signal that the
+    #   filter delivers. Each URL must respond with a 2xx status. The request
+    #   succeeds only if all of these checks succeed. The test record might
+    #   appear in your observability platform.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -8347,12 +8405,34 @@ module Aws::CloudWatchLogs
     #     log_group_name: "LogGroupName", # required
     #     filter_name: "FilterName", # required
     #     filter_pattern: "FilterPattern", # required
-    #     destination_arn: "DestinationArn", # required
+    #     destination_arn: "DestinationArn",
     #     role_arn: "RoleArn",
     #     distribution: "Random", # accepts Random, ByLogStream
     #     apply_on_transformed_logs: false,
     #     field_selection_criteria: "FieldSelectionCriteria",
     #     emit_system_fields: ["SystemField"],
+    #     otlp_destination: {
+    #       endpoint: "HttpEndpointUrl",
+    #       logs_endpoint: "HttpEndpointUrl",
+    #       traces_endpoint: "HttpEndpointUrl",
+    #       max_payload_size_in_bytes: 1,
+    #       headers: {
+    #         "HttpHeaderName" => "HttpHeaderValue",
+    #       },
+    #       authentication: { # required
+    #         api_key: {
+    #           header_name: "HttpHeaderName", # required
+    #           secret_arn: "SecretArn", # required
+    #         },
+    #         bearer_token: {
+    #           secret_arn: "SecretArn", # required
+    #         },
+    #         http_basic: {
+    #           username: "HttpBasicUsername", # required
+    #           secret_arn: "SecretArn", # required
+    #         },
+    #       },
+    #     },
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilter AWS API Documentation
@@ -8436,7 +8516,7 @@ module Aws::CloudWatchLogs
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+    # [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     # [2]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html
     #
     # @option params [required, String] :log_group_identifier
@@ -9936,7 +10016,7 @@ module Aws::CloudWatchLogs
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudwatchlogs'
-      context[:gem_version] = '1.178.0'
+      context[:gem_version] = '1.182.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

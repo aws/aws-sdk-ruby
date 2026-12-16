@@ -1,0 +1,1793 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::Context
+  module Types
+
+    class AcceptCurationProposalRequest
+      attr_accessor curation_proposal_id: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class AcceptCurationProposalResponse
+      attr_accessor change_set_id: ::String
+      attr_accessor title: ::String
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor revision_id: ::String
+      attr_accessor status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+      attr_accessor status_reason_code: ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor agent_context_id: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      attr_accessor triggering_policies: ::Array[Types::TriggeringPolicy]
+      SENSITIVE: []
+    end
+
+    class AccessConfig
+      attr_accessor iam_role: Types::IamRoleAccess
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class IamRole < AccessConfig
+      end
+      class Unknown < AccessConfig
+      end
+    end
+
+    class AccessControlConfig
+      attr_accessor access_control_list: ::Array[Types::AccessControlEntry]
+      SENSITIVE: []
+    end
+
+    class AccessControlEntry
+      attr_accessor access: ("ALLOW" | "DENY")
+      attr_accessor principal_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      SENSITIVE: [:principal_id]
+    end
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class AgentContextSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveAction
+      attr_accessor input_query: ::String
+      attr_accessor source_retrievers: ::Array[Types::AgenticRetrieveSourceRetriever]
+      SENSITIVE: [:input_query]
+    end
+
+    class AgenticRetrieveFailure
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
+    class AgenticRetrieveRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor messages: ::Array[Types::Message]
+      attr_accessor session_id: ::String
+      attr_accessor analysis_configuration: Types::AnalysisConfiguration
+      attr_accessor retrieval_configuration: Types::RetrievalConfiguration
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveResponse
+      attr_accessor retrieved_context: ::Array[Types::RetrievedContext]
+      attr_accessor answer: ::String
+      attr_accessor citations: ::Array[Types::Citation]
+      attr_accessor authorization_required: Types::AuthorizationRequired
+      SENSITIVE: [:answer]
+    end
+
+    class AgenticRetrieveResponseEvent
+      attr_accessor text: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: [:text]
+    end
+
+    class AgenticRetrieveResultEvent
+      attr_accessor retrieved_context: ::Array[Types::RetrievedContext]
+      attr_accessor answer: ::String
+      attr_accessor citations: ::Array[Types::Citation]
+      attr_accessor event_type: untyped
+      SENSITIVE: [:answer]
+    end
+
+    class AgenticRetrieveSourceRetriever
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveStreamRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor messages: ::Array[Types::Message]
+      attr_accessor session_id: ::String
+      attr_accessor analysis_configuration: Types::AnalysisConfiguration
+      attr_accessor retrieval_configuration: Types::StreamRetrievalConfiguration
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveStreamResponse
+      attr_accessor stream: Types::AgenticRetrieveStreamOutput
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveTraceEvent
+      attr_accessor id: ::String
+      attr_accessor occurred_at: ::Time
+      attr_accessor attributes: Types::AgenticRetrieveTraceEventAttributes
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveTraceEventAttributes
+      attr_accessor step: ("Planning" | "Retrieval")
+      attr_accessor status: ("IN_PROGRESS" | "SUCCEEDED" | "FAILED")
+      attr_accessor message: ::String
+      attr_accessor actions: ::Array[Types::AgenticRetrieveAction]
+      attr_accessor warnings: ::Array[Types::AgenticRetrieveWarning]
+      attr_accessor failures: ::Array[Types::AgenticRetrieveFailure]
+      SENSITIVE: [:message]
+    end
+
+    class AgenticRetrieveWarning
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
+    class AnalysisConfiguration
+      attr_accessor emit_trace: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class AnyValue
+      attr_accessor string_value: ::String
+      attr_accessor int_value: ::Integer
+      attr_accessor long_value: ::Integer
+      attr_accessor bool_value: bool
+      attr_accessor float_value: ::Float
+      attr_accessor double_value: ::Float
+      attr_accessor string_list_value: ::Array[::String]
+      attr_accessor int_list_value: ::Array[::Integer]
+      attr_accessor long_list_value: ::Array[::Integer]
+      attr_accessor float_list_value: ::Array[::Float]
+      attr_accessor double_list_value: ::Array[::Float]
+      attr_accessor bool_list_value: ::Array[bool]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class StringValue < AnyValue
+      end
+      class IntValue < AnyValue
+      end
+      class LongValue < AnyValue
+      end
+      class BoolValue < AnyValue
+      end
+      class FloatValue < AnyValue
+      end
+      class DoubleValue < AnyValue
+      end
+      class StringListValue < AnyValue
+      end
+      class IntListValue < AnyValue
+      end
+      class LongListValue < AnyValue
+      end
+      class FloatListValue < AnyValue
+      end
+      class DoubleListValue < AnyValue
+      end
+      class BoolListValue < AnyValue
+      end
+      class Unknown < AnyValue
+      end
+    end
+
+    class AssociateCurationPolicyRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor curation_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateCurationPolicyResponse
+      attr_accessor agent_context_id: ::String
+      attr_accessor curation_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class AuthorizationRequired
+      attr_accessor authorization_url: ::String
+      attr_accessor message: ::String
+      SENSITIVE: [:authorization_url]
+    end
+
+    class CancelOntologyInductionRequest
+      attr_accessor ontology_induction_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelOntologyInductionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor status: ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      SENSITIVE: []
+    end
+
+    class CancelTaskRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason_code: ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+      attr_accessor status_message: ::String
+      attr_accessor statistics: Types::TaskStatistics
+      attr_accessor input_configuration: Types::TaskInputConfigurationSummary
+      attr_accessor outputs: ::Array[Types::TaskOutput]
+      SENSITIVE: [:description, :status_message]
+    end
+
+    class ChangeSetOperation
+      attr_accessor put: Types::PutOperation
+      attr_accessor update: Types::UpdateOperation
+      attr_accessor delete: Types::DeleteOperation
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Put < ChangeSetOperation
+      end
+      class Update < ChangeSetOperation
+      end
+      class Delete < ChangeSetOperation
+      end
+      class Unknown < ChangeSetOperation
+      end
+    end
+
+    class ChangeSetReference
+      attr_accessor change_set_id: ::String
+      SENSITIVE: []
+    end
+
+    class ChangeSetSummary
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class Citation
+      attr_accessor start_index: ::Integer
+      attr_accessor end_index: ::Integer
+      attr_accessor references: ::Array[Types::Reference]
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ("agent-context" | "connection" | "curation-policy" | "evaluation" | "ontology" | "ontology-induction" | "resource-policy")
+      SENSITIVE: []
+    end
+
+    class ConnectionFailure
+      attr_accessor code: ("GLUE_CONNECTION_UNAVAILABLE")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ConnectionMapping
+      attr_accessor connection_id: ::String
+      attr_accessor ontology_mappings: ::Array[Types::OntologyMapping]
+      attr_accessor data_filter: Types::DataFilter
+      attr_accessor extraction_depth: ::String
+      attr_accessor path_segments: ::Array[Types::PathSegment]
+      attr_accessor type: ("GLUE_DATA_CATALOG" | "BEDROCK_KNOWLEDGE_BASE" | "DATABRICKS" | "SNOWFLAKE")
+      SENSITIVE: []
+    end
+
+    class ConnectionSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor type: ("GLUE_DATA_CATALOG" | "BEDROCK_KNOWLEDGE_BASE" | "DATABRICKS" | "SNOWFLAKE")
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor data_source: Types::DataSourceReference
+      attr_accessor scope: Types::DataSourceScope
+      SENSITIVE: []
+    end
+
+    class CreateAgentContextRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor connection_mappings: ::Array[Types::ConnectionMapping]
+      attr_accessor trace_analysis_config: Types::TraceAnalysisConfig
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      attr_accessor entity_resolution_config: Types::EntityResolutionConfig
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor curation_policy_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CreateAgentContextResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor connection_mappings: ::Array[Types::ConnectionMapping]
+      attr_accessor encryption_config: Types::EncryptionConfig
+      attr_accessor trace_analysis_config: Types::TraceAnalysisConfig
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      attr_accessor entity_resolution_config: Types::EntityResolutionConfig
+      attr_accessor mcp_server_url: ::String
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
+      SENSITIVE: []
+    end
+
+    class CreateChangeSetRequest
+      attr_accessor client_token: ::String
+      attr_accessor access_control_config: Types::AccessControlConfig
+      attr_accessor agent_context_id: ::String
+      attr_accessor operations: ::Array[Types::ChangeSetOperation]
+      SENSITIVE: []
+    end
+
+    class CreateChangeSetResponse
+      attr_accessor status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateConnectionRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor data_source: Types::DataSourceReference
+      attr_accessor scope: Types::DataSourceScope
+      attr_accessor access_config: Types::AccessConfig
+      attr_accessor sync_schedule: Types::SyncSchedule
+      attr_accessor ingestion_config: Types::IngestionConfig
+      attr_accessor glue_connection_mappings: ::Array[Types::GlueConnectionMapping]
+      attr_accessor publish: bool
+      attr_accessor acknowledgements: ::Array[::String]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateConnectionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor data_source: Types::DataSourceReference
+      attr_accessor scope: Types::DataSourceScope
+      attr_accessor access_config: Types::AccessConfig
+      attr_accessor sync_schedule: Types::SyncSchedule
+      attr_accessor ingestion_config: Types::IngestionConfig
+      attr_accessor glue_connection_mappings: ::Array[Types::GlueConnectionMapping]
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor failure: Types::ConnectionFailure
+      attr_accessor sub_status: ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CreateCurationPolicyRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateCurationPolicyResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor last_published_version: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class CreateCurationPolicyVersionRequest
+      attr_accessor client_token: ::String
+      attr_accessor curation_policy_id: ::String
+      attr_accessor revision_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateCurationPolicyVersionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor last_published_version: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class CreateOntologyRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor source_format: ("TURTLE")
+      attr_accessor source: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: [:source]
+    end
+
+    class CreateOntologyResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor updated_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor version: ::String
+      attr_accessor validation_issues: ::Array[Types::OntologyValidationIssue]
+      SENSITIVE: []
+    end
+
+    class CurationPolicySummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor last_published_version: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class CurationProposalSummary
+      attr_accessor change_set_id: ::String
+      attr_accessor title: ::String
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor revision_id: ::String
+      attr_accessor status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+      attr_accessor status_reason_code: ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor agent_context_id: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class DataFilter
+      attr_accessor filters: ::Array[Types::Filter]
+      SENSITIVE: []
+    end
+
+    class DataSourceLocation
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DataSourceReference
+      attr_accessor type: ("GLUE_DATA_CATALOG" | "BEDROCK_KNOWLEDGE_BASE" | "DATABRICKS" | "SNOWFLAKE")
+      attr_accessor location: Types::DataSourceLocation
+      SENSITIVE: []
+    end
+
+    class DataSourceScope
+      attr_accessor selectors: ::Array[Types::ResourceSelector]
+      SENSITIVE: []
+    end
+
+    class DeleteAgentContextRequest
+      attr_accessor agent_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAgentContextResponse < Aws::EmptyStructure
+    end
+
+    class DeleteConnectionRequest
+      attr_accessor connection_id: ::String
+      attr_accessor deletion_mode: ("RETAIN" | "DELETE")
+      SENSITIVE: []
+    end
+
+    class DeleteConnectionResponse < Aws::EmptyStructure
+    end
+
+    class DeleteCurationPolicyRequest
+      attr_accessor curation_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCurationPolicyResponse < Aws::EmptyStructure
+    end
+
+    class DeleteOntologyInductionRequest
+      attr_accessor ontology_induction_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteOntologyInductionResponse < Aws::EmptyStructure
+    end
+
+    class DeleteOntologyRequest
+      attr_accessor ontology_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteOntologyResponse < Aws::EmptyStructure
+    end
+
+    class DeleteOperation
+      attr_accessor entity: Types::Entity
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:properties]
+    end
+
+    class DeleteResourcePolicyRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor expected_revision_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteResourcePolicyResponse < Aws::EmptyStructure
+    end
+
+    class DisassociateCurationPolicyRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor curation_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateCurationPolicyResponse < Aws::EmptyStructure
+    end
+
+    class EdgeIdentifier
+      attr_accessor from: ::String
+      attr_accessor to: ::String
+      SENSITIVE: []
+    end
+
+    class EncryptionConfig
+      attr_accessor encryption_mode: ("AWS_OWNED" | "CUSTOMER_MANAGED")
+      attr_accessor key_arn: ::String
+      SENSITIVE: []
+    end
+
+    class Entity
+      attr_accessor node_id: ::String
+      attr_accessor edge_id: Types::EdgeIdentifier
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class NodeId < Entity
+      end
+      class EdgeId < Entity
+      end
+      class Unknown < Entity
+      end
+    end
+
+    class EntityResolutionConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class ExecuteSqlRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor connection_id: ::String
+      attr_accessor query: Types::SqlDataQuery
+      SENSITIVE: []
+    end
+
+    class ExecuteSqlResponse
+      attr_accessor column_metadata: ::Array[Types::SqlColumnMetadata]
+      attr_accessor rows: ::Array[Types::SqlRow]
+      SENSITIVE: [:rows]
+    end
+
+    class Filter
+      attr_accessor file_type: ::String
+      attr_accessor exclude_tags: ::Array[::String]
+      attr_accessor include_tags: ::Array[::String]
+      attr_accessor updated_after: ::Time
+      attr_accessor created_after: ::Time
+      attr_accessor max_document_size_bytes: ::Integer
+      SENSITIVE: []
+    end
+
+    class FilterAttribute
+      attr_accessor key: ::String
+      attr_accessor value: Types::FilterValue
+      SENSITIVE: []
+    end
+
+    class FilterValue
+      attr_accessor string_value: ::String
+      attr_accessor number_value: ::Float
+      attr_accessor boolean_value: bool
+      attr_accessor string_list_value: ::Array[::String]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class StringValue < FilterValue
+      end
+      class NumberValue < FilterValue
+      end
+      class BooleanValue < FilterValue
+      end
+      class StringListValue < FilterValue
+      end
+      class Unknown < FilterValue
+      end
+    end
+
+    class GetAgentContextRequest
+      attr_accessor agent_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAgentContextResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor connection_mappings: ::Array[Types::ConnectionMapping]
+      attr_accessor encryption_config: Types::EncryptionConfig
+      attr_accessor trace_analysis_config: Types::TraceAnalysisConfig
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      attr_accessor entity_resolution_config: Types::EntityResolutionConfig
+      attr_accessor mcp_server_url: ::String
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
+      SENSITIVE: []
+    end
+
+    class GetChangeSetRequest
+      attr_accessor change_set_id: ::String
+      attr_accessor agent_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetChangeSetResponse
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      attr_accessor change_set_version: ::Integer
+      attr_accessor connection_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetConnectionRequest
+      attr_accessor connection_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetConnectionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor data_source: Types::DataSourceReference
+      attr_accessor scope: Types::DataSourceScope
+      attr_accessor access_config: Types::AccessConfig
+      attr_accessor sync_schedule: Types::SyncSchedule
+      attr_accessor ingestion_config: Types::IngestionConfig
+      attr_accessor glue_connection_mappings: ::Array[Types::GlueConnectionMapping]
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor failure: Types::ConnectionFailure
+      attr_accessor sub_status: ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetCurationPolicyRequest
+      attr_accessor curation_policy_id: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
+    class GetCurationPolicyResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor last_published_version: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class GetCurationProposalRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor curation_proposal_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetCurationProposalResponse
+      attr_accessor change_set_id: ::String
+      attr_accessor title: ::String
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor revision_id: ::String
+      attr_accessor status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+      attr_accessor status_reason_code: ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor agent_context_id: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      attr_accessor triggering_policies: ::Array[Types::TriggeringPolicy]
+      SENSITIVE: []
+    end
+
+    class GetOntologyInductionRequest
+      attr_accessor ontology_induction_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetOntologyInductionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor status: ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      attr_accessor failure: Types::OntologyInductionFailure
+      attr_accessor ontology_name: ::String
+      attr_accessor ontology_description: ::String
+      attr_accessor ontology_id: ::String
+      attr_accessor ontology_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor seed_ontology_id: ::String
+      attr_accessor prompt: ::String
+      attr_accessor input_config: Types::OntologyInductionInputConfigSummary
+      SENSITIVE: [:prompt]
+    end
+
+    class GetOntologyRequest
+      attr_accessor ontology_id: ::String
+      attr_accessor version: ::String
+      attr_accessor source_format: ("TURTLE")
+      SENSITIVE: []
+    end
+
+    class GetOntologyResponse
+      attr_accessor arn: ::String
+      attr_accessor version: ::String
+      attr_accessor template: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor published_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor derivation_version: ::String
+      attr_accessor id: ::String
+      attr_accessor status: ("DRAFT" | "PUBLISHED")
+      attr_accessor updated_at: ::Time
+      attr_accessor ontology_induction_id: ::String
+      attr_accessor source: ::String
+      attr_accessor source_format: ("TURTLE")
+      attr_accessor revision_id: ::String
+      attr_accessor validation_issues: ::Array[Types::OntologyValidationIssue]
+      SENSITIVE: [:template, :source]
+    end
+
+    class GetResourcePolicyRequest
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetResourcePolicyResponse
+      attr_accessor resource_arn: ::String
+      attr_accessor policy: ::String
+      attr_accessor revision_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetTaskRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason_code: ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+      attr_accessor status_message: ::String
+      attr_accessor statistics: Types::TaskStatistics
+      attr_accessor input_configuration: Types::TaskInputConfigurationSummary
+      attr_accessor outputs: ::Array[Types::TaskOutput]
+      SENSITIVE: [:description, :status_message]
+    end
+
+    class GlueConnectionMapping
+      attr_accessor path: ::Array[Types::PathSegment]
+      attr_accessor glue_connection_arn: ::String
+      SENSITIVE: []
+    end
+
+    class IamRoleAccess
+      attr_accessor role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ImportDataDictionaryTaskConfiguration
+      attr_accessor documents: ::Array[Types::InputDocument]
+      SENSITIVE: []
+    end
+
+    class ImportDataDictionaryTaskSummary
+      attr_accessor documents: ::Array[Types::TaskDocument]
+      SENSITIVE: []
+    end
+
+    class ImportOntologyTaskConfiguration
+      attr_accessor ontologies: ::Array[Types::OntologyReference]
+      SENSITIVE: []
+    end
+
+    class ImportOntologyTaskSummary
+      attr_accessor ontologies: ::Array[Types::OntologyReferenceSummary]
+      SENSITIVE: []
+    end
+
+    class ImportVerifiedQueriesTaskConfiguration
+      attr_accessor documents: ::Array[Types::InputDocument]
+      SENSITIVE: []
+    end
+
+    class ImportVerifiedQueriesTaskSummary
+      attr_accessor documents: ::Array[Types::TaskDocument]
+      SENSITIVE: []
+    end
+
+    class IngestionConfig
+      attr_accessor role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class InputDocument
+      attr_accessor name: ::String
+      attr_accessor content_type: ("CSV" | "JSON" | "YAML" | "MARKDOWN" | "SQL" | "TXT")
+      attr_accessor content: ::String
+      SENSITIVE: [:name, :content]
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class ListAgentContextsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgentContextsResponse
+      attr_accessor items: ::Array[Types::AgentContextSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChangeSetOperationsRequest
+      attr_accessor change_set_id: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChangeSetOperationsResponse
+      attr_accessor items: ::Array[Types::ChangeSetOperation]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChangeSetsRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChangeSetsResponse
+      attr_accessor items: ::Array[Types::ChangeSetSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListConnectionsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListConnectionsResponse
+      attr_accessor items: ::Array[Types::ConnectionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCurationPoliciesRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCurationPoliciesResponse
+      attr_accessor items: ::Array[Types::CurationPolicySummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCurationProposalsRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCurationProposalsResponse
+      attr_accessor items: ::Array[Types::CurationProposalSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOntologiesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOntologiesResponse
+      attr_accessor items: ::Array[Types::OntologySummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOntologyInductionsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOntologyInductionsResponse
+      attr_accessor items: ::Array[Types::OntologyInductionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceRequest
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceResponse
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ListTasksRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+      attr_accessor type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTasksResponse
+      attr_accessor items: ::Array[Types::TaskSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class Message
+      attr_accessor role: ("USER" | "ASSISTANT")
+      attr_accessor content: ::String
+      SENSITIVE: [:content]
+    end
+
+    class NeighborNode
+      attr_accessor node_id: ::String
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      attr_accessor depth: ::Integer
+      attr_accessor path_edges: ::Array[Types::PathEdge]
+      SENSITIVE: [:properties]
+    end
+
+    class OntologyInductionDocument
+      attr_accessor name: ::String
+      attr_accessor content_type: ("PDF" | "TXT" | "MARKDOWN" | "CSV" | "JSON" | "YAML" | "DOC" | "DOCX" | "HTML")
+      attr_accessor content: ::String
+      SENSITIVE: [:name, :content]
+    end
+
+    class OntologyInductionDocumentSummary
+      attr_accessor name: ::String
+      attr_accessor size_bytes: ::Integer
+      attr_accessor content_type: ("PDF" | "TXT" | "MARKDOWN" | "CSV" | "JSON" | "YAML" | "DOC" | "DOCX" | "HTML")
+      SENSITIVE: [:name]
+    end
+
+    class OntologyInductionFailure
+      attr_accessor code: ::String
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
+    class OntologyInductionInputConfig
+      attr_accessor documents: ::Array[Types::OntologyInductionDocument]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Documents < OntologyInductionInputConfig
+      end
+      class Unknown < OntologyInductionInputConfig
+      end
+    end
+
+    class OntologyInductionInputConfigSummary
+      attr_accessor documents: ::Array[Types::OntologyInductionDocumentSummary]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Documents < OntologyInductionInputConfigSummary
+      end
+      class Unknown < OntologyInductionInputConfigSummary
+      end
+    end
+
+    class OntologyInductionSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor ontology_name: ::String
+      attr_accessor ontology_description: ::String
+      attr_accessor ontology_id: ::String
+      attr_accessor ontology_arn: ::String
+      attr_accessor status: ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class OntologyMapping
+      attr_accessor ontology_id: ::String
+      SENSITIVE: []
+    end
+
+    class OntologyReference
+      attr_accessor ontology_id: ::String
+      attr_accessor ontology_version: ::String
+      SENSITIVE: []
+    end
+
+    class OntologyReferenceSummary
+      attr_accessor ontology_arn: ::String
+      attr_accessor ontology_version: ::String
+      SENSITIVE: []
+    end
+
+    class OntologySummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("DRAFT" | "PUBLISHED")
+      attr_accessor updated_at: ::Time
+      attr_accessor ontology_induction_id: ::String
+      attr_accessor default_version: ::String
+      attr_accessor published_at: ::Time
+      attr_accessor node_type_count: ::Integer
+      attr_accessor edge_type_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class OntologyValidationIssue
+      attr_accessor code: ::String
+      attr_accessor message: ::String
+      attr_accessor line: ::Integer
+      attr_accessor subject: ::String
+      SENSITIVE: [:message, :subject]
+    end
+
+    class PathEdge
+      attr_accessor edge_id: Types::EdgeIdentifier
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:properties]
+    end
+
+    class PathSegment
+      attr_accessor level: ::String
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class PutOperation
+      attr_accessor entity: Types::Entity
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:properties]
+    end
+
+    class PutResourcePolicyRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor policy: ::String
+      attr_accessor expected_revision_id: ::String
+      SENSITIVE: []
+    end
+
+    class PutResourcePolicyResponse
+      attr_accessor resource_arn: ::String
+      attr_accessor revision_id: ::String
+      SENSITIVE: []
+    end
+
+    class PutTraceRequest
+      attr_accessor session_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor format: ("OTEL" | "ANTHROPIC" | "BEDROCK_CONVERSE" | "KIRO")
+      attr_accessor trace_documents: ::Array[::String]
+      attr_accessor agent_context_arns: ::Array[::String]
+      attr_accessor trace_metadata: ::Hash[::String, ::String]
+      attr_accessor access_control_config: Types::AccessControlConfig
+      SENSITIVE: [:trace_documents, :trace_metadata]
+    end
+
+    class PutTraceResponse
+      attr_accessor session_id: ::String
+      SENSITIVE: []
+    end
+
+    class Reference
+      attr_accessor node_id: ::String
+      attr_accessor edge_id: Types::EdgeIdentifier
+      attr_accessor document_id: ::String
+      SENSITIVE: []
+    end
+
+    class RejectCurationProposalRequest
+      attr_accessor curation_proposal_id: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class RejectCurationProposalResponse
+      attr_accessor change_set_id: ::String
+      attr_accessor title: ::String
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor revision_id: ::String
+      attr_accessor status: ("PENDING_REVIEW" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "FAILED" | "PUBLISHING" | "ARCHIVED")
+      attr_accessor status_reason_code: ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor agent_context_id: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      attr_accessor triggering_policies: ::Array[Types::TriggeringPolicy]
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ("agent-context" | "connection" | "curation-policy" | "evaluation" | "ontology" | "ontology-induction" | "resource-policy")
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class ResourceSelector
+      attr_accessor path: ::Array[Types::PathSegment]
+      SENSITIVE: []
+    end
+
+    class RetrievalConfiguration
+      attr_accessor max_iterations: ::Integer
+      SENSITIVE: []
+    end
+
+    class RetrievedContext
+      attr_accessor node_id: ::String
+      attr_accessor edge_id: Types::EdgeIdentifier
+      attr_accessor document_id: ::String
+      attr_accessor entity_type: ("NODE" | "EDGE" | "DOCUMENT")
+      attr_accessor summary: ::String
+      attr_accessor content: Types::RetrievedContextContent
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:summary, :properties]
+    end
+
+    class RetrievedContextContent
+      attr_accessor byte_content: ::String
+      attr_accessor text: ::String
+      attr_accessor mime_type: ::String
+      SENSITIVE: [:byte_content, :text]
+    end
+
+    class SearchAgentContextRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor query: ::String
+      attr_accessor filter: Types::SearchFilter
+      attr_accessor search_type: ("KEYWORD" | "SEMANTIC" | "AUTO")
+      SENSITIVE: [:query, :filter]
+    end
+
+    class SearchAgentContextResponse
+      attr_accessor next_token: ::String
+      attr_accessor items: ::Array[Types::SearchAgentContextResultEntity]
+      attr_accessor authorization_required: Types::AuthorizationRequired
+      SENSITIVE: []
+    end
+
+    class SearchAgentContextResultEntity
+      attr_accessor node_id: ::String
+      attr_accessor edge_id: Types::EdgeIdentifier
+      attr_accessor entity_type: ("NODE" | "EDGE")
+      attr_accessor summary: ::String
+      attr_accessor score: ::Float
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:summary, :properties]
+    end
+
+    class SearchFilter
+      attr_accessor equal_to: Types::FilterAttribute
+      attr_accessor not_equal_to: Types::FilterAttribute
+      attr_accessor greater_than: Types::FilterAttribute
+      attr_accessor greater_than_or_equal_to: Types::FilterAttribute
+      attr_accessor less_than: Types::FilterAttribute
+      attr_accessor less_than_or_equal_to: Types::FilterAttribute
+      attr_accessor in: Types::FilterAttribute
+      attr_accessor and_all: ::Array[Types::SearchFilter]
+      attr_accessor unknown: untyped
+      SENSITIVE: [:and_all]
+
+      class EqualTo < SearchFilter
+      end
+      class NotEqualTo < SearchFilter
+      end
+      class GreaterThan < SearchFilter
+      end
+      class GreaterThanOrEqualTo < SearchFilter
+      end
+      class LessThan < SearchFilter
+      end
+      class LessThanOrEqualTo < SearchFilter
+      end
+      class In < SearchFilter
+      end
+      class AndAll < SearchFilter
+      end
+      class Unknown < SearchFilter
+      end
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor service_code: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ("agent-context" | "connection" | "curation-policy" | "evaluation" | "ontology" | "ontology-induction" | "resource-policy")
+      SENSITIVE: []
+    end
+
+    class SqlColumnMetadata
+      attr_accessor name: ::String
+      attr_accessor type: ("BOOLEAN" | "TINYINT" | "SMALLINT" | "INTEGER" | "BIGINT" | "REAL" | "DOUBLE" | "DECIMAL" | "VARCHAR" | "VARBINARY" | "DATE" | "TIME" | "TIMESTAMP" | "INTERVAL" | "ARRAY" | "STRUCT" | "MAP" | "UNKNOWN")
+      attr_accessor type_name: ::String
+      attr_accessor nullable: bool
+      attr_accessor precision: ::Integer
+      attr_accessor scale: ::Integer
+      attr_accessor time_zone: ::String
+      SENSITIVE: [:name]
+    end
+
+    class SqlDataQuery
+      attr_accessor sql: Types::SqlQuery
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Sql < SqlDataQuery
+      end
+      class Unknown < SqlDataQuery
+      end
+    end
+
+    class SqlQuery
+      attr_accessor statement: ::String
+      attr_accessor tables: ::Array[Types::SqlTableReference]
+      SENSITIVE: [:statement]
+    end
+
+    class SqlRow
+      attr_accessor values: ::Array[Types::SqlValue]
+      SENSITIVE: [:values]
+    end
+
+    class SqlTableReference
+      attr_accessor glue_table_arn: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GlueTableArn < SqlTableReference
+      end
+      class Unknown < SqlTableReference
+      end
+    end
+
+    class SqlValue
+      attr_accessor null_value: bool
+      attr_accessor boolean_value: bool
+      attr_accessor long_value: ::Integer
+      attr_accessor double_value: ::Float
+      attr_accessor string_value: ::String
+      attr_accessor blob_value: ::String
+      attr_accessor json_value: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: [:string_value, :json_value]
+
+      class NullValue < SqlValue
+      end
+      class BooleanValue < SqlValue
+      end
+      class LongValue < SqlValue
+      end
+      class DoubleValue < SqlValue
+      end
+      class StringValue < SqlValue
+      end
+      class BlobValue < SqlValue
+      end
+      class JsonValue < SqlValue
+      end
+      class Unknown < SqlValue
+      end
+    end
+
+    class StartOntologyInductionRequest
+      attr_accessor client_token: ::String
+      attr_accessor ontology_name: ::String
+      attr_accessor ontology_description: ::String
+      attr_accessor input_config: Types::OntologyInductionInputConfig
+      attr_accessor seed_ontology_id: ::String
+      attr_accessor prompt: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor ontology_tags: ::Hash[::String, ::String]
+      SENSITIVE: [:prompt]
+    end
+
+    class StartOntologyInductionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor status: ("INDUCING" | "DRAFT" | "FAILED" | "CANCELLED")
+      SENSITIVE: []
+    end
+
+    class StartTaskRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor description: ::String
+      attr_accessor input_configuration: Types::TaskInputConfiguration
+      attr_accessor access_control_config: Types::AccessControlConfig
+      SENSITIVE: [:description]
+    end
+
+    class StartTaskResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason_code: ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+      attr_accessor status_message: ::String
+      attr_accessor statistics: Types::TaskStatistics
+      attr_accessor input_configuration: Types::TaskInputConfigurationSummary
+      attr_accessor outputs: ::Array[Types::TaskOutput]
+      SENSITIVE: [:description, :status_message]
+    end
+
+    class StatusReason
+      attr_accessor code: ("REQUEST_EXPIRED" | "CONNECTION_REMOVED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class StreamRetrievalConfiguration
+      attr_accessor max_iterations: ::Integer
+      SENSITIVE: []
+    end
+
+    class SyncSchedule
+      attr_accessor frequency: ("HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY")
+      attr_accessor cron_expression: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Frequency < SyncSchedule
+      end
+      class CronExpression < SyncSchedule
+      end
+      class Unknown < SyncSchedule
+      end
+    end
+
+    class TagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceResponse < Aws::EmptyStructure
+    end
+
+    class TaskDocument
+      attr_accessor name: ::String
+      attr_accessor size_bytes: ::Integer
+      attr_accessor content_type: ("CSV" | "JSON" | "YAML" | "MARKDOWN" | "SQL" | "TXT")
+      SENSITIVE: [:name]
+    end
+
+    class TaskInputConfiguration
+      attr_accessor import_data_dictionary: Types::ImportDataDictionaryTaskConfiguration
+      attr_accessor import_verified_queries: Types::ImportVerifiedQueriesTaskConfiguration
+      attr_accessor import_ontology: Types::ImportOntologyTaskConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ImportDataDictionary < TaskInputConfiguration
+      end
+      class ImportVerifiedQueries < TaskInputConfiguration
+      end
+      class ImportOntology < TaskInputConfiguration
+      end
+      class Unknown < TaskInputConfiguration
+      end
+    end
+
+    class TaskInputConfigurationSummary
+      attr_accessor import_data_dictionary: Types::ImportDataDictionaryTaskSummary
+      attr_accessor import_verified_queries: Types::ImportVerifiedQueriesTaskSummary
+      attr_accessor import_ontology: Types::ImportOntologyTaskSummary
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ImportDataDictionary < TaskInputConfigurationSummary
+      end
+      class ImportVerifiedQueries < TaskInputConfigurationSummary
+      end
+      class ImportOntology < TaskInputConfigurationSummary
+      end
+      class Unknown < TaskInputConfigurationSummary
+      end
+    end
+
+    class TaskOutput
+      attr_accessor change_set: Types::ChangeSetReference
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ChangeSet < TaskOutput
+      end
+      class Unknown < TaskOutput
+      end
+    end
+
+    class TaskStatistics
+      attr_accessor number_of_documents_analyzed: ::Integer
+      attr_accessor number_of_change_sets_created: ::Integer
+      attr_accessor number_of_change_sets_auto_approved: ::Integer
+      SENSITIVE: []
+    end
+
+    class TaskSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor type: ("IMPORT_DATA_DICTIONARY" | "IMPORT_VERIFIED_QUERIES" | "IMPORT_ONTOLOGY")
+      attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "CANCELLING" | "CANCELLED")
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status_reason_code: ("GRAPH_NOT_ACTIVE" | "ONTOLOGY_INVALID" | "ONTOLOGY_IMPORT_UNAVAILABLE" | "ONTOLOGY_ALREADY_IMPORTED")
+      attr_accessor status_message: ::String
+      attr_accessor statistics: Types::TaskStatistics
+      SENSITIVE: [:description, :status_message]
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor service_code: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class TraceAnalysisConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor trace_analysis_role: ::String
+      attr_accessor include_context_agent_traces: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class TraversalStrategy
+      attr_accessor edge_types: ::Array[::String]
+      attr_accessor direction: ("OUTGOING" | "INCOMING" | "BOTH")
+      attr_accessor max_depth: ::Integer
+      SENSITIVE: []
+    end
+
+    class TraverseAgentContextRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor node_id: ::String
+      attr_accessor traversal_strategy: Types::TraversalStrategy
+      SENSITIVE: []
+    end
+
+    class TraverseAgentContextResponse
+      attr_accessor next_token: ::String
+      attr_accessor items: ::Array[Types::NeighborNode]
+      attr_accessor authorization_required: Types::AuthorizationRequired
+      SENSITIVE: []
+    end
+
+    class TriggeringPolicy
+      attr_accessor policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class TrustedIdentitySource
+      attr_accessor identity_store_arn: ::String
+      attr_accessor identity_provider_arn: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class IdentityStoreArn < TrustedIdentitySource
+      end
+      class IdentityProviderArn < TrustedIdentitySource
+      end
+      class Unknown < TrustedIdentitySource
+      end
+    end
+
+    class UntagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAgentContextRequest
+      attr_accessor agent_context_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor connection_mappings: ::Array[Types::ConnectionMapping]
+      attr_accessor trace_analysis_config: Types::TraceAnalysisConfig
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      attr_accessor entity_resolution_config: Types::EntityResolutionConfig
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
+      SENSITIVE: []
+    end
+
+    class UpdateAgentContextResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor connection_mappings: ::Array[Types::ConnectionMapping]
+      attr_accessor encryption_config: Types::EncryptionConfig
+      attr_accessor trace_analysis_config: Types::TraceAnalysisConfig
+      attr_accessor workforce_sign_in_config: Types::WorkforceSignInConfig
+      attr_accessor entity_resolution_config: Types::EntityResolutionConfig
+      attr_accessor mcp_server_url: ::String
+      attr_accessor trusted_identity_sources: ::Array[Types::TrustedIdentitySource]
+      SENSITIVE: []
+    end
+
+    class UpdateChangeSetRequest
+      attr_accessor change_set_id: ::String
+      attr_accessor agent_context_id: ::String
+      attr_accessor change_set_version: ::Integer
+      attr_accessor client_token: ::String
+      attr_accessor operations_to_remove: ::Array[Types::ChangeSetOperation]
+      SENSITIVE: []
+    end
+
+    class UpdateChangeSetResponse
+      attr_accessor agent_context_id: ::String
+      attr_accessor status: ("DRAFT" | "PENDING" | "AUTHORIZED" | "SUPPRESSED" | "PUBLISHED" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor access_control: ("ACL_RESTRICTED" | "NO_ACL")
+      attr_accessor generated_by: ("DATA_SOURCE_EXTRACTION" | "DATA_SOURCE_INGESTION" | "ENTITY_RESOLUTION" | "ONTOLOGY_GROUNDING" | "TRACE_ANALYSIS" | "IMPORT_DATA_DICTIONARY_TASK" | "IMPORT_VERIFIED_QUERIES_TASK" | "IMPORT_ONTOLOGY_TASK" | "DIRECT_MODIFICATION")
+      attr_accessor status_reason: Types::StatusReason
+      attr_accessor id: ::String
+      attr_accessor change_set_version: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateConnectionRequest
+      attr_accessor connection_id: ::String
+      attr_accessor name: ::String
+      attr_accessor scope: Types::DataSourceScope
+      attr_accessor access_config: Types::AccessConfig
+      attr_accessor sync_schedule: Types::SyncSchedule
+      attr_accessor ingestion_config: Types::IngestionConfig
+      attr_accessor glue_connection_mappings: ::Array[Types::GlueConnectionMapping]
+      attr_accessor publish: bool
+      SENSITIVE: []
+    end
+
+    class UpdateConnectionResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor data_source: Types::DataSourceReference
+      attr_accessor scope: Types::DataSourceScope
+      attr_accessor access_config: Types::AccessConfig
+      attr_accessor sync_schedule: Types::SyncSchedule
+      attr_accessor ingestion_config: Types::IngestionConfig
+      attr_accessor glue_connection_mappings: ::Array[Types::GlueConnectionMapping]
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor failure: Types::ConnectionFailure
+      attr_accessor sub_status: ("GLUE_CONNECTION_CREATED" | "GLUE_CONNECTION_VALIDATED" | "SYNC_JOB_CREATED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class UpdateCurationPolicyRequest
+      attr_accessor client_token: ::String
+      attr_accessor curation_policy_id: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor auto_reject_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateCurationPolicyResponse
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor last_published_version: ::String
+      attr_accessor revision_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor auto_reject_after_seconds: ::Integer
+      attr_accessor description: ::String
+      attr_accessor policy_document: ::String
+      attr_accessor status: ("DRAFT" | "ACTIVE" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class UpdateOperation
+      attr_accessor entity: Types::Entity
+      attr_accessor properties: ::Hash[::String, Types::AnyValue]
+      SENSITIVE: [:properties]
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      attr_accessor reason: ("unknownOperation" | "cannotParse" | "fieldValidationFailed" | "other")
+      attr_accessor field_list: ::Array[Types::ValidationExceptionField]
+      SENSITIVE: []
+    end
+
+    class ValidationExceptionField
+      attr_accessor name: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class WorkforceSignInConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sign_in_url: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticRetrieveStreamOutput < Enumerator[untyped, untyped]
+      def event_types: () -> [:trace_event, :response_event, :result, :access_denied_exception, :resource_not_found_exception, :internal_server_exception]
+    end
+  end
+end

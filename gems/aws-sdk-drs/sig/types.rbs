@@ -1141,10 +1141,10 @@ module Aws::Drs
     class ReplicationConfigurationReplicatedDisk
       attr_accessor device_name: ::String
       attr_accessor is_boot_disk: bool
-      attr_accessor staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "SC1" | "ST1" | "STANDARD")
+      attr_accessor staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "IO2" | "SC1" | "ST1" | "STANDARD")
       attr_accessor iops: ::Integer
       attr_accessor throughput: ::Integer
-      attr_accessor optimized_staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "SC1" | "ST1" | "STANDARD")
+      attr_accessor optimized_staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "IO2" | "SC1" | "ST1" | "STANDARD")
       SENSITIVE: []
     end
 
@@ -1278,6 +1278,7 @@ module Aws::Drs
       attr_accessor reversed_direction_source_server_arn: ::String
       attr_accessor source_network_id: ::String
       attr_accessor agent_version: ::String
+      attr_accessor multi_az_enabled_type: ("MULTI_AZ_ENABLED_VOLUME")
       SENSITIVE: [:tags]
     end
 

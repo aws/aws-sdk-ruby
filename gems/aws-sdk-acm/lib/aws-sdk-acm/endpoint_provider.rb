@@ -18,19 +18,16 @@ module Aws::ACM
           if Aws::Endpoints::Matchers.set?(parameters.endpoint)
             return Aws::Endpoints::Endpoint.new(url: "#{parameters.endpoint}")
           end
-          if Aws::Endpoints::Matchers.string_equals?(Aws::Endpoints::Matchers.attr(partition_result, "name"), "aws")
-            if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true)
-              raise ArgumentError, "FIPS endpoints are not available for ACME operations"
-            end
-            return Aws::Endpoints::Endpoint.new(url: "https://acm-acme.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
+          if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true)
+            raise ArgumentError, "FIPS endpoints are not available for ACME operations"
           end
-          if Aws::Endpoints::Matchers.string_equals?(Aws::Endpoints::Matchers.attr(partition_result, "name"), "aws-us-gov")
-            if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true)
-              raise ArgumentError, "FIPS endpoints are not available for ACME operations"
-            end
-            return Aws::Endpoints::Endpoint.new(url: "https://acm-acme.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
+          return Aws::Endpoints::Endpoint.new(url: "https://acm-acme.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
+        end
+        if Aws::Endpoints::Matchers.string_equals?(parameters.service_type, "ACM-INVENTORY")
+          if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true)
+            return Aws::Endpoints::Endpoint.new(url: "https://acm-inventory-fips.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
           end
-          raise ArgumentError, "ACME operations are only available in the aws and aws-us-gov partitions"
+          return Aws::Endpoints::Endpoint.new(url: "https://acm-inventory.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
         end
         if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true) && Aws::Endpoints::Matchers.boolean_equals?(parameters.use_dual_stack, true)
           return Aws::Endpoints::Endpoint.new(url: "https://acm-fips.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")

@@ -84,6 +84,7 @@ module Aws::MediaTailor
       attr_accessor scheduled_start_time_millis: ::Integer
       attr_accessor ad_breaks: ::Array[Types::AdBreak]
       attr_accessor duration_millis: ::Integer
+      attr_accessor scte_35_markers: Types::Scte35Markers
       SENSITIVE: []
     end
 
@@ -290,6 +291,7 @@ module Aws::MediaTailor
       attr_accessor source_location_name: ::String
       attr_accessor vod_source_name: ::String
       attr_accessor audience_media: ::Array[Types::AudienceMedia]
+      attr_accessor scte_35_markers: Types::Scte35Markers
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
@@ -307,6 +309,7 @@ module Aws::MediaTailor
       attr_accessor clip_range: Types::ClipRange
       attr_accessor duration_millis: ::Integer
       attr_accessor audience_media: ::Array[Types::AudienceMedia]
+      attr_accessor scte_35_markers: Types::Scte35Markers
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
@@ -520,6 +523,7 @@ module Aws::MediaTailor
       attr_accessor clip_range: Types::ClipRange
       attr_accessor duration_millis: ::Integer
       attr_accessor audience_media: ::Array[Types::AudienceMedia]
+      attr_accessor scte_35_markers: Types::Scte35Markers
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
@@ -978,6 +982,12 @@ module Aws::MediaTailor
       SENSITIVE: []
     end
 
+    class ProgramStartEndMarkers
+      attr_accessor segmentation_upid_type: ::Integer
+      attr_accessor segmentation_upid: ::String
+      SENSITIVE: []
+    end
+
     class PutChannelPolicyRequest
       attr_accessor channel_name: ::String
       attr_accessor policy: ::String
@@ -1144,6 +1154,12 @@ module Aws::MediaTailor
       attr_accessor source_location_name: ::String
       attr_accessor vod_source_name: ::String
       attr_accessor audiences: ::Array[::String]
+      attr_accessor scte_35_markers: Types::Scte35Markers
+      SENSITIVE: []
+    end
+
+    class Scte35Markers
+      attr_accessor program_start_end_markers: Types::ProgramStartEndMarkers
       SENSITIVE: []
     end
 
@@ -1314,6 +1330,7 @@ module Aws::MediaTailor
       attr_accessor program_name: ::String
       attr_accessor schedule_configuration: Types::UpdateProgramScheduleConfiguration
       attr_accessor audience_media: ::Array[Types::AudienceMedia]
+      attr_accessor scte_35_markers: Types::Scte35Markers
       SENSITIVE: []
     end
 
@@ -1330,6 +1347,7 @@ module Aws::MediaTailor
       attr_accessor duration_millis: ::Integer
       attr_accessor scheduled_start_time: ::Time
       attr_accessor audience_media: ::Array[Types::AudienceMedia]
+      attr_accessor scte_35_markers: Types::Scte35Markers
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end

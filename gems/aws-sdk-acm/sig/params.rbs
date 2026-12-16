@@ -66,7 +66,8 @@ module Aws
               validation_method: ("EMAIL" | "DNS" | "HTTP")?,
               certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")?,
               acme_endpoint_arn: ::String?,
-              acme_account_id: ::String?
+              acme_account_id: ::String?,
+              root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")?
             }?
           }?
         }
@@ -115,7 +116,8 @@ module Aws
               validation_method: ("EMAIL" | "DNS" | "HTTP")?,
               certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")?,
               acme_endpoint_arn: ::String?,
-              acme_account_id: ::String?
+              acme_account_id: ::String?,
+              root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")?
             }?
           }?
         }
@@ -167,7 +169,8 @@ module Aws
             validation_method: ("EMAIL" | "DNS" | "HTTP")?,
             certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")?,
             acme_endpoint_arn: ::String?,
-            acme_account_id: ::String?
+            acme_account_id: ::String?,
+            root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")?
           }?
         }?
       }?,
@@ -210,8 +213,159 @@ module Aws
           validation_method: ("EMAIL" | "DNS" | "HTTP")?,
           certificate_key_pair_origin: ("AWS_MANAGED" | "ACME" | "CUSTOMER_PROVIDED")?,
           acme_endpoint_arn: ::String?,
-          acme_account_id: ::String?
+          acme_account_id: ::String?,
+          root_hierarchy_type: ("N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED")?
         }?
+      }?
+    }
+
+      type inventory_filter_statement = {
+      and: Array[
+        {
+          and: untyped?,
+          or: untyped?,
+          not: untyped?,
+          filter: {
+            identifier: ::String?,
+            material_type: ("X509_CERTIFICATE")?,
+            account_id: ::String?,
+            region: ::String?,
+            issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")?,
+            key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")?,
+            usage_status: ("IN_USE" | "NOT_IN_USE")?,
+            issuer: ::String?,
+            domain: {
+              value: ::String,
+              match: ("EQUALS" | "IN_DOMAIN" | "CONTAINS")
+            }?,
+            not_after: {
+              after: ::Time?,
+              before: ::Time?
+            }?,
+            related_resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")?,
+            highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")?,
+            acm_certificate_arn: {
+              value: ::String,
+              match: ("CURRENT" | "ANY")
+            }?,
+            pca_certificate_arn: ::String?,
+            pca_certificate_authority_arn: {
+              value: ::String,
+              relationship: ("ISSUED_BY" | "CA_CERTIFICATE")
+            }?,
+            issuer_words: ::String?,
+            signature_algorithm: ::String?
+          }?
+        }
+      ]?,
+      or: Array[
+        {
+          and: untyped?,
+          or: untyped?,
+          not: untyped?,
+          filter: {
+            identifier: ::String?,
+            material_type: ("X509_CERTIFICATE")?,
+            account_id: ::String?,
+            region: ::String?,
+            issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")?,
+            key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")?,
+            usage_status: ("IN_USE" | "NOT_IN_USE")?,
+            issuer: ::String?,
+            domain: {
+              value: ::String,
+              match: ("EQUALS" | "IN_DOMAIN" | "CONTAINS")
+            }?,
+            not_after: {
+              after: ::Time?,
+              before: ::Time?
+            }?,
+            related_resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")?,
+            highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")?,
+            acm_certificate_arn: {
+              value: ::String,
+              match: ("CURRENT" | "ANY")
+            }?,
+            pca_certificate_arn: ::String?,
+            pca_certificate_authority_arn: {
+              value: ::String,
+              relationship: ("ISSUED_BY" | "CA_CERTIFICATE")
+            }?,
+            issuer_words: ::String?,
+            signature_algorithm: ::String?
+          }?
+        }
+      ]?,
+      not: {
+        and: Array[
+          untyped
+        ]?,
+        or: Array[
+          untyped
+        ]?,
+        not: untyped?,
+        filter: {
+          identifier: ::String?,
+          material_type: ("X509_CERTIFICATE")?,
+          account_id: ::String?,
+          region: ::String?,
+          issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")?,
+          key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")?,
+          usage_status: ("IN_USE" | "NOT_IN_USE")?,
+          issuer: ::String?,
+          domain: {
+            value: ::String,
+            match: ("EQUALS" | "IN_DOMAIN" | "CONTAINS")
+          }?,
+          not_after: {
+            after: ::Time?,
+            before: ::Time?
+          }?,
+          related_resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")?,
+          highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")?,
+          acm_certificate_arn: {
+            value: ::String,
+            match: ("CURRENT" | "ANY")
+          }?,
+          pca_certificate_arn: ::String?,
+          pca_certificate_authority_arn: {
+            value: ::String,
+            relationship: ("ISSUED_BY" | "CA_CERTIFICATE")
+          }?,
+          issuer_words: ::String?,
+          signature_algorithm: ::String?
+        }?
+      }?,
+      filter: {
+        identifier: ::String?,
+        material_type: ("X509_CERTIFICATE")?,
+        account_id: ::String?,
+        region: ::String?,
+        issuance_type: ("AMAZON_ISSUED" | "PRIVATE_CA_ISSUED" | "IMPORTED" | "EXTERNAL" | "PRIVATE_CA_DIRECT")?,
+        key_algorithm: ("RSA_1024" | "RSA_2048" | "RSA_3072" | "RSA_4096" | "EC_prime256v1" | "EC_secp384r1" | "EC_secp521r1" | "ED25519" | "ED448" | "OTHER")?,
+        usage_status: ("IN_USE" | "NOT_IN_USE")?,
+        issuer: ::String?,
+        domain: {
+          value: ::String,
+          match: ("EQUALS" | "IN_DOMAIN" | "CONTAINS")
+        }?,
+        not_after: {
+          after: ::Time?,
+          before: ::Time?
+        }?,
+        related_resource_type: ("ACM_CERTIFICATE" | "PCA_CERTIFICATE" | "PCA_CERTIFICATE_AUTHORITY")?,
+        highest_finding_severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")?,
+        acm_certificate_arn: {
+          value: ::String,
+          match: ("CURRENT" | "ANY")
+        }?,
+        pca_certificate_arn: ::String?,
+        pca_certificate_authority_arn: {
+          value: ::String,
+          relationship: ("ISSUED_BY" | "CA_CERTIFICATE")
+        }?,
+        issuer_words: ::String?,
+        signature_algorithm: ::String?
       }?
     }
 

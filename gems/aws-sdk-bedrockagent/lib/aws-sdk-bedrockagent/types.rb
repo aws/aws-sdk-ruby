@@ -2604,6 +2604,24 @@ module Aws::BedrockAgent
     #   for the knowledge base.
     #   @return [Types::StorageConfiguration]
     #
+    # @!attribute [rw] user_context_mode_for_retrieval
+    #   Specifies the end-user identity that you want the knowledge base to
+    #   use to filter retrieval results by document access controls. If you
+    #   don't specify a value, the knowledge base uses `API_INPUT_ONLY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] trusted_identity_sources
+    #   Specifies up to 5 identity sources that you want the knowledge base
+    #   to trust for identity-enhanced sessions. An identity source is an
+    #   AWS IAM Identity Center identity store or an AWS Identity and Access
+    #   Management (IAM) identity provider.
+    #
+    #   By default, the knowledge base trusts sessions from an identity
+    #   store or identity provider in your account. Use this list to also
+    #   trust identity sources in other accounts. The list applies only when
+    #   `userContextModeForRetrieval` isn't `API_INPUT_ONLY`.
+    #   @return [Array<Types::TrustedIdentitySource>]
+    #
     # @!attribute [rw] tags
     #   Specify the key-value pairs for the tags that you want to attach to
     #   your knowledge base in this object.
@@ -2618,6 +2636,8 @@ module Aws::BedrockAgent
       :role_arn,
       :knowledge_base_configuration,
       :storage_configuration,
+      :user_context_mode_for_retrieval,
+      :trusted_identity_sources,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -6907,6 +6927,17 @@ module Aws::BedrockAgent
     #   retry the update from `UPDATE_UNSUCCESSFUL`.
     #   @return [Array<Types::MetadataConfiguration>]
     #
+    # @!attribute [rw] user_context_mode_for_retrieval
+    #   The end-user identity that your knowledge base uses to filter
+    #   retrieval results by document access controls.
+    #   @return [String]
+    #
+    # @!attribute [rw] trusted_identity_sources
+    #   The identity sources that your knowledge base trusts for
+    #   identity-enhanced sessions, in addition to identity sources in your
+    #   account.
+    #   @return [Array<Types::TrustedIdentitySource>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/KnowledgeBase AWS API Documentation
     #
     class KnowledgeBase < Struct.new(
@@ -6921,7 +6952,9 @@ module Aws::BedrockAgent
       :created_at,
       :updated_at,
       :failure_reasons,
-      :metadata_configurations)
+      :metadata_configurations,
+      :user_context_mode_for_retrieval,
+      :trusted_identity_sources)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11774,6 +11807,42 @@ module Aws::BedrockAgent
       include Aws::Structure
     end
 
+    # An identity source that you want a knowledge base to trust for
+    # identity-enhanced sessions. Specify exactly one of `identityStoreArn`
+    # or `identityProviderArn`.
+    #
+    # @note TrustedIdentitySource is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note TrustedIdentitySource is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of TrustedIdentitySource corresponding to the set member.
+    #
+    # @!attribute [rw] identity_store_arn
+    #   The Amazon Resource Name (ARN) of an AWS IAM Identity Center
+    #   identity store. The knowledge base trusts sessions whose user comes
+    #   from this identity store.
+    #   @return [String]
+    #
+    # @!attribute [rw] identity_provider_arn
+    #   The Amazon Resource Name (ARN) of an AWS Identity and Access
+    #   Management (IAM) Security Assertion Markup Language (SAML) or OpenID
+    #   Connect (OIDC) identity provider. The knowledge base trusts sessions
+    #   that are federated through this identity provider.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/TrustedIdentitySource AWS API Documentation
+    #
+    class TrustedIdentitySource < Struct.new(
+      :identity_store_arn,
+      :identity_provider_arn,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class IdentityStoreArn < TrustedIdentitySource; end
+      class IdentityProviderArn < TrustedIdentitySource; end
+      class Unknown < TrustedIdentitySource; end
+    end
+
     # Details about an unfulfilled node input with no valid connections.
     #
     # @!attribute [rw] node
@@ -12716,6 +12785,23 @@ module Aws::BedrockAgent
     #   change.
     #   @return [Array<Types::MetadataConfiguration>]
     #
+    # @!attribute [rw] user_context_mode_for_retrieval
+    #   Specifies the end-user identity that you want the knowledge base to
+    #   use to filter retrieval results by document access controls. If you
+    #   don't specify a value, the knowledge base keeps its current value.
+    #   @return [String]
+    #
+    # @!attribute [rw] trusted_identity_sources
+    #   Specifies up to 5 identity sources that you want the knowledge base
+    #   to trust for identity-enhanced sessions. An identity source is an
+    #   AWS IAM Identity Center identity store or an AWS Identity and Access
+    #   Management (IAM) identity provider.
+    #
+    #   The list that you specify replaces the existing list. To remove all
+    #   identity sources, specify an empty list. If you don't specify a
+    #   list, the knowledge base keeps its current identity sources.
+    #   @return [Array<Types::TrustedIdentitySource>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/UpdateKnowledgeBaseRequest AWS API Documentation
     #
     class UpdateKnowledgeBaseRequest < Struct.new(
@@ -12725,7 +12811,9 @@ module Aws::BedrockAgent
       :role_arn,
       :knowledge_base_configuration,
       :storage_configuration,
-      :metadata_configurations)
+      :metadata_configurations,
+      :user_context_mode_for_retrieval,
+      :trusted_identity_sources)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -822,7 +822,7 @@ module Aws::Ivschat
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/ivs/latest/userguide/service-quotas.html
+    #   [1]: https://docs.aws.amazon.com/ivs/latest/ChatUserGuide/service-quotas.html
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ivschat-2020-07-14/MessageReviewHandler AWS API Documentation
@@ -950,7 +950,7 @@ module Aws::Ivschat
     #
     # @!attribute [rw] attributes
     #   Application-defined metadata to attach to the event sent to clients.
-    #   The maximum length of the metadata is 1 KB total.
+    #   The maximum length of the metadata is 4 KB total.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ivschat-2020-07-14/SendEventRequest AWS API Documentation
@@ -1058,12 +1058,11 @@ module Aws::Ivschat
     #   @return [String]
     #
     # @!attribute [rw] tag_keys
-    #   Array of tags to be removed. Array of maps, each of the form
-    #   `string:string (key:value)`. See [Best practices and strategies][1]
-    #   in *Tagging Amazon Web Services Resources and Tag Editor* for
-    #   details, including restrictions that apply to tags and "Tag naming
-    #   limits and requirements"; Amazon IVS Chat has no constraints beyond
-    #   what is documented there.
+    #   Array of tag keys (strings) for the tags to be removed. See [Best
+    #   practices and strategies][1] in *Tagging Amazon Web Services
+    #   Resources and Tag Editor* for details, including restrictions that
+    #   apply to tags and "Tag naming limits and requirements"; Amazon IVS
+    #   Chat has no constraints on tags beyond what is documented there.
     #
     #
     #

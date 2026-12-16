@@ -574,10 +574,7 @@ module Aws
                           display_name: ::String,
                           ?description: ::String,
                           ?default_budget_action: ("NONE" | "STOP_SCHEDULING_AND_COMPLETE_TASKS" | "STOP_SCHEDULING_AND_CANCEL_TASKS"),
-                          ?job_attachment_settings: {
-                            s3_bucket_name: ::String,
-                            root_prefix: ::String
-                          },
+                          ?job_attachment_settings: Params::job_attachment_settings,
                           ?role_arn: ::String,
                           ?job_run_as_user: Params::job_run_as_user,
                           ?required_file_system_location_names: Array[::String],
@@ -1849,7 +1846,7 @@ module Aws
                                                    end_time: ::Time,
                                                    ?timezone: ::String,
                                                    ?period: ("HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY"),
-                                                   group_by: Array[("QUEUE_ID" | "FLEET_ID" | "JOB_ID" | "USER_ID" | "USAGE_TYPE" | "INSTANCE_TYPE" | "LICENSE_PRODUCT")],
+                                                   group_by: Array[("QUEUE_ID" | "FLEET_ID" | "JOB_ID" | "USER_ID" | "USAGE_TYPE" | "INSTANCE_TYPE" | "LICENSE_PRODUCT" | "REGION")],
                                                    statistics: Array[("SUM" | "MIN" | "MAX" | "AVG")]
                                                  ) -> _StartSessionsStatisticsAggregationResponseSuccess
                                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartSessionsStatisticsAggregationResponseSuccess
@@ -2007,10 +2004,7 @@ module Aws
                           ?display_name: ::String,
                           ?description: ::String,
                           ?default_budget_action: ("NONE" | "STOP_SCHEDULING_AND_COMPLETE_TASKS" | "STOP_SCHEDULING_AND_CANCEL_TASKS"),
-                          ?job_attachment_settings: {
-                            s3_bucket_name: ::String,
-                            root_prefix: ::String
-                          },
+                          ?job_attachment_settings: Params::job_attachment_settings,
                           ?role_arn: ::String,
                           ?job_run_as_user: Params::job_run_as_user,
                           ?required_file_system_location_names_to_add: Array[::String],

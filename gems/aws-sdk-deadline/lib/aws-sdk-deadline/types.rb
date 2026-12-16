@@ -130,7 +130,9 @@ module Aws::Deadline
     #   accelerators and specify `latest` for some and leave others blank,
     #   Amazon Web Services Deadline Cloud raises an exception.
     #
-    #   All accelerator types support `grid:r595` and `grid:r580`.
+    #   Most accelerator types support `grid:r595` and `grid:r580`. The
+    #   `rtx-pro-4500` accelerator requires the `latest` runtime and does
+    #   not support setting `grid:r595` or `grid:r580` directly.
     #
     #    All accelerators in a fleet must use the same runtime version. You
     #   cannot mix different runtime versions within a single fleet.
@@ -6474,13 +6476,20 @@ module Aws::Deadline
     #   The instance type of the host EC2 instance.
     #   @return [String]
     #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region (for example, `us-west-2`) in which
+    #   the host is running. For a worker in a multi-Region fleet, this can
+    #   differ from the Region of the fleet's farm.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/HostPropertiesResponse AWS API Documentation
     #
     class HostPropertiesResponse < Struct.new(
       :ip_addresses,
       :host_name,
       :ec2_instance_arn,
-      :ec2_instance_type)
+      :ec2_instance_type,
+      :region)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6591,11 +6600,22 @@ module Aws::Deadline
     #   The root prefix.
     #   @return [String]
     #
+    # @!attribute [rw] multi_region_settings
+    #   The job attachment storage for additional Amazon Web Services
+    #   Regions when the queue is associated with a multi-Region fleet.
+    #   Workers in each additional Region read job attachments data from the
+    #   bucket configured for that Region instead of accessing the home
+    #   Region's bucket. If not provided, the queue has no
+    #   additional-Region job attachment storage and can't be associated
+    #   with a multi-Region fleet.
+    #   @return [Types::MultiRegionJobAttachmentSettings]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/JobAttachmentSettings AWS API Documentation
     #
     class JobAttachmentSettings < Struct.new(
       :s3_bucket_name,
-      :root_prefix)
+      :root_prefix,
+      :multi_region_settings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9232,6 +9252,49 @@ module Aws::Deadline
       include Aws::Structure
     end
 
+    # Defines how a multi-Region service managed Amazon EC2 fleet selects
+    # the Amazon Web Services Regions in which it launches workers.
+    #
+    # @note MultiRegionConfiguration is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note MultiRegionConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of MultiRegionConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] region_selection
+    #   Specifies the Amazon Web Services Regions in which the fleet can
+    #   launch workers in addition to the Region of the fleet's farm.
+    #   @return [Types::RegionSelectionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/MultiRegionConfiguration AWS API Documentation
+    #
+    class MultiRegionConfiguration < Struct.new(
+      :region_selection,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class RegionSelection < MultiRegionConfiguration; end
+      class Unknown < MultiRegionConfiguration; end
+    end
+
+    # Describes where a queue's job attachments data is stored across
+    # additional Amazon Web Services Regions for use with a multi-Region
+    # fleet.
+    #
+    # @!attribute [rw] regions
+    #   The per-Region job attachment storage settings. When the queue is
+    #   associated with a multi-Region fleet, every additional Region of the
+    #   fleet must have an entry.
+    #   @return [Array<Types::RegionalJobAttachmentSetting>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/MultiRegionJobAttachmentSettings AWS API Documentation
+    #
+    class MultiRegionJobAttachmentSettings < Struct.new(
+      :regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The details of a filtered search for parameters.
     #
     # @!attribute [rw] name
@@ -9659,6 +9722,67 @@ module Aws::Deadline
       :created_by,
       :updated_at,
       :updated_by)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Identifies an Amazon Web Services Region in which a multi-Region fleet
+    # can launch workers.
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region (for example, `us-west-2`) in which
+    #   the fleet can launch workers.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/RegionConfiguration AWS API Documentation
+    #
+    class RegionConfiguration < Struct.new(
+      :region)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configures multi-Region selection using an explicit list of additional
+    # Amazon Web Services Regions, beyond the Region of the fleet's farm.
+    #
+    # @!attribute [rw] regions
+    #   The list of additional Amazon Web Services Regions in which the
+    #   fleet can launch workers. Each entry identifies one Region. To make
+    #   the fleet single-Region, omit `multiRegionConfiguration`.
+    #   @return [Array<Types::RegionConfiguration>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/RegionSelectionConfiguration AWS API Documentation
+    #
+    class RegionSelectionConfiguration < Struct.new(
+      :regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The job attachments storage settings for a single additional Amazon
+    # Web Services Region, including the Amazon S3 bucket name and an
+    # optional Amazon S3 prefix.
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region (for example, `us-west-2`) that these
+    #   job attachments storage settings apply to.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_bucket_name
+    #   The Amazon S3 bucket name for job attachments storage in this
+    #   Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] root_prefix
+    #   The root prefix for job attachments storage in this Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/RegionalJobAttachmentSetting AWS API Documentation
+    #
+    class RegionalJobAttachmentSetting < Struct.new(
+      :region,
+      :s3_bucket_name,
+      :root_prefix)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10290,6 +10414,12 @@ module Aws::Deadline
     #   fleet.
     #   @return [Types::ServiceManagedEc2AutoScalingConfiguration]
     #
+    # @!attribute [rw] multi_region_configuration
+    #   The multi-Region configuration for the service managed Amazon EC2
+    #   fleet, which controls the Amazon Web Services Regions in which the
+    #   fleet can launch workers.
+    #   @return [Types::MultiRegionConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/ServiceManagedEc2FleetConfiguration AWS API Documentation
     #
     class ServiceManagedEc2FleetConfiguration < Struct.new(
@@ -10298,7 +10428,8 @@ module Aws::Deadline
       :vpc_configuration,
       :storage_profile_id,
       :persistent_volume_configuration,
-      :auto_scaling_configuration)
+      :auto_scaling_configuration,
+      :multi_region_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10776,6 +10907,11 @@ module Aws::Deadline
     #   The end time for the aggregation.
     #   @return [Time]
     #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region (for example, `us-west-2`) in which
+    #   the usage occurred.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/deadline-2023-10-12/Statistics AWS API Documentation
     #
     class Statistics < Struct.new(
@@ -10791,7 +10927,8 @@ module Aws::Deadline
       :cost_in_usd,
       :runtime_in_seconds,
       :aggregation_start_time,
-      :aggregation_end_time)
+      :aggregation_end_time,
+      :region)
       SENSITIVE = []
       include Aws::Structure
     end

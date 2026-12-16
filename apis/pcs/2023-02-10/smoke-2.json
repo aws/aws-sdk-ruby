@@ -49,45 +49,16 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetCluster_AccessDeniedException",
-    "operationName" : "GetCluster",
+    "id" : "GetQueueFailure_AccessDeniedException",
+    "operationName" : "GetQueue",
     "input" : {
-      "clusterIdentifier" : "pcs_donotexist"
+      "clusterIdentifier" : "pcs_donotexist",
+      "queueIdentifier" : "pcs_donotexist"
     },
     "expectation" : {
       "failure" : {
         "errorId" : "AccessDeniedException"
       }
-    },
-    "config" : {
-      "region" : "us-west-2",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "UpdateCluster_AccessDeniedException",
-    "operationName" : "UpdateCluster",
-    "input" : {
-      "clusterIdentifier" : "pcs_donotexist"
-    },
-    "expectation" : {
-      "failure" : {
-        "errorId" : "AccessDeniedException"
-      }
-    },
-    "config" : {
-      "region" : "us-west-2",
-      "useFips" : false,
-      "useDualstack" : false,
-      "useAccountIdRouting" : true
-    }
-  }, {
-    "id" : "ListClustersSuccess",
-    "operationName" : "ListClusters",
-    "input" : { },
-    "expectation" : {
-      "success" : { }
     },
     "config" : {
       "region" : "us-west-2",
@@ -131,11 +102,40 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "GetQueueFailure_AccessDeniedException",
-    "operationName" : "GetQueue",
+    "id" : "GetCluster_AccessDeniedException",
+    "operationName" : "GetCluster",
     "input" : {
-      "clusterIdentifier" : "pcs_donotexist",
-      "queueIdentifier" : "pcs_donotexist"
+      "clusterIdentifier" : "pcs_donotexist"
+    },
+    "expectation" : {
+      "failure" : {
+        "errorId" : "AccessDeniedException"
+      }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "ListClustersSuccess",
+    "operationName" : "ListClusters",
+    "input" : { },
+    "expectation" : {
+      "success" : { }
+    },
+    "config" : {
+      "region" : "us-west-2",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  }, {
+    "id" : "UpdateCluster_AccessDeniedException",
+    "operationName" : "UpdateCluster",
+    "input" : {
+      "clusterIdentifier" : "pcs_donotexist"
     },
     "expectation" : {
       "failure" : {

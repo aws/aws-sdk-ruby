@@ -16,7 +16,7 @@ module Aws
         end
       end
 
-      describe '#upload', :jruby_flaky do
+      describe '#upload' do
         let(:temp_dir) { Dir.mktmpdir }
 
         before do
@@ -45,9 +45,9 @@ module Aws
 
         it 'can be aborted mid-upload' do
           call_count = 0
+          mutex = Mutex.new
           allow(client).to receive(:put_object) do
-            call_count += 1
-            uploader.abort if call_count == 2
+            uploader.abort if mutex.synchronize { (call_count += 1) == 2 }
           end
 
           expect do
@@ -131,6 +131,17 @@ module Aws
             expect(result[:completed_uploads]).to eq(4)
           end
 
+          it 'applies only to files when uploading recursively' do
+            uploaded_keys = []
+            mutex = Mutex.new
+            allow(client).to receive(:put_object) { |p| mutex.synchronize { uploaded_keys << p[:key] } }
+            filter_callback = ->(_path, file) { File.extname(file) == '.jpg' }
+            result = uploader.upload(temp_dir, 'test-bucket', recursive: true, filter_callback: filter_callback)
+
+            expect(uploaded_keys).to contain_exactly('images/photo1.jpg', 'images/thumbnails/thumb.jpg')
+            expect(result[:completed_uploads]).to eq(2)
+          end
+
           it 'raises instead of hanging when the callback raises a non-StandardError',
              thread_report_on_exception: false do
             filter_callback = ->(_path, file) { file == 'medium.log' ? raise(SystemStackError, 'filter failed') : true }
@@ -140,7 +151,7 @@ module Aws
           end
         end
 
-        context 'request callbacks', :jruby_flaky do
+        context 'request callbacks' do
           it 'modifies upload parameters' do
             uploaded_params = []
             mutex = Mutex.new
@@ -155,6 +166,87 @@ module Aws
           end
         end
 
+      end
+
+      describe '#upload when the tree changes during a follow_symlinks: false upload' do
+        let(:source_dir) { Dir.mktmpdir }
+        let(:outside_dir) { Dir.mktmpdir }
+        let(:sub_dir) { File.join(source_dir, 'sub') }
+        let(:uploaded_bodies) { [] }
+
+        before do
+          Dir.mkdir(sub_dir)
+          File.write(File.join(source_dir, 'root.txt'), 'public root')
+          File.write(File.join(sub_dir, 'file.txt'), 'public sub')
+          File.write(File.join(outside_dir, 'root.txt'), 'SECRET')
+          File.write(File.join(outside_dir, 'file.txt'), 'SECRET')
+          mutex = Mutex.new
+          allow(client).to receive(:put_object) { |p| mutex.synchronize { uploaded_bodies << p[:body].read } }
+        end
+
+        after do
+          FileUtils.rm_rf(source_dir)
+          FileUtils.rm_rf(outside_dir)
+        end
+
+        def replace_with_symlink(path, target)
+          File.rename(path, "#{path}.orig")
+          File.symlink(target, path)
+        end
+
+        it 'uploads the contents of the listed files' do
+          result = uploader.upload(source_dir, 'test-bucket', recursive: true)
+
+          expect(result).to eq(completed_uploads: 2, failed_uploads: 0)
+          expect(uploaded_bodies).to contain_exactly('public root', 'public sub')
+        end
+
+        it 'does not read through a directory replaced with a symbolic link before it is listed' do
+          allow(Dir).to receive(:each_child).and_wrap_original do |m, dir, *args, &block|
+            replace_with_symlink(sub_dir, outside_dir) if dir == sub_dir
+            m.call(dir, *args, &block)
+          end
+
+          result = uploader.upload(source_dir, 'test-bucket', recursive: true, ignore_failure: true)
+
+          expect(uploaded_bodies).to eq(['public root'])
+          expect(result[:failed_uploads]).to eq(2)
+          expect(result[:errors].map(&:message)).to all(match(/is not a directory or is a symbolic link/))
+        end
+
+        it 'does not read through a file replaced with a symbolic link after it is listed' do
+          request_callback = lambda do |path, params|
+            replace_with_symlink(path, File.join(outside_dir, 'root.txt')) if path.end_with?('root.txt')
+            params
+          end
+
+          result = uploader.upload(source_dir, 'test-bucket', request_callback: request_callback, ignore_failure: true)
+
+          expect(uploaded_bodies).to be_empty
+          expect(result[:failed_uploads]).to eq(1)
+          expect(result[:errors].first).to be_a(Errno::ELOOP)
+        end
+
+        it 'fails a multipart upload whose file is replaced with a symbolic link after it is opened' do
+          large_path = File.join(source_dir, 'large.bin')
+          File.write(large_path, 'a' * MultipartFileUploader::MIN_PART_SIZE)
+          File.delete(File.join(source_dir, 'root.txt'))
+          client.stub_responses(:create_multipart_upload, lambda { |_context|
+            link = "#{large_path}.link"
+            File.symlink(File.join(outside_dir, 'root.txt'), link)
+            File.rename(link, large_path)
+            { upload_id: 'upload-id' }
+          })
+          expect(client).to receive(:abort_multipart_upload).and_call_original
+
+          result = uploader.upload(
+            source_dir, 'test-bucket', multipart_threshold: MultipartFileUploader::MIN_PART_SIZE, ignore_failure: true
+          )
+
+          expect(result[:failed_uploads]).to eq(1)
+          expect(result[:errors].first).to be_a(MultipartUploadError)
+          expect(result[:errors].first.message).to match(/no longer refers to the file being uploaded/)
+        end
       end
     end
   end

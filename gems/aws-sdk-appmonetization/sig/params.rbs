@@ -1,0 +1,117 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module AppMonetization
+    module Params
+      type developer_address = {
+      street1: ::String,
+      street2: ::String?,
+      city: ::String,
+      state: ::String,
+      postal_code: ::String,
+      country: ::String
+    }
+
+      type tax_registration = {
+      country_code: ::String,
+      state: ::String?,
+      collection_type: ::String,
+      registration_type: ("SALES_USE" | "RETAIL_DELIVERY_FEE" | "VAT" | "VAT_OSS" | "VAT_IOSS" | "GST" | "FEDERAL_EIN" | "CPF" | "CNPJ" | "SST" | "TIN" | "NIP" | "NPWP" | "NCID")?,
+      registration_id: ::String?,
+      locality: ::String?
+    }
+
+      type metric_definition = {
+      filters: Array[
+        {
+          field: ::String,
+          operator: ("EQUALS" | "NOT_EQUALS" | "IN" | "NOT_IN"),
+          values: Array[::String]
+        }
+      ],
+      function: ("SUM" | "COUNT" | "MAX"),
+      function_field: ::String?,
+      group_by: Array[::String],
+      period: ("MONTHLY")
+    }
+
+      type one_time_price_definition = {
+      name: ::String,
+      price: {
+        currency_code: ::String,
+        amount: ::String
+      },
+      metric_id: ::String,
+      capacity: ::Integer
+    }
+
+      type plan_definition = {
+      name: ::String,
+      description: ::String?,
+      billing_cycle: ("MONTHLY" | "ANNUAL" | "ONE_TIME"),
+      subscription_price: {
+        currency_code: ::String,
+        amount: ::String
+      },
+      included_quotas: Hash[::String, Params::app_quota_config]?,
+      tax_code: ::String?,
+      payment_failure_policy: {
+        retry_attempts: ::Integer?,
+        retry_window_days: ::Integer?,
+        downgrade_to_plan_id: ::String?
+      }?
+    }
+
+      type tiered_overage = {
+      semantics: ("GRADUATED" | "VOLUME"),
+      tiers: Array[
+        Params::tier_band
+      ]
+    }
+
+      type app_quota = {
+      included_quantity: ::Integer,
+      overage_policy: ("NO_OVERAGE_THROTTLE" | "APPLY_FIXED_OVERAGE" | "APPLY_TIERED_OVERAGE")?,
+      overage_price: {
+        currency_code: ::String,
+        amount: ::String
+      }?,
+      tiered_overage: Params::tiered_overage?,
+      max_quantity: ::Integer?
+    }
+
+      type tiered_price = {
+      semantics: ("GRADUATED" | "VOLUME"),
+      tiers: Array[
+        Params::tier_band
+      ]
+    }
+
+      type app_tiered_quota = {
+      included_quantity: ::Integer,
+      tiered_price: Params::tiered_price,
+      max_quantity: ::Integer?
+    }
+
+      type app_quota_config = {
+      flat: Params::app_quota?,
+      tiered: Params::app_tiered_quota?
+    }
+
+      type tier_band = {
+      first_unit: ::Integer,
+      last_unit: ::Integer?,
+      unit_price: {
+        currency_code: ::String,
+        amount: ::String
+      }
+    }
+
+    end
+  end
+end

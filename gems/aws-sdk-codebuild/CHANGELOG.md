@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.194.0 (2026-12-16)
+------------------
+
+* Feature - Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+
+1.193.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.192.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.191.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.190.0 (2026-11-16)
 ------------------
 

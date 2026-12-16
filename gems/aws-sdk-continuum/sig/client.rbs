@@ -94,12 +94,107 @@ module Aws
                                ) -> _AssociateCollectorResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateCollectorResponseSuccess
 
+      interface _BatchDeletePentestsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchDeletePentestsOutput]
+        def deleted: () -> ::Array[Types::Pentest]
+        def failed: () -> ::Array[Types::DeletePentestFailure]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_delete_pentests-instance_method
+      def batch_delete_pentests: (
+                                   pentest_ids: Array[::String],
+                                   environment_id: ::String
+                                 ) -> _BatchDeletePentestsResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchDeletePentestsResponseSuccess
+
+      interface _BatchGetPentestFindingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestFindingsOutput]
+        def findings: () -> ::Array[Types::PentestFinding]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentest_findings-instance_method
+      def batch_get_pentest_findings: (
+                                        environment_id: ::String,
+                                        finding_ids: Array[::String]
+                                      ) -> _BatchGetPentestFindingsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestFindingsResponseSuccess
+
+      interface _BatchGetPentestJobTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestJobTasksOutput]
+        def tasks: () -> ::Array[Types::PentestTask]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentest_job_tasks-instance_method
+      def batch_get_pentest_job_tasks: (
+                                         environment_id: ::String,
+                                         task_ids: Array[::String]
+                                       ) -> _BatchGetPentestJobTasksResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestJobTasksResponseSuccess
+
+      interface _BatchGetPentestJobsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestJobsOutput]
+        def pentest_jobs: () -> ::Array[Types::PentestJob]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentest_jobs-instance_method
+      def batch_get_pentest_jobs: (
+                                    pentest_job_ids: Array[::String],
+                                    environment_id: ::String
+                                  ) -> _BatchGetPentestJobsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestJobsResponseSuccess
+
+      interface _BatchGetPentestThreatModelRunsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestThreatModelRunsOutput]
+        def pentest_threat_model_runs: () -> ::Array[Types::PentestThreatModelRun]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentest_threat_model_runs-instance_method
+      def batch_get_pentest_threat_model_runs: (
+                                                 pentest_threat_model_run_ids: Array[::String],
+                                                 environment_id: ::String
+                                               ) -> _BatchGetPentestThreatModelRunsResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestThreatModelRunsResponseSuccess
+
+      interface _BatchGetPentestThreatsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestThreatsOutput]
+        def threats: () -> ::Array[Types::PentestThreat]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentest_threats-instance_method
+      def batch_get_pentest_threats: (
+                                       threat_ids: Array[::String],
+                                       environment_id: ::String
+                                     ) -> _BatchGetPentestThreatsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestThreatsResponseSuccess
+
+      interface _BatchGetPentestsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetPentestsOutput]
+        def pentests: () -> ::Array[Types::Pentest]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_pentests-instance_method
+      def batch_get_pentests: (
+                                pentest_ids: Array[::String],
+                                environment_id: ::String
+                              ) -> _BatchGetPentestsResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetPentestsResponseSuccess
+
+      interface _BatchGetTargetDomainsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetTargetDomainsOutput]
+        def target_domains: () -> ::Array[Types::TargetDomain]
+        def not_found: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#batch_get_target_domains-instance_method
+      def batch_get_target_domains: (
+                                      target_domain_ids: Array[::String]
+                                    ) -> _BatchGetTargetDomainsResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetTargetDomainsResponseSuccess
+
       interface _CreateCodeFindingResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateCodeFindingOutput]
         def finding_id: () -> ::String
         def finding_arn: () -> ::String
         def title: () -> ::String
-        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED")
+        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED" | "NOT_PURSUED")
         def created_at: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_code_finding-instance_method
@@ -129,6 +224,7 @@ module Aws
         def type: () -> ("AWS_COLLECTOR")
         def status: () -> ("ACTIVE" | "PENDING_DELETION")
         def created_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_collector-instance_method
       def create_collector: (
@@ -137,7 +233,8 @@ module Aws
                                 role_arn: ::String,
                                 external_id: ::String?
                               },
-                              ?client_token: ::String
+                              ?client_token: ::String,
+                              ?tags: Hash[::String, ::String]
                             ) -> _CreateCollectorResponseSuccess
                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCollectorResponseSuccess
 
@@ -147,6 +244,7 @@ module Aws
         def environment_arn: () -> ::String
         def status: () -> ("ACTIVE")
         def created_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_environment-instance_method
       def create_environment: (
@@ -154,15 +252,11 @@ module Aws
                                 ?configuration: {
                                   code_configuration: {
                                     source_configuration: Params::environment_source_configuration?,
-                                    environment_configuration: {
-                                      network: {
-                                        allowed_domains: Array[::String]?
-                                      }?,
-                                      scan_frequency: ::String?,
-                                      patch_creation_policy: ("ENABLED" | "DISABLED")?
-                                    }?
-                                  }?
-                                }
+                                    environment_configuration: Params::environment_configuration?
+                                  }?,
+                                  pentest_configuration: Params::pentest_configuration_input?
+                                },
+                                ?tags: Hash[::String, ::String]
                               ) -> _CreateEnvironmentResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateEnvironmentResponseSuccess
 
@@ -171,6 +265,8 @@ module Aws
         def integration_id: () -> ::String
         def integration_arn: () -> ::String
         def created_at: () -> ::Time
+        def kms_key_id: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_integration-instance_method
       def create_integration: (
@@ -182,7 +278,7 @@ module Aws
                                       authorization_code: ::String,
                                       state: ::String,
                                       redirect_url: ::String?
-                                    },
+                                    }?,
                                     organization_name: ::String?
                                   }?,
                                   gitlab: {
@@ -196,9 +292,119 @@ module Aws
                                     role_arn: ::String,
                                     external_id: ::String
                                   }?
-                                }
+                                },
+                                ?kms_key_id: ::String,
+                                ?tags: Hash[::String, ::String]
                               ) -> _CreateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationResponseSuccess
+
+      interface _CreatePackageDecisionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePackageDecisionResponse]
+        def decision_id: () -> ::String
+        def canonical_purl: () -> ::String
+        def evaluated_action: () -> ("ALLOW" | "DENY")
+        def enforcement_action: () -> ("ALLOW" | "DENY")
+        def enforcement_mode: () -> ("NONE" | "AUDIT" | "ENFORCE")
+        def reason: () -> ("NO_DENY_MATCH" | "MALICIOUS_PACKAGE" | "POLICY_RULE_MATCHED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_package_decision-instance_method
+      def create_package_decision: (
+                                     purl: ::String,
+                                     ?client_token: ::String
+                                   ) -> _CreatePackageDecisionResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePackageDecisionResponseSuccess
+
+      interface _CreatePentestResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePentestOutput]
+        def pentest_id: () -> ::String
+        def title: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def assets: () -> Types::PentestAssets
+        def exclude_risk_types: () -> ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+        def log_config: () -> Types::PentestCloudWatchLog
+        def service_role: () -> ::String
+        def environment_id: () -> ::String
+        def clean_up_strategy: () -> ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+        def max_task_hours: () -> ::Float
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_pentest-instance_method
+      def create_pentest: (
+                            title: ::String,
+                            ?assets: Params::pentest_assets,
+                            ?exclude_risk_types: Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")],
+                            ?service_role: ::String,
+                            ?log_config: {
+                              log_group: ::String?,
+                              log_stream: ::String?
+                            },
+                            environment_id: ::String,
+                            ?network_traffic_config: Params::pentest_network_traffic_config,
+                            ?code_remediation_strategy: ("AUTOMATIC" | "DISABLED"),
+                            ?threat_modeling_strategy: ("DISABLED" | "ONCE" | "EVERY_RUN"),
+                            ?clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL"),
+                            ?disable_managed_skills: Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")],
+                            ?vpc_config: {
+                              vpc_arn: ::String?,
+                              security_group_arns: Array[::String]?,
+                              subnet_arns: Array[::String]?
+                            },
+                            ?max_task_hours: ::Float
+                          ) -> _CreatePentestResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePentestResponseSuccess
+
+      interface _CreateSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_supply_chain_policy-instance_method
+      def create_supply_chain_policy: (
+                                        policy: Params::supply_chain_policy,
+                                        ?tags: Hash[::String, ::String],
+                                        ?client_token: ::String
+                                      ) -> _CreateSupplyChainPolicyResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSupplyChainPolicyResponseSuccess
+
+      interface _CreateSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_supply_chain_policy_exception-instance_method
+      def create_supply_chain_policy_exception: (
+                                                  exception: Params::supply_chain_policy_exception,
+                                                  ?tags: Hash[::String, ::String],
+                                                  ?client_token: ::String
+                                                ) -> _CreateSupplyChainPolicyExceptionResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSupplyChainPolicyExceptionResponseSuccess
+
+      interface _CreateTargetDomainResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateTargetDomainOutput]
+        def target_domain_id: () -> ::String
+        def domain_name: () -> ::String
+        def verification_status: () -> ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+        def verification_status_reason: () -> ::String
+        def verification_details: () -> Types::TargetDomainVerificationDetails
+        def created_at: () -> ::Time
+        def verified_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_target_domain-instance_method
+      def create_target_domain: (
+                                  target_domain_name: ::String,
+                                  verification_method: ("DNS_TXT" | "HTTP_ROUTE" | "PRIVATE_VPC"),
+                                  ?tags: Hash[::String, ::String]
+                                ) -> _CreateTargetDomainResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTargetDomainResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_collector-instance_method
       def delete_collector: (
@@ -217,6 +423,28 @@ module Aws
                                 integration_id: ::String
                               ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_supply_chain_policy-instance_method
+      def delete_supply_chain_policy: (
+                                        id: ::String
+                                      ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_supply_chain_policy_exception-instance_method
+      def delete_supply_chain_policy_exception: (
+                                                  id: ::String
+                                                ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _DeleteTargetDomainResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteTargetDomainOutput]
+        def target_domain_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_target_domain-instance_method
+      def delete_target_domain: (
+                                  target_domain_id: ::String
+                                ) -> _DeleteTargetDomainResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteTargetDomainResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#disassociate_collector-instance_method
       def disassociate_collector: (
@@ -267,7 +495,7 @@ module Aws
         def source: () -> ::String
         def source_finding_id: () -> ::String
         def reported_at: () -> ::Time
-        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED")
+        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED" | "NOT_PURSUED")
         def status_updated_at: () -> ::Time
         def created_at: () -> ::Time
         def scan_run_id: () -> ::String
@@ -277,6 +505,7 @@ module Aws
         def duplicate_of_issue_id: () -> ::String
         def created_issue_id: () -> ::String
         def completed_at: () -> ::Time
+        def not_pursued_reason: () -> ("FOCUS_MODE" | "ISSUE_BUDGET")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_code_finding-instance_method
       def get_code_finding: (
@@ -352,6 +581,7 @@ module Aws
         def kubernetes_cluster_role_arn: () -> ::String
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_collector-instance_method
       def get_collector: (
@@ -381,6 +611,7 @@ module Aws
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
         def configuration: () -> Types::EnvironmentConfigurationDetails
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_environment-instance_method
       def get_environment: (
@@ -397,12 +628,31 @@ module Aws
         def provider_details: () -> Types::ProviderDetails
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
+        def kms_key_id: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_integration-instance_method
       def get_integration: (
                              integration_id: ::String
                            ) -> _GetIntegrationResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntegrationResponseSuccess
+
+      interface _GetPackageDecisionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPackageDecisionResponse]
+        def decision_id: () -> ::String
+        def evaluated_at: () -> ::Time
+        def completed_at: () -> ::Time
+        def canonical_purl: () -> ::String
+        def evaluated_action: () -> ("ALLOW" | "DENY")
+        def enforcement_action: () -> ("ALLOW" | "DENY")
+        def enforcement_mode: () -> ("NONE" | "AUDIT" | "ENFORCE")
+        def reason: () -> ("NO_DENY_MATCH" | "MALICIOUS_PACKAGE" | "POLICY_RULE_MATCHED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_package_decision-instance_method
+      def get_package_decision: (
+                                  decision_id: ::String
+                                ) -> _GetPackageDecisionResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPackageDecisionResponseSuccess
 
       interface _GetResourcePolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetResourcePolicyOutput]
@@ -415,6 +665,66 @@ module Aws
                                  arn: ::String
                                ) -> _GetResourcePolicyResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourcePolicyResponseSuccess
+
+      interface _GetSupplyChainManagedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainManagedPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def managed_by: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_managed_policy-instance_method
+      def get_supply_chain_managed_policy: (
+                                             id: ::String
+                                           ) -> _GetSupplyChainManagedPolicyResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainManagedPolicyResponseSuccess
+
+      interface _GetSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_policy-instance_method
+      def get_supply_chain_policy: (
+                                     id: ::String
+                                   ) -> _GetSupplyChainPolicyResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainPolicyResponseSuccess
+
+      interface _GetSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_policy_exception-instance_method
+      def get_supply_chain_policy_exception: (
+                                               id: ::String
+                                             ) -> _GetSupplyChainPolicyExceptionResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainPolicyExceptionResponseSuccess
+
+      interface _GetVulnerabilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetVulnerabilityResponse]
+        def id: () -> ::String
+        def malicious: () -> bool
+        def severity: () -> ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO" | "NONE" | "UNKNOWN")
+        def analysis_state: () -> ("RESOLVED" | "RESOLVED_WITH_PEDIGREE" | "EXPLOITABLE" | "IN_TRIAGE" | "FALSE_POSITIVE" | "NOT_AFFECTED")
+        def description: () -> ::String
+        def cwes: () -> ::Array[::Integer]
+        def advisory_urls: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_vulnerability-instance_method
+      def get_vulnerability: (
+                               vulnerability_id: ::String
+                             ) -> _GetVulnerabilityResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetVulnerabilityResponseSuccess
 
       interface _ListAssociatedCollectorsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAssociatedCollectorsOutput]
@@ -505,6 +815,19 @@ module Aws
                            ) -> _ListCollectorsResponseSuccess
                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCollectorsResponseSuccess
 
+      interface _ListDecisionEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDecisionEvidenceResponse]
+        def evidence: () -> ::Array[Types::DecisionEvidence]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_decision_evidence-instance_method
+      def list_decision_evidence: (
+                                    decision_id: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListDecisionEvidenceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDecisionEvidenceResponseSuccess
+
       interface _ListEnvironmentsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentsOutput]
         def items: () -> ::Array[Types::EnvironmentListEntry]
@@ -528,6 +851,203 @@ module Aws
                                ?next_token: ::String
                              ) -> _ListIntegrationsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationsResponseSuccess
+
+      interface _ListPackageDecisionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPackageDecisionsResponse]
+        def decisions: () -> ::Array[Types::PackageDecisionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_package_decisions-instance_method
+      def list_package_decisions: (
+                                    ?completed_after: ::Time,
+                                    ?completed_before: ::Time,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListPackageDecisionsResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPackageDecisionsResponseSuccess
+
+      interface _ListPentestActorMessagesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestActorMessagesOutput]
+        def messages: () -> ::Array[Types::PentestActorMessage]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_actor_messages-instance_method
+      def list_pentest_actor_messages: (
+                                         environment_id: ::String,
+                                         pentest_id: ::String,
+                                         actor_identifier: ::String,
+                                         ?max_results: ::Integer,
+                                         ?next_token: ::String
+                                       ) -> _ListPentestActorMessagesResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestActorMessagesResponseSuccess
+
+      interface _ListPentestDiscoveredEndpointsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestDiscoveredEndpointsOutput]
+        def discovered_endpoints: () -> ::Array[Types::PentestDiscoveredEndpoint]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_discovered_endpoints-instance_method
+      def list_pentest_discovered_endpoints: (
+                                               ?max_results: ::Integer,
+                                               pentest_job_id: ::String,
+                                               environment_id: ::String,
+                                               ?prefix: ::String,
+                                               ?next_token: ::String
+                                             ) -> _ListPentestDiscoveredEndpointsResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestDiscoveredEndpointsResponseSuccess
+
+      interface _ListPentestFindingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestFindingsOutput]
+        def findings_summaries: () -> ::Array[Types::PentestFindingSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_findings-instance_method
+      def list_pentest_findings: (
+                                   ?max_results: ::Integer,
+                                   ?pentest_job_id: ::String,
+                                   environment_id: ::String,
+                                   ?next_token: ::String,
+                                   ?risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN"),
+                                   ?status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE"),
+                                   ?confidence: ("LOW" | "MEDIUM" | "HIGH" | "UNCONFIRMED" | "FALSE_POSITIVE"),
+                                   ?name: ::String,
+                                   ?risk_type: ::String
+                                 ) -> _ListPentestFindingsResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestFindingsResponseSuccess
+
+      interface _ListPentestIntegratedResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestIntegratedResourcesOutput]
+        def integrated_resource_summaries: () -> ::Array[Types::PentestIntegratedResourceSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_integrated_resources-instance_method
+      def list_pentest_integrated_resources: (
+                                               environment_id: ::String,
+                                               ?integration_id: ::String,
+                                               ?resource_type: ("CODE_REPOSITORY"),
+                                               ?next_token: ::String,
+                                               ?max_results: ::Integer
+                                             ) -> _ListPentestIntegratedResourcesResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestIntegratedResourcesResponseSuccess
+
+      interface _ListPentestJobTasksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestJobTasksOutput]
+        def task_summaries: () -> ::Array[Types::PentestTaskSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_job_tasks-instance_method
+      def list_pentest_job_tasks: (
+                                    environment_id: ::String,
+                                    ?max_results: ::Integer,
+                                    pentest_job_id: ::String,
+                                    ?step_name: ("PREFLIGHT" | "STATIC_ANALYSIS" | "PENTEST" | "FINALIZING"),
+                                    ?category_name: ::String,
+                                    ?next_token: ::String
+                                  ) -> _ListPentestJobTasksResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestJobTasksResponseSuccess
+
+      interface _ListPentestJobsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestJobsOutput]
+        def pentest_job_summaries: () -> ::Array[Types::PentestJobSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_jobs-instance_method
+      def list_pentest_jobs: (
+                               ?max_results: ::Integer,
+                               pentest_id: ::String,
+                               environment_id: ::String,
+                               ?next_token: ::String,
+                               ?job_type: ("FULL" | "REVALIDATION")
+                             ) -> _ListPentestJobsResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestJobsResponseSuccess
+
+      interface _ListPentestThreatModelRunsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestThreatModelRunsOutput]
+        def pentest_threat_model_run_summaries: () -> ::Array[Types::PentestThreatModelRunSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_threat_model_runs-instance_method
+      def list_pentest_threat_model_runs: (
+                                            pentest_id: ::String,
+                                            environment_id: ::String,
+                                            ?max_results: ::Integer,
+                                            ?next_token: ::String
+                                          ) -> _ListPentestThreatModelRunsResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestThreatModelRunsResponseSuccess
+
+      interface _ListPentestThreatsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestThreatsOutput]
+        def threats: () -> ::Array[Types::PentestThreatSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentest_threats-instance_method
+      def list_pentest_threats: (
+                                  pentest_threat_model_run_id: ::String,
+                                  environment_id: ::String,
+                                  ?next_token: ::String,
+                                  ?max_results: ::Integer
+                                ) -> _ListPentestThreatsResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestThreatsResponseSuccess
+
+      interface _ListPentestsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPentestsOutput]
+        def pentest_summaries: () -> ::Array[Types::PentestSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_pentests-instance_method
+      def list_pentests: (
+                           ?max_results: ::Integer,
+                           ?next_token: ::String,
+                           environment_id: ::String
+                         ) -> _ListPentestsResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPentestsResponseSuccess
+
+      interface _ListSupplyChainPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSupplyChainPoliciesResponse]
+        def policies: () -> ::Array[Types::PolicyListEntry]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_supply_chain_policies-instance_method
+      def list_supply_chain_policies: (
+                                        ?policy_type: ("CUSTOMER_MANAGED" | "SERVICE_MANAGED"),
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String
+                                      ) -> _ListSupplyChainPoliciesResponseSuccess
+                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSupplyChainPoliciesResponseSuccess
+
+      interface _ListSupplyChainPolicyExceptionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSupplyChainPolicyExceptionsResponse]
+        def exceptions: () -> ::Array[Types::PolicyExceptionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_supply_chain_policy_exceptions-instance_method
+      def list_supply_chain_policy_exceptions: (
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String
+                                               ) -> _ListSupplyChainPolicyExceptionsResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSupplyChainPolicyExceptionsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _ListTargetDomainsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTargetDomainsOutput]
+        def target_domain_summaries: () -> ::Array[Types::TargetDomainSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_target_domains-instance_method
+      def list_target_domains: (
+                                 ?next_token: ::String,
+                                 ?max_results: ::Integer
+                               ) -> _ListTargetDomainsResponseSuccess
+                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTargetDomainsResponseSuccess
 
       interface _PutResourcePolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutResourcePolicyOutput]
@@ -556,6 +1076,93 @@ module Aws
                                              ?name: ::String
                                            ) -> _StartIntegrationAuthorizationResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartIntegrationAuthorizationResponseSuccess
+
+      interface _StartPentestCodeRemediationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartPentestCodeRemediationOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#start_pentest_code_remediation-instance_method
+      def start_pentest_code_remediation: (
+                                            environment_id: ::String,
+                                            pentest_job_id: ::String,
+                                            finding_ids: Array[::String]
+                                          ) -> _StartPentestCodeRemediationResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPentestCodeRemediationResponseSuccess
+
+      interface _StartPentestJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartPentestJobOutput]
+        def title: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def pentest_id: () -> ::String
+        def pentest_job_id: () -> ::String
+        def environment_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#start_pentest_job-instance_method
+      def start_pentest_job: (
+                               environment_id: ::String,
+                               pentest_id: ::String,
+                               ?job_type: ("FULL" | "REVALIDATION"),
+                               ?selected_finding_ids: Array[::String]
+                             ) -> _StartPentestJobResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPentestJobResponseSuccess
+
+      interface _StartPentestThreatModelRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartPentestThreatModelRunOutput]
+        def pentest_threat_model_run_id: () -> ::String
+        def pentest_id: () -> ::String
+        def environment_id: () -> ::String
+        def title: () -> ::String
+        def status: () -> ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#start_pentest_threat_model_run-instance_method
+      def start_pentest_threat_model_run: (
+                                            environment_id: ::String,
+                                            pentest_id: ::String
+                                          ) -> _StartPentestThreatModelRunResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPentestThreatModelRunResponseSuccess
+
+      interface _StopPentestJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopPentestJobOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#stop_pentest_job-instance_method
+      def stop_pentest_job: (
+                              environment_id: ::String,
+                              pentest_job_id: ::String
+                            ) -> _StopPentestJobResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopPentestJobResponseSuccess
+
+      interface _StopPentestThreatModelRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopPentestThreatModelRunOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#stop_pentest_threat_model_run-instance_method
+      def stop_pentest_threat_model_run: (
+                                           environment_id: ::String,
+                                           pentest_threat_model_run_id: ::String
+                                         ) -> _StopPentestThreatModelRunResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopPentestThreatModelRunResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
 
       interface _UpdateCollectorResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCollectorOutput]
@@ -601,14 +1208,9 @@ module Aws
                                 ?configuration: {
                                   code_configuration: {
                                     source_configuration: Params::environment_source_configuration?,
-                                    environment_configuration: {
-                                      network: {
-                                        allowed_domains: Array[::String]?
-                                      }?,
-                                      scan_frequency: ::String?,
-                                      patch_creation_policy: ("ENABLED" | "DISABLED")?
-                                    }?
-                                  }?
+                                    environment_configuration: Params::environment_configuration?
+                                  }?,
+                                  pentest_configuration: Params::pentest_configuration_input?
                                 }
                               ) -> _UpdateEnvironmentResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEnvironmentResponseSuccess
@@ -634,6 +1236,163 @@ module Aws
                                 }
                               ) -> _UpdateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateIntegrationResponseSuccess
+
+      interface _UpdatePentestResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePentestOutput]
+        def pentest_id: () -> ::String
+        def title: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def assets: () -> Types::PentestAssets
+        def exclude_risk_types: () -> ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+        def log_config: () -> Types::PentestCloudWatchLog
+        def environment_id: () -> ::String
+        def service_role: () -> ::String
+        def clean_up_strategy: () -> ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+        def max_task_hours: () -> ::Float
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_pentest-instance_method
+      def update_pentest: (
+                            pentest_id: ::String,
+                            ?title: ::String,
+                            ?assets: Params::pentest_assets,
+                            ?exclude_risk_types: Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")],
+                            ?service_role: ::String,
+                            ?log_config: {
+                              log_group: ::String?,
+                              log_stream: ::String?
+                            },
+                            environment_id: ::String,
+                            ?network_traffic_config: Params::pentest_network_traffic_config,
+                            ?code_remediation_strategy: ("AUTOMATIC" | "DISABLED"),
+                            ?threat_modeling_strategy: ("DISABLED" | "ONCE" | "EVERY_RUN"),
+                            ?clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL"),
+                            ?disable_managed_skills: Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")],
+                            ?vpc_config: {
+                              vpc_arn: ::String?,
+                              security_group_arns: Array[::String]?,
+                              subnet_arns: Array[::String]?
+                            },
+                            ?max_task_hours: ::Float
+                          ) -> _UpdatePentestResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePentestResponseSuccess
+
+      interface _UpdatePentestFindingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePentestFindingOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_pentest_finding-instance_method
+      def update_pentest_finding: (
+                                    finding_id: ::String,
+                                    environment_id: ::String,
+                                    ?risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN"),
+                                    ?status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE"),
+                                    ?customer_note: ::String,
+                                    ?name: ::String,
+                                    ?description: ::String,
+                                    ?risk_type: ::String,
+                                    ?risk_score: ::String,
+                                    ?attack_script: ::String,
+                                    ?reasoning: ::String
+                                  ) -> _UpdatePentestFindingResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePentestFindingResponseSuccess
+
+      interface _UpdatePentestIntegratedResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePentestIntegratedResourcesOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_pentest_integrated_resources-instance_method
+      def update_pentest_integrated_resources: (
+                                                 environment_id: ::String,
+                                                 integration_id: ::String,
+                                                 items: Array[
+                                                   {
+                                                     resource: {
+                                                       github_repository: {
+                                                         name: ::String,
+                                                         provider_resource_id: ::String?,
+                                                         owner: ::String
+                                                       }?,
+                                                       gitlab_repository: {
+                                                         name: ::String,
+                                                         provider_resource_id: ::String?,
+                                                         namespace: ::String
+                                                       }?
+                                                     },
+                                                     capabilities: {
+                                                       github: {
+                                                         remediate_code: bool?
+                                                       }?,
+                                                       gitlab: {
+                                                         remediate_code: bool?
+                                                       }?
+                                                     }?
+                                                   }
+                                                 ]
+                                               ) -> _UpdatePentestIntegratedResourcesResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePentestIntegratedResourcesResponseSuccess
+
+      interface _UpdateSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_supply_chain_policy-instance_method
+      def update_supply_chain_policy: (
+                                        id: ::String,
+                                        policy: Params::supply_chain_policy
+                                      ) -> _UpdateSupplyChainPolicyResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSupplyChainPolicyResponseSuccess
+
+      interface _UpdateSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_supply_chain_policy_exception-instance_method
+      def update_supply_chain_policy_exception: (
+                                                  id: ::String,
+                                                  exception: Params::supply_chain_policy_exception
+                                                ) -> _UpdateSupplyChainPolicyExceptionResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSupplyChainPolicyExceptionResponseSuccess
+
+      interface _UpdateTargetDomainResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTargetDomainOutput]
+        def target_domain_id: () -> ::String
+        def domain_name: () -> ::String
+        def verification_status: () -> ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+        def verification_status_reason: () -> ::String
+        def verification_details: () -> Types::TargetDomainVerificationDetails
+        def created_at: () -> ::Time
+        def verified_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_target_domain-instance_method
+      def update_target_domain: (
+                                  target_domain_id: ::String,
+                                  verification_method: ("DNS_TXT" | "HTTP_ROUTE" | "PRIVATE_VPC")
+                                ) -> _UpdateTargetDomainResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTargetDomainResponseSuccess
+
+      interface _VerifyTargetDomainResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::VerifyTargetDomainOutput]
+        def target_domain_id: () -> ::String
+        def domain_name: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def verified_at: () -> ::Time
+        def status: () -> ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+        def verification_status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#verify_target_domain-instance_method
+      def verify_target_domain: (
+                                  target_domain_id: ::String
+                                ) -> _VerifyTargetDomainResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _VerifyTargetDomainResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#wait_until-instance_method
       def wait_until: (:code_scan_succeeded waiter_name, 

@@ -92,7 +92,8 @@ module Aws
                                agent_space_id: ::String,
                                service_id: ::String,
                                configuration: Params::service_configuration,
-                               ?capabilities: Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Params::capability_configuration]
+                               ?capabilities: Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Params::capability_configuration],
+                               ?notification_policy: Params::notification_policy
                              ) -> _AssociateServiceResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateServiceResponseSuccess
 
@@ -109,7 +110,8 @@ module Aws
                                 ?kms_key_arn: ::String,
                                 ?client_token: ::String,
                                 ?tags: Hash[::String, ::String],
-                                ?preferences: Hash[("elevatedActionsEnabled"), bool]
+                                ?preferences: Hash[("elevatedActionsEnabled"), bool],
+                                ?aws_source_mode: ("standalone" | "organization")
                               ) -> _CreateAgentSpaceResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentSpaceResponseSuccess
 
@@ -742,7 +744,7 @@ module Aws
       def list_services: (
                            ?max_results: ::Integer,
                            ?next_token: ::String,
-                           ?filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+                           ?filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
                          ) -> _ListServicesResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListServicesResponseSuccess
 
@@ -790,7 +792,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DevOpsAgent/Client.html#register_service-instance_method
       def register_service: (
-                              service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4"),
+                              service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace"),
                               service_details: {
                                 dynatrace: {
                                   account_urn: ::String,
@@ -916,6 +918,9 @@ module Aws
                                     service: ::String,
                                     role_arn: ::String?
                                   }
+                                }?,
+                                agentspace: {
+                                  assumable_role_arn: ::String
                                 }?
                               },
                               ?kms_key_arn: ::String,
@@ -984,7 +989,8 @@ module Aws
                                 ?name: ::String,
                                 ?description: ::String,
                                 ?locale: ::String,
-                                ?preferences: Hash[("elevatedActionsEnabled"), bool]
+                                ?preferences: Hash[("elevatedActionsEnabled"), bool],
+                                ?aws_source_mode: ("standalone" | "organization")
                               ) -> _UpdateAgentSpaceResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentSpaceResponseSuccess
 
@@ -1053,7 +1059,8 @@ module Aws
                                 agent_space_id: ::String,
                                 association_id: ::String,
                                 configuration: Params::service_configuration,
-                                ?capabilities: Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Params::capability_configuration]
+                                ?capabilities: Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Params::capability_configuration],
+                                ?notification_policy: Params::notification_policy
                               ) -> _UpdateAssociationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAssociationResponseSuccess
 

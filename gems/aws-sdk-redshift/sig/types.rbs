@@ -33,6 +33,23 @@ module Aws::Redshift
 
     class AccountAttributeList
       attr_accessor account_attributes: ::Array[Types::AccountAttribute]
+      attr_accessor identity_configuration: Types::AccountIdentityConfiguration
+      SENSITIVE: []
+    end
+
+    class AccountIdentityConfiguration
+      attr_accessor identity_federation: Types::AccountIdentityFederation
+      attr_accessor system_roles_federation: Types::AccountSystemRolesFederation
+      SENSITIVE: []
+    end
+
+    class AccountIdentityFederation
+      attr_accessor mode: ("DEFAULT" | "FEDERATED" | "FEDERATED_WITH_GROUPS")
+      SENSITIVE: []
+    end
+
+    class AccountSystemRolesFederation
+      attr_accessor roles: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -191,6 +208,7 @@ module Aws::Redshift
 
     class Cluster
       attr_accessor cluster_identifier: ::String
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       attr_accessor node_type: ::String
       attr_accessor cluster_status: ::String
       attr_accessor cluster_availability_status: ::String
@@ -539,6 +557,7 @@ module Aws::Redshift
       attr_accessor redshift_idc_application_arn: ::String
       attr_accessor catalog_name: ::String
       attr_accessor extra_compute_for_automatic_optimization: bool
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       SENSITIVE: [:master_user_password]
     end
 
@@ -1705,6 +1724,18 @@ module Aws::Redshift
       SENSITIVE: []
     end
 
+    class IdentityConfiguration
+      attr_accessor identity_federation: Types::IdentityFederationSetting
+      attr_accessor system_roles_federation: Types::SystemRolesFederationSetting
+      SENSITIVE: []
+    end
+
+    class IdentityFederationSetting
+      attr_accessor mode: ("DEFAULT" | "FEDERATED" | "FEDERATED_WITH_GROUPS")
+      attr_accessor inherited: bool
+      SENSITIVE: []
+    end
+
     class InProgressTableRestoreQuotaExceededFault < Aws::EmptyStructure
     end
 
@@ -1943,6 +1974,16 @@ module Aws::Redshift
       SENSITIVE: []
     end
 
+    class ModifyAccountAttributesMessage
+      attr_accessor identity_configuration: Types::AccountIdentityConfiguration
+      SENSITIVE: []
+    end
+
+    class ModifyAccountAttributesResult
+      attr_accessor identity_configuration: Types::AccountIdentityConfiguration
+      SENSITIVE: []
+    end
+
     class ModifyAquaInputMessage
       attr_accessor cluster_identifier: ::String
       attr_accessor aqua_configuration_status: ("enabled" | "disabled" | "auto")
@@ -2036,6 +2077,7 @@ module Aws::Redshift
       attr_accessor ip_address_type: ::String
       attr_accessor multi_az: bool
       attr_accessor extra_compute_for_automatic_optimization: bool
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       SENSITIVE: [:master_user_password]
     end
 
@@ -2659,6 +2701,7 @@ module Aws::Redshift
       attr_accessor multi_az: bool
       attr_accessor catalog_name: ::String
       attr_accessor redshift_idc_application_arn: ::String
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       SENSITIVE: []
     end
 
@@ -3011,6 +3054,12 @@ module Aws::Redshift
 
     class SupportedPlatform
       attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class SystemRolesFederationSetting
+      attr_accessor roles: ::Array[::String]
+      attr_accessor inherited: bool
       SENSITIVE: []
     end
 

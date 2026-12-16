@@ -21,6 +21,8 @@ module Aws
       end
       class ConflictException < ServiceError
       end
+      class DnsSetupNotSupportedException < ServiceError
+      end
       class InternalServiceErrorException < ServiceError
       end
       class InvalidNextTokenException < ServiceError

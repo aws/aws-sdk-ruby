@@ -30,6 +30,7 @@ module Aws::AppStream
     AgentSoftwareVersion = Shapes::StringShape.new(name: 'AgentSoftwareVersion')
     AmiName = Shapes::StringShape.new(name: 'AmiName')
     AppBlock = Shapes::StructureShape.new(name: 'AppBlock')
+    AppBlockArn = Shapes::StringShape.new(name: 'AppBlockArn')
     AppBlockBuilder = Shapes::StructureShape.new(name: 'AppBlockBuilder')
     AppBlockBuilderAppBlockAssociation = Shapes::StructureShape.new(name: 'AppBlockBuilderAppBlockAssociation')
     AppBlockBuilderAppBlockAssociationsList = Shapes::ListShape.new(name: 'AppBlockBuilderAppBlockAssociationsList')
@@ -296,6 +297,8 @@ module Aws::AppStream
     Metadata = Shapes::MapShape.new(name: 'Metadata')
     Name = Shapes::StringShape.new(name: 'Name')
     NetworkAccessConfiguration = Shapes::StructureShape.new(name: 'NetworkAccessConfiguration')
+    NetworkOptimizerConfiguration = Shapes::StructureShape.new(name: 'NetworkOptimizerConfiguration')
+    NetworkOptimizerStatus = Shapes::StringShape.new(name: 'NetworkOptimizerStatus')
     NvidiaGridDriverVersion = Shapes::StringShape.new(name: 'NvidiaGridDriverVersion')
     OperationNotPermittedException = Shapes::StructureShape.new(name: 'OperationNotPermittedException')
     OrganizationalUnitDistinguishedName = Shapes::StringShape.new(name: 'OrganizationalUnitDistinguishedName')
@@ -306,6 +309,8 @@ module Aws::AppStream
     PlatformType = Shapes::StringShape.new(name: 'PlatformType')
     Platforms = Shapes::ListShape.new(name: 'Platforms')
     PreferredProtocol = Shapes::StringShape.new(name: 'PreferredProtocol')
+    ProcessCompatibilityList = Shapes::ListShape.new(name: 'ProcessCompatibilityList')
+    ProcessImageName = Shapes::StringShape.new(name: 'ProcessImageName')
     RedirectURL = Shapes::StringShape.new(name: 'RedirectURL')
     RegionName = Shapes::StringShape.new(name: 'RegionName')
     RequestLimitExceededException = Shapes::StructureShape.new(name: 'RequestLimitExceededException')
@@ -431,6 +436,7 @@ module Aws::AppStream
     VisibilityType = Shapes::StringShape.new(name: 'VisibilityType')
     VolumeConfig = Shapes::StructureShape.new(name: 'VolumeConfig')
     VpcConfig = Shapes::StructureShape.new(name: 'VpcConfig')
+    WebAuthnRedirection = Shapes::StructureShape.new(name: 'WebAuthnRedirection')
     WorkspaceImageId = Shapes::StringShape.new(name: 'WorkspaceImageId')
 
     AccessEndpoint.add_member(:endpoint_type, Shapes::ShapeRef.new(shape: AccessEndpointType, required: true, location_name: "EndpointType"))
@@ -506,7 +512,7 @@ module Aws::AppStream
     AppBlockBuilder.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
     AppBlockBuilder.struct_class = Types::AppBlockBuilder
 
-    AppBlockBuilderAppBlockAssociation.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "AppBlockArn"))
+    AppBlockBuilderAppBlockAssociation.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, required: true, location_name: "AppBlockArn"))
     AppBlockBuilderAppBlockAssociation.add_member(:app_block_builder_name, Shapes::ShapeRef.new(shape: Name, required: true, location_name: "AppBlockBuilderName"))
     AppBlockBuilderAppBlockAssociation.struct_class = Types::AppBlockBuilderAppBlockAssociation
 
@@ -534,7 +540,7 @@ module Aws::AppStream
     Application.add_member(:working_directory, Shapes::ShapeRef.new(shape: String, location_name: "WorkingDirectory"))
     Application.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "Description"))
     Application.add_member(:arn, Shapes::ShapeRef.new(shape: Arn, location_name: "Arn"))
-    Application.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "AppBlockArn"))
+    Application.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, location_name: "AppBlockArn"))
     Application.add_member(:icon_s3_location, Shapes::ShapeRef.new(shape: S3Location, location_name: "IconS3Location"))
     Application.add_member(:platforms, Shapes::ShapeRef.new(shape: Platforms, location_name: "Platforms"))
     Application.add_member(:instance_families, Shapes::ShapeRef.new(shape: StringList, location_name: "InstanceFamilies"))
@@ -571,7 +577,7 @@ module Aws::AppStream
 
     ArnList.member = Shapes::ShapeRef.new(shape: Arn)
 
-    AssociateAppBlockBuilderAppBlockRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "AppBlockArn"))
+    AssociateAppBlockBuilderAppBlockRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, required: true, location_name: "AppBlockArn"))
     AssociateAppBlockBuilderAppBlockRequest.add_member(:app_block_builder_name, Shapes::ShapeRef.new(shape: Name, required: true, location_name: "AppBlockBuilderName"))
     AssociateAppBlockBuilderAppBlockRequest.struct_class = Types::AssociateAppBlockBuilderAppBlockRequest
 
@@ -700,7 +706,7 @@ module Aws::AppStream
     CreateApplicationRequest.add_member(:launch_parameters, Shapes::ShapeRef.new(shape: String, location_name: "LaunchParameters"))
     CreateApplicationRequest.add_member(:platforms, Shapes::ShapeRef.new(shape: Platforms, required: true, location_name: "Platforms"))
     CreateApplicationRequest.add_member(:instance_families, Shapes::ShapeRef.new(shape: StringList, required: true, location_name: "InstanceFamilies"))
-    CreateApplicationRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "AppBlockArn"))
+    CreateApplicationRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, required: true, location_name: "AppBlockArn"))
     CreateApplicationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateApplicationRequest.struct_class = Types::CreateApplicationRequest
 
@@ -758,8 +764,8 @@ module Aws::AppStream
     CreateFleetRequest.add_member(:usb_device_filter_strings, Shapes::ShapeRef.new(shape: UsbDeviceFilterStrings, location_name: "UsbDeviceFilterStrings"))
     CreateFleetRequest.add_member(:session_script_s3_location, Shapes::ShapeRef.new(shape: S3Location, location_name: "SessionScriptS3Location"))
     CreateFleetRequest.add_member(:max_sessions_per_instance, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxSessionsPerInstance"))
-    CreateFleetRequest.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     CreateFleetRequest.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
+    CreateFleetRequest.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     CreateFleetRequest.struct_class = Types::CreateFleetRequest
 
     CreateFleetResult.add_member(:fleet, Shapes::ShapeRef.new(shape: Fleet, location_name: "Fleet"))
@@ -779,9 +785,9 @@ module Aws::AppStream
     CreateImageBuilderRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateImageBuilderRequest.add_member(:access_endpoints, Shapes::ShapeRef.new(shape: AccessEndpointList, location_name: "AccessEndpoints"))
     CreateImageBuilderRequest.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
+    CreateImageBuilderRequest.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
     CreateImageBuilderRequest.add_member(:softwares_to_install, Shapes::ShapeRef.new(shape: StringList, location_name: "SoftwaresToInstall"))
     CreateImageBuilderRequest.add_member(:softwares_to_uninstall, Shapes::ShapeRef.new(shape: StringList, location_name: "SoftwaresToUninstall"))
-    CreateImageBuilderRequest.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
     CreateImageBuilderRequest.add_member(:agent_access_config, Shapes::ShapeRef.new(shape: ImageBuilderAgentAccessConfig, location_name: "AgentAccessConfig"))
     CreateImageBuilderRequest.struct_class = Types::CreateImageBuilderRequest
 
@@ -825,8 +831,10 @@ module Aws::AppStream
     CreateStackRequest.add_member(:embed_host_domains, Shapes::ShapeRef.new(shape: EmbedHostDomains, location_name: "EmbedHostDomains"))
     CreateStackRequest.add_member(:streaming_experience_settings, Shapes::ShapeRef.new(shape: StreamingExperienceSettings, location_name: "StreamingExperienceSettings"))
     CreateStackRequest.add_member(:content_redirection, Shapes::ShapeRef.new(shape: ContentRedirection, location_name: "ContentRedirection"))
+    CreateStackRequest.add_member(:web_authn_redirection, Shapes::ShapeRef.new(shape: WebAuthnRedirection, location_name: "WebAuthnRedirection"))
     CreateStackRequest.add_member(:agent_access_config, Shapes::ShapeRef.new(shape: AgentAccessConfig, location_name: "AgentAccessConfig"))
     CreateStackRequest.add_member(:storage_connector_authentication, Shapes::ShapeRef.new(shape: StorageConnectorAuthentication, location_name: "StorageConnectorAuthentication"))
+    CreateStackRequest.add_member(:network_optimizer_configuration, Shapes::ShapeRef.new(shape: NetworkOptimizerConfiguration, location_name: "NetworkOptimizerConfiguration"))
     CreateStackRequest.struct_class = Types::CreateStackRequest
 
     CreateStackResult.add_member(:stack, Shapes::ShapeRef.new(shape: Stack, location_name: "Stack"))
@@ -951,7 +959,7 @@ module Aws::AppStream
 
     DeleteUserResult.struct_class = Types::DeleteUserResult
 
-    DescribeAppBlockBuilderAppBlockAssociationsRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "AppBlockArn"))
+    DescribeAppBlockBuilderAppBlockAssociationsRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, location_name: "AppBlockArn"))
     DescribeAppBlockBuilderAppBlockAssociationsRequest.add_member(:app_block_builder_name, Shapes::ShapeRef.new(shape: Name, location_name: "AppBlockBuilderName"))
     DescribeAppBlockBuilderAppBlockAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxResults"))
     DescribeAppBlockBuilderAppBlockAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "NextToken"))
@@ -1147,7 +1155,7 @@ module Aws::AppStream
 
     DisableUserResult.struct_class = Types::DisableUserResult
 
-    DisassociateAppBlockBuilderAppBlockRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "AppBlockArn"))
+    DisassociateAppBlockBuilderAppBlockRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, required: true, location_name: "AppBlockArn"))
     DisassociateAppBlockBuilderAppBlockRequest.add_member(:app_block_builder_name, Shapes::ShapeRef.new(shape: Name, required: true, location_name: "AppBlockBuilderName"))
     DisassociateAppBlockBuilderAppBlockRequest.struct_class = Types::DisassociateAppBlockBuilderAppBlockRequest
 
@@ -1285,8 +1293,8 @@ module Aws::AppStream
     Fleet.add_member(:usb_device_filter_strings, Shapes::ShapeRef.new(shape: UsbDeviceFilterStrings, location_name: "UsbDeviceFilterStrings"))
     Fleet.add_member(:session_script_s3_location, Shapes::ShapeRef.new(shape: S3Location, location_name: "SessionScriptS3Location"))
     Fleet.add_member(:max_sessions_per_instance, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxSessionsPerInstance"))
-    Fleet.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     Fleet.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
+    Fleet.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     Fleet.struct_class = Types::Fleet
 
     FleetAttributes.member = Shapes::ShapeRef.new(shape: FleetAttribute)
@@ -1321,14 +1329,15 @@ module Aws::AppStream
     Image.add_member(:public_base_image_released_date, Shapes::ShapeRef.new(shape: Timestamp, location_name: "PublicBaseImageReleasedDate"))
     Image.add_member(:appstream_agent_version, Shapes::ShapeRef.new(shape: AppstreamAgentVersion, location_name: "AppstreamAgentVersion"))
     Image.add_member(:image_permissions, Shapes::ShapeRef.new(shape: ImagePermissions, location_name: "ImagePermissions"))
+    Image.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     Image.add_member(:image_errors, Shapes::ShapeRef.new(shape: ResourceErrors, location_name: "ImageErrors"))
     Image.add_member(:latest_appstream_agent_version, Shapes::ShapeRef.new(shape: LatestAppstreamAgentVersion, location_name: "LatestAppstreamAgentVersion"))
     Image.add_member(:supported_instance_families, Shapes::ShapeRef.new(shape: StringList, location_name: "SupportedInstanceFamilies"))
     Image.add_member(:dynamic_app_providers_enabled, Shapes::ShapeRef.new(shape: DynamicAppProvidersEnabled, location_name: "DynamicAppProvidersEnabled"))
     Image.add_member(:image_shared_with_others, Shapes::ShapeRef.new(shape: ImageSharedWithOthers, location_name: "ImageSharedWithOthers"))
-    Image.add_member(:managed_software_included, Shapes::ShapeRef.new(shape: Boolean, location_name: "ManagedSoftwareIncluded"))
     Image.add_member(:image_type, Shapes::ShapeRef.new(shape: ImageType, location_name: "ImageType"))
     Image.add_member(:image_software_metadata, Shapes::ShapeRef.new(shape: ImageSoftwareMetadata, location_name: "ImageSoftwareMetadata"))
+    Image.add_member(:managed_software_included, Shapes::ShapeRef.new(shape: Boolean, location_name: "ManagedSoftwareIncluded"))
     Image.struct_class = Types::Image
 
     ImageBuilder.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Name"))
@@ -1350,8 +1359,8 @@ module Aws::AppStream
     ImageBuilder.add_member(:appstream_agent_version, Shapes::ShapeRef.new(shape: AppstreamAgentVersion, location_name: "AppstreamAgentVersion"))
     ImageBuilder.add_member(:access_endpoints, Shapes::ShapeRef.new(shape: AccessEndpointList, location_name: "AccessEndpoints"))
     ImageBuilder.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
-    ImageBuilder.add_member(:latest_appstream_agent_version, Shapes::ShapeRef.new(shape: LatestAppstreamAgentVersion, location_name: "LatestAppstreamAgentVersion"))
     ImageBuilder.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
+    ImageBuilder.add_member(:latest_appstream_agent_version, Shapes::ShapeRef.new(shape: LatestAppstreamAgentVersion, location_name: "LatestAppstreamAgentVersion"))
     ImageBuilder.add_member(:agent_access_config, Shapes::ShapeRef.new(shape: ImageBuilderAgentAccessConfig, location_name: "AgentAccessConfig"))
     ImageBuilder.struct_class = Types::ImageBuilder
 
@@ -1462,12 +1471,17 @@ module Aws::AppStream
     NetworkAccessConfiguration.add_member(:eni_id, Shapes::ShapeRef.new(shape: String, location_name: "EniId"))
     NetworkAccessConfiguration.struct_class = Types::NetworkAccessConfiguration
 
+    NetworkOptimizerConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: NetworkOptimizerStatus, required: true, location_name: "Status"))
+    NetworkOptimizerConfiguration.struct_class = Types::NetworkOptimizerConfiguration
+
     OperationNotPermittedException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     OperationNotPermittedException.struct_class = Types::OperationNotPermittedException
 
     OrganizationalUnitDistinguishedNamesList.member = Shapes::ShapeRef.new(shape: OrganizationalUnitDistinguishedName)
 
     Platforms.member = Shapes::ShapeRef.new(shape: PlatformType)
+
+    ProcessCompatibilityList.member = Shapes::ShapeRef.new(shape: ProcessImageName)
 
     RequestLimitExceededException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     RequestLimitExceededException.struct_class = Types::RequestLimitExceededException
@@ -1554,8 +1568,10 @@ module Aws::AppStream
     Stack.add_member(:embed_host_domains, Shapes::ShapeRef.new(shape: EmbedHostDomains, location_name: "EmbedHostDomains"))
     Stack.add_member(:streaming_experience_settings, Shapes::ShapeRef.new(shape: StreamingExperienceSettings, location_name: "StreamingExperienceSettings"))
     Stack.add_member(:content_redirection, Shapes::ShapeRef.new(shape: ContentRedirection, location_name: "ContentRedirection"))
+    Stack.add_member(:web_authn_redirection, Shapes::ShapeRef.new(shape: WebAuthnRedirection, location_name: "WebAuthnRedirection"))
     Stack.add_member(:agent_access_config, Shapes::ShapeRef.new(shape: AgentAccessConfig, location_name: "AgentAccessConfig"))
     Stack.add_member(:storage_connector_authentication, Shapes::ShapeRef.new(shape: StorageConnectorAuthentication, location_name: "StorageConnectorAuthentication"))
+    Stack.add_member(:network_optimizer_configuration, Shapes::ShapeRef.new(shape: NetworkOptimizerConfiguration, location_name: "NetworkOptimizerConfiguration"))
     Stack.struct_class = Types::Stack
 
     StackAttributes.member = Shapes::ShapeRef.new(shape: StackAttribute)
@@ -1682,7 +1698,7 @@ module Aws::AppStream
     UpdateApplicationRequest.add_member(:launch_path, Shapes::ShapeRef.new(shape: String, location_name: "LaunchPath"))
     UpdateApplicationRequest.add_member(:working_directory, Shapes::ShapeRef.new(shape: String, location_name: "WorkingDirectory"))
     UpdateApplicationRequest.add_member(:launch_parameters, Shapes::ShapeRef.new(shape: String, location_name: "LaunchParameters"))
-    UpdateApplicationRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "AppBlockArn"))
+    UpdateApplicationRequest.add_member(:app_block_arn, Shapes::ShapeRef.new(shape: AppBlockArn, location_name: "AppBlockArn"))
     UpdateApplicationRequest.add_member(:attributes_to_delete, Shapes::ShapeRef.new(shape: ApplicationAttributes, location_name: "AttributesToDelete"))
     UpdateApplicationRequest.struct_class = Types::UpdateApplicationRequest
 
@@ -1730,8 +1746,8 @@ module Aws::AppStream
     UpdateFleetRequest.add_member(:usb_device_filter_strings, Shapes::ShapeRef.new(shape: UsbDeviceFilterStrings, location_name: "UsbDeviceFilterStrings"))
     UpdateFleetRequest.add_member(:session_script_s3_location, Shapes::ShapeRef.new(shape: S3Location, location_name: "SessionScriptS3Location"))
     UpdateFleetRequest.add_member(:max_sessions_per_instance, Shapes::ShapeRef.new(shape: Integer, location_name: "MaxSessionsPerInstance"))
-    UpdateFleetRequest.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     UpdateFleetRequest.add_member(:disable_imdsv1, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "DisableIMDSV1"))
+    UpdateFleetRequest.add_member(:root_volume_config, Shapes::ShapeRef.new(shape: VolumeConfig, location_name: "RootVolumeConfig"))
     UpdateFleetRequest.struct_class = Types::UpdateFleetRequest
 
     UpdateFleetResult.add_member(:fleet, Shapes::ShapeRef.new(shape: Fleet, location_name: "Fleet"))
@@ -1768,8 +1784,10 @@ module Aws::AppStream
     UpdateStackRequest.add_member(:embed_host_domains, Shapes::ShapeRef.new(shape: EmbedHostDomains, location_name: "EmbedHostDomains"))
     UpdateStackRequest.add_member(:streaming_experience_settings, Shapes::ShapeRef.new(shape: StreamingExperienceSettings, location_name: "StreamingExperienceSettings"))
     UpdateStackRequest.add_member(:content_redirection, Shapes::ShapeRef.new(shape: ContentRedirection, location_name: "ContentRedirection"))
+    UpdateStackRequest.add_member(:web_authn_redirection, Shapes::ShapeRef.new(shape: WebAuthnRedirection, location_name: "WebAuthnRedirection"))
     UpdateStackRequest.add_member(:agent_access_config, Shapes::ShapeRef.new(shape: AgentAccessConfigForUpdate, location_name: "AgentAccessConfig"))
     UpdateStackRequest.add_member(:storage_connector_authentication, Shapes::ShapeRef.new(shape: StorageConnectorAuthentication, location_name: "StorageConnectorAuthentication"))
+    UpdateStackRequest.add_member(:network_optimizer_configuration, Shapes::ShapeRef.new(shape: NetworkOptimizerConfiguration, location_name: "NetworkOptimizerConfiguration"))
     UpdateStackRequest.struct_class = Types::UpdateStackRequest
 
     UpdateStackResult.add_member(:stack, Shapes::ShapeRef.new(shape: Stack, location_name: "Stack"))
@@ -1846,6 +1864,10 @@ module Aws::AppStream
     VpcConfig.add_member(:security_group_ids, Shapes::ShapeRef.new(shape: SecurityGroupIdList, location_name: "SecurityGroupIds"))
     VpcConfig.struct_class = Types::VpcConfig
 
+    WebAuthnRedirection.add_member(:enabled, Shapes::ShapeRef.new(shape: BooleanObject, required: true, location_name: "Enabled"))
+    WebAuthnRedirection.add_member(:process_compatibility_list, Shapes::ShapeRef.new(shape: ProcessCompatibilityList, location_name: "ProcessCompatibilityList"))
+    WebAuthnRedirection.struct_class = Types::WebAuthnRedirection
+
 
     # @api private
     API = Seahorse::Model::Api.new.tap do |api|
@@ -1903,7 +1925,6 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: EntitlementNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
-        o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
       end)
 
       api.add_operation(:associate_fleet, Seahorse::Model::Operation.new.tap do |o|
@@ -1965,6 +1986,9 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidAccountStatusException)
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleImageException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestLimitExceededException)
       end)
 
       api.add_operation(:create_app_block, Seahorse::Model::Operation.new.tap do |o|
@@ -2032,6 +2056,7 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: InvalidAccountStatusException)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRoleException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
       end)
 
       api.add_operation(:create_entitlement, Seahorse::Model::Operation.new.tap do |o|
@@ -2059,6 +2084,8 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotAvailableException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestLimitExceededException)
       end)
 
       api.add_operation(:create_fleet, Seahorse::Model::Operation.new.tap do |o|
@@ -2106,6 +2133,7 @@ module Aws::AppStream
         o.input = Shapes::ShapeRef.new(shape: CreateImageBuilderStreamingURLRequest)
         o.output = Shapes::ShapeRef.new(shape: CreateImageBuilderStreamingURLResult)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotAvailableException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
@@ -2124,6 +2152,8 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleImageException)
         o.errors << Shapes::ShapeRef.new(shape: DryRunOperationException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotAvailableException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestLimitExceededException)
       end)
 
       api.add_operation(:create_stack, Seahorse::Model::Operation.new.tap do |o|
@@ -2181,6 +2211,9 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleImageException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotAvailableException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestLimitExceededException)
       end)
 
       api.add_operation(:create_usage_report_subscription, Seahorse::Model::Operation.new.tap do |o|
@@ -2261,7 +2294,6 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: EntitlementNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
       end)
 
@@ -2603,7 +2635,6 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: EntitlementNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
       end)
 
       api.add_operation(:disassociate_fleet, Seahorse::Model::Operation.new.tap do |o|
@@ -2756,6 +2787,9 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidAccountStatusException)
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleImageException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestLimitExceededException)
       end)
 
       api.add_operation(:start_software_deployment_to_image_builder, Seahorse::Model::Operation.new.tap do |o|
@@ -2861,6 +2895,7 @@ module Aws::AppStream
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotPermittedException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRoleException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterCombinationException)
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleImageException)
       end)
 

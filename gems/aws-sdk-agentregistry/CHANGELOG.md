@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.23.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.22.0 (2026-12-09)
+------------------
+
+* Feature - Minor formatting changes, no functional change
+
+1.21.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.20.0 (2026-11-20)
+------------------
+
+* Feature - Adds support for the WEBBOT registry record type
+
+1.19.0 (2026-11-19)
+------------------
+
+* Feature - BatchGetDiscoverableRegistryRecord returns a short-lived download URL and SHA-256 checksum for approved skill packages. SearchDiscoverableRegistryRecords adds searchType (KEYWORD, SEMANTIC, HYBRID) and pagination. Adds bearer token authentication for registries that use JWT authorization.
+
+1.18.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.17.0 (2026-11-16)
 ------------------
 

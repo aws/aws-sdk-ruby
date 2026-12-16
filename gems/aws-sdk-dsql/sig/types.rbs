@@ -13,6 +13,33 @@ module Aws::DSQL
       SENSITIVE: []
     end
 
+    class ClusterSource
+      attr_accessor point_in_time: Types::PointInTimeSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PointInTime < ClusterSource
+      end
+      class Unknown < ClusterSource
+      end
+    end
+
+    class ClusterSourceDetails
+      attr_accessor point_in_time: Types::PointInTimeSourceDetails
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PointInTime < ClusterSourceDetails
+      end
+      class Unknown < ClusterSourceDetails
+      end
+    end
+
+    class ClusterStatusReason
+      attr_accessor error: ("SOURCE_CMK_INACCESSIBLE" | "CLUSTER_CMK_INACCESSIBLE" | "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE" | "REMOTE_CLUSTER_CMK_INACCESSIBLE" | "SOURCE_TIME_OUT_OF_RANGE" | "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE" | "REMOTE_SOURCE_CLUSTER_ID_MISMATCH" | "REMOTE_SOURCE_TIME_MISMATCH" | "REMOTE_SOURCE_PRESENCE_MISMATCH" | "INTERNAL_ERROR")
+      SENSITIVE: []
+    end
+
     class ClusterSummary
       attr_accessor identifier: ::String
       attr_accessor arn: ::String
@@ -33,6 +60,8 @@ module Aws::DSQL
       attr_accessor client_token: ::String
       attr_accessor multi_region_properties: Types::MultiRegionProperties
       attr_accessor policy: ::String
+      attr_accessor recovery_period_in_days: ::Integer
+      attr_accessor source: Types::ClusterSource
       attr_accessor metric_groups: ::Array[Types::MetricGroupRequest]
       attr_accessor bypass_policy_lockout_safety_check: bool
       SENSITIVE: []
@@ -47,6 +76,8 @@ module Aws::DSQL
       attr_accessor encryption_details: Types::EncryptionDetails
       attr_accessor deletion_protection_enabled: bool
       attr_accessor endpoint: ::String
+      attr_accessor recovery_details: Types::RecoveryDetails
+      attr_accessor source: Types::ClusterSourceDetails
       attr_accessor metric_groups: ::Array[Types::MetricGroupResponse]
       SENSITIVE: []
     end
@@ -123,6 +154,7 @@ module Aws::DSQL
 
     class GetClusterInput
       attr_accessor identifier: ::String
+      attr_accessor include_deleted: bool
       SENSITIVE: []
     end
 
@@ -132,10 +164,15 @@ module Aws::DSQL
       attr_accessor status: ("CREATING" | "ACTIVE" | "IDLE" | "INACTIVE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED" | "PENDING_SETUP" | "PENDING_DELETE")
       attr_accessor creation_time: ::Time
       attr_accessor deletion_protection_enabled: bool
+      attr_accessor deletion_time: ::Time
       attr_accessor multi_region_properties: Types::MultiRegionProperties
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor encryption_details: Types::EncryptionDetails
       attr_accessor endpoint: ::String
+      attr_accessor recovery_details: Types::RecoveryDetails
+      attr_accessor source: Types::ClusterSourceDetails
+      attr_accessor creation_progress_percent: ::Integer
+      attr_accessor status_reason: Types::ClusterStatusReason
       attr_accessor metric_groups: ::Array[Types::MetricGroupResponse]
       SENSITIVE: []
     end
@@ -197,6 +234,7 @@ module Aws::DSQL
     class ListClustersInput
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor include_deleted: bool
       SENSITIVE: []
     end
 
@@ -245,6 +283,31 @@ module Aws::DSQL
       SENSITIVE: []
     end
 
+    class PointInTimeSource
+      attr_accessor source_cluster_identifier: ::String
+      attr_accessor target: Types::PointInTimeTarget
+      SENSITIVE: []
+    end
+
+    class PointInTimeSourceDetails
+      attr_accessor source_cluster_arn: ::String
+      SENSITIVE: []
+    end
+
+    class PointInTimeTarget
+      attr_accessor timestamp: ::Time
+      attr_accessor timespec: Types::Timespec
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Timestamp < PointInTimeTarget
+      end
+      class Timespec < PointInTimeTarget
+      end
+      class Unknown < PointInTimeTarget
+      end
+    end
+
     class PutClusterPolicyInput
       attr_accessor identifier: ::String
       attr_accessor policy: ::String
@@ -256,6 +319,13 @@ module Aws::DSQL
 
     class PutClusterPolicyOutput
       attr_accessor policy_version: ::String
+      SENSITIVE: []
+    end
+
+    class RecoveryDetails
+      attr_accessor earliest_recoverable_time: ::Time
+      attr_accessor recovery_period_in_days: ::Integer
+      attr_accessor recoverable_until: ::Time
       SENSITIVE: []
     end
 
@@ -315,6 +385,12 @@ module Aws::DSQL
       SENSITIVE: []
     end
 
+    class Timespec
+      attr_accessor seconds: ::Integer
+      attr_accessor nanoseconds: ::Integer
+      SENSITIVE: []
+    end
+
     class UntagResourceInput
       attr_accessor resource_arn: ::String
       attr_accessor tag_keys: ::Array[::String]
@@ -327,6 +403,7 @@ module Aws::DSQL
       attr_accessor kms_encryption_key: ::String
       attr_accessor client_token: ::String
       attr_accessor multi_region_properties: Types::MultiRegionProperties
+      attr_accessor recovery_period_in_days: ::Integer
       attr_accessor metric_groups: ::Array[Types::MetricGroupRequest]
       SENSITIVE: []
     end

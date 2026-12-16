@@ -47,6 +47,8 @@ module Aws::SocialMessaging
     DeleteWhatsAppMessageMediaOutput = Shapes::StructureShape.new(name: 'DeleteWhatsAppMessageMediaOutput')
     DeleteWhatsAppMessageTemplateInput = Shapes::StructureShape.new(name: 'DeleteWhatsAppMessageTemplateInput')
     DeleteWhatsAppMessageTemplateOutput = Shapes::StructureShape.new(name: 'DeleteWhatsAppMessageTemplateOutput')
+    DeleteWhatsAppUsernameInput = Shapes::StructureShape.new(name: 'DeleteWhatsAppUsernameInput')
+    DeleteWhatsAppUsernameOutput = Shapes::StructureShape.new(name: 'DeleteWhatsAppUsernameOutput')
     DependencyException = Shapes::StructureShape.new(name: 'DependencyException')
     DeprecateWhatsAppFlowInput = Shapes::StructureShape.new(name: 'DeprecateWhatsAppFlowInput')
     DeprecateWhatsAppFlowOutput = Shapes::StructureShape.new(name: 'DeprecateWhatsAppFlowOutput')
@@ -107,6 +109,8 @@ module Aws::SocialMessaging
     ListWhatsAppMessageTemplatesOutput = Shapes::StructureShape.new(name: 'ListWhatsAppMessageTemplatesOutput')
     ListWhatsAppTemplateLibraryInput = Shapes::StructureShape.new(name: 'ListWhatsAppTemplateLibraryInput')
     ListWhatsAppTemplateLibraryOutput = Shapes::StructureShape.new(name: 'ListWhatsAppTemplateLibraryOutput')
+    ListWhatsAppUsernameSuggestionsInput = Shapes::StructureShape.new(name: 'ListWhatsAppUsernameSuggestionsInput')
+    ListWhatsAppUsernameSuggestionsOutput = Shapes::StructureShape.new(name: 'ListWhatsAppUsernameSuggestionsOutput')
     Long = Shapes::IntegerShape.new(name: 'Long')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     MetaFlowApplicationId = Shapes::StringShape.new(name: 'MetaFlowApplicationId')
@@ -171,6 +175,11 @@ module Aws::SocialMessaging
     MetaUrlWithSuffixExample = Shapes::MapShape.new(name: 'MetaUrlWithSuffixExample')
     MetaUrlWithSuffixExampleKeyString = Shapes::StringShape.new(name: 'MetaUrlWithSuffixExampleKeyString')
     MetaUrlWithSuffixExampleValueString = Shapes::StringShape.new(name: 'MetaUrlWithSuffixExampleValueString')
+    MetaWhatsAppUsername = Shapes::StringShape.new(name: 'MetaWhatsAppUsername')
+    MetaWhatsAppUsernameStatus = Shapes::StringShape.new(name: 'MetaWhatsAppUsernameStatus')
+    MetaWhatsAppUsernameSuggestionList = Shapes::ListShape.new(name: 'MetaWhatsAppUsernameSuggestionList')
+    MetaWhatsAppUsernameTransferAction = Shapes::StringShape.new(name: 'MetaWhatsAppUsernameTransferAction')
+    MetaWhatsAppUsernameValue = Shapes::StringShape.new(name: 'MetaWhatsAppUsernameValue')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     OtpType = Shapes::StringShape.new(name: 'OtpType')
     PhoneNumber = Shapes::StringShape.new(name: 'PhoneNumber')
@@ -223,6 +232,8 @@ module Aws::SocialMessaging
     UpdateWhatsAppFlowOutput = Shapes::StructureShape.new(name: 'UpdateWhatsAppFlowOutput')
     UpdateWhatsAppMessageTemplateInput = Shapes::StructureShape.new(name: 'UpdateWhatsAppMessageTemplateInput')
     UpdateWhatsAppMessageTemplateOutput = Shapes::StructureShape.new(name: 'UpdateWhatsAppMessageTemplateOutput')
+    UpdateWhatsAppUsernameInput = Shapes::StructureShape.new(name: 'UpdateWhatsAppUsernameInput')
+    UpdateWhatsAppUsernameOutput = Shapes::StructureShape.new(name: 'UpdateWhatsAppUsernameOutput')
     ValidationErrorList = Shapes::ListShape.new(name: 'ValidationErrorList')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
     WabaPhoneNumberSetupFinalization = Shapes::StructureShape.new(name: 'WabaPhoneNumberSetupFinalization')
@@ -359,6 +370,11 @@ module Aws::SocialMessaging
     DeleteWhatsAppMessageTemplateInput.struct_class = Types::DeleteWhatsAppMessageTemplateInput
 
     DeleteWhatsAppMessageTemplateOutput.struct_class = Types::DeleteWhatsAppMessageTemplateOutput
+
+    DeleteWhatsAppUsernameInput.add_member(:origination_phone_number_id, Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberId, required: true, location: "querystring", location_name: "originationPhoneNumberId"))
+    DeleteWhatsAppUsernameInput.struct_class = Types::DeleteWhatsAppUsernameInput
+
+    DeleteWhatsAppUsernameOutput.struct_class = Types::DeleteWhatsAppUsernameOutput
 
     DependencyException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "message"))
     DependencyException.struct_class = Types::DependencyException
@@ -581,6 +597,12 @@ module Aws::SocialMessaging
     ListWhatsAppTemplateLibraryOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     ListWhatsAppTemplateLibraryOutput.struct_class = Types::ListWhatsAppTemplateLibraryOutput
 
+    ListWhatsAppUsernameSuggestionsInput.add_member(:origination_phone_number_id, Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberId, required: true, location: "querystring", location_name: "originationPhoneNumberId"))
+    ListWhatsAppUsernameSuggestionsInput.struct_class = Types::ListWhatsAppUsernameSuggestionsInput
+
+    ListWhatsAppUsernameSuggestionsOutput.add_member(:meta_username_suggestions, Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameSuggestionList, required: true, location_name: "metaUsernameSuggestions"))
+    ListWhatsAppUsernameSuggestionsOutput.struct_class = Types::ListWhatsAppUsernameSuggestionsOutput
+
     MetaFlowApplicationInfo.add_member(:link, Shapes::ShapeRef.new(shape: MetaFlowApplicationLink, location_name: "link"))
     MetaFlowApplicationInfo.add_member(:name, Shapes::ShapeRef.new(shape: MetaFlowApplicationName, required: true, location_name: "name"))
     MetaFlowApplicationInfo.add_member(:id, Shapes::ShapeRef.new(shape: MetaFlowApplicationId, required: true, location_name: "id"))
@@ -659,6 +681,8 @@ module Aws::SocialMessaging
 
     MetaUrlWithSuffixExample.key = Shapes::ShapeRef.new(shape: MetaUrlWithSuffixExampleKeyString)
     MetaUrlWithSuffixExample.value = Shapes::ShapeRef.new(shape: MetaUrlWithSuffixExampleValueString)
+
+    MetaWhatsAppUsernameSuggestionList.member = Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameValue)
 
     PostWhatsAppMessageMediaInput.add_member(:origination_phone_number_id, Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberId, required: true, location_name: "originationPhoneNumberId"))
     PostWhatsAppMessageMediaInput.add_member(:source_s3_presigned_url, Shapes::ShapeRef.new(shape: S3PresignedUrl, location_name: "sourceS3PresignedUrl"))
@@ -801,6 +825,14 @@ module Aws::SocialMessaging
 
     UpdateWhatsAppMessageTemplateOutput.struct_class = Types::UpdateWhatsAppMessageTemplateOutput
 
+    UpdateWhatsAppUsernameInput.add_member(:origination_phone_number_id, Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberId, required: true, location_name: "originationPhoneNumberId"))
+    UpdateWhatsAppUsernameInput.add_member(:username, Shapes::ShapeRef.new(shape: MetaWhatsAppUsername, required: true, location_name: "username"))
+    UpdateWhatsAppUsernameInput.add_member(:transfer_action, Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameTransferAction, location_name: "transferAction"))
+    UpdateWhatsAppUsernameInput.struct_class = Types::UpdateWhatsAppUsernameInput
+
+    UpdateWhatsAppUsernameOutput.add_member(:status, Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameStatus, location_name: "status"))
+    UpdateWhatsAppUsernameOutput.struct_class = Types::UpdateWhatsAppUsernameOutput
+
     ValidationErrorList.member = Shapes::ShapeRef.new(shape: MetaFlowValidationError)
 
     ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "message"))
@@ -871,6 +903,8 @@ module Aws::SocialMessaging
     WhatsAppPhoneNumberDetail.add_member(:display_phone_number, Shapes::ShapeRef.new(shape: WhatsAppDisplayPhoneNumber, required: true, location_name: "displayPhoneNumber"))
     WhatsAppPhoneNumberDetail.add_member(:quality_rating, Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberQualityRating, required: true, location_name: "qualityRating"))
     WhatsAppPhoneNumberDetail.add_member(:data_localization_region, Shapes::ShapeRef.new(shape: IsoCountryCode, location_name: "dataLocalizationRegion"))
+    WhatsAppPhoneNumberDetail.add_member(:username, Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameValue, location_name: "username"))
+    WhatsAppPhoneNumberDetail.add_member(:username_status, Shapes::ShapeRef.new(shape: MetaWhatsAppUsernameStatus, location_name: "usernameStatus"))
     WhatsAppPhoneNumberDetail.struct_class = Types::WhatsAppPhoneNumberDetail
 
     WhatsAppPhoneNumberDetailList.member = Shapes::ShapeRef.new(shape: WhatsAppPhoneNumberDetail)
@@ -1068,6 +1102,21 @@ module Aws::SocialMessaging
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParametersException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedByMetaException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottledRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: DependencyException)
+      end)
+
+      api.add_operation(:delete_whats_app_username, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWhatsAppUsername"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/v1/whatsapp/username"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWhatsAppUsernameInput)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWhatsAppUsernameOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParametersException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottledRequestException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: DependencyException)
@@ -1350,6 +1399,21 @@ module Aws::SocialMessaging
         )
       end)
 
+      api.add_operation(:list_whats_app_username_suggestions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWhatsAppUsernameSuggestions"
+        o.http_method = "GET"
+        o.http_request_uri = "/v1/whatsapp/username/suggestions"
+        o.input = Shapes::ShapeRef.new(shape: ListWhatsAppUsernameSuggestionsInput)
+        o.output = Shapes::ShapeRef.new(shape: ListWhatsAppUsernameSuggestionsOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParametersException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottledRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: DependencyException)
+      end)
+
       api.add_operation(:post_whats_app_message_media, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PostWhatsAppMessageMedia"
         o.http_method = "POST"
@@ -1544,6 +1608,21 @@ module Aws::SocialMessaging
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParametersException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedByMetaException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottledRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: DependencyException)
+      end)
+
+      api.add_operation(:update_whats_app_username, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateWhatsAppUsername"
+        o.http_method = "POST"
+        o.http_request_uri = "/v1/whatsapp/username"
+        o.input = Shapes::ShapeRef.new(shape: UpdateWhatsAppUsernameInput)
+        o.output = Shapes::ShapeRef.new(shape: UpdateWhatsAppUsernameOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParametersException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottledRequestException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: DependencyException)

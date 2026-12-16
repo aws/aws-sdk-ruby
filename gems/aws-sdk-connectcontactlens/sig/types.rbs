@@ -13,9 +13,17 @@ module Aws::ConnectContactLens
       SENSITIVE: []
     end
 
+    class AutomatedInteractionSummary
+      attr_accessor content: ::String
+      attr_accessor status: ("FAILED" | "COMPLETED")
+      attr_accessor failure_code: ("QUOTA_EXCEEDED" | "INSUFFICIENT_CONVERSATION_CONTENT" | "FAILED_SAFETY_GUIDELINES" | "INVALID_ANALYSIS_CONFIGURATION" | "INTERNAL_ERROR" | "CRIS_ONLY_FEATURE")
+      SENSITIVE: []
+    end
+
     class Categories
       attr_accessor matched_categories: ::Array[::String]
       attr_accessor matched_details: ::Hash[::String, Types::CategoryDetails]
+      attr_accessor interaction_stage: ("AUTOMATED_INTERACTION" | "AGENT_INTERACTION" | "AFTER_CONTACT_WORK")
       SENSITIVE: []
     end
 
@@ -49,6 +57,7 @@ module Aws::ConnectContactLens
       attr_accessor extraction_definition_display_label: ::String
       attr_accessor extracted_values: ::Array[Types::ExtractedInformationValue]
       attr_accessor failure_code: ("QUOTA_EXCEEDED" | "INSUFFICIENT_CONVERSATION_CONTENT" | "FAILED_SAFETY_GUIDELINES" | "INTERNAL_ERROR" | "MAX_PACKAGE_FEATURE_ONLY")
+      attr_accessor interaction_stage: ("AUTOMATED_INTERACTION" | "AGENT_INTERACTION" | "AFTER_CONTACT_WORK")
       SENSITIVE: []
     end
 
@@ -97,7 +106,7 @@ module Aws::ConnectContactLens
     class PostContactSummary
       attr_accessor content: ::String
       attr_accessor status: ("FAILED" | "COMPLETED")
-      attr_accessor failure_code: ("QUOTA_EXCEEDED" | "INSUFFICIENT_CONVERSATION_CONTENT" | "FAILED_SAFETY_GUIDELINES" | "INVALID_ANALYSIS_CONFIGURATION" | "INTERNAL_ERROR")
+      attr_accessor failure_code: ("QUOTA_EXCEEDED" | "INSUFFICIENT_CONVERSATION_CONTENT" | "FAILED_SAFETY_GUIDELINES" | "INVALID_ANALYSIS_CONFIGURATION" | "INTERNAL_ERROR" | "CRIS_ONLY_FEATURE")
       SENSITIVE: []
     end
 
@@ -111,6 +120,7 @@ module Aws::ConnectContactLens
       attr_accessor categories: Types::Categories
       attr_accessor post_contact_summary: Types::PostContactSummary
       attr_accessor extracted_information: Types::ExtractedInformation
+      attr_accessor automated_interaction_summary: Types::AutomatedInteractionSummary
       SENSITIVE: []
     end
 
@@ -141,6 +151,8 @@ module Aws::ConnectContactLens
       attr_accessor sentiment: ("POSITIVE" | "NEUTRAL" | "NEGATIVE")
       attr_accessor issues_detected: ::Array[Types::IssueDetected]
       attr_accessor language_code: ::String
+      attr_accessor interaction_stage: ("AUTOMATED_INTERACTION" | "AGENT_INTERACTION" | "AFTER_CONTACT_WORK")
+      attr_accessor input_type: ("DTMF" | "VOICE")
       SENSITIVE: []
     end
   end

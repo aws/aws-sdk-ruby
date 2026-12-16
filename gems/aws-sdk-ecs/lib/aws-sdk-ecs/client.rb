@@ -776,6 +776,9 @@ module Aws::ECS
     #         },
     #         storage_configuration: {
     #           storage_size_gi_b: 1,
+    #           volume_type: "String",
+    #           iops: 1,
+    #           throughput_mi_bps: 1,
     #         },
     #         local_storage_configuration: {
     #           use_local_storage: false,
@@ -880,6 +883,9 @@ module Aws::ECS
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups #=> Array
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups[0] #=> String
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.storage_size_gi_b #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.volume_type #=> String
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.iops #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.throughput_mi_bps #=> Integer
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.local_storage_configuration.use_local_storage #=> Boolean
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.monitoring #=> String, one of "BASIC", "DETAILED"
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.capacity_option_type #=> String, one of "ON_DEMAND", "SPOT", "RESERVED"
@@ -3750,6 +3756,9 @@ module Aws::ECS
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups #=> Array
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups[0] #=> String
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.storage_size_gi_b #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.volume_type #=> String
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.iops #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.throughput_mi_bps #=> Integer
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.local_storage_configuration.use_local_storage #=> Boolean
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.monitoring #=> String, one of "BASIC", "DETAILED"
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.capacity_option_type #=> String, one of "ON_DEMAND", "SPOT", "RESERVED"
@@ -5500,6 +5509,9 @@ module Aws::ECS
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.network_configuration.security_groups #=> Array
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.network_configuration.security_groups[0] #=> String
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.storage_configuration.storage_size_gi_b #=> Integer
+    #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.storage_configuration.volume_type #=> String
+    #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.storage_configuration.iops #=> Integer
+    #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.storage_configuration.throughput_mi_bps #=> Integer
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.local_storage_configuration.use_local_storage #=> Boolean
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.monitoring #=> String, one of "BASIC", "DETAILED"
     #   resp.capacity_providers[0].managed_instances_provider.instance_launch_template.capacity_option_type #=> String, one of "ON_DEMAND", "SPOT", "RESERVED"
@@ -14551,6 +14563,9 @@ module Aws::ECS
     #         },
     #         storage_configuration: {
     #           storage_size_gi_b: 1,
+    #           volume_type: "String",
+    #           iops: 1,
+    #           throughput_mi_bps: 1,
     #         },
     #         instance_metadata_tags_propagation: false,
     #         local_storage_configuration: {
@@ -14646,6 +14661,9 @@ module Aws::ECS
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups #=> Array
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.network_configuration.security_groups[0] #=> String
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.storage_size_gi_b #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.volume_type #=> String
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.iops #=> Integer
+    #   resp.capacity_provider.managed_instances_provider.instance_launch_template.storage_configuration.throughput_mi_bps #=> Integer
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.local_storage_configuration.use_local_storage #=> Boolean
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.monitoring #=> String, one of "BASIC", "DETAILED"
     #   resp.capacity_provider.managed_instances_provider.instance_launch_template.capacity_option_type #=> String, one of "ON_DEMAND", "SPOT", "RESERVED"
@@ -17600,7 +17618,7 @@ module Aws::ECS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ecs'
-      context[:gem_version] = '1.260.0'
+      context[:gem_version] = '1.264.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

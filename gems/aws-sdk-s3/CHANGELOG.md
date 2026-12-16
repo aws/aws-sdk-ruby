@@ -1,6 +1,57 @@
 Unreleased Changes
 ------------------
 
+1.248.2 (2026-12-16)
+------------------
+
+* Issue - Fix `TransferManager#upload_directory` with `follow_symlinks: false` reading through a symbolic link when a file or directory is replaced during the upload. When a file is opened for upload, it must be inside the source directory with no symbolic link on the way (on JRuby, on Windows, and for hard-linked files on macOS, it must also be the file that was listed); otherwise the upload fails with `DirectoryUploadError`, or the file is counted as failed when `ignore_failure: true`.
+
+* Issue - Multipart uploads of an open `File` or `Tempfile` now fail when the file's path is replaced with a different file during the upload, instead of uploading parts of the new file.
+
+1.248.1 (2026-12-15)
+------------------
+
+* Issue - Reject a custom `:endpoint` that cannot be parsed, and validate `:region` where it is used to build the request host, before resolving request endpoints.
+
+1.248.0 (2026-12-14)
+------------------
+
+* Feature - Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+
+1.247.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+* Issue - Improved security for Amazon S3 HTTP 307 redirects. The SDK now rejects redirects to untrusted destinations while continuing to support redirects between trusted Amazon S3 endpoints. For custom S3-compatible services, configure the final endpoint directly because redirects to a different host, scheme, or port are no longer followed. Rejected redirects raise `Aws::S3::Errors::Http307Error`.
+
+1.246.1 (2026-12-02)
+------------------
+
+* Issue - Fix S3 Express requests raising `ArgumentError` for subclasses of `Aws::S3::ExpressCredentialsProvider` that override `#express_credentials_for`.
+
+* Issue - Custom providers that delegate to `Aws::S3::ExpressCredentialsProvider` now create sessions with the requesting client.
+
+1.246.0 (2026-11-29)
+------------------
+
+* Feature - Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+
+1.245.2 (2026-11-23)
+------------------
+
+* Issue - Fix `TransferManager#upload_directory` applying `:filter_callback` to subdirectories when `recursive: true`, which skipped every file under a subdirectory the callback did not accept.
+
+1.245.1 (2026-11-20)
+------------------
+
+* Issue - Fix `upload_file` raising `NoMethodError` instead of `MultipartUploadError` on JRuby when several parts fail at the same time.
+
+1.245.0 (2026-11-18)
+------------------
+
+* Feature - Adds exclusions and Multi-Region key resolution to S3 Replication. Rule filters support a Not element to exclude prefixes and object tags. Destination EncryptionConfiguration supports UseSourceMultiRegionKey to encrypt replicas with the related replica KMS multi-Region key in the destination Region.
+
 1.244.0 (2026-11-17)
 ------------------
 

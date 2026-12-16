@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.38.0 (2026-12-14)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.37.0 (2026-12-10)
+------------------
+
+* Feature - Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+
+1.36.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.35.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.34.0 (2026-11-16)
 ------------------
 

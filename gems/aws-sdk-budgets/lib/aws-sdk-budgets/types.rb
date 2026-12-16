@@ -189,6 +189,21 @@ module Aws::Budgets
       include Aws::Structure
     end
 
+    # The block service action definition details. A `BLOCK_SERVICE` action
+    # blocks new requests to the specified service when the action runs. You
+    # can use this action only with a `COST` budget whose metric is
+    # `PublicOnDemandCost` or `EstimatedContractedCost`.
+    #
+    # @!attribute [rw] service
+    #   The service to block.
+    #   @return [String]
+    #
+    class BlockServiceActionDefinition < Struct.new(
+      :service)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents the output of the `CreateBudget` operation. The content
     # consists of the detailed metadata and data file information, and the
     # current status of the `budget` object.
@@ -219,6 +234,24 @@ module Aws::Budgets
     #   coverage budgets. You can't use `BudgetLimit` with
     #   `PlannedBudgetLimits` for `CreateBudget` and `UpdateBudget` actions.
     #   @return [Types::Spend]
+    #
+    # @!attribute [rw] budget_limit_dimensions
+    #   The dimension that the budget limit applies to. When you set a
+    #   dimension, the `BudgetLimit` applies to each value of that dimension
+    #   separately instead of to the budget as a whole. For example, with
+    #   the `IDENTITY_CENTER_USER` key, each IAM Identity Center user gets
+    #   their own limit of `BudgetLimit`.
+    #
+    #   If you don't set `BudgetLimitDimensions`, the limit applies to the
+    #   total spend of the budget. You can specify at most one dimension.
+    #   The dimension key must be the same value as the budget's
+    #   `SpendAttributions`.
+    #   @return [Array<Types::BudgetLimitDimension>]
+    #
+    # @!attribute [rw] spend_attributions
+    #   The kind of principal whose spend counts toward the budget. You can
+    #   specify exactly one value.
+    #   @return [Array<String>]
     #
     # @!attribute [rw] planned_budget_limits
     #   A map containing multiple `BudgetLimit`, including current or future
@@ -352,9 +385,18 @@ module Aws::Budgets
     #   The current operational state of a Billing View derived resource.
     #   @return [Types::HealthStatus]
     #
+    # @!attribute [rw] spend_summary
+    #   A read-only summary of the budget's spend for the current period.
+    #   `DescribeBudget` and `DescribeBudgets` return this field for budgets
+    #   that use the `PublicOnDemandCost` or `EstimatedContractedCost`
+    #   metric. You can't set it in `CreateBudget` or `UpdateBudget`.
+    #   @return [Types::SpendSummary]
+    #
     class Budget < Struct.new(
       :budget_name,
       :budget_limit,
+      :budget_limit_dimensions,
+      :spend_attributions,
       :planned_budget_limits,
       :cost_filters,
       :cost_types,
@@ -367,7 +409,31 @@ module Aws::Budgets
       :filter_expression,
       :metrics,
       :billing_view_arn,
-      :health_status)
+      :health_status,
+      :spend_summary)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A dimension that a budget limit applies to separately for each value.
+    #
+    # @!attribute [rw] type
+    #   The type of the dimension. The only valid value is `DIMENSION`.
+    #   @return [String]
+    #
+    # @!attribute [rw] key
+    #   The key of the dimension. The key must be the same value as the
+    #   budget's `SpendAttributions`. Valid values are the following:
+    #
+    #   * `IDENTITY_CENTER_USER` – Applies separately to each IAM Identity
+    #     Center user.
+    #
+    #   * `IAM_PRINCIPAL` – Applies separately to each IAM user or role.
+    #   @return [String]
+    #
+    class BudgetLimitDimension < Struct.new(
+      :type,
+      :key)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -848,10 +914,15 @@ module Aws::Budgets
     #   details.
     #   @return [Types::SsmActionDefinition]
     #
+    # @!attribute [rw] block_service_action_definition
+    #   The block service action definition details.
+    #   @return [Types::BlockServiceActionDefinition]
+    #
     class Definition < Struct.new(
       :iam_action_definition,
       :scp_action_definition,
-      :ssm_action_definition)
+      :ssm_action_definition,
+      :block_service_action_definition)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1111,10 +1182,17 @@ module Aws::Budgets
     #   A generic string.
     #   @return [String]
     #
+    # @!attribute [rw] metrics
+    #   The metrics to filter by. If you specify this parameter, the
+    #   response includes only the actions for budgets that use one of the
+    #   specified metrics.
+    #   @return [Array<String>]
+    #
     class DescribeBudgetActionsForAccountRequest < Struct.new(
       :account_id,
       :max_results,
-      :next_token)
+      :next_token,
+      :metrics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1193,10 +1271,17 @@ module Aws::Budgets
     #   A generic string.
     #   @return [String]
     #
+    # @!attribute [rw] metrics
+    #   The metrics to filter by. If you specify this parameter, the
+    #   response includes only the notifications for budgets that use one of
+    #   the specified metrics.
+    #   @return [Array<String>]
+    #
     class DescribeBudgetNotificationsForAccountRequest < Struct.new(
       :account_id,
       :max_results,
-      :next_token)
+      :next_token,
+      :metrics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1312,6 +1397,148 @@ module Aws::Budgets
       include Aws::Structure
     end
 
+    # Request of DescribeBudgetSpendForPrincipal
+    #
+    # @!attribute [rw] account_id
+    #   The `accountId` that is associated with the budgets.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal whose spend you want to describe.
+    #   @return [Types::SpendPrincipal]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. Valid range is
+    #   1 to 1000. If you don't specify `MaxResults`, the default is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token that you include in your request to indicate
+    #   the next set of results that you want to retrieve.
+    #   @return [String]
+    #
+    class DescribeBudgetSpendForPrincipalRequest < Struct.new(
+      :account_id,
+      :principal,
+      :max_results,
+      :next_token)
+      SENSITIVE = [:next_token]
+      include Aws::Structure
+    end
+
+    # Response of DescribeBudgetSpendForPrincipal
+    #
+    # @!attribute [rw] spend_by_budget
+    #   The principal's spend in each budget. Each item has the budget's
+    #   own current period.
+    #   @return [Array<Types::PerBudgetSpendItem>]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token in the service response that indicates the next
+    #   set of results that you can retrieve.
+    #   @return [String]
+    #
+    class DescribeBudgetSpendForPrincipalResponse < Struct.new(
+      :spend_by_budget,
+      :next_token)
+      SENSITIVE = [:next_token]
+      include Aws::Structure
+    end
+
+    # Request of DescribeBudgetSpend
+    #
+    # @!attribute [rw] account_id
+    #   The `accountId` that is associated with the budget.
+    #   @return [String]
+    #
+    # @!attribute [rw] budget_name
+    #   The name of the budget whose spend you want to describe.
+    #   @return [String]
+    #
+    # @!attribute [rw] group_by
+    #   How to group the spend. You can specify no entry or one entry. To
+    #   get one row for each principal, specify one `DIMENSION` entry whose
+    #   key is the budget's `SpendAttributions` value. If you don't
+    #   specify `GroupBy`, the response uses the budget's
+    #   `BudgetLimitDimensions`.
+    #   @return [Array<Types::GroupDefinition>]
+    #
+    # @!attribute [rw] filter_expression
+    #   The principals to return spend for. Specify one `Dimensions` clause
+    #   whose key is the budget's `SpendAttributions` value, with the
+    #   `EQUALS` match option and 1 to 20 principal IDs. If you don't
+    #   specify `FilterExpression`, Amazon Web Services Budgets returns
+    #   spend for every principal that has spend in the budget.
+    #   @return [Types::Expression]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. Valid range is
+    #   1 to 1000. If you don't specify `MaxResults`, the default is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token that you include in your request to indicate
+    #   the next set of results that you want to retrieve.
+    #   @return [String]
+    #
+    class DescribeBudgetSpendRequest < Struct.new(
+      :account_id,
+      :budget_name,
+      :group_by,
+      :filter_expression,
+      :max_results,
+      :next_token)
+      SENSITIVE = [:next_token]
+      include Aws::Structure
+    end
+
+    # Response of DescribeBudgetSpend
+    #
+    # @!attribute [rw] budget_limit
+    #   The budget limit of the budget.
+    #   @return [Types::Spend]
+    #
+    # @!attribute [rw] budget_limit_dimensions
+    #   The dimension that the budget limit applies to. With this value and
+    #   `BudgetLimit`, you can tell whether a row is a principal's own
+    #   limit or a share of a limit for all principals.
+    #   @return [Array<Types::BudgetLimitDimension>]
+    #
+    # @!attribute [rw] group_definitions
+    #   The grouping that the response uses. The `Keys` of each row in
+    #   `SpendByGroup` follow this order.
+    #   @return [Array<Types::GroupDefinition>]
+    #
+    # @!attribute [rw] spend_by_group
+    #   The rows of spend for the current period.
+    #   @return [Array<Types::SpendGroup>]
+    #
+    # @!attribute [rw] time_period
+    #   The current period of the budget.
+    #   @return [Types::TimePeriod]
+    #
+    # @!attribute [rw] last_updated_time
+    #   The time when Amazon Web Services Budgets last updated the spend for
+    #   the current period.
+    #   @return [Time]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token in the service response that indicates the next
+    #   set of results that you can retrieve.
+    #   @return [String]
+    #
+    class DescribeBudgetSpendResponse < Struct.new(
+      :budget_limit,
+      :budget_limit_dimensions,
+      :group_definitions,
+      :spend_by_group,
+      :time_period,
+      :last_updated_time,
+      :next_token)
+      SENSITIVE = [:next_token]
+      include Aws::Structure
+    end
+
     # Request of DescribeBudgets
     #
     # @!attribute [rw] account_id
@@ -1336,11 +1563,18 @@ module Aws::Budgets
     #   Amazon Web Services services or tags that are being tracked.
     #   @return [Boolean]
     #
+    # @!attribute [rw] metrics
+    #   The metrics to filter by. If you specify this parameter, the
+    #   response includes only budgets that use one of the specified
+    #   metrics.
+    #   @return [Array<String>]
+    #
     class DescribeBudgetsRequest < Struct.new(
       :account_id,
       :max_results,
       :next_token,
-      :show_filter_expression)
+      :show_filter_expression,
+      :metrics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1569,6 +1803,11 @@ module Aws::Budgets
     #   The specific Dimension to use for Expression.
     #   @return [Types::ExpressionDimensionValues]
     #
+    # @!attribute [rw] identity_center_attributes
+    #   The filter that limits results based on the attributes of IAM
+    #   Identity Center users.
+    #   @return [Types::IdentityCenterAttributeValues]
+    #
     # @!attribute [rw] tags
     #   The specific Tag to use for Expression.
     #   @return [Types::TagValues]
@@ -1587,6 +1826,7 @@ module Aws::Budgets
       :and,
       :not,
       :dimensions,
+      :identity_center_attributes,
       :tags,
       :cost_categories,
       :product_attributes)
@@ -1618,6 +1858,27 @@ module Aws::Budgets
       include Aws::Structure
     end
 
+    # How to group the spend of a budget. A group definition has the same
+    # shape as the group definition of the Cost Explorer `GetCostAndUsage`
+    # operation.
+    #
+    # @!attribute [rw] type
+    #   The type of the group. The only valid value is `DIMENSION`.
+    #   @return [String]
+    #
+    # @!attribute [rw] key
+    #   The key to group by. The key must be the same value as the budget's
+    #   `SpendAttributions`. Valid values are `IDENTITY_CENTER_USER` and
+    #   `IAM_PRINCIPAL`.
+    #   @return [String]
+    #
+    class GroupDefinition < Struct.new(
+      :type,
+      :key)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Provides information about the current operational state of a billing
     # view resource, including its ability to access and update based on its
     # associated billing view.
@@ -1641,6 +1902,10 @@ module Aws::Budgets
     #   * `MULTI_YEAR_HISTORICAL_DATA_DISABLED`: The budget is not being
     #     updated. Enable multi-year historical data in your Cost Management
     #     preferences.
+    #
+    #   * `IDENTITY_CENTER_PREFERENCE_CHANGED`: The IAM Identity Center
+    #     instance that the budget uses no longer matches the instance in
+    #     your account's Cost Management preferences.
     #   @return [String]
     #
     # @!attribute [rw] last_updated_time
@@ -1720,6 +1985,33 @@ module Aws::Budgets
       :groups,
       :users)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The IAM Identity Center user attribute values used for filtering the
+    # costs by key and value pairs.
+    #
+    # @!attribute [rw] key
+    #   The name of the Identity Center user attribute to filter on. Valid
+    #   values are `organization`, `division`, `department`, and
+    #   `costCenter`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The specific values of the Identity Center user attribute. You can
+    #   specify 1 to 200 values. Each value is 1 to 1,024 characters long
+    #   and can't contain control characters.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] match_options
+    #   The match options that you can use to filter your results.
+    #   @return [Array<String>]
+    #
+    class IdentityCenterAttributeValues < Struct.new(
+      :key,
+      :values,
+      :match_options)
+      SENSITIVE = [:values]
       include Aws::Structure
     end
 
@@ -1846,12 +2138,21 @@ module Aws::Budgets
     #   for the budget.
     #   @return [String]
     #
+    # @!attribute [rw] in_alarm_count
+    #   The number of budget limits that are at or above the notification
+    #   threshold in the current period. Amazon Web Services Budgets returns
+    #   this field only for a budget that has `BudgetLimitDimensions` set
+    #   and uses the `PublicOnDemandCost` or `EstimatedContractedCost`
+    #   metric. Amazon Web Services Budgets ignores this field in a request.
+    #   @return [Integer]
+    #
     class Notification < Struct.new(
       :notification_type,
       :comparison_operator,
       :threshold,
       :threshold_type,
-      :notification_state)
+      :notification_state,
+      :in_alarm_count)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1872,6 +2173,64 @@ module Aws::Budgets
       :notification,
       :subscribers)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A principal's spend in one budget for that budget's current period.
+    #
+    # @!attribute [rw] budget_name
+    #   The name of the budget.
+    #   @return [String]
+    #
+    # @!attribute [rw] budget_limit
+    #   The budget limit that applies to the principal.
+    #   @return [Types::Spend]
+    #
+    # @!attribute [rw] time_period
+    #   The current period of the budget.
+    #   @return [Types::TimePeriod]
+    #
+    # @!attribute [rw] spend
+    #   The principal's spend in the budget for the current period.
+    #   @return [Types::Spend]
+    #
+    # @!attribute [rw] limit_status
+    #   Specifies whether the principal's spend has reached the budget
+    #   limit.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_usage_time
+    #   The time of the principal's most recent usage that counts toward
+    #   the budget.
+    #   @return [Time]
+    #
+    # @!attribute [rw] budget_limit_dimensions
+    #   The dimension that the budget limit applies to.
+    #   @return [Array<Types::BudgetLimitDimension>]
+    #
+    # @!attribute [rw] last_updated_time
+    #   The time when Amazon Web Services Budgets last updated the spend for
+    #   the current period.
+    #   @return [Time]
+    #
+    # @!attribute [rw] keys
+    #   The values of the budget's `BudgetLimitDimensions`, in the same
+    #   order. For a budget with a limit for each principal, this is the ID
+    #   of the principal. For a budget with one limit for all principals,
+    #   the list is empty.
+    #   @return [Array<String>]
+    #
+    class PerBudgetSpendItem < Struct.new(
+      :budget_name,
+      :budget_limit,
+      :time_period,
+      :spend,
+      :limit_status,
+      :last_usage_time,
+      :budget_limit_dimensions,
+      :last_updated_time,
+      :keys)
+      SENSITIVE = [:keys]
       include Aws::Structure
     end
 
@@ -2016,6 +2375,100 @@ module Aws::Budgets
     class Spend < Struct.new(
       :amount,
       :unit)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # One row of a budget's spend for the current period. The row is the
+    # spend of one limit, or of one principal's share when you group by the
+    # budget's `SpendAttributions` key.
+    #
+    # @!attribute [rw] keys
+    #   The values that identify the row, one for each entry in
+    #   `GroupDefinitions`, in the same order. When you group by the
+    #   budget's `SpendAttributions` key, the value is the ID of the
+    #   principal. The list is empty for the total spend of a budget without
+    #   `BudgetLimitDimensions`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] spend
+    #   The spend of the row in the current period.
+    #   @return [Types::Spend]
+    #
+    # @!attribute [rw] limit_status
+    #   Specifies whether the spend has reached the budget limit that the
+    #   row counts toward. That limit is the principal's own limit, or the
+    #   limit of the whole budget.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_usage_time
+    #   The time of the most recent usage that counts toward the row. Amazon
+    #   Web Services Budgets doesn't return this field when the budget has
+    #   no `BudgetLimitDimensions` or when the budget has no usage in the
+    #   current period yet.
+    #   @return [Time]
+    #
+    class SpendGroup < Struct.new(
+      :keys,
+      :spend,
+      :limit_status,
+      :last_usage_time)
+      SENSITIVE = [:keys]
+      include Aws::Structure
+    end
+
+    # A principal whose spend you want to query.
+    #
+    # @!attribute [rw] type
+    #   The kind of principal. Valid values are `IDENTITY_CENTER_USER` and
+    #   `IAM_PRINCIPAL`.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the principal. The value depends on the principal type:
+    #
+    #   * For an Identity Center user, specify the user ID.
+    #
+    #   * For an IAM principal, specify the ARN of the IAM root user, IAM
+    #     user or role, or the STS assumed-role or federated-user ARN.
+    #   @return [String]
+    #
+    class SpendPrincipal < Struct.new(
+      :type,
+      :id)
+      SENSITIVE = [:id]
+      include Aws::Structure
+    end
+
+    # A read-only summary of a budget's spend for the current budget
+    # period.
+    #
+    # @!attribute [rw] principals_with_spend
+    #   The number of principals that have spend in the current period.
+    #   Amazon Web Services Budgets doesn't return this field for a budget
+    #   without `BudgetLimitDimensions`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] limits_reached
+    #   The number of budget limits that have been reached in the current
+    #   period. Amazon Web Services Budgets doesn't return this field for a
+    #   budget that has no `BudgetLimitDimensions`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_spend
+    #   The total spend of the budget in the current period.
+    #   @return [Types::Spend]
+    #
+    # @!attribute [rw] last_updated_time
+    #   The time when Amazon Web Services Budgets last updated the spend for
+    #   the current period.
+    #   @return [Time]
+    #
+    class SpendSummary < Struct.new(
+      :principals_with_spend,
+      :limits_reached,
+      :total_spend,
+      :last_updated_time)
       SENSITIVE = []
       include Aws::Structure
     end

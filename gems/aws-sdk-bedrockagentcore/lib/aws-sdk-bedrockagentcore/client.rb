@@ -493,6 +493,122 @@ module Aws::BedrockAgentCore
 
     # @!group API Operations
 
+    # Authorizes a payment intent with its payment connector. For the
+    # `FUTURE` capture strategy, the funds are held and the payment intent
+    # moves to `AUTHORIZED`. For the `INSTANT` capture strategy, the funds
+    # are captured and the payment intent moves to `CAPTURED`.
+    #
+    # For Stripe, this operation verifies the authorization that the buyer
+    # confirmed in the browser. For PayPal and Amazon Pay, this operation
+    # creates the authorization with the payment provider.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to authorize. The payment intent must be
+    #   in the `INITIATED` status.
+    #
+    # @option params [String] :partner_callback_result
+    #   The result that the payment provider returns after the buyer completes
+    #   the provider's checkout. The content depends on the payment provider:
+    #
+    #   * Amazon Pay - Required. The Amazon Pay checkout session ID.
+    #
+    #   * PayPal - Not required.
+    #
+    #   * Stripe - Not required. The buyer confirms the payment in the
+    #     browser.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::AuthorizePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AuthorizePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #   * {Types::AuthorizePaymentIntentResponse#capture #capture} => Types::Capture
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.authorize_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     partner_callback_result: "PartnerCallbackResult",
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #   resp.capture.capture_id #=> String
+    #   resp.capture.capture_amount.value #=> String
+    #   resp.capture.capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.capture.status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.capture.partner_capture_reference #=> String
+    #   resp.capture.created_at #=> Time
+    #   resp.capture.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent AWS API Documentation
+    #
+    # @overload authorize_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def authorize_payment_intent(params = {}, options = {})
+      req = build_request(:authorize_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Creates multiple memory records in a single batch operation for the
     # specified memory with custom content.
     #
@@ -720,6 +836,234 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Cancels a payment intent that hasn't been captured. You can cancel a
+    # payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status.
+    # A payment intent that the payment provider has authorized has its
+    # authorization released (voided). The payment intent moves to
+    # `CANCELLED`.
+    #
+    # Supported for Stripe, PayPal, and Amazon Pay payment connectors. For
+    # the `SETUP` capture strategy, cancellation is supported for Stripe
+    # only.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to cancel.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CancelPaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CancelPaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.cancel_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent AWS API Documentation
+    #
+    # @overload cancel_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def cancel_payment_intent(params = {}, options = {})
+      req = build_request(:cancel_payment_intent, params)
+      req.send_request(options)
+    end
+
+    # Captures funds for a payment intent. For the `FUTURE` capture
+    # strategy, this operation captures funds that were held at
+    # authorization. For the `SETUP` capture strategy, it charges the saved
+    # payment method off-session. You don't call this operation for the
+    # `INSTANT` capture strategy, which captures the funds at authorization.
+    #
+    # The payment intent moves to `CAPTURED` when the full amount is
+    # captured, or to `PARTIALLY_CAPTURED` when part of it is. Supported for
+    # Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports
+    # one capture per authorization.
+    #
+    # If the payment provider accepts the capture but hasn't settled it
+    # yet, for example a PayPal capture with the status `PENDING`, the
+    # capture is returned with the status `CAPTURE_PENDING`. A pending
+    # capture isn't counted in the payment intent's `capturedAmount`, and
+    # the payment intent status doesn't change. Don't retry with a new
+    # `clientToken`, because the capture already exists with the payment
+    # provider. Later `CapturePaymentIntent` calls refresh pending captures,
+    # and `GetPaymentIntent` lists them.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to capture. The payment intent must be in
+    #   the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the `SETUP`
+    #   capture strategy, in the `SAVED` status.
+    #
+    # @option params [Types::PaymentIntentAmount] :capture_amount
+    #   The amount to capture. If you omit it, the service captures the
+    #   remaining authorized amount, or, for the `SETUP` capture strategy,
+    #   charges the rest of the total amount.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier for this capture. The Amazon Web
+    #   Services SDKs and the Amazon Web Services CLI generate one
+    #   automatically.
+    #
+    #   Because you can capture a payment intent more than once, the token is
+    #   what distinguishes a retry from a new capture. To retry a capture, use
+    #   the same `clientToken`: the original result is returned, and the
+    #   payment provider doesn't charge the buyer again. A new `clientToken`
+    #   always requests a new capture.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CapturePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CapturePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #   * {Types::CapturePaymentIntentResponse#capture #capture} => Types::Capture
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.capture_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     capture_amount: {
+    #       value: "AmountValue", # required
+    #       currency: "USD", # required, accepts USD, EUR
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #   resp.capture.capture_id #=> String
+    #   resp.capture.capture_amount.value #=> String
+    #   resp.capture.capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.capture.status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.capture.partner_capture_reference #=> String
+    #   resp.capture.created_at #=> Time
+    #   resp.capture.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent AWS API Documentation
+    #
+    # @overload capture_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def capture_payment_intent(params = {}, options = {})
+      req = build_request(:capture_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Confirms the user authentication session for obtaining OAuth2.0 tokens
     # for a resource.
     #
@@ -868,6 +1212,68 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def create_ab_test(params = {}, options = {})
       req = build_request(:create_ab_test, params)
+      req.send_request(options)
+    end
+
+    # Creates a URL that the buyer opens to approve the current version of a
+    # payment intent. The URL is opaque, and it must first be opened before
+    # the time in `expiresAt`.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent whose current version the buyer approves.
+    #
+    # @option params [required, String] :parent_origin
+    #   The exact origin of the web page that is permitted to embed the buyer
+    #   approval widget.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. A retry with the same token returns the
+    #   original URL.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateBuyerApprovalUrlResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateBuyerApprovalUrlResponse#payment_intent_id #payment_intent_id} => String
+    #   * {Types::CreateBuyerApprovalUrlResponse#payment_intent_version #payment_intent_version} => Integer
+    #   * {Types::CreateBuyerApprovalUrlResponse#buyer_approval_url #buyer_approval_url} => String
+    #   * {Types::CreateBuyerApprovalUrlResponse#expires_at #expires_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_buyer_approval_url({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     parent_origin: "BuyerApprovalParentOrigin", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent_id #=> String
+    #   resp.payment_intent_version #=> Integer
+    #   resp.buyer_approval_url #=> String
+    #   resp.expires_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl AWS API Documentation
+    #
+    # @overload create_buyer_approval_url(params = {})
+    # @param [Hash] params ({})
+    def create_buyer_approval_url(params = {}, options = {})
+      req = build_request(:create_buyer_approval_url, params)
       req.send_request(options)
     end
 
@@ -1139,6 +1545,160 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create
+    # and manage payment intents, which represent a buyer's intention to
+    # pay a merchant. `CreatePaymentIntent` creates a payment intent that
+    # records the checkout details, such as the line items, the total
+    # amount, and the return URL, and the payment connector that processes
+    # the payment.
+    #
+    # Before the payment can proceed, the buyer approves the payment intent
+    # through the URL that `CreateBuyerApprovalUrl` returns.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_connector_id
+    #   The ID of the payment connector that processes this payment intent.
+    #
+    # @option params [required, Types::PaymentIntentCheckoutDetails] :checkout_details
+    #   The checkout details for this payment intent, including the line items
+    #   and the total amount.
+    #
+    # @option params [required, String] :capture_strategy
+    #   When the funds are captured. Valid values:
+    #
+    #   * `INSTANT` - Captures the funds when the payment intent is
+    #     authorized.
+    #
+    #   * `FUTURE` - Holds the funds when the payment intent is authorized, so
+    #     that you can capture them later with `CapturePaymentIntent`.
+    #
+    #   * `SETUP` - Saves a payment method without charging it. The service
+    #     starts a Stripe-hosted Checkout Session in setup mode. Later
+    #     `CapturePaymentIntent` calls charge the saved payment method
+    #     off-session, one or more times, until the charges reach the total
+    #     amount. Use it with the `UPTO` amount mode. Supported for Stripe
+    #     payment connectors only.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreatePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreatePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_connector_id: "PaymentConnectorId", # required
+    #     checkout_details: { # required
+    #       line_items: [
+    #         {
+    #           sku: "Sku", # required
+    #           quantity: 1, # required
+    #           amount: { # required
+    #             value: "AmountValue", # required
+    #             currency: "USD", # required, accepts USD, EUR
+    #           },
+    #         },
+    #       ],
+    #       total_amount: { # required
+    #         value: "AmountValue", # required
+    #         currency: "USD", # required, accepts USD, EUR
+    #       },
+    #       amount_breakdown: {
+    #         shipping: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #         tax: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #         discount: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #       },
+    #       amount_mode: "EXACT", # accepts EXACT, UPTO
+    #       return_url: "ReturnUrl",
+    #       reference_id: "ReferenceId",
+    #       merchant: { # required
+    #         name: "MerchantName", # required
+    #         website: "MerchantWebsite",
+    #       },
+    #     },
+    #     capture_strategy: "INSTANT", # required, accepts INSTANT, FUTURE, SETUP
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent AWS API Documentation
+    #
+    # @overload create_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def create_payment_intent(params = {}, options = {})
+      req = build_request(:create_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Create a new payment session.
     #
     # @option params [String] :user_id
@@ -1176,7 +1736,7 @@ module Aws::BedrockAgentCore
     #     payment_manager_arn: "PaymentManagerArn", # required
     #     limits: {
     #       max_spend_amount: { # required
-    #         value: "String", # required
+    #         value: "AmountValue", # required
     #         currency: "USD", # required, accepts USD
     #       },
     #     },
@@ -2591,6 +3151,87 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Gets a payment intent, including its checkout details, status, and
+    # captures.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to get.
+    #
+    # @return [Types::GetPaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent AWS API Documentation
+    #
+    # @overload get_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def get_payment_intent(params = {}, options = {})
+      req = build_request(:get_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Get a payment session.
     #
     # @option params [String] :user_id
@@ -2911,6 +3552,10 @@ module Aws::BedrockAgentCore
     #         request_body: "StripePrivyRequestBodyType", # required
     #         include_authorization_signature: false,
     #       },
+    #       stripe_token_request: {
+    #       },
+    #       pay_pal_token_request: {
+    #       },
     #     },
     #   })
     #
@@ -2922,6 +3567,12 @@ module Aws::BedrockAgentCore
     #   resp.payment_token_response.stripe_privy_token_response.request_expiry #=> Integer
     #   resp.payment_token_response.stripe_privy_token_response.app_id #=> String
     #   resp.payment_token_response.stripe_privy_token_response.basic_auth_token #=> String
+    #   resp.payment_token_response.stripe_token_response.bearer_token #=> String
+    #   resp.payment_token_response.stripe_token_response.publishable_key #=> String
+    #   resp.payment_token_response.pay_pal_token_response.bearer_token #=> String
+    #   resp.payment_token_response.pay_pal_token_response.token_expiry #=> Integer
+    #   resp.payment_token_response.pay_pal_token_response.scope #=> String
+    #   resp.payment_token_response.pay_pal_token_response.environment #=> String, one of "LIVE", "SANDBOX"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetResourcePaymentToken AWS API Documentation
     #
@@ -3122,6 +3773,65 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def ingest_data(params = {}, options = {})
       req = build_request(:ingest_data, params)
+      req.send_request(options)
+    end
+
+    # Initiates a payment intent with its payment connector after the buyer
+    # approves it. This operation creates a payment session with the payment
+    # provider, and it succeeds only after buyer approval is confirmed for
+    # the current version of the payment intent. The payment connector is
+    # the one that you specified when you created the payment intent.
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to initiate.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::InitiatePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::InitiatePaymentIntentResponse#payment_manager_arn #payment_manager_arn} => String
+    #   * {Types::InitiatePaymentIntentResponse#payment_connector_id #payment_connector_id} => String
+    #   * {Types::InitiatePaymentIntentResponse#payment_intent_id #payment_intent_id} => String
+    #   * {Types::InitiatePaymentIntentResponse#partner_intent_reference #partner_intent_reference} => String
+    #   * {Types::InitiatePaymentIntentResponse#partner_intent_data #partner_intent_data} => Hash,Array,String,Numeric,Boolean
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.initiate_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_manager_arn #=> String
+    #   resp.payment_connector_id #=> String
+    #   resp.payment_intent_id #=> String
+    #   resp.partner_intent_reference #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent AWS API Documentation
+    #
+    # @overload initiate_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def initiate_payment_intent(params = {}, options = {})
+      req = build_request(:initiate_payment_intent, params)
       req.send_request(options)
     end
 
@@ -4415,6 +5125,7 @@ module Aws::BedrockAgentCore
     #                 },
     #                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE, TOKEN_EXCHANGE
     #                 default_return_url: "OAuthDefaultReturnUrl",
+    #                 enable_scope_discovery: false,
     #               },
     #             },
     #           },
@@ -4567,6 +5278,17 @@ module Aws::BedrockAgentCore
     # @option params [Types::WebSearchFilters] :filters
     #   The filters to apply to the search results.
     #
+    # @option params [Types::WebSearchUserLocation] :user_location
+    #   `userLocation` may allow for Web Search results to be refined for that
+    #   location. This is done by supplying a `country`. The field is
+    #   optional.
+    #
+    #   The value is checked against assigned ISO 3166-1 alpha-2 codes, so
+    #   unassigned and user-assigned codes such as `UK` and `XK`, empty or
+    #   whitespace-only values are rejected. An omitted value is treated as
+    #   absent. Without location, as a fallback Web Search may use your query
+    #   to localize results or default to `en_US`.
+    #
     # @return [Types::InvokeWebSearchOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::InvokeWebSearchOutput#results #results} => Array&lt;Types::WebSearchResult&gt;
@@ -4587,6 +5309,9 @@ module Aws::BedrockAgentCore
     #     }, 
     #     max_results: 1, 
     #     search_query: "Amazon Bedrock AgentCore web search", 
+    #     user_location: {
+    #       country: "US", 
+    #     }, 
     #     web_search_id: "web-search.v1", 
     #   })
     #
@@ -4617,6 +5342,9 @@ module Aws::BedrockAgentCore
     #         published_after: Time.now,
     #         published_before: Time.now,
     #       },
+    #     },
+    #     user_location: {
+    #       country: "WebSearchCountryCode",
     #     },
     #   })
     #
@@ -5599,7 +6327,12 @@ module Aws::BedrockAgentCore
     #   The ID of the payment session.
     #
     # @option params [required, String] :payment_instrument_id
-    #   The ID of the payment instrument to use.
+    #   The ID of the payment instrument to use. For the `CRYPTO_X402` and
+    #   `MPP` payment types, specify the ID of a payment instrument that you
+    #   created. For the `AWS_BILLING_X402` payment type, specify the
+    #   service-managed instrument ID `aws.agentcorepayments.awsbilling.v1`.
+    #   You don't create this instrument; it's available for any payment
+    #   manager that has an Amazon Web Services Billing payment connector.
     #
     # @option params [required, String] :payment_type
     #   The type of payment to process.
@@ -5634,7 +6367,7 @@ module Aws::BedrockAgentCore
     #     payment_manager_arn: "PaymentManagerArn", # required
     #     payment_session_id: "PaymentSessionId", # required
     #     payment_instrument_id: "PaymentInstrumentId", # required
-    #     payment_type: "CRYPTO_X402", # required, accepts CRYPTO_X402, MPP
+    #     payment_type: "CRYPTO_X402", # required, accepts CRYPTO_X402, MPP, AWS_BILLING_X402
     #     payment_input: { # required
     #       crypto_x402: {
     #         version: "String", # required
@@ -5647,6 +6380,19 @@ module Aws::BedrockAgentCore
     #         www_authenticate_headers: ["WwwAuthenticateHeader"], # required
     #         buyer_pays_gas_fees: false,
     #       },
+    #       aws_billing_x402: {
+    #         version: "Version", # required
+    #         payload: { # required
+    #         },
+    #         options: {
+    #           dpop_jwk: {
+    #             kty: "EC", # required, accepts EC
+    #             crv: "P-256", # required, accepts P-256, P-384, P-521
+    #             x: "DpopJwkXString", # required
+    #             y: "DpopJwkYString", # required
+    #           },
+    #         },
+    #       },
     #     },
     #     client_token: "ClientToken",
     #   })
@@ -5657,12 +6403,14 @@ module Aws::BedrockAgentCore
     #   resp.payment_manager_arn #=> String
     #   resp.payment_session_id #=> String
     #   resp.payment_instrument_id #=> String
-    #   resp.payment_type #=> String, one of "CRYPTO_X402", "MPP"
+    #   resp.payment_type #=> String, one of "CRYPTO_X402", "MPP", "AWS_BILLING_X402"
     #   resp.status #=> String, one of "PROOF_GENERATED"
     #   resp.payment_output.crypto_x402.version #=> String
     #   resp.payment_output.mpp.version #=> String
     #   resp.payment_output.mpp.selected_payment_id #=> String
     #   resp.payment_output.mpp.payment_credential #=> String
+    #   resp.payment_output.aws_billing_x402.version #=> String
+    #   resp.payment_output.aws_billing_x402.payment_token #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -7377,7 +8125,7 @@ module Aws::BedrockAgentCore
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcore'
-      context[:gem_version] = '1.71.0'
+      context[:gem_version] = '1.78.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

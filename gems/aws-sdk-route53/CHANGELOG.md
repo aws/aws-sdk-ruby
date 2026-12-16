@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.157.0 (2026-12-16)
+------------------
+
+* Feature - Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
+
+1.156.0 (2026-12-14)
+------------------
+
+* Feature - Add paginator for ListHostedZonesByVPC API
+
+1.155.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.154.0 (2026-11-20)
+------------------
+
+* Feature - Amazon Route 53 support for advanced hosted zones. Including change guardrails, public dns fallback, change history. Also support for AZAffinityRouting.
+
+1.153.0 (2026-11-19)
+------------------
+
+* Feature - Route 53 Private Endpoint Health Checks support
+
+1.152.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.151.0 (2026-11-16)
 ------------------
 

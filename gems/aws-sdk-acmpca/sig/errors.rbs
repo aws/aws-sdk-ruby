@@ -17,6 +17,10 @@ module Aws
       class ConcurrentModificationException < ServiceError
         def message: () -> ::String
       end
+      class ConflictException < ServiceError
+        def message: () -> ::String
+        def resource_id: () -> ::String
+      end
       class InvalidArgsException < ServiceError
         def message: () -> ::String
       end
@@ -60,6 +64,9 @@ module Aws
         def message: () -> ::String
       end
       class RequestInProgressException < ServiceError
+        def message: () -> ::String
+      end
+      class ResourceInUseException < ServiceError
         def message: () -> ::String
       end
       class ResourceNotFoundException < ServiceError

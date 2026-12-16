@@ -1,0 +1,782 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::CODA
+  module Types
+
+    class AcceptDelegationInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor acknowledgments: ::Array[("POLICY_AND_SCOPE_REVIEWED")]
+      attr_accessor capability_parameters: ::Array[Types::DelegationCapabilityParameter]
+      SENSITIVE: []
+    end
+
+    class AcceptDelegationOutput
+      attr_accessor delegation: Types::DelegationTransition
+      SENSITIVE: []
+    end
+
+    class AcceptDelegationRenewalInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AcceptDelegationRenewalOutput
+      attr_accessor delegation: Types::DelegationTransition
+      SENSITIVE: []
+    end
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AccessGroupDetail
+      attr_accessor access_group_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class AccessGroupSummary
+      attr_accessor access_group_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AssociateCapabilityGrantInput
+      attr_accessor client_token: ::String
+      attr_accessor access_group_arn: ::String
+      attr_accessor capability_grant_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateCapabilityGrantOutput < Aws::EmptyStructure
+    end
+
+    class CancelDelegationInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CancelDelegationOutput
+      attr_accessor delegation: Types::DelegationDetail
+      SENSITIVE: []
+    end
+
+    class CapabilityDetail
+      attr_accessor capability_arn: ::String
+      attr_accessor owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED")
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor default_role_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor managed_policy_arns: ::Array[::String]
+      attr_accessor policy_document: ::String
+      attr_accessor parameter_definitions: ::Array[Types::CapabilityParameterDefinition]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CapabilityGrantDetail
+      attr_accessor capability_grant_arn: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor capability_arn: ::String
+      attr_accessor linked_account_arn: ::String
+      attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor status: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor role_arn: ::String
+      attr_accessor parameters: ::Array[Types::ParameterValue]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CapabilityGrantSummary
+      attr_accessor capability_grant_arn: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor capability_arn: ::String
+      attr_accessor linked_account_arn: ::String
+      attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor status: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")
+      attr_accessor expires_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CapabilityParameterDefinition
+      attr_accessor name: ::String
+      attr_accessor type: ("STRING" | "NUMBER" | "BOOLEAN")
+      attr_accessor description: ::String
+      attr_accessor is_required: bool
+      attr_accessor source: ("SERVICE_PROVIDER")
+      SENSITIVE: []
+    end
+
+    class CapabilitySummary
+      attr_accessor capability_arn: ::String
+      attr_accessor owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED")
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor default_role_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CapabilityTypeFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ("ACCESS_GROUP" | "CAPABILITY" | "CAPABILITY_GRANT" | "CAPABILITY_GRANT_ASSOCIATION" | "DELEGATION" | "LINKED_ACCOUNT" | "PACKAGE")
+      SENSITIVE: []
+    end
+
+    class CreateAccessGroupInput
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateAccessGroupOutput
+      attr_accessor access_group: Types::AccessGroupDetail
+      SENSITIVE: []
+    end
+
+    class CreateCapabilityInput
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor description: ::String
+      attr_accessor default_role_name: ::String
+      attr_accessor managed_policy_arns: ::Array[::String]
+      attr_accessor policy_document: ::String
+      attr_accessor parameter_definitions: ::Array[Types::CapabilityParameterDefinition]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateCapabilityOutput
+      attr_accessor capability: Types::CapabilityDetail
+      SENSITIVE: []
+    end
+
+    class CreateDelegationInput
+      attr_accessor client_token: ::String
+      attr_accessor package_arn: ::String
+      attr_accessor default_access_group_arn: ::String
+      attr_accessor target: Types::DelegationTarget
+      attr_accessor target_name: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor message: ::String
+      attr_accessor description: ::String
+      attr_accessor capability_parameters: ::Array[Types::DelegationCapabilityParameter]
+      attr_accessor role_tags: ::Hash[::String, ::String]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: [:target_name, :message]
+    end
+
+    class CreateDelegationOutput
+      attr_accessor delegation: Types::DelegationDetail
+      SENSITIVE: []
+    end
+
+    class CreateDelegationRenewalInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor proposed_expires_at: ::Time
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
+    class CreateDelegationRenewalOutput
+      attr_accessor delegation: Types::DelegationDetail
+      SENSITIVE: []
+    end
+
+    class CreatePackageInput
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor capability_arns: ::Array[::String]
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreatePackageOutput
+      attr_accessor package: Types::PackageDetail
+      SENSITIVE: []
+    end
+
+    class DelegationCapability
+      attr_accessor capability_arn: ::String
+      attr_accessor capability_name: ::String
+      attr_accessor description: ::String
+      attr_accessor grant_type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      attr_accessor role_name: ::String
+      attr_accessor parameters: ::Array[Types::ParameterValue]
+      attr_accessor managed_policy_arns: ::Array[::String]
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class DelegationCapabilityParameter
+      attr_accessor capability_arn: ::String
+      attr_accessor parameters: ::Array[Types::ParameterValue]
+      attr_accessor role_name: ::String
+      SENSITIVE: []
+    end
+
+    class DelegationDetail
+      attr_accessor delegation_arn: ::String
+      attr_accessor package_arn: ::String
+      attr_accessor target_account_id: ::String
+      attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
+      attr_accessor status_reason: ::String
+      attr_accessor description: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor accepted_at: ::Time
+      attr_accessor revoked_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor renewal_status: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
+      attr_accessor proposed_expires_at: ::Time
+      attr_accessor default_access_group_arn: ::String
+      attr_accessor target: Types::DelegationTarget
+      attr_accessor target_name: ::String
+      attr_accessor message: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor role_tags: ::Hash[::String, ::String]
+      attr_accessor acceptance_acknowledgments: ::Array[("POLICY_AND_SCOPE_REVIEWED")]
+      SENSITIVE: [:status_reason, :target_name, :message]
+    end
+
+    class DelegationStatusFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
+      SENSITIVE: []
+    end
+
+    class DelegationSummary
+      attr_accessor delegation_arn: ::String
+      attr_accessor package_arn: ::String
+      attr_accessor target_account_id: ::String
+      attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
+      attr_accessor status_reason: ::String
+      attr_accessor description: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor accepted_at: ::Time
+      attr_accessor revoked_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor renewal_status: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
+      attr_accessor target_name: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: [:status_reason, :target_name]
+    end
+
+    class DelegationTarget
+      attr_accessor account: ::String
+      attr_accessor organization: Types::OrganizationTarget
+      attr_accessor organizational_units: Types::OrganizationalUnitsTarget
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Account < DelegationTarget
+      end
+      class Organization < DelegationTarget
+      end
+      class OrganizationalUnits < DelegationTarget
+      end
+      class Unknown < DelegationTarget
+      end
+    end
+
+    class DelegationTransition
+      attr_accessor delegation_arn: ::String
+      attr_accessor package_arn: ::String
+      attr_accessor target_account_id: ::String
+      attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
+      attr_accessor status_reason: ::String
+      attr_accessor description: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor accepted_at: ::Time
+      attr_accessor revoked_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor renewal_status: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
+      attr_accessor target: Types::DelegationTarget
+      attr_accessor acceptance_acknowledgments: ::Array[("POLICY_AND_SCOPE_REVIEWED")]
+      SENSITIVE: [:status_reason]
+    end
+
+    class DeleteAccessGroupInput
+      attr_accessor client_token: ::String
+      attr_accessor access_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAccessGroupOutput < Aws::EmptyStructure
+    end
+
+    class DeleteCapabilityInput
+      attr_accessor client_token: ::String
+      attr_accessor capability_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCapabilityOutput < Aws::EmptyStructure
+    end
+
+    class DeletePackageInput
+      attr_accessor client_token: ::String
+      attr_accessor package_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePackageOutput < Aws::EmptyStructure
+    end
+
+    class DisassociateCapabilityGrantInput
+      attr_accessor client_token: ::String
+      attr_accessor access_group_arn: ::String
+      attr_accessor capability_grant_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateCapabilityGrantOutput < Aws::EmptyStructure
+    end
+
+    class GetAccessGroupInput
+      attr_accessor access_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetAccessGroupOutput
+      attr_accessor access_group: Types::AccessGroupDetail
+      SENSITIVE: []
+    end
+
+    class GetAccessGroupPolicyInput
+      attr_accessor access_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetAccessGroupPolicyOutput
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class GetCapabilityGrantInput
+      attr_accessor capability_grant_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetCapabilityGrantOutput
+      attr_accessor capability_grant: Types::CapabilityGrantDetail
+      SENSITIVE: []
+    end
+
+    class GetCapabilityInput
+      attr_accessor capability_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetCapabilityOutput
+      attr_accessor capability: Types::CapabilityDetail
+      SENSITIVE: []
+    end
+
+    class GetDelegationInput
+      attr_accessor delegation_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetDelegationOutput
+      attr_accessor delegation: Types::DelegationDetail
+      attr_accessor capabilities: ::Array[Types::DelegationCapability]
+      SENSITIVE: []
+    end
+
+    class GetLinkedAccountInput
+      attr_accessor linked_account_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetLinkedAccountOutput
+      attr_accessor linked_account: Types::LinkedAccountDetail
+      SENSITIVE: []
+    end
+
+    class GetPackageInput
+      attr_accessor package_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetPackageOutput
+      attr_accessor package: Types::PackageDetail
+      SENSITIVE: []
+    end
+
+    class GetSettingsInput < Aws::EmptyStructure
+    end
+
+    class GetSettingsOutput
+      attr_accessor settings: Types::SettingsDetail
+      SENSITIVE: []
+    end
+
+    class GrantStatusFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")
+      SENSITIVE: []
+    end
+
+    class GrantTypeFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class LinkedAccountDetail
+      attr_accessor linked_account_arn: ::String
+      attr_accessor display_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class LinkedAccountSummary
+      attr_accessor linked_account_arn: ::String
+      attr_accessor display_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ListAccessGroupsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor name: ::Array[Types::StringFilter]
+      attr_accessor capability_grant_arn: ::Array[Types::StringFilter]
+      attr_accessor linked_account_arn: ::Array[Types::StringFilter]
+      SENSITIVE: []
+    end
+
+    class ListAccessGroupsOutput
+      attr_accessor next_token: ::String
+      attr_accessor access_groups: ::Array[Types::AccessGroupSummary]
+      SENSITIVE: []
+    end
+
+    class ListCapabilitiesInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED")
+      attr_accessor name: ::Array[Types::StringFilter]
+      attr_accessor type: ::Array[Types::CapabilityTypeFilter]
+      SENSITIVE: []
+    end
+
+    class ListCapabilitiesOutput
+      attr_accessor next_token: ::String
+      attr_accessor capabilities: ::Array[Types::CapabilitySummary]
+      SENSITIVE: []
+    end
+
+    class ListCapabilityGrantsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor access_group_arn: ::Array[Types::StringFilter]
+      attr_accessor capability_arn: ::Array[Types::StringFilter]
+      attr_accessor delegation_arn: ::Array[Types::StringFilter]
+      attr_accessor linked_account_arn: ::Array[Types::StringFilter]
+      attr_accessor status: ::Array[Types::GrantStatusFilter]
+      attr_accessor type: ::Array[Types::GrantTypeFilter]
+      SENSITIVE: []
+    end
+
+    class ListCapabilityGrantsOutput
+      attr_accessor next_token: ::String
+      attr_accessor capability_grants: ::Array[Types::CapabilityGrantSummary]
+      SENSITIVE: []
+    end
+
+    class ListDelegationsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor direction: ("INCOMING" | "OUTGOING")
+      attr_accessor status: ::Array[Types::DelegationStatusFilter]
+      attr_accessor renewal_status: ::Array[Types::RenewalStatusFilter]
+      attr_accessor target_account_id: ::Array[Types::StringFilter]
+      SENSITIVE: []
+    end
+
+    class ListDelegationsOutput
+      attr_accessor next_token: ::String
+      attr_accessor delegations: ::Array[Types::DelegationSummary]
+      SENSITIVE: []
+    end
+
+    class ListLinkedAccountsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor display_name: ::Array[Types::StringFilter]
+      SENSITIVE: []
+    end
+
+    class ListLinkedAccountsOutput
+      attr_accessor next_token: ::String
+      attr_accessor linked_accounts: ::Array[Types::LinkedAccountSummary]
+      SENSITIVE: []
+    end
+
+    class ListPackagesInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor name: ::Array[Types::StringFilter]
+      SENSITIVE: []
+    end
+
+    class ListPackagesOutput
+      attr_accessor next_token: ::String
+      attr_accessor packages: ::Array[Types::PackageSummary]
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceInput
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceOutput
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class OrganizationTarget
+      attr_accessor management_account_id: ::String
+      SENSITIVE: []
+    end
+
+    class OrganizationalUnitsTarget
+      attr_accessor management_account_id: ::String
+      attr_accessor organizational_unit_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PackageDetail
+      attr_accessor package_arn: ::String
+      attr_accessor owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED")
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor capability_arns: ::Array[::String]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class PackageSummary
+      attr_accessor package_arn: ::String
+      attr_accessor owner_type: ("SERVICE_PROVIDER" | "AWS_MANAGED")
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor capability_arns: ::Array[::String]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ParameterValue
+      attr_accessor name: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
+    end
+
+    class PutAccessGroupPolicyInput
+      attr_accessor client_token: ::String
+      attr_accessor access_group_arn: ::String
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class PutAccessGroupPolicyOutput < Aws::EmptyStructure
+    end
+
+    class RejectDelegationInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor status_reason: ::String
+      SENSITIVE: [:status_reason]
+    end
+
+    class RejectDelegationOutput
+      attr_accessor delegation: Types::DelegationTransition
+      SENSITIVE: []
+    end
+
+    class RejectDelegationRenewalInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor status_reason: ::String
+      SENSITIVE: [:status_reason]
+    end
+
+    class RejectDelegationRenewalOutput
+      attr_accessor delegation: Types::DelegationTransition
+      SENSITIVE: []
+    end
+
+    class RenewalStatusFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ("ACCESS_GROUP" | "CAPABILITY" | "CAPABILITY_GRANT" | "CAPABILITY_GRANT_ASSOCIATION" | "DELEGATION" | "LINKED_ACCOUNT" | "PACKAGE")
+      SENSITIVE: []
+    end
+
+    class RevokeDelegationInput
+      attr_accessor client_token: ::String
+      attr_accessor delegation_arn: ::String
+      attr_accessor status_reason: ::String
+      SENSITIVE: [:status_reason]
+    end
+
+    class RevokeDelegationOutput
+      attr_accessor delegation: Types::DelegationTransition
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor service_code: ::String
+      attr_accessor resource_type: ("ACCESS_GROUP" | "CAPABILITY" | "CAPABILITY_GRANT" | "CAPABILITY_GRANT_ASSOCIATION" | "DELEGATION" | "LINKED_ACCOUNT" | "PACKAGE")
+      SENSITIVE: []
+    end
+
+    class SessionContextMapping
+      attr_accessor operator_entity: ::String
+      attr_accessor operator_department: ::String
+      attr_accessor operator_team: ::String
+      attr_accessor operator: ::String
+      SENSITIVE: []
+    end
+
+    class SettingsDetail
+      attr_accessor session_context_mapping: Types::SessionContextMapping
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class StringFilter
+      attr_accessor comparison: ("EQUALS" | "CONTAINS")
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class TagResourceInput
+      attr_accessor client_token: ::String
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UntagResourceInput
+      attr_accessor client_token: ::String
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceOutput < Aws::EmptyStructure
+    end
+
+    class UpdateAccessGroupInput
+      attr_accessor client_token: ::String
+      attr_accessor access_group_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAccessGroupOutput
+      attr_accessor access_group: Types::AccessGroupDetail
+      SENSITIVE: []
+    end
+
+    class UpdateLinkedAccountInput
+      attr_accessor client_token: ::String
+      attr_accessor linked_account_arn: ::String
+      attr_accessor display_name: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateLinkedAccountOutput
+      attr_accessor linked_account: Types::LinkedAccountDetail
+      SENSITIVE: []
+    end
+
+    class UpdateSettingsInput
+      attr_accessor client_token: ::String
+      attr_accessor session_context_mapping: Types::SessionContextMapping
+      SENSITIVE: []
+    end
+
+    class UpdateSettingsOutput
+      attr_accessor settings: Types::SettingsDetail
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+  end
+end

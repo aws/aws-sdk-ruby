@@ -11,7 +11,22 @@ module Aws
       class ServiceError < ::Aws::Errors::ServiceError
       end
 
+      class AssociationAlreadyExistsException < ServiceError
+        def message: () -> ::String
+      end
+      class AssociationNotFoundException < ServiceError
+        def message: () -> ::String
+      end
+      class ConflictException < ServiceError
+        def message: () -> ::String
+      end
+      class DeletionNotAllowedException < ServiceError
+        def message: () -> ::String
+      end
       class EmptyUploadException < ServiceError
+        def message: () -> ::String
+      end
+      class EntitlementNotFoundException < ServiceError
         def message: () -> ::String
       end
       class ImageAlreadyExistsException < ServiceError
@@ -54,6 +69,9 @@ module Aws
       class LimitExceededException < ServiceError
         def message: () -> ::String
       end
+      class PublisherReportNotFoundException < ServiceError
+        def message: () -> ::String
+      end
       class ReferencedImagesNotFoundException < ServiceError
         def message: () -> ::String
       end
@@ -75,6 +93,9 @@ module Aws
       class RepositoryPolicyNotFoundException < ServiceError
         def message: () -> ::String
       end
+      class ScanNotFoundException < ServiceError
+        def message: () -> ::String
+      end
       class ServerException < ServiceError
         def message: () -> ::String
       end
@@ -85,6 +106,9 @@ module Aws
         def message: () -> ::String
       end
       class UploadNotFoundException < ServiceError
+        def message: () -> ::String
+      end
+      class ValidationException < ServiceError
         def message: () -> ::String
       end
     end

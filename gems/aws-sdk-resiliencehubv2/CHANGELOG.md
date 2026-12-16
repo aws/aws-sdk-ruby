@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.23.0 (2026-12-14)
+------------------
+
+* Feature - Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+
+1.22.0 (2026-12-08)
+------------------
+
+* Feature - AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+
+1.21.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.20.0 (2026-11-18)
+------------------
+
+* Feature - This release includes support for adding new field for the effective policy used in test runs and documentation updates.
+
 1.19.0 (2026-11-16)
 ------------------
 

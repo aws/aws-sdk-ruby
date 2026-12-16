@@ -8,6 +8,10 @@ module Aws
     # @api private
     class FilePart
 
+      # A FIFO swapped in for an open file must not block the reopen; regular files ignore NONBLOCK.
+      REOPEN_FLAGS = File::RDONLY | (Gem.win_platform? ? 0 : File::NONBLOCK)
+      private_constant :REOPEN_FLAGS
+
       # @option options [required, String, Pathname, File, Tempfile] :source
       #   The file to upload.
       #
@@ -56,8 +60,28 @@ module Aws
       private
 
       def open_file
-        @file = File.open(@source, 'rb')
+        if @source.respond_to?(:to_io)
+          @file = File.open(@source, REOPEN_FLAGS, binmode: true)
+          check_same_file
+        else
+          @file = File.open(@source, 'rb')
+        end
         rewind
+      end
+
+      # An open file is reopened by its path, which may now name a different file.
+      def check_same_file
+        source = @source.to_io
+        return if source.closed?
+
+        opened = @file.stat
+        expected = source.stat
+        return if opened.dev == expected.dev && opened.ino == expected.ino
+
+        path = @file.path
+        @file.close
+        @file = nil
+        raise IOError, "#{path} no longer refers to the file being uploaded"
       end
 
       def read_from_file(bytes, output_buffer)

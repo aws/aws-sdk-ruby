@@ -1,6 +1,83 @@
 Unreleased Changes
 ------------------
 
+3.291.0 (2026-12-15)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-codaaccess` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-coda` gem.
+
+3.290.0 (2026-12-14)
+------------------
+
+* Feature - Removed a dependency on the deprecated `aws-sdk-proton` gem.
+
+* Feature - Removed a dependency on the deprecated `aws-sdk-lookoutequipment` gem.
+
+3.289.0 (2026-12-08)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-startups` gem.
+
+3.288.0 (2026-12-04)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-partnercentralanalytics` gem.
+
+3.287.0 (2026-12-01)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-context` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-assurance` gem.
+
+3.286.0 (2026-12-01)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-amplifygen3` gem.
+
+3.285.0 (2026-11-29)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-credentialbrokercontrol` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-credentialbroker` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-cloudextensions` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-backupexternal` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-appmonetization` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-appconfigcloudextension` gem.
+
+3.284.0 (2026-11-25)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-elbproxy` gem.
+
+3.283.0 (2026-11-20)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-sagemakergatewayruntime` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-payments` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-agentdiscovery` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-apiportal` gem.
+
+3.282.0 (2026-11-19)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-partnercentralmarketing` gem.
+
+3.281.0 (2026-11-18)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-abusesignal` gem.
+
 3.280.0 (2026-11-16)
 ------------------
 
