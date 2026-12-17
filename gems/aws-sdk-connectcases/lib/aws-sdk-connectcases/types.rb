@@ -533,8 +533,7 @@ module Aws::ConnectCases
     #
     # @!attribute [rw] fields
     #   An array of objects, each with a `fieldIdentifier` and a `value`.
-    #   You can identify each field by its ID or by its name; identifying a
-    #   field by name is supported only in `BatchUpdateCase`. The same field
+    #   You can identify each field by its ID or by its name. The same field
     #   values are applied to every case in the request. This field must be
     #   present, but can be an empty list when you provide the top-level
     #   `title`, `status`, or `customerId` parameters. Do not include
@@ -935,16 +934,22 @@ module Aws::ConnectCases
       include Aws::Structure
     end
 
-    # Object containing case rule identifier information.
+    # Object containing case rule identifier information. Identify the case
+    # rule by `id` or `name`.
     #
     # @!attribute [rw] id
-    #   Unique identifier of a case rule.
+    #   Unique identifier of a case rule. Provide `id` or `name`, not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the case rule. You can provide `name` instead of `id`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/CaseRuleIdentifier AWS API Documentation
     #
     class CaseRuleIdentifier < Struct.new(
-      :id)
+      :id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1204,12 +1209,16 @@ module Aws::ConnectCases
     #   @return [String]
     #
     # @!attribute [rw] template_id
-    #   A unique identifier of a template.
+    #   A unique identifier of a template. Provide `templateId` or
+    #   `templateName`, not both.
     #   @return [String]
     #
     # @!attribute [rw] fields
     #   An array of objects with field ID (matching
-    #   ListFields/DescribeField) and value union data.
+    #   ListFields/DescribeField) and value union data. You can identify a
+    #   field by its name instead of its ID. You can omit this list when the
+    #   top-level `title`, `status`, and `customerId` parameters provide all
+    #   the values that you set.
     #   @return [Array<Types::FieldValue>]
     #
     # @!attribute [rw] client_token
@@ -1235,6 +1244,26 @@ module Aws::ConnectCases
     #   used to organize, track, or control access for this resource.
     #   @return [Hash<String,String>]
     #
+    # @!attribute [rw] customer_id
+    #   The ARN of the customer profile to associate with the case. You can
+    #   set it here or as the `customer_id` field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   The title of the case. You can set the title here or as the `title`
+    #   field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the case. You can set the status here or as the
+    #   `status` field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_name
+    #   The name of the template. You can provide `templateName` instead of
+    #   `templateId`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/CreateCaseRequest AWS API Documentation
     #
     class CreateCaseRequest < Struct.new(
@@ -1243,8 +1272,12 @@ module Aws::ConnectCases
       :fields,
       :client_token,
       :performed_by,
-      :tags)
-      SENSITIVE = []
+      :tags,
+      :customer_id,
+      :title,
+      :status,
+      :template_name)
+      SENSITIVE = [:title]
       include Aws::Structure
     end
 
@@ -1454,6 +1487,11 @@ module Aws::ConnectCases
     #   Represents the creator of the related item.
     #   @return [Types::UserUnion]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/CreateRelatedItemRequest AWS API Documentation
     #
     class CreateRelatedItemRequest < Struct.new(
@@ -1461,7 +1499,8 @@ module Aws::ConnectCases
       :case_id,
       :type,
       :content,
-      :performed_by)
+      :performed_by,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1667,11 +1706,17 @@ module Aws::ConnectCases
     #   A unique identifier of the case.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteCaseRequest AWS API Documentation
     #
     class DeleteCaseRequest < Struct.new(
       :domain_id,
-      :case_id)
+      :case_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1688,11 +1733,17 @@ module Aws::ConnectCases
     #   Unique identifier of a case rule.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseRuleId`. To identify the case rule by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteCaseRuleRequest AWS API Documentation
     #
     class DeleteCaseRuleRequest < Struct.new(
       :domain_id,
-      :case_rule_id)
+      :case_rule_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1725,11 +1776,17 @@ module Aws::ConnectCases
     #   Unique identifier of the field.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `fieldId`. To identify the field by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteFieldRequest AWS API Documentation
     #
     class DeleteFieldRequest < Struct.new(
       :domain_id,
-      :field_id)
+      :field_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1746,11 +1803,17 @@ module Aws::ConnectCases
     #   The unique identifier of the layout.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteLayoutRequest AWS API Documentation
     #
     class DeleteLayoutRequest < Struct.new(
       :domain_id,
-      :layout_id)
+      :layout_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1771,12 +1834,18 @@ module Aws::ConnectCases
     #   A unique identifier of a related item.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteRelatedItemRequest AWS API Documentation
     #
     class DeleteRelatedItemRequest < Struct.new(
       :domain_id,
       :case_id,
-      :related_item_id)
+      :related_item_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1793,11 +1862,17 @@ module Aws::ConnectCases
     #   A unique identifier of a template.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteTemplateRequest AWS API Documentation
     #
     class DeleteTemplateRequest < Struct.new(
       :domain_id,
-      :template_id)
+      :template_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2017,22 +2092,29 @@ module Aws::ConnectCases
       include Aws::Structure
     end
 
-    # Object for unique identifier of a field.
+    # Object for unique identifier of a field. Identify the field by `id` or
+    # `name`.
     #
     # @!attribute [rw] id
-    #   Unique identifier of a field.
+    #   Unique identifier of a field. Provide `id` or `name`, not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the field. You can provide `name` instead of `id`.
+    #   `PutCaseEventConfiguration` and `StartMergeCases` don't support
+    #   `name`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/FieldIdentifier AWS API Documentation
     #
     class FieldIdentifier < Struct.new(
-      :id)
+      :id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Identifies a field by its ID or by its name. Specify only one member.
-    # Identifying a field by name is supported only in `BatchUpdateCase`.
     #
     # @note FieldIdentifierUnion is a union - when making an API calls you must set exactly one of the members.
     #
@@ -2059,16 +2141,24 @@ module Aws::ConnectCases
       class Unknown < FieldIdentifierUnion; end
     end
 
-    # Object for field related information.
+    # Object for field related information. In a request, identify the field
+    # by `id` or `name`.
     #
     # @!attribute [rw] id
-    #   Unique identifier of a field.
+    #   Unique identifier of a field. In a request, provide `id` or `name`,
+    #   not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the field. In a request, you can provide `name` instead
+    #   of `id`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/FieldItem AWS API Documentation
     #
     class FieldItem < Struct.new(
-      :id)
+      :id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2188,21 +2278,30 @@ module Aws::ConnectCases
       include Aws::Structure
     end
 
-    # Object for case field values.
+    # Object for case field values. In a request, identify the field by `id`
+    # or `name`.
     #
     # @!attribute [rw] id
-    #   Unique identifier of a field.
+    #   Unique identifier of a field. In a request, provide `id` or `name`,
+    #   not both.
     #   @return [String]
     #
     # @!attribute [rw] value
     #   Union of potential field value types.
     #   @return [Types::FieldValueUnion]
     #
+    # @!attribute [rw] name
+    #   The name of the field. In a request, you can provide `name` instead
+    #   of `id`. In `GetCase` and `SearchCases` responses, this is the name
+    #   of the field.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/FieldValue AWS API Documentation
     #
     class FieldValue < Struct.new(
       :id,
-      :value)
+      :value,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2416,7 +2515,9 @@ module Aws::ConnectCases
     #   @return [String]
     #
     # @!attribute [rw] fields
-    #   A list of unique field identifiers.
+    #   A list of unique field identifiers. To return all fields on the
+    #   case, omit this list or provide an empty list. To return all fields,
+    #   you must have permission to access every field on the case.
     #   @return [Array<Types::FieldIdentifier>]
     #
     # @!attribute [rw] next_token
@@ -2425,13 +2526,19 @@ module Aws::ConnectCases
     #   results.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/GetCaseRequest AWS API Documentation
     #
     class GetCaseRequest < Struct.new(
       :case_id,
       :domain_id,
       :fields,
-      :next_token)
+      :next_token,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2650,11 +2757,17 @@ module Aws::ConnectCases
     #   The unique identifier of the layout.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/GetLayoutRequest AWS API Documentation
     #
     class GetLayoutRequest < Struct.new(
       :domain_id,
-      :layout_id)
+      :layout_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2756,11 +2869,17 @@ module Aws::ConnectCases
     #   A unique identifier of a template.
     #   @return [String]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/GetTemplateRequest AWS API Documentation
     #
     class GetTemplateRequest < Struct.new(
       :domain_id,
-      :template_id)
+      :template_id,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2888,13 +3007,20 @@ module Aws::ConnectCases
     # Object to store configuration of layouts associated to the template.
     #
     # @!attribute [rw] default_layout
-    #   Unique identifier of a layout.
+    #   Unique identifier of a layout. In a request, provide `defaultLayout`
+    #   or `defaultLayoutName`, not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_layout_name
+    #   The name of the default layout. In a request, you can provide
+    #   `defaultLayoutName` instead of `defaultLayout`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/LayoutConfiguration AWS API Documentation
     #
     class LayoutConfiguration < Struct.new(
-      :default_layout)
+      :default_layout,
+      :default_layout_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3690,16 +3816,24 @@ module Aws::ConnectCases
       include Aws::Structure
     end
 
-    # List of fields that must have a value provided to create a case.
+    # List of fields that must have a value provided to create a case. In a
+    # request, identify the field by `fieldId` or `name`.
     #
     # @!attribute [rw] field_id
-    #   Unique identifier of a field.
+    #   Unique identifier of a field. In a request, provide `fieldId` or
+    #   `name`, not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the field. In a request, you can provide `name` instead
+    #   of `fieldId`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/RequiredField AWS API Documentation
     #
     class RequiredField < Struct.new(
-      :field_id)
+      :field_id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3982,6 +4116,11 @@ module Aws::ConnectCases
     #   filtering.
     #   @return [Array<Types::RelatedItemTypeFilter>]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/SearchRelatedItemsRequest AWS API Documentation
     #
     class SearchRelatedItemsRequest < Struct.new(
@@ -3989,7 +4128,8 @@ module Aws::ConnectCases
       :case_id,
       :max_results,
       :next_token,
-      :filters)
+      :filters,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4113,8 +4253,8 @@ module Aws::ConnectCases
     #   @return [String]
     #
     # @!attribute [rw] target_field_values
-    #   Represents a list of target field values for the fieldId specified
-    #   in SlaConfiguration.
+    #   The target field values of the SLA, in the order they were provided.
+    #   The SLA is met when the field reaches any one of these values.
     #   @return [Array<Types::FieldValueUnion>]
     #
     # @!attribute [rw] target_time
@@ -4188,10 +4328,16 @@ module Aws::ConnectCases
     #   a custom single-select field.
     #   @return [String]
     #
+    # @!attribute [rw] field_name
+    #   The name of the field that the SLA tracks. You can provide
+    #   `fieldName` instead of `fieldId`, but not both.
+    #   @return [String]
+    #
     # @!attribute [rw] target_field_values
     #   Represents a list of target field values for the fieldId specified
     #   in SlaInputConfiguration. The SLA is considered met if any one of
-    #   these target field values matches the actual field value.
+    #   these target field values matches the actual field value. You can
+    #   specify up to 50 values. Each value must be an option of the field.
     #   @return [Array<Types::FieldValueUnion>]
     #
     # @!attribute [rw] target_sla_minutes
@@ -4204,6 +4350,7 @@ module Aws::ConnectCases
       :name,
       :type,
       :field_id,
+      :field_name,
       :target_field_values,
       :target_sla_minutes)
       SENSITIVE = [:name]
@@ -4247,7 +4394,8 @@ module Aws::ConnectCases
       include Aws::Structure
     end
 
-    # Represents the updated content of an SLA related item.
+    # Contains the updated configuration, such as the new target duration,
+    # for an SLA related item on a case.
     #
     # @note SlaUpdateContent is a union - when making an API calls you must set exactly one of the members.
     #
@@ -4567,12 +4715,33 @@ module Aws::ConnectCases
     # @!attribute [rw] fields
     #   An array of objects with `fieldId` (matching
     #   ListFields/DescribeField) and value union data, structured identical
-    #   to `CreateCase`.
+    #   to `CreateCase`. You can omit this list when you update only the
+    #   top-level `title`, `status`, or `customerId` parameters.
     #   @return [Array<Types::FieldValue>]
     #
     # @!attribute [rw] performed_by
     #   Represents the entity that performed the action.
     #   @return [Types::UserUnion]
+    #
+    # @!attribute [rw] customer_id
+    #   The ARN of the customer profile to associate with the case. You can
+    #   set it here or as the `customer_id` field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   The new title of the case. You can set the title here or as the
+    #   `title` field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The new status of the case. You can set the status here or as the
+    #   `status` field in `fields`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateCaseRequest AWS API Documentation
     #
@@ -4580,8 +4749,12 @@ module Aws::ConnectCases
       :domain_id,
       :case_id,
       :fields,
-      :performed_by)
-      SENSITIVE = []
+      :performed_by,
+      :customer_id,
+      :title,
+      :status,
+      :identifier_type)
+      SENSITIVE = [:title]
       include Aws::Structure
     end
 
@@ -4609,6 +4782,11 @@ module Aws::ConnectCases
     #   Represents what rule type should take place, under what conditions.
     #   @return [Types::CaseRuleDetails]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseRuleId`. To identify the case rule by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateCaseRuleRequest AWS API Documentation
     #
     class UpdateCaseRuleRequest < Struct.new(
@@ -4616,7 +4794,8 @@ module Aws::ConnectCases
       :case_rule_id,
       :name,
       :description,
-      :rule)
+      :rule,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4645,6 +4824,11 @@ module Aws::ConnectCases
     #   Union of field attributes.
     #   @return [Types::FieldAttributes]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `fieldId`. To identify the field by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateFieldRequest AWS API Documentation
     #
     class UpdateFieldRequest < Struct.new(
@@ -4652,7 +4836,8 @@ module Aws::ConnectCases
       :field_id,
       :name,
       :description,
-      :attributes)
+      :attributes,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4678,13 +4863,19 @@ module Aws::ConnectCases
     #   order of the fields.
     #   @return [Types::LayoutContent]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateLayoutRequest AWS API Documentation
     #
     class UpdateLayoutRequest < Struct.new(
       :domain_id,
       :layout_id,
       :name,
-      :content)
+      :content,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4713,6 +4904,11 @@ module Aws::ConnectCases
     #   Represents the user who performed the update of the related item.
     #   @return [Types::UserUnion]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its
+    #   reference ID, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateRelatedItemRequest AWS API Documentation
     #
     class UpdateRelatedItemRequest < Struct.new(
@@ -4720,7 +4916,8 @@ module Aws::ConnectCases
       :case_id,
       :related_item_id,
       :content,
-      :performed_by)
+      :performed_by,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4822,6 +5019,11 @@ module Aws::ConnectCases
     #   resources being created for the specified resource type.
     #   @return [Array<Types::TagPropagationConfiguration>]
     #
+    # @!attribute [rw] identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateTemplateRequest AWS API Documentation
     #
     class UpdateTemplateRequest < Struct.new(
@@ -4833,7 +5035,8 @@ module Aws::ConnectCases
       :required_fields,
       :status,
       :rules,
-      :tag_propagation_configurations)
+      :tag_propagation_configurations,
+      :identifier_type)
       SENSITIVE = []
       include Aws::Structure
     end

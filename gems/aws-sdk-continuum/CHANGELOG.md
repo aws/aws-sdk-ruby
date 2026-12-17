@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.13.0 (2026-12-17)
+------------------
+
+* Feature - Minor model reformatting, no functional change
+
 1.12.0 (2026-12-14)
 ------------------
 

@@ -282,6 +282,7 @@ module Aws::ConnectCases
 
     class CaseRuleIdentifier
       attr_accessor id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -365,7 +366,11 @@ module Aws::ConnectCases
       attr_accessor client_token: ::String
       attr_accessor performed_by: Types::UserUnion
       attr_accessor tags: ::Hash[::String, ::String]
-      SENSITIVE: []
+      attr_accessor customer_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ::String
+      attr_accessor template_name: ::String
+      SENSITIVE: [:title]
     end
 
     class CreateCaseResponse
@@ -434,6 +439,7 @@ module Aws::ConnectCases
       attr_accessor type: ("Contact" | "Comment" | "File" | "Sla" | "ConnectCase" | "Custom")
       attr_accessor content: Types::RelatedItemInputContent
       attr_accessor performed_by: Types::UserUnion
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -504,6 +510,7 @@ module Aws::ConnectCases
     class DeleteCaseRequest
       attr_accessor domain_id: ::String
       attr_accessor case_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -513,6 +520,7 @@ module Aws::ConnectCases
     class DeleteCaseRuleRequest
       attr_accessor domain_id: ::String
       attr_accessor case_rule_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -530,6 +538,7 @@ module Aws::ConnectCases
     class DeleteFieldRequest
       attr_accessor domain_id: ::String
       attr_accessor field_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -539,6 +548,7 @@ module Aws::ConnectCases
     class DeleteLayoutRequest
       attr_accessor domain_id: ::String
       attr_accessor layout_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -549,6 +559,7 @@ module Aws::ConnectCases
       attr_accessor domain_id: ::String
       attr_accessor case_id: ::String
       attr_accessor related_item_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -558,6 +569,7 @@ module Aws::ConnectCases
     class DeleteTemplateRequest
       attr_accessor domain_id: ::String
       attr_accessor template_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -641,6 +653,7 @@ module Aws::ConnectCases
 
     class FieldIdentifier
       attr_accessor id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -660,6 +673,7 @@ module Aws::ConnectCases
 
     class FieldItem
       attr_accessor id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -697,6 +711,7 @@ module Aws::ConnectCases
     class FieldValue
       attr_accessor id: ::String
       attr_accessor value: Types::FieldValueUnion
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -774,6 +789,7 @@ module Aws::ConnectCases
       attr_accessor domain_id: ::String
       attr_accessor fields: ::Array[Types::FieldIdentifier]
       attr_accessor next_token: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -831,6 +847,7 @@ module Aws::ConnectCases
     class GetLayoutRequest
       attr_accessor domain_id: ::String
       attr_accessor layout_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -862,6 +879,7 @@ module Aws::ConnectCases
     class GetTemplateRequest
       attr_accessor domain_id: ::String
       attr_accessor template_id: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -896,6 +914,7 @@ module Aws::ConnectCases
 
     class LayoutConfiguration
       attr_accessor default_layout: ::String
+      attr_accessor default_layout_name: ::String
       SENSITIVE: []
     end
 
@@ -1188,6 +1207,7 @@ module Aws::ConnectCases
 
     class RequiredField
       attr_accessor field_id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -1262,6 +1282,7 @@ module Aws::ConnectCases
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       attr_accessor filters: ::Array[Types::RelatedItemTypeFilter]
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -1323,6 +1344,7 @@ module Aws::ConnectCases
       attr_accessor name: ::String
       attr_accessor type: ("CaseField")
       attr_accessor field_id: ::String
+      attr_accessor field_name: ::String
       attr_accessor target_field_values: ::Array[Types::FieldValueUnion]
       attr_accessor target_sla_minutes: ::Integer
       SENSITIVE: [:name]
@@ -1439,7 +1461,11 @@ module Aws::ConnectCases
       attr_accessor case_id: ::String
       attr_accessor fields: ::Array[Types::FieldValue]
       attr_accessor performed_by: Types::UserUnion
-      SENSITIVE: []
+      attr_accessor customer_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ::String
+      attr_accessor identifier_type: ("ID" | "NAME")
+      SENSITIVE: [:title]
     end
 
     class UpdateCaseResponse < Aws::EmptyStructure
@@ -1451,6 +1477,7 @@ module Aws::ConnectCases
       attr_accessor name: ::String
       attr_accessor description: ::String
       attr_accessor rule: Types::CaseRuleDetails
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -1463,6 +1490,7 @@ module Aws::ConnectCases
       attr_accessor name: ::String
       attr_accessor description: ::String
       attr_accessor attributes: Types::FieldAttributes
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -1474,6 +1502,7 @@ module Aws::ConnectCases
       attr_accessor layout_id: ::String
       attr_accessor name: ::String
       attr_accessor content: Types::LayoutContent
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -1486,6 +1515,7 @@ module Aws::ConnectCases
       attr_accessor related_item_id: ::String
       attr_accessor content: Types::RelatedItemUpdateContent
       attr_accessor performed_by: Types::UserUnion
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 
@@ -1511,6 +1541,7 @@ module Aws::ConnectCases
       attr_accessor status: ("Active" | "Inactive")
       attr_accessor rules: ::Array[Types::TemplateRule]
       attr_accessor tag_propagation_configurations: ::Array[Types::TagPropagationConfiguration]
+      attr_accessor identifier_type: ("ID" | "NAME")
       SENSITIVE: []
     end
 

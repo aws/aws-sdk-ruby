@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.47.0 (2026-12-17)
+------------------
+
+* Feature - Add Jaggaer as an AWS-supported 3rd party procurement portal.
+
 1.46.0 (2026-12-14)
 ------------------
 

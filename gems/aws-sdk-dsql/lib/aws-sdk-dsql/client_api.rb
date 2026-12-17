@@ -16,6 +16,7 @@ module Aws::DSQL
 
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     Arn = Shapes::StringShape.new(name: 'Arn')
+    Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BypassPolicyLockoutSafetyCheck = Shapes::BooleanShape.new(name: 'BypassPolicyLockoutSafetyCheck')
     ClientToken = Shapes::StringShape.new(name: 'ClientToken')
     ClusterArn = Shapes::StringShape.new(name: 'ClusterArn')
@@ -325,6 +326,7 @@ module Aws::DSQL
 
     MultiRegionProperties.add_member(:witness_region, Shapes::ShapeRef.new(shape: Region, location_name: "witnessRegion"))
     MultiRegionProperties.add_member(:clusters, Shapes::ShapeRef.new(shape: ClusterArnList, location_name: "clusters"))
+    MultiRegionProperties.add_member(:multi_region_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "multiRegionEnabled"))
     MultiRegionProperties.struct_class = Types::MultiRegionProperties
 
     PointInTimeSource.add_member(:source_cluster_identifier, Shapes::ShapeRef.new(shape: ClusterIdentifier, required: true, location_name: "sourceClusterIdentifier"))

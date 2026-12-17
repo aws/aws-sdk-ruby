@@ -2162,7 +2162,7 @@ module Aws::ELBProxy
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-elbproxy'
-      context[:gem_version] = '1.2.0'
+      context[:gem_version] = '1.3.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

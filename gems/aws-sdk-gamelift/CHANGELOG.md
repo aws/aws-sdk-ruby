@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.153.0 (2026-12-17)
+------------------
+
+* Feature - Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+
 1.152.0 (2026-12-14)
 ------------------
 

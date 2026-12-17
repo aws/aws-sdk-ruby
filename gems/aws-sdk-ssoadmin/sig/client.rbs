@@ -443,6 +443,7 @@ module Aws
         def encryption_configuration_details: () -> Types::EncryptionConfigurationDetails
         def network_configuration_details: () -> Types::NetworkConfigurationInfo
         def permission_sets_enabled: () -> bool
+        def delegated_administrators: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SSOAdmin/Client.html#describe_instance-instance_method
       def describe_instance: (

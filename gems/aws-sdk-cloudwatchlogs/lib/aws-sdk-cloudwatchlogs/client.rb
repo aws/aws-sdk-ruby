@@ -6035,7 +6035,11 @@ module Aws::CloudWatchLogs
     #
     # * To create a subscription filter policy, you must have the
     #   `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy`
-    #   permissions.
+    #   permissions. For a policy that delivers to an OpenTelemetry Protocol
+    #   (OTLP) endpoint, you must also have `secretsmanager:GetSecretValue`
+    #   permission on the secret that the policy references. You must also
+    #   have `kms:Decrypt` permission on its key. If you can't read the
+    #   secret, the request fails with `AccessDeniedException`.
     #
     # * To create a transformer policy, you must have the
     #   `logs:PutTransformer` and `logs:PutAccountPolicy` permissions.
@@ -6098,12 +6102,13 @@ module Aws::CloudWatchLogs
     # **Subscription filter policy**
     #
     # A subscription filter policy sets up a real-time feed of log events
-    # from CloudWatch Logs to other Amazon Web Services services.
-    # Account-level subscription filter policies apply to both existing log
-    # groups and log groups that are created later in this account.
-    # Supported destinations are Kinesis Data Streams, Firehose, and Lambda.
-    # When log events are sent to the receiving service, they are Base64
-    # encoded and compressed with the GZIP format.
+    # from CloudWatch Logs to other Amazon Web Services services or to an
+    # OTLP endpoint. Account-level subscription filter policies apply to
+    # both existing log groups and log groups that are created later in this
+    # account. CloudWatch Logs Base64 encodes log events and compresses them
+    # with the GZIP format before it sends them to an Amazon Web Services
+    # destination. For an OTLP endpoint, CloudWatch Logs sends OTLP protobuf
+    # payloads compressed with the GZIP format.
     #
     # The following destinations are supported for subscription filters:
     #
@@ -6120,11 +6125,16 @@ module Aws::CloudWatchLogs
     #   [PutDestination][6], for cross-account delivery. Kinesis Data
     #   Streams and Firehose are supported as logical destinations.
     #
+    # * An HTTPS endpoint that accepts OTLP data, such as a third-party
+    #   observability platform. Specify it with `OtlpDestination` instead of
+    #   `DestinationArn`.
+    #
     # Each account can have one account-level subscription filter policy per
     # Region. If you are updating an existing filter, you must specify the
     # correct name in `PolicyName`. To perform a `PutAccountPolicy`
     # subscription filter operation for any destination except a Lambda
-    # function, you must also have the `iam:PassRole` permission.
+    # function or an OTLP endpoint, you must also have the `iam:PassRole`
+    # permission.
     #
     # **Transformer policy**
     #
@@ -6499,7 +6509,8 @@ module Aws::CloudWatchLogs
     #   JSON block:
     #
     #   * **DestinationArn** The ARN of the destination to deliver log events
-    #     to. Supported destinations are:
+    #     to. Specify either `DestinationArn` or `OtlpDestination`, not both.
+    #     Supported destinations are:
     #
     #     * An Kinesis Data Streams data stream in the same account as the
     #       subscription policy, for same-account delivery.
@@ -6516,7 +6527,31 @@ module Aws::CloudWatchLogs
     #   * **RoleArn** The ARN of an IAM role that grants CloudWatch Logs
     #     permissions to deliver ingested log events to the destination
     #     stream. You don't need to provide the ARN when you are working with
-    #     a logical destination for cross-account delivery.
+    #     a logical destination for cross-account delivery. Don't specify
+    #     `RoleArn` with `OtlpDestination`.
+    #
+    #   * **OtlpDestination** The OTLP endpoint to deliver log events to,
+    #     instead of `DestinationArn`. It takes the same fields as
+    #     [OtlpDestinationConfiguration][3], with names that start with an
+    #     uppercase letter:
+    #
+    #     * `Endpoint`, `LogsEndpoint`, and `TracesEndpoint`.
+    #
+    #     * `MaxPayloadSizeInBytes`.
+    #
+    #     * `Headers`. The keys are header names, which you specify as you
+    #       want them sent.
+    #
+    #     * `Authentication`, with exactly one of `ApiKey` (with `HeaderName`
+    #       and `SecretArn`), `BearerToken` (with `SecretArn`), or `HttpBasic`
+    #       (with `Username` and `SecretArn`).
+    #     The same rules apply as for `otlpDestination` in
+    #     [PutSubscriptionFilter][4]. The secret and its key must allow
+    #     CloudWatch Logs to read them, as described in
+    #     [HttpAuthentication][5]. Before it creates the policy, CloudWatch
+    #     Logs validates the configuration, checks that both you and
+    #     CloudWatch Logs can read the secret, and sends a test request to
+    #     each endpoint. The policy is created only if all checks succeed.
     #
     #   * **FilterPattern** A filter pattern for subscribing to a filtered
     #     stream of log events.
@@ -6527,11 +6562,18 @@ module Aws::CloudWatchLogs
     #     property is only applicable when the destination is an Kinesis Data
     #     Streams data stream.
     #
+    #   * **FieldSelectionCriteria** To send only some signals to an OTLP
+    #     endpoint, test `@data_format` in this field. For example,
+    #     `@data_format = "AWS-OTEL-TRACE-V1"` sends only spans. If you
+    #     specify only a `LogsEndpoint` or only a `TracesEndpoint`, this field
+    #     is required and must exclude the signal that has no endpoint.
+    #     `EmitSystemFields` can't be used with `OtlpDestination`.
+    #
     #   **Transformer policy**
     #
     #   A transformer policy must include one JSON block with the array of
     #   processors and their configurations. For more information about
-    #   available processors, see [ Processors that you can use][3].
+    #   available processors, see [ Processors that you can use][6].
     #
     #   **Field index policy**
     #
@@ -6590,7 +6632,10 @@ module Aws::CloudWatchLogs
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html
     #   [2]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
+    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html
+    #   [4]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html
+    #   [5]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html
+    #   [6]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     #
     # @option params [required, String] :policy_type
     #   The type of policy that you're creating or updating.
@@ -8281,7 +8326,8 @@ module Aws::CloudWatchLogs
     # `iam:PassRole`. Instead, you must also have permission to read the
     # secret referenced in `otlpDestination`:
     # `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its
-    # key.
+    # key. If you can't read the secret, the request fails with
+    # `AccessDeniedException`.
     #
     #
     #
@@ -10016,7 +10062,7 @@ module Aws::CloudWatchLogs
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudwatchlogs'
-      context[:gem_version] = '1.182.0'
+      context[:gem_version] = '1.183.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

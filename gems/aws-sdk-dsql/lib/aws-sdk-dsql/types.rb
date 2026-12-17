@@ -164,8 +164,10 @@ module Aws::DSQL
     #   @return [String]
     #
     # @!attribute [rw] multi_region_properties
-    #   The configuration settings when creating a multi-Region cluster,
-    #   including the witness region and linked cluster properties.
+    #   Specifies the multi-Region cluster configuration for the new
+    #   cluster, such as the `multiRegionEnabled` setting, a witness Region,
+    #   or a set of linked clusters. The members you provide depend on the
+    #   cluster's topology.
     #   @return [Types::MultiRegionProperties]
     #
     # @!attribute [rw] policy
@@ -631,8 +633,9 @@ module Aws::DSQL
     #   @return [Time]
     #
     # @!attribute [rw] multi_region_properties
-    #   Returns the current multi-Region cluster configuration, including
-    #   witness region and linked cluster information.
+    #   The current multi-Region cluster configuration, which includes the
+    #   linked clusters and, for a cluster that has a witness Region, the
+    #   witness Region.
     #   @return [Types::MultiRegionProperties]
     #
     # @!attribute [rw] tags
@@ -1022,25 +1025,65 @@ module Aws::DSQL
     end
 
     # Defines the structure for multi-Region cluster configurations,
-    # containing the witness region and linked cluster settings.
+    # including the set of linked clusters and, for a cluster that has a
+    # witness Region, the witness Region.
     #
     # @!attribute [rw] witness_region
     #   The Amazon Web Services Region that serves as the witness region for
     #   a multi-Region cluster. The witness Region helps maintain cluster
     #   consistency and quorum.
+    #
+    #   This property applies only to a multi-Region cluster that has two
+    #   peer Regions and a witness Region. A multi-Region cluster that has
+    #   three peer Regions has no witness Region and doesn't include this
+    #   property.
     #   @return [String]
     #
     # @!attribute [rw] clusters
-    #   The set of peered clusters that form the multi-Region cluster
-    #   configuration. Each peered cluster represents a database instance in
-    #   a different Amazon Web Services Region.
+    #   The Amazon Resource Names (ARNs) of the clusters in the multi-Region
+    #   cluster, one cluster per Amazon Web Services Region. In a request,
+    #   specify the ARNs of the peer clusters. *GetCluster* returns the ARNs
+    #   of all the clusters in the multi-Region cluster, including the
+    #   cluster that you requested.
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] multi_region_enabled
+    #   Specifies whether to create the cluster as part of a multi-Region
+    #   cluster. To create a multi-Region cluster that has three peer
+    #   Regions and no witness Region, set this property to `true` and omit
+    #   `witnessRegion`. The cluster stays in the `PENDING_SETUP` state
+    #   until you peer it with the other clusters by using *UpdateCluster*.
+    #   For the steps, see [Create a three-Region cluster][1] in the *Aurora
+    #   DSQL User Guide*.
+    #
+    #   Specify this property only in requests. *GetCluster* doesn't return
+    #   `multiRegionEnabled`.
+    #
+    #   Aurora DSQL rejects the request in the following cases:
+    #
+    #   * You provide `multiRegionProperties` without `multiRegionEnabled`,
+    #     a `witnessRegion`, or `clusters`. To create a single-Region
+    #     cluster, omit `multiRegionProperties`.
+    #
+    #   * In *CreateCluster*, you set `multiRegionEnabled` to `false` and
+    #     also provide a `witnessRegion` or a non-empty `clusters` list.
+    #
+    #   * In *UpdateCluster*, you set `multiRegionEnabled` to `false`.
+    #
+    #   Removing `multiRegionProperties` doesn't change a multi-Region
+    #   cluster into a single-Region cluster.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-aws-cli.html#creating-three-region-clusters
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/MultiRegionProperties AWS API Documentation
     #
     class MultiRegionProperties < Struct.new(
       :witness_region,
-      :clusters)
+      :clusters,
+      :multi_region_enabled)
       SENSITIVE = []
       include Aws::Structure
     end

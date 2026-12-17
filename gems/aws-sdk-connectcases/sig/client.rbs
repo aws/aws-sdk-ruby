@@ -115,7 +115,8 @@ module Aws
                                  domain_id: ::String,
                                  case_rules: Array[
                                    {
-                                     id: ::String
+                                     id: ::String?,
+                                     name: ::String?
                                    }
                                  ]
                                ) -> _BatchGetCaseRuleResponseSuccess
@@ -131,7 +132,8 @@ module Aws
                              domain_id: ::String,
                              fields: Array[
                                {
-                                 id: ::String
+                                 id: ::String?,
+                                 name: ::String?
                                }
                              ]
                            ) -> _BatchGetFieldResponseSuccess
@@ -199,8 +201,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#create_case-instance_method
       def create_case: (
                          domain_id: ::String,
-                         template_id: ::String,
-                         fields: Array[
+                         ?template_id: ::String,
+                         ?fields: Array[
                            Params::field_value
                          ],
                          ?client_token: ::String,
@@ -208,7 +210,11 @@ module Aws
                            user_arn: ::String?,
                            custom_entity: ::String?
                          },
-                         ?tags: Hash[::String, ::String]
+                         ?tags: Hash[::String, ::String],
+                         ?customer_id: ::String,
+                         ?title: ::String,
+                         ?status: ::String,
+                         ?template_name: ::String
                        ) -> _CreateCaseResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCaseResponseSuccess
 
@@ -284,7 +290,8 @@ module Aws
                                  ?performed_by: {
                                    user_arn: ::String?,
                                    custom_entity: ::String?
-                                 }
+                                 },
+                                 ?identifier_type: ("ID" | "NAME")
                                ) -> _CreateRelatedItemResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateRelatedItemResponseSuccess
 
@@ -299,11 +306,13 @@ module Aws
                              name: ::String,
                              ?description: ::String,
                              ?layout_configuration: {
-                               default_layout: ::String?
+                               default_layout: ::String?,
+                               default_layout_name: ::String?
                              },
                              ?required_fields: Array[
                                {
-                                 field_id: ::String
+                                 field_id: ::String?,
+                                 name: ::String?
                                }
                              ],
                              ?status: ("Active" | "Inactive"),
@@ -328,7 +337,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#delete_case-instance_method
       def delete_case: (
                          domain_id: ::String,
-                         case_id: ::String
+                         case_id: ::String,
+                         ?identifier_type: ("ID" | "NAME")
                        ) -> _DeleteCaseResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCaseResponseSuccess
 
@@ -338,7 +348,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#delete_case_rule-instance_method
       def delete_case_rule: (
                               domain_id: ::String,
-                              case_rule_id: ::String
+                              case_rule_id: ::String,
+                              ?identifier_type: ("ID" | "NAME")
                             ) -> _DeleteCaseRuleResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCaseRuleResponseSuccess
 
@@ -357,7 +368,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#delete_field-instance_method
       def delete_field: (
                           domain_id: ::String,
-                          field_id: ::String
+                          field_id: ::String,
+                          ?identifier_type: ("ID" | "NAME")
                         ) -> _DeleteFieldResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteFieldResponseSuccess
 
@@ -367,7 +379,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#delete_layout-instance_method
       def delete_layout: (
                            domain_id: ::String,
-                           layout_id: ::String
+                           layout_id: ::String,
+                           ?identifier_type: ("ID" | "NAME")
                          ) -> _DeleteLayoutResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteLayoutResponseSuccess
 
@@ -378,7 +391,8 @@ module Aws
       def delete_related_item: (
                                  domain_id: ::String,
                                  case_id: ::String,
-                                 related_item_id: ::String
+                                 related_item_id: ::String,
+                                 ?identifier_type: ("ID" | "NAME")
                                ) -> _DeleteRelatedItemResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteRelatedItemResponseSuccess
 
@@ -388,7 +402,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#delete_template-instance_method
       def delete_template: (
                              domain_id: ::String,
-                             template_id: ::String
+                             template_id: ::String,
+                             ?identifier_type: ("ID" | "NAME")
                            ) -> _DeleteTemplateResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteTemplateResponseSuccess
 
@@ -403,12 +418,14 @@ module Aws
       def get_case: (
                       case_id: ::String,
                       domain_id: ::String,
-                      fields: Array[
+                      ?fields: Array[
                         {
-                          id: ::String
+                          id: ::String?,
+                          name: ::String?
                         }
                       ],
-                      ?next_token: ::String
+                      ?next_token: ::String,
+                      ?identifier_type: ("ID" | "NAME")
                     ) -> _GetCaseResponseSuccess
                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCaseResponseSuccess
 
@@ -465,7 +482,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#get_layout-instance_method
       def get_layout: (
                         domain_id: ::String,
-                        layout_id: ::String
+                        layout_id: ::String,
+                        ?identifier_type: ("ID" | "NAME")
                       ) -> _GetLayoutResponseSuccess
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLayoutResponseSuccess
 
@@ -501,7 +519,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ConnectCases/Client.html#get_template-instance_method
       def get_template: (
                           domain_id: ::String,
-                          template_id: ::String
+                          template_id: ::String,
+                          ?identifier_type: ("ID" | "NAME")
                         ) -> _GetTemplateResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTemplateResponseSuccess
 
@@ -621,7 +640,8 @@ module Aws
                                               case_data: {
                                                 fields: Array[
                                                   {
-                                                    id: ::String
+                                                    id: ::String?,
+                                                    name: ::String?
                                                   }
                                                 ],
                                                 auto_include_fields: ("All" | "System" | "Custom")?
@@ -677,7 +697,8 @@ module Aws
                           ],
                           ?fields: Array[
                             {
-                              id: ::String
+                              id: ::String?,
+                              name: ::String?
                             }
                           ]
                         ) -> _SearchCasesResponseSuccess
@@ -696,7 +717,8 @@ module Aws
                                   ?next_token: ::String,
                                   ?filters: Array[
                                     Params::related_item_type_filter
-                                  ]
+                                  ],
+                                  ?identifier_type: ("ID" | "NAME")
                                 ) -> _SearchRelatedItemsResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchRelatedItemsResponseSuccess
 
@@ -712,7 +734,8 @@ module Aws
                                  {
                                    field_ids: Array[
                                      {
-                                       id: ::String
+                                       id: ::String?,
+                                       name: ::String?
                                      }
                                    ],
                                    source_case_id: ::String
@@ -752,13 +775,17 @@ module Aws
       def update_case: (
                          domain_id: ::String,
                          case_id: ::String,
-                         fields: Array[
+                         ?fields: Array[
                            Params::field_value
                          ],
                          ?performed_by: {
                            user_arn: ::String?,
                            custom_entity: ::String?
-                         }
+                         },
+                         ?customer_id: ::String,
+                         ?title: ::String,
+                         ?status: ::String,
+                         ?identifier_type: ("ID" | "NAME")
                        ) -> _UpdateCaseResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCaseResponseSuccess
 
@@ -771,7 +798,8 @@ module Aws
                               case_rule_id: ::String,
                               ?name: ::String,
                               ?description: ::String,
-                              ?rule: Params::case_rule_details
+                              ?rule: Params::case_rule_details,
+                              ?identifier_type: ("ID" | "NAME")
                             ) -> _UpdateCaseRuleResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCaseRuleResponseSuccess
 
@@ -788,7 +816,8 @@ module Aws
                             text: {
                               is_multiline: bool
                             }?
-                          }
+                          },
+                          ?identifier_type: ("ID" | "NAME")
                         ) -> _UpdateFieldResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateFieldResponseSuccess
 
@@ -800,7 +829,8 @@ module Aws
                            domain_id: ::String,
                            layout_id: ::String,
                            ?name: ::String,
-                           ?content: Params::layout_content
+                           ?content: Params::layout_content,
+                           ?identifier_type: ("ID" | "NAME")
                          ) -> _UpdateLayoutResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLayoutResponseSuccess
 
@@ -839,7 +869,8 @@ module Aws
                                  ?performed_by: {
                                    user_arn: ::String?,
                                    custom_entity: ::String?
-                                 }
+                                 },
+                                 ?identifier_type: ("ID" | "NAME")
                                ) -> _UpdateRelatedItemResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateRelatedItemResponseSuccess
 
@@ -853,11 +884,13 @@ module Aws
                              ?name: ::String,
                              ?description: ::String,
                              ?layout_configuration: {
-                               default_layout: ::String?
+                               default_layout: ::String?,
+                               default_layout_name: ::String?
                              },
                              ?required_fields: Array[
                                {
-                                 field_id: ::String
+                                 field_id: ::String?,
+                                 name: ::String?
                                }
                              ],
                              ?status: ("Active" | "Inactive"),
@@ -872,7 +905,8 @@ module Aws
                                  resource_type: ("Cases"),
                                  tag_map: Hash[::String, ::String]
                                }
-                             ]
+                             ],
+                             ?identifier_type: ("ID" | "NAME")
                            ) -> _UpdateTemplateResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTemplateResponseSuccess
     end

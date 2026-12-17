@@ -73,7 +73,7 @@ module Aws::ConnectHealth
   autoload :AsyncClient, 'aws-sdk-connecthealth/async_client'
   autoload :EventStreams, 'aws-sdk-connecthealth/event_streams'
 
-  GEM_VERSION = '1.26.0'
+  GEM_VERSION = '1.27.0'
 
 end
 

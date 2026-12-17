@@ -423,6 +423,9 @@ module Aws::GameLift
     # * For Anywhere fleets, a compute is a computing resource that you
     #   provide and is registered to the fleet.
     #
+    # * For managed container fleets, a compute is a container group in the
+    #   fleet.
+    #
     # @!attribute [rw] fleet_id
     #   A unique identifier for the fleet that the compute belongs to.
     #   @return [String]

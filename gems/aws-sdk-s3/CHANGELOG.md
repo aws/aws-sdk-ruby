@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.249.0 (2026-12-17)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 * Issue - Raise `ArgumentError` from `Aws::S3::Object#move_to` and `Aws::S3::ObjectSummary#move_to` when the target is the source object, instead of copying the object onto itself and then deleting it.
 
 1.248.2 (2026-12-16)

@@ -116,6 +116,9 @@ module Aws::CodeDeploy
     DeploymentNotStartedException = Shapes::StructureShape.new(name: 'DeploymentNotStartedException')
     DeploymentOption = Shapes::StringShape.new(name: 'DeploymentOption')
     DeploymentOverview = Shapes::StructureShape.new(name: 'DeploymentOverview')
+    DeploymentPriority = Shapes::StringShape.new(name: 'DeploymentPriority')
+    DeploymentQueue = Shapes::StructureShape.new(name: 'DeploymentQueue')
+    DeploymentQueueStatus = Shapes::StringShape.new(name: 'DeploymentQueueStatus')
     DeploymentReadyAction = Shapes::StringShape.new(name: 'DeploymentReadyAction')
     DeploymentReadyOption = Shapes::StructureShape.new(name: 'DeploymentReadyOption')
     DeploymentStatus = Shapes::StringShape.new(name: 'DeploymentStatus')
@@ -129,6 +132,8 @@ module Aws::CodeDeploy
     DeploymentTargetListSizeExceededException = Shapes::StructureShape.new(name: 'DeploymentTargetListSizeExceededException')
     DeploymentTargetType = Shapes::StringShape.new(name: 'DeploymentTargetType')
     DeploymentType = Shapes::StringShape.new(name: 'DeploymentType')
+    DeploymentWaitInfo = Shapes::StructureShape.new(name: 'DeploymentWaitInfo')
+    DeploymentWaitReason = Shapes::StringShape.new(name: 'DeploymentWaitReason')
     DeploymentWaitType = Shapes::StringShape.new(name: 'DeploymentWaitType')
     DeploymentsInfoList = Shapes::ListShape.new(name: 'DeploymentsInfoList')
     DeploymentsList = Shapes::ListShape.new(name: 'DeploymentsList')
@@ -588,6 +593,7 @@ module Aws::CodeDeploy
     CreateDeploymentGroupInput.add_member(:on_premises_tag_set, Shapes::ShapeRef.new(shape: OnPremisesTagSet, location_name: "onPremisesTagSet"))
     CreateDeploymentGroupInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tags"))
     CreateDeploymentGroupInput.add_member(:ec2_deployment_options, Shapes::ShapeRef.new(shape: EC2DeploymentOptions, location_name: "ec2DeploymentOptions"))
+    CreateDeploymentGroupInput.add_member(:deployment_queue, Shapes::ShapeRef.new(shape: DeploymentQueue, location_name: "deploymentQueue"))
     CreateDeploymentGroupInput.add_member(:termination_hook_enabled, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "terminationHookEnabled"))
     CreateDeploymentGroupInput.struct_class = Types::CreateDeploymentGroupInput
 
@@ -607,6 +613,7 @@ module Aws::CodeDeploy
     CreateDeploymentInput.add_member(:deployment_mode, Shapes::ShapeRef.new(shape: DeploymentMode, location_name: "deploymentMode"))
     CreateDeploymentInput.add_member(:override_alarm_configuration, Shapes::ShapeRef.new(shape: AlarmConfiguration, location_name: "overrideAlarmConfiguration"))
     CreateDeploymentInput.add_member(:ec2_deployment_options, Shapes::ShapeRef.new(shape: EC2DeploymentOptions, location_name: "ec2DeploymentOptions"))
+    CreateDeploymentInput.add_member(:priority, Shapes::ShapeRef.new(shape: DeploymentPriority, location_name: "priority"))
     CreateDeploymentInput.struct_class = Types::CreateDeploymentInput
 
     CreateDeploymentOutput.add_member(:deployment_id, Shapes::ShapeRef.new(shape: DeploymentId, location_name: "deploymentId"))
@@ -690,6 +697,7 @@ module Aws::CodeDeploy
     DeploymentGroupInfo.add_member(:compute_platform, Shapes::ShapeRef.new(shape: ComputePlatform, location_name: "computePlatform"))
     DeploymentGroupInfo.add_member(:ecs_services, Shapes::ShapeRef.new(shape: ECSServiceList, location_name: "ecsServices"))
     DeploymentGroupInfo.add_member(:ec2_deployment_options, Shapes::ShapeRef.new(shape: EC2DeploymentOptions, location_name: "ec2DeploymentOptions"))
+    DeploymentGroupInfo.add_member(:deployment_queue, Shapes::ShapeRef.new(shape: DeploymentQueue, location_name: "deploymentQueue"))
     DeploymentGroupInfo.add_member(:termination_hook_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "terminationHookEnabled"))
     DeploymentGroupInfo.struct_class = Types::DeploymentGroupInfo
 
@@ -735,6 +743,8 @@ module Aws::CodeDeploy
     DeploymentInfo.add_member(:related_deployments, Shapes::ShapeRef.new(shape: RelatedDeployments, location_name: "relatedDeployments"))
     DeploymentInfo.add_member(:override_alarm_configuration, Shapes::ShapeRef.new(shape: AlarmConfiguration, location_name: "overrideAlarmConfiguration"))
     DeploymentInfo.add_member(:ec2_deployment_options, Shapes::ShapeRef.new(shape: EC2DeploymentOptions, location_name: "ec2DeploymentOptions"))
+    DeploymentInfo.add_member(:wait_info, Shapes::ShapeRef.new(shape: DeploymentWaitInfo, location_name: "waitInfo"))
+    DeploymentInfo.add_member(:priority, Shapes::ShapeRef.new(shape: DeploymentPriority, location_name: "priority"))
     DeploymentInfo.struct_class = Types::DeploymentInfo
 
     DeploymentIsNotInReadyStateException.struct_class = Types::DeploymentIsNotInReadyStateException
@@ -750,6 +760,9 @@ module Aws::CodeDeploy
     DeploymentOverview.add_member(:skipped, Shapes::ShapeRef.new(shape: InstanceCount, location_name: "Skipped"))
     DeploymentOverview.add_member(:ready, Shapes::ShapeRef.new(shape: InstanceCount, location_name: "Ready"))
     DeploymentOverview.struct_class = Types::DeploymentOverview
+
+    DeploymentQueue.add_member(:status, Shapes::ShapeRef.new(shape: DeploymentQueueStatus, location_name: "status"))
+    DeploymentQueue.struct_class = Types::DeploymentQueue
 
     DeploymentReadyOption.add_member(:action_on_timeout, Shapes::ShapeRef.new(shape: DeploymentReadyAction, location_name: "actionOnTimeout"))
     DeploymentReadyOption.add_member(:wait_time_in_minutes, Shapes::ShapeRef.new(shape: Duration, location_name: "waitTimeInMinutes"))
@@ -777,6 +790,10 @@ module Aws::CodeDeploy
     DeploymentTargetList.member = Shapes::ShapeRef.new(shape: DeploymentTarget)
 
     DeploymentTargetListSizeExceededException.struct_class = Types::DeploymentTargetListSizeExceededException
+
+    DeploymentWaitInfo.add_member(:reason, Shapes::ShapeRef.new(shape: DeploymentWaitReason, required: true, location_name: "reason"))
+    DeploymentWaitInfo.add_member(:waiting_behind_deployment_id, Shapes::ShapeRef.new(shape: DeploymentId, location_name: "waitingBehindDeploymentId"))
+    DeploymentWaitInfo.struct_class = Types::DeploymentWaitInfo
 
     DeploymentsInfoList.member = Shapes::ShapeRef.new(shape: DeploymentInfo)
 
@@ -1437,6 +1454,7 @@ module Aws::CodeDeploy
     UpdateDeploymentGroupInput.add_member(:ecs_services, Shapes::ShapeRef.new(shape: ECSServiceList, location_name: "ecsServices"))
     UpdateDeploymentGroupInput.add_member(:on_premises_tag_set, Shapes::ShapeRef.new(shape: OnPremisesTagSet, location_name: "onPremisesTagSet"))
     UpdateDeploymentGroupInput.add_member(:ec2_deployment_options, Shapes::ShapeRef.new(shape: EC2DeploymentOptions, location_name: "ec2DeploymentOptions"))
+    UpdateDeploymentGroupInput.add_member(:deployment_queue, Shapes::ShapeRef.new(shape: DeploymentQueue, location_name: "deploymentQueue"))
     UpdateDeploymentGroupInput.add_member(:termination_hook_enabled, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "terminationHookEnabled"))
     UpdateDeploymentGroupInput.struct_class = Types::UpdateDeploymentGroupInput
 

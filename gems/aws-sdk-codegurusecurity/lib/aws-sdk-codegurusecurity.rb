@@ -55,7 +55,7 @@ module Aws::CodeGuruSecurity
   autoload :EndpointProvider, 'aws-sdk-codegurusecurity/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-codegurusecurity/endpoints'
 
-  GEM_VERSION = '1.63.0'
+  GEM_VERSION = '1.64.0'
 
 end
 

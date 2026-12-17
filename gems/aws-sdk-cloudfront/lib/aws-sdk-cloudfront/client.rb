@@ -1398,6 +1398,95 @@ module Aws::CloudFront
     #   * {Types::CreateDistributionResult#location #location} => String
     #   * {Types::CreateDistributionResult#etag #etag} => String
     #
+    #
+    # @example Example: To create a distribution with cache tag invalidation support
+    #
+    #   # The following command creates a CloudFront distribution with CacheTagConfig, which enables cache tag extraction from
+    #   # origin responses for tag-based invalidation.
+    #
+    #   resp = client.create_distribution({
+    #     distribution_config: {
+    #       cache_tag_config: {
+    #         header_name: "x-amz-meta-cache-tag", 
+    #       }, 
+    #       caller_reference: "my-distribution-2025", 
+    #       comment: "Distribution with tag invalidation enabled", 
+    #       default_cache_behavior: {
+    #         cache_policy_id: "658327ea-f89d-4fab-a63d-7e88639e58f6", 
+    #         target_origin_id: "myOrigin", 
+    #         viewer_protocol_policy: "redirect-to-https", 
+    #       }, 
+    #       enabled: true, 
+    #       origins: {
+    #         items: [
+    #           {
+    #             custom_origin_config: {
+    #               http_port: 80, 
+    #               https_port: 443, 
+    #               origin_protocol_policy: "https-only", 
+    #               origin_ssl_protocols: {
+    #                 items: [
+    #                   "TLSv1.2", 
+    #                 ], 
+    #                 quantity: 1, 
+    #               }, 
+    #             }, 
+    #             domain_name: "example.com", 
+    #             id: "myOrigin", 
+    #           }, 
+    #         ], 
+    #         quantity: 1, 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     distribution: {
+    #       arn: "arn:aws:cloudfront::123456789012:distribution/E1A2SI6ABUP8J5", 
+    #       distribution_config: {
+    #         cache_tag_config: {
+    #           header_name: "x-amz-meta-cache-tag", 
+    #         }, 
+    #         caller_reference: "my-distribution-2025", 
+    #         comment: "Distribution with tag invalidation enabled", 
+    #         default_cache_behavior: {
+    #           cache_policy_id: "658327ea-f89d-4fab-a63d-7e88639e58f6", 
+    #           target_origin_id: "myOrigin", 
+    #           viewer_protocol_policy: "redirect-to-https", 
+    #         }, 
+    #         enabled: true, 
+    #         origins: {
+    #           items: [
+    #             {
+    #               custom_origin_config: {
+    #                 http_port: 80, 
+    #                 https_port: 443, 
+    #                 origin_protocol_policy: "https-only", 
+    #                 origin_ssl_protocols: {
+    #                   items: [
+    #                     "TLSv1.2", 
+    #                   ], 
+    #                   quantity: 1, 
+    #                 }, 
+    #               }, 
+    #               domain_name: "example.com", 
+    #               id: "myOrigin", 
+    #             }, 
+    #           ], 
+    #           quantity: 1, 
+    #         }, 
+    #       }, 
+    #       domain_name: "d111111abcdef8.cloudfront.net", 
+    #       id: "E1A2SI6ABUP8J5", 
+    #       in_progress_invalidation_batches: 0, 
+    #       last_modified_time: Time.parse("2025-06-15T10:30:00.000Z"), 
+    #       status: "InProgress", 
+    #     }, 
+    #     etag: "E2QWRUHEXAMPLE", 
+    #     location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5", 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_distribution({
@@ -2051,6 +2140,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant.domains #=> Array
     #   resp.distribution_tenant.domains[0].domain #=> String
     #   resp.distribution_tenant.domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant.domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant.domains[0].status_reason #=> String
     #   resp.distribution_tenant.domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant.tags.items #=> Array
     #   resp.distribution_tenant.tags.items[0].key #=> String
@@ -2940,6 +3031,91 @@ module Aws::CloudFront
     #
     #   * {Types::CreateInvalidationResult#location #location} => String
     #   * {Types::CreateInvalidationResult#invalidation #invalidation} => Types::Invalidation
+    #
+    #
+    # @example Example: To create a mixed path and tag invalidation
+    #
+    #   # The following command creates an invalidation that includes both path items and tag items in the same batch. Path items
+    #   # start with / and tag items start with #.
+    #
+    #   resp = client.create_invalidation({
+    #     distribution_id: "E1A2SI6ABUP8J5", 
+    #     invalidation_batch: {
+    #       caller_reference: "my-mixed-invalidation-2025", 
+    #       paths: {
+    #         items: [
+    #           "/index.html", 
+    #           "#user1", 
+    #           "/images/*", 
+    #           "#product-category:electronics", 
+    #         ], 
+    #         quantity: 4, 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     invalidation: {
+    #       create_time: Time.parse("2025-06-15T12:05:00.000Z"), 
+    #       id: "I3K1J32QDVZPJL", 
+    #       invalidation_batch: {
+    #         caller_reference: "my-mixed-invalidation-2025", 
+    #         paths: {
+    #           items: [
+    #             "/index.html", 
+    #             "#user1", 
+    #             "/images/*", 
+    #             "#product-category:electronics", 
+    #           ], 
+    #           quantity: 4, 
+    #         }, 
+    #       }, 
+    #       status: "InProgress", 
+    #     }, 
+    #     location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I3K1J32QDVZPJL", 
+    #   }
+    #
+    # @example Example: To create a tag invalidation
+    #
+    #   # The following command creates an invalidation using cache tags. Tag items are prefixed with # to distinguish them from
+    #   # path items.
+    #
+    #   resp = client.create_invalidation({
+    #     distribution_id: "E1A2SI6ABUP8J5", 
+    #     invalidation_batch: {
+    #       caller_reference: "my-tag-invalidation-2025", 
+    #       paths: {
+    #         items: [
+    #           "#user1", 
+    #           "#product-category:electronics", 
+    #           "#image-version:v2", 
+    #         ], 
+    #         quantity: 3, 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     invalidation: {
+    #       create_time: Time.parse("2025-06-15T12:00:00.000Z"), 
+    #       id: "I2J0I21PCUYOIK", 
+    #       invalidation_batch: {
+    #         caller_reference: "my-tag-invalidation-2025", 
+    #         paths: {
+    #           items: [
+    #             "#user1", 
+    #             "#product-category:electronics", 
+    #             "#image-version:v2", 
+    #           ], 
+    #           quantity: 3, 
+    #         }, 
+    #       }, 
+    #       status: "InProgress", 
+    #     }, 
+    #     location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I2J0I21PCUYOIK", 
+    #   }
     #
     # @example Request syntax with placeholder values
     #
@@ -3873,8 +4049,8 @@ module Aws::CloudFront
     #   The CA certificates bundle source for the trust store.
     #
     # @option params [Boolean] :use_client_certificate_ocsp_endpoint
-    #   A Boolean that determines whether to use the CA certificate's OCSP
-    #   endpoint to check certificate revocation status.
+    #   A boolean. When true, performs real-time certificate revocation checks
+    #   by querying the OCSP endpoint specified within the client certificate.
     #
     # @option params [Types::Tags] :tags
     #   A complex type that contains zero or more `Tag` elements.
@@ -6005,6 +6181,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant.domains #=> Array
     #   resp.distribution_tenant.domains[0].domain #=> String
     #   resp.distribution_tenant.domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant.domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant.domains[0].status_reason #=> String
     #   resp.distribution_tenant.domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant.tags.items #=> Array
     #   resp.distribution_tenant.tags.items[0].key #=> String
@@ -6059,6 +6237,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant.domains #=> Array
     #   resp.distribution_tenant.domains[0].domain #=> String
     #   resp.distribution_tenant.domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant.domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant.domains[0].status_reason #=> String
     #   resp.distribution_tenant.domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant.tags.items #=> Array
     #   resp.distribution_tenant.tags.items[0].key #=> String
@@ -7752,6 +7932,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant_list[0].domains #=> Array
     #   resp.distribution_tenant_list[0].domains[0].domain #=> String
     #   resp.distribution_tenant_list[0].domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant_list[0].domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant_list[0].domains[0].status_reason #=> String
     #   resp.distribution_tenant_list[0].domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant_list[0].connection_group_id #=> String
     #   resp.distribution_tenant_list[0].customizations.web_acl.action #=> String, one of "override", "disable"
@@ -7820,6 +8002,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant_list[0].domains #=> Array
     #   resp.distribution_tenant_list[0].domains[0].domain #=> String
     #   resp.distribution_tenant_list[0].domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant_list[0].domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant_list[0].domains[0].status_reason #=> String
     #   resp.distribution_tenant_list[0].domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant_list[0].connection_group_id #=> String
     #   resp.distribution_tenant_list[0].customizations.web_acl.action #=> String, one of "override", "disable"
@@ -12361,6 +12545,8 @@ module Aws::CloudFront
     #   resp.distribution_tenant.domains #=> Array
     #   resp.distribution_tenant.domains[0].domain #=> String
     #   resp.distribution_tenant.domains[0].status #=> String, one of "active", "inactive"
+    #   resp.distribution_tenant.domains[0].status_reason_code #=> String, one of "domain-control-not-established", "http-only-no-covering-certificate", "http-only-expired-tenant-certificate", "http-only-expired-distribution-certificate", "https-distribution-certificate", "https-tenant-certificate", "not-evaluated"
+    #   resp.distribution_tenant.domains[0].status_reason #=> String
     #   resp.distribution_tenant.domains[0].serve_on #=> String, one of "any", "anycast-ip-list-only"
     #   resp.distribution_tenant.tags.items #=> Array
     #   resp.distribution_tenant.tags.items[0].key #=> String
@@ -13919,7 +14105,7 @@ module Aws::CloudFront
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudfront'
-      context[:gem_version] = '1.174.0'
+      context[:gem_version] = '1.175.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

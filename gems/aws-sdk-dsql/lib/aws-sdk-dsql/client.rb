@@ -483,10 +483,10 @@ module Aws::DSQL
     # @!group API Operations
 
     # The CreateCluster API allows you to create both single-Region clusters
-    # and multi-Region clusters. With the addition of the
-    # *multiRegionProperties* parameter, you can create a cluster with
-    # witness Region support and establish peer relationships with clusters
-    # in other Regions during creation.
+    # and multi-Region clusters. Use the *multiRegionProperties* parameter
+    # to create a cluster that is part of a multi-Region cluster. A
+    # multi-Region cluster has either two peer Regions and a witness Region,
+    # or three peer Regions and no witness Region.
     #
     # <note markdown="1"> Creating multi-Region clusters requires additional IAM permissions
     # beyond those needed for single-Region clusters, as detailed in the
@@ -583,8 +583,10 @@ module Aws::DSQL
     #   not need to pass this option.**
     #
     # @option params [Types::MultiRegionProperties] :multi_region_properties
-    #   The configuration settings when creating a multi-Region cluster,
-    #   including the witness region and linked cluster properties.
+    #   Specifies the multi-Region cluster configuration for the new cluster,
+    #   such as the `multiRegionEnabled` setting, a witness Region, or a set
+    #   of linked clusters. The members you provide depend on the cluster's
+    #   topology.
     #
     # @option params [String] :policy
     #   An optional resource-based policy document in JSON format that defines
@@ -662,6 +664,7 @@ module Aws::DSQL
     #     multi_region_properties: {
     #       witness_region: "Region",
     #       clusters: ["ClusterArn"],
+    #       multi_region_enabled: false,
     #     },
     #     policy: "PolicyDocument",
     #     recovery_period_in_days: 1,
@@ -694,6 +697,7 @@ module Aws::DSQL
     #   resp.multi_region_properties.witness_region #=> String
     #   resp.multi_region_properties.clusters #=> Array
     #   resp.multi_region_properties.clusters[0] #=> String
+    #   resp.multi_region_properties.multi_region_enabled #=> Boolean
     #   resp.encryption_details.encryption_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
     #   resp.encryption_details.kms_key_arn #=> String
     #   resp.encryption_details.encryption_status #=> String, one of "ENABLED", "UPDATING", "KMS_KEY_INACCESSIBLE", "ENABLING"
@@ -1028,6 +1032,7 @@ module Aws::DSQL
     #   resp.multi_region_properties.witness_region #=> String
     #   resp.multi_region_properties.clusters #=> Array
     #   resp.multi_region_properties.clusters[0] #=> String
+    #   resp.multi_region_properties.multi_region_enabled #=> Boolean
     #   resp.tags #=> Hash
     #   resp.tags["TagKey"] #=> String
     #   resp.encryption_details.encryption_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
@@ -1457,9 +1462,10 @@ module Aws::DSQL
     end
 
     # The *UpdateCluster* API allows you to modify both single-Region and
-    # multi-Region cluster configurations. With the *multiRegionProperties*
-    # parameter, you can set the witness Region and peer clusters of a
-    # multi-Region cluster.
+    # multi-Region cluster configurations. Use the *multiRegionProperties*
+    # parameter to set the peer clusters of a multi-Region cluster. For a
+    # cluster that has a witness Region, you can also set the witness
+    # Region.
     #
     # <note markdown="1"> *UpdateCluster* accepts *multiRegionProperties* when a multi-Region
     # cluster is in the `PENDING_SETUP` state. After peering completes,
@@ -1621,6 +1627,7 @@ module Aws::DSQL
     #     multi_region_properties: {
     #       witness_region: "Region",
     #       clusters: ["ClusterArn"],
+    #       multi_region_enabled: false,
     #     },
     #     recovery_period_in_days: 1,
     #     metric_groups: [
@@ -1664,7 +1671,7 @@ module Aws::DSQL
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dsql'
-      context[:gem_version] = '1.50.0'
+      context[:gem_version] = '1.51.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

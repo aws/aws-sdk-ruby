@@ -519,9 +519,10 @@ module Aws::IAM
       req.send_request(options)
     end
 
-    # Creates an IAM role from the specified role template. The new role
-    # takes its configuration—including its name, path, trust policy, inline
-    # and managed policies, permissions boundary, tags, and maximum session
+    # Acquires an IAM role from the specified role template, creating the
+    # role if it does not already exist in the account. The role takes its
+    # configuration—including its name, path, trust policy, inline and
+    # managed policies, permissions boundary, tags, and maximum session
     # duration—from the role template version that you specify. For more
     # information about roles, see [IAM roles][1] in the *IAM User Guide*.
     #
@@ -17656,7 +17657,7 @@ module Aws::IAM
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-iam'
-      context[:gem_version] = '1.172.0'
+      context[:gem_version] = '1.173.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

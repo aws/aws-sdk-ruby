@@ -13,7 +13,7 @@ require 'aws-sigv4'
 
 Aws::Plugins::GlobalConfiguration.add_identifier(:iamtoolbox)
 
-# This module provides support for IAM Toolbox (Preview). This module is available in the
+# This module provides support for IAM Toolbox. This module is available in the
 # `aws-sdk-iamtoolbox` gem.
 #
 # # Client
@@ -29,13 +29,13 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:iamtoolbox)
 #
 # # Errors
 #
-# Errors returned from IAM Toolbox (Preview) are defined in the
+# Errors returned from IAM Toolbox are defined in the
 # {Errors} module and all extend {Errors::ServiceError}.
 #
 #     begin
 #       # do stuff
 #     rescue Aws::IAMToolbox::Errors::ServiceError
-#       # rescues all IAM Toolbox (Preview) API errors
+#       # rescues all IAM Toolbox API errors
 #     end
 #
 # See {Errors} for more information.
@@ -55,7 +55,7 @@ module Aws::IAMToolbox
   autoload :EndpointProvider, 'aws-sdk-iamtoolbox/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-iamtoolbox/endpoints'
 
-  GEM_VERSION = '1.16.0'
+  GEM_VERSION = '1.17.0'
 
 end
 

@@ -55,7 +55,7 @@ module Aws::MPA
   autoload :EndpointProvider, 'aws-sdk-mpa/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-mpa/endpoints'
 
-  GEM_VERSION = '1.35.0'
+  GEM_VERSION = '1.36.0'
 
 end
 

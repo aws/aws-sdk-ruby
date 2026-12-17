@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.682.0 (2026-12-17)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.681.0 (2026-12-16)
 ------------------
 

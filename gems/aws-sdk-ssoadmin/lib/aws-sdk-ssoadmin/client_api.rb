@@ -86,6 +86,7 @@ module Aws::SSOAdmin
     CustomerManagedPolicyReference = Shapes::StructureShape.new(name: 'CustomerManagedPolicyReference')
     CustomerManagedPolicyReferenceList = Shapes::ListShape.new(name: 'CustomerManagedPolicyReferenceList')
     Date = Shapes::TimestampShape.new(name: 'Date')
+    DelegatedAdministratorList = Shapes::ListShape.new(name: 'DelegatedAdministratorList')
     DeleteAccountAssignmentRequest = Shapes::StructureShape.new(name: 'DeleteAccountAssignmentRequest')
     DeleteAccountAssignmentResponse = Shapes::StructureShape.new(name: 'DeleteAccountAssignmentResponse')
     DeleteApplicationAccessScopeRequest = Shapes::StructureShape.new(name: 'DeleteApplicationAccessScopeRequest')
@@ -556,6 +557,8 @@ module Aws::SSOAdmin
 
     CustomerManagedPolicyReferenceList.member = Shapes::ShapeRef.new(shape: CustomerManagedPolicyReference)
 
+    DelegatedAdministratorList.member = Shapes::ShapeRef.new(shape: AccountId)
+
     DeleteAccountAssignmentRequest.add_member(:instance_arn, Shapes::ShapeRef.new(shape: InstanceArn, required: true, location_name: "InstanceArn"))
     DeleteAccountAssignmentRequest.add_member(:target_id, Shapes::ShapeRef.new(shape: TargetId, required: true, location_name: "TargetId"))
     DeleteAccountAssignmentRequest.add_member(:target_type, Shapes::ShapeRef.new(shape: TargetType, required: true, location_name: "TargetType"))
@@ -697,6 +700,7 @@ module Aws::SSOAdmin
     DescribeInstanceResponse.add_member(:encryption_configuration_details, Shapes::ShapeRef.new(shape: EncryptionConfigurationDetails, location_name: "EncryptionConfigurationDetails"))
     DescribeInstanceResponse.add_member(:network_configuration_details, Shapes::ShapeRef.new(shape: NetworkConfigurationInfo, location_name: "NetworkConfigurationDetails"))
     DescribeInstanceResponse.add_member(:permission_sets_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "PermissionSetsEnabled"))
+    DescribeInstanceResponse.add_member(:delegated_administrators, Shapes::ShapeRef.new(shape: DelegatedAdministratorList, location_name: "DelegatedAdministrators"))
     DescribeInstanceResponse.struct_class = Types::DescribeInstanceResponse
 
     DescribePermissionSetProvisioningStatusRequest.add_member(:instance_arn, Shapes::ShapeRef.new(shape: InstanceArn, required: true, location_name: "InstanceArn"))

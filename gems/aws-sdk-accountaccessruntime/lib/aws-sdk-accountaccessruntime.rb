@@ -54,7 +54,7 @@ module Aws::AccountAccessRuntime
   autoload :EndpointProvider, 'aws-sdk-accountaccessruntime/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-accountaccessruntime/endpoints'
 
-  GEM_VERSION = '1.8.0'
+  GEM_VERSION = '1.9.0'
 
 end
 

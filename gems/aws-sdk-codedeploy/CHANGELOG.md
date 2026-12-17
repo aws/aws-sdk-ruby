@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.121.0 (2026-12-17)
+------------------
+
+* Feature - Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+
 1.120.0 (2026-12-14)
 ------------------
 

@@ -54,7 +54,7 @@ module Aws::Backup
   autoload :EndpointProvider, 'aws-sdk-backup/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-backup/endpoints'
 
-  GEM_VERSION = '1.136.0'
+  GEM_VERSION = '1.137.0'
 
 end
 

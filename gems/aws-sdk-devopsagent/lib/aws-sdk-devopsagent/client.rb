@@ -3373,7 +3373,7 @@ module Aws::DevOpsAgent
       req.send_request(options)
     end
 
-    # Lists tags for the specified AWS DevOps Agent resource.
+    # Lists tags for the specified AWS Ops Agent resource.
     #
     # @option params [required, String] :resource_arn
     #   The ARN of the resource.
@@ -4134,7 +4134,7 @@ module Aws::DevOpsAgent
       req.send_request(options, &block)
     end
 
-    # Adds or overwrites tags for the specified AWS DevOps Agent resource.
+    # Adds or overwrites tags for the specified AWS Ops Agent resource.
     #
     # @option params [required, String] :resource_arn
     #   The ARN of the resource to tag.
@@ -4162,7 +4162,7 @@ module Aws::DevOpsAgent
       req.send_request(options)
     end
 
-    # Removes tags from the specified AWS DevOps Agent resource.
+    # Removes tags from the specified AWS Ops Agent resource.
     #
     # @option params [required, String] :resource_arn
     #   The ARN of the resource to untag.
@@ -5269,7 +5269,7 @@ module Aws::DevOpsAgent
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-devopsagent'
-      context[:gem_version] = '1.37.0'
+      context[:gem_version] = '1.38.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

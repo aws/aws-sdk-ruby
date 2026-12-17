@@ -120,7 +120,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Invoicing/Client.html#create_procurement_portal_preference-instance_method
       def create_procurement_portal_preference: (
-                                                  procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM"),
+                                                  procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "JAGGAER" | "ZIP" | "CUSTOM"),
                                                   buyer_domain: ("NetworkID"),
                                                   buyer_identifier: ::String,
                                                   ?einvoice_delivery_email: ::String,

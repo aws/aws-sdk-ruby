@@ -203,7 +203,6 @@ module Aws::ConnectCases
     GetCaseRequest = Shapes::StructureShape.new(name: 'GetCaseRequest')
     GetCaseRequestFieldsList = Shapes::ListShape.new(name: 'GetCaseRequestFieldsList')
     GetCaseResponse = Shapes::StructureShape.new(name: 'GetCaseResponse')
-    GetCaseResponseFieldsList = Shapes::ListShape.new(name: 'GetCaseResponseFieldsList')
     GetCaseRuleResponse = Shapes::StructureShape.new(name: 'GetCaseRuleResponse')
     GetDomainRequest = Shapes::StructureShape.new(name: 'GetDomainRequest')
     GetDomainResponse = Shapes::StructureShape.new(name: 'GetDomainResponse')
@@ -216,6 +215,7 @@ module Aws::ConnectCases
     GetTemplateResponse = Shapes::StructureShape.new(name: 'GetTemplateResponse')
     HiddenCaseRule = Shapes::StructureShape.new(name: 'HiddenCaseRule')
     IamPrincipalArn = Shapes::StringShape.new(name: 'IamPrincipalArn')
+    IdentifierType = Shapes::StringShape.new(name: 'IdentifierType')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     LastModifiedTime = Shapes::TimestampShape.new(name: 'LastModifiedTime', timestampFormat: "iso8601")
@@ -593,7 +593,8 @@ module Aws::ConnectCases
     CaseRuleError.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
     CaseRuleError.struct_class = Types::CaseRuleError
 
-    CaseRuleIdentifier.add_member(:id, Shapes::ShapeRef.new(shape: CaseRuleId, required: true, location_name: "id"))
+    CaseRuleIdentifier.add_member(:id, Shapes::ShapeRef.new(shape: CaseRuleId, location_name: "id"))
+    CaseRuleIdentifier.add_member(:name, Shapes::ShapeRef.new(shape: CaseRuleName, location_name: "name"))
     CaseRuleIdentifier.struct_class = Types::CaseRuleIdentifier
 
     CaseRuleIdentifierList.member = Shapes::ShapeRef.new(shape: CaseRuleIdentifier)
@@ -649,11 +650,15 @@ module Aws::ConnectCases
     ContactFilterChannelList.member = Shapes::ShapeRef.new(shape: Channel)
 
     CreateCaseRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
-    CreateCaseRequest.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, required: true, location_name: "templateId"))
-    CreateCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: CreateCaseRequestFieldsList, required: true, location_name: "fields"))
+    CreateCaseRequest.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, location_name: "templateId"))
+    CreateCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: CreateCaseRequestFieldsList, location_name: "fields"))
     CreateCaseRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: CreateCaseRequestClientTokenString, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreateCaseRequest.add_member(:performed_by, Shapes::ShapeRef.new(shape: UserUnion, location_name: "performedBy"))
     CreateCaseRequest.add_member(:tags, Shapes::ShapeRef.new(shape: MutableTags, location_name: "tags"))
+    CreateCaseRequest.add_member(:customer_id, Shapes::ShapeRef.new(shape: CustomerProfileArn, location_name: "customerId"))
+    CreateCaseRequest.add_member(:title, Shapes::ShapeRef.new(shape: CaseTitle, location_name: "title"))
+    CreateCaseRequest.add_member(:status, Shapes::ShapeRef.new(shape: CaseStatus, location_name: "status"))
+    CreateCaseRequest.add_member(:template_name, Shapes::ShapeRef.new(shape: TemplateName, location_name: "templateName"))
     CreateCaseRequest.struct_class = Types::CreateCaseRequest
 
     CreateCaseRequestFieldsList.member = Shapes::ShapeRef.new(shape: FieldValue)
@@ -705,6 +710,7 @@ module Aws::ConnectCases
     CreateRelatedItemRequest.add_member(:type, Shapes::ShapeRef.new(shape: RelatedItemType, required: true, location_name: "type"))
     CreateRelatedItemRequest.add_member(:content, Shapes::ShapeRef.new(shape: RelatedItemInputContent, required: true, location_name: "content"))
     CreateRelatedItemRequest.add_member(:performed_by, Shapes::ShapeRef.new(shape: UserUnion, location_name: "performedBy"))
+    CreateRelatedItemRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     CreateRelatedItemRequest.struct_class = Types::CreateRelatedItemRequest
 
     CreateRelatedItemResponse.add_member(:related_item_id, Shapes::ShapeRef.new(shape: RelatedItemId, required: true, location_name: "relatedItemId"))
@@ -759,12 +765,14 @@ module Aws::ConnectCases
 
     DeleteCaseRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteCaseRequest.add_member(:case_id, Shapes::ShapeRef.new(shape: CaseId, required: true, location: "uri", location_name: "caseId"))
+    DeleteCaseRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteCaseRequest.struct_class = Types::DeleteCaseRequest
 
     DeleteCaseResponse.struct_class = Types::DeleteCaseResponse
 
     DeleteCaseRuleRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteCaseRuleRequest.add_member(:case_rule_id, Shapes::ShapeRef.new(shape: CaseRuleId, required: true, location: "uri", location_name: "caseRuleId"))
+    DeleteCaseRuleRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteCaseRuleRequest.struct_class = Types::DeleteCaseRuleRequest
 
     DeleteCaseRuleResponse.struct_class = Types::DeleteCaseRuleResponse
@@ -776,12 +784,14 @@ module Aws::ConnectCases
 
     DeleteFieldRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteFieldRequest.add_member(:field_id, Shapes::ShapeRef.new(shape: FieldId, required: true, location: "uri", location_name: "fieldId"))
+    DeleteFieldRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteFieldRequest.struct_class = Types::DeleteFieldRequest
 
     DeleteFieldResponse.struct_class = Types::DeleteFieldResponse
 
     DeleteLayoutRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteLayoutRequest.add_member(:layout_id, Shapes::ShapeRef.new(shape: LayoutId, required: true, location: "uri", location_name: "layoutId"))
+    DeleteLayoutRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteLayoutRequest.struct_class = Types::DeleteLayoutRequest
 
     DeleteLayoutResponse.struct_class = Types::DeleteLayoutResponse
@@ -789,12 +799,14 @@ module Aws::ConnectCases
     DeleteRelatedItemRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteRelatedItemRequest.add_member(:case_id, Shapes::ShapeRef.new(shape: CaseId, required: true, location: "uri", location_name: "caseId"))
     DeleteRelatedItemRequest.add_member(:related_item_id, Shapes::ShapeRef.new(shape: RelatedItemId, required: true, location: "uri", location_name: "relatedItemId"))
+    DeleteRelatedItemRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteRelatedItemRequest.struct_class = Types::DeleteRelatedItemRequest
 
     DeleteRelatedItemResponse.struct_class = Types::DeleteRelatedItemResponse
 
     DeleteTemplateRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     DeleteTemplateRequest.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, required: true, location: "uri", location_name: "templateId"))
+    DeleteTemplateRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     DeleteTemplateRequest.struct_class = Types::DeleteTemplateRequest
 
     DeleteTemplateResponse.struct_class = Types::DeleteTemplateResponse
@@ -851,7 +863,8 @@ module Aws::ConnectCases
 
     FieldGroupFieldsList.member = Shapes::ShapeRef.new(shape: FieldItem)
 
-    FieldIdentifier.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, required: true, location_name: "id"))
+    FieldIdentifier.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, location_name: "id"))
+    FieldIdentifier.add_member(:name, Shapes::ShapeRef.new(shape: FieldName, location_name: "name"))
     FieldIdentifier.struct_class = Types::FieldIdentifier
 
     FieldIdentifierList.member = Shapes::ShapeRef.new(shape: FieldIdentifier)
@@ -864,7 +877,8 @@ module Aws::ConnectCases
     FieldIdentifierUnion.add_member_subclass(:unknown, Types::FieldIdentifierUnion::Unknown)
     FieldIdentifierUnion.struct_class = Types::FieldIdentifierUnion
 
-    FieldItem.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, required: true, location_name: "id"))
+    FieldItem.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, location_name: "id"))
+    FieldItem.add_member(:name, Shapes::ShapeRef.new(shape: FieldName, location_name: "name"))
     FieldItem.struct_class = Types::FieldItem
 
     FieldOption.add_member(:name, Shapes::ShapeRef.new(shape: FieldOptionName, required: true, location_name: "name"))
@@ -892,8 +906,9 @@ module Aws::ConnectCases
     FieldSummary.add_member(:attributes, Shapes::ShapeRef.new(shape: FieldAttributes, location_name: "attributes"))
     FieldSummary.struct_class = Types::FieldSummary
 
-    FieldValue.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, required: true, location_name: "id"))
+    FieldValue.add_member(:id, Shapes::ShapeRef.new(shape: FieldId, location_name: "id"))
     FieldValue.add_member(:value, Shapes::ShapeRef.new(shape: FieldValueUnion, required: true, location_name: "value"))
+    FieldValue.add_member(:name, Shapes::ShapeRef.new(shape: FieldName, location_name: "name"))
     FieldValue.struct_class = Types::FieldValue
 
     FieldValueInput.add_member(:field_identifier, Shapes::ShapeRef.new(shape: FieldIdentifierUnion, required: true, location_name: "fieldIdentifier"))
@@ -948,19 +963,18 @@ module Aws::ConnectCases
 
     GetCaseRequest.add_member(:case_id, Shapes::ShapeRef.new(shape: CaseId, required: true, location: "uri", location_name: "caseId"))
     GetCaseRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
-    GetCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: GetCaseRequestFieldsList, required: true, location_name: "fields"))
+    GetCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: GetCaseRequestFieldsList, location_name: "fields"))
     GetCaseRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    GetCaseRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     GetCaseRequest.struct_class = Types::GetCaseRequest
 
     GetCaseRequestFieldsList.member = Shapes::ShapeRef.new(shape: FieldIdentifier)
 
-    GetCaseResponse.add_member(:fields, Shapes::ShapeRef.new(shape: GetCaseResponseFieldsList, required: true, location_name: "fields"))
+    GetCaseResponse.add_member(:fields, Shapes::ShapeRef.new(shape: FieldValueList, required: true, location_name: "fields"))
     GetCaseResponse.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, required: true, location_name: "templateId"))
     GetCaseResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     GetCaseResponse.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "tags"))
     GetCaseResponse.struct_class = Types::GetCaseResponse
-
-    GetCaseResponseFieldsList.member = Shapes::ShapeRef.new(shape: FieldValue)
 
     GetCaseRuleResponse.add_member(:case_rule_id, Shapes::ShapeRef.new(shape: CaseRuleId, required: true, location_name: "caseRuleId"))
     GetCaseRuleResponse.add_member(:name, Shapes::ShapeRef.new(shape: CaseRuleName, required: true, location_name: "name"))
@@ -999,6 +1013,7 @@ module Aws::ConnectCases
 
     GetLayoutRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     GetLayoutRequest.add_member(:layout_id, Shapes::ShapeRef.new(shape: LayoutId, required: true, location: "uri", location_name: "layoutId"))
+    GetLayoutRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     GetLayoutRequest.struct_class = Types::GetLayoutRequest
 
     GetLayoutResponse.add_member(:layout_id, Shapes::ShapeRef.new(shape: LayoutId, required: true, location_name: "layoutId"))
@@ -1022,6 +1037,7 @@ module Aws::ConnectCases
 
     GetTemplateRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     GetTemplateRequest.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, required: true, location: "uri", location_name: "templateId"))
+    GetTemplateRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     GetTemplateRequest.struct_class = Types::GetTemplateRequest
 
     GetTemplateResponse.add_member(:template_id, Shapes::ShapeRef.new(shape: TemplateId, required: true, location_name: "templateId"))
@@ -1048,6 +1064,7 @@ module Aws::ConnectCases
     InternalServerException.struct_class = Types::InternalServerException
 
     LayoutConfiguration.add_member(:default_layout, Shapes::ShapeRef.new(shape: LayoutId, location_name: "defaultLayout"))
+    LayoutConfiguration.add_member(:default_layout_name, Shapes::ShapeRef.new(shape: LayoutName, location_name: "defaultLayoutName"))
     LayoutConfiguration.struct_class = Types::LayoutConfiguration
 
     LayoutContent.add_member(:basic, Shapes::ShapeRef.new(shape: BasicLayout, location_name: "basic"))
@@ -1252,7 +1269,8 @@ module Aws::ConnectCases
     RequiredCaseRule.add_member(:conditions, Shapes::ShapeRef.new(shape: BooleanConditionList, required: true, location_name: "conditions"))
     RequiredCaseRule.struct_class = Types::RequiredCaseRule
 
-    RequiredField.add_member(:field_id, Shapes::ShapeRef.new(shape: FieldId, required: true, location_name: "fieldId"))
+    RequiredField.add_member(:field_id, Shapes::ShapeRef.new(shape: FieldId, location_name: "fieldId"))
+    RequiredField.add_member(:name, Shapes::ShapeRef.new(shape: FieldName, location_name: "name"))
     RequiredField.struct_class = Types::RequiredField
 
     RequiredFieldList.member = Shapes::ShapeRef.new(shape: RequiredField)
@@ -1325,6 +1343,7 @@ module Aws::ConnectCases
     SearchRelatedItemsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: SearchRelatedItemsRequestMaxResultsInteger, location_name: "maxResults"))
     SearchRelatedItemsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     SearchRelatedItemsRequest.add_member(:filters, Shapes::ShapeRef.new(shape: SearchRelatedItemsRequestFiltersList, location_name: "filters"))
+    SearchRelatedItemsRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     SearchRelatedItemsRequest.struct_class = Types::SearchRelatedItemsRequest
 
     SearchRelatedItemsRequestFiltersList.member = Shapes::ShapeRef.new(shape: RelatedItemTypeFilter)
@@ -1375,6 +1394,7 @@ module Aws::ConnectCases
     SlaInputConfiguration.add_member(:name, Shapes::ShapeRef.new(shape: SlaName, required: true, location_name: "name"))
     SlaInputConfiguration.add_member(:type, Shapes::ShapeRef.new(shape: SlaType, required: true, location_name: "type"))
     SlaInputConfiguration.add_member(:field_id, Shapes::ShapeRef.new(shape: FieldId, location_name: "fieldId"))
+    SlaInputConfiguration.add_member(:field_name, Shapes::ShapeRef.new(shape: FieldName, location_name: "fieldName"))
     SlaInputConfiguration.add_member(:target_field_values, Shapes::ShapeRef.new(shape: SlaFieldValueUnionList, location_name: "targetFieldValues"))
     SlaInputConfiguration.add_member(:target_sla_minutes, Shapes::ShapeRef.new(shape: TargetSlaMinutes, required: true, location_name: "targetSlaMinutes"))
     SlaInputConfiguration.struct_class = Types::SlaInputConfiguration
@@ -1465,8 +1485,12 @@ module Aws::ConnectCases
 
     UpdateCaseRequest.add_member(:domain_id, Shapes::ShapeRef.new(shape: DomainId, required: true, location: "uri", location_name: "domainId"))
     UpdateCaseRequest.add_member(:case_id, Shapes::ShapeRef.new(shape: CaseId, required: true, location: "uri", location_name: "caseId"))
-    UpdateCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: UpdateCaseRequestFieldsList, required: true, location_name: "fields"))
+    UpdateCaseRequest.add_member(:fields, Shapes::ShapeRef.new(shape: UpdateCaseRequestFieldsList, location_name: "fields"))
     UpdateCaseRequest.add_member(:performed_by, Shapes::ShapeRef.new(shape: UserUnion, location_name: "performedBy"))
+    UpdateCaseRequest.add_member(:customer_id, Shapes::ShapeRef.new(shape: CustomerProfileArn, location_name: "customerId"))
+    UpdateCaseRequest.add_member(:title, Shapes::ShapeRef.new(shape: CaseTitle, location_name: "title"))
+    UpdateCaseRequest.add_member(:status, Shapes::ShapeRef.new(shape: CaseStatus, location_name: "status"))
+    UpdateCaseRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateCaseRequest.struct_class = Types::UpdateCaseRequest
 
     UpdateCaseRequestFieldsList.member = Shapes::ShapeRef.new(shape: FieldValue)
@@ -1478,6 +1502,7 @@ module Aws::ConnectCases
     UpdateCaseRuleRequest.add_member(:name, Shapes::ShapeRef.new(shape: CaseRuleName, location_name: "name"))
     UpdateCaseRuleRequest.add_member(:description, Shapes::ShapeRef.new(shape: CaseRuleDescription, location_name: "description"))
     UpdateCaseRuleRequest.add_member(:rule, Shapes::ShapeRef.new(shape: CaseRuleDetails, location_name: "rule"))
+    UpdateCaseRuleRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateCaseRuleRequest.struct_class = Types::UpdateCaseRuleRequest
 
     UpdateCaseRuleResponse.struct_class = Types::UpdateCaseRuleResponse
@@ -1487,6 +1512,7 @@ module Aws::ConnectCases
     UpdateFieldRequest.add_member(:name, Shapes::ShapeRef.new(shape: FieldName, location_name: "name"))
     UpdateFieldRequest.add_member(:description, Shapes::ShapeRef.new(shape: FieldDescription, location_name: "description"))
     UpdateFieldRequest.add_member(:attributes, Shapes::ShapeRef.new(shape: FieldAttributes, location_name: "attributes"))
+    UpdateFieldRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateFieldRequest.struct_class = Types::UpdateFieldRequest
 
     UpdateFieldResponse.struct_class = Types::UpdateFieldResponse
@@ -1495,6 +1521,7 @@ module Aws::ConnectCases
     UpdateLayoutRequest.add_member(:layout_id, Shapes::ShapeRef.new(shape: LayoutId, required: true, location: "uri", location_name: "layoutId"))
     UpdateLayoutRequest.add_member(:name, Shapes::ShapeRef.new(shape: LayoutName, location_name: "name"))
     UpdateLayoutRequest.add_member(:content, Shapes::ShapeRef.new(shape: LayoutContent, location_name: "content"))
+    UpdateLayoutRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateLayoutRequest.struct_class = Types::UpdateLayoutRequest
 
     UpdateLayoutResponse.struct_class = Types::UpdateLayoutResponse
@@ -1504,6 +1531,7 @@ module Aws::ConnectCases
     UpdateRelatedItemRequest.add_member(:related_item_id, Shapes::ShapeRef.new(shape: RelatedItemId, required: true, location: "uri", location_name: "relatedItemId"))
     UpdateRelatedItemRequest.add_member(:content, Shapes::ShapeRef.new(shape: RelatedItemUpdateContent, required: true, location_name: "content"))
     UpdateRelatedItemRequest.add_member(:performed_by, Shapes::ShapeRef.new(shape: UserUnion, location_name: "performedBy"))
+    UpdateRelatedItemRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateRelatedItemRequest.struct_class = Types::UpdateRelatedItemRequest
 
     UpdateRelatedItemResponse.add_member(:related_item_id, Shapes::ShapeRef.new(shape: RelatedItemId, required: true, location_name: "relatedItemId"))
@@ -1525,6 +1553,7 @@ module Aws::ConnectCases
     UpdateTemplateRequest.add_member(:status, Shapes::ShapeRef.new(shape: TemplateStatus, location_name: "status"))
     UpdateTemplateRequest.add_member(:rules, Shapes::ShapeRef.new(shape: TemplateCaseRuleList, location_name: "rules"))
     UpdateTemplateRequest.add_member(:tag_propagation_configurations, Shapes::ShapeRef.new(shape: TagPropagationConfigurationList, location_name: "tagPropagationConfigurations"))
+    UpdateTemplateRequest.add_member(:identifier_type, Shapes::ShapeRef.new(shape: IdentifierType, location: "querystring", location_name: "identifierType"))
     UpdateTemplateRequest.struct_class = Types::UpdateTemplateRequest
 
     UpdateTemplateResponse.struct_class = Types::UpdateTemplateResponse

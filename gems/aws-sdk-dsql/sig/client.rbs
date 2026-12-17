@@ -101,7 +101,8 @@ module Aws
                             ?client_token: ::String,
                             ?multi_region_properties: {
                               witness_region: ::String?,
-                              clusters: Array[::String]?
+                              clusters: Array[::String]?,
+                              multi_region_enabled: bool?
                             },
                             ?policy: ::String,
                             ?recovery_period_in_days: ::Integer,
@@ -340,7 +341,8 @@ module Aws
                             ?client_token: ::String,
                             ?multi_region_properties: {
                               witness_region: ::String?,
-                              clusters: Array[::String]?
+                              clusters: Array[::String]?,
+                              multi_region_enabled: bool?
                             },
                             ?recovery_period_in_days: ::Integer,
                             ?metric_groups: Array[

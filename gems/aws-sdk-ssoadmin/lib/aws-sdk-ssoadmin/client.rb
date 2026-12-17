@@ -1813,6 +1813,7 @@ module Aws::SSOAdmin
     #   * {Types::DescribeInstanceResponse#encryption_configuration_details #encryption_configuration_details} => Types::EncryptionConfigurationDetails
     #   * {Types::DescribeInstanceResponse#network_configuration_details #network_configuration_details} => Types::NetworkConfigurationInfo
     #   * {Types::DescribeInstanceResponse#permission_sets_enabled #permission_sets_enabled} => Boolean
+    #   * {Types::DescribeInstanceResponse#delegated_administrators #delegated_administrators} => Array&lt;String&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -1848,6 +1849,8 @@ module Aws::SSOAdmin
     #   resp.network_configuration_details.exclude_application_arns #=> Array
     #   resp.network_configuration_details.exclude_application_arns[0] #=> String
     #   resp.permission_sets_enabled #=> Boolean
+    #   resp.delegated_administrators #=> Array
+    #   resp.delegated_administrators[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sso-admin-2020-07-20/DescribeInstance AWS API Documentation
     #
@@ -4414,7 +4417,7 @@ module Aws::SSOAdmin
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ssoadmin'
-      context[:gem_version] = '1.96.0'
+      context[:gem_version] = '1.97.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

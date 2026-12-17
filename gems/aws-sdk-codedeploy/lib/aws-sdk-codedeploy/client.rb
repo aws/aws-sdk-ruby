@@ -748,6 +748,7 @@ module Aws::CodeDeploy
     #   resp.deployment_groups_info[0].ecs_services[0].cluster_name #=> String
     #   resp.deployment_groups_info[0].ec2_deployment_options.auto_scaling_group_processes_to_suspend #=> Array
     #   resp.deployment_groups_info[0].ec2_deployment_options.auto_scaling_group_processes_to_suspend[0] #=> String, one of "Terminate", "AZRebalance", "InstanceRefresh", "ScheduledActions"
+    #   resp.deployment_groups_info[0].deployment_queue.status #=> String, one of "ENABLED", "DISABLED"
     #   resp.deployment_groups_info[0].termination_hook_enabled #=> Boolean
     #   resp.error_message #=> String
     #
@@ -1006,7 +1007,7 @@ module Aws::CodeDeploy
     #   resp.deployments_info[0].revision.app_spec_content.content #=> String
     #   resp.deployments_info[0].revision.app_spec_content.sha256 #=> String
     #   resp.deployments_info[0].status #=> String, one of "Created", "Queued", "InProgress", "Baking", "Succeeded", "Failed", "Stopped", "Ready"
-    #   resp.deployments_info[0].error_information.code #=> String, one of "AGENT_ISSUE", "ALARM_ACTIVE", "APPLICATION_MISSING", "AUTOSCALING_VALIDATION_ERROR", "AUTO_SCALING_CONFIGURATION", "AUTO_SCALING_IAM_ROLE_PERMISSIONS", "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", "CUSTOMER_APPLICATION_UNHEALTHY", "DEPLOYMENT_GROUP_MISSING", "ECS_UPDATE_ERROR", "ELASTIC_LOAD_BALANCING_INVALID", "ELB_INVALID_INSTANCE", "HEALTH_CONSTRAINTS", "HEALTH_CONSTRAINTS_INVALID", "HOOK_EXECUTION_FAILURE", "IAM_ROLE_MISSING", "IAM_ROLE_PERMISSIONS", "INTERNAL_ERROR", "INVALID_ECS_SERVICE", "INVALID_LAMBDA_CONFIGURATION", "INVALID_LAMBDA_FUNCTION", "INVALID_REVISION", "MANUAL_STOP", "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", "MISSING_ELB_INFORMATION", "MISSING_GITHUB_TOKEN", "NO_EC2_SUBSCRIPTION", "NO_INSTANCES", "OVER_MAX_INSTANCES", "RESOURCE_LIMIT_EXCEEDED", "REVISION_MISSING", "THROTTLED", "TIMEOUT", "CLOUDFORMATION_STACK_FAILURE"
+    #   resp.deployments_info[0].error_information.code #=> String, one of "AGENT_ISSUE", "ALARM_ACTIVE", "APPLICATION_MISSING", "AUTOSCALING_VALIDATION_ERROR", "AUTO_SCALING_CONFIGURATION", "AUTO_SCALING_IAM_ROLE_PERMISSIONS", "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", "CUSTOMER_APPLICATION_UNHEALTHY", "DEPLOYMENT_GROUP_MISSING", "ECS_UPDATE_ERROR", "ELASTIC_LOAD_BALANCING_INVALID", "ELB_INVALID_INSTANCE", "HEALTH_CONSTRAINTS", "HEALTH_CONSTRAINTS_INVALID", "HOOK_EXECUTION_FAILURE", "IAM_ROLE_MISSING", "IAM_ROLE_PERMISSIONS", "INTERNAL_ERROR", "INVALID_ECS_SERVICE", "INVALID_LAMBDA_CONFIGURATION", "INVALID_LAMBDA_FUNCTION", "INVALID_REVISION", "MANUAL_STOP", "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", "MISSING_ELB_INFORMATION", "MISSING_GITHUB_TOKEN", "NO_EC2_SUBSCRIPTION", "NO_INSTANCES", "OVER_MAX_INSTANCES", "RESOURCE_LIMIT_EXCEEDED", "REVISION_MISSING", "THROTTLED", "TIMEOUT", "CLOUDFORMATION_STACK_FAILURE", "DEPLOYMENT_PREEMPTED"
     #   resp.deployments_info[0].error_information.message #=> String
     #   resp.deployments_info[0].create_time #=> Time
     #   resp.deployments_info[0].start_time #=> Time
@@ -1073,6 +1074,9 @@ module Aws::CodeDeploy
     #   resp.deployments_info[0].override_alarm_configuration.alarms[0].name #=> String
     #   resp.deployments_info[0].ec2_deployment_options.auto_scaling_group_processes_to_suspend #=> Array
     #   resp.deployments_info[0].ec2_deployment_options.auto_scaling_group_processes_to_suspend[0] #=> String, one of "Terminate", "AZRebalance", "InstanceRefresh", "ScheduledActions"
+    #   resp.deployments_info[0].wait_info.reason #=> String, one of "TARGET_BUSY"
+    #   resp.deployments_info[0].wait_info.waiting_behind_deployment_id #=> String
+    #   resp.deployments_info[0].priority #=> String, one of "NORMAL", "EXPEDITED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/codedeploy-2014-10-06/BatchGetDeployments AWS API Documentation
     #
@@ -1330,6 +1334,23 @@ module Aws::CodeDeploy
     #   Options that control how CodeDeploy manages Amazon EC2 Auto Scaling
     #   groups during a deployment.
     #
+    # @option params [String] :priority
+    #   The priority of the deployment. Valid values are `NORMAL` and
+    #   `EXPEDITED`. Values are case-sensitive. If you don't specify a
+    #   priority, `NORMAL` is used. Any other value is rejected with an
+    #   `InvalidInputException`.
+    #
+    #   To create an `EXPEDITED` deployment on any deployment group, you need
+    #   permission for `codedeploy:StopDeployment` on that deployment group,
+    #   because an expedited deployment can stop a waiting deployment. Without
+    #   it, the request fails with an `AccessDeniedException`.
+    #
+    #   On a deployment group that uses deployment queuing, an `EXPEDITED`
+    #   deployment replaces the deployment that is waiting, regardless of who
+    #   created it. The replaced deployment ends with status `Stopped` and
+    #   error code `DEPLOYMENT_PREEMPTED`. Rollbacks are never replaced. On
+    #   other deployment groups, the priority has no effect.
+    #
     # @return [Types::CreateDeploymentOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateDeploymentOutput#deployment_id #deployment_id} => String
@@ -1404,6 +1425,7 @@ module Aws::CodeDeploy
     #     ec2_deployment_options: {
     #       auto_scaling_group_processes_to_suspend: ["Terminate"], # accepts Terminate, AZRebalance, InstanceRefresh, ScheduledActions
     #     },
+    #     priority: "NORMAL", # accepts NORMAL, EXPEDITED
     #   })
     #
     # @example Response structure
@@ -1626,6 +1648,9 @@ module Aws::CodeDeploy
     #   Options that control how CodeDeploy manages Amazon EC2 Auto Scaling
     #   groups during a deployment.
     #
+    # @option params [Types::DeploymentQueue] :deployment_queue
+    #   Information about deployment queuing for the deployment group.
+    #
     # @option params [Boolean] :termination_hook_enabled
     #   This parameter only applies if you are using CodeDeploy with Amazon
     #   EC2 Auto Scaling. For more information, see [Integrating CodeDeploy
@@ -1776,6 +1801,9 @@ module Aws::CodeDeploy
     #     ],
     #     ec2_deployment_options: {
     #       auto_scaling_group_processes_to_suspend: ["Terminate"], # accepts Terminate, AZRebalance, InstanceRefresh, ScheduledActions
+    #     },
+    #     deployment_queue: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
     #     },
     #     termination_hook_enabled: false,
     #   })
@@ -2123,7 +2151,7 @@ module Aws::CodeDeploy
     #   resp.deployment_info.revision.app_spec_content.content #=> String
     #   resp.deployment_info.revision.app_spec_content.sha256 #=> String
     #   resp.deployment_info.status #=> String, one of "Created", "Queued", "InProgress", "Baking", "Succeeded", "Failed", "Stopped", "Ready"
-    #   resp.deployment_info.error_information.code #=> String, one of "AGENT_ISSUE", "ALARM_ACTIVE", "APPLICATION_MISSING", "AUTOSCALING_VALIDATION_ERROR", "AUTO_SCALING_CONFIGURATION", "AUTO_SCALING_IAM_ROLE_PERMISSIONS", "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", "CUSTOMER_APPLICATION_UNHEALTHY", "DEPLOYMENT_GROUP_MISSING", "ECS_UPDATE_ERROR", "ELASTIC_LOAD_BALANCING_INVALID", "ELB_INVALID_INSTANCE", "HEALTH_CONSTRAINTS", "HEALTH_CONSTRAINTS_INVALID", "HOOK_EXECUTION_FAILURE", "IAM_ROLE_MISSING", "IAM_ROLE_PERMISSIONS", "INTERNAL_ERROR", "INVALID_ECS_SERVICE", "INVALID_LAMBDA_CONFIGURATION", "INVALID_LAMBDA_FUNCTION", "INVALID_REVISION", "MANUAL_STOP", "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", "MISSING_ELB_INFORMATION", "MISSING_GITHUB_TOKEN", "NO_EC2_SUBSCRIPTION", "NO_INSTANCES", "OVER_MAX_INSTANCES", "RESOURCE_LIMIT_EXCEEDED", "REVISION_MISSING", "THROTTLED", "TIMEOUT", "CLOUDFORMATION_STACK_FAILURE"
+    #   resp.deployment_info.error_information.code #=> String, one of "AGENT_ISSUE", "ALARM_ACTIVE", "APPLICATION_MISSING", "AUTOSCALING_VALIDATION_ERROR", "AUTO_SCALING_CONFIGURATION", "AUTO_SCALING_IAM_ROLE_PERMISSIONS", "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", "CUSTOMER_APPLICATION_UNHEALTHY", "DEPLOYMENT_GROUP_MISSING", "ECS_UPDATE_ERROR", "ELASTIC_LOAD_BALANCING_INVALID", "ELB_INVALID_INSTANCE", "HEALTH_CONSTRAINTS", "HEALTH_CONSTRAINTS_INVALID", "HOOK_EXECUTION_FAILURE", "IAM_ROLE_MISSING", "IAM_ROLE_PERMISSIONS", "INTERNAL_ERROR", "INVALID_ECS_SERVICE", "INVALID_LAMBDA_CONFIGURATION", "INVALID_LAMBDA_FUNCTION", "INVALID_REVISION", "MANUAL_STOP", "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", "MISSING_ELB_INFORMATION", "MISSING_GITHUB_TOKEN", "NO_EC2_SUBSCRIPTION", "NO_INSTANCES", "OVER_MAX_INSTANCES", "RESOURCE_LIMIT_EXCEEDED", "REVISION_MISSING", "THROTTLED", "TIMEOUT", "CLOUDFORMATION_STACK_FAILURE", "DEPLOYMENT_PREEMPTED"
     #   resp.deployment_info.error_information.message #=> String
     #   resp.deployment_info.create_time #=> Time
     #   resp.deployment_info.start_time #=> Time
@@ -2190,6 +2218,9 @@ module Aws::CodeDeploy
     #   resp.deployment_info.override_alarm_configuration.alarms[0].name #=> String
     #   resp.deployment_info.ec2_deployment_options.auto_scaling_group_processes_to_suspend #=> Array
     #   resp.deployment_info.ec2_deployment_options.auto_scaling_group_processes_to_suspend[0] #=> String, one of "Terminate", "AZRebalance", "InstanceRefresh", "ScheduledActions"
+    #   resp.deployment_info.wait_info.reason #=> String, one of "TARGET_BUSY"
+    #   resp.deployment_info.wait_info.waiting_behind_deployment_id #=> String
+    #   resp.deployment_info.priority #=> String, one of "NORMAL", "EXPEDITED"
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -2354,6 +2385,7 @@ module Aws::CodeDeploy
     #   resp.deployment_group_info.ecs_services[0].cluster_name #=> String
     #   resp.deployment_group_info.ec2_deployment_options.auto_scaling_group_processes_to_suspend #=> Array
     #   resp.deployment_group_info.ec2_deployment_options.auto_scaling_group_processes_to_suspend[0] #=> String, one of "Terminate", "AZRebalance", "InstanceRefresh", "ScheduledActions"
+    #   resp.deployment_group_info.deployment_queue.status #=> String, one of "ENABLED", "DISABLED"
     #   resp.deployment_group_info.termination_hook_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/codedeploy-2014-10-06/GetDeploymentGroup AWS API Documentation
@@ -3307,7 +3339,8 @@ module Aws::CodeDeploy
       req.send_request(options)
     end
 
-    # Attempts to stop an ongoing deployment.
+    # Attempts to stop an ongoing deployment, or a deployment that is
+    # waiting to start.
     #
     # @option params [required, String] :deployment_id
     #   The unique ID of a deployment.
@@ -3542,6 +3575,9 @@ module Aws::CodeDeploy
     #   Options that control how CodeDeploy manages Amazon EC2 Auto Scaling
     #   groups during a deployment.
     #
+    # @option params [Types::DeploymentQueue] :deployment_queue
+    #   Information about deployment queuing for the deployment group.
+    #
     # @option params [Boolean] :termination_hook_enabled
     #   This parameter only applies if you are using CodeDeploy with Amazon
     #   EC2 Auto Scaling. For more information, see [Integrating CodeDeploy
@@ -3688,6 +3724,9 @@ module Aws::CodeDeploy
     #     ec2_deployment_options: {
     #       auto_scaling_group_processes_to_suspend: ["Terminate"], # accepts Terminate, AZRebalance, InstanceRefresh, ScheduledActions
     #     },
+    #     deployment_queue: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
+    #     },
     #     termination_hook_enabled: false,
     #   })
     #
@@ -3725,7 +3764,7 @@ module Aws::CodeDeploy
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-codedeploy'
-      context[:gem_version] = '1.120.0'
+      context[:gem_version] = '1.121.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

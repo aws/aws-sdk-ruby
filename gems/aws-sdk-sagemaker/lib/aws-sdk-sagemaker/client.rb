@@ -38516,7 +38516,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.426.0'
+      context[:gem_version] = '1.427.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

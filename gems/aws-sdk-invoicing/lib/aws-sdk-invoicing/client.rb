@@ -860,7 +860,7 @@ module Aws::Invoicing
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_procurement_portal_preference({
-    #     procurement_portal_name: "SAP_BUSINESS_NETWORK", # required, accepts SAP_BUSINESS_NETWORK, COUPA, ZIP, CUSTOM
+    #     procurement_portal_name: "SAP_BUSINESS_NETWORK", # required, accepts SAP_BUSINESS_NETWORK, COUPA, JAGGAER, ZIP, CUSTOM
     #     buyer_domain: "NetworkID", # required, accepts NetworkID
     #     buyer_identifier: "BasicStringWithoutSpace", # required
     #     einvoice_delivery_email: "EmailString",
@@ -1388,7 +1388,7 @@ module Aws::Invoicing
     #
     #   resp.procurement_portal_preference.aws_account_id #=> String
     #   resp.procurement_portal_preference.procurement_portal_preference_arn #=> String
-    #   resp.procurement_portal_preference.procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP", "CUSTOM"
+    #   resp.procurement_portal_preference.procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "JAGGAER", "ZIP", "CUSTOM"
     #   resp.procurement_portal_preference.buyer_domain #=> String, one of "NetworkID"
     #   resp.procurement_portal_preference.buyer_identifier #=> String
     #   resp.procurement_portal_preference.einvoice_delivery_email #=> String
@@ -2587,7 +2587,7 @@ module Aws::Invoicing
     #   resp.procurement_portal_preferences #=> Array
     #   resp.procurement_portal_preferences[0].aws_account_id #=> String
     #   resp.procurement_portal_preferences[0].procurement_portal_preference_arn #=> String
-    #   resp.procurement_portal_preferences[0].procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP", "CUSTOM"
+    #   resp.procurement_portal_preferences[0].procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "JAGGAER", "ZIP", "CUSTOM"
     #   resp.procurement_portal_preferences[0].buyer_domain #=> String, one of "NetworkID"
     #   resp.procurement_portal_preferences[0].buyer_identifier #=> String
     #   resp.procurement_portal_preferences[0].supplier_domain #=> String, one of "NetworkID"
@@ -2783,7 +2783,7 @@ module Aws::Invoicing
     #
     #   resp.procurement_portals #=> Array
     #   resp.procurement_portals[0].portal_identifier #=> String
-    #   resp.procurement_portals[0].portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP", "CUSTOM"
+    #   resp.procurement_portals[0].portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "JAGGAER", "ZIP", "CUSTOM"
     #   resp.procurement_portals[0].portal_display_name #=> String
     #   resp.procurement_portals[0].default_feature_configurations.invoice_configuration.document_types #=> Array
     #   resp.procurement_portals[0].default_feature_configurations.invoice_configuration.document_types[0] #=> String, one of "AWS_CLOUD_INVOICE", "AWS_CLOUD_CREDIT_MEMO", "AWS_MARKETPLACE_INVOICE", "AWS_MARKETPLACE_CREDIT_MEMO", "AWS_REQUEST_FOR_PAYMENT"
@@ -3431,7 +3431,7 @@ module Aws::Invoicing
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-invoicing'
-      context[:gem_version] = '1.46.0'
+      context[:gem_version] = '1.47.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

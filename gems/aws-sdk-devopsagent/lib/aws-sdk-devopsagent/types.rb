@@ -301,11 +301,11 @@ module Aws::DevOpsAgent
     end
 
     # Contains the service details for an AgentSpace integration, including
-    # the role that AWS DevOps Agent assumes as this AgentSpace's identity
+    # the role that AWS Ops Agent assumes as this AgentSpace's identity
     # when it calls linked AgentSpaces.
     #
     # @!attribute [rw] assumable_role_arn
-    #   The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent
+    #   The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent
     #   assumes as this AgentSpace's identity when it calls linked
     #   AgentSpaces.
     #   @return [String]
@@ -850,7 +850,7 @@ module Aws::DevOpsAgent
       include Aws::Structure
     end
 
-    # Capability configuration for the AWS DevOps Agent.
+    # Capability configuration for the AWS Ops Agent.
     #
     # @!attribute [rw] enabled
     #   Whether the capability is enabled.
@@ -4468,8 +4468,8 @@ module Aws::DevOpsAgent
       include Aws::Structure
     end
 
-    # Specifies how AWS DevOps Agent reaches your application using a
-    # Release Management Environment
+    # Specifies how AWS Ops Agent reaches your application using a Release
+    # Management Environment
     #
     # @note NetworkAccessConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -4573,9 +4573,9 @@ module Aws::DevOpsAgent
     # doesn't filter.
     #
     # @!attribute [rw] priorities
-    #   The investigation priorities that post to the integration. AWS
-    #   DevOps Agent doesn't post updates about an investigation whose
-    #   priority isn't in this list.
+    #   The investigation priorities that post to the integration. AWS Ops
+    #   Agent doesn't post updates about an investigation whose priority
+    #   isn't in this list.
     #   @return [Array<String>]
     #
     # @!attribute [rw] source_association_ids
@@ -4587,11 +4587,11 @@ module Aws::DevOpsAgent
     #   @return [Array<String>]
     #
     # @!attribute [rw] excluded_triage_outcomes
-    #   The triage outcomes whose notices AWS DevOps Agent leaves out.
-    #   `LINKED` leaves out notices that triage linked an incident to
-    #   another investigation, and `SKIPPED` leaves out notices that triage
-    #   skipped one. A left-out outcome also leaves out the later notice
-    #   when the incident is unlinked, unskipped or canceled.
+    #   The triage outcomes whose notices AWS Ops Agent leaves out. `LINKED`
+    #   leaves out notices that triage linked an incident to another
+    #   investigation, and `SKIPPED` leaves out notices that triage skipped
+    #   one. A left-out outcome also leaves out the later notice when the
+    #   incident is unlinked, unskipped or canceled.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/NotificationFilter AWS API Documentation
@@ -4604,12 +4604,12 @@ module Aws::DevOpsAgent
       include Aws::Structure
     end
 
-    # Controls the notifications that AWS DevOps Agent posts to an
-    # integration: whether it posts, and which investigations it posts. An
-    # association without a notification policy receives every notification.
+    # Controls the notifications that AWS Ops Agent posts to an integration:
+    # whether it posts, and which investigations it posts. An association
+    # without a notification policy receives every notification.
     #
     # @!attribute [rw] delivery
-    #   Whether AWS DevOps Agent posts notifications to the integration.
+    #   Whether AWS Ops Agent posts notifications to the integration.
     #   `DISABLED` stops investigation updates, mitigation updates, custom
     #   agent notifications and triage notices. If you omit this field,
     #   notifications are on.
@@ -4930,7 +4930,7 @@ module Aws::DevOpsAgent
     #   @return [String]
     #
     # @!attribute [rw] runtime_role_arn
-    #   Role ARN that AWS DevOps Agent assumes at runtime to connect to your
+    #   Role ARN that AWS Ops Agent assumes at runtime to connect to your
     #   VPC.
     #   @return [String]
     #
@@ -5242,7 +5242,7 @@ module Aws::DevOpsAgent
     # that has been registered.
     #
     # @!attribute [rw] assumable_role_arn
-    #   The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent
+    #   The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent
     #   assumes as this AgentSpace's identity when it calls linked
     #   AgentSpaces.
     #   @return [String]
@@ -5282,7 +5282,7 @@ module Aws::DevOpsAgent
     #   @return [String]
     #
     # @!attribute [rw] web_identity_role_arn
-    #   The role ARN to be assumed by DevOps Agent for requesting Web
+    #   The role ARN to be assumed by AWS Ops Agent for requesting Web
     #   Identity Token.
     #   @return [String]
     #
@@ -5669,8 +5669,8 @@ module Aws::DevOpsAgent
     #   @return [String]
     #
     # @!attribute [rw] network_access
-    #   Specifies how AWS DevOps Agent reaches your application using a
-    #   Release Management Environment
+    #   Specifies how AWS Ops Agent reaches your application using a Release
+    #   Management Environment
     #   @return [Types::NetworkAccessConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/ReleaseManagementConfiguration AWS API Documentation
@@ -6830,7 +6830,7 @@ module Aws::DevOpsAgent
     # Configuration for bidirectional Slack communication.
     #
     # @!attribute [rw] role_arn
-    #   IAM role ARN that AWS DevOps Agent assumes to exchange messages with
+    #   IAM role ARN that AWS Ops Agent assumes to exchange messages with
     #   your Slack workspace on behalf of this association.
     #   @return [String]
     #

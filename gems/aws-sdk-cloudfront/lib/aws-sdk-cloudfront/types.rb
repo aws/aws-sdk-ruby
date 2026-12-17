@@ -3480,8 +3480,9 @@ module Aws::CloudFront
     #   @return [Types::CaCertificatesBundleSource]
     #
     # @!attribute [rw] use_client_certificate_ocsp_endpoint
-    #   A Boolean that determines whether to use the CA certificate's OCSP
-    #   endpoint to check certificate revocation status.
+    #   A boolean. When true, performs real-time certificate revocation
+    #   checks by querying the OCSP endpoint specified within the client
+    #   certificate.
     #   @return [Boolean]
     #
     # @!attribute [rw] tags
@@ -3773,7 +3774,7 @@ module Aws::CloudFront
     #
     # @!attribute [rw] origin_keepalive_timeout
     #   Specifies how long, in seconds, CloudFront persists its connection
-    #   to the origin. The minimum timeout is 1 second, the maximum is 120
+    #   to the origin. The minimum timeout is 1 second, the maximum is 300
     #   seconds, and the default (if you don't specify otherwise) is 5
     #   seconds.
     #
@@ -3797,26 +3798,12 @@ module Aws::CloudFront
     #   @return [Types::OriginMtlsConfig]
     #
     # @!attribute [rw] origin_http_version
-    #   The HTTP version that CloudFront uses for requests to your custom
-    #   origin. Valid values are `http1.1` and `http2`. If you don't
-    #   specify a value, CloudFront uses HTTP/1.1.
-    #
-    #   When you specify `http2`, CloudFront offers HTTP/2 to the origin by
-    #   using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-    #   HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
-    #   (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-    #
-    #   If you use a version of an AWS SDK or the AWS CLI that doesn't
-    #   support this field, an update that sends back a configuration you
-    #   got from CloudFront removes the value, and CloudFront then uses
-    #   HTTP/1.1.
-    #
-    #   For more information, see [Origin HTTP version][1] in the *Amazon
-    #   CloudFront Developer Guide*.
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion
+    #   The HTTP version that CloudFront uses for connections to your custom
+    #   origin. Valid values are `http1.1` and `http2`. With `http2`,
+    #   CloudFront negotiates HTTP/2 with the origin and falls back to
+    #   HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses
+    #   HTTP/2 only over TLS 1.2 or later. If you don't specify a value,
+    #   CloudFront uses HTTP/1.1.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudfront-2020-05-31/CustomOriginConfig AWS API Documentation
@@ -6085,6 +6072,54 @@ module Aws::CloudFront
     #   Whether the domain is active or inactive.
     #   @return [String]
     #
+    # @!attribute [rw] status_reason_code
+    #   The reason for the domain's status. CloudFront evaluates the reason
+    #   when the distribution tenant is created or updated. Valid values
+    #   are:
+    #
+    #   * `https-tenant-certificate` – The domain is active, and a valid
+    #     certificate on the distribution tenant covers it. CloudFront uses
+    #     that certificate for HTTPS requests for the domain.
+    #
+    #   * `https-distribution-certificate` – The domain is active, and a
+    #     valid certificate on the multi-tenant distribution covers it. The
+    #     distribution tenant doesn't have a valid certificate that covers
+    #     the domain. CloudFront uses the multi-tenant distribution's
+    #     certificate for HTTPS requests for the domain.
+    #
+    #   * `http-only-expired-tenant-certificate` – The domain is active, but
+    #     the certificate on the distribution tenant that covers it has
+    #     expired, and no valid certificate on the multi-tenant distribution
+    #     covers it. CloudFront serves the domain only over HTTP, and only
+    #     if the cache behaviors of the multi-tenant distribution allow
+    #     HTTP.
+    #
+    #   * `http-only-expired-distribution-certificate` – The domain is
+    #     active, but the certificate on the multi-tenant distribution that
+    #     covers it has expired, and no certificate on the distribution
+    #     tenant covers it. CloudFront serves the domain only over HTTP, and
+    #     only if the cache behaviors of the multi-tenant distribution allow
+    #     HTTP.
+    #
+    #   * `http-only-no-covering-certificate` – The domain is active, but no
+    #     certificate on the distribution tenant or the multi-tenant
+    #     distribution covers it. CloudFront serves the domain only over
+    #     HTTP, and only if the cache behaviors of the multi-tenant
+    #     distribution allow HTTP.
+    #
+    #   * `domain-control-not-established` – The domain is inactive because
+    #     CloudFront couldn't validate that you control it. CloudFront
+    #     doesn't respond to viewer requests for the domain.
+    #
+    #   * `not-evaluated` – CloudFront hasn't evaluated a reason for the
+    #     domain's status. For example, the distribution tenant hasn't
+    #     been updated since CloudFront started to report status reasons.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   Explains the reason for the domain's status.
+    #   @return [String]
+    #
     # @!attribute [rw] serve_on
     #   Specifies which requests for this domain CloudFront routes to the
     #   distribution tenant. Valid values are:
@@ -6105,6 +6140,8 @@ module Aws::CloudFront
     class DomainResult < Struct.new(
       :domain,
       :status,
+      :status_reason_code,
+      :status_reason,
       :serve_on)
       SENSITIVE = []
       include Aws::Structure
@@ -6812,7 +6849,8 @@ module Aws::CloudFront
     # Contains configuration information about a CloudFront function.
     #
     # @!attribute [rw] comment
-    #   A comment to describe the function.
+    #   A comment to describe the function. The comment cannot be longer
+    #   than 128 characters.
     #   @return [String]
     #
     # @!attribute [rw] runtime
@@ -8832,9 +8870,9 @@ module Aws::CloudFront
     #
     # @!attribute [rw] paths
     #   A complex type that contains information about the objects that you
-    #   want to invalidate. For more information, see [Specifying the
-    #   Objects to Invalidate][1] in the *Amazon CloudFront Developer
-    #   Guide*.
+    #   want to invalidate using paths and tags. For more information, see
+    #   [Specifying the Objects to Invalidate][1] in the *Amazon CloudFront
+    #   Developer Guide*.
     #
     #
     #
@@ -12513,8 +12551,9 @@ module Aws::CloudFront
     end
 
     # A complex type that contains information about the objects that you
-    # want to invalidate. For more information, see [Specifying the Objects
-    # to Invalidate][1] in the *Amazon CloudFront Developer Guide*.
+    # want to invalidate using paths and tags. For more information, see
+    # [Specifying the Objects to Invalidate][1] in the *Amazon CloudFront
+    # Developer Guide*.
     #
     #
     #
@@ -12526,8 +12565,8 @@ module Aws::CloudFront
     #   @return [Integer]
     #
     # @!attribute [rw] items
-    #   A complex type that contains a list of the paths that you want to
-    #   invalidate.
+    #   A complex type that contains a list of the paths and tags that you
+    #   want to invalidate.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudfront-2020-05-31/Paths AWS API Documentation
@@ -15837,8 +15876,9 @@ module Aws::CloudFront
     #   @return [String]
     #
     # @!attribute [rw] use_client_certificate_ocsp_endpoint
-    #   A Boolean that determines whether the trust store uses the CA
-    #   certificate's OCSP endpoint to check certificate revocation status.
+    #   A boolean. When true, performs real-time certificate revocation
+    #   checks by querying the OCSP endpoint specified within the client
+    #   certificate.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudfront-2020-05-31/TrustStore AWS API Documentation
@@ -17329,8 +17369,8 @@ module Aws::CloudFront
     #   * `static-ip` - Do not specify this value unless your distribution
     #     has been enabled for this feature by the CloudFront team. If you
     #     have a use case that requires static IP addresses for a
-    #     distribution, contact CloudFront through the [Amazon Web
-    #     ServicesSupport Center][2].
+    #     distribution, contact CloudFront through the [Amazon Web Services
+    #     Support Center][2].
     #
     #   If the distribution uses the CloudFront domain name such as
     #   `d111111abcdef8.cloudfront.net`, don't set a value for this field.
@@ -17522,7 +17562,7 @@ module Aws::CloudFront
     #
     # @!attribute [rw] origin_keepalive_timeout
     #   Specifies how long, in seconds, CloudFront persists its connection
-    #   to the origin. The minimum timeout is 1 second, the maximum is 120
+    #   to the origin. The minimum timeout is 1 second, the maximum is 300
     #   seconds, and the default (if you don't specify otherwise) is 5
     #   seconds.
     #
@@ -17535,26 +17575,12 @@ module Aws::CloudFront
     #   @return [Integer]
     #
     # @!attribute [rw] origin_http_version
-    #   The HTTP version that CloudFront uses for requests to the VPC origin
-    #   for this distribution. Valid values are `http1.1` and `http2`. If
-    #   you don't specify a value, CloudFront uses HTTP/1.1.
-    #
-    #   When you specify `http2`, CloudFront offers HTTP/2 to the origin by
-    #   using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-    #   HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
-    #   (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-    #
-    #   If you use a version of an AWS SDK or the AWS CLI that doesn't
-    #   support this field, an update that sends back a configuration you
-    #   got from CloudFront removes the value, and CloudFront then uses
-    #   HTTP/1.1.
-    #
-    #   For more information, see [Origin HTTP version][1] in the *Amazon
-    #   CloudFront Developer Guide*.
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion
+    #   The HTTP version that CloudFront uses for connections to your VPC
+    #   origin. Valid values are `http1.1` and `http2`. With `http2`,
+    #   CloudFront negotiates HTTP/2 with the origin and falls back to
+    #   HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses
+    #   HTTP/2 only over TLS 1.2 or later. If you don't specify a value,
+    #   CloudFront uses HTTP/1.1.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudfront-2020-05-31/VpcOriginConfig AWS API Documentation

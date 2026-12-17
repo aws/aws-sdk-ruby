@@ -679,6 +679,7 @@ module Aws::CloudFront
     StagingDistributionInUse = Shapes::StructureShape.new(name: 'StagingDistributionInUse')
     StatusCodeList = Shapes::ListShape.new(name: 'StatusCodeList')
     StatusCodes = Shapes::StructureShape.new(name: 'StatusCodes')
+    StatusReasonCode = Shapes::StringShape.new(name: 'StatusReasonCode')
     StreamingDistribution = Shapes::StructureShape.new(name: 'StreamingDistribution')
     StreamingDistributionAlreadyExists = Shapes::StructureShape.new(name: 'StreamingDistributionAlreadyExists')
     StreamingDistributionConfig = Shapes::StructureShape.new(name: 'StreamingDistributionConfig')
@@ -1911,6 +1912,8 @@ module Aws::CloudFront
 
     DomainResult.add_member(:domain, Shapes::ShapeRef.new(shape: string, required: true, location_name: "Domain"))
     DomainResult.add_member(:status, Shapes::ShapeRef.new(shape: DomainStatus, location_name: "Status"))
+    DomainResult.add_member(:status_reason_code, Shapes::ShapeRef.new(shape: StatusReasonCode, location_name: "StatusReasonCode"))
+    DomainResult.add_member(:status_reason, Shapes::ShapeRef.new(shape: string, location_name: "StatusReason"))
     DomainResult.add_member(:serve_on, Shapes::ShapeRef.new(shape: ServeOn, location_name: "ServeOn"))
     DomainResult.struct_class = Types::DomainResult
 

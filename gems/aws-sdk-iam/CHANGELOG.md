@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.173.0 (2026-12-17)
+------------------
+
+* Feature - Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+
 1.172.0 (2026-12-14)
 ------------------
 

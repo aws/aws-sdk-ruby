@@ -12,6 +12,7 @@ module Aws
       name: ::String,
       type: ("CaseField"),
       field_id: ::String?,
+      field_name: ::String?,
       target_field_values: Array[
         Params::field_value_union
       ]?,
@@ -56,8 +57,9 @@ module Aws
     }
 
       type field_value = {
-      id: ::String,
-      value: Params::field_value_union
+      id: ::String?,
+      value: Params::field_value_union,
+      name: ::String?
     }
 
       type required_case_rule = {
@@ -150,7 +152,8 @@ module Aws
         name: ::String?,
         fields: Array[
           {
-            id: ::String
+            id: ::String?,
+            name: ::String?
           }
         ]
       }?

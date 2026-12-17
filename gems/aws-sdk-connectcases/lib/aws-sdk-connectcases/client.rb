@@ -580,6 +580,7 @@ module Aws::ConnectCases
     #           name: "SlaName", # required
     #           type: "CaseField", # required, accepts CaseField
     #           field_id: "FieldId",
+    #           field_name: "FieldName",
     #           target_field_values: [
     #             {
     #               string_value: "FieldValueUnionStringValueString",
@@ -599,7 +600,7 @@ module Aws::ConnectCases
     #       custom: {
     #         fields: [ # required
     #           {
-    #             id: "FieldId", # required
+    #             id: "FieldId",
     #             value: { # required
     #               string_value: "FieldValueUnionStringValueString",
     #               double_value: 1.0,
@@ -608,6 +609,7 @@ module Aws::ConnectCases
     #               },
     #               user_arn_value: "String",
     #             },
+    #             name: "FieldName",
     #           },
     #         ],
     #       },
@@ -678,7 +680,8 @@ module Aws::ConnectCases
     #     domain_id: "DomainId", # required
     #     case_rules: [ # required
     #       {
-    #         id: "CaseRuleId", # required
+    #         id: "CaseRuleId",
+    #         name: "CaseRuleName",
     #       },
     #     ],
     #   })
@@ -765,7 +768,8 @@ module Aws::ConnectCases
     #     domain_id: "DomainId", # required
     #     fields: [ # required
     #       {
-    #         id: "FieldId", # required
+    #         id: "FieldId",
+    #         name: "FieldName",
     #       },
     #     ],
     #   })
@@ -901,11 +905,10 @@ module Aws::ConnectCases
     #
     # @option params [required, Array<Types::FieldValueInput>] :fields
     #   An array of objects, each with a `fieldIdentifier` and a `value`. You
-    #   can identify each field by its ID or by its name; identifying a field
-    #   by name is supported only in `BatchUpdateCase`. The same field values
-    #   are applied to every case in the request. This field must be present,
-    #   but can be an empty list when you provide the top-level `title`,
-    #   `status`, or `customerId` parameters. Do not include `title`,
+    #   can identify each field by its ID or by its name. The same field
+    #   values are applied to every case in the request. This field must be
+    #   present, but can be an empty list when you provide the top-level
+    #   `title`, `status`, or `customerId` parameters. Do not include `title`,
     #   `status`, or `customerId` in this list; set those values only through
     #   their top-level parameters. Duplicating them in `fields` results in a
     #   validation error.
@@ -1017,13 +1020,18 @@ module Aws::ConnectCases
     # fields are taken as an array id/value pairs with a declared data
     # types.
     #
+    #  You can also set the title, status, and customer profile of the case
+    # through the top-level `title`, `status`, and `customerId` parameters.
+    # Don't set the same value both at the top level and in `fields`.
+    #
     #  When creating a case from a template that has tag propagation
     # configurations, the specified tags are automatically applied to the
     # case.
     #
     #  The following field is always required when creating a case:
     #
-    #  * `title`
+    #  * `title` - Provide it in `fields` or through the top-level `title`
+    #   parameter.
     #
     # ^
     #
@@ -1047,12 +1055,15 @@ module Aws::ConnectCases
     # @option params [required, String] :domain_id
     #   The unique identifier of the Cases domain.
     #
-    # @option params [required, String] :template_id
-    #   A unique identifier of a template.
+    # @option params [String] :template_id
+    #   A unique identifier of a template. Provide `templateId` or
+    #   `templateName`, not both.
     #
-    # @option params [required, Array<Types::FieldValue>] :fields
+    # @option params [Array<Types::FieldValue>] :fields
     #   An array of objects with field ID (matching ListFields/DescribeField)
-    #   and value union data.
+    #   and value union data. You can identify a field by its name instead of
+    #   its ID. You can omit this list when the top-level `title`, `status`,
+    #   and `customerId` parameters provide all the values that you set.
     #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -1074,6 +1085,22 @@ module Aws::ConnectCases
     #   A map of key-value pairs that represent tags on a resource. Tags are
     #   used to organize, track, or control access for this resource.
     #
+    # @option params [String] :customer_id
+    #   The ARN of the customer profile to associate with the case. You can
+    #   set it here or as the `customer_id` field in `fields`, but not both.
+    #
+    # @option params [String] :title
+    #   The title of the case. You can set the title here or as the `title`
+    #   field in `fields`, but not both.
+    #
+    # @option params [String] :status
+    #   The status of the case. You can set the status here or as the `status`
+    #   field in `fields`, but not both.
+    #
+    # @option params [String] :template_name
+    #   The name of the template. You can provide `templateName` instead of
+    #   `templateId`.
+    #
     # @return [Types::CreateCaseResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateCaseResponse#case_id #case_id} => String
@@ -1083,10 +1110,10 @@ module Aws::ConnectCases
     #
     #   resp = client.create_case({
     #     domain_id: "DomainId", # required
-    #     template_id: "TemplateId", # required
-    #     fields: [ # required
+    #     template_id: "TemplateId",
+    #     fields: [
     #       {
-    #         id: "FieldId", # required
+    #         id: "FieldId",
     #         value: { # required
     #           string_value: "FieldValueUnionStringValueString",
     #           double_value: 1.0,
@@ -1095,6 +1122,7 @@ module Aws::ConnectCases
     #           },
     #           user_arn_value: "String",
     #         },
+    #         name: "FieldName",
     #       },
     #     ],
     #     client_token: "CreateCaseRequestClientTokenString",
@@ -1105,6 +1133,10 @@ module Aws::ConnectCases
     #     tags: {
     #       "MutableTagKey" => "TagValueString",
     #     },
+    #     customer_id: "CustomerProfileArn",
+    #     title: "CaseTitle",
+    #     status: "CaseStatus",
+    #     template_name: "TemplateName",
     #   })
     #
     # @example Response structure
@@ -1407,7 +1439,8 @@ module Aws::ConnectCases
     #                 name: "FieldGroupNameString",
     #                 fields: [ # required
     #                   {
-    #                     id: "FieldId", # required
+    #                     id: "FieldId",
+    #                     name: "FieldName",
     #                   },
     #                 ],
     #               },
@@ -1421,7 +1454,8 @@ module Aws::ConnectCases
     #                 name: "FieldGroupNameString",
     #                 fields: [ # required
     #                   {
-    #                     id: "FieldId", # required
+    #                     id: "FieldId",
+    #                     name: "FieldName",
     #                   },
     #                 ],
     #               },
@@ -1449,11 +1483,10 @@ module Aws::ConnectCases
     # Creates a related item (comments, tasks, and contacts) and associates
     # it with a case.
     #
-    # There's a quota for the number of fields allowed in a Custom type
-    # related item. See [Connect Customer Cases quotas][1].
-    #
-    # There's a quota for the number of SLAs that can be attached to a
-    # case. See [Connect Customer Cases quotas][1].
+    # There are quotas for the number of fields that you can add to a Custom
+    # type related item and for the number of service level agreements
+    # (SLAs) that you can attach to a case. See [Connect Customer Cases
+    # quotas][1].
     #
     # **Use cases**
     #
@@ -1519,6 +1552,10 @@ module Aws::ConnectCases
     # @option params [Types::UserUnion] :performed_by
     #   Represents the creator of the related item.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
+    #
     # @return [Types::CreateRelatedItemResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateRelatedItemResponse#related_item_id #related_item_id} => String
@@ -1546,6 +1583,7 @@ module Aws::ConnectCases
     #           name: "SlaName", # required
     #           type: "CaseField", # required, accepts CaseField
     #           field_id: "FieldId",
+    #           field_name: "FieldName",
     #           target_field_values: [
     #             {
     #               string_value: "FieldValueUnionStringValueString",
@@ -1565,7 +1603,7 @@ module Aws::ConnectCases
     #       custom: {
     #         fields: [ # required
     #           {
-    #             id: "FieldId", # required
+    #             id: "FieldId",
     #             value: { # required
     #               string_value: "FieldValueUnionStringValueString",
     #               double_value: 1.0,
@@ -1574,6 +1612,7 @@ module Aws::ConnectCases
     #               },
     #               user_arn_value: "String",
     #             },
+    #             name: "FieldName",
     #           },
     #         ],
     #       },
@@ -1582,6 +1621,7 @@ module Aws::ConnectCases
     #       user_arn: "UserArn",
     #       custom_entity: "CustomEntity",
     #     },
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -1674,10 +1714,12 @@ module Aws::ConnectCases
     #     description: "TemplateDescription",
     #     layout_configuration: {
     #       default_layout: "LayoutId",
+    #       default_layout_name: "LayoutName",
     #     },
     #     required_fields: [
     #       {
-    #         field_id: "FieldId", # required
+    #         field_id: "FieldId",
+    #         name: "FieldName",
     #       },
     #     ],
     #     status: "Active", # accepts Active, Inactive
@@ -1738,6 +1780,10 @@ module Aws::ConnectCases
     # @option params [required, String] :case_id
     #   A unique identifier of the case.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1745,6 +1791,7 @@ module Aws::ConnectCases
     #   resp = client.delete_case({
     #     domain_id: "DomainId", # required
     #     case_id: "CaseId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteCase AWS API Documentation
@@ -1771,6 +1818,10 @@ module Aws::ConnectCases
     # @option params [required, String] :case_rule_id
     #   Unique identifier of a case rule.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseRuleId`. To identify the case rule by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1778,6 +1829,7 @@ module Aws::ConnectCases
     #   resp = client.delete_case_rule({
     #     domain_id: "DomainId", # required
     #     case_rule_id: "CaseRuleId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteCaseRule AWS API Documentation
@@ -1868,6 +1920,10 @@ module Aws::ConnectCases
     # @option params [required, String] :field_id
     #   Unique identifier of the field.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `fieldId`. To identify the field by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1875,6 +1931,7 @@ module Aws::ConnectCases
     #   resp = client.delete_field({
     #     domain_id: "DomainId", # required
     #     field_id: "FieldId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteField AWS API Documentation
@@ -1904,6 +1961,10 @@ module Aws::ConnectCases
     # @option params [required, String] :layout_id
     #   The unique identifier of the layout.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1911,6 +1972,7 @@ module Aws::ConnectCases
     #   resp = client.delete_layout({
     #     domain_id: "DomainId", # required
     #     layout_id: "LayoutId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteLayout AWS API Documentation
@@ -1947,6 +2009,10 @@ module Aws::ConnectCases
     # @option params [required, String] :related_item_id
     #   A unique identifier of a related item.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1955,6 +2021,7 @@ module Aws::ConnectCases
     #     domain_id: "DomainId", # required
     #     case_id: "CaseId", # required
     #     related_item_id: "RelatedItemId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteRelatedItem AWS API Documentation
@@ -1985,6 +2052,10 @@ module Aws::ConnectCases
     # @option params [required, String] :template_id
     #   A unique identifier of a template.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1992,6 +2063,7 @@ module Aws::ConnectCases
     #   resp = client.delete_template({
     #     domain_id: "DomainId", # required
     #     template_id: "TemplateId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/DeleteTemplate AWS API Documentation
@@ -2005,19 +2077,29 @@ module Aws::ConnectCases
 
     # Returns information about a specific case if it exists.
     #
+    # To return all fields on the case, omit `fields` or provide an empty
+    # list. For a case with many fields, the response can be large. If you
+    # need only some fields, list them in `fields`.
+    #
     # @option params [required, String] :case_id
     #   A unique identifier of the case.
     #
     # @option params [required, String] :domain_id
     #   The unique identifier of the Cases domain.
     #
-    # @option params [required, Array<Types::FieldIdentifier>] :fields
-    #   A list of unique field identifiers.
+    # @option params [Array<Types::FieldIdentifier>] :fields
+    #   A list of unique field identifiers. To return all fields on the case,
+    #   omit this list or provide an empty list. To return all fields, you
+    #   must have permission to access every field on the case.
     #
     # @option params [String] :next_token
     #   The token for the next set of results. Use the value returned in the
     #   previous response in the next request to retrieve the next set of
     #   results.
+    #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
     #
     # @return [Types::GetCaseResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2033,12 +2115,14 @@ module Aws::ConnectCases
     #   resp = client.get_case({
     #     case_id: "CaseId", # required
     #     domain_id: "DomainId", # required
-    #     fields: [ # required
+    #     fields: [
     #       {
-    #         id: "FieldId", # required
+    #         id: "FieldId",
+    #         name: "FieldName",
     #       },
     #     ],
     #     next_token: "NextToken",
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -2049,6 +2133,7 @@ module Aws::ConnectCases
     #   resp.fields[0].value.double_value #=> Float
     #   resp.fields[0].value.boolean_value #=> Boolean
     #   resp.fields[0].value.user_arn_value #=> String
+    #   resp.fields[0].name #=> String
     #   resp.template_id #=> String
     #   resp.next_token #=> String
     #   resp.tags #=> Hash
@@ -2150,6 +2235,7 @@ module Aws::ConnectCases
     #   resp.event_bridge.enabled #=> Boolean
     #   resp.event_bridge.included_data.case_data.fields #=> Array
     #   resp.event_bridge.included_data.case_data.fields[0].id #=> String
+    #   resp.event_bridge.included_data.case_data.fields[0].name #=> String
     #   resp.event_bridge.included_data.case_data.auto_include_fields #=> String, one of "All", "System", "Custom"
     #   resp.event_bridge.included_data.related_item_data.include_content #=> Boolean
     #
@@ -2209,6 +2295,10 @@ module Aws::ConnectCases
     # @option params [required, String] :layout_id
     #   The unique identifier of the layout.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #
     # @return [Types::GetLayoutResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetLayoutResponse#layout_id #layout_id} => String
@@ -2225,6 +2315,7 @@ module Aws::ConnectCases
     #   resp = client.get_layout({
     #     domain_id: "DomainId", # required
     #     layout_id: "LayoutId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -2236,10 +2327,12 @@ module Aws::ConnectCases
     #   resp.content.basic.top_panel.sections[0].field_group.name #=> String
     #   resp.content.basic.top_panel.sections[0].field_group.fields #=> Array
     #   resp.content.basic.top_panel.sections[0].field_group.fields[0].id #=> String
+    #   resp.content.basic.top_panel.sections[0].field_group.fields[0].name #=> String
     #   resp.content.basic.more_info.sections #=> Array
     #   resp.content.basic.more_info.sections[0].field_group.name #=> String
     #   resp.content.basic.more_info.sections[0].field_group.fields #=> Array
     #   resp.content.basic.more_info.sections[0].field_group.fields[0].id #=> String
+    #   resp.content.basic.more_info.sections[0].field_group.fields[0].name #=> String
     #   resp.tags #=> Hash
     #   resp.tags["String"] #=> String
     #   resp.deleted #=> Boolean
@@ -2337,6 +2430,10 @@ module Aws::ConnectCases
     # @option params [required, String] :template_id
     #   A unique identifier of a template.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #
     # @return [Types::GetTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetTemplateResponse#template_id #template_id} => String
@@ -2358,6 +2455,7 @@ module Aws::ConnectCases
     #   resp = client.get_template({
     #     domain_id: "DomainId", # required
     #     template_id: "TemplateId", # required
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -2367,8 +2465,10 @@ module Aws::ConnectCases
     #   resp.name #=> String
     #   resp.description #=> String
     #   resp.layout_configuration.default_layout #=> String
+    #   resp.layout_configuration.default_layout_name #=> String
     #   resp.required_fields #=> Array
     #   resp.required_fields[0].field_id #=> String
+    #   resp.required_fields[0].name #=> String
     #   resp.tags #=> Hash
     #   resp.tags["String"] #=> String
     #   resp.status #=> String, one of "Active", "Inactive"
@@ -2811,7 +2911,8 @@ module Aws::ConnectCases
     #         case_data: {
     #           fields: [ # required
     #             {
-    #               id: "FieldId", # required
+    #               id: "FieldId",
+    #               name: "FieldName",
     #             },
     #           ],
     #           auto_include_fields: "All", # accepts All, System, Custom
@@ -2926,7 +3027,7 @@ module Aws::ConnectCases
     #           fields: {
     #             field: {
     #               equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2935,9 +3036,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               contains: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2946,9 +3048,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               greater_than: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2957,9 +3060,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               greater_than_or_equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2968,9 +3072,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               less_than: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2979,9 +3084,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               less_than_or_equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -2990,6 +3096,7 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #             },
     #             not: {
@@ -3049,6 +3156,7 @@ module Aws::ConnectCases
     #   resp.related_items[0].content.custom.fields[0].value.double_value #=> Float
     #   resp.related_items[0].content.custom.fields[0].value.boolean_value #=> Boolean
     #   resp.related_items[0].content.custom.fields[0].value.user_arn_value #=> String
+    #   resp.related_items[0].content.custom.fields[0].name #=> String
     #   resp.related_items[0].performed_by.user_arn #=> String
     #   resp.related_items[0].performed_by.custom_entity #=> String
     #   resp.related_items[0].tags #=> Hash
@@ -3115,7 +3223,7 @@ module Aws::ConnectCases
     #     filter: {
     #       field: {
     #         equal_to: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3124,9 +3232,10 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #         contains: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3135,9 +3244,10 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #         greater_than: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3146,9 +3256,10 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #         greater_than_or_equal_to: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3157,9 +3268,10 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #         less_than: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3168,9 +3280,10 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #         less_than_or_equal_to: {
-    #           id: "FieldId", # required
+    #           id: "FieldId",
     #           value: { # required
     #             string_value: "FieldValueUnionStringValueString",
     #             double_value: 1.0,
@@ -3179,6 +3292,7 @@ module Aws::ConnectCases
     #             },
     #             user_arn_value: "String",
     #           },
+    #           name: "FieldName",
     #         },
     #       },
     #       not: {
@@ -3209,7 +3323,8 @@ module Aws::ConnectCases
     #     ],
     #     fields: [
     #       {
-    #         id: "FieldId", # required
+    #         id: "FieldId",
+    #         name: "FieldName",
     #       },
     #     ],
     #   })
@@ -3226,6 +3341,7 @@ module Aws::ConnectCases
     #   resp.cases[0].fields[0].value.double_value #=> Float
     #   resp.cases[0].fields[0].value.boolean_value #=> Boolean
     #   resp.cases[0].fields[0].value.user_arn_value #=> String
+    #   resp.cases[0].fields[0].name #=> String
     #   resp.cases[0].tags #=> Hash
     #   resp.cases[0].tags["String"] #=> String
     #   resp.total_count #=> Integer
@@ -3264,6 +3380,10 @@ module Aws::ConnectCases
     #   The list of types of related items and their parameters to use for
     #   filtering.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
+    #
     # @return [Types::SearchRelatedItemsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::SearchRelatedItemsResponse#next_token #next_token} => String
@@ -3300,7 +3420,7 @@ module Aws::ConnectCases
     #           fields: {
     #             field: {
     #               equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3309,9 +3429,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               contains: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3320,9 +3441,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               greater_than: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3331,9 +3453,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               greater_than_or_equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3342,9 +3465,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               less_than: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3353,9 +3477,10 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #               less_than_or_equal_to: {
-    #                 id: "FieldId", # required
+    #                 id: "FieldId",
     #                 value: { # required
     #                   string_value: "FieldValueUnionStringValueString",
     #                   double_value: 1.0,
@@ -3364,6 +3489,7 @@ module Aws::ConnectCases
     #                   },
     #                   user_arn_value: "String",
     #                 },
+    #                 name: "FieldName",
     #               },
     #             },
     #             not: {
@@ -3383,6 +3509,7 @@ module Aws::ConnectCases
     #         },
     #       },
     #     ],
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -3416,6 +3543,7 @@ module Aws::ConnectCases
     #   resp.related_items[0].content.custom.fields[0].value.double_value #=> Float
     #   resp.related_items[0].content.custom.fields[0].value.boolean_value #=> Boolean
     #   resp.related_items[0].content.custom.fields[0].value.user_arn_value #=> String
+    #   resp.related_items[0].content.custom.fields[0].name #=> String
     #   resp.related_items[0].tags #=> Hash
     #   resp.related_items[0].tags["String"] #=> String
     #   resp.related_items[0].performed_by.user_arn #=> String
@@ -3557,7 +3685,8 @@ module Aws::ConnectCases
     #       {
     #         field_ids: [ # required
     #           {
-    #             id: "FieldId", # required
+    #             id: "FieldId",
+    #             name: "FieldName",
     #           },
     #         ],
     #         source_case_id: "CaseId", # required
@@ -3650,6 +3779,11 @@ module Aws::ConnectCases
     # received as an array of id/value pairs identical to the `CreateCase`
     # input.
     #
+    #  You can also update the title, status, and customer profile of the
+    # case through the top-level `title`, `status`, and `customerId`
+    # parameters. Don't set the same value both at the top level and in
+    # `fields`.
+    #
     #  If the case is the secondary case of a merge that is running, the
     # request fails with a `ConflictException`. For more information, see
     # [StartMergeCases][2].
@@ -3668,12 +3802,30 @@ module Aws::ConnectCases
     # @option params [required, String] :case_id
     #   A unique identifier of the case.
     #
-    # @option params [required, Array<Types::FieldValue>] :fields
+    # @option params [Array<Types::FieldValue>] :fields
     #   An array of objects with `fieldId` (matching ListFields/DescribeField)
-    #   and value union data, structured identical to `CreateCase`.
+    #   and value union data, structured identical to `CreateCase`. You can
+    #   omit this list when you update only the top-level `title`, `status`,
+    #   or `customerId` parameters.
     #
     # @option params [Types::UserUnion] :performed_by
     #   Represents the entity that performed the action.
+    #
+    # @option params [String] :customer_id
+    #   The ARN of the customer profile to associate with the case. You can
+    #   set it here or as the `customer_id` field in `fields`, but not both.
+    #
+    # @option params [String] :title
+    #   The new title of the case. You can set the title here or as the
+    #   `title` field in `fields`, but not both.
+    #
+    # @option params [String] :status
+    #   The new status of the case. You can set the status here or as the
+    #   `status` field in `fields`, but not both.
+    #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -3682,9 +3834,9 @@ module Aws::ConnectCases
     #   resp = client.update_case({
     #     domain_id: "DomainId", # required
     #     case_id: "CaseId", # required
-    #     fields: [ # required
+    #     fields: [
     #       {
-    #         id: "FieldId", # required
+    #         id: "FieldId",
     #         value: { # required
     #           string_value: "FieldValueUnionStringValueString",
     #           double_value: 1.0,
@@ -3693,12 +3845,17 @@ module Aws::ConnectCases
     #           },
     #           user_arn_value: "String",
     #         },
+    #         name: "FieldName",
     #       },
     #     ],
     #     performed_by: {
     #       user_arn: "UserArn",
     #       custom_entity: "CustomEntity",
     #     },
+    #     customer_id: "CustomerProfileArn",
+    #     title: "CaseTitle",
+    #     status: "CaseStatus",
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateCase AWS API Documentation
@@ -3733,6 +3890,10 @@ module Aws::ConnectCases
     #
     # @option params [Types::CaseRuleDetails] :rule
     #   Represents what rule type should take place, under what conditions.
+    #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseRuleId`. To identify the case rule by its
+    #   name, set this to `NAME`. The default is `ID`.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -3841,6 +4002,7 @@ module Aws::ConnectCases
     #         ],
     #       },
     #     },
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateCaseRule AWS API Documentation
@@ -3869,6 +4031,10 @@ module Aws::ConnectCases
     # @option params [Types::FieldAttributes] :attributes
     #   Union of field attributes.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `fieldId`. To identify the field by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -3883,6 +4049,7 @@ module Aws::ConnectCases
     #         is_multiline: false, # required
     #       },
     #     },
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateField AWS API Documentation
@@ -3920,6 +4087,10 @@ module Aws::ConnectCases
     #   Information about which fields will be present in the layout, the
     #   order of the fields.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `layoutId`. To identify the layout by its name,
+    #   set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -3937,7 +4108,8 @@ module Aws::ConnectCases
     #                 name: "FieldGroupNameString",
     #                 fields: [ # required
     #                   {
-    #                     id: "FieldId", # required
+    #                     id: "FieldId",
+    #                     name: "FieldName",
     #                   },
     #                 ],
     #               },
@@ -3951,7 +4123,8 @@ module Aws::ConnectCases
     #                 name: "FieldGroupNameString",
     #                 fields: [ # required
     #                   {
-    #                     id: "FieldId", # required
+    #                     id: "FieldId",
+    #                     name: "FieldName",
     #                   },
     #                 ],
     #               },
@@ -3960,6 +4133,7 @@ module Aws::ConnectCases
     #         },
     #       },
     #     },
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateLayout AWS API Documentation
@@ -3982,9 +4156,10 @@ module Aws::ConnectCases
     #   item. See [Connect Customer Cases quotas][1].
     #
     # * **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA.
-    #   The new deadline is counted from when the SLA was created. The SLA
-    #   status is recalculated against the new deadline: an open SLA becomes
-    #   Active or Overdue, and a completed SLA becomes Met or NotMet.
+    #   The new deadline counts from the SLA's creation time, not from when
+    #   you make the update. When you update the SLA, Cases recalculates its
+    #   status against the new deadline: an open SLA becomes Active or
+    #   Overdue, and a completed SLA becomes Met or NotMet.
     #
     # **Important things to know**
     #
@@ -4027,6 +4202,10 @@ module Aws::ConnectCases
     # @option params [Types::UserUnion] :performed_by
     #   Represents the user who performed the update of the related item.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `caseId`. To identify the case by its reference
+    #   ID, set this to `NAME`. The default is `ID`.
+    #
     # @return [Types::UpdateRelatedItemResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateRelatedItemResponse#related_item_id #related_item_id} => String
@@ -4052,7 +4231,7 @@ module Aws::ConnectCases
     #       custom: {
     #         fields: [ # required
     #           {
-    #             id: "FieldId", # required
+    #             id: "FieldId",
     #             value: { # required
     #               string_value: "FieldValueUnionStringValueString",
     #               double_value: 1.0,
@@ -4061,6 +4240,7 @@ module Aws::ConnectCases
     #               },
     #               user_arn_value: "String",
     #             },
+    #             name: "FieldName",
     #           },
     #         ],
     #       },
@@ -4074,6 +4254,7 @@ module Aws::ConnectCases
     #       user_arn: "UserArn",
     #       custom_entity: "CustomEntity",
     #     },
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @example Response structure
@@ -4105,6 +4286,7 @@ module Aws::ConnectCases
     #   resp.content.custom.fields[0].value.double_value #=> Float
     #   resp.content.custom.fields[0].value.boolean_value #=> Boolean
     #   resp.content.custom.fields[0].value.user_arn_value #=> String
+    #   resp.content.custom.fields[0].name #=> String
     #   resp.association_time #=> Time
     #   resp.tags #=> Hash
     #   resp.tags["String"] #=> String
@@ -4186,6 +4368,10 @@ module Aws::ConnectCases
     #   domain. Tags specified here will be automatically applied to resources
     #   being created for the specified resource type.
     #
+    # @option params [String] :identifier_type
+    #   Specifies how to read `templateId`. To identify the template by its
+    #   name, set this to `NAME`. The default is `ID`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -4197,10 +4383,12 @@ module Aws::ConnectCases
     #     description: "TemplateDescription",
     #     layout_configuration: {
     #       default_layout: "LayoutId",
+    #       default_layout_name: "LayoutName",
     #     },
     #     required_fields: [
     #       {
-    #         field_id: "FieldId", # required
+    #         field_id: "FieldId",
+    #         name: "FieldName",
     #       },
     #     ],
     #     status: "Active", # accepts Active, Inactive
@@ -4218,6 +4406,7 @@ module Aws::ConnectCases
     #         },
     #       },
     #     ],
+    #     identifier_type: "ID", # accepts ID, NAME
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/UpdateTemplate AWS API Documentation
@@ -4247,7 +4436,7 @@ module Aws::ConnectCases
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connectcases'
-      context[:gem_version] = '1.89.0'
+      context[:gem_version] = '1.90.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -55,7 +55,7 @@ module Aws::CredentialBrokerControl
   autoload :EndpointProvider, 'aws-sdk-credentialbrokercontrol/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-credentialbrokercontrol/endpoints'
 
-  GEM_VERSION = '1.2.0'
+  GEM_VERSION = '1.3.0'
 
 end
 

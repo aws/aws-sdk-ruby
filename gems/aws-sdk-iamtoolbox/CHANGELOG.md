@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.17.0 (2026-12-17)
+------------------
+
+* Feature - AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+
 1.16.0 (2026-12-14)
 ------------------
 

@@ -88,8 +88,26 @@ module Aws::IAMToolbox
       SENSITIVE: []
     end
 
+    class PolicyOverride
+      attr_accessor policy_uri: ::String
+      attr_accessor policy_document: untyped
+      SENSITIVE: []
+    end
+
     class ResourceNotFoundException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class TestRequestAuthorizationPoliciesInput
+      attr_accessor authorization_id: ::String
+      attr_accessor policy_overrides: ::Array[Types::PolicyOverride]
+      SENSITIVE: []
+    end
+
+    class TestRequestAuthorizationPoliciesOutput
+      attr_accessor request_context: ::Hash[::String, untyped]
+      attr_accessor evaluations: ::Array[Types::Evaluation]
       SENSITIVE: []
     end
 

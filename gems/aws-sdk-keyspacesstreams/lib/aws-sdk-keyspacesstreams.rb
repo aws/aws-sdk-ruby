@@ -54,7 +54,7 @@ module Aws::KeyspacesStreams
   autoload :EndpointProvider, 'aws-sdk-keyspacesstreams/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-keyspacesstreams/endpoints'
 
-  GEM_VERSION = '1.35.0'
+  GEM_VERSION = '1.36.0'
 
 end
 

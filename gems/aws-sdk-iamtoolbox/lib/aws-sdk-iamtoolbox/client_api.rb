@@ -40,6 +40,8 @@ module Aws::IAMToolbox
     MatchedStatementList = Shapes::ListShape.new(name: 'MatchedStatementList')
     PolicyInfo = Shapes::StructureShape.new(name: 'PolicyInfo')
     PolicyInfoList = Shapes::ListShape.new(name: 'PolicyInfoList')
+    PolicyOverride = Shapes::StructureShape.new(name: 'PolicyOverride')
+    PolicyOverrideList = Shapes::ListShape.new(name: 'PolicyOverrideList')
     PolicySource = Shapes::MapShape.new(name: 'PolicySource')
     PolicyType = Shapes::StringShape.new(name: 'PolicyType')
     PolicyTypeList = Shapes::ListShape.new(name: 'PolicyTypeList')
@@ -47,6 +49,8 @@ module Aws::IAMToolbox
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     StatementEffect = Shapes::StringShape.new(name: 'StatementEffect')
     String = Shapes::StringShape.new(name: 'String')
+    TestRequestAuthorizationPoliciesInput = Shapes::StructureShape.new(name: 'TestRequestAuthorizationPoliciesInput')
+    TestRequestAuthorizationPoliciesOutput = Shapes::StructureShape.new(name: 'TestRequestAuthorizationPoliciesOutput')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
@@ -120,6 +124,12 @@ module Aws::IAMToolbox
 
     PolicyInfoList.member = Shapes::ShapeRef.new(shape: PolicyInfo)
 
+    PolicyOverride.add_member(:policy_uri, Shapes::ShapeRef.new(shape: PolicyUri, required: true, location_name: "policyUri"))
+    PolicyOverride.add_member(:policy_document, Shapes::ShapeRef.new(shape: Document, required: true, location_name: "policyDocument"))
+    PolicyOverride.struct_class = Types::PolicyOverride
+
+    PolicyOverrideList.member = Shapes::ShapeRef.new(shape: PolicyOverride)
+
     PolicySource.key = Shapes::ShapeRef.new(shape: String)
     PolicySource.value = Shapes::ShapeRef.new(shape: String)
 
@@ -127,6 +137,14 @@ module Aws::IAMToolbox
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ResourceNotFoundException.struct_class = Types::ResourceNotFoundException
+
+    TestRequestAuthorizationPoliciesInput.add_member(:authorization_id, Shapes::ShapeRef.new(shape: AuthorizationId, required: true, location: "uri", location_name: "authorizationId"))
+    TestRequestAuthorizationPoliciesInput.add_member(:policy_overrides, Shapes::ShapeRef.new(shape: PolicyOverrideList, required: true, location_name: "policyOverrides"))
+    TestRequestAuthorizationPoliciesInput.struct_class = Types::TestRequestAuthorizationPoliciesInput
+
+    TestRequestAuthorizationPoliciesOutput.add_member(:request_context, Shapes::ShapeRef.new(shape: AuthorizationContext, required: true, location_name: "requestContext"))
+    TestRequestAuthorizationPoliciesOutput.add_member(:evaluations, Shapes::ShapeRef.new(shape: Evaluations, required: true, location_name: "evaluations"))
+    TestRequestAuthorizationPoliciesOutput.struct_class = Types::TestRequestAuthorizationPoliciesOutput
 
     ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ValidationException.struct_class = Types::ValidationException
@@ -143,7 +161,7 @@ module Aws::IAMToolbox
         "endpointPrefix" => "iam-toolbox",
         "protocol" => "rest-json",
         "protocols" => ["rest-json"],
-        "serviceFullName" => "IAM Toolbox (Preview)",
+        "serviceFullName" => "IAM Toolbox",
         "serviceId" => "IAM Toolbox",
         "signatureVersion" => "v4",
         "signingName" => "iam",
@@ -173,6 +191,18 @@ module Aws::IAMToolbox
         o.http_request_uri = "/authorization-details/{authorizationId}/policy"
         o.input = Shapes::ShapeRef.new(shape: GetRequestAuthorizationPolicyInput)
         o.output = Shapes::ShapeRef.new(shape: GetRequestAuthorizationPolicyOutput)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:test_request_authorization_policies, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "TestRequestAuthorizationPolicies"
+        o.http_method = "POST"
+        o.http_request_uri = "/authorization-details/{authorizationId}/test"
+        o.input = Shapes::ShapeRef.new(shape: TestRequestAuthorizationPoliciesInput)
+        o.output = Shapes::ShapeRef.new(shape: TestRequestAuthorizationPoliciesOutput)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)

@@ -54,7 +54,7 @@ module Aws::ComprehendMedical
   autoload :EndpointProvider, 'aws-sdk-comprehendmedical/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-comprehendmedical/endpoints'
 
-  GEM_VERSION = '1.101.0'
+  GEM_VERSION = '1.102.0'
 
 end
 

@@ -247,7 +247,8 @@ module Aws
                                },
                                ?ec2_deployment_options: {
                                  auto_scaling_group_processes_to_suspend: Array[("Terminate" | "AZRebalance" | "InstanceRefresh" | "ScheduledActions")]?
-                               }
+                               },
+                               ?priority: ("NORMAL" | "EXPEDITED")
                              ) -> _CreateDeploymentResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDeploymentResponseSuccess
 
@@ -373,6 +374,9 @@ module Aws
                                      ],
                                      ?ec2_deployment_options: {
                                        auto_scaling_group_processes_to_suspend: Array[("Terminate" | "AZRebalance" | "InstanceRefresh" | "ScheduledActions")]?
+                                     },
+                                     ?deployment_queue: {
+                                       status: ("ENABLED" | "DISABLED")?
                                      },
                                      ?termination_hook_enabled: bool
                                    ) -> _CreateDeploymentGroupResponseSuccess
@@ -825,6 +829,9 @@ module Aws
                                      },
                                      ?ec2_deployment_options: {
                                        auto_scaling_group_processes_to_suspend: Array[("Terminate" | "AZRebalance" | "InstanceRefresh" | "ScheduledActions")]?
+                                     },
+                                     ?deployment_queue: {
+                                       status: ("ENABLED" | "DISABLED")?
                                      },
                                      ?termination_hook_enabled: bool
                                    ) -> _UpdateDeploymentGroupResponseSuccess

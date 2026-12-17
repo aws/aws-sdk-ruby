@@ -68,7 +68,7 @@ module Aws::Invoicing
     end
 
     class CreateProcurementPortalPreferenceRequest
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "JAGGAER" | "ZIP" | "CUSTOM")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
       attr_accessor einvoice_delivery_email: ::String
@@ -410,7 +410,7 @@ module Aws::Invoicing
 
     class ProcurementPortal
       attr_accessor portal_identifier: ::String
-      attr_accessor portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM")
+      attr_accessor portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "JAGGAER" | "ZIP" | "CUSTOM")
       attr_accessor portal_display_name: ::String
       attr_accessor default_feature_configurations: Types::FeatureConfigurations
       SENSITIVE: []
@@ -419,7 +419,7 @@ module Aws::Invoicing
     class ProcurementPortalPreference
       attr_accessor aws_account_id: ::String
       attr_accessor procurement_portal_preference_arn: ::String
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "JAGGAER" | "ZIP" | "CUSTOM")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
       attr_accessor einvoice_delivery_email: ::String
@@ -455,7 +455,7 @@ module Aws::Invoicing
     class ProcurementPortalPreferenceSummary
       attr_accessor aws_account_id: ::String
       attr_accessor procurement_portal_preference_arn: ::String
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "JAGGAER" | "ZIP" | "CUSTOM")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
       attr_accessor supplier_domain: ("NetworkID")

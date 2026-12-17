@@ -471,6 +471,7 @@ module Aws::SSOAdmin
       attr_accessor encryption_configuration_details: Types::EncryptionConfigurationDetails
       attr_accessor network_configuration_details: Types::NetworkConfigurationInfo
       attr_accessor permission_sets_enabled: bool
+      attr_accessor delegated_administrators: ::Array[::String]
       SENSITIVE: []
     end
 

@@ -723,7 +723,7 @@ module Aws::Uxc
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-uxc'
-      context[:gem_version] = '1.20.0'
+      context[:gem_version] = '1.21.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

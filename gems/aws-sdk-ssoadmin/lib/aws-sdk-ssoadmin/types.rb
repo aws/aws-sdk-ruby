@@ -1731,6 +1731,16 @@ module Aws::SSOAdmin
     #   Center instance.
     #   @return [Boolean]
     #
+    # @!attribute [rw] delegated_administrators
+    #   The Amazon Web Services account ID of the member account that is
+    #   registered as the delegated administrator for the IAM Identity
+    #   Center instance. Identity Center supports one delegated
+    #   administrator at a time. This field is returned only for an
+    #   organization instance that has a registered delegated administrator,
+    #   and only when the caller is the management account or the delegated
+    #   administrator account.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sso-admin-2020-07-20/DescribeInstanceResponse AWS API Documentation
     #
     class DescribeInstanceResponse < Struct.new(
@@ -1746,7 +1756,8 @@ module Aws::SSOAdmin
       :regions,
       :encryption_configuration_details,
       :network_configuration_details,
-      :permission_sets_enabled)
+      :permission_sets_enabled,
+      :delegated_administrators)
       SENSITIVE = []
       include Aws::Structure
     end

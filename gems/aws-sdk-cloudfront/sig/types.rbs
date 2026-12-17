@@ -1280,6 +1280,8 @@ module Aws::CloudFront
     class DomainResult
       attr_accessor domain: ::String
       attr_accessor status: ("active" | "inactive")
+      attr_accessor status_reason_code: ("domain-control-not-established" | "http-only-no-covering-certificate" | "http-only-expired-tenant-certificate" | "http-only-expired-distribution-certificate" | "https-distribution-certificate" | "https-tenant-certificate" | "not-evaluated")
+      attr_accessor status_reason: ::String
       attr_accessor serve_on: ("any" | "anycast-ip-list-only")
       SENSITIVE: []
     end

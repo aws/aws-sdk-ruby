@@ -8094,7 +8094,8 @@ module Aws::CloudWatchLogs
     #   a JSON block:
     #
     #   * **DestinationArn** The ARN of the destination to deliver log
-    #     events to. Supported destinations are:
+    #     events to. Specify either `DestinationArn` or `OtlpDestination`,
+    #     not both. Supported destinations are:
     #
     #     * An Kinesis Data Streams data stream in the same account as the
     #       subscription policy, for same-account delivery.
@@ -8111,7 +8112,31 @@ module Aws::CloudWatchLogs
     #   * **RoleArn** The ARN of an IAM role that grants CloudWatch Logs
     #     permissions to deliver ingested log events to the destination
     #     stream. You don't need to provide the ARN when you are working
-    #     with a logical destination for cross-account delivery.
+    #     with a logical destination for cross-account delivery. Don't
+    #     specify `RoleArn` with `OtlpDestination`.
+    #
+    #   * **OtlpDestination** The OTLP endpoint to deliver log events to,
+    #     instead of `DestinationArn`. It takes the same fields as
+    #     [OtlpDestinationConfiguration][3], with names that start with an
+    #     uppercase letter:
+    #
+    #     * `Endpoint`, `LogsEndpoint`, and `TracesEndpoint`.
+    #
+    #     * `MaxPayloadSizeInBytes`.
+    #
+    #     * `Headers`. The keys are header names, which you specify as you
+    #       want them sent.
+    #
+    #     * `Authentication`, with exactly one of `ApiKey` (with
+    #       `HeaderName` and `SecretArn`), `BearerToken` (with `SecretArn`),
+    #       or `HttpBasic` (with `Username` and `SecretArn`).
+    #     The same rules apply as for `otlpDestination` in
+    #     [PutSubscriptionFilter][4]. The secret and its key must allow
+    #     CloudWatch Logs to read them, as described in
+    #     [HttpAuthentication][5]. Before it creates the policy, CloudWatch
+    #     Logs validates the configuration, checks that both you and
+    #     CloudWatch Logs can read the secret, and sends a test request to
+    #     each endpoint. The policy is created only if all checks succeed.
     #
     #   * **FilterPattern** A filter pattern for subscribing to a filtered
     #     stream of log events.
@@ -8122,11 +8147,19 @@ module Aws::CloudWatchLogs
     #     This property is only applicable when the destination is an
     #     Kinesis Data Streams data stream.
     #
+    #   * **FieldSelectionCriteria** To send only some signals to an OTLP
+    #     endpoint, test `@data_format` in this field. For example,
+    #     `@data_format = "AWS-OTEL-TRACE-V1"` sends only spans. If you
+    #     specify only a `LogsEndpoint` or only a `TracesEndpoint`, this
+    #     field is required and must exclude the signal that has no
+    #     endpoint. `EmitSystemFields` can't be used with
+    #     `OtlpDestination`.
+    #
     #   **Transformer policy**
     #
     #   A transformer policy must include one JSON block with the array of
     #   processors and their configurations. For more information about
-    #   available processors, see [ Processors that you can use][3].
+    #   available processors, see [ Processors that you can use][6].
     #
     #   **Field index policy**
     #
@@ -8186,7 +8219,10 @@ module Aws::CloudWatchLogs
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html
     #   [2]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
+    #   [3]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html
+    #   [4]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html
+    #   [5]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html
+    #   [6]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
     #   @return [String]
     #
     # @!attribute [rw] policy_type

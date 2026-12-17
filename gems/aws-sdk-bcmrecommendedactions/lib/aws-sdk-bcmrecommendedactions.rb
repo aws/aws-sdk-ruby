@@ -55,7 +55,7 @@ module Aws::BCMRecommendedActions
   autoload :EndpointProvider, 'aws-sdk-bcmrecommendedactions/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-bcmrecommendedactions/endpoints'
 
-  GEM_VERSION = '1.32.0'
+  GEM_VERSION = '1.33.0'
 
 end
 

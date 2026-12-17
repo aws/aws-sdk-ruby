@@ -103,6 +103,24 @@ module Aws
                                               policy_uri: ::String
                                             ) -> _GetRequestAuthorizationPolicyResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetRequestAuthorizationPolicyResponseSuccess
+
+      interface _TestRequestAuthorizationPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TestRequestAuthorizationPoliciesOutput]
+        def request_context: () -> ::Hash[::String, untyped]
+        def evaluations: () -> ::Array[Types::Evaluation]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAMToolbox/Client.html#test_request_authorization_policies-instance_method
+      def test_request_authorization_policies: (
+                                                 authorization_id: ::String,
+                                                 policy_overrides: Array[
+                                                   {
+                                                     policy_uri: ::String,
+                                                     policy_document: {
+                                                     }
+                                                   }
+                                                 ]
+                                               ) -> _TestRequestAuthorizationPoliciesResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TestRequestAuthorizationPoliciesResponseSuccess
     end
   end
 end

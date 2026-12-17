@@ -280,6 +280,7 @@ module Aws::DSQL
     class MultiRegionProperties
       attr_accessor witness_region: ::String
       attr_accessor clusters: ::Array[::String]
+      attr_accessor multi_region_enabled: bool
       SENSITIVE: []
     end
 
