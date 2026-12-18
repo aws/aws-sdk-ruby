@@ -3,6 +3,7 @@
 require 'net/http'
 require 'openssl'
 require 'base64'
+require 'json'
 
 module Aws
   module SNS
@@ -86,13 +87,67 @@ module Aws
 
       private
 
+      # Parses with the json gem instead of Aws::Json, which picks Oj when it
+      # is loadable. JSON parsers disagree on comments and duplicate keys, so
+      # bodies containing either are rejected. This keeps the verified fields
+      # identical to what a caller reads when it parses the same body.
       def parse(message_body)
-        msg = Json.load(message_body)
+        unless message_body.is_a?(String)
+          raise VerificationError, 'the message must be a JSON object'
+        end
+
+        msg = JSON.parse(message_body)
         raise VerificationError, 'the message must be a JSON object' unless msg.is_a?(Hash)
 
+        reject_ambiguous_json!(message_body)
         msg
-      rescue Json::ParseError
+      rescue JSON::ParserError
         raise VerificationError, 'the message is not valid JSON'
+      end
+
+      # Walks the body outside of strings. Raises on any `/`, which valid
+      # JSON only allows inside strings, and on a key repeated within the
+      # same object, compared after unescaping.
+      def reject_ambiguous_json!(message_body)
+        objects = [] # one entry per open container: seen keys, or nil for arrays
+        expect_key = false
+        i = 0
+        while i < message_body.bytesize
+          case message_body.getbyte(i)
+          when 0x22 # "
+            finish = string_end(message_body, i)
+            if expect_key
+              key = JSON.parse(message_body.byteslice(i..finish))
+              if objects.last.key?(key)
+                raise VerificationError, 'the message must not contain duplicate keys'
+              end
+
+              objects.last[key] = true
+              expect_key = false
+            end
+            i = finish
+          when 0x2F # /
+            raise VerificationError, 'the message must not contain comments'
+          when 0x7B # {
+            objects << {}
+            expect_key = true
+          when 0x5B # [
+            objects << nil
+          when 0x7D, 0x5D # } ]
+            objects.pop
+            expect_key = false
+          when 0x2C # ,
+            expect_key = !objects.last.nil?
+          end
+          i += 1
+        end
+      end
+
+      # Byte index of the closing quote of the string that opens at `start`.
+      def string_end(body, start)
+        i = start + 1
+        i += (body.getbyte(i) == 0x5C ? 2 : 1) while body.getbyte(i) != 0x22
+        i
       end
 
       def verify_signing_fields!(msg)

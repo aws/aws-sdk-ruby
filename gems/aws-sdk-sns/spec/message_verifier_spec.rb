@@ -324,6 +324,57 @@ HqOUdKigPDHYLRo=
             msg = base_message('Message' => 1, 'Signature' => 'c2ln')
             expect(verifier.authentic?(Json.dump(msg))).to be(false)
           end
+
+          # Forged fields, then a `//` comment ended by "\r", then the
+          # genuine signed fields ended by "\n". Oj ends the comment at "\r"
+          # and the json gem 2.x only at "\n", so each reads different fields.
+          def comment_split_body(genuine)
+            forged = genuine.merge('TopicArn' => topic_b, 'Message' => 'forged')
+            Json.dump(forged).chomp('}') + " //\r," + Json.dump(genuine)[1..-2] + "\n}"
+          end
+
+          it 'raises when the message contains a comment' do
+            body = comment_split_body(sign(base_message))
+            expect {
+              verifier.authenticate!(body)
+            }.to raise_error(MessageVerifier::VerificationError,
+                             /must not contain comments|not valid JSON/)
+          end
+
+          it 'raises when the message contains a block comment' do
+            body = Json.dump(sign(base_message)).sub('{', '{/* x */')
+            expect {
+              verifier.authenticate!(body)
+            }.to raise_error(MessageVerifier::VerificationError,
+                             /must not contain comments|not valid JSON/)
+          end
+
+          it 'raises when the message contains a duplicate key' do
+            body = Json.dump(sign(base_message)).sub('{', '{"Message":"forged",')
+            expect {
+              verifier.authenticate!(body)
+            }.to raise_error(MessageVerifier::VerificationError,
+                             /must not contain duplicate keys|not valid JSON/)
+          end
+
+          it 'raises when a duplicate key is spelled with a unicode escape' do
+            body = Json.dump(sign(base_message)).sub('{', '{"\u004dessage":"forged",')
+            expect {
+              verifier.authenticate!(body)
+            }.to raise_error(MessageVerifier::VerificationError,
+                             /must not contain duplicate keys|not valid JSON/)
+          end
+
+          it 'verifies a message with slashes inside strings and repeated keys in nested objects' do
+            msg = sign(base_message('Message' => 'a // b /* c */ "d"'))
+            body = Json.dump(msg).sub('{', '{"Extra":{"a":"x/y","b":[{"a":1}]},')
+            expect(verifier.authenticate!(body)).to be(true)
+          end
+
+          it 'does not parse the message with Aws::Json' do
+            expect(Json).not_to receive(:load)
+            expect(verifier.authenticate!(Json.dump(sign(base_message)))).to be(true)
+          end
         end
 
       end
@@ -350,6 +401,7 @@ HqOUdKigPDHYLRo=
         it 'returns false for a body that is not a JSON object' do
           expect(verifier.authentic?('[]')).to be(false)
           expect(verifier.authentic?('not json')).to be(false)
+          expect(verifier.authentic?(nil)).to be(false)
         end
 
         it 'returns false when the signing fields are not strings' do
