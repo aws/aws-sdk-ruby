@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+1.136.1 (2026-12-18)
+------------------
+
 * Issue - Reject SNS messages that contain JSON comments or duplicate keys in `Aws::SNS::MessageVerifier`, and parse messages with the `json` gem regardless of the configured JSON engine.
 
 1.136.0 (2026-12-17)
