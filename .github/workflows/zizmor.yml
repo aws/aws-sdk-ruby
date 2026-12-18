@@ -44,5 +44,3 @@ jobs:
           annotations: true
           # Same bar as the manual audit; the default persona suppresses most findings.
           persona: auditor
-          # Pin zizmor itself so new audits don't appear without a version bump.
-          version: 1.33.1
