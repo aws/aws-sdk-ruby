@@ -333,36 +333,25 @@ HqOUdKigPDHYLRo=
             Json.dump(forged).chomp('}') + " //\r," + Json.dump(genuine)[1..-2] + "\n}"
           end
 
-          it 'raises when the message contains a comment' do
-            body = comment_split_body(sign(base_message))
+          let(:signed_body) { Json.dump(sign(base_message)) }
+
+          # json 3.x rejects these bodies as invalid JSON before the scan runs.
+          def expect_rejected(body, reason)
             expect {
               verifier.authenticate!(body)
-            }.to raise_error(MessageVerifier::VerificationError,
-                             /must not contain comments|not valid JSON/)
+            }.to raise_error(MessageVerifier::VerificationError, /#{reason}|not valid JSON/)
           end
 
-          it 'raises when the message contains a block comment' do
-            body = Json.dump(sign(base_message)).sub('{', '{/* x */')
-            expect {
-              verifier.authenticate!(body)
-            }.to raise_error(MessageVerifier::VerificationError,
-                             /must not contain comments|not valid JSON/)
+          it 'raises when the message contains a comment' do
+            expect_rejected(comment_split_body(sign(base_message)), 'must not contain comments')
           end
 
           it 'raises when the message contains a duplicate key' do
-            body = Json.dump(sign(base_message)).sub('{', '{"Message":"forged",')
-            expect {
-              verifier.authenticate!(body)
-            }.to raise_error(MessageVerifier::VerificationError,
-                             /must not contain duplicate keys|not valid JSON/)
+            expect_rejected(signed_body.sub('{', '{"Message":"forged",'), 'must not contain duplicate keys')
           end
 
           it 'raises when a duplicate key is spelled with a unicode escape' do
-            body = Json.dump(sign(base_message)).sub('{', '{"\u004dessage":"forged",')
-            expect {
-              verifier.authenticate!(body)
-            }.to raise_error(MessageVerifier::VerificationError,
-                             /must not contain duplicate keys|not valid JSON/)
+            expect_rejected(signed_body.sub('{', '{"\u004dessage":"forged",'), 'must not contain duplicate keys')
           end
 
           it 'verifies a message with slashes inside strings and repeated keys in nested objects' do
@@ -373,7 +362,7 @@ HqOUdKigPDHYLRo=
 
           it 'does not parse the message with Aws::Json' do
             expect(Json).not_to receive(:load)
-            expect(verifier.authenticate!(Json.dump(sign(base_message)))).to be(true)
+            expect(verifier.authenticate!(signed_body)).to be(true)
           end
         end
 

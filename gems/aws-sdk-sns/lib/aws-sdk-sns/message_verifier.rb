@@ -87,16 +87,11 @@ module Aws
 
       private
 
-      # Parses with the json gem instead of Aws::Json, which picks Oj when it
-      # is loadable. JSON parsers disagree on comments and duplicate keys, so
-      # bodies containing either are rejected. This keeps the verified fields
-      # identical to what a caller reads when it parses the same body.
+      # Uses the json gem rather than Aws::Json, which may pick Oj, and rejects
+      # comments and duplicate keys, which JSON parsers handle differently.
+      # A caller that parses the same body reads the fields verified here.
       def parse(message_body)
-        unless message_body.is_a?(String)
-          raise VerificationError, 'the message must be a JSON object'
-        end
-
-        msg = JSON.parse(message_body)
+        msg = message_body.is_a?(String) && JSON.parse(message_body)
         raise VerificationError, 'the message must be a JSON object' unless msg.is_a?(Hash)
 
         reject_ambiguous_json!(message_body)
@@ -107,7 +102,7 @@ module Aws
 
       # Walks the body outside of strings. Raises on any `/`, which valid
       # JSON only allows inside strings, and on a key repeated within the
-      # same object, compared after unescaping.
+      # same object, compared after unescaping. The body must be valid JSON.
       def reject_ambiguous_json!(message_body)
         objects = [] # one entry per open container: seen keys, or nil for arrays
         expect_key = false
