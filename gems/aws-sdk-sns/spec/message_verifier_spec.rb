@@ -324,6 +324,46 @@ HqOUdKigPDHYLRo=
             msg = base_message('Message' => 1, 'Signature' => 'c2ln')
             expect(verifier.authentic?(Json.dump(msg))).to be(false)
           end
+
+          # Forged fields, then a `//` comment ended by "\r", then the
+          # genuine signed fields ended by "\n". Oj ends the comment at "\r"
+          # and the json gem 2.x only at "\n", so each reads different fields.
+          def comment_split_body(genuine)
+            forged = genuine.merge('TopicArn' => topic_b, 'Message' => 'forged')
+            Json.dump(forged).chomp('}') + " //\r," + Json.dump(genuine)[1..-2] + "\n}"
+          end
+
+          let(:signed_body) { Json.dump(sign(base_message)) }
+
+          # json 3.x rejects these bodies as invalid JSON before the scan runs.
+          def expect_rejected(body, reason)
+            expect {
+              verifier.authenticate!(body)
+            }.to raise_error(MessageVerifier::VerificationError, /#{reason}|not valid JSON/)
+          end
+
+          it 'raises when the message contains a comment' do
+            expect_rejected(comment_split_body(sign(base_message)), 'must not contain comments')
+          end
+
+          it 'raises when the message contains a duplicate key' do
+            expect_rejected(signed_body.sub('{', '{"Message":"forged",'), 'must not contain duplicate keys')
+          end
+
+          it 'raises when a duplicate key is spelled with a unicode escape' do
+            expect_rejected(signed_body.sub('{', '{"\u004dessage":"forged",'), 'must not contain duplicate keys')
+          end
+
+          it 'verifies a message with slashes inside strings and repeated keys in nested objects' do
+            msg = sign(base_message('Message' => 'a // b /* c */ "d"'))
+            body = Json.dump(msg).sub('{', '{"Extra":{"a":"x/y","b":[{"a":1}]},')
+            expect(verifier.authenticate!(body)).to be(true)
+          end
+
+          it 'does not parse the message with Aws::Json' do
+            expect(Json).not_to receive(:load)
+            expect(verifier.authenticate!(signed_body)).to be(true)
+          end
         end
 
       end
@@ -350,6 +390,7 @@ HqOUdKigPDHYLRo=
         it 'returns false for a body that is not a JSON object' do
           expect(verifier.authentic?('[]')).to be(false)
           expect(verifier.authentic?('not json')).to be(false)
+          expect(verifier.authentic?(nil)).to be(false)
         end
 
         it 'returns false when the signing fields are not strings' do
@@ -368,6 +409,46 @@ HqOUdKigPDHYLRo=
           expect(verifier.authentic?(Json.dump(msg))).to be(false)
         end
 
+      end
+
+      # Calls the scanner directly. json 3.x rejects comments and duplicate
+      # keys in JSON.parse, so specs through #authenticate! do not reach it there.
+      describe '#reject_ambiguous_json!' do
+        def scan(body)
+          verifier.send(:reject_ambiguous_json!, body)
+        end
+
+        def expect_scan_error(body, reason)
+          expect { scan(body) }.to raise_error(MessageVerifier::VerificationError, reason)
+        end
+
+        it 'raises on a // comment ended by a carriage return' do
+          expect_scan_error(%Q({"TopicArn":"forged" //\r,"TopicArn":"genuine"\n}), /comments/)
+        end
+
+        it 'raises on a /* */ comment' do
+          expect_scan_error('{"TopicArn":"a" /* x */}', /comments/)
+        end
+
+        it 'raises on a duplicate key' do
+          expect_scan_error('{"Message":"a","Message":"b"}', /duplicate keys/)
+        end
+
+        it 'raises on a duplicate key spelled with a unicode escape' do
+          expect_scan_error('{"Message":"a","\\u004dessage":"b"}', /duplicate keys/)
+        end
+
+        it 'raises on a duplicate key in a nested object' do
+          expect_scan_error('{"X":{"a":1,"a":2}}', /duplicate keys/)
+        end
+
+        it 'accepts slashes and escaped quotes inside strings' do
+          expect { scan('{"Message":"a // b /* c */ \"d\\\\","Url":"https://x/y"}') }.not_to raise_error
+        end
+
+        it 'accepts the same key in separate nested objects and arrays' do
+          expect { scan('{"a":1,"X":{"a":2,"b":[{"a":3},{"a":4}]}}') }.not_to raise_error
+        end
       end
     end
   end
