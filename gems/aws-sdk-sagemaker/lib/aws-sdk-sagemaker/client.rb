@@ -1538,7 +1538,8 @@ module Aws::SageMaker
     #
     # @option params [required, String] :role_arn
     #   The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    #   SageMaker AI to perform tasks on your behalf.
+    #   SageMaker AI to perform tasks on your behalf. You must use a role in
+    #   your account.
     #
     # @option params [Types::AIRecommendationInferenceSpecification] :inference_specification
     #   The inference framework configuration. Specify the framework (such as
@@ -1559,7 +1560,8 @@ module Aws::SageMaker
     #   specify up to 3 instance types to consider, and optionally provide
     #   capacity reservation configuration. Use `ResourceLimits` to cap the
     #   accelerator devices that a recommended deployment can use on each
-    #   instance type.
+    #   instance type. To run the job on a SageMaker HyperPod cluster, use
+    #   `ClusterConfig`.
     #
     # @option params [Types::AIAdapterSource] :adapter_source
     #   The LoRA adapter source for the recommendation job. Specify either a
@@ -1615,6 +1617,22 @@ module Aws::SageMaker
     #       capacity_reservation_config: {
     #         capacity_reservation_preference: "capacity-reservations-only", # accepts capacity-reservations-only
     #         ml_reservation_arns: ["AIMlReservationArn"],
+    #       },
+    #       cluster_config: {
+    #         cluster_arn: "AIRecommendationClusterArn", # required
+    #         namespace: "AIRecommendationNamespace", # required
+    #         queue_name: "AIRecommendationQueueName",
+    #         priority_class_name: "AIRecommendationPriorityName",
+    #         compute_allowance: { # required
+    #           node_limits: [ # required
+    #             {
+    #               selector: { # required
+    #                 instance_type: "ml.g5.xlarge", # required, accepts ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.12xlarge, ml.g5.16xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.p5.4xlarge, ml.p5.48xlarge, ml.p5e.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge
+    #               },
+    #               max_nodes: 1, # required
+    #             },
+    #           ],
+    #         },
     #       },
     #       resource_limits: {
     #         accelerator_limits: [
@@ -8921,12 +8939,6 @@ module Aws::SageMaker
     # request with the same `ClientToken`, you get the result of the
     # original request.
     #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
-    #
     # @option params [required, String] :model_monitor_config_name
     #   The name of the model monitor configuration.
     #
@@ -14638,12 +14650,6 @@ module Aws::SageMaker
     # AI removes the configuration when deletion completes. The response is
     # empty.
     #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
-    #
     # @option params [required, String] :model_monitor_config_name_or_arn
     #   The name or Amazon Resource Name (ARN) of the model monitor
     #   configuration. Specify one of the following:
@@ -15507,6 +15513,13 @@ module Aws::SageMaker
     #   resp.compute_spec.capacity_reservation_config.capacity_reservation_preference #=> String, one of "capacity-reservations-only"
     #   resp.compute_spec.capacity_reservation_config.ml_reservation_arns #=> Array
     #   resp.compute_spec.capacity_reservation_config.ml_reservation_arns[0] #=> String
+    #   resp.compute_spec.cluster_config.cluster_arn #=> String
+    #   resp.compute_spec.cluster_config.namespace #=> String
+    #   resp.compute_spec.cluster_config.queue_name #=> String
+    #   resp.compute_spec.cluster_config.priority_class_name #=> String
+    #   resp.compute_spec.cluster_config.compute_allowance.node_limits #=> Array
+    #   resp.compute_spec.cluster_config.compute_allowance.node_limits[0].selector.instance_type #=> String, one of "ml.g5.xlarge", "ml.g5.2xlarge", "ml.g5.4xlarge", "ml.g5.8xlarge", "ml.g5.12xlarge", "ml.g5.16xlarge", "ml.g5.24xlarge", "ml.g5.48xlarge", "ml.g6.xlarge", "ml.g6.2xlarge", "ml.g6.4xlarge", "ml.g6.8xlarge", "ml.g6.12xlarge", "ml.g6.16xlarge", "ml.g6.24xlarge", "ml.g6.48xlarge", "ml.g6e.xlarge", "ml.g6e.2xlarge", "ml.g6e.4xlarge", "ml.g6e.8xlarge", "ml.g6e.12xlarge", "ml.g6e.16xlarge", "ml.g6e.24xlarge", "ml.g6e.48xlarge", "ml.g7.2xlarge", "ml.g7.4xlarge", "ml.g7.8xlarge", "ml.g7.12xlarge", "ml.g7.24xlarge", "ml.g7.48xlarge", "ml.g7e.2xlarge", "ml.g7e.4xlarge", "ml.g7e.8xlarge", "ml.g7e.12xlarge", "ml.g7e.24xlarge", "ml.g7e.48xlarge", "ml.p3.2xlarge", "ml.p3.8xlarge", "ml.p3.16xlarge", "ml.p4d.24xlarge", "ml.p4de.24xlarge", "ml.p5.4xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.p6-b200.48xlarge"
+    #   resp.compute_spec.cluster_config.compute_allowance.node_limits[0].max_nodes #=> Integer
     #   resp.compute_spec.resource_limits.accelerator_limits #=> Array
     #   resp.compute_spec.resource_limits.accelerator_limits[0].selector.instance_type #=> String, one of "ml.g5.xlarge", "ml.g5.2xlarge", "ml.g5.4xlarge", "ml.g5.8xlarge", "ml.g5.12xlarge", "ml.g5.16xlarge", "ml.g5.24xlarge", "ml.g5.48xlarge", "ml.g6.xlarge", "ml.g6.2xlarge", "ml.g6.4xlarge", "ml.g6.8xlarge", "ml.g6.12xlarge", "ml.g6.16xlarge", "ml.g6.24xlarge", "ml.g6.48xlarge", "ml.g6e.xlarge", "ml.g6e.2xlarge", "ml.g6e.4xlarge", "ml.g6e.8xlarge", "ml.g6e.12xlarge", "ml.g6e.16xlarge", "ml.g6e.24xlarge", "ml.g6e.48xlarge", "ml.g7.2xlarge", "ml.g7.4xlarge", "ml.g7.8xlarge", "ml.g7.12xlarge", "ml.g7.24xlarge", "ml.g7.48xlarge", "ml.g7e.2xlarge", "ml.g7e.4xlarge", "ml.g7e.8xlarge", "ml.g7e.12xlarge", "ml.g7e.24xlarge", "ml.g7e.48xlarge", "ml.p3.2xlarge", "ml.p3.8xlarge", "ml.p3.16xlarge", "ml.p4d.24xlarge", "ml.p4de.24xlarge", "ml.p5.4xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.p6-b200.48xlarge"
     #   resp.compute_spec.resource_limits.accelerator_limits[0].max_accelerator_devices #=> Integer
@@ -23572,12 +23585,6 @@ module Aws::SageMaker
     # Returns information about a model monitor configuration. You identify
     # the configuration by its name or Amazon Resource Name (ARN).
     #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
-    #
     # @option params [required, String] :model_monitor_config_name_or_arn
     #   The name or Amazon Resource Name (ARN) of the model monitor
     #   configuration. Specify one of the following:
@@ -23645,12 +23652,6 @@ module Aws::SageMaker
     # configuration. You identify the execution by the name or Amazon
     # Resource Name (ARN) of the configuration and the time that the
     # execution was scheduled to run.
-    #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
     #
     # @option params [required, String] :model_monitor_config_name_or_arn
     #   The name or Amazon Resource Name (ARN) of the model monitor
@@ -28930,12 +28931,6 @@ module Aws::SageMaker
     # have more than one configuration, so the response includes every
     # configuration that is attached to the target that you specify.
     #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
-    #
     # @option params [required, String] :target_type
     #   The type of the target whose model monitor configurations you want to
     #   list.
@@ -28990,12 +28985,6 @@ module Aws::SageMaker
 
     # Lists the executions of a model monitor configuration, newest first.
     # Results are paginated. To get the next page, use `NextToken`.
-    #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
     #
     # @option params [required, String] :model_monitor_config_name_or_arn
     #   The name or Amazon Resource Name (ARN) of the model monitor
@@ -36412,12 +36401,6 @@ module Aws::SageMaker
     # request with the same `ClientToken`, you get the result of the
     # original request.
     #
-    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
-    # and is subject to change. This feature is not recommended for
-    # production environments.
-    #
-    #  </note>
-    #
     # @option params [required, String] :model_monitor_config_name_or_arn
     #   The name or Amazon Resource Name (ARN) of the model monitor
     #   configuration. Specify one of the following:
@@ -38516,7 +38499,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.427.0'
+      context[:gem_version] = '1.428.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -99,7 +99,6 @@ module Aws::CODA
       attr_accessor linked_account_arn: ::String
       attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
       attr_accessor status: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")
-      attr_accessor expires_at: ::Time
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor role_arn: ::String
@@ -115,7 +114,6 @@ module Aws::CODA
       attr_accessor linked_account_arn: ::String
       attr_accessor type: ("DELEGATION_AND_ACCESS" | "DELEGATION_ONLY")
       attr_accessor status: ("ACTIVE" | "FAILED" | "INACTIVE" | "REVOKED" | "SUSPENDED")
-      attr_accessor expires_at: ::Time
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: []
@@ -193,12 +191,11 @@ module Aws::CODA
       attr_accessor target: Types::DelegationTarget
       attr_accessor target_name: ::String
       attr_accessor expires_at: ::Time
-      attr_accessor message: ::String
       attr_accessor description: ::String
       attr_accessor capability_parameters: ::Array[Types::DelegationCapabilityParameter]
       attr_accessor role_tags: ::Hash[::String, ::String]
       attr_accessor tags: ::Hash[::String, ::String]
-      SENSITIVE: [:target_name, :message]
+      SENSITIVE: [:target_name]
     end
 
     class CreateDelegationOutput
@@ -210,8 +207,7 @@ module Aws::CODA
       attr_accessor client_token: ::String
       attr_accessor delegation_arn: ::String
       attr_accessor proposed_expires_at: ::Time
-      attr_accessor message: ::String
-      SENSITIVE: [:message]
+      SENSITIVE: []
     end
 
     class CreateDelegationRenewalOutput
@@ -257,8 +253,6 @@ module Aws::CODA
       attr_accessor package_arn: ::String
       attr_accessor target_account_id: ::String
       attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
-      attr_accessor status_reason: ::String
-      attr_accessor description: ::String
       attr_accessor expires_at: ::Time
       attr_accessor accepted_at: ::Time
       attr_accessor revoked_at: ::Time
@@ -268,12 +262,12 @@ module Aws::CODA
       attr_accessor proposed_expires_at: ::Time
       attr_accessor default_access_group_arn: ::String
       attr_accessor target: Types::DelegationTarget
+      attr_accessor description: ::String
       attr_accessor target_name: ::String
-      attr_accessor message: ::String
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor role_tags: ::Hash[::String, ::String]
       attr_accessor acceptance_acknowledgments: ::Array[("POLICY_AND_SCOPE_REVIEWED")]
-      SENSITIVE: [:status_reason, :target_name, :message]
+      SENSITIVE: [:target_name]
     end
 
     class DelegationStatusFilter
@@ -287,17 +281,16 @@ module Aws::CODA
       attr_accessor package_arn: ::String
       attr_accessor target_account_id: ::String
       attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
-      attr_accessor status_reason: ::String
-      attr_accessor description: ::String
       attr_accessor expires_at: ::Time
       attr_accessor accepted_at: ::Time
       attr_accessor revoked_at: ::Time
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor renewal_status: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
+      attr_accessor description: ::String
       attr_accessor target_name: ::String
       attr_accessor tags: ::Hash[::String, ::String]
-      SENSITIVE: [:status_reason, :target_name]
+      SENSITIVE: [:target_name]
     end
 
     class DelegationTarget
@@ -322,8 +315,6 @@ module Aws::CODA
       attr_accessor package_arn: ::String
       attr_accessor target_account_id: ::String
       attr_accessor status: ("REQUESTED" | "REJECTED" | "CANCELLED" | "ACCEPTED" | "REQUEST_EXPIRED" | "EXPIRED" | "REVOKED" | "SUSPENDED")
-      attr_accessor status_reason: ::String
-      attr_accessor description: ::String
       attr_accessor expires_at: ::Time
       attr_accessor accepted_at: ::Time
       attr_accessor revoked_at: ::Time
@@ -332,7 +323,7 @@ module Aws::CODA
       attr_accessor renewal_status: ("PENDING_RENEWAL" | "RENEWED" | "RENEWAL_REJECTED" | "RENEWAL_REQUEST_EXPIRED")
       attr_accessor target: Types::DelegationTarget
       attr_accessor acceptance_acknowledgments: ::Array[("POLICY_AND_SCOPE_REVIEWED")]
-      SENSITIVE: [:status_reason]
+      SENSITIVE: []
     end
 
     class DeleteAccessGroupInput
@@ -638,8 +629,7 @@ module Aws::CODA
     class RejectDelegationInput
       attr_accessor client_token: ::String
       attr_accessor delegation_arn: ::String
-      attr_accessor status_reason: ::String
-      SENSITIVE: [:status_reason]
+      SENSITIVE: []
     end
 
     class RejectDelegationOutput
@@ -650,8 +640,7 @@ module Aws::CODA
     class RejectDelegationRenewalInput
       attr_accessor client_token: ::String
       attr_accessor delegation_arn: ::String
-      attr_accessor status_reason: ::String
-      SENSITIVE: [:status_reason]
+      SENSITIVE: []
     end
 
     class RejectDelegationRenewalOutput
@@ -675,8 +664,7 @@ module Aws::CODA
     class RevokeDelegationInput
       attr_accessor client_token: ::String
       attr_accessor delegation_arn: ::String
-      attr_accessor status_reason: ::String
-      SENSITIVE: [:status_reason]
+      SENSITIVE: []
     end
 
     class RevokeDelegationOutput

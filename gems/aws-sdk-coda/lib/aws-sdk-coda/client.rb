@@ -526,10 +526,10 @@ module Aws::CODA
     #   The acknowledgments that you make when accepting the delegation. The
     #   list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the request
     #   fails. By providing this value, you confirm that you have reviewed the
-    #   request description and the underlying policies, and that you
-    #   understand the scope of access being granted. You understand that you
-    #   are responsible for all actions taken by the delegated party using
-    #   credentials issued under this delegation.
+    #   delegation and the underlying policies, and that you understand the
+    #   scope of access being granted. You understand that you are responsible
+    #   for all actions taken by the delegated party using credentials issued
+    #   under this delegation.
     #
     # @option params [Array<Types::DelegationCapabilityParameter>] :capability_parameters
     #   Per-capability inputs, keyed by capability ARN. You can set only
@@ -569,8 +569,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -627,8 +625,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -720,8 +716,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -735,8 +729,8 @@ module Aws::CODA
     #   resp.delegation.target.organizational_units.management_account_id #=> String
     #   resp.delegation.target.organizational_units.organizational_unit_ids #=> Array
     #   resp.delegation.target.organizational_units.organizational_unit_ids[0] #=> String
+    #   resp.delegation.description #=> String
     #   resp.delegation.target_name #=> String
-    #   resp.delegation.message #=> String
     #   resp.delegation.tags #=> Hash
     #   resp.delegation.tags["TagKey"] #=> String
     #   resp.delegation.role_tags #=> Hash
@@ -830,8 +824,9 @@ module Aws::CODA
     #   `ManagedPolicyArns`, or `PolicyDocument`.
     #
     # @option params [String] :description
-    #   A description of the capability, shown to the customer in each
-    #   delegation that includes the capability.
+    #   A description of the capability. In a delegation that includes the
+    #   capability, it is returned only to the service provider that created
+    #   the delegation.
     #
     # @option params [String] :default_role_name
     #   The default name for the IAM role provisioned in linked accounts.
@@ -954,11 +949,10 @@ module Aws::CODA
     #   UTC on the date 3 calendar years after the UTC date of the request
     #   (February 28 for a request on February 29). Both bounds are inclusive.
     #
-    # @option params [String] :message
-    #   A message delivered to the customer with the offer.
-    #
     # @option params [String] :description
-    #   A description of the delegation, shown to the customer.
+    #   A description of the delegation. It is returned only to you, the
+    #   service provider that created the delegation, and cannot be changed
+    #   after creation.
     #
     # @option params [Array<Types::DelegationCapabilityParameter>] :capability_parameters
     #   Per-capability inputs for the package's capabilities, one entry per
@@ -995,7 +989,6 @@ module Aws::CODA
     #     },
     #     target_name: "TargetName",
     #     expires_at: Time.now, # required
-    #     message: "DelegationMessage",
     #     description: "Description",
     #     capability_parameters: [
     #       {
@@ -1023,8 +1016,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -1038,8 +1029,8 @@ module Aws::CODA
     #   resp.delegation.target.organizational_units.management_account_id #=> String
     #   resp.delegation.target.organizational_units.organizational_unit_ids #=> Array
     #   resp.delegation.target.organizational_units.organizational_unit_ids[0] #=> String
+    #   resp.delegation.description #=> String
     #   resp.delegation.target_name #=> String
-    #   resp.delegation.message #=> String
     #   resp.delegation.tags #=> Hash
     #   resp.delegation.tags["TagKey"] #=> String
     #   resp.delegation.role_tags #=> Hash
@@ -1086,9 +1077,6 @@ module Aws::CODA
     #   23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC
     #   date of the request (February 28 for a request on February 29).
     #
-    # @option params [String] :message
-    #   A message delivered to the customer with the renewal proposal.
-    #
     # @return [Types::CreateDelegationRenewalOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateDelegationRenewalOutput#delegation #delegation} => Types::DelegationDetail
@@ -1099,7 +1087,6 @@ module Aws::CODA
     #     client_token: "ClientToken",
     #     delegation_arn: "DelegationArn", # required
     #     proposed_expires_at: Time.now, # required
-    #     message: "DelegationMessage",
     #   })
     #
     # @example Response structure
@@ -1108,8 +1095,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -1123,8 +1108,8 @@ module Aws::CODA
     #   resp.delegation.target.organizational_units.management_account_id #=> String
     #   resp.delegation.target.organizational_units.organizational_unit_ids #=> Array
     #   resp.delegation.target.organizational_units.organizational_unit_ids[0] #=> String
+    #   resp.delegation.description #=> String
     #   resp.delegation.target_name #=> String
-    #   resp.delegation.message #=> String
     #   resp.delegation.tags #=> Hash
     #   resp.delegation.tags["TagKey"] #=> String
     #   resp.delegation.role_tags #=> Hash
@@ -1465,7 +1450,6 @@ module Aws::CODA
     #   resp.capability_grant.linked_account_arn #=> String
     #   resp.capability_grant.type #=> String, one of "DELEGATION_AND_ACCESS", "DELEGATION_ONLY"
     #   resp.capability_grant.status #=> String, one of "ACTIVE", "FAILED", "INACTIVE", "REVOKED", "SUSPENDED"
-    #   resp.capability_grant.expires_at #=> Time
     #   resp.capability_grant.created_at #=> Time
     #   resp.capability_grant.updated_at #=> Time
     #   resp.capability_grant.role_arn #=> String
@@ -1507,8 +1491,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -1522,8 +1504,8 @@ module Aws::CODA
     #   resp.delegation.target.organizational_units.management_account_id #=> String
     #   resp.delegation.target.organizational_units.organizational_unit_ids #=> Array
     #   resp.delegation.target.organizational_units.organizational_unit_ids[0] #=> String
+    #   resp.delegation.description #=> String
     #   resp.delegation.target_name #=> String
-    #   resp.delegation.message #=> String
     #   resp.delegation.tags #=> Hash
     #   resp.delegation.tags["TagKey"] #=> String
     #   resp.delegation.role_tags #=> Hash
@@ -1902,7 +1884,6 @@ module Aws::CODA
     #   resp.capability_grants[0].linked_account_arn #=> String
     #   resp.capability_grants[0].type #=> String, one of "DELEGATION_AND_ACCESS", "DELEGATION_ONLY"
     #   resp.capability_grants[0].status #=> String, one of "ACTIVE", "FAILED", "INACTIVE", "REVOKED", "SUSPENDED"
-    #   resp.capability_grants[0].expires_at #=> Time
     #   resp.capability_grants[0].created_at #=> Time
     #   resp.capability_grants[0].updated_at #=> Time
     #
@@ -1994,14 +1975,13 @@ module Aws::CODA
     #   resp.delegations[0].package_arn #=> String
     #   resp.delegations[0].target_account_id #=> String
     #   resp.delegations[0].status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegations[0].status_reason #=> String
-    #   resp.delegations[0].description #=> String
     #   resp.delegations[0].expires_at #=> Time
     #   resp.delegations[0].accepted_at #=> Time
     #   resp.delegations[0].revoked_at #=> Time
     #   resp.delegations[0].created_at #=> Time
     #   resp.delegations[0].updated_at #=> Time
     #   resp.delegations[0].renewal_status #=> String, one of "PENDING_RENEWAL", "RENEWED", "RENEWAL_REJECTED", "RENEWAL_REQUEST_EXPIRED"
+    #   resp.delegations[0].description #=> String
     #   resp.delegations[0].target_name #=> String
     #   resp.delegations[0].tags #=> Hash
     #   resp.delegations[0].tags["TagKey"] #=> String
@@ -2217,9 +2197,6 @@ module Aws::CODA
     # @option params [required, String] :delegation_arn
     #   The ARN of the delegation to reject.
     #
-    # @option params [String] :status_reason
-    #   The reason for rejecting the delegation.
-    #
     # @return [Types::RejectDelegationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RejectDelegationOutput#delegation #delegation} => Types::DelegationTransition
@@ -2229,7 +2206,6 @@ module Aws::CODA
     #   resp = client.reject_delegation({
     #     client_token: "ClientToken",
     #     delegation_arn: "DelegationArn", # required
-    #     status_reason: "DelegationStatusReason",
     #   })
     #
     # @example Response structure
@@ -2238,8 +2214,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -2279,9 +2253,6 @@ module Aws::CODA
     # @option params [required, String] :delegation_arn
     #   The ARN of the delegation whose pending renewal to reject.
     #
-    # @option params [String] :status_reason
-    #   The reason for rejecting the renewal.
-    #
     # @return [Types::RejectDelegationRenewalOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RejectDelegationRenewalOutput#delegation #delegation} => Types::DelegationTransition
@@ -2291,7 +2262,6 @@ module Aws::CODA
     #   resp = client.reject_delegation_renewal({
     #     client_token: "ClientToken",
     #     delegation_arn: "DelegationArn", # required
-    #     status_reason: "DelegationStatusReason",
     #   })
     #
     # @example Response structure
@@ -2300,8 +2270,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -2341,9 +2309,6 @@ module Aws::CODA
     # @option params [required, String] :delegation_arn
     #   The ARN of the delegation to revoke.
     #
-    # @option params [String] :status_reason
-    #   The reason for revoking the delegation.
-    #
     # @return [Types::RevokeDelegationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RevokeDelegationOutput#delegation #delegation} => Types::DelegationTransition
@@ -2353,7 +2318,6 @@ module Aws::CODA
     #   resp = client.revoke_delegation({
     #     client_token: "ClientToken",
     #     delegation_arn: "DelegationArn", # required
-    #     status_reason: "DelegationStatusReason",
     #   })
     #
     # @example Response structure
@@ -2362,8 +2326,6 @@ module Aws::CODA
     #   resp.delegation.package_arn #=> String
     #   resp.delegation.target_account_id #=> String
     #   resp.delegation.status #=> String, one of "REQUESTED", "REJECTED", "CANCELLED", "ACCEPTED", "REQUEST_EXPIRED", "EXPIRED", "REVOKED", "SUSPENDED"
-    #   resp.delegation.status_reason #=> String
-    #   resp.delegation.description #=> String
     #   resp.delegation.expires_at #=> Time
     #   resp.delegation.accepted_at #=> Time
     #   resp.delegation.revoked_at #=> Time
@@ -2622,7 +2584,7 @@ module Aws::CODA
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-coda'
-      context[:gem_version] = '1.1.0'
+      context[:gem_version] = '1.2.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

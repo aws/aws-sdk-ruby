@@ -2070,6 +2070,7 @@ module Aws::CloudFormation
       attr_accessor root_id: ::String
       attr_accessor drift_information: Types::StackDriftInformationSummary
       attr_accessor last_operations: ::Array[Types::OperationEntry]
+      attr_accessor alias_name: ::String
       SENSITIVE: []
     end
 

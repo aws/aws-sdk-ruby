@@ -68,11 +68,9 @@ module Aws::CODA
     DelegationCapabilityParameterList = Shapes::ListShape.new(name: 'DelegationCapabilityParameterList')
     DelegationDetail = Shapes::StructureShape.new(name: 'DelegationDetail')
     DelegationDirection = Shapes::StringShape.new(name: 'DelegationDirection')
-    DelegationMessage = Shapes::StringShape.new(name: 'DelegationMessage')
     DelegationStatus = Shapes::StringShape.new(name: 'DelegationStatus')
     DelegationStatusFilter = Shapes::StructureShape.new(name: 'DelegationStatusFilter')
     DelegationStatusFilterList = Shapes::ListShape.new(name: 'DelegationStatusFilterList')
-    DelegationStatusReason = Shapes::StringShape.new(name: 'DelegationStatusReason')
     DelegationSummary = Shapes::StructureShape.new(name: 'DelegationSummary')
     DelegationSummaryList = Shapes::ListShape.new(name: 'DelegationSummaryList')
     DelegationTarget = Shapes::UnionShape.new(name: 'DelegationTarget')
@@ -269,7 +267,6 @@ module Aws::CODA
     CapabilityGrantDetail.add_member(:linked_account_arn, Shapes::ShapeRef.new(shape: LinkedAccountArn, required: true, location_name: "LinkedAccountArn"))
     CapabilityGrantDetail.add_member(:type, Shapes::ShapeRef.new(shape: GrantType, required: true, location_name: "Type"))
     CapabilityGrantDetail.add_member(:status, Shapes::ShapeRef.new(shape: GrantStatus, required: true, location_name: "Status"))
-    CapabilityGrantDetail.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
     CapabilityGrantDetail.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
     CapabilityGrantDetail.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
     CapabilityGrantDetail.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "RoleArn"))
@@ -283,7 +280,6 @@ module Aws::CODA
     CapabilityGrantSummary.add_member(:linked_account_arn, Shapes::ShapeRef.new(shape: LinkedAccountArn, required: true, location_name: "LinkedAccountArn"))
     CapabilityGrantSummary.add_member(:type, Shapes::ShapeRef.new(shape: GrantType, required: true, location_name: "Type"))
     CapabilityGrantSummary.add_member(:status, Shapes::ShapeRef.new(shape: GrantStatus, required: true, location_name: "Status"))
-    CapabilityGrantSummary.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
     CapabilityGrantSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
     CapabilityGrantSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
     CapabilityGrantSummary.struct_class = Types::CapabilityGrantSummary
@@ -351,7 +347,6 @@ module Aws::CODA
     CreateDelegationInput.add_member(:target, Shapes::ShapeRef.new(shape: DelegationTarget, required: true, location_name: "Target"))
     CreateDelegationInput.add_member(:target_name, Shapes::ShapeRef.new(shape: TargetName, location_name: "TargetName"))
     CreateDelegationInput.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
-    CreateDelegationInput.add_member(:message, Shapes::ShapeRef.new(shape: DelegationMessage, location_name: "Message"))
     CreateDelegationInput.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     CreateDelegationInput.add_member(:capability_parameters, Shapes::ShapeRef.new(shape: DelegationCapabilityParameterList, location_name: "CapabilityParameters"))
     CreateDelegationInput.add_member(:role_tags, Shapes::ShapeRef.new(shape: RoleTagMap, location_name: "RoleTags"))
@@ -364,7 +359,6 @@ module Aws::CODA
     CreateDelegationRenewalInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateDelegationRenewalInput.add_member(:delegation_arn, Shapes::ShapeRef.new(shape: DelegationArn, required: true, location_name: "DelegationArn"))
     CreateDelegationRenewalInput.add_member(:proposed_expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ProposedExpiresAt"))
-    CreateDelegationRenewalInput.add_member(:message, Shapes::ShapeRef.new(shape: DelegationMessage, location_name: "Message"))
     CreateDelegationRenewalInput.struct_class = Types::CreateDelegationRenewalInput
 
     CreateDelegationRenewalOutput.add_member(:delegation, Shapes::ShapeRef.new(shape: DelegationDetail, required: true, location_name: "Delegation"))
@@ -405,8 +399,6 @@ module Aws::CODA
     DelegationDetail.add_member(:package_arn, Shapes::ShapeRef.new(shape: PackageArn, required: true, location_name: "PackageArn"))
     DelegationDetail.add_member(:target_account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "TargetAccountId"))
     DelegationDetail.add_member(:status, Shapes::ShapeRef.new(shape: DelegationStatus, required: true, location_name: "Status"))
-    DelegationDetail.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
-    DelegationDetail.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     DelegationDetail.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
     DelegationDetail.add_member(:accepted_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "AcceptedAt"))
     DelegationDetail.add_member(:revoked_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RevokedAt"))
@@ -416,8 +408,8 @@ module Aws::CODA
     DelegationDetail.add_member(:proposed_expires_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ProposedExpiresAt"))
     DelegationDetail.add_member(:default_access_group_arn, Shapes::ShapeRef.new(shape: AccessGroupArn, location_name: "DefaultAccessGroupArn"))
     DelegationDetail.add_member(:target, Shapes::ShapeRef.new(shape: DelegationTarget, required: true, location_name: "Target"))
+    DelegationDetail.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     DelegationDetail.add_member(:target_name, Shapes::ShapeRef.new(shape: TargetName, location_name: "TargetName"))
-    DelegationDetail.add_member(:message, Shapes::ShapeRef.new(shape: DelegationMessage, location_name: "Message"))
     DelegationDetail.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     DelegationDetail.add_member(:role_tags, Shapes::ShapeRef.new(shape: RoleTagMap, location_name: "RoleTags"))
     DelegationDetail.add_member(:acceptance_acknowledgments, Shapes::ShapeRef.new(shape: DelegationAcknowledgmentList, location_name: "AcceptanceAcknowledgments"))
@@ -433,14 +425,13 @@ module Aws::CODA
     DelegationSummary.add_member(:package_arn, Shapes::ShapeRef.new(shape: PackageArn, required: true, location_name: "PackageArn"))
     DelegationSummary.add_member(:target_account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "TargetAccountId"))
     DelegationSummary.add_member(:status, Shapes::ShapeRef.new(shape: DelegationStatus, required: true, location_name: "Status"))
-    DelegationSummary.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
-    DelegationSummary.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     DelegationSummary.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
     DelegationSummary.add_member(:accepted_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "AcceptedAt"))
     DelegationSummary.add_member(:revoked_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RevokedAt"))
     DelegationSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
     DelegationSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
     DelegationSummary.add_member(:renewal_status, Shapes::ShapeRef.new(shape: RenewalStatus, location_name: "RenewalStatus"))
+    DelegationSummary.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     DelegationSummary.add_member(:target_name, Shapes::ShapeRef.new(shape: TargetName, location_name: "TargetName"))
     DelegationSummary.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     DelegationSummary.struct_class = Types::DelegationSummary
@@ -461,8 +452,6 @@ module Aws::CODA
     DelegationTransition.add_member(:package_arn, Shapes::ShapeRef.new(shape: PackageArn, required: true, location_name: "PackageArn"))
     DelegationTransition.add_member(:target_account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "TargetAccountId"))
     DelegationTransition.add_member(:status, Shapes::ShapeRef.new(shape: DelegationStatus, required: true, location_name: "Status"))
-    DelegationTransition.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
-    DelegationTransition.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
     DelegationTransition.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ExpiresAt"))
     DelegationTransition.add_member(:accepted_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "AcceptedAt"))
     DelegationTransition.add_member(:revoked_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RevokedAt"))
@@ -695,7 +684,6 @@ module Aws::CODA
 
     RejectDelegationInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     RejectDelegationInput.add_member(:delegation_arn, Shapes::ShapeRef.new(shape: DelegationArn, required: true, location_name: "DelegationArn"))
-    RejectDelegationInput.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
     RejectDelegationInput.struct_class = Types::RejectDelegationInput
 
     RejectDelegationOutput.add_member(:delegation, Shapes::ShapeRef.new(shape: DelegationTransition, required: true, location_name: "Delegation"))
@@ -703,7 +691,6 @@ module Aws::CODA
 
     RejectDelegationRenewalInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     RejectDelegationRenewalInput.add_member(:delegation_arn, Shapes::ShapeRef.new(shape: DelegationArn, required: true, location_name: "DelegationArn"))
-    RejectDelegationRenewalInput.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
     RejectDelegationRenewalInput.struct_class = Types::RejectDelegationRenewalInput
 
     RejectDelegationRenewalOutput.add_member(:delegation, Shapes::ShapeRef.new(shape: DelegationTransition, required: true, location_name: "Delegation"))
@@ -722,7 +709,6 @@ module Aws::CODA
 
     RevokeDelegationInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     RevokeDelegationInput.add_member(:delegation_arn, Shapes::ShapeRef.new(shape: DelegationArn, required: true, location_name: "DelegationArn"))
-    RevokeDelegationInput.add_member(:status_reason, Shapes::ShapeRef.new(shape: DelegationStatusReason, location_name: "StatusReason"))
     RevokeDelegationInput.struct_class = Types::RevokeDelegationInput
 
     RevokeDelegationOutput.add_member(:delegation, Shapes::ShapeRef.new(shape: DelegationTransition, required: true, location_name: "Delegation"))

@@ -522,6 +522,74 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The SageMaker HyperPod cluster that an AI recommendation job
+    # benchmarks candidate deployments on.
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the HyperPod cluster. The cluster
+    #   must be in the same Amazon Web Services Region as the job.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace that candidate deployments are created in.
+    #   If the cluster uses HyperPod task governance, specify the team's
+    #   namespace. System namespaces, such as `default` and any namespace
+    #   that starts with `kube-`, aren't allowed.
+    #   @return [String]
+    #
+    # @!attribute [rw] queue_name
+    #   The name of the Kueue local queue that candidate deployments are
+    #   admitted through under HyperPod task governance. If you omit it and
+    #   the namespace is a team's namespace, SageMaker AI uses that team's
+    #   local queue. If you omit it and the namespace isn't a team's
+    #   namespace, the job runs without task governance.
+    #   @return [String]
+    #
+    # @!attribute [rw] priority_class_name
+    #   The name of the Kueue workload priority class that candidate
+    #   deployments are admitted at under HyperPod task governance. If the
+    #   job runs without task governance, SageMaker AI refuses a job that
+    #   specifies it. The class must exist on the cluster and have a value
+    #   of 0 or less. Otherwise, SageMaker AI refuses the job. If you omit
+    #   it, candidates are admitted at priority 0. Kueue can preempt other
+    #   workloads to admit a candidate, as the team's queue allows.
+    #   @return [String]
+    #
+    # @!attribute [rw] compute_allowance
+    #   The cluster capacity that the job can use for its benchmarks while
+    #   it runs. It limits the job within the team's HyperPod compute quota
+    #   without changing the quota.
+    #   @return [Types::AIRecommendationComputeAllowance]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AIRecommendationClusterConfig AWS API Documentation
+    #
+    class AIRecommendationClusterConfig < Struct.new(
+      :cluster_arn,
+      :namespace,
+      :queue_name,
+      :priority_class_name,
+      :compute_allowance)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The cluster capacity that an AI recommendation job can use while it
+    # runs.
+    #
+    # @!attribute [rw] node_limits
+    #   The instance type of the nodes that the job adds to the cluster for
+    #   its benchmarks, and the maximum number of them it can use at one
+    #   time. Specify one entry. The limit is a maximum, not a reservation.
+    #   @return [Array<Types::AIRecommendationNodeLimit>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AIRecommendationComputeAllowance AWS API Documentation
+    #
+    class AIRecommendationComputeAllowance < Struct.new(
+      :node_limits)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The compute resource specification for an AI recommendation job.
     #
     # @!attribute [rw] instance_types
@@ -533,11 +601,24 @@ module Aws::SageMaker
     #   The capacity reservation configuration.
     #   @return [Types::AICapacityReservationConfig]
     #
+    # @!attribute [rw] cluster_config
+    #   The SageMaker HyperPod cluster to benchmark candidate deployments
+    #   on. While the job runs, SageMaker AI creates an instance group in
+    #   the cluster, adds nodes of the instance type in `ComputeAllowance`
+    #   to it, up to `MaxNodes`, and removes them when the job ends. These
+    #   nodes are billed as part of your cluster. If `OptimizeModel` is
+    #   true, model optimization runs as SageMaker AI optimization jobs in
+    #   your account, not on the cluster. You can't specify `ClusterConfig`
+    #   together with `InstanceTypes` or `CapacityReservationConfig`.
+    #   @return [Types::AIRecommendationClusterConfig]
+    #
     # @!attribute [rw] resource_limits
     #   Limits on the resources a recommended deployment may use. The
     #   service chooses each candidate's layout within them. Available
     #   where numeric performance targets are enabled. Absent means no
-    #   limit. These limits cap the recommended deployment.
+    #   limit. These limits cap the recommended deployment; on a job with
+    #   `ComputeSpec.ClusterConfig`, `ClusterConfig.ComputeAllowance` caps
+    #   the job's own use of the cluster.
     #   @return [Types::AIRecommendationResourceLimits]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AIRecommendationComputeSpec AWS API Documentation
@@ -545,6 +626,7 @@ module Aws::SageMaker
     class AIRecommendationComputeSpec < Struct.new(
       :instance_types,
       :capacity_reservation_config,
+      :cluster_config,
       :resource_limits)
       SENSITIVE = []
       include Aws::Structure
@@ -579,7 +661,8 @@ module Aws::SageMaker
     #   it may be omitted for `ttft-ms` and `request-latency-ms`, where it
     #   defaults to `p50`, and is omitted for every other metric; the valid
     #   values are listed on `AIRecommendationStat`. Elsewhere, including on
-    #   a job with `AdapterSource`, it is required whenever `Target` is set.
+    #   a job with `ComputeSpec.ClusterConfig` (a HyperPod cluster) and on a
+    #   job with `AdapterSource`, it is required whenever `Target` is set.
     #   @return [String]
     #
     # @!attribute [rw] target
@@ -590,7 +673,11 @@ module Aws::SageMaker
     #   floor, as each metric's documentation states. A `Target` on
     #   `throughput` or `cost` is rejected there; use `requests-per-second`
     #   or `cost-per-million-tokens`. One numeric target is supported for
-    #   now. With a `concurrency` value in the workload config, each
+    #   now. A job with `ComputeSpec.ClusterConfig` (a HyperPod cluster)
+    #   doesn't support numeric performance targets yet: there a single
+    #   constraint on `ttft-ms`, `throughput`, or `cost` keeps its `Target`
+    #   unapplied, as before, and any other numeric performance target is
+    #   rejected. With a `concurrency` value in the workload config, each
     #   configuration is judged at that load, on a deployment sized to carry
     #   it: latency per copy at each measured level, rates and cost at the
     #   stated load, or at the deployment's full capacity when it carries
@@ -860,6 +947,26 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # A limit on the number of cluster nodes of one instance type that a job
+    # can use.
+    #
+    # @!attribute [rw] selector
+    #   The cluster nodes that the limit applies to.
+    #   @return [Types::AIRecommendationNodeSelector]
+    #
+    # @!attribute [rw] max_nodes
+    #   The maximum number of nodes that the job can use at one time.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AIRecommendationNodeLimit AWS API Documentation
+    #
+    class AIRecommendationNodeLimit < Struct.new(
+      :selector,
+      :max_nodes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Selects instances by instance type.
     #
     # @!attribute [rw] instance_type
@@ -1052,8 +1159,10 @@ module Aws::SageMaker
     # @!attribute [rw] accelerator_limits
     #   The most accelerator devices a recommended deployment may use, per
     #   instance type. Each instance type may appear at most once and, when
-    #   `InstanceTypes` is set, must be one of them. An instance type with
-    #   no entry has no limit. Absent means no limit.
+    #   `InstanceTypes` is set, must be one of them. On a cluster job it
+    #   must be the instance type
+    #   `ClusterConfig.ComputeAllowance.NodeLimits` selects. An instance
+    #   type with no entry has no limit. Absent means no limit.
     #   @return [Array<Types::AIRecommendationAcceleratorLimit>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AIRecommendationResourceLimits AWS API Documentation
@@ -10556,7 +10665,8 @@ module Aws::SageMaker
     #
     # @!attribute [rw] role_arn
     #   The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    #   SageMaker AI to perform tasks on your behalf.
+    #   SageMaker AI to perform tasks on your behalf. You must use a role in
+    #   your account.
     #   @return [String]
     #
     # @!attribute [rw] inference_specification
@@ -10580,7 +10690,8 @@ module Aws::SageMaker
     #   can specify up to 3 instance types to consider, and optionally
     #   provide capacity reservation configuration. Use `ResourceLimits` to
     #   cap the accelerator devices that a recommended deployment can use on
-    #   each instance type.
+    #   each instance type. To run the job on a SageMaker HyperPod cluster,
+    #   use `ClusterConfig`.
     #   @return [Types::AIRecommendationComputeSpec]
     #
     # @!attribute [rw] adapter_source

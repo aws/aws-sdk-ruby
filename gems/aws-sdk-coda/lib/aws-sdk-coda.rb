@@ -55,7 +55,7 @@ module Aws::CODA
   autoload :EndpointProvider, 'aws-sdk-coda/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-coda/endpoints'
 
-  GEM_VERSION = '1.1.0'
+  GEM_VERSION = '1.2.0'
 
 end
 

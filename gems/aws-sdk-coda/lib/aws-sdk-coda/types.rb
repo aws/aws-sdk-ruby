@@ -26,10 +26,10 @@ module Aws::CODA
     #   The acknowledgments that you make when accepting the delegation. The
     #   list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the
     #   request fails. By providing this value, you confirm that you have
-    #   reviewed the request description and the underlying policies, and
-    #   that you understand the scope of access being granted. You
-    #   understand that you are responsible for all actions taken by the
-    #   delegated party using credentials issued under this delegation.
+    #   reviewed the delegation and the underlying policies, and that you
+    #   understand the scope of access being granted. You understand that
+    #   you are responsible for all actions taken by the delegated party
+    #   using credentials issued under this delegation.
     #   @return [Array<String>]
     #
     # @!attribute [rw] capability_parameters
@@ -353,12 +353,6 @@ module Aws::CODA
     #   The status of the grant.
     #   @return [String]
     #
-    # @!attribute [rw] expires_at
-    #   The delegation's expiration date and time when the grant was
-    #   created. A renewal does not update this value; for the current
-    #   expiration, see the delegation's `ExpiresAt`.
-    #   @return [Time]
-    #
     # @!attribute [rw] created_at
     #   The date and time when the grant was created.
     #   @return [Time]
@@ -389,7 +383,6 @@ module Aws::CODA
       :linked_account_arn,
       :type,
       :status,
-      :expires_at,
       :created_at,
       :updated_at,
       :role_arn,
@@ -428,12 +421,6 @@ module Aws::CODA
     #   The status of the grant.
     #   @return [String]
     #
-    # @!attribute [rw] expires_at
-    #   The delegation's expiration date and time when the grant was
-    #   created. A renewal does not update this value; for the current
-    #   expiration, see the delegation's `ExpiresAt`.
-    #   @return [Time]
-    #
     # @!attribute [rw] created_at
     #   The date and time when the grant was created.
     #   @return [Time]
@@ -451,7 +438,6 @@ module Aws::CODA
       :linked_account_arn,
       :type,
       :status,
-      :expires_at,
       :created_at,
       :updated_at)
       SENSITIVE = []
@@ -652,8 +638,9 @@ module Aws::CODA
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   A description of the capability, shown to the customer in each
-    #   delegation that includes the capability.
+    #   A description of the capability. In a delegation that includes the
+    #   capability, it is returned only to the service provider that created
+    #   the delegation.
     #   @return [String]
     #
     # @!attribute [rw] default_role_name
@@ -749,12 +736,10 @@ module Aws::CODA
     #   inclusive.
     #   @return [Time]
     #
-    # @!attribute [rw] message
-    #   A message delivered to the customer with the offer.
-    #   @return [String]
-    #
     # @!attribute [rw] description
-    #   A description of the delegation, shown to the customer.
+    #   A description of the delegation. It is returned only to you, the
+    #   service provider that created the delegation, and cannot be changed
+    #   after creation.
     #   @return [String]
     #
     # @!attribute [rw] capability_parameters
@@ -782,12 +767,11 @@ module Aws::CODA
       :target,
       :target_name,
       :expires_at,
-      :message,
       :description,
       :capability_parameters,
       :role_tags,
       :tags)
-      SENSITIVE = [:target_name, :message]
+      SENSITIVE = [:target_name]
       include Aws::Structure
     end
 
@@ -822,18 +806,13 @@ module Aws::CODA
     #   UTC date of the request (February 28 for a request on February 29).
     #   @return [Time]
     #
-    # @!attribute [rw] message
-    #   A message delivered to the customer with the renewal proposal.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/CreateDelegationRenewalInput AWS API Documentation
     #
     class CreateDelegationRenewalInput < Struct.new(
       :client_token,
       :delegation_arn,
-      :proposed_expires_at,
-      :message)
-      SENSITIVE = [:message]
+      :proposed_expires_at)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -897,8 +876,7 @@ module Aws::CODA
       include Aws::Structure
     end
 
-    # The permissions that a delegation provisions for one capability, shown
-    # to the customer before acceptance.
+    # The permissions that a delegation provisions for one capability.
     #
     # @!attribute [rw] capability_arn
     #   The ARN of the capability.
@@ -910,8 +888,9 @@ module Aws::CODA
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   A description of the capability, shown to the customer before
-    #   acceptance.
+    #   A description of the capability as it was when the delegation was
+    #   created. It is returned only to the service provider that created
+    #   the delegation.
     #   @return [String]
     #
     # @!attribute [rw] grant_type
@@ -1012,16 +991,6 @@ module Aws::CODA
     #   The status of the delegation.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason most recently given when the delegation was rejected or
-    #   revoked, or when a renewal was rejected.
-    #   @return [String]
-    #
-    # @!attribute [rw] description
-    #   A description of the delegation, set by the service provider and
-    #   shown to the customer. It cannot be changed after creation.
-    #   @return [String]
-    #
     # @!attribute [rw] expires_at
     #   The date and time when the delegation and its grants expire.
     #   @return [Time]
@@ -1066,16 +1035,17 @@ module Aws::CODA
     #   entire organization, or specific organizational units (OUs).
     #   @return [Types::DelegationTarget]
     #
+    # @!attribute [rw] description
+    #   A description of the delegation, set by the service provider. It is
+    #   returned only to the service provider that created the delegation
+    #   and cannot be changed after creation.
+    #   @return [String]
+    #
     # @!attribute [rw] target_name
     #   A label that the service provider assigns to the delegation's
     #   target, such as the customer's name. It is returned only to the
     #   service provider that created the delegation and cannot be changed
     #   after creation.
-    #   @return [String]
-    #
-    # @!attribute [rw] message
-    #   The message most recently delivered to the customer: from the
-    #   original offer, or the latest renewal proposal.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -1099,8 +1069,6 @@ module Aws::CODA
       :package_arn,
       :target_account_id,
       :status,
-      :status_reason,
-      :description,
       :expires_at,
       :accepted_at,
       :revoked_at,
@@ -1110,12 +1078,12 @@ module Aws::CODA
       :proposed_expires_at,
       :default_access_group_arn,
       :target,
+      :description,
       :target_name,
-      :message,
       :tags,
       :role_tags,
       :acceptance_acknowledgments)
-      SENSITIVE = [:status_reason, :target_name, :message]
+      SENSITIVE = [:target_name]
       include Aws::Structure
     end
 
@@ -1162,16 +1130,6 @@ module Aws::CODA
     #   The status of the delegation.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason most recently given when the delegation was rejected or
-    #   revoked, or when a renewal was rejected.
-    #   @return [String]
-    #
-    # @!attribute [rw] description
-    #   A description of the delegation, set by the service provider and
-    #   shown to the customer. It cannot be changed after creation.
-    #   @return [String]
-    #
     # @!attribute [rw] expires_at
     #   The date and time when the delegation and its grants expire.
     #   @return [Time]
@@ -1197,6 +1155,12 @@ module Aws::CODA
     #   remains `ACCEPTED` throughout a renewal.
     #   @return [String]
     #
+    # @!attribute [rw] description
+    #   A description of the delegation, set by the service provider. It is
+    #   returned only to the service provider that created the delegation
+    #   and cannot be changed after creation.
+    #   @return [String]
+    #
     # @!attribute [rw] target_name
     #   A label that the service provider assigns to the delegation's
     #   target, such as the customer's name. It is returned only to the
@@ -1216,17 +1180,16 @@ module Aws::CODA
       :package_arn,
       :target_account_id,
       :status,
-      :status_reason,
-      :description,
       :expires_at,
       :accepted_at,
       :revoked_at,
       :created_at,
       :updated_at,
       :renewal_status,
+      :description,
       :target_name,
       :tags)
-      SENSITIVE = [:status_reason, :target_name]
+      SENSITIVE = [:target_name]
       include Aws::Structure
     end
 
@@ -1291,16 +1254,6 @@ module Aws::CODA
     #   The status of the delegation.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason most recently given when the delegation was rejected or
-    #   revoked, or when a renewal was rejected.
-    #   @return [String]
-    #
-    # @!attribute [rw] description
-    #   A description of the delegation, set by the service provider and
-    #   shown to the customer. It cannot be changed after creation.
-    #   @return [String]
-    #
     # @!attribute [rw] expires_at
     #   The date and time when the delegation and its grants expire.
     #   @return [Time]
@@ -1343,8 +1296,6 @@ module Aws::CODA
       :package_arn,
       :target_account_id,
       :status,
-      :status_reason,
-      :description,
       :expires_at,
       :accepted_at,
       :revoked_at,
@@ -1353,7 +1304,7 @@ module Aws::CODA
       :renewal_status,
       :target,
       :acceptance_acknowledgments)
-      SENSITIVE = [:status_reason]
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -1576,8 +1527,7 @@ module Aws::CODA
     #   @return [Types::DelegationDetail]
     #
     # @!attribute [rw] capabilities
-    #   The permissions that each capability of the delegation provisions,
-    #   shown to the customer before acceptance.
+    #   The permissions that each capability of the delegation provisions.
     #   @return [Array<Types::DelegationCapability>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/GetDelegationOutput AWS API Documentation
@@ -2378,17 +2328,12 @@ module Aws::CODA
     #   The ARN of the delegation to reject.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason for rejecting the delegation.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/RejectDelegationInput AWS API Documentation
     #
     class RejectDelegationInput < Struct.new(
       :client_token,
-      :delegation_arn,
-      :status_reason)
-      SENSITIVE = [:status_reason]
+      :delegation_arn)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -2416,17 +2361,12 @@ module Aws::CODA
     #   The ARN of the delegation whose pending renewal to reject.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason for rejecting the renewal.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/RejectDelegationRenewalInput AWS API Documentation
     #
     class RejectDelegationRenewalInput < Struct.new(
       :client_token,
-      :delegation_arn,
-      :status_reason)
-      SENSITIVE = [:status_reason]
+      :delegation_arn)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -2500,17 +2440,12 @@ module Aws::CODA
     #   The ARN of the delegation to revoke.
     #   @return [String]
     #
-    # @!attribute [rw] status_reason
-    #   The reason for revoking the delegation.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/coda-2026-10-07/RevokeDelegationInput AWS API Documentation
     #
     class RevokeDelegationInput < Struct.new(
       :client_token,
-      :delegation_arn,
-      :status_reason)
-      SENSITIVE = [:status_reason]
+      :delegation_arn)
+      SENSITIVE = []
       include Aws::Structure
     end
 

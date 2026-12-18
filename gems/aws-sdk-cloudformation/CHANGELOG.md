@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.180.0 (2026-12-18)
+------------------
+
+* Feature - AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+
 1.179.0 (2026-12-17)
 ------------------
 

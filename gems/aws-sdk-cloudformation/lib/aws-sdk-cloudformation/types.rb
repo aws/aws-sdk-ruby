@@ -11610,6 +11610,12 @@ module Aws::CloudFormation
     #   stack.
     #   @return [Array<Types::OperationEntry>]
     #
+    # @!attribute [rw] alias_name
+    #   The alias that you assign to the stack, if any. You can use an alias
+    #   in place of the stack name in any CloudFormation API call that
+    #   accepts the `StackName` parameter.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/StackSummary AWS API Documentation
     #
     class StackSummary < Struct.new(
@@ -11624,7 +11630,8 @@ module Aws::CloudFormation
       :parent_id,
       :root_id,
       :drift_information,
-      :last_operations)
+      :last_operations,
+      :alias_name)
       SENSITIVE = []
       include Aws::Structure
     end

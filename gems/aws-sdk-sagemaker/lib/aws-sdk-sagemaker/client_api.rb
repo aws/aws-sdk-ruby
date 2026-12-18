@@ -52,6 +52,9 @@ module Aws::SageMaker
     AIRecommendationAcceleratorLimitList = Shapes::ListShape.new(name: 'AIRecommendationAcceleratorLimitList')
     AIRecommendationAdapterDetails = Shapes::StructureShape.new(name: 'AIRecommendationAdapterDetails')
     AIRecommendationAllowOptimization = Shapes::BooleanShape.new(name: 'AIRecommendationAllowOptimization')
+    AIRecommendationClusterArn = Shapes::StringShape.new(name: 'AIRecommendationClusterArn')
+    AIRecommendationClusterConfig = Shapes::StructureShape.new(name: 'AIRecommendationClusterConfig')
+    AIRecommendationComputeAllowance = Shapes::StructureShape.new(name: 'AIRecommendationComputeAllowance')
     AIRecommendationComputeSpec = Shapes::StructureShape.new(name: 'AIRecommendationComputeSpec')
     AIRecommendationConstraint = Shapes::StructureShape.new(name: 'AIRecommendationConstraint')
     AIRecommendationConstraintList = Shapes::ListShape.new(name: 'AIRecommendationConstraintList')
@@ -79,6 +82,10 @@ module Aws::SageMaker
     AIRecommendationMetric = Shapes::StringShape.new(name: 'AIRecommendationMetric')
     AIRecommendationMinCpuMemoryRequiredInMb = Shapes::IntegerShape.new(name: 'AIRecommendationMinCpuMemoryRequiredInMb')
     AIRecommendationModelDetails = Shapes::StructureShape.new(name: 'AIRecommendationModelDetails')
+    AIRecommendationNamespace = Shapes::StringShape.new(name: 'AIRecommendationNamespace')
+    AIRecommendationNodeCount = Shapes::IntegerShape.new(name: 'AIRecommendationNodeCount')
+    AIRecommendationNodeLimit = Shapes::StructureShape.new(name: 'AIRecommendationNodeLimit')
+    AIRecommendationNodeLimitList = Shapes::ListShape.new(name: 'AIRecommendationNodeLimitList')
     AIRecommendationNodeSelector = Shapes::StructureShape.new(name: 'AIRecommendationNodeSelector')
     AIRecommendationOptimizationConfigMap = Shapes::MapShape.new(name: 'AIRecommendationOptimizationConfigMap')
     AIRecommendationOptimizationDetail = Shapes::StructureShape.new(name: 'AIRecommendationOptimizationDetail')
@@ -94,6 +101,8 @@ module Aws::SageMaker
     AIRecommendationPriceFilterValue = Shapes::StringShape.new(name: 'AIRecommendationPriceFilterValue')
     AIRecommendationPriceServiceCode = Shapes::StringShape.new(name: 'AIRecommendationPriceServiceCode')
     AIRecommendationPriceSource = Shapes::StructureShape.new(name: 'AIRecommendationPriceSource')
+    AIRecommendationPriorityName = Shapes::StringShape.new(name: 'AIRecommendationPriorityName')
+    AIRecommendationQueueName = Shapes::StringShape.new(name: 'AIRecommendationQueueName')
     AIRecommendationResourceLimits = Shapes::StructureShape.new(name: 'AIRecommendationResourceLimits')
     AIRecommendationRoutingConfig = Shapes::StructureShape.new(name: 'AIRecommendationRoutingConfig')
     AIRecommendationRoutingStrategy = Shapes::StringShape.new(name: 'AIRecommendationRoutingStrategy')
@@ -3592,8 +3601,19 @@ module Aws::SageMaker
     AIRecommendationAdapterDetails.add_member(:s3_uris, Shapes::ShapeRef.new(shape: AIAdapterS3EntryList, required: true, location_name: "S3Uris"))
     AIRecommendationAdapterDetails.struct_class = Types::AIRecommendationAdapterDetails
 
+    AIRecommendationClusterConfig.add_member(:cluster_arn, Shapes::ShapeRef.new(shape: AIRecommendationClusterArn, required: true, location_name: "ClusterArn"))
+    AIRecommendationClusterConfig.add_member(:namespace, Shapes::ShapeRef.new(shape: AIRecommendationNamespace, required: true, location_name: "Namespace"))
+    AIRecommendationClusterConfig.add_member(:queue_name, Shapes::ShapeRef.new(shape: AIRecommendationQueueName, location_name: "QueueName"))
+    AIRecommendationClusterConfig.add_member(:priority_class_name, Shapes::ShapeRef.new(shape: AIRecommendationPriorityName, location_name: "PriorityClassName"))
+    AIRecommendationClusterConfig.add_member(:compute_allowance, Shapes::ShapeRef.new(shape: AIRecommendationComputeAllowance, required: true, location_name: "ComputeAllowance"))
+    AIRecommendationClusterConfig.struct_class = Types::AIRecommendationClusterConfig
+
+    AIRecommendationComputeAllowance.add_member(:node_limits, Shapes::ShapeRef.new(shape: AIRecommendationNodeLimitList, required: true, location_name: "NodeLimits"))
+    AIRecommendationComputeAllowance.struct_class = Types::AIRecommendationComputeAllowance
+
     AIRecommendationComputeSpec.add_member(:instance_types, Shapes::ShapeRef.new(shape: AIRecommendationInstanceTypeList, location_name: "InstanceTypes"))
     AIRecommendationComputeSpec.add_member(:capacity_reservation_config, Shapes::ShapeRef.new(shape: AICapacityReservationConfig, location_name: "CapacityReservationConfig"))
+    AIRecommendationComputeSpec.add_member(:cluster_config, Shapes::ShapeRef.new(shape: AIRecommendationClusterConfig, location_name: "ClusterConfig"))
     AIRecommendationComputeSpec.add_member(:resource_limits, Shapes::ShapeRef.new(shape: AIRecommendationResourceLimits, location_name: "ResourceLimits"))
     AIRecommendationComputeSpec.struct_class = Types::AIRecommendationComputeSpec
 
@@ -3653,6 +3673,12 @@ module Aws::SageMaker
     AIRecommendationModelDetails.add_member(:inference_specification_name, Shapes::ShapeRef.new(shape: AIInferenceSpecificationName, location_name: "InferenceSpecificationName"))
     AIRecommendationModelDetails.add_member(:instance_details, Shapes::ShapeRef.new(shape: AIRecommendationInstanceDetailList, location_name: "InstanceDetails"))
     AIRecommendationModelDetails.struct_class = Types::AIRecommendationModelDetails
+
+    AIRecommendationNodeLimit.add_member(:selector, Shapes::ShapeRef.new(shape: AIRecommendationNodeSelector, required: true, location_name: "Selector"))
+    AIRecommendationNodeLimit.add_member(:max_nodes, Shapes::ShapeRef.new(shape: AIRecommendationNodeCount, required: true, location_name: "MaxNodes"))
+    AIRecommendationNodeLimit.struct_class = Types::AIRecommendationNodeLimit
+
+    AIRecommendationNodeLimitList.member = Shapes::ShapeRef.new(shape: AIRecommendationNodeLimit)
 
     AIRecommendationNodeSelector.add_member(:instance_type, Shapes::ShapeRef.new(shape: AIRecommendationInstanceType, required: true, location_name: "InstanceType"))
     AIRecommendationNodeSelector.struct_class = Types::AIRecommendationNodeSelector

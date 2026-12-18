@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.428.0 (2026-12-18)
+------------------
+
+* Feature - Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+
 1.427.0 (2026-12-17)
 ------------------
 

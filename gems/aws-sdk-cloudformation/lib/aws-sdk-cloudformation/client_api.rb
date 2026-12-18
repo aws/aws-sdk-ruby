@@ -2434,6 +2434,7 @@ module Aws::CloudFormation
     StackSummary.add_member(:root_id, Shapes::ShapeRef.new(shape: StackId, location_name: "RootId"))
     StackSummary.add_member(:drift_information, Shapes::ShapeRef.new(shape: StackDriftInformationSummary, location_name: "DriftInformation"))
     StackSummary.add_member(:last_operations, Shapes::ShapeRef.new(shape: LastOperations, location_name: "LastOperations"))
+    StackSummary.add_member(:alias_name, Shapes::ShapeRef.new(shape: AliasName, location_name: "AliasName"))
     StackSummary.struct_class = Types::StackSummary
 
     Stacks.member = Shapes::ShapeRef.new(shape: Stack)
