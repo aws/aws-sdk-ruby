@@ -1,0 +1,46 @@
+name: zizmor
+
+# Audits the GitHub Actions workflows with zizmor (https://docs.zizmor.sh/).
+# Runs on changes to .github/, and weekly to catch findings that appear
+# without a code change (upstream tags moving, Dependabot leaving stale
+# version comments).
+on:
+  pull_request:
+    paths:
+      - '.github/**'
+  push:
+    branches:
+      - version-3
+    paths:
+      - '.github/**'
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # to check out the repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # zizmor only reads .github/; widen this if composite actions are added elsewhere.
+          sparse-checkout: .github
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Plain mode: findings fail the job. With advanced-security (the
+          # default) the action uploads SARIF and exits 0 even on findings.
+          advanced-security: false
+          annotations: true
+          # Same bar as the manual audit; the default persona suppresses most findings.
+          persona: auditor
