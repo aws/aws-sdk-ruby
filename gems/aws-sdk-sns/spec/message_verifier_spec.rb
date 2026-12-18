@@ -410,6 +410,46 @@ HqOUdKigPDHYLRo=
         end
 
       end
+
+      # Calls the scanner directly. json 3.x rejects comments and duplicate
+      # keys in JSON.parse, so specs through #authenticate! do not reach it there.
+      describe '#reject_ambiguous_json!' do
+        def scan(body)
+          verifier.send(:reject_ambiguous_json!, body)
+        end
+
+        def expect_scan_error(body, reason)
+          expect { scan(body) }.to raise_error(MessageVerifier::VerificationError, reason)
+        end
+
+        it 'raises on a // comment ended by a carriage return' do
+          expect_scan_error(%Q({"TopicArn":"forged" //\r,"TopicArn":"genuine"\n}), /comments/)
+        end
+
+        it 'raises on a /* */ comment' do
+          expect_scan_error('{"TopicArn":"a" /* x */}', /comments/)
+        end
+
+        it 'raises on a duplicate key' do
+          expect_scan_error('{"Message":"a","Message":"b"}', /duplicate keys/)
+        end
+
+        it 'raises on a duplicate key spelled with a unicode escape' do
+          expect_scan_error('{"Message":"a","\\u004dessage":"b"}', /duplicate keys/)
+        end
+
+        it 'raises on a duplicate key in a nested object' do
+          expect_scan_error('{"X":{"a":1,"a":2}}', /duplicate keys/)
+        end
+
+        it 'accepts slashes and escaped quotes inside strings' do
+          expect { scan('{"Message":"a // b /* c */ \"d\\\\","Url":"https://x/y"}') }.not_to raise_error
+        end
+
+        it 'accepts the same key in separate nested objects and arrays' do
+          expect { scan('{"a":1,"X":{"a":2,"b":[{"a":3},{"a":4}]}}') }.not_to raise_error
+        end
+      end
     end
   end
 end
