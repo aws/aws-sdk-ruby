@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Fix `Aws::S3::Client#create_bucket` modifying the params given by the caller, including a nested `:create_bucket_configuration`, when it populates the location constraint outside of `us-east-1`.
+
 1.249.0 (2026-12-17)
 ------------------
 
