@@ -50,7 +50,7 @@ module Aws
         end
 
         # aws.isVirtualHostableS3Bucket(value: string, allowSubDomains: bool) bool
-        # rubocop:disable Naming/PredicatePrefix, Style/OptionalBooleanParameter
+        # rubocop:disable-next Naming/PredicatePrefix, Style/OptionalBooleanParameter
         def is_virtual_hostable_s3_bucket?(value, allow_sub_domains = false)
           return false if value.empty?
 
@@ -63,7 +63,6 @@ module Aws
           # A single label has no dots, so it can never be an IP address.
           value.match?(VALID_S3_BUCKET)
         end
-        # rubocop:enable Naming/PredicatePrefix, Style/OptionalBooleanParameter
       end
     end
   end
