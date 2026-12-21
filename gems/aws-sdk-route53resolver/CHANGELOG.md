@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.122.0 (2026-12-21)
+------------------
+
+* Feature - Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+
 1.121.0 (2026-12-17)
 ------------------
 

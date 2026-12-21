@@ -4243,8 +4243,20 @@ module Aws::WorkSpaces
     #
     #   resp.rebuild_snapshots #=> Array
     #   resp.rebuild_snapshots[0].snapshot_time #=> Time
+    #   resp.rebuild_snapshots[0].expiration_time #=> Time
+    #   resp.rebuild_snapshots[0].snapshot_properties.property_differences #=> Array
+    #   resp.rebuild_snapshots[0].snapshot_properties.property_differences[0].property_name #=> String, one of "INSTALLED_APPLICATIONS", "PROTOCOL_COMPATIBILITY", "FIRMWARE_COMPATIBILITY"
+    #   resp.rebuild_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications #=> Array
+    #   resp.rebuild_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications[0].application_id #=> String
+    #   resp.rebuild_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications[0].display_name #=> String
     #   resp.restore_snapshots #=> Array
     #   resp.restore_snapshots[0].snapshot_time #=> Time
+    #   resp.restore_snapshots[0].expiration_time #=> Time
+    #   resp.restore_snapshots[0].snapshot_properties.property_differences #=> Array
+    #   resp.restore_snapshots[0].snapshot_properties.property_differences[0].property_name #=> String, one of "INSTALLED_APPLICATIONS", "PROTOCOL_COMPATIBILITY", "FIRMWARE_COMPATIBILITY"
+    #   resp.restore_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications #=> Array
+    #   resp.restore_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications[0].application_id #=> String
+    #   resp.restore_snapshots[0].snapshot_properties.property_differences[0].details.installed_applications.removed_applications[0].display_name #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DescribeWorkspaceSnapshots AWS API Documentation
     #
@@ -6569,6 +6581,7 @@ module Aws::WorkSpaces
     #     rebuild_workspace_requests: [ # required
     #       {
     #         workspace_id: "WorkspaceId", # required
+    #         selected_snapshot_timestamp: Time.now,
     #       },
     #     ],
     #   })
@@ -6763,12 +6776,19 @@ module Aws::WorkSpaces
     # @option params [required, String] :workspace_id
     #   The identifier of the WorkSpace.
     #
+    # @option params [Time,DateTime,Date,Integer,String] :selected_snapshot_timestamp
+    #   The time of the snapshot to restore the WorkSpace from. Use a
+    #   `SnapshotTime` value from `RestoreSnapshots` in the
+    #   `DescribeWorkspaceSnapshots` response. If you don't specify a time,
+    #   WorkSpaces restores the WorkSpace to its last known healthy state.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.restore_workspace({
     #     workspace_id: "WorkspaceId", # required
+    #     selected_snapshot_timestamp: Time.now,
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RestoreWorkspace AWS API Documentation
@@ -7578,7 +7598,7 @@ module Aws::WorkSpaces
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-workspaces'
-      context[:gem_version] = '1.185.0'
+      context[:gem_version] = '1.186.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

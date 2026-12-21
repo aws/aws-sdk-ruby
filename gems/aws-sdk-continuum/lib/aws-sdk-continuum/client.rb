@@ -1455,6 +1455,7 @@ module Aws::Continuum
     #           redirect_url: "RedirectUrl",
     #         },
     #         organization_name: "GitHubOrganizationName",
+    #         access_token: "GitHubAccessToken",
     #       },
     #       gitlab: {
     #         instance_url: "GitLabInstanceUrl", # required
@@ -2221,6 +2222,7 @@ module Aws::Continuum
     #   * {Types::GetCodeFindingOutput#duplicate_of_issue_id #duplicate_of_issue_id} => String
     #   * {Types::GetCodeFindingOutput#created_issue_id #created_issue_id} => String
     #   * {Types::GetCodeFindingOutput#completed_at #completed_at} => Time
+    #   * {Types::GetCodeFindingOutput#source_repository #source_repository} => Types::CodeSourceRepository
     #   * {Types::GetCodeFindingOutput#not_pursued_reason #not_pursued_reason} => String
     #
     # @example Request syntax with placeholder values
@@ -2349,6 +2351,12 @@ module Aws::Continuum
     #   resp.duplicate_of_issue_id #=> String
     #   resp.created_issue_id #=> String
     #   resp.completed_at #=> Time
+    #   resp.source_repository.integration_id #=> String
+    #   resp.source_repository.provider #=> String, one of "GITHUB", "GITLAB", "S3"
+    #   resp.source_repository.repository #=> String
+    #   resp.source_repository.workspace_name #=> String
+    #   resp.source_repository.commit_sha #=> String
+    #   resp.source_repository.branch #=> String
     #   resp.not_pursued_reason #=> String, one of "FOCUS_MODE", "ISSUE_BUDGET"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeFinding AWS API Documentation
@@ -2370,6 +2378,7 @@ module Aws::Continuum
     #
     # @return [Types::GetCodeIssueOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
+    #   * {Types::GetCodeIssueOutput#source_repository #source_repository} => Types::CodeSourceRepository
     #   * {Types::GetCodeIssueOutput#issue_id #issue_id} => String
     #   * {Types::GetCodeIssueOutput#issue_arn #issue_arn} => String
     #   * {Types::GetCodeIssueOutput#name #name} => String
@@ -2398,6 +2407,12 @@ module Aws::Continuum
     #
     # @example Response structure
     #
+    #   resp.source_repository.integration_id #=> String
+    #   resp.source_repository.provider #=> String, one of "GITHUB", "GITLAB", "S3"
+    #   resp.source_repository.repository #=> String
+    #   resp.source_repository.workspace_name #=> String
+    #   resp.source_repository.commit_sha #=> String
+    #   resp.source_repository.branch #=> String
     #   resp.issue_id #=> String
     #   resp.issue_arn #=> String
     #   resp.name #=> String
@@ -3314,6 +3329,12 @@ module Aws::Continuum
     #   resp.items[0].duplicate_of_issue_id #=> String
     #   resp.items[0].created_issue_id #=> String
     #   resp.items[0].completed_at #=> Time
+    #   resp.items[0].source_repository.integration_id #=> String
+    #   resp.items[0].source_repository.provider #=> String, one of "GITHUB", "GITLAB", "S3"
+    #   resp.items[0].source_repository.repository #=> String
+    #   resp.items[0].source_repository.workspace_name #=> String
+    #   resp.items[0].source_repository.commit_sha #=> String
+    #   resp.items[0].source_repository.branch #=> String
     #   resp.items[0].type #=> String, one of "CONTINUUM_CODE_VULN", "CUSTOMER_CODE_VULN"
     #   resp.items[0].title #=> String
     #   resp.items[0].severity #=> String, one of "UNKNOWN", "INFORMATIONAL", "LOW", "MEDIUM", "HIGH", "CRITICAL", "FATAL", "OTHER"
@@ -3417,6 +3438,12 @@ module Aws::Continuum
     # @example Response structure
     #
     #   resp.items #=> Array
+    #   resp.items[0].source_repository.integration_id #=> String
+    #   resp.items[0].source_repository.provider #=> String, one of "GITHUB", "GITLAB", "S3"
+    #   resp.items[0].source_repository.repository #=> String
+    #   resp.items[0].source_repository.workspace_name #=> String
+    #   resp.items[0].source_repository.commit_sha #=> String
+    #   resp.items[0].source_repository.branch #=> String
     #   resp.items[0].issue_id #=> String
     #   resp.items[0].issue_arn #=> String
     #   resp.items[0].name #=> String
@@ -5585,7 +5612,7 @@ module Aws::Continuum
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-continuum'
-      context[:gem_version] = '1.13.0'
+      context[:gem_version] = '1.14.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

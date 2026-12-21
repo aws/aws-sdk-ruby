@@ -1614,7 +1614,8 @@ module Aws
       def rebuild_workspaces: (
                                 rebuild_workspace_requests: Array[
                                   {
-                                    workspace_id: ::String
+                                    workspace_id: ::String,
+                                    selected_snapshot_timestamp: ::Time?
                                   }
                                 ]
                               ) -> _RebuildWorkspacesResponseSuccess
@@ -1670,7 +1671,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#restore_workspace-instance_method
       def restore_workspace: (
-                               workspace_id: ::String
+                               workspace_id: ::String,
+                               ?selected_snapshot_timestamp: ::Time
                              ) -> _RestoreWorkspaceResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreWorkspaceResponseSuccess
 

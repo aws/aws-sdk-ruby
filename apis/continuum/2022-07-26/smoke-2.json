@@ -1,11 +1,9 @@
 {
   "version" : 2,
   "testCases" : [ {
-    "id" : "ListEnvironmentsSuccess",
-    "operationName" : "ListEnvironments",
-    "input" : {
-      "maxResults" : 1
-    },
+    "id" : "ListSupplyChainPoliciesSuccess",
+    "operationName" : "ListSupplyChainPolicies",
+    "input" : { },
     "expectation" : {
       "success" : { }
     },
@@ -16,9 +14,11 @@
       "useAccountIdRouting" : true
     }
   }, {
-    "id" : "ListSupplyChainPoliciesSuccess",
-    "operationName" : "ListSupplyChainPolicies",
-    "input" : { },
+    "id" : "ListEnvironmentsSuccess",
+    "operationName" : "ListEnvironments",
+    "input" : {
+      "maxResults" : 1
+    },
     "expectation" : {
       "success" : { }
     },

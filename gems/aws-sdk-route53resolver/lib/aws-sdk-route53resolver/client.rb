@@ -897,6 +897,8 @@ module Aws::Route53Resolver
     end
 
     # Deletes multiple DNS Firewall rules from the specified rule group.
+    # Deleting an AutoAllowlist rule also deletes its managed domain list
+    # and the domains that you allowed.
     #
     # @option params [required, Array<Types::DeleteFirewallRuleEntry>] :delete_firewall_rule_entries
     #   The list of firewall rules to delete.
@@ -1160,9 +1162,9 @@ module Aws::Route53Resolver
     # * `FirewallRuleType` — match one of the rule-type variants:
     #   `FirewallAdvancedContentCategory`, `FirewallAdvancedThreatCategory`,
     #   `DnsThreatProtection`, `PartnerThreatProtection`, or
-    #   `AutoAllowlist`. ListFirewallRuleTypes returns the first four. The
-    #   `PartnerThreatProtection` variant requires an active Amazon Web
-    #   Services Marketplace subscription to the named partner product.
+    #   `AutoAllowlist`. The `PartnerThreatProtection` variant requires an
+    #   active Amazon Web Services Marketplace subscription to the named
+    #   partner product.
     #
     # For rules that require asynchronous provisioning (the
     # `PartnerThreatProtection` and `AutoAllowlist` rule types), the rule's
@@ -1170,10 +1172,11 @@ module Aws::Route53Resolver
     # rule is provisioned: for `PartnerThreatProtection`, when the
     # marketplace entitlement is verified, and for `AutoAllowlist`, when DNS
     # Firewall has read the look-back window of every VPC that uses the rule
-    # group, which can take hours for a rule group that many VPCs use. If
-    # provisioning fails, `Status` becomes `CREATION_FAILED` and
-    # `StatusMessage` contains a human-readable reason; the rule is then
-    # immutable and must be removed with DeleteFirewallRule.
+    # group, which can take days for a rule group that thousands of VPCs
+    # use. If provisioning of a `PartnerThreatProtection` rule fails,
+    # `Status` becomes `CREATION_FAILED` and `StatusMessage` contains a
+    # human-readable reason; the rule is then immutable and must be removed
+    # with DeleteFirewallRule.
     #
     # @option params [required, String] :creator_request_id
     #   A unique string that identifies the request and that allows you to
@@ -1365,12 +1368,12 @@ module Aws::Route53Resolver
     #     delivered through Amazon Web Services Marketplace. The selected
     #     partner must be an active subscription on the calling account.
     #
-    #   * `AutoAllowlist` — automatically observe the domains that the VPCs
-    #     associated with the rule group resolve, and allow the ones that you
-    #     approve. See AutoAllowlistConfig.
+    #   * `AutoAllowlist` — observe the DNS traffic of the VPCs that use the
+    #     rule group, through a rule group association or a Route 53 Profile,
+    #     and allow the domains that you approve. See AutoAllowlistConfig.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #
     # @return [Types::CreateFirewallRuleResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1515,9 +1518,11 @@ module Aws::Route53Resolver
 
     # Creates a Route 53 Resolver on an Outpost.
     #
-    # <note markdown="1"> This operation applies to first-generation Outposts only. On
-    # second-generation Outposts, Resolver is enabled by default and managed
-    # automatically by Amazon Web Services, so you don't need to create it.
+    # <note markdown="1"> This operation applies to first-generation Outposts only. By default,
+    # Amazon Web Services doesn't set up Resolver on second-generation
+    # Outposts. To use Resolver on a second-generation Outpost, contact
+    # Amazon Web Services Support. If your second-generation Outpost already
+    # has Resolver, it keeps it.
     #
     #  </note>
     #
@@ -1672,12 +1677,6 @@ module Aws::Route53Resolver
     # @option params [String] :outpost_arn
     #   The Amazon Resource Name (ARN) of the Outpost. If you specify this,
     #   you must also specify a value for the `PreferredInstanceType`.
-    #
-    #   <note markdown="1"> Resolver endpoints on Outposts are supported on first-generation
-    #   Outposts only. Inbound and outbound Resolver endpoints aren't
-    #   supported on second-generation Outposts.
-    #
-    #    </note>
     #
     # @option params [String] :preferred_instance_type
     #   The instance type. If you specify this, you must also specify a value
@@ -2128,6 +2127,10 @@ module Aws::Route53Resolver
     # `DeleteFirewallRule` is the only operation that succeeds against a
     # rule whose `Status` is `CREATION_FAILED`.
     #
+    # To delete an AutoAllowlist rule, identify it by
+    # `FirewallThreatProtectionId`. Deleting an AutoAllowlist rule also
+    # deletes its managed domain list and the domains that you allowed.
+    #
     # @option params [required, String] :firewall_rule_group_id
     #   The unique identifier of the firewall rule group that you want to
     #   delete the rule from.
@@ -2136,7 +2139,8 @@ module Aws::Route53Resolver
     #   The ID of the domain list that's used in the rule.
     #
     # @option params [String] :firewall_threat_protection_id
-    #   The ID that is created for a DNS Firewall Advanced rule.
+    #   The ID that is created for a DNS Firewall Advanced rule. For an
+    #   AutoAllowlist rule, use this ID to delete the rule.
     #
     # @option params [String] :qtype
     #   The DNS query type that the rule you are deleting evaluates. Allowed
@@ -3529,17 +3533,23 @@ module Aws::Route53Resolver
     #
     # @option params [String] :firewall_threat_protection_id
     #   The threat protection ID that identifies an AutoAllowlist rule.
-    #   Provide this to list an AutoAllowlist rule's domains.
+    #   Provide this to list an AutoAllowlist rule's domains. Specify either
+    #   `FirewallThreatProtectionId` or `FirewallDomainListId`, but not both.
     #
     # @option params [String] :firewall_domain_list_id
     #   The ID of the AutoAllowlist rule's managed domain list. Provide this
-    #   to list the domains that the rule currently allows.
+    #   to list the domains that the rule currently allows. Only the
+    #   AutoAllowlist rule's managed domain list is accepted. In this mode,
+    #   each returned domain includes only `DomainName`, which ends with a
+    #   trailing period (for example, `example.com.`), and you can't specify
+    #   `QueryOptions`. Specify either `FirewallThreatProtectionId` or
+    #   `FirewallDomainListId`, but not both.
     #
     # @option params [Types::ListFirewallRuleDomainsQueryOptions] :query_options
     #   Optional filters and sort order for the returned domains. If you
     #   don't specify this, the operation returns the `OBSERVED` domains
-    #   sorted by `TIME_ADDED` in descending order. See
-    #   ListFirewallRuleDomainsQueryOptions.
+    #   sorted by `TIME_ADDED` in descending order. Valid only with
+    #   `FirewallThreatProtectionId`. See ListFirewallRuleDomainsQueryOptions.
     #
     # @option params [Integer] :max_results
     #   The maximum number of domains that you want to return in a single
@@ -3759,9 +3769,6 @@ module Aws::Route53Resolver
     # product that backs it; absence of `SubscriptionInfo` means the variant
     # is fully managed by Amazon Web Services and requires no separate
     # subscription.
-    #
-    # This operation doesn't return the `AutoAllowlist` variant. Configure
-    # an AutoAllowlist rule with AutoAllowlistConfig.
     #
     # @option params [String] :rule_type
     #   An optional filter that restricts the response to a single
@@ -5307,7 +5314,7 @@ module Aws::Route53Resolver
     #     partner must be an active subscription on the calling account.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #
     #   You can't specify `FirewallRuleType` when you update an AutoAllowlist
     #   rule, even with its current values. `InitialDataTimeframeHours` and
@@ -5873,7 +5880,7 @@ module Aws::Route53Resolver
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-route53resolver'
-      context[:gem_version] = '1.121.0'
+      context[:gem_version] = '1.122.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

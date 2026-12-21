@@ -731,11 +731,8 @@ module Aws::SecurityIR
     #   @return [Integer]
     #
     # @!attribute [rw] total_findings_investigated
-    #   The total number of findings attached to an investigation during the
-    #   requested date range, before deduplicating to origin findings. This
-    #   is the wide end of the investigation flow; `findingsInvestigated` is
-    #   the deduplicated (origin-finding) subset. Optional (additive): older
-    #   producers deployed before the Clio service change will omit it.
+    #   The total number of findings investigated during the requested date
+    #   range.
     #   @return [Integer]
     #
     # @!attribute [rw] findings_investigated
@@ -763,11 +760,7 @@ module Aws::SecurityIR
     #
     # @!attribute [rw] findings_triaged_in_progress
     #   The number of findings whose triage was in progress during the
-    #   requested date range. These are findings that have been triaged but
-    #   do not yet have a triage outcome: they have not been sent to
-    #   investigation, classified as posture, or closed as a triage false
-    #   positive. Optional (additive): older producers deployed before the
-    #   Clio service change will omit it.
+    #   requested date range.
     #   @return [Integer]
     #
     # @!attribute [rw] findings_investigated_in_progress
@@ -782,10 +775,7 @@ module Aws::SecurityIR
     #
     # @!attribute [rw] posture_findings
     #   The number of findings triaged as posture or low-fidelity during the
-    #   requested date range. These are findings that were triaged out as
-    #   posture/low-fidelity (triage result "Other") rather than progressing
-    #   to an investigation. Optional (additive): older producers deployed
-    #   before the Clio service change will omit it.
+    #   requested date range.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetricsResponse AWS API Documentation

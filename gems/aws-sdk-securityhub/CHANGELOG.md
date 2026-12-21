@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.187.0 (2026-12-21)
+------------------
+
+* Feature - Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+
 1.186.0 (2026-12-17)
 ------------------
 

@@ -17,10 +17,13 @@ module Aws::ConnectHealth
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     ActivateSubscriptionInput = Shapes::StructureShape.new(name: 'ActivateSubscriptionInput')
     ActivateSubscriptionOutput = Shapes::StructureShape.new(name: 'ActivateSubscriptionOutput')
+    AllBaseSections = Shapes::StructureShape.new(name: 'AllBaseSections')
     ArtifactDetails = Shapes::StructureShape.new(name: 'ArtifactDetails')
     ArtifactSourceId = Shapes::StringShape.new(name: 'ArtifactSourceId')
     AudioChunk = Shapes::BlobShape.new(name: 'AudioChunk')
     AudioOffset = Shapes::FloatShape.new(name: 'AudioOffset')
+    BaseSectionName = Shapes::StringShape.new(name: 'BaseSectionName')
+    BaseSectionSelection = Shapes::UnionShape.new(name: 'BaseSectionSelection')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BoundedSafeString = Shapes::StringShape.new(name: 'BoundedSafeString')
     Checklist = Shapes::StructureShape.new(name: 'Checklist')
@@ -181,6 +184,7 @@ module Aws::ConnectHealth
     S3Source = Shapes::StructureShape.new(name: 'S3Source')
     S3Sources = Shapes::ListShape.new(name: 'S3Sources')
     S3Uri = Shapes::StringShape.new(name: 'S3Uri')
+    SectionNameList = Shapes::ListShape.new(name: 'SectionNameList')
     SensitiveIsoDateString = Shapes::StringShape.new(name: 'SensitiveIsoDateString')
     SensitiveMarkdownString = Shapes::StringShape.new(name: 'SensitiveMarkdownString')
     SensitiveNonEmptyString = Shapes::StringShape.new(name: 'SensitiveNonEmptyString')
@@ -233,10 +237,20 @@ module Aws::ConnectHealth
     ActivateSubscriptionOutput.add_member(:subscription, Shapes::ShapeRef.new(shape: SubscriptionDescription, location_name: "subscription"))
     ActivateSubscriptionOutput.struct_class = Types::ActivateSubscriptionOutput
 
+    AllBaseSections.struct_class = Types::AllBaseSections
+
     ArtifactDetails.add_member(:output_location, Shapes::ShapeRef.new(shape: Uri, location_name: "outputLocation"))
     ArtifactDetails.add_member(:status, Shapes::ShapeRef.new(shape: PostStreamArtifactGenerationStatus, location_name: "status"))
     ArtifactDetails.add_member(:failure_reason, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "failureReason"))
     ArtifactDetails.struct_class = Types::ArtifactDetails
+
+    BaseSectionSelection.add_member(:all_sections, Shapes::ShapeRef.new(shape: AllBaseSections, location_name: "allSections"))
+    BaseSectionSelection.add_member(:section_names, Shapes::ShapeRef.new(shape: SectionNameList, location_name: "sectionNames"))
+    BaseSectionSelection.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    BaseSectionSelection.add_member_subclass(:all_sections, Types::BaseSectionSelection::AllSections)
+    BaseSectionSelection.add_member_subclass(:section_names, Types::BaseSectionSelection::SectionNames)
+    BaseSectionSelection.add_member_subclass(:unknown, Types::BaseSectionSelection::Unknown)
+    BaseSectionSelection.struct_class = Types::BaseSectionSelection
 
     Checklist.add_member(:checklist_id, Shapes::ShapeRef.new(shape: ChecklistId, required: true, location_name: "checklistId"))
     Checklist.add_member(:items, Shapes::ShapeRef.new(shape: ChecklistItemList, required: true, location_name: "items"))
@@ -313,7 +327,8 @@ module Aws::ConnectHealth
     CreateWebAppConfiguration.struct_class = Types::CreateWebAppConfiguration
 
     CustomTemplate.add_member(:template_type, Shapes::ShapeRef.new(shape: CustomTemplateBase, required: true, location_name: "templateType"))
-    CustomTemplate.add_member(:template_instructions, Shapes::ShapeRef.new(shape: TemplateInstructions, required: true, location_name: "templateInstructions"))
+    CustomTemplate.add_member(:template_instructions, Shapes::ShapeRef.new(shape: TemplateInstructions, location_name: "templateInstructions"))
+    CustomTemplate.add_member(:base_sections_to_include, Shapes::ShapeRef.new(shape: BaseSectionSelection, location_name: "baseSectionsToInclude"))
     CustomTemplate.struct_class = Types::CustomTemplate
 
     CustomTemplateResponse.add_member(:template_type, Shapes::ShapeRef.new(shape: CustomTemplateBase, location_name: "templateType"))
@@ -713,6 +728,8 @@ module Aws::ConnectHealth
     S3Source.struct_class = Types::S3Source
 
     S3Sources.member = Shapes::ShapeRef.new(shape: S3Source)
+
+    SectionNameList.member = Shapes::ShapeRef.new(shape: BaseSectionName)
 
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "message"))
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException

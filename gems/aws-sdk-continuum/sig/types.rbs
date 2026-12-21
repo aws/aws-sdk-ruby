@@ -176,6 +176,16 @@ module Aws::Continuum
       SENSITIVE: []
     end
 
+    class CodeSourceRepository
+      attr_accessor integration_id: ::String
+      attr_accessor provider: ("GITHUB" | "GITLAB" | "S3")
+      attr_accessor repository: ::String
+      attr_accessor workspace_name: ::String
+      attr_accessor commit_sha: ::String
+      attr_accessor branch: ::String
+      SENSITIVE: []
+    end
+
     class CollectorDetails
       attr_accessor collector_data_access_role_arn: ::String
       SENSITIVE: []
@@ -619,6 +629,7 @@ module Aws::Continuum
       attr_accessor duplicate_of_issue_id: ::String
       attr_accessor created_issue_id: ::String
       attr_accessor completed_at: ::Time
+      attr_accessor source_repository: Types::CodeSourceRepository
       attr_accessor type: ("CONTINUUM_CODE_VULN" | "CUSTOMER_CODE_VULN")
       attr_accessor title: ::String
       attr_accessor severity: ("UNKNOWN" | "INFORMATIONAL" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "FATAL" | "OTHER")
@@ -724,6 +735,7 @@ module Aws::Continuum
       attr_accessor duplicate_of_issue_id: ::String
       attr_accessor created_issue_id: ::String
       attr_accessor completed_at: ::Time
+      attr_accessor source_repository: Types::CodeSourceRepository
       attr_accessor not_pursued_reason: ("FOCUS_MODE" | "ISSUE_BUDGET")
       SENSITIVE: []
     end
@@ -753,6 +765,7 @@ module Aws::Continuum
     end
 
     class GetCodeIssueOutput
+      attr_accessor source_repository: Types::CodeSourceRepository
       attr_accessor issue_id: ::String
       attr_accessor issue_arn: ::String
       attr_accessor name: ::String
@@ -949,7 +962,8 @@ module Aws::Continuum
     class GitHubConfiguration
       attr_accessor authorization: Types::GitHubAuthorizationConfiguration
       attr_accessor organization_name: ::String
-      SENSITIVE: []
+      attr_accessor access_token: ::String
+      SENSITIVE: [:access_token]
     end
 
     class GitHubDetails
@@ -1061,6 +1075,7 @@ module Aws::Continuum
     end
 
     class IssueSummary
+      attr_accessor source_repository: Types::CodeSourceRepository
       attr_accessor issue_id: ::String
       attr_accessor issue_arn: ::String
       attr_accessor name: ::String

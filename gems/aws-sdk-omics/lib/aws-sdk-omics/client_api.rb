@@ -492,6 +492,7 @@ module Aws::Omics
     RunResourceDigest = Shapes::StringShape.new(name: 'RunResourceDigest')
     RunResourceDigestKey = Shapes::StringShape.new(name: 'RunResourceDigestKey')
     RunResourceDigests = Shapes::MapShape.new(name: 'RunResourceDigests')
+    RunResourceDigestsPresignedUrl = Shapes::StringShape.new(name: 'RunResourceDigestsPresignedUrl')
     RunRetentionMode = Shapes::StringShape.new(name: 'RunRetentionMode')
     RunRoleArn = Shapes::StringShape.new(name: 'RunRoleArn')
     RunSettingId = Shapes::StringShape.new(name: 'RunSettingId')
@@ -1579,6 +1580,7 @@ module Aws::Omics
     GetRunResponse.add_member(:output_uri_prefix_mode, Shapes::ShapeRef.new(shape: RunOutputUriPrefixMode, location_name: "outputUriPrefixMode"))
     GetRunResponse.add_member(:requester_pays_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "requesterPaysEnabled"))
     GetRunResponse.add_member(:parameters_uri, Shapes::ShapeRef.new(shape: RunParametersUriOrPresignedUrl, location_name: "parametersUri"))
+    GetRunResponse.add_member(:resource_digests_uri, Shapes::ShapeRef.new(shape: RunResourceDigestsPresignedUrl, location_name: "resourceDigestsUri"))
     GetRunResponse.struct_class = Types::GetRunResponse
 
     GetRunTaskRequest.add_member(:id, Shapes::ShapeRef.new(shape: RunId, required: true, location: "uri", location_name: "id"))
@@ -1817,6 +1819,7 @@ module Aws::Omics
     InlineSetting.add_member(:output_bucket_owner_id, Shapes::ShapeRef.new(shape: AwsAccountId, location_name: "outputBucketOwnerId"))
     InlineSetting.add_member(:run_tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "runTags"))
     InlineSetting.add_member(:engine_settings, Shapes::ShapeRef.new(shape: EngineSettings, location_name: "engineSettings"))
+    InlineSetting.add_member(:parameters_uri, Shapes::ShapeRef.new(shape: RunParametersUri, location_name: "parametersUri"))
     InlineSetting.struct_class = Types::InlineSetting
 
     InlineSettings.member = Shapes::ShapeRef.new(shape: InlineSetting)

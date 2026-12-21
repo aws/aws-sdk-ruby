@@ -1093,7 +1093,8 @@ module Aws::Omics
       attr_accessor output_uri_prefix_mode: ("SERVICE_DEFINED" | "NONE_WITH_OVERWRITE")
       attr_accessor requester_pays_enabled: bool
       attr_accessor parameters_uri: ::String
-      SENSITIVE: []
+      attr_accessor resource_digests_uri: ::String
+      SENSITIVE: [:resource_digests_uri]
     end
 
     class GetRunTaskRequest
@@ -1371,6 +1372,7 @@ module Aws::Omics
       attr_accessor output_bucket_owner_id: ::String
       attr_accessor run_tags: ::Hash[::String, ::String]
       attr_accessor engine_settings: untyped
+      attr_accessor parameters_uri: ::String
       SENSITIVE: []
     end
 

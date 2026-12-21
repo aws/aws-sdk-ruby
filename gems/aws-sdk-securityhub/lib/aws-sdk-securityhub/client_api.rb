@@ -58,6 +58,14 @@ module Aws::SecurityHub
     AssociationStateDetails = Shapes::StructureShape.new(name: 'AssociationStateDetails')
     AssociationStatus = Shapes::StringShape.new(name: 'AssociationStatus')
     AssociationType = Shapes::StringShape.new(name: 'AssociationType')
+    AutoDeploymentMode = Shapes::StringShape.new(name: 'AutoDeploymentMode')
+    AutoDeploymentOrganizationalUnitId = Shapes::StringShape.new(name: 'AutoDeploymentOrganizationalUnitId')
+    AutoDeploymentOrganizationalUnitIdList = Shapes::ListShape.new(name: 'AutoDeploymentOrganizationalUnitIdList')
+    AutoDeploymentRegion = Shapes::StringShape.new(name: 'AutoDeploymentRegion')
+    AutoDeploymentRegionList = Shapes::ListShape.new(name: 'AutoDeploymentRegionList')
+    AutoDeploymentResourceArn = Shapes::StringShape.new(name: 'AutoDeploymentResourceArn')
+    AutoDeploymentResourceId = Shapes::StringShape.new(name: 'AutoDeploymentResourceId')
+    AutoDeploymentStatusReason = Shapes::StringShape.new(name: 'AutoDeploymentStatusReason')
     AutoEnableStandards = Shapes::StringShape.new(name: 'AutoEnableStandards')
     AutomationRulesAction = Shapes::StructureShape.new(name: 'AutomationRulesAction')
     AutomationRulesActionListV2 = Shapes::ListShape.new(name: 'AutomationRulesActionListV2')
@@ -774,6 +782,8 @@ module Aws::SecurityHub
     BooleanFilterList = Shapes::ListShape.new(name: 'BooleanFilterList')
     CancelExportJobV2Request = Shapes::StructureShape.new(name: 'CancelExportJobV2Request')
     CancelExportJobV2Response = Shapes::StructureShape.new(name: 'CancelExportJobV2Response')
+    CapabilityId = Shapes::StringShape.new(name: 'CapabilityId')
+    CapabilityVersion = Shapes::StringShape.new(name: 'CapabilityVersion')
     CategoryList = Shapes::ListShape.new(name: 'CategoryList')
     Cell = Shapes::StructureShape.new(name: 'Cell')
     Cells = Shapes::ListShape.new(name: 'Cells')
@@ -831,6 +841,10 @@ module Aws::SecurityHub
     CreateInsightResponse = Shapes::StructureShape.new(name: 'CreateInsightResponse')
     CreateMembersRequest = Shapes::StructureShape.new(name: 'CreateMembersRequest')
     CreateMembersResponse = Shapes::StructureShape.new(name: 'CreateMembersResponse')
+    CreateProviderDeploymentRequest = Shapes::StructureShape.new(name: 'CreateProviderDeploymentRequest')
+    CreateProviderDeploymentResponse = Shapes::StructureShape.new(name: 'CreateProviderDeploymentResponse')
+    CreateProviderTenantRequest = Shapes::StructureShape.new(name: 'CreateProviderTenantRequest')
+    CreateProviderTenantResponse = Shapes::StructureShape.new(name: 'CreateProviderTenantResponse')
     CreateTicketV2Request = Shapes::StructureShape.new(name: 'CreateTicketV2Request')
     CreateTicketV2Response = Shapes::StructureShape.new(name: 'CreateTicketV2Response')
     Criteria = Shapes::UnionShape.new(name: 'Criteria')
@@ -838,6 +852,7 @@ module Aws::SecurityHub
     CriticalitySourceList = Shapes::ListShape.new(name: 'CriticalitySourceList')
     CriticalitySourceType = Shapes::StringShape.new(name: 'CriticalitySourceType')
     CrossAccountMaxResults = Shapes::IntegerShape.new(name: 'CrossAccountMaxResults')
+    CrossAccountRoleArnList = Shapes::ListShape.new(name: 'CrossAccountRoleArnList')
     CspmConnectorProviderName = Shapes::StringShape.new(name: 'CspmConnectorProviderName')
     CspmConnectorStatus = Shapes::StringShape.new(name: 'CspmConnectorStatus')
     CspmConnectorSummary = Shapes::StructureShape.new(name: 'CspmConnectorSummary')
@@ -851,6 +866,7 @@ module Aws::SecurityHub
     CustomDataIdentifiersDetections = Shapes::StructureShape.new(name: 'CustomDataIdentifiersDetections')
     CustomDataIdentifiersDetectionsList = Shapes::ListShape.new(name: 'CustomDataIdentifiersDetectionsList')
     CustomDataIdentifiersResult = Shapes::StructureShape.new(name: 'CustomDataIdentifiersResult')
+    CustomerAccountId = Shapes::StringShape.new(name: 'CustomerAccountId')
     CustomizableProperties = Shapes::ListShape.new(name: 'CustomizableProperties')
     Cvss = Shapes::StructureShape.new(name: 'Cvss')
     CvssList = Shapes::ListShape.new(name: 'CvssList')
@@ -882,6 +898,16 @@ module Aws::SecurityHub
     DeleteInvitationsResponse = Shapes::StructureShape.new(name: 'DeleteInvitationsResponse')
     DeleteMembersRequest = Shapes::StructureShape.new(name: 'DeleteMembersRequest')
     DeleteMembersResponse = Shapes::StructureShape.new(name: 'DeleteMembersResponse')
+    DeleteProviderDeploymentRequest = Shapes::StructureShape.new(name: 'DeleteProviderDeploymentRequest')
+    DeleteProviderDeploymentResponse = Shapes::StructureShape.new(name: 'DeleteProviderDeploymentResponse')
+    DeleteProviderTenantRequest = Shapes::StructureShape.new(name: 'DeleteProviderTenantRequest')
+    DeleteProviderTenantResponse = Shapes::StructureShape.new(name: 'DeleteProviderTenantResponse')
+    DeploymentParameter = Shapes::StructureShape.new(name: 'DeploymentParameter')
+    DeploymentParameterList = Shapes::ListShape.new(name: 'DeploymentParameterList')
+    DeploymentResourceArn = Shapes::StringShape.new(name: 'DeploymentResourceArn')
+    DeploymentStatus = Shapes::StringShape.new(name: 'DeploymentStatus')
+    DeploymentTargetType = Shapes::StringShape.new(name: 'DeploymentTargetType')
+    DeploymentTargets = Shapes::StructureShape.new(name: 'DeploymentTargets')
     DescribeActionTargetsRequest = Shapes::StructureShape.new(name: 'DescribeActionTargetsRequest')
     DescribeActionTargetsResponse = Shapes::StructureShape.new(name: 'DescribeActionTargetsResponse')
     DescribeHubRequest = Shapes::StructureShape.new(name: 'DescribeHubRequest')
@@ -933,6 +959,7 @@ module Aws::SecurityHub
     EnabledSecurityControlIdentifierList = Shapes::ListShape.new(name: 'EnabledSecurityControlIdentifierList')
     EnabledStandardIdentifierList = Shapes::ListShape.new(name: 'EnabledStandardIdentifierList')
     EnablementStatus = Shapes::StringShape.new(name: 'EnablementStatus')
+    EncryptionKeyType = Shapes::StringShape.new(name: 'EncryptionKeyType')
     EnumConfigurationOptions = Shapes::StructureShape.new(name: 'EnumConfigurationOptions')
     EnumListConfigurationOptions = Shapes::StructureShape.new(name: 'EnumListConfigurationOptions')
     ExportDataType = Shapes::StringShape.new(name: 'ExportDataType')
@@ -952,6 +979,7 @@ module Aws::SecurityHub
     ExposureImpact = Shapes::StringShape.new(name: 'ExposureImpact')
     ExposureSeverity = Shapes::StringShape.new(name: 'ExposureSeverity')
     ExternalIntegrationConfiguration = Shapes::StructureShape.new(name: 'ExternalIntegrationConfiguration')
+    FailedReason = Shapes::StringShape.new(name: 'FailedReason')
     FeatureDetail = Shapes::StructureShape.new(name: 'FeatureDetail')
     FeatureName = Shapes::StringShape.new(name: 'FeatureName')
     FeatureNameKey = Shapes::StringShape.new(name: 'FeatureNameKey')
@@ -1047,6 +1075,10 @@ module Aws::SecurityHub
     GetMasterAccountResponse = Shapes::StructureShape.new(name: 'GetMasterAccountResponse')
     GetMembersRequest = Shapes::StructureShape.new(name: 'GetMembersRequest')
     GetMembersResponse = Shapes::StructureShape.new(name: 'GetMembersResponse')
+    GetProviderDeploymentRequest = Shapes::StructureShape.new(name: 'GetProviderDeploymentRequest')
+    GetProviderDeploymentResponse = Shapes::StructureShape.new(name: 'GetProviderDeploymentResponse')
+    GetProviderTenantRequest = Shapes::StructureShape.new(name: 'GetProviderTenantRequest')
+    GetProviderTenantResponse = Shapes::StructureShape.new(name: 'GetProviderTenantResponse')
     GetRecommendedPolicyV2Request = Shapes::StructureShape.new(name: 'GetRecommendedPolicyV2Request')
     GetRecommendedPolicyV2Response = Shapes::StructureShape.new(name: 'GetRecommendedPolicyV2Response')
     GetRemediationsV2Request = Shapes::StructureShape.new(name: 'GetRemediationsV2Request')
@@ -1078,6 +1110,7 @@ module Aws::SecurityHub
     HealthIssue = Shapes::StructureShape.new(name: 'HealthIssue')
     HealthIssueCode = Shapes::StringShape.new(name: 'HealthIssueCode')
     HealthIssueList = Shapes::ListShape.new(name: 'HealthIssueList')
+    IamRoleArn = Shapes::StringShape.new(name: 'IamRoleArn')
     IcmpTypeCode = Shapes::StructureShape.new(name: 'IcmpTypeCode')
     ImportFindingsError = Shapes::StructureShape.new(name: 'ImportFindingsError')
     ImportFindingsErrorList = Shapes::ListShape.new(name: 'ImportFindingsErrorList')
@@ -1115,8 +1148,12 @@ module Aws::SecurityHub
     JiraCloudUpdateConfiguration = Shapes::StructureShape.new(name: 'JiraCloudUpdateConfiguration')
     KbArticle = Shapes::StructureShape.new(name: 'KbArticle')
     KbArticleList = Shapes::ListShape.new(name: 'KbArticleList')
+    KeyValuePairKey = Shapes::StringShape.new(name: 'KeyValuePairKey')
+    KeyValuePairValue = Shapes::StringShape.new(name: 'KeyValuePairValue')
     KeywordFilter = Shapes::StructureShape.new(name: 'KeywordFilter')
     KeywordFilterList = Shapes::ListShape.new(name: 'KeywordFilterList')
+    KmsEncryptionKeyId = Shapes::StringShape.new(name: 'KmsEncryptionKeyId')
+    KmsKeyArn = Shapes::StringShape.new(name: 'KmsKeyArn')
     LimitExceededException = Shapes::StructureShape.new(name: 'LimitExceededException')
     ListAggregatorsV2Request = Shapes::StructureShape.new(name: 'ListAggregatorsV2Request')
     ListAggregatorsV2Response = Shapes::StructureShape.new(name: 'ListAggregatorsV2Response')
@@ -1148,6 +1185,10 @@ module Aws::SecurityHub
     ListMembersResponse = Shapes::StructureShape.new(name: 'ListMembersResponse')
     ListOrganizationAdminAccountsRequest = Shapes::StructureShape.new(name: 'ListOrganizationAdminAccountsRequest')
     ListOrganizationAdminAccountsResponse = Shapes::StructureShape.new(name: 'ListOrganizationAdminAccountsResponse')
+    ListProviderDeploymentsRequest = Shapes::StructureShape.new(name: 'ListProviderDeploymentsRequest')
+    ListProviderDeploymentsResponse = Shapes::StructureShape.new(name: 'ListProviderDeploymentsResponse')
+    ListProviderTenantsRequest = Shapes::StructureShape.new(name: 'ListProviderTenantsRequest')
+    ListProviderTenantsResponse = Shapes::StructureShape.new(name: 'ListProviderTenantsResponse')
     ListSecurityControlDefinitionsRequest = Shapes::StructureShape.new(name: 'ListSecurityControlDefinitionsRequest')
     ListSecurityControlDefinitionsResponse = Shapes::StructureShape.new(name: 'ListSecurityControlDefinitionsResponse')
     ListStandardsControlAssociationsRequest = Shapes::StructureShape.new(name: 'ListStandardsControlAssociationsRequest')
@@ -1167,6 +1208,7 @@ module Aws::SecurityHub
     MaxStatisticResults = Shapes::IntegerShape.new(name: 'MaxStatisticResults')
     Member = Shapes::StructureShape.new(name: 'Member')
     MemberList = Shapes::ListShape.new(name: 'MemberList')
+    MessageId = Shapes::StringShape.new(name: 'MessageId')
     MetadataUidList = Shapes::ListShape.new(name: 'MetadataUidList')
     Network = Shapes::StructureShape.new(name: 'Network')
     NetworkAutonomousSystem = Shapes::StructureShape.new(name: 'NetworkAutonomousSystem')
@@ -1235,6 +1277,7 @@ module Aws::SecurityHub
     PortRangeList = Shapes::ListShape.new(name: 'PortRangeList')
     ProcessDetails = Shapes::StructureShape.new(name: 'ProcessDetails')
     Product = Shapes::StructureShape.new(name: 'Product')
+    ProductId = Shapes::StringShape.new(name: 'ProductId')
     ProductSubscriptionArnList = Shapes::ListShape.new(name: 'ProductSubscriptionArnList')
     ProductV2 = Shapes::StructureShape.new(name: 'ProductV2')
     ProductsList = Shapes::ListShape.new(name: 'ProductsList')
@@ -1242,9 +1285,18 @@ module Aws::SecurityHub
     PropagatingVgwSetDetails = Shapes::StructureShape.new(name: 'PropagatingVgwSetDetails')
     PropagatingVgwSetList = Shapes::ListShape.new(name: 'PropagatingVgwSetList')
     ProviderConfiguration = Shapes::UnionShape.new(name: 'ProviderConfiguration')
+    ProviderDeploymentSummary = Shapes::StructureShape.new(name: 'ProviderDeploymentSummary')
+    ProviderDeploymentSummaryList = Shapes::ListShape.new(name: 'ProviderDeploymentSummaryList')
     ProviderDetail = Shapes::UnionShape.new(name: 'ProviderDetail')
+    ProviderParameter = Shapes::StructureShape.new(name: 'ProviderParameter')
+    ProviderParameterList = Shapes::ListShape.new(name: 'ProviderParameterList')
     ProviderSummary = Shapes::StructureShape.new(name: 'ProviderSummary')
+    ProviderTenantSummary = Shapes::StructureShape.new(name: 'ProviderTenantSummary')
+    ProviderTenantSummaryList = Shapes::ListShape.new(name: 'ProviderTenantSummaryList')
     ProviderUpdateConfiguration = Shapes::UnionShape.new(name: 'ProviderUpdateConfiguration')
+    ProvisioningStatus = Shapes::StringShape.new(name: 'ProvisioningStatus')
+    PutProviderParametersRequest = Shapes::StructureShape.new(name: 'PutProviderParametersRequest')
+    PutProviderParametersResponse = Shapes::StructureShape.new(name: 'PutProviderParametersResponse')
     Range = Shapes::StructureShape.new(name: 'Range')
     Ranges = Shapes::ListShape.new(name: 'Ranges')
     RatioScale = Shapes::IntegerShape.new(name: 'RatioScale')
@@ -1403,6 +1455,7 @@ module Aws::SecurityHub
     SensitiveDataDetectionsList = Shapes::ListShape.new(name: 'SensitiveDataDetectionsList')
     SensitiveDataResult = Shapes::StructureShape.new(name: 'SensitiveDataResult')
     SensitiveDataResultList = Shapes::ListShape.new(name: 'SensitiveDataResultList')
+    SensitiveKeyValuePairValue = Shapes::StringShape.new(name: 'SensitiveKeyValuePairValue')
     Sequence = Shapes::StructureShape.new(name: 'Sequence')
     ServiceNowDetail = Shapes::StructureShape.new(name: 'ServiceNowDetail')
     ServiceNowProviderConfiguration = Shapes::StructureShape.new(name: 'ServiceNowProviderConfiguration')
@@ -1466,6 +1519,8 @@ module Aws::SecurityHub
     StartConfigurationPolicyDisassociationResponse = Shapes::StructureShape.new(name: 'StartConfigurationPolicyDisassociationResponse')
     StartExportJobV2Request = Shapes::StructureShape.new(name: 'StartExportJobV2Request')
     StartExportJobV2Response = Shapes::StructureShape.new(name: 'StartExportJobV2Response')
+    StartProviderDeploymentRequest = Shapes::StructureShape.new(name: 'StartProviderDeploymentRequest')
+    StartProviderDeploymentResponse = Shapes::StructureShape.new(name: 'StartProviderDeploymentResponse')
     StatelessCustomActionDefinition = Shapes::StructureShape.new(name: 'StatelessCustomActionDefinition')
     StatelessCustomPublishMetricAction = Shapes::StructureShape.new(name: 'StatelessCustomPublishMetricAction')
     StatelessCustomPublishMetricActionDimension = Shapes::StructureShape.new(name: 'StatelessCustomPublishMetricActionDimension')
@@ -1487,6 +1542,9 @@ module Aws::SecurityHub
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     Target = Shapes::UnionShape.new(name: 'Target')
     TargetType = Shapes::StringShape.new(name: 'TargetType')
+    TenantDataItem = Shapes::StructureShape.new(name: 'TenantDataItem')
+    TenantDataList = Shapes::ListShape.new(name: 'TenantDataList')
+    TenantStatus = Shapes::StringShape.new(name: 'TenantStatus')
     Threat = Shapes::StructureShape.new(name: 'Threat')
     ThreatIntelIndicator = Shapes::StructureShape.new(name: 'ThreatIntelIndicator')
     ThreatIntelIndicatorCategory = Shapes::StringShape.new(name: 'ThreatIntelIndicatorCategory')
@@ -1537,6 +1595,10 @@ module Aws::SecurityHub
     UpdateInsightResponse = Shapes::StructureShape.new(name: 'UpdateInsightResponse')
     UpdateOrganizationConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateOrganizationConfigurationRequest')
     UpdateOrganizationConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateOrganizationConfigurationResponse')
+    UpdateProviderDeploymentRequest = Shapes::StructureShape.new(name: 'UpdateProviderDeploymentRequest')
+    UpdateProviderDeploymentResponse = Shapes::StructureShape.new(name: 'UpdateProviderDeploymentResponse')
+    UpdateProviderTenantRequest = Shapes::StructureShape.new(name: 'UpdateProviderTenantRequest')
+    UpdateProviderTenantResponse = Shapes::StructureShape.new(name: 'UpdateProviderTenantResponse')
     UpdateSecurityControlRequest = Shapes::StructureShape.new(name: 'UpdateSecurityControlRequest')
     UpdateSecurityControlResponse = Shapes::StructureShape.new(name: 'UpdateSecurityControlResponse')
     UpdateSecurityHubConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateSecurityHubConfigurationRequest')
@@ -1712,6 +1774,10 @@ module Aws::SecurityHub
     AssociationStateDetails.add_member(:state, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "State"))
     AssociationStateDetails.add_member(:status_message, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "StatusMessage"))
     AssociationStateDetails.struct_class = Types::AssociationStateDetails
+
+    AutoDeploymentOrganizationalUnitIdList.member = Shapes::ShapeRef.new(shape: AutoDeploymentOrganizationalUnitId)
+
+    AutoDeploymentRegionList.member = Shapes::ShapeRef.new(shape: AutoDeploymentRegion)
 
     AutomationRulesAction.add_member(:type, Shapes::ShapeRef.new(shape: AutomationRulesActionType, location_name: "Type"))
     AutomationRulesAction.add_member(:finding_fields_update, Shapes::ShapeRef.new(shape: AutomationRulesFindingFieldsUpdate, location_name: "FindingFieldsUpdate"))
@@ -5975,6 +6041,59 @@ module Aws::SecurityHub
     CreateMembersResponse.add_member(:unprocessed_accounts, Shapes::ShapeRef.new(shape: ResultList, location_name: "UnprocessedAccounts"))
     CreateMembersResponse.struct_class = Types::CreateMembersResponse
 
+    CreateProviderDeploymentRequest.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    CreateProviderDeploymentRequest.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    CreateProviderDeploymentRequest.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, required: true, location_name: "DeploymentTargets"))
+    CreateProviderDeploymentRequest.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, required: true, location_name: "TargetRegions"))
+    CreateProviderDeploymentRequest.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, location_name: "DeploymentParameters"))
+    CreateProviderDeploymentRequest.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, location_name: "AutoDeploymentMode"))
+    CreateProviderDeploymentRequest.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "InvokerRoleArn"))
+    CreateProviderDeploymentRequest.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    CreateProviderDeploymentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateProviderDeploymentRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    CreateProviderDeploymentRequest.struct_class = Types::CreateProviderDeploymentRequest
+
+    CreateProviderDeploymentResponse.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    CreateProviderDeploymentResponse.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    CreateProviderDeploymentResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    CreateProviderDeploymentResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    CreateProviderDeploymentResponse.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    CreateProviderDeploymentResponse.add_member(:capability_version, Shapes::ShapeRef.new(shape: CapabilityVersion, required: true, location_name: "CapabilityVersion"))
+    CreateProviderDeploymentResponse.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, required: true, location_name: "DeploymentTargets"))
+    CreateProviderDeploymentResponse.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, required: true, location_name: "TargetRegions"))
+    CreateProviderDeploymentResponse.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, required: true, location_name: "DeploymentParameters"))
+    CreateProviderDeploymentResponse.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, required: true, location_name: "AutoDeploymentMode"))
+    CreateProviderDeploymentResponse.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "InvokerRoleArn"))
+    CreateProviderDeploymentResponse.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    CreateProviderDeploymentResponse.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    CreateProviderDeploymentResponse.add_member(:deployment_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "DeploymentStatusReason"))
+    CreateProviderDeploymentResponse.add_member(:deployment_resource_arn, Shapes::ShapeRef.new(shape: DeploymentResourceArn, location_name: "DeploymentResourceArn"))
+    CreateProviderDeploymentResponse.add_member(:deployment_request_token, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "DeploymentRequestToken"))
+    CreateProviderDeploymentResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    CreateProviderDeploymentResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    CreateProviderDeploymentResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    CreateProviderDeploymentResponse.struct_class = Types::CreateProviderDeploymentResponse
+
+    CreateProviderTenantRequest.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    CreateProviderTenantRequest.add_member(:tenant_data, Shapes::ShapeRef.new(shape: TenantDataList, location_name: "TenantData"))
+    CreateProviderTenantRequest.add_member(:kms_encryption_key_id, Shapes::ShapeRef.new(shape: KmsEncryptionKeyId, location_name: "KmsEncryptionKeyId"))
+    CreateProviderTenantRequest.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, location_name: "EncryptionKeyType"))
+    CreateProviderTenantRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateProviderTenantRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    CreateProviderTenantRequest.struct_class = Types::CreateProviderTenantRequest
+
+    CreateProviderTenantResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    CreateProviderTenantResponse.add_member(:tenant_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "TenantArn"))
+    CreateProviderTenantResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    CreateProviderTenantResponse.add_member(:tenant_data, Shapes::ShapeRef.new(shape: TenantDataList, required: true, location_name: "TenantData"))
+    CreateProviderTenantResponse.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, required: true, location_name: "EncryptionKeyType"))
+    CreateProviderTenantResponse.add_member(:kms_encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsEncryptionKeyArn"))
+    CreateProviderTenantResponse.add_member(:tenant_status, Shapes::ShapeRef.new(shape: TenantStatus, required: true, location_name: "TenantStatus"))
+    CreateProviderTenantResponse.add_member(:tenant_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "TenantStatusReason"))
+    CreateProviderTenantResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    CreateProviderTenantResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    CreateProviderTenantResponse.struct_class = Types::CreateProviderTenantResponse
+
     CreateTicketV2Request.add_member(:connector_id, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "ConnectorId"))
     CreateTicketV2Request.add_member(:finding_metadata_uid, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "FindingMetadataUid"))
     CreateTicketV2Request.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
@@ -5998,6 +6117,8 @@ module Aws::SecurityHub
     CriticalitySource.struct_class = Types::CriticalitySource
 
     CriticalitySourceList.member = Shapes::ShapeRef.new(shape: CriticalitySource)
+
+    CrossAccountRoleArnList.member = Shapes::ShapeRef.new(shape: IamRoleArn)
 
     CspmConnectorSummary.add_member(:connector_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "ConnectorArn"))
     CspmConnectorSummary.add_member(:connector_id, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "ConnectorId"))
@@ -6146,6 +6267,36 @@ module Aws::SecurityHub
 
     DeleteMembersResponse.add_member(:unprocessed_accounts, Shapes::ShapeRef.new(shape: ResultList, location_name: "UnprocessedAccounts"))
     DeleteMembersResponse.struct_class = Types::DeleteMembersResponse
+
+    DeleteProviderDeploymentRequest.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "DeploymentId"))
+    DeleteProviderDeploymentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location: "querystring", location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteProviderDeploymentRequest.struct_class = Types::DeleteProviderDeploymentRequest
+
+    DeleteProviderDeploymentResponse.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    DeleteProviderDeploymentResponse.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    DeleteProviderDeploymentResponse.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    DeleteProviderDeploymentResponse.add_member(:deployment_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "DeploymentStatusReason"))
+    DeleteProviderDeploymentResponse.struct_class = Types::DeleteProviderDeploymentResponse
+
+    DeleteProviderTenantRequest.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "TenantId"))
+    DeleteProviderTenantRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location: "querystring", location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    DeleteProviderTenantRequest.struct_class = Types::DeleteProviderTenantRequest
+
+    DeleteProviderTenantResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    DeleteProviderTenantResponse.add_member(:tenant_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "TenantArn"))
+    DeleteProviderTenantResponse.add_member(:tenant_status, Shapes::ShapeRef.new(shape: TenantStatus, required: true, location_name: "TenantStatus"))
+    DeleteProviderTenantResponse.add_member(:tenant_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "TenantStatusReason"))
+    DeleteProviderTenantResponse.struct_class = Types::DeleteProviderTenantResponse
+
+    DeploymentParameter.add_member(:key, Shapes::ShapeRef.new(shape: KeyValuePairKey, required: true, location_name: "Key"))
+    DeploymentParameter.add_member(:value, Shapes::ShapeRef.new(shape: KeyValuePairValue, required: true, location_name: "Value"))
+    DeploymentParameter.struct_class = Types::DeploymentParameter
+
+    DeploymentParameterList.member = Shapes::ShapeRef.new(shape: DeploymentParameter)
+
+    DeploymentTargets.add_member(:target_type, Shapes::ShapeRef.new(shape: DeploymentTargetType, required: true, location_name: "TargetType"))
+    DeploymentTargets.add_member(:organizational_unit_ids, Shapes::ShapeRef.new(shape: AutoDeploymentOrganizationalUnitIdList, required: true, location_name: "OrganizationalUnitIds"))
+    DeploymentTargets.struct_class = Types::DeploymentTargets
 
     DescribeActionTargetsRequest.add_member(:action_target_arns, Shapes::ShapeRef.new(shape: ArnList, location_name: "ActionTargetArns"))
     DescribeActionTargetsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
@@ -6721,6 +6872,45 @@ module Aws::SecurityHub
     GetMembersResponse.add_member(:unprocessed_accounts, Shapes::ShapeRef.new(shape: ResultList, location_name: "UnprocessedAccounts"))
     GetMembersResponse.struct_class = Types::GetMembersResponse
 
+    GetProviderDeploymentRequest.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "DeploymentId"))
+    GetProviderDeploymentRequest.struct_class = Types::GetProviderDeploymentRequest
+
+    GetProviderDeploymentResponse.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    GetProviderDeploymentResponse.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    GetProviderDeploymentResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    GetProviderDeploymentResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    GetProviderDeploymentResponse.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    GetProviderDeploymentResponse.add_member(:capability_version, Shapes::ShapeRef.new(shape: CapabilityVersion, required: true, location_name: "CapabilityVersion"))
+    GetProviderDeploymentResponse.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, required: true, location_name: "DeploymentTargets"))
+    GetProviderDeploymentResponse.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, required: true, location_name: "TargetRegions"))
+    GetProviderDeploymentResponse.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, required: true, location_name: "DeploymentParameters"))
+    GetProviderDeploymentResponse.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, required: true, location_name: "AutoDeploymentMode"))
+    GetProviderDeploymentResponse.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "InvokerRoleArn"))
+    GetProviderDeploymentResponse.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    GetProviderDeploymentResponse.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    GetProviderDeploymentResponse.add_member(:deployment_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "DeploymentStatusReason"))
+    GetProviderDeploymentResponse.add_member(:deployment_resource_arn, Shapes::ShapeRef.new(shape: DeploymentResourceArn, location_name: "DeploymentResourceArn"))
+    GetProviderDeploymentResponse.add_member(:deployment_request_token, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "DeploymentRequestToken"))
+    GetProviderDeploymentResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    GetProviderDeploymentResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    GetProviderDeploymentResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    GetProviderDeploymentResponse.struct_class = Types::GetProviderDeploymentResponse
+
+    GetProviderTenantRequest.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "TenantId"))
+    GetProviderTenantRequest.struct_class = Types::GetProviderTenantRequest
+
+    GetProviderTenantResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    GetProviderTenantResponse.add_member(:tenant_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "TenantArn"))
+    GetProviderTenantResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    GetProviderTenantResponse.add_member(:tenant_data, Shapes::ShapeRef.new(shape: TenantDataList, required: true, location_name: "TenantData"))
+    GetProviderTenantResponse.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, required: true, location_name: "EncryptionKeyType"))
+    GetProviderTenantResponse.add_member(:kms_encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsEncryptionKeyArn"))
+    GetProviderTenantResponse.add_member(:tenant_status, Shapes::ShapeRef.new(shape: TenantStatus, required: true, location_name: "TenantStatus"))
+    GetProviderTenantResponse.add_member(:tenant_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "TenantStatusReason"))
+    GetProviderTenantResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    GetProviderTenantResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    GetProviderTenantResponse.struct_class = Types::GetProviderTenantResponse
+
     GetRecommendedPolicyV2Request.add_member(:metadata_uid, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location: "uri", location_name: "MetadataUid"))
     GetRecommendedPolicyV2Request.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
     GetRecommendedPolicyV2Request.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
@@ -7119,6 +7309,24 @@ module Aws::SecurityHub
     ListOrganizationAdminAccountsResponse.add_member(:feature, Shapes::ShapeRef.new(shape: SecurityHubFeature, location_name: "Feature"))
     ListOrganizationAdminAccountsResponse.struct_class = Types::ListOrganizationAdminAccountsResponse
 
+    ListProviderDeploymentsRequest.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, location: "querystring", location_name: "TenantId"))
+    ListProviderDeploymentsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
+    ListProviderDeploymentsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
+    ListProviderDeploymentsRequest.struct_class = Types::ListProviderDeploymentsRequest
+
+    ListProviderDeploymentsResponse.add_member(:provider_deployments, Shapes::ShapeRef.new(shape: ProviderDeploymentSummaryList, required: true, location_name: "ProviderDeployments"))
+    ListProviderDeploymentsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListProviderDeploymentsResponse.struct_class = Types::ListProviderDeploymentsResponse
+
+    ListProviderTenantsRequest.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, location: "querystring", location_name: "ProductId"))
+    ListProviderTenantsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
+    ListProviderTenantsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
+    ListProviderTenantsRequest.struct_class = Types::ListProviderTenantsRequest
+
+    ListProviderTenantsResponse.add_member(:provider_tenants, Shapes::ShapeRef.new(shape: ProviderTenantSummaryList, required: true, location_name: "ProviderTenants"))
+    ListProviderTenantsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListProviderTenantsResponse.struct_class = Types::ListProviderTenantsResponse
+
     ListSecurityControlDefinitionsRequest.add_member(:standards_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location: "querystring", location_name: "StandardsArn"))
     ListSecurityControlDefinitionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
     ListSecurityControlDefinitionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
@@ -7461,6 +7669,21 @@ module Aws::SecurityHub
     ProviderConfiguration.add_member_subclass(:unknown, Types::ProviderConfiguration::Unknown)
     ProviderConfiguration.struct_class = Types::ProviderConfiguration
 
+    ProviderDeploymentSummary.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    ProviderDeploymentSummary.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    ProviderDeploymentSummary.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    ProviderDeploymentSummary.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    ProviderDeploymentSummary.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    ProviderDeploymentSummary.add_member(:capability_version, Shapes::ShapeRef.new(shape: CapabilityVersion, required: true, location_name: "CapabilityVersion"))
+    ProviderDeploymentSummary.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    ProviderDeploymentSummary.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, required: true, location_name: "AutoDeploymentMode"))
+    ProviderDeploymentSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    ProviderDeploymentSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    ProviderDeploymentSummary.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    ProviderDeploymentSummary.struct_class = Types::ProviderDeploymentSummary
+
+    ProviderDeploymentSummaryList.member = Shapes::ShapeRef.new(shape: ProviderDeploymentSummary)
+
     ProviderDetail.add_member(:jira_cloud, Shapes::ShapeRef.new(shape: JiraCloudDetail, location_name: "JiraCloud"))
     ProviderDetail.add_member(:service_now, Shapes::ShapeRef.new(shape: ServiceNowDetail, location_name: "ServiceNow"))
     ProviderDetail.add_member(:azure, Shapes::ShapeRef.new(shape: AzureDetail, location_name: "Azure"))
@@ -7473,10 +7696,27 @@ module Aws::SecurityHub
     ProviderDetail.add_member_subclass(:unknown, Types::ProviderDetail::Unknown)
     ProviderDetail.struct_class = Types::ProviderDetail
 
+    ProviderParameter.add_member(:key, Shapes::ShapeRef.new(shape: KeyValuePairKey, required: true, location_name: "Key"))
+    ProviderParameter.add_member(:value, Shapes::ShapeRef.new(shape: SensitiveKeyValuePairValue, required: true, location_name: "Value"))
+    ProviderParameter.struct_class = Types::ProviderParameter
+
+    ProviderParameterList.member = Shapes::ShapeRef.new(shape: ProviderParameter)
+
     ProviderSummary.add_member(:provider_name, Shapes::ShapeRef.new(shape: ConnectorProviderName, location_name: "ProviderName"))
     ProviderSummary.add_member(:connector_status, Shapes::ShapeRef.new(shape: ConnectorStatus, location_name: "ConnectorStatus"))
     ProviderSummary.add_member(:provider_configuration, Shapes::ShapeRef.new(shape: ProviderDetail, location_name: "ProviderConfiguration"))
     ProviderSummary.struct_class = Types::ProviderSummary
+
+    ProviderTenantSummary.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    ProviderTenantSummary.add_member(:tenant_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "TenantArn"))
+    ProviderTenantSummary.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    ProviderTenantSummary.add_member(:tenant_status, Shapes::ShapeRef.new(shape: TenantStatus, required: true, location_name: "TenantStatus"))
+    ProviderTenantSummary.add_member(:tenant_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "TenantStatusReason"))
+    ProviderTenantSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    ProviderTenantSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    ProviderTenantSummary.struct_class = Types::ProviderTenantSummary
+
+    ProviderTenantSummaryList.member = Shapes::ShapeRef.new(shape: ProviderTenantSummary)
 
     ProviderUpdateConfiguration.add_member(:jira_cloud, Shapes::ShapeRef.new(shape: JiraCloudUpdateConfiguration, location_name: "JiraCloud"))
     ProviderUpdateConfiguration.add_member(:service_now, Shapes::ShapeRef.new(shape: ServiceNowUpdateConfiguration, location_name: "ServiceNow"))
@@ -7489,6 +7729,18 @@ module Aws::SecurityHub
     ProviderUpdateConfiguration.add_member_subclass(:gcp, Types::ProviderUpdateConfiguration::Gcp)
     ProviderUpdateConfiguration.add_member_subclass(:unknown, Types::ProviderUpdateConfiguration::Unknown)
     ProviderUpdateConfiguration.struct_class = Types::ProviderUpdateConfiguration
+
+    PutProviderParametersRequest.add_member(:message_id, Shapes::ShapeRef.new(shape: MessageId, required: true, location: "uri", location_name: "MessageId"))
+    PutProviderParametersRequest.add_member(:customer_account_id, Shapes::ShapeRef.new(shape: CustomerAccountId, required: true, location_name: "CustomerAccountId"))
+    PutProviderParametersRequest.add_member(:provisioning_status, Shapes::ShapeRef.new(shape: ProvisioningStatus, required: true, location_name: "ProvisioningStatus"))
+    PutProviderParametersRequest.add_member(:failed_reason, Shapes::ShapeRef.new(shape: FailedReason, location_name: "FailedReason"))
+    PutProviderParametersRequest.add_member(:provider_parameters, Shapes::ShapeRef.new(shape: ProviderParameterList, location_name: "ProviderParameters"))
+    PutProviderParametersRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    PutProviderParametersRequest.struct_class = Types::PutProviderParametersRequest
+
+    PutProviderParametersResponse.add_member(:message_id, Shapes::ShapeRef.new(shape: MessageId, required: true, location_name: "MessageId"))
+    PutProviderParametersResponse.add_member(:error, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "Error"))
+    PutProviderParametersResponse.struct_class = Types::PutProviderParametersResponse
 
     Range.add_member(:start, Shapes::ShapeRef.new(shape: Long, location_name: "Start"))
     Range.add_member(:end, Shapes::ShapeRef.new(shape: Long, location_name: "End"))
@@ -8397,6 +8649,31 @@ module Aws::SecurityHub
     StartExportJobV2Response.add_member(:export_job_id, Shapes::ShapeRef.new(shape: ExportJobId, required: true, location_name: "ExportJobId"))
     StartExportJobV2Response.struct_class = Types::StartExportJobV2Response
 
+    StartProviderDeploymentRequest.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "DeploymentId"))
+    StartProviderDeploymentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    StartProviderDeploymentRequest.struct_class = Types::StartProviderDeploymentRequest
+
+    StartProviderDeploymentResponse.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    StartProviderDeploymentResponse.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    StartProviderDeploymentResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    StartProviderDeploymentResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    StartProviderDeploymentResponse.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    StartProviderDeploymentResponse.add_member(:capability_version, Shapes::ShapeRef.new(shape: CapabilityVersion, required: true, location_name: "CapabilityVersion"))
+    StartProviderDeploymentResponse.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, required: true, location_name: "DeploymentTargets"))
+    StartProviderDeploymentResponse.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, required: true, location_name: "TargetRegions"))
+    StartProviderDeploymentResponse.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, required: true, location_name: "DeploymentParameters"))
+    StartProviderDeploymentResponse.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, required: true, location_name: "AutoDeploymentMode"))
+    StartProviderDeploymentResponse.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "InvokerRoleArn"))
+    StartProviderDeploymentResponse.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    StartProviderDeploymentResponse.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    StartProviderDeploymentResponse.add_member(:deployment_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "DeploymentStatusReason"))
+    StartProviderDeploymentResponse.add_member(:deployment_resource_arn, Shapes::ShapeRef.new(shape: DeploymentResourceArn, location_name: "DeploymentResourceArn"))
+    StartProviderDeploymentResponse.add_member(:deployment_request_token, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "DeploymentRequestToken"))
+    StartProviderDeploymentResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    StartProviderDeploymentResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    StartProviderDeploymentResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    StartProviderDeploymentResponse.struct_class = Types::StartProviderDeploymentResponse
+
     StatelessCustomActionDefinition.add_member(:publish_metric_action, Shapes::ShapeRef.new(shape: StatelessCustomPublishMetricAction, location_name: "PublishMetricAction"))
     StatelessCustomActionDefinition.struct_class = Types::StatelessCustomActionDefinition
 
@@ -8453,6 +8730,12 @@ module Aws::SecurityHub
     Target.add_member_subclass(:root_id, Types::Target::RootId)
     Target.add_member_subclass(:unknown, Types::Target::Unknown)
     Target.struct_class = Types::Target
+
+    TenantDataItem.add_member(:key, Shapes::ShapeRef.new(shape: KeyValuePairKey, required: true, location_name: "Key"))
+    TenantDataItem.add_member(:value, Shapes::ShapeRef.new(shape: SensitiveKeyValuePairValue, required: true, location_name: "Value"))
+    TenantDataItem.struct_class = Types::TenantDataItem
+
+    TenantDataList.member = Shapes::ShapeRef.new(shape: TenantDataItem)
 
     Threat.add_member(:name, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "Name"))
     Threat.add_member(:severity, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "Severity"))
@@ -8642,6 +8925,55 @@ module Aws::SecurityHub
     UpdateOrganizationConfigurationRequest.struct_class = Types::UpdateOrganizationConfigurationRequest
 
     UpdateOrganizationConfigurationResponse.struct_class = Types::UpdateOrganizationConfigurationResponse
+
+    UpdateProviderDeploymentRequest.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "DeploymentId"))
+    UpdateProviderDeploymentRequest.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, location_name: "DeploymentTargets"))
+    UpdateProviderDeploymentRequest.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, location_name: "TargetRegions"))
+    UpdateProviderDeploymentRequest.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, location_name: "DeploymentParameters"))
+    UpdateProviderDeploymentRequest.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, location_name: "AutoDeploymentMode"))
+    UpdateProviderDeploymentRequest.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, location_name: "InvokerRoleArn"))
+    UpdateProviderDeploymentRequest.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    UpdateProviderDeploymentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    UpdateProviderDeploymentRequest.struct_class = Types::UpdateProviderDeploymentRequest
+
+    UpdateProviderDeploymentResponse.add_member(:deployment_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "DeploymentId"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "DeploymentArn"))
+    UpdateProviderDeploymentResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    UpdateProviderDeploymentResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    UpdateProviderDeploymentResponse.add_member(:capability_id, Shapes::ShapeRef.new(shape: CapabilityId, required: true, location_name: "CapabilityId"))
+    UpdateProviderDeploymentResponse.add_member(:capability_version, Shapes::ShapeRef.new(shape: CapabilityVersion, required: true, location_name: "CapabilityVersion"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_targets, Shapes::ShapeRef.new(shape: DeploymentTargets, required: true, location_name: "DeploymentTargets"))
+    UpdateProviderDeploymentResponse.add_member(:target_regions, Shapes::ShapeRef.new(shape: AutoDeploymentRegionList, required: true, location_name: "TargetRegions"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_parameters, Shapes::ShapeRef.new(shape: DeploymentParameterList, required: true, location_name: "DeploymentParameters"))
+    UpdateProviderDeploymentResponse.add_member(:auto_deployment_mode, Shapes::ShapeRef.new(shape: AutoDeploymentMode, required: true, location_name: "AutoDeploymentMode"))
+    UpdateProviderDeploymentResponse.add_member(:invoker_role_arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "InvokerRoleArn"))
+    UpdateProviderDeploymentResponse.add_member(:cross_account_role_arns, Shapes::ShapeRef.new(shape: CrossAccountRoleArnList, location_name: "CrossAccountRoleArns"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_status, Shapes::ShapeRef.new(shape: DeploymentStatus, required: true, location_name: "DeploymentStatus"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "DeploymentStatusReason"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_resource_arn, Shapes::ShapeRef.new(shape: DeploymentResourceArn, location_name: "DeploymentResourceArn"))
+    UpdateProviderDeploymentResponse.add_member(:deployment_request_token, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "DeploymentRequestToken"))
+    UpdateProviderDeploymentResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    UpdateProviderDeploymentResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    UpdateProviderDeploymentResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    UpdateProviderDeploymentResponse.struct_class = Types::UpdateProviderDeploymentResponse
+
+    UpdateProviderTenantRequest.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location: "uri", location_name: "TenantId"))
+    UpdateProviderTenantRequest.add_member(:kms_encryption_key_id, Shapes::ShapeRef.new(shape: KmsEncryptionKeyId, location_name: "KmsEncryptionKeyId"))
+    UpdateProviderTenantRequest.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, location_name: "EncryptionKeyType"))
+    UpdateProviderTenantRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    UpdateProviderTenantRequest.struct_class = Types::UpdateProviderTenantRequest
+
+    UpdateProviderTenantResponse.add_member(:tenant_id, Shapes::ShapeRef.new(shape: AutoDeploymentResourceId, required: true, location_name: "TenantId"))
+    UpdateProviderTenantResponse.add_member(:tenant_arn, Shapes::ShapeRef.new(shape: AutoDeploymentResourceArn, required: true, location_name: "TenantArn"))
+    UpdateProviderTenantResponse.add_member(:product_id, Shapes::ShapeRef.new(shape: ProductId, required: true, location_name: "ProductId"))
+    UpdateProviderTenantResponse.add_member(:tenant_data, Shapes::ShapeRef.new(shape: TenantDataList, required: true, location_name: "TenantData"))
+    UpdateProviderTenantResponse.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, required: true, location_name: "EncryptionKeyType"))
+    UpdateProviderTenantResponse.add_member(:kms_encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsEncryptionKeyArn"))
+    UpdateProviderTenantResponse.add_member(:tenant_status, Shapes::ShapeRef.new(shape: TenantStatus, required: true, location_name: "TenantStatus"))
+    UpdateProviderTenantResponse.add_member(:tenant_status_reason, Shapes::ShapeRef.new(shape: AutoDeploymentStatusReason, location_name: "TenantStatusReason"))
+    UpdateProviderTenantResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    UpdateProviderTenantResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    UpdateProviderTenantResponse.struct_class = Types::UpdateProviderTenantResponse
 
     UpdateSecurityControlRequest.add_member(:security_control_id, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "SecurityControlId"))
     UpdateSecurityControlRequest.add_member(:parameters, Shapes::ShapeRef.new(shape: Parameters, required: true, location_name: "Parameters"))
@@ -9099,6 +9431,33 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:create_provider_deployment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateProviderDeployment"
+        o.http_method = "POST"
+        o.http_request_uri = "/providerdeployments"
+        o.input = Shapes::ShapeRef.new(shape: CreateProviderDeploymentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateProviderDeploymentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_provider_tenant, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateProviderTenant"
+        o.http_method = "POST"
+        o.http_request_uri = "/providertenants"
+        o.input = Shapes::ShapeRef.new(shape: CreateProviderTenantRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateProviderTenantResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:create_ticket_v2, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateTicketV2"
         o.http_method = "POST"
@@ -9260,6 +9619,34 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: InvalidAccessException)
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:delete_provider_deployment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteProviderDeployment"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/providerdeployments/{DeploymentId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteProviderDeploymentRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteProviderDeploymentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_provider_tenant, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteProviderTenant"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/providertenants/{TenantId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteProviderTenantRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteProviderTenantResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:describe_action_targets, Seahorse::Model::Operation.new.tap do |o|
@@ -9877,6 +10264,33 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
+      api.add_operation(:get_provider_deployment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetProviderDeployment"
+        o.http_method = "GET"
+        o.http_request_uri = "/providerdeployments/{DeploymentId}"
+        o.input = Shapes::ShapeRef.new(shape: GetProviderDeploymentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetProviderDeploymentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_provider_tenant, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetProviderTenant"
+        o.http_method = "GET"
+        o.http_request_uri = "/providertenants/{TenantId}"
+        o.input = Shapes::ShapeRef.new(shape: GetProviderTenantRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetProviderTenantResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_recommended_policy_v2, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetRecommendedPolicyV2"
         o.http_method = "GET"
@@ -10318,6 +10732,42 @@ module Aws::SecurityHub
         )
       end)
 
+      api.add_operation(:list_provider_deployments, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListProviderDeployments"
+        o.http_method = "GET"
+        o.http_request_uri = "/providerdeployments"
+        o.input = Shapes::ShapeRef.new(shape: ListProviderDeploymentsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListProviderDeploymentsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_provider_tenants, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListProviderTenants"
+        o.http_method = "GET"
+        o.http_request_uri = "/providertenants"
+        o.input = Shapes::ShapeRef.new(shape: ListProviderTenantsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListProviderTenantsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_security_control_definitions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListSecurityControlDefinitions"
         o.http_method = "GET"
@@ -10363,6 +10813,19 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: InternalException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:put_provider_parameters, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutProviderParameters"
+        o.http_method = "POST"
+        o.http_request_uri = "/providerparameters/{MessageId}"
+        o.input = Shapes::ShapeRef.new(shape: PutProviderParametersRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutProviderParametersResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:register_connector_v2, Seahorse::Model::Operation.new.tap do |o|
@@ -10421,6 +10884,20 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:start_provider_deployment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartProviderDeployment"
+        o.http_method = "POST"
+        o.http_request_uri = "/providerdeployments/{DeploymentId}/start"
+        o.input = Shapes::ShapeRef.new(shape: StartProviderDeploymentRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartProviderDeploymentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|
@@ -10583,6 +11060,34 @@ module Aws::SecurityHub
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:update_provider_deployment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateProviderDeployment"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/providerdeployments/{DeploymentId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateProviderDeploymentRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateProviderDeploymentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_provider_tenant, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateProviderTenant"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/providertenants/{TenantId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateProviderTenantRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateProviderTenantResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:update_security_control, Seahorse::Model::Operation.new.tap do |o|

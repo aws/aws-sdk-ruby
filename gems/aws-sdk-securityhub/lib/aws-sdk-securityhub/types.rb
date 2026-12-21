@@ -23935,6 +23935,411 @@ module Aws::SecurityHub
       include Aws::Structure
     end
 
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant to create the deployment for.
+    #   The tenant must be in your account.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability to include in the provider
+    #   deployment. The capability must belong to the product of the tenant
+    #   that you specify in `TenantId`. For the capabilities of each
+    #   product, see [Supported products][1] in the *Security Hub User
+    #   Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root to deploy
+    #   to.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions to deploy to. If the capability
+    #   supports multiple Regions, specify 1–50 unique Regions. Otherwise,
+    #   specify only the Region of the endpoint that you call.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   Values for the parameters of the capability template, as key-value
+    #   pairs. You can specify up to 100 parameters. Security Hub validates
+    #   the parameters against the capability template. For the parameters
+    #   of each capability, see [Tenant data and deployment parameters][1]
+    #   in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Specifies whether Security Hub starts the deployment automatically.
+    #   If the value is `ENABLED`, Security Hub starts the deployment after
+    #   the provider completes the provisioning. If the value is `DISABLED`,
+    #   you start the deployment with `StartProviderDeployment`.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role. The principal that calls
+    #   this operation must have `iam:PassRole` permission on this role. For
+    #   more information, see [Prerequisites for auto deployment of Extended
+    #   plan products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of a role in the management account of your organization.
+    #   Security Hub assumes this role by chaining from the deployment
+    #   invoker role. If the capability deploys from the management account,
+    #   you must specify this parameter. Otherwise, don't specify it. For
+    #   the account that each capability deploys from, see [Supported
+    #   products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the provider deployment.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderDeploymentRequest AWS API Documentation
+    #
+    class CreateProviderDeploymentRequest < Struct.new(
+      :tenant_id,
+      :capability_id,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :client_token,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant that the deployment is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the deployment is
+    #   for.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability that the deployment deploys.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_version
+    #   The version of the capability template that the deployment uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root that the
+    #   deployment targets.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions that the deployment targets.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   The values that you specified for the parameters of the capability
+    #   template.
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Shows whether Security Hub starts the deployment automatically after
+    #   the provider completes the provisioning.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role.
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of the management account role. This parameter is present
+    #   only if the deployment uses a management account role.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment. For the meaning of each status, see
+    #   [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status_reason
+    #   Describes why the deployment is in a failed status. This parameter
+    #   is present when `DeploymentStatus` is
+    #   `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or
+    #   `DELETE_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_resource_arn
+    #   The ARN of the CloudFormation stack that the deployment creates.
+    #   This parameter is present only after the deployment starts for the
+    #   first time.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_request_token
+    #   The `ClientRequestToken` that Security Hub passed to CloudFormation
+    #   when it last started the deployment. Use this token to find the
+    #   matching CloudFormation stack operation.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the most recent deployment started.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the deployment was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the deployment was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderDeploymentResponse AWS API Documentation
+    #
+    class CreateProviderDeploymentResponse < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :tenant_id,
+      :product_id,
+      :capability_id,
+      :capability_version,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :deployment_status,
+      :deployment_status_reason,
+      :deployment_resource_arn,
+      :deployment_request_token,
+      :started_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product. Your account must be
+    #   subscribed to the product.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_data
+    #   The provider sign-up information, as a list of key-value pairs. The
+    #   product sets the keys that it requires and the format of each value.
+    #   You can specify up to 20 items. You can't change the tenant data
+    #   after you create the tenant. For the keys that each product
+    #   requires, see [Tenant data and deployment parameters][1] in the
+    #   *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #   @return [Array<Types::TenantDataItem>]
+    #
+    # @!attribute [rw] kms_encryption_key_id
+    #   The customer managed key in Key Management Service (KMS) that
+    #   Security Hub uses to encrypt the tenant data. Specify one of the
+    #   following:
+    #
+    #   * The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The key ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The alias name, for example `alias/ExampleAlias`
+    #
+    #   * The alias ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`
+    #
+    #   The key must be in the same Amazon Web Services Region where you
+    #   call the operation. It must be an enabled symmetric encryption key
+    #   (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. If you
+    #   specify this parameter, you must also specify `TenantData`. For more
+    #   information, see [Key requirements][1] in the *Security Hub User
+    #   Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data.
+    #   If you specify `CUSTOMER_MANAGED_KEY`, you must also specify
+    #   `KmsEncryptionKeyId`. If you specify `AWS_OWNED_KEY`, don't specify
+    #   `KmsEncryptionKeyId`.
+    #
+    #   If you don't specify this parameter and you specify
+    #   `KmsEncryptionKeyId`, Security Hub uses `CUSTOMER_MANAGED_KEY`. If
+    #   you specify neither parameter, Security Hub uses `AWS_OWNED_KEY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the provider tenant.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderTenantRequest AWS API Documentation
+    #
+    class CreateProviderTenantRequest < Struct.new(
+      :product_id,
+      :tenant_data,
+      :kms_encryption_key_id,
+      :encryption_key_type,
+      :client_token,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The unique identifier of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_arn
+    #   The Amazon Resource Name (ARN) of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the tenant is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_data
+    #   The tenant data, as a list of key-value pairs. The provider uses
+    #   this information to provision your tenant.
+    #   @return [Array<Types::TenantDataItem>]
+    #
+    # @!attribute [rw] encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_encryption_key_arn
+    #   The ARN of the customer managed key that encrypts your tenant data.
+    #   The response includes this parameter only if `EncryptionKeyType` is
+    #   `CUSTOMER_MANAGED_KEY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status
+    #   The status of the tenant. For the meaning of each status, see
+    #   [Tenant statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status_reason
+    #   Describes why the tenant is in a failed status. This parameter is
+    #   present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the tenant was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the tenant was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderTenantResponse AWS API Documentation
+    #
+    class CreateProviderTenantResponse < Struct.new(
+      :tenant_id,
+      :tenant_arn,
+      :product_id,
+      :tenant_data,
+      :encryption_key_type,
+      :kms_encryption_key_arn,
+      :tenant_status,
+      :tenant_status_reason,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] connector_id
     #   The UUID of the connectorV2 to identify connectorV2 resource.
     #   @return [String]
@@ -24632,6 +25037,162 @@ module Aws::SecurityHub
     #
     class DeleteMembersResponse < Struct.new(
       :unprocessed_accounts)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The identifier of the provider deployment to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderDeploymentRequest AWS API Documentation
+    #
+    class DeleteProviderDeploymentRequest < Struct.new(
+      :deployment_id,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment after the delete request. For a new
+    #   request, the value is `DELETING` if you started the deployment
+    #   before, or `DELETED` if you didn't. For a repeated request with the
+    #   same `ClientToken`, the value is the current status.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status_reason
+    #   Describes why the deletion failed. This parameter is present when
+    #   `DeploymentStatus` is `DELETE_FAILED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderDeploymentResponse AWS API Documentation
+    #
+    class DeleteProviderDeploymentResponse < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :deployment_status,
+      :deployment_status_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderTenantRequest AWS API Documentation
+    #
+    class DeleteProviderTenantRequest < Struct.new(
+      :tenant_id,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The unique identifier of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_arn
+    #   The Amazon Resource Name (ARN) of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status
+    #   The status of the tenant after the delete request. The value is
+    #   `DELETED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status_reason
+    #   The cause of the current status, if one is available.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderTenantResponse AWS API Documentation
+    #
+    class DeleteProviderTenantResponse < Struct.new(
+      :tenant_id,
+      :tenant_arn,
+      :tenant_status,
+      :tenant_status_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A key-value pair for a parameter of a capability template.
+    #
+    # @!attribute [rw] key
+    #   The name of the parameter. The capability template declares the
+    #   parameter names. For the parameters of each capability, see [Tenant
+    #   data and deployment parameters][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value of the parameter.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeploymentParameter AWS API Documentation
+    #
+    class DeploymentParameter < Struct.new(
+      :key,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The organizational units (OUs) or the organization root that a
+    # provider deployment targets.
+    #
+    # @!attribute [rw] target_type
+    #   The type of target. If the value is `ALL_ACCOUNTS`, the deployment
+    #   targets all accounts in the organization. If the value is
+    #   `ORGANIZATIONAL_UNITS`, the deployment targets the accounts in the
+    #   OUs that you specify.
+    #   @return [String]
+    #
+    # @!attribute [rw] organizational_unit_ids
+    #   The IDs of the target OUs, or the ID of the organization root. If
+    #   `TargetType` is `ALL_ACCOUNTS`, specify only the ID of the
+    #   organization root (`r-*`). If `TargetType` is
+    #   `ORGANIZATIONAL_UNITS`, specify 1–50 OU IDs.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeploymentTargets AWS API Documentation
+    #
+    class DeploymentTargets < Struct.new(
+      :target_type,
+      :organizational_unit_ids)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -27628,6 +28189,252 @@ module Aws::SecurityHub
       include Aws::Structure
     end
 
+    # @!attribute [rw] deployment_id
+    #   The identifier of the provider deployment to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderDeploymentRequest AWS API Documentation
+    #
+    class GetProviderDeploymentRequest < Struct.new(
+      :deployment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant that the deployment is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the deployment is
+    #   for.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability that the deployment deploys.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_version
+    #   The version of the capability template that the deployment uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root that the
+    #   deployment targets.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions that the deployment targets.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   The values that you specified for the parameters of the capability
+    #   template.
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Shows whether Security Hub starts the deployment automatically after
+    #   the provider completes the provisioning.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role.
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of the management account role. This parameter is present
+    #   only if the deployment uses a management account role.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment. For the meaning of each status, see
+    #   [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status_reason
+    #   Describes why the deployment is in a failed status. This parameter
+    #   is present when `DeploymentStatus` is
+    #   `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or
+    #   `DELETE_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_resource_arn
+    #   The ARN of the CloudFormation stack that the deployment creates.
+    #   This parameter is present only after the deployment starts for the
+    #   first time.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_request_token
+    #   The `ClientRequestToken` that Security Hub passed to CloudFormation
+    #   when it last started the deployment. Use this token to find the
+    #   matching CloudFormation stack operation.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the most recent deployment started.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the deployment was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the deployment was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderDeploymentResponse AWS API Documentation
+    #
+    class GetProviderDeploymentResponse < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :tenant_id,
+      :product_id,
+      :capability_id,
+      :capability_version,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :deployment_status,
+      :deployment_status_reason,
+      :deployment_resource_arn,
+      :deployment_request_token,
+      :started_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderTenantRequest AWS API Documentation
+    #
+    class GetProviderTenantRequest < Struct.new(
+      :tenant_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The unique identifier of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_arn
+    #   The Amazon Resource Name (ARN) of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the tenant is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_data
+    #   The tenant data, as a list of key-value pairs. The provider uses
+    #   this information to provision your tenant.
+    #   @return [Array<Types::TenantDataItem>]
+    #
+    # @!attribute [rw] encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_encryption_key_arn
+    #   The ARN of the customer managed key that encrypts your tenant data.
+    #   The response includes this parameter only if `EncryptionKeyType` is
+    #   `CUSTOMER_MANAGED_KEY` and you call the operation from the delegated
+    #   administrator account. The response to the provider doesn't include
+    #   this parameter.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status
+    #   The status of the tenant. For the meaning of each status, see
+    #   [Tenant statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status_reason
+    #   Describes why the tenant is in a failed status. This parameter is
+    #   present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the tenant was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the tenant was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderTenantResponse AWS API Documentation
+    #
+    class GetProviderTenantResponse < Struct.new(
+      :tenant_id,
+      :tenant_arn,
+      :product_id,
+      :tenant_data,
+      :encryption_key_type,
+      :kms_encryption_key_arn,
+      :tenant_status,
+      :tenant_status_reason,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] metadata_uid
     #   The unique identifier (ID) of Security Hub OCSF findings found under
     #   the `metadata.uid` field of the finding.
@@ -29586,6 +30393,99 @@ module Aws::SecurityHub
       include Aws::Structure
     end
 
+    # @!attribute [rw] tenant_id
+    #   Filters the results to deployments for the specified provider
+    #   tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in a single call. Valid
+    #   range is 1–100. The default value is 25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token required for pagination. On your first call, set the value
+    #   of this parameter to `NULL`. For subsequent calls, to continue
+    #   listing data, set the value of this parameter to the value returned
+    #   in the previous response. If you don't specify this parameter, the
+    #   operation returns the first page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderDeploymentsRequest AWS API Documentation
+    #
+    class ListProviderDeploymentsRequest < Struct.new(
+      :tenant_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] provider_deployments
+    #   The provider deployments in your account, as
+    #   `ProviderDeploymentSummary` objects.
+    #   @return [Array<Types::ProviderDeploymentSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token to use to request the next page of results.
+    #   Otherwise, this parameter is null.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderDeploymentsResponse AWS API Documentation
+    #
+    class ListProviderDeploymentsResponse < Struct.new(
+      :provider_deployments,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] product_id
+    #   Filters the results to tenants for the specified product.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in a single call. Valid
+    #   range is 1–100. The default value is 25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token required for pagination. On your first call, set the value
+    #   of this parameter to `NULL`. For subsequent calls, to continue
+    #   listing data, set the value of this parameter to the value returned
+    #   in the previous response. If you don't specify this parameter, the
+    #   operation returns the first page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderTenantsRequest AWS API Documentation
+    #
+    class ListProviderTenantsRequest < Struct.new(
+      :product_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] provider_tenants
+    #   The provider tenants in your account, as `ProviderTenantSummary`
+    #   objects.
+    #   @return [Array<Types::ProviderTenantSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The pagination token to use to request the next page of results.
+    #   Otherwise, this parameter is null.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderTenantsResponse AWS API Documentation
+    #
+    class ListProviderTenantsResponse < Struct.new(
+      :provider_tenants,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] standards_arn
     #   The Amazon Resource Name (ARN) of the standard that you want to view
     #   controls for.
@@ -31293,6 +32193,99 @@ module Aws::SecurityHub
       class Unknown < ProviderConfiguration; end
     end
 
+    # A summary of a provider deployment, as returned by
+    # `ListProviderDeployments`.
+    #
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant that the deployment is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the deployment is
+    #   for.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability that the deployment deploys.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_version
+    #   The version of the capability template that the deployment uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment. For the meaning of each status, see
+    #   [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #   @return [String]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Shows whether Security Hub starts the deployment automatically after
+    #   the provider completes the provisioning.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the deployment was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the deployment was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the most recent deployment started.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ProviderDeploymentSummary AWS API Documentation
+    #
+    class ProviderDeploymentSummary < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :tenant_id,
+      :product_id,
+      :capability_id,
+      :capability_version,
+      :deployment_status,
+      :auto_deployment_mode,
+      :created_at,
+      :updated_at,
+      :started_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The third-party provider detail for a service configuration.
     #
     # @note ProviderDetail is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ProviderDetail corresponding to the set member.
@@ -31332,6 +32325,27 @@ module Aws::SecurityHub
       class Unknown < ProviderDetail; end
     end
 
+    # A key-value pair for a provider parameter that the provider sends with
+    # `PutProviderParameters`.
+    #
+    # @!attribute [rw] key
+    #   The name of the provider parameter. The capability template declares
+    #   the parameter names.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value of the provider parameter.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ProviderParameter AWS API Documentation
+    #
+    class ProviderParameter < Struct.new(
+      :key,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
+    end
+
     # The connectorV2 third-party provider configuration summary.
     #
     # @!attribute [rw] provider_name
@@ -31352,6 +32366,72 @@ module Aws::SecurityHub
       :provider_name,
       :connector_status,
       :provider_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A summary of a provider tenant, as returned by `ListProviderTenants`.
+    # The summary doesn't include the tenant data or the encryption
+    # settings.
+    #
+    # @!attribute [rw] tenant_id
+    #   The unique identifier of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_arn
+    #   The Amazon Resource Name (ARN) of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the tenant is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status
+    #   The status of the tenant. For the meaning of each status, see
+    #   [Tenant statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status_reason
+    #   Describes why the tenant is in a failed status. This parameter is
+    #   present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the tenant was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the tenant was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ProviderTenantSummary AWS API Documentation
+    #
+    class ProviderTenantSummary < Struct.new(
+      :tenant_id,
+      :tenant_arn,
+      :product_id,
+      :tenant_status,
+      :tenant_status_reason,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -31398,6 +32478,88 @@ module Aws::SecurityHub
       class Azure < ProviderUpdateConfiguration; end
       class Gcp < ProviderUpdateConfiguration; end
       class Unknown < ProviderUpdateConfiguration; end
+    end
+
+    # @!attribute [rw] message_id
+    #   The identifier of the provisioning request that Security Hub sent to
+    #   the provider. Use the value from the provisioning request.
+    #   @return [String]
+    #
+    # @!attribute [rw] customer_account_id
+    #   The Amazon Web Services account ID of the customer that the
+    #   provisioning request is for. The value must match the account in the
+    #   provisioning request.
+    #   @return [String]
+    #
+    # @!attribute [rw] provisioning_status
+    #   The status of the provisioning.
+    #
+    #   Send `ACKNOWLEDGED` first, then `IN_PROGRESS` zero or more times,
+    #   and then `COMPLETED` or `FAILED`. `COMPLETED` and `FAILED` are
+    #   final, and you can't change one to the other. If you send any other
+    #   status that doesn't follow the current status, Security Hub ignores
+    #   the request and returns a successful response.
+    #   @return [String]
+    #
+    # @!attribute [rw] failed_reason
+    #   The reason that the provisioning failed. Specify this parameter only
+    #   if `ProvisioningStatus` is `FAILED`. Your customer can see this
+    #   value. The value can be up to 1,024 characters. It can't contain
+    #   control characters, for example, tabs or line breaks.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_parameters
+    #   The values of the provider parameters that the capability template
+    #   declares, as key-value pairs. You can specify up to 100 parameters.
+    #   Security Hub doesn't store a key that the template doesn't
+    #   declare. If you specify such a key, the response includes `Error`,
+    #   which names the key.
+    #   @return [Array<Types::ProviderParameter>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/PutProviderParametersRequest AWS API Documentation
+    #
+    class PutProviderParametersRequest < Struct.new(
+      :message_id,
+      :customer_account_id,
+      :provisioning_status,
+      :failed_reason,
+      :provider_parameters,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] message_id
+    #   The identifier of the provisioning request.
+    #   @return [String]
+    #
+    # @!attribute [rw] error
+    #   A message that names the keys in `ProviderParameters` that the
+    #   capability template doesn't declare. Security Hub doesn't store
+    #   these keys, and stores the other provider parameters. The response
+    #   includes this parameter only if the request contains a key that the
+    #   template doesn't declare. If Security Hub ignores the request, or
+    #   if the request repeats the `ClientToken` of a previous request, the
+    #   response doesn't include this parameter.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/PutProviderParametersResponse AWS API Documentation
+    #
+    class PutProviderParametersResponse < Struct.new(
+      :message_id,
+      :error)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # Identifies where the sensitive data begins and ends.
@@ -35903,6 +37065,169 @@ module Aws::SecurityHub
       include Aws::Structure
     end
 
+    # @!attribute [rw] deployment_id
+    #   The identifier of the provider deployment to start.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartProviderDeploymentRequest AWS API Documentation
+    #
+    class StartProviderDeploymentRequest < Struct.new(
+      :deployment_id,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant that the deployment is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the deployment is
+    #   for.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability that the deployment deploys.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_version
+    #   The version of the capability template that the deployment uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root that the
+    #   deployment targets.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions that the deployment targets.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   The values that you specified for the parameters of the capability
+    #   template.
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Shows whether Security Hub starts the deployment automatically after
+    #   the provider completes the provisioning.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role.
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of the management account role. This parameter is present
+    #   only if the deployment uses a management account role.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment. For the meaning of each status, see
+    #   [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status_reason
+    #   Describes why the deployment is in a failed status. This parameter
+    #   is present when `DeploymentStatus` is
+    #   `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or
+    #   `DELETE_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_resource_arn
+    #   The ARN of the CloudFormation stack that the deployment creates.
+    #   This parameter is present only after the deployment starts for the
+    #   first time.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_request_token
+    #   The `ClientRequestToken` that Security Hub passed to CloudFormation
+    #   when it last started the deployment. Use this token to find the
+    #   matching CloudFormation stack operation.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the most recent deployment started.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the deployment was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the deployment was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartProviderDeploymentResponse AWS API Documentation
+    #
+    class StartProviderDeploymentResponse < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :tenant_id,
+      :product_id,
+      :capability_id,
+      :capability_version,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :deployment_status,
+      :deployment_status_reason,
+      :deployment_resource_arn,
+      :deployment_request_token,
+      :started_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The definition of a custom action that can be used for stateless
     # packet handling.
     #
@@ -36206,6 +37531,32 @@ module Aws::SecurityHub
       class OrganizationalUnitId < Target; end
       class RootId < Target; end
       class Unknown < Target; end
+    end
+
+    # A key-value pair of tenant data.
+    #
+    # @!attribute [rw] key
+    #   The key of the tenant data item. The product sets the keys that it
+    #   requires. For the keys that each product requires, see [Tenant data
+    #   and deployment parameters][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value of the tenant data item. The product can set a format for
+    #   the value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/TenantDataItem AWS API Documentation
+    #
+    class TenantDataItem < Struct.new(
+      :key,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
     end
 
     # Provides information about the threat detected in a security finding
@@ -37158,6 +38509,376 @@ module Aws::SecurityHub
     # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateOrganizationConfigurationResponse AWS API Documentation
     #
     class UpdateOrganizationConfigurationResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] deployment_id
+    #   The identifier of the provider deployment to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root to deploy
+    #   to. This value replaces the current targets. If you don't specify
+    #   this parameter, the current targets don't change.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions to deploy to. If the capability
+    #   supports multiple Regions, specify 1–50 unique Regions. Otherwise,
+    #   specify only the Region of the endpoint that you call. This list
+    #   replaces the current Regions. If you don't specify this parameter,
+    #   the current Regions don't change.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   Values for the parameters of the capability template, as key-value
+    #   pairs. You can specify up to 100 parameters. Security Hub validates
+    #   the parameters against the capability template version of the
+    #   deployment. This list replaces all current deployment parameters.
+    #   Include each parameter that you want to keep. If you don't specify
+    #   this parameter, the current deployment parameters don't change. For
+    #   the parameters of each capability, see [Tenant data and deployment
+    #   parameters][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Specifies whether Security Hub starts the deployment automatically
+    #   after the provider completes the provisioning. If you don't specify
+    #   this parameter, the current mode doesn't change.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role. The principal that calls
+    #   this operation must have `iam:PassRole` permission on this role. If
+    #   you don't specify this parameter, the current role doesn't change.
+    #   For more information, see [Prerequisites for auto deployment of
+    #   Extended plan products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of a role in the management account of your organization.
+    #   Security Hub assumes this role by chaining from the deployment
+    #   invoker role. If you don't specify this parameter, the current role
+    #   doesn't change. If you specify it and the capability deploys from
+    #   the management account, the list must contain one ARN in the
+    #   management account of your organization. If the capability doesn't
+    #   deploy from the management account, don't specify an ARN. For the
+    #   account that each capability deploys from, see [Supported
+    #   products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderDeploymentRequest AWS API Documentation
+    #
+    class UpdateProviderDeploymentRequest < Struct.new(
+      :deployment_id,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deployment_id
+    #   The unique identifier of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_arn
+    #   The Amazon Resource Name (ARN) of the provider deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant that the deployment is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the deployment is
+    #   for.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_id
+    #   The identifier of the capability that the deployment deploys.
+    #   @return [String]
+    #
+    # @!attribute [rw] capability_version
+    #   The version of the capability template that the deployment uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_targets
+    #   The organizational units (OUs) or the organization root that the
+    #   deployment targets.
+    #   @return [Types::DeploymentTargets]
+    #
+    # @!attribute [rw] target_regions
+    #   The Amazon Web Services Regions that the deployment targets.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_parameters
+    #   The values that you specified for the parameters of the capability
+    #   template.
+    #   @return [Array<Types::DeploymentParameter>]
+    #
+    # @!attribute [rw] auto_deployment_mode
+    #   Shows whether Security Hub starts the deployment automatically after
+    #   the provider completes the provisioning.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoker_role_arn
+    #   The ARN of the deployment invoker role.
+    #   @return [String]
+    #
+    # @!attribute [rw] cross_account_role_arns
+    #   The ARN of the management account role. This parameter is present
+    #   only if the deployment uses a management account role.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] deployment_status
+    #   The status of the deployment. For the meaning of each status, see
+    #   [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_status_reason
+    #   Describes why the deployment is in a failed status. This parameter
+    #   is present when `DeploymentStatus` is
+    #   `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or
+    #   `DELETE_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_resource_arn
+    #   The ARN of the CloudFormation stack that the deployment creates.
+    #   This parameter is present only after the deployment starts for the
+    #   first time.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_request_token
+    #   The `ClientRequestToken` that Security Hub passed to CloudFormation
+    #   when it last started the deployment. Use this token to find the
+    #   matching CloudFormation stack operation.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the most recent deployment started.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the deployment was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the deployment was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderDeploymentResponse AWS API Documentation
+    #
+    class UpdateProviderDeploymentResponse < Struct.new(
+      :deployment_id,
+      :deployment_arn,
+      :tenant_id,
+      :product_id,
+      :capability_id,
+      :capability_version,
+      :deployment_targets,
+      :target_regions,
+      :deployment_parameters,
+      :auto_deployment_mode,
+      :invoker_role_arn,
+      :cross_account_role_arns,
+      :deployment_status,
+      :deployment_status_reason,
+      :deployment_resource_arn,
+      :deployment_request_token,
+      :started_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The identifier of the provider tenant to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_encryption_key_id
+    #   The customer managed key in Key Management Service (KMS) that
+    #   Security Hub uses to encrypt the tenant data. Specify one of the
+    #   following:
+    #
+    #   * The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The key ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The alias name, for example `alias/ExampleAlias`
+    #
+    #   * The alias ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`
+    #
+    #   The key must be in the same Amazon Web Services Region where you
+    #   call the operation. It must be an enabled symmetric encryption key
+    #   (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. To
+    #   change from an Amazon Web Services owned key to a customer managed
+    #   key, you must also set `EncryptionKeyType` to
+    #   `CUSTOMER_MANAGED_KEY`. If you specify neither this parameter nor
+    #   `EncryptionKeyType`, the encryption settings don't change.
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data.
+    #   To change to an Amazon Web Services owned key, specify
+    #   `AWS_OWNED_KEY` and don't specify `KmsEncryptionKeyId`. To change
+    #   to a customer managed key, specify `CUSTOMER_MANAGED_KEY` and
+    #   `KmsEncryptionKeyId`. If you specify neither this parameter nor
+    #   `KmsEncryptionKeyId`, the encryption settings don't change.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make sure
+    #   that the operation completes no more than one time. If this token
+    #   matches a previous request, Security Hub returns the result of the
+    #   first request and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderTenantRequest AWS API Documentation
+    #
+    class UpdateProviderTenantRequest < Struct.new(
+      :tenant_id,
+      :kms_encryption_key_id,
+      :encryption_key_type,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tenant_id
+    #   The unique identifier of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_arn
+    #   The Amazon Resource Name (ARN) of the provider tenant.
+    #   @return [String]
+    #
+    # @!attribute [rw] product_id
+    #   The identifier of the Extended plan product that the tenant is for.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_data
+    #   The tenant data, as a list of key-value pairs. The provider uses
+    #   this information to provision your tenant.
+    #   @return [Array<Types::TenantDataItem>]
+    #
+    # @!attribute [rw] encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_encryption_key_arn
+    #   The ARN of the customer managed key that encrypts your tenant data.
+    #   The response includes this parameter only if `EncryptionKeyType` is
+    #   `CUSTOMER_MANAGED_KEY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status
+    #   The status of the tenant. For the meaning of each status, see
+    #   [Tenant statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status
+    #   @return [String]
+    #
+    # @!attribute [rw] tenant_status_reason
+    #   Describes why the tenant is in a failed status. This parameter is
+    #   present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the tenant was created.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the tenant was last updated.
+    #
+    #   For more information about the validation and formatting of
+    #   timestamp fields in Security Hub, see [Timestamps][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderTenantResponse AWS API Documentation
+    #
+    class UpdateProviderTenantResponse < Struct.new(
+      :tenant_id,
+      :tenant_arn,
+      :product_id,
+      :tenant_data,
+      :encryption_key_type,
+      :kms_encryption_key_arn,
+      :tenant_status,
+      :tenant_status_reason,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] security_control_id
     #   The Amazon Resource Name (ARN) or ID of the control to update.

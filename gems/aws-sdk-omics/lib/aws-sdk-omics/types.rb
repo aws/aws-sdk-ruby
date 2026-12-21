@@ -2038,7 +2038,8 @@ module Aws::Omics
     # in a per-run `InlineSetting` entry override the corresponding fields
     # in this object for that run. The `parameters` and `runTags` fields are
     # merged rather than replaced — run-specific values take precedence when
-    # keys overlap.
+    # keys overlap. An entry that specifies `parametersUri` doesn't use the
+    # `parameters` of this object.
     #
     # @!attribute [rw] workflow_id
     #   The identifier of the workflow to run.
@@ -4022,6 +4023,20 @@ module Aws::Omics
     #
     # @!attribute [rw] resource_digests
     #   The run's resource digests.
+    #
+    #   For a run that you started with `parametersUri`, `GetRun` returns
+    #   either `resourceDigests` or `resourceDigestsUri`, never both. If the
+    #   digest file of the run is 1,000,000 bytes or smaller and Amazon Web
+    #   Services HealthOmics can read it, `GetRun` returns all of its
+    #   digests in `resourceDigests`. If the file is larger, or Amazon Web
+    #   Services HealthOmics can't read it, `GetRun` returns
+    #   `resourceDigestsUri` and omits `resourceDigests`.
+    #
+    #   While Amazon Web Services HealthOmics validates the parameters, or
+    #   if Amazon Web Services HealthOmics has no digest file for the run,
+    #   `resourceDigests` contains only the digests of container images and
+    #   of the `engineConfig` file. For more information, see
+    #   `resourceDigestsUri`.
     #   @return [Hash<String,String>]
     #
     # @!attribute [rw] started_by
@@ -4146,6 +4161,39 @@ module Aws::Omics
     #   `failureReason` and `statusMessage`.
     #   @return [String]
     #
+    # @!attribute [rw] resource_digests_uri
+    #   For a run that you started with `parametersUri`, a presigned HTTPS
+    #   URL for a JSON file that contains the digest of every input URI of
+    #   the run. The file is one JSON object that maps each input URI to its
+    #   digest, in the same form as `resourceDigests`. The digest of an S3
+    #   object starts with `etag:`, the digest of a container image starts
+    #   with `sha256:`, and the value for an `omics://` URI is `ACTIVE`.
+    #
+    #   When `GetRun` returns this field, it omits `resourceDigests`.
+    #   `GetRun` omits this field when any of the following is true:
+    #
+    #   * You did not start the run with `parametersUri`.
+    #
+    #   * The digest file is 1,000,000 bytes or smaller and Amazon Web
+    #     Services HealthOmics can read it. In this case, `GetRun` returns
+    #     all of its digests in `resourceDigests`.
+    #
+    #   * Amazon Web Services HealthOmics is still validating the
+    #     parameters, or validation failed.
+    #
+    #   * The run started before this field was available.
+    #
+    #   * Amazon Web Services HealthOmics could not record the file or
+    #     create the URL.
+    #
+    #   In the last three cases, `resourceDigests` contains only the digests
+    #   of container images and of the `engineConfig` file.
+    #
+    #   The presigned URL expires after a limited time. Call `GetRun` again
+    #   to get a new URL. Treat the URL as a credential. You must not share
+    #   or log it, because anyone who has it can read the file.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/GetRunResponse AWS API Documentation
     #
     class GetRunResponse < Struct.new(
@@ -4194,8 +4242,9 @@ module Aws::Omics
       :session_policy,
       :output_uri_prefix_mode,
       :requester_pays_enabled,
-      :parameters_uri)
-      SENSITIVE = []
+      :parameters_uri,
+      :resource_digests_uri)
+      SENSITIVE = [:resource_digests_uri]
       include Aws::Structure
     end
 
@@ -5296,7 +5345,9 @@ module Aws::Omics
     # @!attribute [rw] parameters
     #   Per-run workflow parameters. Merged with
     #   `defaultRunSetting.parameters`; values in this object take
-    #   precedence when keys overlap.
+    #   precedence when keys overlap. If this entry specifies
+    #   `parametersUri`, the run doesn't use
+    #   `defaultRunSetting.parameters`.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
     # @!attribute [rw] output_bucket_owner_id
@@ -5317,6 +5368,30 @@ module Aws::Omics
     #   Overrides `defaultRunSetting.engineSettings` for this run.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
+    # @!attribute [rw] parameters_uri
+    #   The S3 URI of a JSON file in your bucket that contains the
+    #   parameters for this run. Specify either `parameters` or
+    #   `parametersUri` for this run, not both. If you specify both, only
+    #   this run fails. When you specify `parametersUri`, the run uses only
+    #   this file and doesn't use `defaultRunSetting.parameters`.
+    #
+    #   Amazon Web Services HealthOmics validates this file in the same way
+    #   that it validates the `parametersUri` field of `StartRun`. If the
+    #   file isn't valid, Amazon Web Services HealthOmics fails only this
+    #   run with the failure reason `INVALID_RUN_PARAMETERS`. To fix the
+    #   file, check `failureReason` and `statusMessage` in the `GetRun`
+    #   response, correct the file, and start the run again. For more
+    #   information about permissions, limits, and other requirements, see
+    #   [Amazon Web Services HealthOmics run inputs][1] and [Amazon Web
+    #   Services HealthOmics service quotas][2] in the Amazon Web Services
+    #   HealthOmics User Guide.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html
+    #   [2]: https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/InlineSetting AWS API Documentation
     #
     class InlineSetting < Struct.new(
@@ -5327,7 +5402,8 @@ module Aws::Omics
       :parameters,
       :output_bucket_owner_id,
       :run_tags,
-      :engine_settings)
+      :engine_settings,
+      :parameters_uri)
       SENSITIVE = []
       include Aws::Structure
     end

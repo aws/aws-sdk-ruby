@@ -4299,6 +4299,80 @@ module Aws
                           ) -> _CreateMembersResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateMembersResponseSuccess
 
+      interface _CreateProviderDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProviderDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def tenant_id: () -> ::String
+        def product_id: () -> ::String
+        def capability_id: () -> ::String
+        def capability_version: () -> ::String
+        def deployment_targets: () -> Types::DeploymentTargets
+        def target_regions: () -> ::Array[::String]
+        def deployment_parameters: () -> ::Array[Types::DeploymentParameter]
+        def auto_deployment_mode: () -> ("ENABLED" | "DISABLED")
+        def invoker_role_arn: () -> ::String
+        def cross_account_role_arns: () -> ::Array[::String]
+        def deployment_status: () -> ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+        def deployment_status_reason: () -> ::String
+        def deployment_resource_arn: () -> ::String
+        def deployment_request_token: () -> ::String
+        def started_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#create_provider_deployment-instance_method
+      def create_provider_deployment: (
+                                        tenant_id: ::String,
+                                        capability_id: ::String,
+                                        deployment_targets: {
+                                          target_type: ("ALL_ACCOUNTS" | "ORGANIZATIONAL_UNITS"),
+                                          organizational_unit_ids: Array[::String]
+                                        },
+                                        target_regions: Array[::String],
+                                        ?deployment_parameters: Array[
+                                          {
+                                            key: ::String,
+                                            value: ::String
+                                          }
+                                        ],
+                                        ?auto_deployment_mode: ("ENABLED" | "DISABLED"),
+                                        invoker_role_arn: ::String,
+                                        ?cross_account_role_arns: Array[::String],
+                                        ?client_token: ::String,
+                                        ?tags: Hash[::String, ::String]
+                                      ) -> _CreateProviderDeploymentResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProviderDeploymentResponseSuccess
+
+      interface _CreateProviderTenantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProviderTenantResponse]
+        def tenant_id: () -> ::String
+        def tenant_arn: () -> ::String
+        def product_id: () -> ::String
+        def tenant_data: () -> ::Array[Types::TenantDataItem]
+        def encryption_key_type: () -> ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+        def kms_encryption_key_arn: () -> ::String
+        def tenant_status: () -> ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+        def tenant_status_reason: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#create_provider_tenant-instance_method
+      def create_provider_tenant: (
+                                    product_id: ::String,
+                                    ?tenant_data: Array[
+                                      {
+                                        key: ::String,
+                                        value: ::String
+                                      }
+                                    ],
+                                    ?kms_encryption_key_id: ::String,
+                                    ?encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY"),
+                                    ?client_token: ::String,
+                                    ?tags: Hash[::String, ::String]
+                                  ) -> _CreateProviderTenantResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProviderTenantResponseSuccess
+
       interface _CreateTicketV2ResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateTicketV2Response]
         def ticket_id: () -> ::String
@@ -4418,6 +4492,34 @@ module Aws
                             account_ids: Array[::String]
                           ) -> _DeleteMembersResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteMembersResponseSuccess
+
+      interface _DeleteProviderDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteProviderDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def deployment_status: () -> ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+        def deployment_status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#delete_provider_deployment-instance_method
+      def delete_provider_deployment: (
+                                        deployment_id: ::String,
+                                        ?client_token: ::String
+                                      ) -> _DeleteProviderDeploymentResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteProviderDeploymentResponseSuccess
+
+      interface _DeleteProviderTenantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteProviderTenantResponse]
+        def tenant_id: () -> ::String
+        def tenant_arn: () -> ::String
+        def tenant_status: () -> ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+        def tenant_status_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#delete_provider_tenant-instance_method
+      def delete_provider_tenant: (
+                                    tenant_id: ::String,
+                                    ?client_token: ::String
+                                  ) -> _DeleteProviderTenantResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteProviderTenantResponseSuccess
 
       interface _DescribeActionTargetsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeActionTargetsResponse]
@@ -4976,6 +5078,53 @@ module Aws
                        ) -> _GetMembersResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetMembersResponseSuccess
 
+      interface _GetProviderDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetProviderDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def tenant_id: () -> ::String
+        def product_id: () -> ::String
+        def capability_id: () -> ::String
+        def capability_version: () -> ::String
+        def deployment_targets: () -> Types::DeploymentTargets
+        def target_regions: () -> ::Array[::String]
+        def deployment_parameters: () -> ::Array[Types::DeploymentParameter]
+        def auto_deployment_mode: () -> ("ENABLED" | "DISABLED")
+        def invoker_role_arn: () -> ::String
+        def cross_account_role_arns: () -> ::Array[::String]
+        def deployment_status: () -> ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+        def deployment_status_reason: () -> ::String
+        def deployment_resource_arn: () -> ::String
+        def deployment_request_token: () -> ::String
+        def started_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#get_provider_deployment-instance_method
+      def get_provider_deployment: (
+                                     deployment_id: ::String
+                                   ) -> _GetProviderDeploymentResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetProviderDeploymentResponseSuccess
+
+      interface _GetProviderTenantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetProviderTenantResponse]
+        def tenant_id: () -> ::String
+        def tenant_arn: () -> ::String
+        def product_id: () -> ::String
+        def tenant_data: () -> ::Array[Types::TenantDataItem]
+        def encryption_key_type: () -> ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+        def kms_encryption_key_arn: () -> ::String
+        def tenant_status: () -> ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+        def tenant_status_reason: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#get_provider_tenant-instance_method
+      def get_provider_tenant: (
+                                 tenant_id: ::String
+                               ) -> _GetProviderTenantResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetProviderTenantResponseSuccess
+
       interface _GetRecommendedPolicyV2ResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetRecommendedPolicyV2Response]
         def next_token: () -> ::String
@@ -5400,6 +5549,32 @@ module Aws
                                             ) -> _ListOrganizationAdminAccountsResponseSuccess
                                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOrganizationAdminAccountsResponseSuccess
 
+      interface _ListProviderDeploymentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProviderDeploymentsResponse]
+        def provider_deployments: () -> ::Array[Types::ProviderDeploymentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#list_provider_deployments-instance_method
+      def list_provider_deployments: (
+                                       ?tenant_id: ::String,
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListProviderDeploymentsResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProviderDeploymentsResponseSuccess
+
+      interface _ListProviderTenantsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProviderTenantsResponse]
+        def provider_tenants: () -> ::Array[Types::ProviderTenantSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#list_provider_tenants-instance_method
+      def list_provider_tenants: (
+                                   ?product_id: ::String,
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListProviderTenantsResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProviderTenantsResponseSuccess
+
       interface _ListSecurityControlDefinitionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListSecurityControlDefinitionsResponse]
         def security_control_definitions: () -> ::Array[Types::SecurityControlDefinition]
@@ -5436,6 +5611,26 @@ module Aws
                                     resource_arn: ::String
                                   ) -> _ListTagsForResourceResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _PutProviderParametersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutProviderParametersResponse]
+        def message_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#put_provider_parameters-instance_method
+      def put_provider_parameters: (
+                                     message_id: ::String,
+                                     customer_account_id: ::String,
+                                     provisioning_status: ("ACKNOWLEDGED" | "IN_PROGRESS" | "COMPLETED" | "FAILED"),
+                                     ?failed_reason: ::String,
+                                     ?provider_parameters: Array[
+                                       {
+                                         key: ::String,
+                                         value: ::String
+                                       }
+                                     ],
+                                     ?client_token: ::String
+                                   ) -> _PutProviderParametersResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutProviderParametersResponseSuccess
 
       interface _RegisterConnectorV2ResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RegisterConnectorV2Response]
@@ -5516,6 +5711,35 @@ module Aws
                                  ?client_token: ::String
                                ) -> _StartExportJobV2ResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartExportJobV2ResponseSuccess
+
+      interface _StartProviderDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartProviderDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def tenant_id: () -> ::String
+        def product_id: () -> ::String
+        def capability_id: () -> ::String
+        def capability_version: () -> ::String
+        def deployment_targets: () -> Types::DeploymentTargets
+        def target_regions: () -> ::Array[::String]
+        def deployment_parameters: () -> ::Array[Types::DeploymentParameter]
+        def auto_deployment_mode: () -> ("ENABLED" | "DISABLED")
+        def invoker_role_arn: () -> ::String
+        def cross_account_role_arns: () -> ::Array[::String]
+        def deployment_status: () -> ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+        def deployment_status_reason: () -> ::String
+        def deployment_resource_arn: () -> ::String
+        def deployment_request_token: () -> ::String
+        def started_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#start_provider_deployment-instance_method
+      def start_provider_deployment: (
+                                       deployment_id: ::String,
+                                       ?client_token: ::String
+                                     ) -> _StartProviderDeploymentResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartProviderDeploymentResponseSuccess
 
       interface _TagResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]
@@ -5717,6 +5941,71 @@ module Aws
                                                }
                                              ) -> _UpdateOrganizationConfigurationResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateOrganizationConfigurationResponseSuccess
+
+      interface _UpdateProviderDeploymentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProviderDeploymentResponse]
+        def deployment_id: () -> ::String
+        def deployment_arn: () -> ::String
+        def tenant_id: () -> ::String
+        def product_id: () -> ::String
+        def capability_id: () -> ::String
+        def capability_version: () -> ::String
+        def deployment_targets: () -> Types::DeploymentTargets
+        def target_regions: () -> ::Array[::String]
+        def deployment_parameters: () -> ::Array[Types::DeploymentParameter]
+        def auto_deployment_mode: () -> ("ENABLED" | "DISABLED")
+        def invoker_role_arn: () -> ::String
+        def cross_account_role_arns: () -> ::Array[::String]
+        def deployment_status: () -> ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+        def deployment_status_reason: () -> ::String
+        def deployment_resource_arn: () -> ::String
+        def deployment_request_token: () -> ::String
+        def started_at: () -> ::Time
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#update_provider_deployment-instance_method
+      def update_provider_deployment: (
+                                        deployment_id: ::String,
+                                        ?deployment_targets: {
+                                          target_type: ("ALL_ACCOUNTS" | "ORGANIZATIONAL_UNITS"),
+                                          organizational_unit_ids: Array[::String]
+                                        },
+                                        ?target_regions: Array[::String],
+                                        ?deployment_parameters: Array[
+                                          {
+                                            key: ::String,
+                                            value: ::String
+                                          }
+                                        ],
+                                        ?auto_deployment_mode: ("ENABLED" | "DISABLED"),
+                                        ?invoker_role_arn: ::String,
+                                        ?cross_account_role_arns: Array[::String],
+                                        ?client_token: ::String
+                                      ) -> _UpdateProviderDeploymentResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProviderDeploymentResponseSuccess
+
+      interface _UpdateProviderTenantResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProviderTenantResponse]
+        def tenant_id: () -> ::String
+        def tenant_arn: () -> ::String
+        def product_id: () -> ::String
+        def tenant_data: () -> ::Array[Types::TenantDataItem]
+        def encryption_key_type: () -> ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+        def kms_encryption_key_arn: () -> ::String
+        def tenant_status: () -> ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+        def tenant_status_reason: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SecurityHub/Client.html#update_provider_tenant-instance_method
+      def update_provider_tenant: (
+                                    tenant_id: ::String,
+                                    ?kms_encryption_key_id: ::String,
+                                    ?encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY"),
+                                    ?client_token: ::String
+                                  ) -> _UpdateProviderTenantResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProviderTenantResponseSuccess
 
       interface _UpdateSecurityControlResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSecurityControlResponse]

@@ -4606,6 +4606,458 @@ module Aws::SecurityHub
       req.send_request(options)
     end
 
+    # Creates a provider deployment. A provider deployment is a
+    # configuration that you can deploy to the accounts in your
+    # organization. It deploys one capability of an Extended plan product.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. For more information, see [Deploying Extended plan products
+    # with auto deployment][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+    #
+    # @option params [required, String] :tenant_id
+    #   The identifier of the provider tenant to create the deployment for.
+    #   The tenant must be in your account.
+    #
+    # @option params [required, String] :capability_id
+    #   The identifier of the capability to include in the provider
+    #   deployment. The capability must belong to the product of the tenant
+    #   that you specify in `TenantId`. For the capabilities of each product,
+    #   see [Supported products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #
+    # @option params [required, Types::DeploymentTargets] :deployment_targets
+    #   The organizational units (OUs) or the organization root to deploy to.
+    #
+    # @option params [required, Array<String>] :target_regions
+    #   The Amazon Web Services Regions to deploy to. If the capability
+    #   supports multiple Regions, specify 1–50 unique Regions. Otherwise,
+    #   specify only the Region of the endpoint that you call.
+    #
+    # @option params [Array<Types::DeploymentParameter>] :deployment_parameters
+    #   Values for the parameters of the capability template, as key-value
+    #   pairs. You can specify up to 100 parameters. Security Hub validates
+    #   the parameters against the capability template. For the parameters of
+    #   each capability, see [Tenant data and deployment parameters][1] in the
+    #   *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #
+    # @option params [String] :auto_deployment_mode
+    #   Specifies whether Security Hub starts the deployment automatically. If
+    #   the value is `ENABLED`, Security Hub starts the deployment after the
+    #   provider completes the provisioning. If the value is `DISABLED`, you
+    #   start the deployment with `StartProviderDeployment`.
+    #
+    # @option params [required, String] :invoker_role_arn
+    #   The ARN of the deployment invoker role. The principal that calls this
+    #   operation must have `iam:PassRole` permission on this role. For more
+    #   information, see [Prerequisites for auto deployment of Extended plan
+    #   products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+    #
+    # @option params [Array<String>] :cross_account_role_arns
+    #   The ARN of a role in the management account of your organization.
+    #   Security Hub assumes this role by chaining from the deployment invoker
+    #   role. If the capability deploys from the management account, you must
+    #   specify this parameter. Otherwise, don't specify it. For the account
+    #   that each capability deploys from, see [Supported products][1] in the
+    #   *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to add to the provider deployment.
+    #
+    # @return [Types::CreateProviderDeploymentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateProviderDeploymentResponse#deployment_id #deployment_id} => String
+    #   * {Types::CreateProviderDeploymentResponse#deployment_arn #deployment_arn} => String
+    #   * {Types::CreateProviderDeploymentResponse#tenant_id #tenant_id} => String
+    #   * {Types::CreateProviderDeploymentResponse#product_id #product_id} => String
+    #   * {Types::CreateProviderDeploymentResponse#capability_id #capability_id} => String
+    #   * {Types::CreateProviderDeploymentResponse#capability_version #capability_version} => String
+    #   * {Types::CreateProviderDeploymentResponse#deployment_targets #deployment_targets} => Types::DeploymentTargets
+    #   * {Types::CreateProviderDeploymentResponse#target_regions #target_regions} => Array&lt;String&gt;
+    #   * {Types::CreateProviderDeploymentResponse#deployment_parameters #deployment_parameters} => Array&lt;Types::DeploymentParameter&gt;
+    #   * {Types::CreateProviderDeploymentResponse#auto_deployment_mode #auto_deployment_mode} => String
+    #   * {Types::CreateProviderDeploymentResponse#invoker_role_arn #invoker_role_arn} => String
+    #   * {Types::CreateProviderDeploymentResponse#cross_account_role_arns #cross_account_role_arns} => Array&lt;String&gt;
+    #   * {Types::CreateProviderDeploymentResponse#deployment_status #deployment_status} => String
+    #   * {Types::CreateProviderDeploymentResponse#deployment_status_reason #deployment_status_reason} => String
+    #   * {Types::CreateProviderDeploymentResponse#deployment_resource_arn #deployment_resource_arn} => String
+    #   * {Types::CreateProviderDeploymentResponse#deployment_request_token #deployment_request_token} => String
+    #   * {Types::CreateProviderDeploymentResponse#started_at #started_at} => Time
+    #   * {Types::CreateProviderDeploymentResponse#created_at #created_at} => Time
+    #   * {Types::CreateProviderDeploymentResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To create a provider deployment
+    #
+    #   # The following example creates a provider deployment for one capability. The deployment targets one organizational unit
+    #   # (OU) in one Region and uses a management account role.
+    #
+    #   resp = client.create_provider_deployment({
+    #     auto_deployment_mode: "DISABLED", 
+    #     capability_id: "BASE_NATIVE", 
+    #     client_token: "create-deployment-example-1", 
+    #     cross_account_role_arns: [
+    #       "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA", 
+    #     ], 
+    #     deployment_parameters: [
+    #       {
+    #         key: "ScanFrequency", 
+    #         value: "DAILY", 
+    #       }, 
+    #     ], 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "ou-abcd-11111111", 
+    #       ], 
+    #       target_type: "ORGANIZATIONAL_UNITS", 
+    #     }, 
+    #     invoker_role_arn: "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole", 
+    #     target_regions: [
+    #       "aa-example-1", 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     auto_deployment_mode: "DISABLED", 
+    #     capability_id: "BASE_NATIVE", 
+    #     capability_version: "1.0", 
+    #     created_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #     cross_account_role_arns: [
+    #       "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA", 
+    #     ], 
+    #     deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_parameters: [
+    #       {
+    #         key: "ScanFrequency", 
+    #         value: "DAILY", 
+    #       }, 
+    #     ], 
+    #     deployment_status: "CAPABILITY_PROVISIONING_IN_PROGRESS", 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "ou-abcd-11111111", 
+    #       ], 
+    #       target_type: "ORGANIZATIONAL_UNITS", 
+    #     }, 
+    #     invoker_role_arn: "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole", 
+    #     product_id: "prod-1234567890abc", 
+    #     target_regions: [
+    #       "aa-example-1", 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     updated_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_provider_deployment({
+    #     tenant_id: "AutoDeploymentResourceId", # required
+    #     capability_id: "CapabilityId", # required
+    #     deployment_targets: { # required
+    #       target_type: "ALL_ACCOUNTS", # required, accepts ALL_ACCOUNTS, ORGANIZATIONAL_UNITS
+    #       organizational_unit_ids: ["AutoDeploymentOrganizationalUnitId"], # required
+    #     },
+    #     target_regions: ["AutoDeploymentRegion"], # required
+    #     deployment_parameters: [
+    #       {
+    #         key: "KeyValuePairKey", # required
+    #         value: "KeyValuePairValue", # required
+    #       },
+    #     ],
+    #     auto_deployment_mode: "ENABLED", # accepts ENABLED, DISABLED
+    #     invoker_role_arn: "IamRoleArn", # required
+    #     cross_account_role_arns: ["IamRoleArn"],
+    #     client_token: "ClientToken",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.deployment_id #=> String
+    #   resp.deployment_arn #=> String
+    #   resp.tenant_id #=> String
+    #   resp.product_id #=> String
+    #   resp.capability_id #=> String
+    #   resp.capability_version #=> String
+    #   resp.deployment_targets.target_type #=> String, one of "ALL_ACCOUNTS", "ORGANIZATIONAL_UNITS"
+    #   resp.deployment_targets.organizational_unit_ids #=> Array
+    #   resp.deployment_targets.organizational_unit_ids[0] #=> String
+    #   resp.target_regions #=> Array
+    #   resp.target_regions[0] #=> String
+    #   resp.deployment_parameters #=> Array
+    #   resp.deployment_parameters[0].key #=> String
+    #   resp.deployment_parameters[0].value #=> String
+    #   resp.auto_deployment_mode #=> String, one of "ENABLED", "DISABLED"
+    #   resp.invoker_role_arn #=> String
+    #   resp.cross_account_role_arns #=> Array
+    #   resp.cross_account_role_arns[0] #=> String
+    #   resp.deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.deployment_status_reason #=> String
+    #   resp.deployment_resource_arn #=> String
+    #   resp.deployment_request_token #=> String
+    #   resp.started_at #=> Time
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderDeployment AWS API Documentation
+    #
+    # @overload create_provider_deployment(params = {})
+    # @param [Hash] params ({})
+    def create_provider_deployment(params = {}, options = {})
+      req = build_request(:create_provider_deployment, params)
+      req.send_request(options)
+    end
+
+    # Creates a provider tenant for an Extended plan product. A provider
+    # tenant registers your organization with the provider of the product.
+    # Security Hub sends the tenant data to the provider, and the provider
+    # provisions your tenant.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. Your organization can have only one tenant for each
+    # product. For more information, see [Deploying Extended plan products
+    # with auto deployment][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+    #
+    # @option params [required, String] :product_id
+    #   The identifier of the Extended plan product. Your account must be
+    #   subscribed to the product.
+    #
+    # @option params [Array<Types::TenantDataItem>] :tenant_data
+    #   The provider sign-up information, as a list of key-value pairs. The
+    #   product sets the keys that it requires and the format of each value.
+    #   You can specify up to 20 items. You can't change the tenant data
+    #   after you create the tenant. For the keys that each product requires,
+    #   see [Tenant data and deployment parameters][1] in the *Security Hub
+    #   User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #
+    # @option params [String] :kms_encryption_key_id
+    #   The customer managed key in Key Management Service (KMS) that Security
+    #   Hub uses to encrypt the tenant data. Specify one of the following:
+    #
+    #   * The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The key ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The alias name, for example `alias/ExampleAlias`
+    #
+    #   * The alias ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`
+    #
+    #   The key must be in the same Amazon Web Services Region where you call
+    #   the operation. It must be an enabled symmetric encryption key
+    #   (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. If you
+    #   specify this parameter, you must also specify `TenantData`. For more
+    #   information, see [Key requirements][1] in the *Security Hub User
+    #   Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements
+    #
+    # @option params [String] :encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data. If
+    #   you specify `CUSTOMER_MANAGED_KEY`, you must also specify
+    #   `KmsEncryptionKeyId`. If you specify `AWS_OWNED_KEY`, don't specify
+    #   `KmsEncryptionKeyId`.
+    #
+    #   If you don't specify this parameter and you specify
+    #   `KmsEncryptionKeyId`, Security Hub uses `CUSTOMER_MANAGED_KEY`. If you
+    #   specify neither parameter, Security Hub uses `AWS_OWNED_KEY`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to add to the provider tenant.
+    #
+    # @return [Types::CreateProviderTenantResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateProviderTenantResponse#tenant_id #tenant_id} => String
+    #   * {Types::CreateProviderTenantResponse#tenant_arn #tenant_arn} => String
+    #   * {Types::CreateProviderTenantResponse#product_id #product_id} => String
+    #   * {Types::CreateProviderTenantResponse#tenant_data #tenant_data} => Array&lt;Types::TenantDataItem&gt;
+    #   * {Types::CreateProviderTenantResponse#encryption_key_type #encryption_key_type} => String
+    #   * {Types::CreateProviderTenantResponse#kms_encryption_key_arn #kms_encryption_key_arn} => String
+    #   * {Types::CreateProviderTenantResponse#tenant_status #tenant_status} => String
+    #   * {Types::CreateProviderTenantResponse#tenant_status_reason #tenant_status_reason} => String
+    #   * {Types::CreateProviderTenantResponse#created_at #created_at} => Time
+    #   * {Types::CreateProviderTenantResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To create a provider tenant that uses an AWS owned key
+    #
+    #   # The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with an AWS owned
+    #   # key.
+    #
+    #   resp = client.create_provider_tenant({
+    #     client_token: "create-tenant-example-1", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     created_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #     encryption_key_type: "AWS_OWNED_KEY", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_status: "PROVIDER_PROVISIONING_IN_PROGRESS", 
+    #     updated_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #   }
+    #
+    # @example Example: To create a provider tenant that uses a customer managed key
+    #
+    #   # The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with the specified
+    #   # customer managed key.
+    #
+    #   resp = client.create_provider_tenant({
+    #     client_token: "create-tenant-example-2", 
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", 
+    #     kms_encryption_key_id: "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     created_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", 
+    #     kms_encryption_key_arn: "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_status: "PROVIDER_PROVISIONING_IN_PROGRESS", 
+    #     updated_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_provider_tenant({
+    #     product_id: "ProductId", # required
+    #     tenant_data: [
+    #       {
+    #         key: "KeyValuePairKey", # required
+    #         value: "SensitiveKeyValuePairValue", # required
+    #       },
+    #     ],
+    #     kms_encryption_key_id: "KmsEncryptionKeyId",
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", # accepts CUSTOMER_MANAGED_KEY, AWS_OWNED_KEY
+    #     client_token: "ClientToken",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tenant_id #=> String
+    #   resp.tenant_arn #=> String
+    #   resp.product_id #=> String
+    #   resp.tenant_data #=> Array
+    #   resp.tenant_data[0].key #=> String
+    #   resp.tenant_data[0].value #=> String
+    #   resp.encryption_key_type #=> String, one of "CUSTOMER_MANAGED_KEY", "AWS_OWNED_KEY"
+    #   resp.kms_encryption_key_arn #=> String
+    #   resp.tenant_status #=> String, one of "PROVIDER_PROVISIONING_IN_PROGRESS", "PROVIDER_PROVISIONING_COMPLETED", "PROVIDER_PROVISIONING_FAILED", "DELETED"
+    #   resp.tenant_status_reason #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/CreateProviderTenant AWS API Documentation
+    #
+    # @overload create_provider_tenant(params = {})
+    # @param [Hash] params ({})
+    def create_provider_tenant(params = {}, options = {})
+      req = build_request(:create_provider_tenant, params)
+      req.send_request(options)
+    end
+
     # Grants permission to create a ticket in the chosen ITSM based on
     # finding information for the provided finding metadata UID.
     #
@@ -5127,6 +5579,153 @@ module Aws::SecurityHub
     # @param [Hash] params ({})
     def delete_members(params = {}, options = {})
       req = build_request(:delete_members, params)
+      req.send_request(options)
+    end
+
+    # Deletes a provider deployment and the resources that it deployed to
+    # the accounts in your organization. The deletion runs asynchronously.
+    # To check the progress, call `GetProviderDeployment`.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. You can't delete a deployment if its status is `DEPLOYING`
+    # or `DELETING`. If you started the deployment before, you also can't
+    # delete it if its status is `CAPABILITY_PROVISIONING_IN_PROGRESS`. For
+    # more information, see [Deleting a deployment][1] in the *Security Hub
+    # User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment
+    #
+    # @option params [required, String] :deployment_id
+    #   The identifier of the provider deployment to delete.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::DeleteProviderDeploymentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteProviderDeploymentResponse#deployment_id #deployment_id} => String
+    #   * {Types::DeleteProviderDeploymentResponse#deployment_arn #deployment_arn} => String
+    #   * {Types::DeleteProviderDeploymentResponse#deployment_status #deployment_status} => String
+    #   * {Types::DeleteProviderDeploymentResponse#deployment_status_reason #deployment_status_reason} => String
+    #
+    #
+    # @example Example: To delete a provider deployment
+    #
+    #   # The following example deletes a provider deployment. Security Hub deletes the CloudFormation stack of the deployment,
+    #   # and the status changes to DELETING.
+    #
+    #   resp = client.delete_provider_deployment({
+    #     client_token: "delete-deployment-example-1", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_status: "DELETING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_provider_deployment({
+    #     deployment_id: "AutoDeploymentResourceId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.deployment_id #=> String
+    #   resp.deployment_arn #=> String
+    #   resp.deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.deployment_status_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderDeployment AWS API Documentation
+    #
+    # @overload delete_provider_deployment(params = {})
+    # @param [Hash] params ({})
+    def delete_provider_deployment(params = {}, options = {})
+      req = build_request(:delete_provider_deployment, params)
+      req.send_request(options)
+    end
+
+    # Deletes a provider tenant. Security Hub tells the provider to remove
+    # your sign-up. Delete all provider deployments of the tenant before you
+    # delete the tenant.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. You can't delete a tenant if its status is
+    # `PROVIDER_PROVISIONING_IN_PROGRESS`. For more information, see
+    # [Deleting a tenant][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant
+    #
+    # @option params [required, String] :tenant_id
+    #   The identifier of the provider tenant to delete.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::DeleteProviderTenantResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteProviderTenantResponse#tenant_id #tenant_id} => String
+    #   * {Types::DeleteProviderTenantResponse#tenant_arn #tenant_arn} => String
+    #   * {Types::DeleteProviderTenantResponse#tenant_status #tenant_status} => String
+    #   * {Types::DeleteProviderTenantResponse#tenant_status_reason #tenant_status_reason} => String
+    #
+    #
+    # @example Example: To delete a provider tenant
+    #
+    #   # The following example deletes a provider tenant that has no provider deployments.
+    #
+    #   resp = client.delete_provider_tenant({
+    #     client_token: "delete-tenant-example-1", 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_status: "DELETED", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_provider_tenant({
+    #     tenant_id: "AutoDeploymentResourceId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tenant_id #=> String
+    #   resp.tenant_arn #=> String
+    #   resp.tenant_status #=> String, one of "PROVIDER_PROVISIONING_IN_PROGRESS", "PROVIDER_PROVISIONING_COMPLETED", "PROVIDER_PROVISIONING_FAILED", "DELETED"
+    #   resp.tenant_status_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/DeleteProviderTenant AWS API Documentation
+    #
+    # @overload delete_provider_tenant(params = {})
+    # @param [Hash] params ({})
+    def delete_provider_tenant(params = {}, options = {})
+      req = build_request(:delete_provider_tenant, params)
       req.send_request(options)
     end
 
@@ -9388,6 +9987,222 @@ module Aws::SecurityHub
       req.send_request(options)
     end
 
+    # Returns the details of a provider deployment, including its status.
+    # Only the Security Hub delegated administrator account that owns the
+    # deployment can call this operation. For the meaning of each status,
+    # see [Deployment statuses][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+    #
+    # @option params [required, String] :deployment_id
+    #   The identifier of the provider deployment to retrieve.
+    #
+    # @return [Types::GetProviderDeploymentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetProviderDeploymentResponse#deployment_id #deployment_id} => String
+    #   * {Types::GetProviderDeploymentResponse#deployment_arn #deployment_arn} => String
+    #   * {Types::GetProviderDeploymentResponse#tenant_id #tenant_id} => String
+    #   * {Types::GetProviderDeploymentResponse#product_id #product_id} => String
+    #   * {Types::GetProviderDeploymentResponse#capability_id #capability_id} => String
+    #   * {Types::GetProviderDeploymentResponse#capability_version #capability_version} => String
+    #   * {Types::GetProviderDeploymentResponse#deployment_targets #deployment_targets} => Types::DeploymentTargets
+    #   * {Types::GetProviderDeploymentResponse#target_regions #target_regions} => Array&lt;String&gt;
+    #   * {Types::GetProviderDeploymentResponse#deployment_parameters #deployment_parameters} => Array&lt;Types::DeploymentParameter&gt;
+    #   * {Types::GetProviderDeploymentResponse#auto_deployment_mode #auto_deployment_mode} => String
+    #   * {Types::GetProviderDeploymentResponse#invoker_role_arn #invoker_role_arn} => String
+    #   * {Types::GetProviderDeploymentResponse#cross_account_role_arns #cross_account_role_arns} => Array&lt;String&gt;
+    #   * {Types::GetProviderDeploymentResponse#deployment_status #deployment_status} => String
+    #   * {Types::GetProviderDeploymentResponse#deployment_status_reason #deployment_status_reason} => String
+    #   * {Types::GetProviderDeploymentResponse#deployment_resource_arn #deployment_resource_arn} => String
+    #   * {Types::GetProviderDeploymentResponse#deployment_request_token #deployment_request_token} => String
+    #   * {Types::GetProviderDeploymentResponse#started_at #started_at} => Time
+    #   * {Types::GetProviderDeploymentResponse#created_at #created_at} => Time
+    #   * {Types::GetProviderDeploymentResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To get the details of a provider deployment
+    #
+    #   # The following example retrieves a provider deployment that CloudFormation deployed to the target accounts.
+    #
+    #   resp = client.get_provider_deployment({
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     auto_deployment_mode: "DISABLED", 
+    #     capability_id: "BASE_NATIVE", 
+    #     capability_version: "1.0", 
+    #     created_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #     cross_account_role_arns: [
+    #       "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA", 
+    #     ], 
+    #     deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_parameters: [
+    #       {
+    #         key: "ScanFrequency", 
+    #         value: "DAILY", 
+    #       }, 
+    #     ], 
+    #     deployment_request_token: "start-deployment-example-1", 
+    #     deployment_resource_arn: "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d", 
+    #     deployment_status: "DEPLOYED", 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "ou-abcd-11111111", 
+    #       ], 
+    #       target_type: "ORGANIZATIONAL_UNITS", 
+    #     }, 
+    #     invoker_role_arn: "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole", 
+    #     product_id: "prod-1234567890abc", 
+    #     started_at: Time.parse("2026-12-14T18:20:00Z"), 
+    #     target_regions: [
+    #       "aa-example-1", 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     updated_at: Time.parse("2026-12-14T18:32:45Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_provider_deployment({
+    #     deployment_id: "AutoDeploymentResourceId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.deployment_id #=> String
+    #   resp.deployment_arn #=> String
+    #   resp.tenant_id #=> String
+    #   resp.product_id #=> String
+    #   resp.capability_id #=> String
+    #   resp.capability_version #=> String
+    #   resp.deployment_targets.target_type #=> String, one of "ALL_ACCOUNTS", "ORGANIZATIONAL_UNITS"
+    #   resp.deployment_targets.organizational_unit_ids #=> Array
+    #   resp.deployment_targets.organizational_unit_ids[0] #=> String
+    #   resp.target_regions #=> Array
+    #   resp.target_regions[0] #=> String
+    #   resp.deployment_parameters #=> Array
+    #   resp.deployment_parameters[0].key #=> String
+    #   resp.deployment_parameters[0].value #=> String
+    #   resp.auto_deployment_mode #=> String, one of "ENABLED", "DISABLED"
+    #   resp.invoker_role_arn #=> String
+    #   resp.cross_account_role_arns #=> Array
+    #   resp.cross_account_role_arns[0] #=> String
+    #   resp.deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.deployment_status_reason #=> String
+    #   resp.deployment_resource_arn #=> String
+    #   resp.deployment_request_token #=> String
+    #   resp.started_at #=> Time
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderDeployment AWS API Documentation
+    #
+    # @overload get_provider_deployment(params = {})
+    # @param [Hash] params ({})
+    def get_provider_deployment(params = {}, options = {})
+      req = build_request(:get_provider_deployment, params)
+      req.send_request(options)
+    end
+
+    # Returns the details of a provider tenant, including the tenant data.
+    #
+    # The Security Hub delegated administrator account that owns the tenant
+    # can call this operation. The provider of the product can also call it
+    # through the tenant access role. For more information, see
+    # [Prerequisites for auto deployment of Extended plan products][1] in
+    # the *Security Hub User Guide*.
+    #
+    # If the customer managed key that encrypts the tenant data is disabled,
+    # scheduled for deletion, or deleted, this operation returns a
+    # `ConflictException`. For how to restore access, see [Key
+    # availability][2] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+    # [2]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability
+    #
+    # @option params [required, String] :tenant_id
+    #   The identifier of the provider tenant to retrieve.
+    #
+    # @return [Types::GetProviderTenantResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetProviderTenantResponse#tenant_id #tenant_id} => String
+    #   * {Types::GetProviderTenantResponse#tenant_arn #tenant_arn} => String
+    #   * {Types::GetProviderTenantResponse#product_id #product_id} => String
+    #   * {Types::GetProviderTenantResponse#tenant_data #tenant_data} => Array&lt;Types::TenantDataItem&gt;
+    #   * {Types::GetProviderTenantResponse#encryption_key_type #encryption_key_type} => String
+    #   * {Types::GetProviderTenantResponse#kms_encryption_key_arn #kms_encryption_key_arn} => String
+    #   * {Types::GetProviderTenantResponse#tenant_status #tenant_status} => String
+    #   * {Types::GetProviderTenantResponse#tenant_status_reason #tenant_status_reason} => String
+    #   * {Types::GetProviderTenantResponse#created_at #created_at} => Time
+    #   * {Types::GetProviderTenantResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To get the details of a provider tenant
+    #
+    #   # The following example retrieves a provider tenant that the provider has provisioned.
+    #
+    #   resp = client.get_provider_tenant({
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     created_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #     encryption_key_type: "AWS_OWNED_KEY", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_status: "PROVIDER_PROVISIONING_COMPLETED", 
+    #     updated_at: Time.parse("2026-12-14T18:06:30Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_provider_tenant({
+    #     tenant_id: "AutoDeploymentResourceId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tenant_id #=> String
+    #   resp.tenant_arn #=> String
+    #   resp.product_id #=> String
+    #   resp.tenant_data #=> Array
+    #   resp.tenant_data[0].key #=> String
+    #   resp.tenant_data[0].value #=> String
+    #   resp.encryption_key_type #=> String, one of "CUSTOMER_MANAGED_KEY", "AWS_OWNED_KEY"
+    #   resp.kms_encryption_key_arn #=> String
+    #   resp.tenant_status #=> String, one of "PROVIDER_PROVISIONING_IN_PROGRESS", "PROVIDER_PROVISIONING_COMPLETED", "PROVIDER_PROVISIONING_FAILED", "DELETED"
+    #   resp.tenant_status_reason #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/GetProviderTenant AWS API Documentation
+    #
+    # @overload get_provider_tenant(params = {})
+    # @param [Hash] params ({})
+    def get_provider_tenant(params = {}, options = {})
+      req = build_request(:get_provider_tenant, params)
+      req.send_request(options)
+    end
+
     # Retrieves the recommended policy to remediate a Security Hub finding.
     # `GetRecommendedPolicyV2` only supports findings for unused
     # permissions.
@@ -11737,6 +12552,171 @@ module Aws::SecurityHub
       req.send_request(options)
     end
 
+    # Returns a list of the provider deployments in your account. The
+    # results don't include deleted deployments. Only the Security Hub
+    # delegated administrator account can call this operation.
+    #
+    # @option params [String] :tenant_id
+    #   Filters the results to deployments for the specified provider tenant.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in a single call. Valid range
+    #   is 1–100. The default value is 25.
+    #
+    # @option params [String] :next_token
+    #   The token required for pagination. On your first call, set the value
+    #   of this parameter to `NULL`. For subsequent calls, to continue listing
+    #   data, set the value of this parameter to the value returned in the
+    #   previous response. If you don't specify this parameter, the operation
+    #   returns the first page of results.
+    #
+    # @return [Types::ListProviderDeploymentsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListProviderDeploymentsResponse#provider_deployments #provider_deployments} => Array&lt;Types::ProviderDeploymentSummary&gt;
+    #   * {Types::ListProviderDeploymentsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the provider deployments of a provider tenant
+    #
+    #   # The following example lists the provider deployments of one provider tenant.
+    #
+    #   resp = client.list_provider_deployments({
+    #     max_results: 10, 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     provider_deployments: [
+    #       {
+    #         auto_deployment_mode: "DISABLED", 
+    #         capability_id: "BASE_NATIVE", 
+    #         capability_version: "1.0", 
+    #         created_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #         deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #         deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #         deployment_status: "DEPLOYED", 
+    #         product_id: "prod-1234567890abc", 
+    #         started_at: Time.parse("2026-12-14T18:20:00Z"), 
+    #         tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #         updated_at: Time.parse("2026-12-14T18:32:45Z"), 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_provider_deployments({
+    #     tenant_id: "AutoDeploymentResourceId",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.provider_deployments #=> Array
+    #   resp.provider_deployments[0].deployment_id #=> String
+    #   resp.provider_deployments[0].deployment_arn #=> String
+    #   resp.provider_deployments[0].tenant_id #=> String
+    #   resp.provider_deployments[0].product_id #=> String
+    #   resp.provider_deployments[0].capability_id #=> String
+    #   resp.provider_deployments[0].capability_version #=> String
+    #   resp.provider_deployments[0].deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.provider_deployments[0].auto_deployment_mode #=> String, one of "ENABLED", "DISABLED"
+    #   resp.provider_deployments[0].created_at #=> Time
+    #   resp.provider_deployments[0].updated_at #=> Time
+    #   resp.provider_deployments[0].started_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderDeployments AWS API Documentation
+    #
+    # @overload list_provider_deployments(params = {})
+    # @param [Hash] params ({})
+    def list_provider_deployments(params = {}, options = {})
+      req = build_request(:list_provider_deployments, params)
+      req.send_request(options)
+    end
+
+    # Returns a list of the provider tenants in your account. The results
+    # don't include deleted tenants. Only the Security Hub delegated
+    # administrator account can call this operation.
+    #
+    # @option params [String] :product_id
+    #   Filters the results to tenants for the specified product.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in a single call. Valid range
+    #   is 1–100. The default value is 25.
+    #
+    # @option params [String] :next_token
+    #   The token required for pagination. On your first call, set the value
+    #   of this parameter to `NULL`. For subsequent calls, to continue listing
+    #   data, set the value of this parameter to the value returned in the
+    #   previous response. If you don't specify this parameter, the operation
+    #   returns the first page of results.
+    #
+    # @return [Types::ListProviderTenantsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListProviderTenantsResponse#provider_tenants #provider_tenants} => Array&lt;Types::ProviderTenantSummary&gt;
+    #   * {Types::ListProviderTenantsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the provider tenants for a product
+    #
+    #   # The following example lists the provider tenants in the account for one product.
+    #
+    #   resp = client.list_provider_tenants({
+    #     max_results: 10, 
+    #     product_id: "prod-1234567890abc", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     provider_tenants: [
+    #       {
+    #         created_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #         product_id: "prod-1234567890abc", 
+    #         tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #         tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #         tenant_status: "PROVIDER_PROVISIONING_COMPLETED", 
+    #         updated_at: Time.parse("2026-12-14T18:06:30Z"), 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_provider_tenants({
+    #     product_id: "ProductId",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.provider_tenants #=> Array
+    #   resp.provider_tenants[0].tenant_id #=> String
+    #   resp.provider_tenants[0].tenant_arn #=> String
+    #   resp.provider_tenants[0].product_id #=> String
+    #   resp.provider_tenants[0].tenant_status #=> String, one of "PROVIDER_PROVISIONING_IN_PROGRESS", "PROVIDER_PROVISIONING_COMPLETED", "PROVIDER_PROVISIONING_FAILED", "DELETED"
+    #   resp.provider_tenants[0].tenant_status_reason #=> String
+    #   resp.provider_tenants[0].created_at #=> Time
+    #   resp.provider_tenants[0].updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/ListProviderTenants AWS API Documentation
+    #
+    # @overload list_provider_tenants(params = {})
+    # @param [Hash] params ({})
+    def list_provider_tenants(params = {}, options = {})
+      req = build_request(:list_provider_tenants, params)
+      req.send_request(options)
+    end
+
     # Lists all of the security controls that apply to a specified standard.
     #
     # @option params [String] :standards_arn
@@ -12157,6 +13137,113 @@ module Aws::SecurityHub
     # @param [Hash] params ({})
     def list_tags_for_resource(params = {}, options = {})
       req = build_request(:list_tags_for_resource, params)
+      req.send_request(options)
+    end
+
+    # Reports the status of a provisioning request to Security Hub, and
+    # sends the provider parameters. Security Hub sends a provisioning
+    # request to the provider for a provider tenant or a provider
+    # deployment. Call this operation to respond to it.
+    #
+    # Only the provider of an Extended plan product can call this operation,
+    # from its registered Amazon Web Services account.
+    #
+    # @option params [required, String] :message_id
+    #   The identifier of the provisioning request that Security Hub sent to
+    #   the provider. Use the value from the provisioning request.
+    #
+    # @option params [required, String] :customer_account_id
+    #   The Amazon Web Services account ID of the customer that the
+    #   provisioning request is for. The value must match the account in the
+    #   provisioning request.
+    #
+    # @option params [required, String] :provisioning_status
+    #   The status of the provisioning.
+    #
+    #   Send `ACKNOWLEDGED` first, then `IN_PROGRESS` zero or more times, and
+    #   then `COMPLETED` or `FAILED`. `COMPLETED` and `FAILED` are final, and
+    #   you can't change one to the other. If you send any other status that
+    #   doesn't follow the current status, Security Hub ignores the request
+    #   and returns a successful response.
+    #
+    # @option params [String] :failed_reason
+    #   The reason that the provisioning failed. Specify this parameter only
+    #   if `ProvisioningStatus` is `FAILED`. Your customer can see this value.
+    #   The value can be up to 1,024 characters. It can't contain control
+    #   characters, for example, tabs or line breaks.
+    #
+    # @option params [Array<Types::ProviderParameter>] :provider_parameters
+    #   The values of the provider parameters that the capability template
+    #   declares, as key-value pairs. You can specify up to 100 parameters.
+    #   Security Hub doesn't store a key that the template doesn't declare.
+    #   If you specify such a key, the response includes `Error`, which names
+    #   the key.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::PutProviderParametersResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutProviderParametersResponse#message_id #message_id} => String
+    #   * {Types::PutProviderParametersResponse#error #error} => String
+    #
+    #
+    # @example Example: To report a completed provisioning
+    #
+    #   # The following example is a call from a provider. It reports that the provisioning is complete and sends one provider
+    #   # parameter.
+    #
+    #   resp = client.put_provider_parameters({
+    #     client_token: "put-parameters-example-1", 
+    #     customer_account_id: "111122223333", 
+    #     message_id: "a1b2c3d4-5678-90ab-cdef-111122223333", 
+    #     provider_parameters: [
+    #       {
+    #         key: "ProviderEndpoint", 
+    #         value: "https://api.example.com", 
+    #       }, 
+    #     ], 
+    #     provisioning_status: "COMPLETED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     message_id: "a1b2c3d4-5678-90ab-cdef-111122223333", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_provider_parameters({
+    #     message_id: "MessageId", # required
+    #     customer_account_id: "CustomerAccountId", # required
+    #     provisioning_status: "ACKNOWLEDGED", # required, accepts ACKNOWLEDGED, IN_PROGRESS, COMPLETED, FAILED
+    #     failed_reason: "FailedReason",
+    #     provider_parameters: [
+    #       {
+    #         key: "KeyValuePairKey", # required
+    #         value: "SensitiveKeyValuePairValue", # required
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.message_id #=> String
+    #   resp.error #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/PutProviderParameters AWS API Documentation
+    #
+    # @overload put_provider_parameters(params = {})
+    # @param [Hash] params ({})
+    def put_provider_parameters(params = {}, options = {})
+      req = build_request(:put_provider_parameters, params)
       req.send_request(options)
     end
 
@@ -12627,6 +13714,147 @@ module Aws::SecurityHub
     # @param [Hash] params ({})
     def start_export_job_v2(params = {}, options = {})
       req = build_request(:start_export_job_v2, params)
+      req.send_request(options)
+    end
+
+    # Starts a provider deployment. Security Hub assumes the deployment
+    # invoker role, and then creates or updates an CloudFormation stack from
+    # the template of the provider. The deployment runs asynchronously. Use
+    # `GetProviderDeployment` to monitor the status.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. You can start a deployment if its status is
+    # `PENDING_DEPLOYMENT`, `DEPLOYED`, or `DEPLOY_FAILED`. Start a
+    # deployment that is `DEPLOYED` to run it again with the current
+    # provider parameters. For more information, see [Deploying Extended
+    # plan products with auto deployment][1] in the *Security Hub User
+    # Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+    #
+    # @option params [required, String] :deployment_id
+    #   The identifier of the provider deployment to start.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartProviderDeploymentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartProviderDeploymentResponse#deployment_id #deployment_id} => String
+    #   * {Types::StartProviderDeploymentResponse#deployment_arn #deployment_arn} => String
+    #   * {Types::StartProviderDeploymentResponse#tenant_id #tenant_id} => String
+    #   * {Types::StartProviderDeploymentResponse#product_id #product_id} => String
+    #   * {Types::StartProviderDeploymentResponse#capability_id #capability_id} => String
+    #   * {Types::StartProviderDeploymentResponse#capability_version #capability_version} => String
+    #   * {Types::StartProviderDeploymentResponse#deployment_targets #deployment_targets} => Types::DeploymentTargets
+    #   * {Types::StartProviderDeploymentResponse#target_regions #target_regions} => Array&lt;String&gt;
+    #   * {Types::StartProviderDeploymentResponse#deployment_parameters #deployment_parameters} => Array&lt;Types::DeploymentParameter&gt;
+    #   * {Types::StartProviderDeploymentResponse#auto_deployment_mode #auto_deployment_mode} => String
+    #   * {Types::StartProviderDeploymentResponse#invoker_role_arn #invoker_role_arn} => String
+    #   * {Types::StartProviderDeploymentResponse#cross_account_role_arns #cross_account_role_arns} => Array&lt;String&gt;
+    #   * {Types::StartProviderDeploymentResponse#deployment_status #deployment_status} => String
+    #   * {Types::StartProviderDeploymentResponse#deployment_status_reason #deployment_status_reason} => String
+    #   * {Types::StartProviderDeploymentResponse#deployment_resource_arn #deployment_resource_arn} => String
+    #   * {Types::StartProviderDeploymentResponse#deployment_request_token #deployment_request_token} => String
+    #   * {Types::StartProviderDeploymentResponse#started_at #started_at} => Time
+    #   * {Types::StartProviderDeploymentResponse#created_at #created_at} => Time
+    #   * {Types::StartProviderDeploymentResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To start a provider deployment
+    #
+    #   # The following example starts a provider deployment that is ready to deploy. The deployment runs asynchronously.
+    #
+    #   resp = client.start_provider_deployment({
+    #     client_token: "start-deployment-example-1", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     auto_deployment_mode: "DISABLED", 
+    #     capability_id: "BASE_NATIVE", 
+    #     capability_version: "1.0", 
+    #     created_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #     cross_account_role_arns: [
+    #       "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA", 
+    #     ], 
+    #     deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_parameters: [
+    #       {
+    #         key: "ScanFrequency", 
+    #         value: "DAILY", 
+    #       }, 
+    #     ], 
+    #     deployment_request_token: "start-deployment-example-1", 
+    #     deployment_resource_arn: "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d", 
+    #     deployment_status: "DEPLOYING", 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "ou-abcd-11111111", 
+    #       ], 
+    #       target_type: "ORGANIZATIONAL_UNITS", 
+    #     }, 
+    #     invoker_role_arn: "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole", 
+    #     product_id: "prod-1234567890abc", 
+    #     started_at: Time.parse("2026-12-14T18:20:00Z"), 
+    #     target_regions: [
+    #       "aa-example-1", 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     updated_at: Time.parse("2026-12-14T18:20:02Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_provider_deployment({
+    #     deployment_id: "AutoDeploymentResourceId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.deployment_id #=> String
+    #   resp.deployment_arn #=> String
+    #   resp.tenant_id #=> String
+    #   resp.product_id #=> String
+    #   resp.capability_id #=> String
+    #   resp.capability_version #=> String
+    #   resp.deployment_targets.target_type #=> String, one of "ALL_ACCOUNTS", "ORGANIZATIONAL_UNITS"
+    #   resp.deployment_targets.organizational_unit_ids #=> Array
+    #   resp.deployment_targets.organizational_unit_ids[0] #=> String
+    #   resp.target_regions #=> Array
+    #   resp.target_regions[0] #=> String
+    #   resp.deployment_parameters #=> Array
+    #   resp.deployment_parameters[0].key #=> String
+    #   resp.deployment_parameters[0].value #=> String
+    #   resp.auto_deployment_mode #=> String, one of "ENABLED", "DISABLED"
+    #   resp.invoker_role_arn #=> String
+    #   resp.cross_account_role_arns #=> Array
+    #   resp.cross_account_role_arns[0] #=> String
+    #   resp.deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.deployment_status_reason #=> String
+    #   resp.deployment_resource_arn #=> String
+    #   resp.deployment_request_token #=> String
+    #   resp.started_at #=> Time
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/StartProviderDeployment AWS API Documentation
+    #
+    # @overload start_provider_deployment(params = {})
+    # @param [Hash] params ({})
+    def start_provider_deployment(params = {}, options = {})
+      req = build_request(:start_provider_deployment, params)
       req.send_request(options)
     end
 
@@ -15090,6 +16318,368 @@ module Aws::SecurityHub
       req.send_request(options)
     end
 
+    # Updates a provider deployment. Specify only the parameters that you
+    # want to change. The update doesn't change the resources in your
+    # accounts. The changes apply the next time the deployment starts, when
+    # you call `StartProviderDeployment` or when Security Hub starts it
+    # automatically.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. You can't update a deployment if its status is
+    # `CAPABILITY_PROVISIONING_IN_PROGRESS`, `DEPLOYING`, `DELETING`, or
+    # `DELETE_FAILED`. For more information, see [Updating a deployment][1]
+    # in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update
+    #
+    # @option params [required, String] :deployment_id
+    #   The identifier of the provider deployment to update.
+    #
+    # @option params [Types::DeploymentTargets] :deployment_targets
+    #   The organizational units (OUs) or the organization root to deploy to.
+    #   This value replaces the current targets. If you don't specify this
+    #   parameter, the current targets don't change.
+    #
+    # @option params [Array<String>] :target_regions
+    #   The Amazon Web Services Regions to deploy to. If the capability
+    #   supports multiple Regions, specify 1–50 unique Regions. Otherwise,
+    #   specify only the Region of the endpoint that you call. This list
+    #   replaces the current Regions. If you don't specify this parameter,
+    #   the current Regions don't change.
+    #
+    # @option params [Array<Types::DeploymentParameter>] :deployment_parameters
+    #   Values for the parameters of the capability template, as key-value
+    #   pairs. You can specify up to 100 parameters. Security Hub validates
+    #   the parameters against the capability template version of the
+    #   deployment. This list replaces all current deployment parameters.
+    #   Include each parameter that you want to keep. If you don't specify
+    #   this parameter, the current deployment parameters don't change. For
+    #   the parameters of each capability, see [Tenant data and deployment
+    #   parameters][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+    #
+    # @option params [String] :auto_deployment_mode
+    #   Specifies whether Security Hub starts the deployment automatically
+    #   after the provider completes the provisioning. If you don't specify
+    #   this parameter, the current mode doesn't change.
+    #
+    # @option params [String] :invoker_role_arn
+    #   The ARN of the deployment invoker role. The principal that calls this
+    #   operation must have `iam:PassRole` permission on this role. If you
+    #   don't specify this parameter, the current role doesn't change. For
+    #   more information, see [Prerequisites for auto deployment of Extended
+    #   plan products][1] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+    #
+    # @option params [Array<String>] :cross_account_role_arns
+    #   The ARN of a role in the management account of your organization.
+    #   Security Hub assumes this role by chaining from the deployment invoker
+    #   role. If you don't specify this parameter, the current role doesn't
+    #   change. If you specify it and the capability deploys from the
+    #   management account, the list must contain one ARN in the management
+    #   account of your organization. If the capability doesn't deploy from
+    #   the management account, don't specify an ARN. For the account that
+    #   each capability deploys from, see [Supported products][1] in the
+    #   *Security Hub User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::UpdateProviderDeploymentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_id #deployment_id} => String
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_arn #deployment_arn} => String
+    #   * {Types::UpdateProviderDeploymentResponse#tenant_id #tenant_id} => String
+    #   * {Types::UpdateProviderDeploymentResponse#product_id #product_id} => String
+    #   * {Types::UpdateProviderDeploymentResponse#capability_id #capability_id} => String
+    #   * {Types::UpdateProviderDeploymentResponse#capability_version #capability_version} => String
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_targets #deployment_targets} => Types::DeploymentTargets
+    #   * {Types::UpdateProviderDeploymentResponse#target_regions #target_regions} => Array&lt;String&gt;
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_parameters #deployment_parameters} => Array&lt;Types::DeploymentParameter&gt;
+    #   * {Types::UpdateProviderDeploymentResponse#auto_deployment_mode #auto_deployment_mode} => String
+    #   * {Types::UpdateProviderDeploymentResponse#invoker_role_arn #invoker_role_arn} => String
+    #   * {Types::UpdateProviderDeploymentResponse#cross_account_role_arns #cross_account_role_arns} => Array&lt;String&gt;
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_status #deployment_status} => String
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_status_reason #deployment_status_reason} => String
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_resource_arn #deployment_resource_arn} => String
+    #   * {Types::UpdateProviderDeploymentResponse#deployment_request_token #deployment_request_token} => String
+    #   * {Types::UpdateProviderDeploymentResponse#started_at #started_at} => Time
+    #   * {Types::UpdateProviderDeploymentResponse#created_at #created_at} => Time
+    #   * {Types::UpdateProviderDeploymentResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To change the target of a provider deployment
+    #
+    #   # The following example changes a deployed provider deployment to target all accounts in the organization. Security Hub
+    #   # sends a new provisioning request to the provider, and the status changes to CAPABILITY_PROVISIONING_IN_PROGRESS.
+    #
+    #   resp = client.update_provider_deployment({
+    #     client_token: "update-deployment-example-1", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "r-abcd", 
+    #       ], 
+    #       target_type: "ALL_ACCOUNTS", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     auto_deployment_mode: "DISABLED", 
+    #     capability_id: "BASE_NATIVE", 
+    #     capability_version: "1.0", 
+    #     created_at: Time.parse("2026-12-14T18:10:00Z"), 
+    #     cross_account_role_arns: [
+    #       "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA", 
+    #     ], 
+    #     deployment_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0", 
+    #     deployment_parameters: [
+    #       {
+    #         key: "ScanFrequency", 
+    #         value: "DAILY", 
+    #       }, 
+    #     ], 
+    #     deployment_request_token: "start-deployment-example-1", 
+    #     deployment_resource_arn: "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d", 
+    #     deployment_status: "CAPABILITY_PROVISIONING_IN_PROGRESS", 
+    #     deployment_targets: {
+    #       organizational_unit_ids: [
+    #         "r-abcd", 
+    #       ], 
+    #       target_type: "ALL_ACCOUNTS", 
+    #     }, 
+    #     invoker_role_arn: "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole", 
+    #     product_id: "prod-1234567890abc", 
+    #     started_at: Time.parse("2026-12-14T18:20:00Z"), 
+    #     target_regions: [
+    #       "aa-example-1", 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     updated_at: Time.parse("2026-12-16T10:00:00Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_provider_deployment({
+    #     deployment_id: "AutoDeploymentResourceId", # required
+    #     deployment_targets: {
+    #       target_type: "ALL_ACCOUNTS", # required, accepts ALL_ACCOUNTS, ORGANIZATIONAL_UNITS
+    #       organizational_unit_ids: ["AutoDeploymentOrganizationalUnitId"], # required
+    #     },
+    #     target_regions: ["AutoDeploymentRegion"],
+    #     deployment_parameters: [
+    #       {
+    #         key: "KeyValuePairKey", # required
+    #         value: "KeyValuePairValue", # required
+    #       },
+    #     ],
+    #     auto_deployment_mode: "ENABLED", # accepts ENABLED, DISABLED
+    #     invoker_role_arn: "IamRoleArn",
+    #     cross_account_role_arns: ["IamRoleArn"],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.deployment_id #=> String
+    #   resp.deployment_arn #=> String
+    #   resp.tenant_id #=> String
+    #   resp.product_id #=> String
+    #   resp.capability_id #=> String
+    #   resp.capability_version #=> String
+    #   resp.deployment_targets.target_type #=> String, one of "ALL_ACCOUNTS", "ORGANIZATIONAL_UNITS"
+    #   resp.deployment_targets.organizational_unit_ids #=> Array
+    #   resp.deployment_targets.organizational_unit_ids[0] #=> String
+    #   resp.target_regions #=> Array
+    #   resp.target_regions[0] #=> String
+    #   resp.deployment_parameters #=> Array
+    #   resp.deployment_parameters[0].key #=> String
+    #   resp.deployment_parameters[0].value #=> String
+    #   resp.auto_deployment_mode #=> String, one of "ENABLED", "DISABLED"
+    #   resp.invoker_role_arn #=> String
+    #   resp.cross_account_role_arns #=> Array
+    #   resp.cross_account_role_arns[0] #=> String
+    #   resp.deployment_status #=> String, one of "CAPABILITY_PROVISIONING_IN_PROGRESS", "CAPABILITY_PROVISIONING_COMPLETED", "CAPABILITY_PROVISIONING_FAILED", "PENDING_DEPLOYMENT", "DEPLOYING", "DEPLOY_FAILED", "DEPLOYED", "DELETING", "DELETE_FAILED", "DELETED"
+    #   resp.deployment_status_reason #=> String
+    #   resp.deployment_resource_arn #=> String
+    #   resp.deployment_request_token #=> String
+    #   resp.started_at #=> Time
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderDeployment AWS API Documentation
+    #
+    # @overload update_provider_deployment(params = {})
+    # @param [Hash] params ({})
+    def update_provider_deployment(params = {}, options = {})
+      req = build_request(:update_provider_deployment, params)
+      req.send_request(options)
+    end
+
+    # Updates a provider tenant. Use this operation to change the key that
+    # Security Hub uses to encrypt your tenant data, or to try again after
+    # the tenant status is `PROVIDER_PROVISIONING_FAILED`. You can't change
+    # the tenant data.
+    #
+    # Only the Security Hub delegated administrator account can call this
+    # operation. You can update a tenant only if its status is
+    # `PROVIDER_PROVISIONING_COMPLETED` or `PROVIDER_PROVISIONING_FAILED`.
+    # For more information, see [Encryption at rest for Extended plan tenant
+    # data][1] in the *Security Hub User Guide*.
+    #
+    # If the customer managed key that currently encrypts the tenant data is
+    # disabled, scheduled for deletion, or deleted, this operation returns a
+    # `ConflictException`. For how to restore access, see [Key
+    # availability][2] in the *Security Hub User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html
+    # [2]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability
+    #
+    # @option params [required, String] :tenant_id
+    #   The identifier of the provider tenant to update.
+    #
+    # @option params [String] :kms_encryption_key_id
+    #   The customer managed key in Key Management Service (KMS) that Security
+    #   Hub uses to encrypt the tenant data. Specify one of the following:
+    #
+    #   * The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The key ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    #
+    #   * The alias name, for example `alias/ExampleAlias`
+    #
+    #   * The alias ARN, for example
+    #     `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`
+    #
+    #   The key must be in the same Amazon Web Services Region where you call
+    #   the operation. It must be an enabled symmetric encryption key
+    #   (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. To change
+    #   from an Amazon Web Services owned key to a customer managed key, you
+    #   must also set `EncryptionKeyType` to `CUSTOMER_MANAGED_KEY`. If you
+    #   specify neither this parameter nor `EncryptionKeyType`, the encryption
+    #   settings don't change.
+    #
+    # @option params [String] :encryption_key_type
+    #   The type of key that Security Hub uses to encrypt the tenant data. To
+    #   change to an Amazon Web Services owned key, specify `AWS_OWNED_KEY`
+    #   and don't specify `KmsEncryptionKeyId`. To change to a customer
+    #   managed key, specify `CUSTOMER_MANAGED_KEY` and `KmsEncryptionKeyId`.
+    #   If you specify neither this parameter nor `KmsEncryptionKeyId`, the
+    #   encryption settings don't change.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make sure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request, Security Hub returns the result of the first request
+    #   and doesn't perform the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::UpdateProviderTenantResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateProviderTenantResponse#tenant_id #tenant_id} => String
+    #   * {Types::UpdateProviderTenantResponse#tenant_arn #tenant_arn} => String
+    #   * {Types::UpdateProviderTenantResponse#product_id #product_id} => String
+    #   * {Types::UpdateProviderTenantResponse#tenant_data #tenant_data} => Array&lt;Types::TenantDataItem&gt;
+    #   * {Types::UpdateProviderTenantResponse#encryption_key_type #encryption_key_type} => String
+    #   * {Types::UpdateProviderTenantResponse#kms_encryption_key_arn #kms_encryption_key_arn} => String
+    #   * {Types::UpdateProviderTenantResponse#tenant_status #tenant_status} => String
+    #   * {Types::UpdateProviderTenantResponse#tenant_status_reason #tenant_status_reason} => String
+    #   * {Types::UpdateProviderTenantResponse#created_at #created_at} => Time
+    #   * {Types::UpdateProviderTenantResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: To change a provider tenant to a customer managed key
+    #
+    #   # The following example changes the encryption key of a provider tenant from an AWS owned key to a customer managed key.
+    #   # Security Hub sends the provisioning request to the provider again.
+    #
+    #   resp = client.update_provider_tenant({
+    #     client_token: "update-tenant-example-1", 
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", 
+    #     kms_encryption_key_id: "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     created_at: Time.parse("2026-12-14T18:04:11Z"), 
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", 
+    #     kms_encryption_key_arn: "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     product_id: "prod-1234567890abc", 
+    #     tenant_arn: "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_data: [
+    #       {
+    #         key: "CompanyName", 
+    #         value: "AnyCompany", 
+    #       }, 
+    #       {
+    #         key: "AdminEmail", 
+    #         value: "mary_major@example.com", 
+    #       }, 
+    #     ], 
+    #     tenant_id: "a1b2c3d4e5f60718293a4b5c6d7e8f90", 
+    #     tenant_status: "PROVIDER_PROVISIONING_IN_PROGRESS", 
+    #     updated_at: Time.parse("2026-12-15T09:30:00Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_provider_tenant({
+    #     tenant_id: "AutoDeploymentResourceId", # required
+    #     kms_encryption_key_id: "KmsEncryptionKeyId",
+    #     encryption_key_type: "CUSTOMER_MANAGED_KEY", # accepts CUSTOMER_MANAGED_KEY, AWS_OWNED_KEY
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tenant_id #=> String
+    #   resp.tenant_arn #=> String
+    #   resp.product_id #=> String
+    #   resp.tenant_data #=> Array
+    #   resp.tenant_data[0].key #=> String
+    #   resp.tenant_data[0].value #=> String
+    #   resp.encryption_key_type #=> String, one of "CUSTOMER_MANAGED_KEY", "AWS_OWNED_KEY"
+    #   resp.kms_encryption_key_arn #=> String
+    #   resp.tenant_status #=> String, one of "PROVIDER_PROVISIONING_IN_PROGRESS", "PROVIDER_PROVISIONING_COMPLETED", "PROVIDER_PROVISIONING_FAILED", "DELETED"
+    #   resp.tenant_status_reason #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateProviderTenant AWS API Documentation
+    #
+    # @overload update_provider_tenant(params = {})
+    # @param [Hash] params ({})
+    def update_provider_tenant(params = {}, options = {})
+      req = build_request(:update_provider_tenant, params)
+      req.send_request(options)
+    end
+
     # Updates the properties of a security control.
     #
     # @option params [required, String] :security_control_id
@@ -15341,7 +16931,7 @@ module Aws::SecurityHub
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-securityhub'
-      context[:gem_version] = '1.186.0'
+      context[:gem_version] = '1.187.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

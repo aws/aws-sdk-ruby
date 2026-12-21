@@ -939,6 +939,7 @@ module Aws
         def output_uri_prefix_mode: () -> ("SERVICE_DEFINED" | "NONE_WITH_OVERWRITE")
         def requester_pays_enabled: () -> bool
         def parameters_uri: () -> ::String
+        def resource_digests_uri: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Omics/Client.html#get_run-instance_method
       def get_run: (
@@ -1843,7 +1844,8 @@ module Aws
                                    output_bucket_owner_id: ::String?,
                                    run_tags: Hash[::String, ::String]?,
                                    engine_settings: {
-                                   }?
+                                   }?,
+                                   parameters_uri: ::String?
                                  }
                                ]?,
                                s3_uri_settings: ::String?

@@ -279,7 +279,8 @@ module Aws
                                       state: ::String,
                                       redirect_url: ::String?
                                     }?,
-                                    organization_name: ::String?
+                                    organization_name: ::String?,
+                                    access_token: ::String?
                                   }?,
                                   gitlab: {
                                     instance_url: ::String,
@@ -505,6 +506,7 @@ module Aws
         def duplicate_of_issue_id: () -> ::String
         def created_issue_id: () -> ::String
         def completed_at: () -> ::Time
+        def source_repository: () -> Types::CodeSourceRepository
         def not_pursued_reason: () -> ("FOCUS_MODE" | "ISSUE_BUDGET")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_code_finding-instance_method
@@ -516,6 +518,7 @@ module Aws
 
       interface _GetCodeIssueResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCodeIssueOutput]
+        def source_repository: () -> Types::CodeSourceRepository
         def issue_id: () -> ::String
         def issue_arn: () -> ::String
         def name: () -> ::String

@@ -5261,6 +5261,67 @@ module Aws::SecurityHub
       SENSITIVE: []
     end
 
+    class CreateProviderDeploymentRequest
+      attr_accessor tenant_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateProviderDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor tenant_id: ::String
+      attr_accessor product_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor capability_version: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor deployment_status_reason: ::String
+      attr_accessor deployment_resource_arn: ::String
+      attr_accessor deployment_request_token: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CreateProviderTenantRequest
+      attr_accessor product_id: ::String
+      attr_accessor tenant_data: ::Array[Types::TenantDataItem]
+      attr_accessor kms_encryption_key_id: ::String
+      attr_accessor encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateProviderTenantResponse
+      attr_accessor tenant_id: ::String
+      attr_accessor tenant_arn: ::String
+      attr_accessor product_id: ::String
+      attr_accessor tenant_data: ::Array[Types::TenantDataItem]
+      attr_accessor encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+      attr_accessor kms_encryption_key_arn: ::String
+      attr_accessor tenant_status: ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+      attr_accessor tenant_status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class CreateTicketV2Request
       attr_accessor connector_id: ::String
       attr_accessor finding_metadata_uid: ::String
@@ -5506,6 +5567,46 @@ module Aws::SecurityHub
 
     class DeleteMembersResponse
       attr_accessor unprocessed_accounts: ::Array[Types::Result]
+      SENSITIVE: []
+    end
+
+    class DeleteProviderDeploymentRequest
+      attr_accessor deployment_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteProviderDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor deployment_status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteProviderTenantRequest
+      attr_accessor tenant_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteProviderTenantResponse
+      attr_accessor tenant_id: ::String
+      attr_accessor tenant_arn: ::String
+      attr_accessor tenant_status: ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+      attr_accessor tenant_status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class DeploymentParameter
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class DeploymentTargets
+      attr_accessor target_type: ("ALL_ACCOUNTS" | "ORGANIZATIONAL_UNITS")
+      attr_accessor organizational_unit_ids: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -6270,6 +6371,53 @@ module Aws::SecurityHub
       SENSITIVE: []
     end
 
+    class GetProviderDeploymentRequest
+      attr_accessor deployment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetProviderDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor tenant_id: ::String
+      attr_accessor product_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor capability_version: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor deployment_status_reason: ::String
+      attr_accessor deployment_resource_arn: ::String
+      attr_accessor deployment_request_token: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetProviderTenantRequest
+      attr_accessor tenant_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetProviderTenantResponse
+      attr_accessor tenant_id: ::String
+      attr_accessor tenant_arn: ::String
+      attr_accessor product_id: ::String
+      attr_accessor tenant_data: ::Array[Types::TenantDataItem]
+      attr_accessor encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+      attr_accessor kms_encryption_key_arn: ::String
+      attr_accessor tenant_status: ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+      attr_accessor tenant_status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class GetRecommendedPolicyV2Request
       attr_accessor metadata_uid: ::String
       attr_accessor next_token: ::String
@@ -6790,6 +6938,32 @@ module Aws::SecurityHub
       SENSITIVE: []
     end
 
+    class ListProviderDeploymentsRequest
+      attr_accessor tenant_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProviderDeploymentsResponse
+      attr_accessor provider_deployments: ::Array[Types::ProviderDeploymentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProviderTenantsRequest
+      attr_accessor product_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProviderTenantsResponse
+      attr_accessor provider_tenants: ::Array[Types::ProviderTenantSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListSecurityControlDefinitionsRequest
       attr_accessor standards_arn: ::String
       attr_accessor next_token: ::String
@@ -7197,6 +7371,21 @@ module Aws::SecurityHub
       end
     end
 
+    class ProviderDeploymentSummary
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor tenant_id: ::String
+      attr_accessor product_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor capability_version: ::String
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor started_at: ::Time
+      SENSITIVE: []
+    end
+
     class ProviderDetail
       attr_accessor jira_cloud: Types::JiraCloudDetail
       attr_accessor service_now: Types::ServiceNowDetail
@@ -7217,10 +7406,27 @@ module Aws::SecurityHub
       end
     end
 
+    class ProviderParameter
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
+    end
+
     class ProviderSummary
       attr_accessor provider_name: ("JIRA_CLOUD" | "SERVICENOW" | "AZURE" | "GCP")
       attr_accessor connector_status: ("CONNECTED" | "DEGRADED" | "FAILED_TO_CONNECT" | "PENDING_AUTHORIZATION" | "PENDING_CONFIGURATION" | "UNKNOWN")
       attr_accessor provider_configuration: Types::ProviderDetail
+      SENSITIVE: []
+    end
+
+    class ProviderTenantSummary
+      attr_accessor tenant_id: ::String
+      attr_accessor tenant_arn: ::String
+      attr_accessor product_id: ::String
+      attr_accessor tenant_status: ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+      attr_accessor tenant_status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -7242,6 +7448,22 @@ module Aws::SecurityHub
       end
       class Unknown < ProviderUpdateConfiguration
       end
+    end
+
+    class PutProviderParametersRequest
+      attr_accessor message_id: ::String
+      attr_accessor customer_account_id: ::String
+      attr_accessor provisioning_status: ("ACKNOWLEDGED" | "IN_PROGRESS" | "COMPLETED" | "FAILED")
+      attr_accessor failed_reason: ::String
+      attr_accessor provider_parameters: ::Array[Types::ProviderParameter]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class PutProviderParametersResponse
+      attr_accessor message_id: ::String
+      attr_accessor error: ::String
+      SENSITIVE: []
     end
 
     class Range
@@ -8252,6 +8474,35 @@ module Aws::SecurityHub
       SENSITIVE: []
     end
 
+    class StartProviderDeploymentRequest
+      attr_accessor deployment_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class StartProviderDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor tenant_id: ::String
+      attr_accessor product_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor capability_version: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor deployment_status_reason: ::String
+      attr_accessor deployment_resource_arn: ::String
+      attr_accessor deployment_request_token: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class StatelessCustomActionDefinition
       attr_accessor publish_metric_action: Types::StatelessCustomPublishMetricAction
       SENSITIVE: []
@@ -8318,6 +8569,12 @@ module Aws::SecurityHub
       end
       class Unknown < Target
       end
+    end
+
+    class TenantDataItem
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
     end
 
     class Threat
@@ -8549,6 +8806,63 @@ module Aws::SecurityHub
     end
 
     class UpdateOrganizationConfigurationResponse < Aws::EmptyStructure
+    end
+
+    class UpdateProviderDeploymentRequest
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateProviderDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor tenant_id: ::String
+      attr_accessor product_id: ::String
+      attr_accessor capability_id: ::String
+      attr_accessor capability_version: ::String
+      attr_accessor deployment_targets: Types::DeploymentTargets
+      attr_accessor target_regions: ::Array[::String]
+      attr_accessor deployment_parameters: ::Array[Types::DeploymentParameter]
+      attr_accessor auto_deployment_mode: ("ENABLED" | "DISABLED")
+      attr_accessor invoker_role_arn: ::String
+      attr_accessor cross_account_role_arns: ::Array[::String]
+      attr_accessor deployment_status: ("CAPABILITY_PROVISIONING_IN_PROGRESS" | "CAPABILITY_PROVISIONING_COMPLETED" | "CAPABILITY_PROVISIONING_FAILED" | "PENDING_DEPLOYMENT" | "DEPLOYING" | "DEPLOY_FAILED" | "DEPLOYED" | "DELETING" | "DELETE_FAILED" | "DELETED")
+      attr_accessor deployment_status_reason: ::String
+      attr_accessor deployment_resource_arn: ::String
+      attr_accessor deployment_request_token: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class UpdateProviderTenantRequest
+      attr_accessor tenant_id: ::String
+      attr_accessor kms_encryption_key_id: ::String
+      attr_accessor encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateProviderTenantResponse
+      attr_accessor tenant_id: ::String
+      attr_accessor tenant_arn: ::String
+      attr_accessor product_id: ::String
+      attr_accessor tenant_data: ::Array[Types::TenantDataItem]
+      attr_accessor encryption_key_type: ("CUSTOMER_MANAGED_KEY" | "AWS_OWNED_KEY")
+      attr_accessor kms_encryption_key_arn: ::String
+      attr_accessor tenant_status: ("PROVIDER_PROVISIONING_IN_PROGRESS" | "PROVIDER_PROVISIONING_COMPLETED" | "PROVIDER_PROVISIONING_FAILED" | "DELETED")
+      attr_accessor tenant_status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
     end
 
     class UpdateSecurityControlRequest

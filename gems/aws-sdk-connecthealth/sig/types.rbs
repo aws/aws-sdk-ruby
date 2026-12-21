@@ -24,11 +24,28 @@ module Aws::ConnectHealth
       SENSITIVE: []
     end
 
+    class AllBaseSections < Aws::EmptyStructure
+    end
+
     class ArtifactDetails
       attr_accessor output_location: ::String
       attr_accessor status: ("IN_PROGRESS" | "FAILED" | "COMPLETED" | "PENDING" | "SKIPPED")
       attr_accessor failure_reason: ::String
       SENSITIVE: []
+    end
+
+    class BaseSectionSelection
+      attr_accessor all_sections: Types::AllBaseSections
+      attr_accessor section_names: ::Array[("CHIEF_COMPLAINT" | "HISTORY_OF_PRESENT_ILLNESS" | "REVIEW_OF_SYSTEMS" | "PAST_MEDICAL_HISTORY" | "PAST_FAMILY_HISTORY" | "PAST_SOCIAL_HISTORY" | "PHYSICAL_EXAMINATION" | "DIAGNOSTIC_TESTING" | "ASSESSMENT" | "PLAN" | "DATA" | "GOAL" | "PROGRESS" | "INTERVENTION" | "RESPONSE" | "SITUATION" | "BEHAVIOR" | "SUBJECTIVE" | "OBJECTIVE")]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class AllSections < BaseSectionSelection
+      end
+      class SectionNames < BaseSectionSelection
+      end
+      class Unknown < BaseSectionSelection
+      end
     end
 
     class Checklist
@@ -130,6 +147,7 @@ module Aws::ConnectHealth
     class CustomTemplate
       attr_accessor template_type: ("HISTORY_AND_PHYSICAL" | "GIRPP" | "DAP" | "SIRP" | "BIRP" | "BEHAVIORAL_SOAP")
       attr_accessor template_instructions: ::Array[Types::TemplateSectionInstruction]
+      attr_accessor base_sections_to_include: Types::BaseSectionSelection
       SENSITIVE: []
     end
 

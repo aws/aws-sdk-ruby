@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.46.0 (2026-12-21)
+------------------
+
+* Feature - Update public SDK docs to remove internal comments.
+
 1.45.0 (2026-12-17)
 ------------------
 

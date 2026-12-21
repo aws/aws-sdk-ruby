@@ -72,6 +72,9 @@ module Aws::Continuum
     CodeScanData = Shapes::StructureShape.new(name: 'CodeScanData')
     CodeScanSummaries = Shapes::ListShape.new(name: 'CodeScanSummaries')
     CodeScanSummary = Shapes::StructureShape.new(name: 'CodeScanSummary')
+    CodeSourceRepository = Shapes::StructureShape.new(name: 'CodeSourceRepository')
+    CodeSourceRepositoryName = Shapes::StringShape.new(name: 'CodeSourceRepositoryName')
+    CodeSourceRepositoryProvider = Shapes::StringShape.new(name: 'CodeSourceRepositoryProvider')
     CollectorArn = Shapes::StringShape.new(name: 'CollectorArn')
     CollectorClientToken = Shapes::StringShape.new(name: 'CollectorClientToken')
     CollectorDetails = Shapes::StructureShape.new(name: 'CollectorDetails')
@@ -236,6 +239,7 @@ module Aws::Continuum
     GetSupplyChainPolicyResponse = Shapes::StructureShape.new(name: 'GetSupplyChainPolicyResponse')
     GetVulnerabilityRequest = Shapes::StructureShape.new(name: 'GetVulnerabilityRequest')
     GetVulnerabilityResponse = Shapes::StructureShape.new(name: 'GetVulnerabilityResponse')
+    GitHubAccessToken = Shapes::StringShape.new(name: 'GitHubAccessToken')
     GitHubAuthorizationConfiguration = Shapes::StructureShape.new(name: 'GitHubAuthorizationConfiguration')
     GitHubConfiguration = Shapes::StructureShape.new(name: 'GitHubConfiguration')
     GitHubDetails = Shapes::StructureShape.new(name: 'GitHubDetails')
@@ -895,6 +899,14 @@ module Aws::Continuum
     CodeScanSummary.add_member(:failure_stage, Shapes::ShapeRef.new(shape: ScanFailureStage, location_name: "failureStage"))
     CodeScanSummary.struct_class = Types::CodeScanSummary
 
+    CodeSourceRepository.add_member(:integration_id, Shapes::ShapeRef.new(shape: IntegrationId, required: true, location_name: "integrationId"))
+    CodeSourceRepository.add_member(:provider, Shapes::ShapeRef.new(shape: CodeSourceRepositoryProvider, required: true, location_name: "provider"))
+    CodeSourceRepository.add_member(:repository, Shapes::ShapeRef.new(shape: CodeSourceRepositoryName, required: true, location_name: "repository"))
+    CodeSourceRepository.add_member(:workspace_name, Shapes::ShapeRef.new(shape: BuildRepositoryName, required: true, location_name: "workspaceName"))
+    CodeSourceRepository.add_member(:commit_sha, Shapes::ShapeRef.new(shape: DeliveryGitCommitSha, location_name: "commitSha"))
+    CodeSourceRepository.add_member(:branch, Shapes::ShapeRef.new(shape: RepositoryBranch, location_name: "branch"))
+    CodeSourceRepository.struct_class = Types::CodeSourceRepository
+
     CollectorDetails.add_member(:collector_data_access_role_arn, Shapes::ShapeRef.new(shape: EnvironmentSourceRoleArn, location_name: "collectorDataAccessRoleArn"))
     CollectorDetails.struct_class = Types::CollectorDetails
 
@@ -1249,6 +1261,7 @@ module Aws::Continuum
     FindingSummary.add_member(:duplicate_of_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "duplicateOfIssueId"))
     FindingSummary.add_member(:created_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "createdIssueId"))
     FindingSummary.add_member(:completed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "completedAt"))
+    FindingSummary.add_member(:source_repository, Shapes::ShapeRef.new(shape: CodeSourceRepository, location_name: "sourceRepository"))
     FindingSummary.add_member(:type, Shapes::ShapeRef.new(shape: FindingType, required: true, location_name: "type"))
     FindingSummary.add_member(:title, Shapes::ShapeRef.new(shape: FindingTitle, required: true, location_name: "title"))
     FindingSummary.add_member(:severity, Shapes::ShapeRef.new(shape: FindingSeverityId, required: true, location_name: "severity"))
@@ -1348,6 +1361,7 @@ module Aws::Continuum
     GetCodeFindingOutput.add_member(:duplicate_of_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "duplicateOfIssueId"))
     GetCodeFindingOutput.add_member(:created_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "createdIssueId"))
     GetCodeFindingOutput.add_member(:completed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "completedAt"))
+    GetCodeFindingOutput.add_member(:source_repository, Shapes::ShapeRef.new(shape: CodeSourceRepository, location_name: "sourceRepository"))
     GetCodeFindingOutput.add_member(:not_pursued_reason, Shapes::ShapeRef.new(shape: NotPursuedReason, location_name: "notPursuedReason"))
     GetCodeFindingOutput.struct_class = Types::GetCodeFindingOutput
 
@@ -1369,6 +1383,7 @@ module Aws::Continuum
     GetCodeIssueInput.add_member(:issue_id, Shapes::ShapeRef.new(shape: IssueId, required: true, location: "uri", location_name: "issueId"))
     GetCodeIssueInput.struct_class = Types::GetCodeIssueInput
 
+    GetCodeIssueOutput.add_member(:source_repository, Shapes::ShapeRef.new(shape: CodeSourceRepository, location_name: "sourceRepository"))
     GetCodeIssueOutput.add_member(:issue_id, Shapes::ShapeRef.new(shape: IssueId, required: true, location_name: "issueId"))
     GetCodeIssueOutput.add_member(:issue_arn, Shapes::ShapeRef.new(shape: IssueArn, required: true, location_name: "issueArn"))
     GetCodeIssueOutput.add_member(:name, Shapes::ShapeRef.new(shape: IssueName, required: true, location_name: "name"))
@@ -1518,6 +1533,7 @@ module Aws::Continuum
 
     GitHubConfiguration.add_member(:authorization, Shapes::ShapeRef.new(shape: GitHubAuthorizationConfiguration, location_name: "authorization"))
     GitHubConfiguration.add_member(:organization_name, Shapes::ShapeRef.new(shape: GitHubOrganizationName, location_name: "organizationName"))
+    GitHubConfiguration.add_member(:access_token, Shapes::ShapeRef.new(shape: GitHubAccessToken, location_name: "accessToken"))
     GitHubConfiguration.struct_class = Types::GitHubConfiguration
 
     GitHubDetails.add_member(:organization_name, Shapes::ShapeRef.new(shape: GitHubOrganizationName, location_name: "organizationName"))
@@ -1605,6 +1621,7 @@ module Aws::Continuum
 
     IssuePatchDeliverySkippedReasons.member = Shapes::ShapeRef.new(shape: DeliveryReason)
 
+    IssueSummary.add_member(:source_repository, Shapes::ShapeRef.new(shape: CodeSourceRepository, location_name: "sourceRepository"))
     IssueSummary.add_member(:issue_id, Shapes::ShapeRef.new(shape: IssueId, required: true, location_name: "issueId"))
     IssueSummary.add_member(:issue_arn, Shapes::ShapeRef.new(shape: IssueArn, required: true, location_name: "issueArn"))
     IssueSummary.add_member(:name, Shapes::ShapeRef.new(shape: IssueName, required: true, location_name: "name"))

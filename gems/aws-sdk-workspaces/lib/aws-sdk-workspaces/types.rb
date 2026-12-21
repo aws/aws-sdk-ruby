@@ -5168,6 +5168,25 @@ module Aws::WorkSpaces
     #
     class IncompatibleApplicationsException < Aws::EmptyStructure; end
 
+    # Describes the applications that differ between a snapshot and the
+    # WorkSpace as it is now.
+    #
+    # @!attribute [rw] removed_applications
+    #   The applications that were installed when the snapshot was taken and
+    #   aren't installed on the WorkSpace now. Restoring the snapshot
+    #   restores the files of these applications, but it doesn't update the
+    #   WorkSpaces application metadata. Associate and deploy each
+    #   application again before you use it.
+    #   @return [Array<Types::WorkSpaceApplicationSummary>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/InstalledApplicationsDifference AWS API Documentation
+    #
+    class InstalledApplicationsDifference < Struct.new(
+      :removed_applications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # An unexpected server error occurred. Retry your request.
     #
     # @!attribute [rw] message
@@ -6388,10 +6407,18 @@ module Aws::WorkSpaces
     #   The identifier of the WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] selected_snapshot_timestamp
+    #   The time of the snapshot to rebuild the WorkSpace from. Use a
+    #   `SnapshotTime` value from `RebuildSnapshots` in the
+    #   `DescribeWorkspaceSnapshots` response. If you don't specify a time,
+    #   WorkSpaces rebuilds the WorkSpace from its most recent snapshot.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RebuildRequest AWS API Documentation
     #
     class RebuildRequest < Struct.new(
-      :workspace_id)
+      :workspace_id,
+      :selected_snapshot_timestamp)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6712,10 +6739,18 @@ module Aws::WorkSpaces
     #   The identifier of the WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] selected_snapshot_timestamp
+    #   The time of the snapshot to restore the WorkSpace from. Use a
+    #   `SnapshotTime` value from `RestoreSnapshots` in the
+    #   `DescribeWorkspaceSnapshots` response. If you don't specify a time,
+    #   WorkSpaces restores the WorkSpace to its last known healthy state.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RestoreWorkspaceRequest AWS API Documentation
     #
     class RestoreWorkspaceRequest < Struct.new(
-      :workspace_id)
+      :workspace_id,
+      :selected_snapshot_timestamp)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6921,10 +6956,84 @@ module Aws::WorkSpaces
     #   The time when the snapshot was created.
     #   @return [Time]
     #
+    # @!attribute [rw] expiration_time
+    #   The time when the snapshot expires. After this time, you can't use
+    #   the snapshot to restore or rebuild the WorkSpace.
+    #   @return [Time]
+    #
+    # @!attribute [rw] snapshot_properties
+    #   The properties of the snapshot, including how it differs from the
+    #   WorkSpace as it is now.
+    #   @return [Types::SnapshotProperties]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/Snapshot AWS API Documentation
     #
     class Snapshot < Struct.new(
-      :snapshot_time)
+      :snapshot_time,
+      :expiration_time,
+      :snapshot_properties)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the properties of a snapshot.
+    #
+    # @!attribute [rw] property_differences
+    #   The differences between the snapshot and the WorkSpace as it is now.
+    #   @return [Array<Types::SnapshotPropertyDifference>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/SnapshotProperties AWS API Documentation
+    #
+    class SnapshotProperties < Struct.new(
+      :property_differences)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a difference between a snapshot and the WorkSpace as it is
+    # now.
+    #
+    # @!attribute [rw] property_name
+    #   The property that differs. The possible values are:
+    #
+    #   * `INSTALLED_APPLICATIONS` means that applications installed when
+    #     the snapshot was taken aren't installed on the WorkSpace now.
+    #
+    #   * `PROTOCOL_COMPATIBILITY` means that the streaming protocol of the
+    #     WorkSpace changed after the snapshot was taken. You can use the
+    #     snapshot only to rebuild the WorkSpace.
+    #
+    #   * `FIRMWARE_COMPATIBILITY` means that the firmware of the WorkSpace
+    #     changed after the snapshot was taken. You can use the snapshot
+    #     only to rebuild the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] details
+    #   The details of the difference that `PropertyName` names. This member
+    #   is absent when the property has no details to report.
+    #   @return [Types::SnapshotPropertyDifferenceDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/SnapshotPropertyDifference AWS API Documentation
+    #
+    class SnapshotPropertyDifference < Struct.new(
+      :property_name,
+      :details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the details of a snapshot property difference. At most one
+    # member is set, and it matches `PropertyName`. No member exists for
+    # `PROTOCOL_COMPATIBILITY` or `FIRMWARE_COMPATIBILITY`.
+    #
+    # @!attribute [rw] installed_applications
+    #   The details of an `INSTALLED_APPLICATIONS` difference.
+    #   @return [Types::InstalledApplicationsDifference]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/SnapshotPropertyDifferenceDetails AWS API Documentation
+    #
+    class SnapshotPropertyDifferenceDetails < Struct.new(
+      :installed_applications)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7719,6 +7828,29 @@ module Aws::WorkSpaces
     #
     class WorkSpaceApplicationDeployment < Struct.new(
       :associations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a WorkSpaces application that a snapshot property difference
+    # refers to.
+    #
+    # @!attribute [rw] application_id
+    #   The identifier of the WorkSpaces application. Use it to associate
+    #   and deploy the application again after a restore.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The display name of the application. Use `ApplicationId` to identify
+    #   or compare applications. This member is absent when WorkSpaces
+    #   can't resolve the name.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkSpaceApplicationSummary AWS API Documentation
+    #
+    class WorkSpaceApplicationSummary < Struct.new(
+      :application_id,
+      :display_name)
       SENSITIVE = []
       include Aws::Structure
     end

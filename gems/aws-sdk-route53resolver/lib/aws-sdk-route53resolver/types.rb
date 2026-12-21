@@ -224,25 +224,38 @@ module Aws::Route53Resolver
     # group association or a Route 53 Profile. The rule allows the domains
     # on its managed domain list. When you create the rule, DNS Firewall
     # seeds the observed domains from the look-back window of each VPC.
-    # After that, a domain is listed as observed when any DNS Firewall rule
-    # blocks a query for it from a VPC that uses the rule group, including
-    # rules in other rule groups, so place a rule that blocks the domains
-    # you haven't approved after the AutoAllowlist rule. To review the
-    # observed domains, call ListFirewallRuleDomains. To approve or deny
-    # them, call UpdateFirewallDomains on the rule's managed domain list.
+    # After that, a domain can be listed as observed when any DNS Firewall
+    # rule blocks a query for it from a VPC that uses the rule group,
+    # including rules in other rule groups, so place a rule that blocks the
+    # domains you haven't approved after the AutoAllowlist rule. Place
+    # rules that block known threats before the AutoAllowlist rule, because
+    # an observed domain can be one that a threat protection rule blocked.
+    # DNS Firewall keeps up to 10,000 domains in each status for a rule, so
+    # while a status is full, a newly blocked domain might not be listed.
+    # For more information, see [Considerations for Automated Allowlists][1]
+    # in the *Amazon Route 53 Developer Guide*. To review the observed
+    # domains, call ListFirewallRuleDomains. To approve or deny them, call
+    # UpdateFirewallDomains on the rule's managed domain list.
     #
     # An AutoAllowlist rule uses the `ALLOW` action, applies to all query
     # types, and always inspects redirection domains. You can't set
     # `Qtype`, `FirewallDomainRedirectionAction`, `BlockResponse`, or the
     # DNS Firewall Advanced settings on it. A rule group can contain one
-    # AutoAllowlist rule.
+    # AutoAllowlist rule. For an AutoAllowlist rule, set `Action` to
+    # `ALLOW`. DNS Firewall rejects `BLOCK` and `ALERT`, both when you
+    # create the rule and when you update it.
     #
     # A new AutoAllowlist rule has status `CREATING` while DNS Firewall
     # reads the look-back window of each VPC that uses the rule group, which
-    # can take hours for a rule group that many VPCs use. Until the status
-    # is `COMPLETE`, the observed domains and request counts are partial and
-    # UpdateFirewallRule rejects the rule. You can approve, remove, and deny
-    # domains while the rule is `CREATING`.
+    # can take days for a rule group that thousands of VPCs use. Until the
+    # status is `COMPLETE`, the observed domains and request counts are
+    # partial and UpdateFirewallRule rejects the rule. You can approve,
+    # remove, and deny domains while the rule is `CREATING`, except while
+    # its managed domain list has status `IMPORTING`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-advanced-automated-allowlists.html#firewall-advanced-automated-allowlists-considerations
     #
     # @!attribute [rw] initial_data_timeframe_hours
     #   The look-back window, in hours, of historical DNS traffic that DNS
@@ -594,6 +607,9 @@ module Aws::Route53Resolver
     #   `TRUST_REDIRECTION_DOMAIN`: Inspects only the first domain in the
     #   redirection chain. You don't need to add the subsequent domains in
     #   the redirection list to the domain list.
+    #
+    #   You can't set this value on an AutoAllowlist rule, which always
+    #   inspects the redirection chain.
     #   @return [String]
     #
     # @!attribute [rw] qtype
@@ -632,6 +648,9 @@ module Aws::Route53Resolver
     #     for AAAA. The values must be defined as TYPENUMBER, where the
     #     NUMBER can be 1-65534, for example, TYPE28. For more information,
     #     see [List of DNS record types][1].
+    #
+    #   You can't set `Qtype` on an AutoAllowlist rule, because the rule
+    #   applies to all query types.
     #
     #
     #
@@ -693,12 +712,13 @@ module Aws::Route53Resolver
     #     delivered through Amazon Web Services Marketplace. The selected
     #     partner must be an active subscription on the calling account.
     #
-    #   * `AutoAllowlist` — automatically observe the domains that the VPCs
-    #     associated with the rule group resolve, and allow the ones that
-    #     you approve. See AutoAllowlistConfig.
+    #   * `AutoAllowlist` — observe the DNS traffic of the VPCs that use the
+    #     rule group, through a rule group association or a Route 53
+    #     Profile, and allow the domains that you approve. See
+    #     AutoAllowlistConfig.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #   @return [Types::FirewallRuleType]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/CreateFirewallRuleEntry AWS API Documentation
@@ -974,12 +994,13 @@ module Aws::Route53Resolver
     #     delivered through Amazon Web Services Marketplace. The selected
     #     partner must be an active subscription on the calling account.
     #
-    #   * `AutoAllowlist` — automatically observe the domains that the VPCs
-    #     associated with the rule group resolve, and allow the ones that
-    #     you approve. See AutoAllowlistConfig.
+    #   * `AutoAllowlist` — observe the DNS traffic of the VPCs that use the
+    #     rule group, through a rule group association or a Route 53
+    #     Profile, and allow the domains that you approve. See
+    #     AutoAllowlistConfig.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #   @return [Types::FirewallRuleType]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/CreateFirewallRuleRequest AWS API Documentation
@@ -1152,12 +1173,6 @@ module Aws::Route53Resolver
     # @!attribute [rw] outpost_arn
     #   The Amazon Resource Name (ARN) of the Outpost. If you specify this,
     #   you must also specify a value for the `PreferredInstanceType`.
-    #
-    #   <note markdown="1"> Resolver endpoints on Outposts are supported on first-generation
-    #   Outposts only. Inbound and outbound Resolver endpoints aren't
-    #   supported on second-generation Outposts.
-    #
-    #    </note>
     #   @return [String]
     #
     # @!attribute [rw] preferred_instance_type
@@ -1566,7 +1581,8 @@ module Aws::Route53Resolver
     #   @return [String]
     #
     # @!attribute [rw] firewall_threat_protection_id
-    #   The ID that is created for a DNS Firewall Advanced rule.
+    #   The ID that is created for a DNS Firewall Advanced rule. For an
+    #   AutoAllowlist rule, use this ID to delete the rule.
     #   @return [String]
     #
     # @!attribute [rw] qtype
@@ -2219,7 +2235,9 @@ module Aws::Route53Resolver
     #   @return [Integer]
     #
     # @!attribute [rw] status
-    #   The status of the domain list.
+    #   The status of the domain list. For the status values of an
+    #   AutoAllowlist rule's managed domain list, see
+    #   FirewallDomainListMetadata.
     #   @return [String]
     #
     # @!attribute [rw] status_message
@@ -2319,14 +2337,13 @@ module Aws::Route53Resolver
     #
     # @!attribute [rw] firewall_rule_group_id
     #   For an AutoAllowlist domain list, the ID of the firewall rule group
-    #   that contains the auto-allowlist rule that owns this domain list.
-    #   Use it to navigate to the rule group and its VPC associations.
+    #   that contains the AutoAllowlist rule that owns this domain list.
     #   Present only when `ManagedListType` is `AUTOALLOWLIST`.
     #   @return [String]
     #
     # @!attribute [rw] firewall_threat_protection_id
     #   For an AutoAllowlist domain list, the threat protection ID of the
-    #   auto-allowlist rule that owns this domain list. Provide it to
+    #   AutoAllowlist rule that owns this domain list. Provide it to
     #   ListFirewallRuleDomains to review the observed, allowed, and denied
     #   domains. Present only when `ManagedListType` is `AUTOALLOWLIST`.
     #   @return [String]
@@ -2337,11 +2354,12 @@ module Aws::Route53Resolver
     #   list specified at rule creation, `COMPLETE_IMPORT_FAILED` if that
     #   copy failed, `UPDATING` while a change made with
     #   UpdateFirewallDomains is being applied, `COMPLETE` otherwise, and
-    #   `DELETING` while the owning rule is being deleted. The first change
-    #   that you make after a failed copy replaces `COMPLETE_IMPORT_FAILED`
-    #   with `UPDATING` and then `COMPLETE`. Present only when
-    #   `ManagedListType` is `AUTOALLOWLIST`. Use GetFirewallDomainList for
-    #   the status of other domain lists.
+    #   `DELETING` while the owning rule is being deleted. You can't change
+    #   the list's domains while its status is `IMPORTING`. The first
+    #   change that you make after a failed copy replaces
+    #   `COMPLETE_IMPORT_FAILED` with `UPDATING` and then `COMPLETE`.
+    #   Present only when `ManagedListType` is `AUTOALLOWLIST`. Use
+    #   GetFirewallDomainList for the status of other domain lists.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/route53resolver-2018-04-01/FirewallDomainListMetadata AWS API Documentation
@@ -2559,7 +2577,7 @@ module Aws::Route53Resolver
     #     on its managed domain list. See AutoAllowlistConfig.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #   @return [Types::FirewallRuleType]
     #
     # @!attribute [rw] status
@@ -2631,28 +2649,54 @@ module Aws::Route53Resolver
     #   The review status of the domain:
     #
     #   * `OBSERVED` - DNS Firewall saw the domain in the VPCs' DNS traffic
-    #     and you haven't allowed or denied it. The look-back window seeds
-    #     the initial observed domains. After that, a domain becomes
-    #     observed when any DNS Firewall rule blocks a query for it from a
-    #     VPC that uses the rule group, including rules in other rule
-    #     groups, or when you remove it from the managed domain list with
-    #     `REMOVE`. To keep observing new domains, place a rule that blocks
-    #     the domains you haven't approved after the AutoAllowlist rule.
-    #     Domains from the look-back period that keep being queried and
-    #     aren't blocked move to `ALLOWED` within about a day after the
-    #     rule is created. Observed domains aren't evaluated for safety, so
-    #     review them before you allow them.
+    #     and listed it for your review. The look-back window seeds the
+    #     initial observed domains. After that, a domain becomes observed
+    #     when any DNS Firewall rule blocks a query for it from a VPC that
+    #     uses the rule group, including rules in other rule groups, or when
+    #     you remove it from the managed domain list with `REMOVE`. An
+    #     observed domain can already be on the managed domain list, for
+    #     example when a rule that is evaluated before the AutoAllowlist
+    #     rule blocks it. An `ADD` request fails as a whole if any of its
+    #     domains is already on the list, so check the list first by calling
+    #     ListFirewallRuleDomains with `FirewallDomainListId`. The managed
+    #     domain list returns each domain name with a trailing period (for
+    #     example, `example.com.`), and the observed, allowed, and denied
+    #     domains are returned without one (`example.com`), so remove the
+    #     trailing period before you compare them. DNS Firewall keeps up to
+    #     10,000 domains in each status for a rule. While a status is full,
+    #     a newly blocked domain might not be listed. Allowing or denying
+    #     observed domains makes room, and so do observed domains that stop
+    #     being queried. To find blocked domains that aren't listed, check
+    #     your Resolver query logs. For more information, see
+    #     [Considerations for Automated Allowlists][1] in the *Amazon Route
+    #     53 Developer Guide*. To keep observing new domains, place a rule
+    #     that blocks the domains you haven't approved after the
+    #     AutoAllowlist rule. Domains from the look-back period that keep
+    #     being queried and aren't blocked move to `ALLOWED` about a day
+    #     after DNS Firewall reads them from the look-back window. Observed
+    #     domains can include domains that a threat protection rule blocked,
+    #     and the response doesn't say which rule blocked a domain, so
+    #     review them before you allow them. Place rules that block known
+    #     threats before the AutoAllowlist rule in each VPC's rule
+    #     evaluation order, so that an allowed domain can't bypass them.
     #
     #   * `ALLOWED` - DNS Firewall allowed queries for the domain, whether
-    #     or not the domain is in the rule's managed domain list. To get
-    #     the domains in the managed domain list (the allowlist that the
-    #     rule enforces), call ListFirewallRuleDomains with
-    #     `FirewallDomainListId`.
+    #     or not the domain is in the rule's managed domain list. A domain
+    #     that you approve with the `ADD` operation of UpdateFirewallDomains
+    #     is also listed as allowed. To get the domains in the managed
+    #     domain list (the allowlist that the rule enforces), call
+    #     ListFirewallRuleDomains with `FirewallDomainListId`. Names in the
+    #     managed domain list end with a trailing period, and names returned
+    #     for a status don't.
     #
     #   * `DENIED` - The domain was denied with the `DENY` operation of
     #     UpdateFirewallDomains, which also removes it from the managed
     #     domain list if it was there. A denied domain that is still queried
     #     and not blocked can move to `ALLOWED`.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-advanced-automated-allowlists.html#firewall-advanced-automated-allowlists-considerations
     #   @return [String]
     #
     # @!attribute [rw] last_24_hour_requests
@@ -2911,7 +2955,7 @@ module Aws::Route53Resolver
     #
     # Call ListFirewallRuleTypes to discover which rule-type variants and
     # which values within each variant are available in your account and
-    # Region. It doesn't return the `AutoAllowlist` variant.
+    # Region.
     #
     # @!attribute [rw] partner_threat_protection
     #   Configures the rule to match a third-party threat feed delivered
@@ -3050,7 +3094,7 @@ module Aws::Route53Resolver
     #
     # @!attribute [rw] firewall_threat_protection_id
     #   For an AutoAllowlist domain list, the threat protection ID of the
-    #   auto-allowlist rule that owns this domain list. Provide it to
+    #   AutoAllowlist rule that owns this domain list. Provide it to
     #   ListFirewallRuleDomains to review the observed, allowed, and denied
     #   domains. Present only when `ManagedListType` is `AUTOALLOWLIST`.
     #   @return [String]
@@ -3885,24 +3929,58 @@ module Aws::Route53Resolver
     # @!attribute [rw] domain_status
     #   Filters the returned domains by review status. Valid values:
     #
-    #   * `OBSERVED` - Domains that DNS Firewall saw in the VPCs' DNS
-    #     traffic and that you haven't allowed or denied. After the
-    #     look-back window, a domain is observed when any DNS Firewall rule
-    #     blocks a query for it from a VPC that uses the rule group,
-    #     including rules in other rule groups, or when you remove it from
-    #     the managed domain list. Domains from the look-back period that
-    #     keep being queried and aren't blocked move to `ALLOWED` within
-    #     about a day after the rule is created.
+    #   * `OBSERVED` - DNS Firewall saw the domain in the VPCs' DNS traffic
+    #     and listed it for your review. The look-back window seeds the
+    #     initial observed domains. After that, a domain becomes observed
+    #     when any DNS Firewall rule blocks a query for it from a VPC that
+    #     uses the rule group, including rules in other rule groups, or when
+    #     you remove it from the managed domain list with `REMOVE`. An
+    #     observed domain can already be on the managed domain list, for
+    #     example when a rule that is evaluated before the AutoAllowlist
+    #     rule blocks it. An `ADD` request fails as a whole if any of its
+    #     domains is already on the list, so check the list first by calling
+    #     ListFirewallRuleDomains with `FirewallDomainListId`. The managed
+    #     domain list returns each domain name with a trailing period (for
+    #     example, `example.com.`), and the observed, allowed, and denied
+    #     domains are returned without one (`example.com`), so remove the
+    #     trailing period before you compare them. DNS Firewall keeps up to
+    #     10,000 domains in each status for a rule. While a status is full,
+    #     a newly blocked domain might not be listed. Allowing or denying
+    #     observed domains makes room, and so do observed domains that stop
+    #     being queried. To find blocked domains that aren't listed, check
+    #     your Resolver query logs. For more information, see
+    #     [Considerations for Automated Allowlists][1] in the *Amazon Route
+    #     53 Developer Guide*. To keep observing new domains, place a rule
+    #     that blocks the domains you haven't approved after the
+    #     AutoAllowlist rule. Domains from the look-back period that keep
+    #     being queried and aren't blocked move to `ALLOWED` about a day
+    #     after DNS Firewall reads them from the look-back window. Observed
+    #     domains can include domains that a threat protection rule blocked,
+    #     and the response doesn't say which rule blocked a domain, so
+    #     review them before you allow them. Place rules that block known
+    #     threats before the AutoAllowlist rule in each VPC's rule
+    #     evaluation order, so that an allowed domain can't bypass them.
     #
-    #   * `ALLOWED` - Domains that DNS Firewall allowed queries for, whether
-    #     or not they're in the rule's managed domain list.
+    #   * `ALLOWED` - DNS Firewall allowed queries for the domain, whether
+    #     or not the domain is in the rule's managed domain list. A domain
+    #     that you approve with the `ADD` operation of UpdateFirewallDomains
+    #     is also listed as allowed. To get the domains in the managed
+    #     domain list (the allowlist that the rule enforces), call
+    #     ListFirewallRuleDomains with `FirewallDomainListId`. Names in the
+    #     managed domain list end with a trailing period, and names returned
+    #     for a status don't.
     #
-    #   * `DENIED` - Domains that were denied with the `DENY` operation. A
-    #     denied domain that is still queried and not blocked can move to
-    #     `ALLOWED`.
+    #   * `DENIED` - The domain was denied with the `DENY` operation of
+    #     UpdateFirewallDomains, which also removes it from the managed
+    #     domain list if it was there. A denied domain that is still queried
+    #     and not blocked can move to `ALLOWED`.
     #
     #   If you don't specify a value, the operation returns `OBSERVED`
     #   domains.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-advanced-automated-allowlists.html#firewall-advanced-automated-allowlists-considerations
     #   @return [String]
     #
     # @!attribute [rw] sort_by
@@ -3944,18 +4022,26 @@ module Aws::Route53Resolver
     #
     # @!attribute [rw] firewall_threat_protection_id
     #   The threat protection ID that identifies an AutoAllowlist rule.
-    #   Provide this to list an AutoAllowlist rule's domains.
+    #   Provide this to list an AutoAllowlist rule's domains. Specify
+    #   either `FirewallThreatProtectionId` or `FirewallDomainListId`, but
+    #   not both.
     #   @return [String]
     #
     # @!attribute [rw] firewall_domain_list_id
     #   The ID of the AutoAllowlist rule's managed domain list. Provide
-    #   this to list the domains that the rule currently allows.
+    #   this to list the domains that the rule currently allows. Only the
+    #   AutoAllowlist rule's managed domain list is accepted. In this mode,
+    #   each returned domain includes only `DomainName`, which ends with a
+    #   trailing period (for example, `example.com.`), and you can't
+    #   specify `QueryOptions`. Specify either `FirewallThreatProtectionId`
+    #   or `FirewallDomainListId`, but not both.
     #   @return [String]
     #
     # @!attribute [rw] query_options
     #   Optional filters and sort order for the returned domains. If you
     #   don't specify this, the operation returns the `OBSERVED` domains
-    #   sorted by `TIME_ADDED` in descending order. See
+    #   sorted by `TIME_ADDED` in descending order. Valid only with
+    #   `FirewallThreatProtectionId`. See
     #   ListFirewallRuleDomainsQueryOptions.
     #   @return [Types::ListFirewallRuleDomainsQueryOptions]
     #
@@ -6501,6 +6587,9 @@ module Aws::Route53Resolver
     #   `TRUST_REDIRECTION_DOMAIN`: Inspects only the first domain in the
     #   redirection chain. You don't need to add the subsequent domains in
     #   the redirection list to the domain list.
+    #
+    #   You can't set this value on an AutoAllowlist rule, which always
+    #   inspects the redirection chain.
     #   @return [String]
     #
     # @!attribute [rw] qtype
@@ -6539,6 +6628,9 @@ module Aws::Route53Resolver
     #     for AAAA. The values must be defined as TYPENUMBER, where the
     #     NUMBER can be 1-65534, for example, TYPE28. For more information,
     #     see [List of DNS record types][1].
+    #
+    #   You can't set `Qtype` on an AutoAllowlist rule, because the rule
+    #   applies to all query types.
     #
     #
     #
@@ -6601,7 +6693,7 @@ module Aws::Route53Resolver
     #     partner must be an active subscription on the calling account.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #
     #   You can't specify `FirewallRuleType` when you update an
     #   AutoAllowlist rule, even with its current values.
@@ -6881,7 +6973,7 @@ module Aws::Route53Resolver
     #     partner must be an active subscription on the calling account.
     #
     #   To enumerate the values supported in your account, call
-    #   ListFirewallRuleTypes. It doesn't return `AutoAllowlist`.
+    #   ListFirewallRuleTypes.
     #
     #   You can't specify `FirewallRuleType` when you update an
     #   AutoAllowlist rule, even with its current values.

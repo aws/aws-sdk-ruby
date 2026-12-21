@@ -3627,6 +3627,7 @@ module Aws::Omics
     #   * {Types::GetRunResponse#output_uri_prefix_mode #output_uri_prefix_mode} => String
     #   * {Types::GetRunResponse#requester_pays_enabled #requester_pays_enabled} => Boolean
     #   * {Types::GetRunResponse#parameters_uri #parameters_uri} => String
+    #   * {Types::GetRunResponse#resource_digests_uri #resource_digests_uri} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -3692,6 +3693,7 @@ module Aws::Omics
     #   resp.output_uri_prefix_mode #=> String, one of "SERVICE_DEFINED", "NONE_WITH_OVERWRITE"
     #   resp.requester_pays_enabled #=> Boolean
     #   resp.parameters_uri #=> String
+    #   resp.resource_digests_uri #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -6781,6 +6783,7 @@ module Aws::Omics
     #           },
     #           engine_settings: {
     #           },
+    #           parameters_uri: "RunParametersUri",
     #         },
     #       ],
     #       s3_uri_settings: "S3UriSettings",
@@ -7489,7 +7492,7 @@ module Aws::Omics
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-omics'
-      context[:gem_version] = '1.99.0'
+      context[:gem_version] = '1.100.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

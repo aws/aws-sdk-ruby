@@ -449,6 +449,7 @@ module Aws::WorkSpaces
     ImportWorkspaceImageResult = Shapes::StructureShape.new(name: 'ImportWorkspaceImageResult')
     IncompatibleApplicationsException = Shapes::StructureShape.new(name: 'IncompatibleApplicationsException')
     InfrastructureConfigurationArn = Shapes::StringShape.new(name: 'InfrastructureConfigurationArn')
+    InstalledApplicationsDifference = Shapes::StructureShape.new(name: 'InstalledApplicationsDifference')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     InternetFallbackProtocol = Shapes::StringShape.new(name: 'InternetFallbackProtocol')
     InternetFallbackProtocolList = Shapes::ListShape.new(name: 'InternetFallbackProtocolList')
@@ -610,6 +611,11 @@ module Aws::WorkSpaces
     SettingsGroup = Shapes::StringShape.new(name: 'SettingsGroup')
     Snapshot = Shapes::StructureShape.new(name: 'Snapshot')
     SnapshotList = Shapes::ListShape.new(name: 'SnapshotList')
+    SnapshotProperties = Shapes::StructureShape.new(name: 'SnapshotProperties')
+    SnapshotPropertyDifference = Shapes::StructureShape.new(name: 'SnapshotPropertyDifference')
+    SnapshotPropertyDifferenceDetails = Shapes::StructureShape.new(name: 'SnapshotPropertyDifferenceDetails')
+    SnapshotPropertyDifferenceList = Shapes::ListShape.new(name: 'SnapshotPropertyDifferenceList')
+    SnapshotPropertyName = Shapes::StringShape.new(name: 'SnapshotPropertyName')
     StandbyWorkspace = Shapes::StructureShape.new(name: 'StandbyWorkspace')
     StandbyWorkspaceRelationshipType = Shapes::StringShape.new(name: 'StandbyWorkspaceRelationshipType')
     StandbyWorkspacesList = Shapes::ListShape.new(name: 'StandbyWorkspacesList')
@@ -692,6 +698,9 @@ module Aws::WorkSpaces
     WorkSpaceApplicationList = Shapes::ListShape.new(name: 'WorkSpaceApplicationList')
     WorkSpaceApplicationOwner = Shapes::StringShape.new(name: 'WorkSpaceApplicationOwner')
     WorkSpaceApplicationState = Shapes::StringShape.new(name: 'WorkSpaceApplicationState')
+    WorkSpaceApplicationSummary = Shapes::StructureShape.new(name: 'WorkSpaceApplicationSummary')
+    WorkSpaceApplicationSummaryDisplayName = Shapes::StringShape.new(name: 'WorkSpaceApplicationSummaryDisplayName')
+    WorkSpaceApplicationSummaryList = Shapes::ListShape.new(name: 'WorkSpaceApplicationSummaryList')
     WorkSpaceAssociatedResourceType = Shapes::StringShape.new(name: 'WorkSpaceAssociatedResourceType')
     WorkSpaceAssociatedResourceTypeList = Shapes::ListShape.new(name: 'WorkSpaceAssociatedResourceTypeList')
     WorkflowStateMessage = Shapes::StringShape.new(name: 'WorkflowStateMessage')
@@ -1956,6 +1965,9 @@ module Aws::WorkSpaces
 
     IncompatibleApplicationsException.struct_class = Types::IncompatibleApplicationsException
 
+    InstalledApplicationsDifference.add_member(:removed_applications, Shapes::ShapeRef.new(shape: WorkSpaceApplicationSummaryList, location_name: "RemovedApplications"))
+    InstalledApplicationsDifference.struct_class = Types::InstalledApplicationsDifference
+
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
     InternalServerException.struct_class = Types::InternalServerException
 
@@ -2235,6 +2247,7 @@ module Aws::WorkSpaces
     RebootWorkspacesResult.struct_class = Types::RebootWorkspacesResult
 
     RebuildRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    RebuildRequest.add_member(:selected_snapshot_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "SelectedSnapshotTimestamp"))
     RebuildRequest.struct_class = Types::RebuildRequest
 
     RebuildWorkspaceRequests.member = Shapes::ShapeRef.new(shape: RebuildRequest)
@@ -2307,6 +2320,7 @@ module Aws::WorkSpaces
     ResourceUnavailableException.struct_class = Types::ResourceUnavailableException
 
     RestoreWorkspaceRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    RestoreWorkspaceRequest.add_member(:selected_snapshot_timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "SelectedSnapshotTimestamp"))
     RestoreWorkspaceRequest.struct_class = Types::RestoreWorkspaceRequest
 
     RestoreWorkspaceResult.struct_class = Types::RestoreWorkspaceResult
@@ -2342,9 +2356,23 @@ module Aws::WorkSpaces
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
 
     Snapshot.add_member(:snapshot_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "SnapshotTime"))
+    Snapshot.add_member(:expiration_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ExpirationTime"))
+    Snapshot.add_member(:snapshot_properties, Shapes::ShapeRef.new(shape: SnapshotProperties, location_name: "SnapshotProperties"))
     Snapshot.struct_class = Types::Snapshot
 
     SnapshotList.member = Shapes::ShapeRef.new(shape: Snapshot)
+
+    SnapshotProperties.add_member(:property_differences, Shapes::ShapeRef.new(shape: SnapshotPropertyDifferenceList, location_name: "PropertyDifferences"))
+    SnapshotProperties.struct_class = Types::SnapshotProperties
+
+    SnapshotPropertyDifference.add_member(:property_name, Shapes::ShapeRef.new(shape: SnapshotPropertyName, location_name: "PropertyName"))
+    SnapshotPropertyDifference.add_member(:details, Shapes::ShapeRef.new(shape: SnapshotPropertyDifferenceDetails, location_name: "Details"))
+    SnapshotPropertyDifference.struct_class = Types::SnapshotPropertyDifference
+
+    SnapshotPropertyDifferenceDetails.add_member(:installed_applications, Shapes::ShapeRef.new(shape: InstalledApplicationsDifference, location_name: "InstalledApplications"))
+    SnapshotPropertyDifferenceDetails.struct_class = Types::SnapshotPropertyDifferenceDetails
+
+    SnapshotPropertyDifferenceList.member = Shapes::ShapeRef.new(shape: SnapshotPropertyDifference)
 
     StandbyWorkspace.add_member(:primary_workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "PrimaryWorkspaceId"))
     StandbyWorkspace.add_member(:volume_encryption_key, Shapes::ShapeRef.new(shape: VolumeEncryptionKey, location_name: "VolumeEncryptionKey"))
@@ -2544,6 +2572,12 @@ module Aws::WorkSpaces
     WorkSpaceApplicationIdList.member = Shapes::ShapeRef.new(shape: WorkSpaceApplicationId)
 
     WorkSpaceApplicationList.member = Shapes::ShapeRef.new(shape: WorkSpaceApplication)
+
+    WorkSpaceApplicationSummary.add_member(:application_id, Shapes::ShapeRef.new(shape: WorkSpaceApplicationId, required: true, location_name: "ApplicationId"))
+    WorkSpaceApplicationSummary.add_member(:display_name, Shapes::ShapeRef.new(shape: WorkSpaceApplicationSummaryDisplayName, location_name: "DisplayName"))
+    WorkSpaceApplicationSummary.struct_class = Types::WorkSpaceApplicationSummary
+
+    WorkSpaceApplicationSummaryList.member = Shapes::ShapeRef.new(shape: WorkSpaceApplicationSummary)
 
     WorkSpaceAssociatedResourceTypeList.member = Shapes::ShapeRef.new(shape: WorkSpaceAssociatedResourceType)
 
@@ -4229,6 +4263,7 @@ module Aws::WorkSpaces
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: RebuildWorkspacesRequest)
         o.output = Shapes::ShapeRef.new(shape: RebuildWorkspacesResult)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
       end)
 

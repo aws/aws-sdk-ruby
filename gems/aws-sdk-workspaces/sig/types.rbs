@@ -1503,6 +1503,11 @@ module Aws::WorkSpaces
     class IncompatibleApplicationsException < Aws::EmptyStructure
     end
 
+    class InstalledApplicationsDifference
+      attr_accessor removed_applications: ::Array[Types::WorkSpaceApplicationSummary]
+      SENSITIVE: []
+    end
+
     class InternalServerException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1867,6 +1872,7 @@ module Aws::WorkSpaces
 
     class RebuildRequest
       attr_accessor workspace_id: ::String
+      attr_accessor selected_snapshot_timestamp: ::Time
       SENSITIVE: []
     end
 
@@ -1963,6 +1969,7 @@ module Aws::WorkSpaces
 
     class RestoreWorkspaceRequest
       attr_accessor workspace_id: ::String
+      attr_accessor selected_snapshot_timestamp: ::Time
       SENSITIVE: []
     end
 
@@ -2012,6 +2019,24 @@ module Aws::WorkSpaces
 
     class Snapshot
       attr_accessor snapshot_time: ::Time
+      attr_accessor expiration_time: ::Time
+      attr_accessor snapshot_properties: Types::SnapshotProperties
+      SENSITIVE: []
+    end
+
+    class SnapshotProperties
+      attr_accessor property_differences: ::Array[Types::SnapshotPropertyDifference]
+      SENSITIVE: []
+    end
+
+    class SnapshotPropertyDifference
+      attr_accessor property_name: ("INSTALLED_APPLICATIONS" | "PROTOCOL_COMPATIBILITY" | "FIRMWARE_COMPATIBILITY")
+      attr_accessor details: Types::SnapshotPropertyDifferenceDetails
+      SENSITIVE: []
+    end
+
+    class SnapshotPropertyDifferenceDetails
+      attr_accessor installed_applications: Types::InstalledApplicationsDifference
       SENSITIVE: []
     end
 
@@ -2274,6 +2299,12 @@ module Aws::WorkSpaces
 
     class WorkSpaceApplicationDeployment
       attr_accessor associations: ::Array[Types::WorkspaceResourceAssociation]
+      SENSITIVE: []
+    end
+
+    class WorkSpaceApplicationSummary
+      attr_accessor application_id: ::String
+      attr_accessor display_name: ::String
       SENSITIVE: []
     end
 
