@@ -7,7 +7,6 @@ module Aws
     # @api private
     module EndpointRules
       VALID_S3_BUCKET = /\A(?!-)[a-z0-9-]{3,63}(?<!-)\z/
-      IP_ADDRESS = /(\d+\.){3}\d+/
 
       class ParsedARN
         RESOURCE_SPLIT = %r{[:/]}
@@ -49,7 +48,7 @@ module Aws
         end
 
         # aws.isVirtualHostableS3Bucket(value: string, allowSubDomains: bool) bool
-        # rubocop:disable-next Naming/PredicatePrefix, Style/OptionalBooleanParameter
+        # rubocop:disable Naming/PredicatePrefix, Style/OptionalBooleanParameter
         def is_virtual_hostable_s3_bucket?(value, allow_sub_domains = false)
           return false if value.empty?
 
@@ -58,10 +57,11 @@ module Aws
             return labels.all? { |l| is_virtual_hostable_s3_bucket?(l) }
           end
 
-          # TODO: look at improving performance
-          # must be between 3 and 63 characters long, no uppercase and not an IP address
-          value.match?(VALID_S3_BUCKET) && !value.match?(IP_ADDRESS)
+          # Must be between 3 and 63 characters long and have no uppercase.
+          # A single label has no dots, so it can never be an IP address.
+          value.match?(VALID_S3_BUCKET)
         end
+        # rubocop:enable Naming/PredicatePrefix, Style/OptionalBooleanParameter
       end
     end
   end
