@@ -9,6 +9,26 @@ module Aws
       VALID_S3_BUCKET = /\A(?!-)[a-z0-9-]{3,63}(?<!-)\z/
       IP_ADDRESS = /(\d+\.){3}\d+/
 
+      class ParsedARN
+        RESOURCE_SPLIT = %r{[:/]}
+
+        # @param [Aws::ARN] arn
+        def initialize(arn)
+          @arn = arn
+        end
+
+        # @param [String] key
+        def [](key)
+          case key
+          when 'partition' then @arn.partition
+          when 'service' then @arn.service
+          when 'region' then @arn.region
+          when 'accountId' then @arn.account_id
+          when 'resourceId' then @resource_id ||= @arn.resource.split(RESOURCE_SPLIT, -1)
+          end
+        end
+      end
+
       class << self
         # aws.partition(region: string) Option<Partition>
         def partition(region)
@@ -23,14 +43,7 @@ module Aws
 
         # aws.parseArn(value: string) Option<ARN>
         def parse_arn(value)
-          arn = ARNParser.parse(value)
-          {
-            'partition' => arn.partition,
-            'service' => arn.service,
-            'region' => arn.region,
-            'accountId' => arn.account_id,
-            'resourceId' => arn.resource.split(%r{[:/]}, -1)
-          }
+          ParsedARN.new(ARNParser.parse(value))
         rescue ARNParser::InvalidARNError
           nil
         end
