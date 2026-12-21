@@ -11,23 +11,14 @@ module Aws
 
       class << self
         # aws.partition(region: string) Option<Partition>
-        def partition(region) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+        def partition(region)
           partitions = Aws::Partitions.partitions
           partition =
-            partitions.find { |p| p.regions.map(&:name).include?(region) } ||
+            partitions.find { |p| p.region?(region) } ||
             partitions.find { |p| region =~ p.region_regex } ||
             partitions.find { |p| p.id == 'aws' }
 
-          return nil unless partition
-
-          {
-            'dnsSuffix' => partition.dns_suffix,
-            'dualStackDnsSuffix' => partition.dual_stack_dns_suffix,
-            'implicitGlobalRegion' => partition.implicit_global_region,
-            'name' => partition.id,
-            'supportsDualStack' => partition.supports_dual_stack?,
-            'supportsFIPS' => partition.supports_fips?
-          }
+          partition&.endpoint_rules_metadata
         end
 
         # aws.parseArn(value: string) Option<ARN>
