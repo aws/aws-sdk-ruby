@@ -8,6 +8,8 @@ module Aws
     module EndpointRules
       VALID_S3_BUCKET = /\A(?!-)[a-z0-9-]{3,63}(?<!-)\z/
 
+      # The value `aws.parseArn` returns. Read by string key but
+      # `resourceId` is only split when it is read.
       class ParsedARN
         RESOURCE_SPLIT = %r{[:/]}
 
