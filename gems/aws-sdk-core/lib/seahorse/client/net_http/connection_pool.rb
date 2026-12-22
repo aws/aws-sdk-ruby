@@ -283,7 +283,7 @@ module Seahorse
           args += http_proxy_parts
 
           net_http = Net::HTTP.new(*args.compact)
-          Aws::Util.validate_proxy_scheme!(net_http, http_proxy)
+          Aws::ProxyValidation.validate_proxy_scheme!(net_http, http_proxy)
           http = ExtendedSession.new(net_http)
           http.set_debug_output(logger) if http_wire_trace?
           http.open_timeout = http_open_timeout
