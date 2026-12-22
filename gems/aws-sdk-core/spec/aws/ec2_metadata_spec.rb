@@ -80,6 +80,20 @@ module Aws
       end
     end
 
+    context 'with an https proxy in the environment' do
+      it 'raises ArgumentError without making a request' do
+        ENV['http_proxy'] = 'https://u:p@127.0.0.1:9'
+        token_stub = stub_request(:put, "#{endpoint}/latest/api/token")
+          .to_return(status: 200, body: 'my-token')
+        get_stub = stub_request(:get, metadata_endpoint)
+          .to_return(status: 200, body: "foo\n")
+        client = EC2Metadata.new(retries: 0)
+        expect { client.get(metadata_path) }.to raise_error(ArgumentError)
+        expect(token_stub).not_to have_been_requested
+        expect(get_stub).not_to have_been_requested
+      end
+    end
+
     describe '#get' do
       it 'fetches a token before getting metadata' do
         token = stub_get_token
