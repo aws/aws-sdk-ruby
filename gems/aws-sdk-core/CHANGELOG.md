@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Raise an `ArgumentError` when the configured or environment HTTP proxy uses the `https` scheme, which the Net::HTTP handler and the instance metadata clients do not support.
+
 3.278.0 (2026-12-22)
 ------------------
 

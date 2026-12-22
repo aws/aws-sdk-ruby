@@ -282,7 +282,9 @@ module Seahorse
           args << endpoint.port
           args += http_proxy_parts
 
-          http = ExtendedSession.new(Net::HTTP.new(*args.compact))
+          net_http = Net::HTTP.new(*args.compact)
+          Aws::Util.validate_proxy_scheme!(net_http, http_proxy)
+          http = ExtendedSession.new(net_http)
           http.set_debug_output(logger) if http_wire_trace?
           http.open_timeout = http_open_timeout
           http.keep_alive_timeout = http_idle_timeout if http.respond_to?(:keep_alive_timeout=)
