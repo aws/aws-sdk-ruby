@@ -1,7 +1,7 @@
 Unreleased Changes
 ------------------
 
-* Feature - Raise `ArgumentError` when the `:http_proxy` option or the `http_proxy` environment variable uses the `https` scheme, which the Net::HTTP handler and the instance metadata clients do not support.
+* Feature - Raise `ArgumentError` when the `:http_proxy` option or the `http_proxy` environment variable uses the `https` scheme, which the Net::HTTP handler and the instance metadata clients do not support. With an `https://` proxy in the environment, instance profile credentials are skipped unless the instance metadata endpoint is in `no_proxy`.
 
 3.278.0 (2026-12-22)
 ------------------
