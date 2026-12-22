@@ -45,7 +45,7 @@ module Seahorse
             formatted = format('{:request_params}', max_string_size: 20)
             size = File.size(__FILE__)
             expect(formatted).to eq(<<-FORMATTED.strip)
-{foo:"bar",attributes:{"color"=>"red","size"=>"large"},config:{nested:true,values:[1,2,3],file:#<File:#{__FILE__} (#{size} bytes)>,path:#<File:#{__FILE__} (#{size} bytes)>,complex:"inspected"},huge:#<String "--------------------" ... (1000 bytes)>}
+{foo:"bar",attributes:{"color"=>"red","size"=>"large"},config:{nested:true,values:[1,2,3],file:#<File:#{__FILE__.inspect} (#{size} bytes)>,path:#<File:#{__FILE__.inspect} (#{size} bytes)>,complex:"inspected"},huge:#<String "--------------------" ... (1000 bytes)>}
             FORMATTED
           end
 
@@ -80,6 +80,33 @@ module Seahorse
             )
             expect(formatted).not_to include("\n")
             expect(formatted).not_to include("\e")
+          end
+
+          it 'quotes and escapes File body paths' do
+            path = "up/x\n[FORGED] delete_bucket\e[2K\" (0 bytes)>,acl:\"public-read"
+            file = File.open(__FILE__)
+            file.define_singleton_method(:path) { path }
+            file.define_singleton_method(:size) { 2 }
+            allow(File).to receive(:size).and_call_original
+            allow(File).to receive(:size).with(path).and_return(2)
+            response.context.params = { body: file }
+            formatted = format(':request_params')
+            expect(formatted).to eq(
+              'body:#<File:"up/x\\n[FORGED] delete_bucket\\e[2K\\" (0 bytes)>,acl:\\"public-read" (2 bytes)>'
+            )
+            expect(formatted).not_to include("\n")
+            expect(formatted).not_to include("\e")
+          ensure
+            file&.close
+          end
+
+          it 'quotes and escapes Pathname body paths' do
+            path = Pathname.new("up/x\r\ny")
+            allow(File).to receive(:size).with(path).and_return(2)
+            response.context.params = { body: path }
+            formatted = format(':request_params')
+            expect(formatted).to eq('body:#<File:"up/x\\r\\ny" (2 bytes)>')
+            expect(formatted).not_to include("\n")
           end
 
           it 'provides a :time replacement' do

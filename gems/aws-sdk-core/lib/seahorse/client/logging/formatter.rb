@@ -257,7 +257,7 @@ module Seahorse
         # @param [String] path
         # @return [String]
         def summarize_file path
-          "#<File:#{path} (#{File.size(path)} bytes)>"
+          "#<File:#{path.to_s.inspect} (#{File.size(path)} bytes)>"
         end
 
         # @param [Array] array

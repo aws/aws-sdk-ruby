@@ -3,6 +3,8 @@ Unreleased Changes
 
 * Feature - Escape hash keys that are not plain identifiers, including String keys after a leading Symbol key, when logging request parameters.
 
+* Issue - Quote and escape the paths of File and Pathname request parameters in logs, so file names cannot forge log lines. File paths are now always shown quoted, for example `#<File:"/tmp/a.txt" (5 bytes)>`.
+
 3.277.0 (2026-12-17)
 ------------------
 

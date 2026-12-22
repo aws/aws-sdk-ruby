@@ -76,11 +76,11 @@ module Aws
       end
 
       def summarize_file(file)
-        "#<File:#{file.path} (#{file.size} bytes)>"
+        "#<File:#{file.path.to_s.inspect} (#{file.size} bytes)>"
       end
 
       def summarize_filepath(path)
-        "#<File:#{path} (#{File.size(path)} bytes)>"
+        "#<File:#{path.to_s.inspect} (#{File.size(path)} bytes)>"
       end
 
       def summarize_array(array)
