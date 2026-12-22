@@ -616,7 +616,7 @@ module Aws::AccountAccessRuntime
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-accountaccessruntime'
-      context[:gem_version] = '1.9.0'
+      context[:gem_version] = '1.10.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

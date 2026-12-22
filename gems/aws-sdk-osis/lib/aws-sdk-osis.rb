@@ -54,7 +54,7 @@ module Aws::OSIS
   autoload :EndpointProvider, 'aws-sdk-osis/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-osis/endpoints'
 
-  GEM_VERSION = '1.70.0'
+  GEM_VERSION = '1.71.0'
 
 end
 

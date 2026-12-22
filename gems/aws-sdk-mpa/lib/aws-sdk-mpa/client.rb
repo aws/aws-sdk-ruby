@@ -779,6 +779,7 @@ module Aws::MPA
     #   * {Types::GetApprovalTeamResponse#policies #policies} => Array&lt;Types::PolicyReference&gt;
     #   * {Types::GetApprovalTeamResponse#last_update_time #last_update_time} => Time
     #   * {Types::GetApprovalTeamResponse#pending_update #pending_update} => Types::PendingUpdate
+    #   * {Types::GetApprovalTeamResponse#deletion_failure_details #deletion_failure_details} => Array&lt;Types::DeletionFailureDetail&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -807,7 +808,7 @@ module Aws::MPA
     #   resp.description #=> String
     #   resp.name #=> String
     #   resp.status #=> String, one of "ACTIVE", "INACTIVE", "DELETING", "PENDING"
-    #   resp.status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
+    #   resp.status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_LOCKING", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
     #   resp.status_message #=> String
     #   resp.update_session_arn #=> String
     #   resp.version_id #=> String
@@ -819,7 +820,7 @@ module Aws::MPA
     #   resp.pending_update.approval_strategy.mof_n.min_approvals_required #=> Integer
     #   resp.pending_update.number_of_approvers #=> Integer
     #   resp.pending_update.status #=> String, one of "ACTIVE", "INACTIVE", "DELETING", "PENDING"
-    #   resp.pending_update.status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
+    #   resp.pending_update.status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_LOCKING", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
     #   resp.pending_update.status_message #=> String
     #   resp.pending_update.approvers #=> Array
     #   resp.pending_update.approvers[0].approver_id #=> String
@@ -834,6 +835,8 @@ module Aws::MPA
     #   resp.pending_update.approvers[0].mfa_methods[0].type #=> String, one of "EMAIL_OTP"
     #   resp.pending_update.approvers[0].mfa_methods[0].sync_status #=> String, one of "IN_SYNC", "OUT_OF_SYNC"
     #   resp.pending_update.update_initiation_time #=> Time
+    #   resp.deletion_failure_details #=> Array
+    #   resp.deletion_failure_details[0].service_name #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mpa-2022-07-26/GetApprovalTeam AWS API Documentation
     #
@@ -1097,7 +1100,7 @@ module Aws::MPA
     #   resp.approval_teams[0].name #=> String
     #   resp.approval_teams[0].description #=> String
     #   resp.approval_teams[0].status #=> String, one of "ACTIVE", "INACTIVE", "DELETING", "PENDING"
-    #   resp.approval_teams[0].status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
+    #   resp.approval_teams[0].status_code #=> String, one of "VALIDATING", "PENDING_ACTIVATION", "FAILED_VALIDATION", "FAILED_ACTIVATION", "UPDATE_PENDING_APPROVAL", "UPDATE_PENDING_ACTIVATION", "UPDATE_FAILED_APPROVAL", "UPDATE_FAILED_ACTIVATION", "UPDATE_FAILED_VALIDATION", "DELETE_PENDING_LOCKING", "DELETE_PENDING_APPROVAL", "DELETE_FAILED_APPROVAL", "DELETE_FAILED_VALIDATION"
     #   resp.approval_teams[0].status_message #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mpa-2022-07-26/ListApprovalTeams AWS API Documentation
@@ -1634,7 +1637,7 @@ module Aws::MPA
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mpa'
-      context[:gem_version] = '1.36.0'
+      context[:gem_version] = '1.37.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

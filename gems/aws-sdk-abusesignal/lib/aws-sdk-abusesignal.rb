@@ -55,7 +55,7 @@ module Aws::AbuseSignal
   autoload :EndpointProvider, 'aws-sdk-abusesignal/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-abusesignal/endpoints'
 
-  GEM_VERSION = '1.3.0'
+  GEM_VERSION = '1.4.0'
 
 end
 

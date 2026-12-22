@@ -55,7 +55,7 @@ module Aws::PartnerCentralChannel
   autoload :EndpointProvider, 'aws-sdk-partnercentralchannel/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-partnercentralchannel/endpoints'
 
-  GEM_VERSION = '1.29.0'
+  GEM_VERSION = '1.30.0'
 
 end
 

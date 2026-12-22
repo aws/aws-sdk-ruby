@@ -54,7 +54,7 @@ module Aws::CloudSearch
   autoload :EndpointProvider, 'aws-sdk-cloudsearch/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-cloudsearch/endpoints'
 
-  GEM_VERSION = '1.108.0'
+  GEM_VERSION = '1.109.0'
 
 end
 

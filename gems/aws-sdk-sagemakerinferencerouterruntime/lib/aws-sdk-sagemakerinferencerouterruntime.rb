@@ -54,7 +54,7 @@ module Aws::SageMakerInferenceRouterRuntime
   autoload :EndpointProvider, 'aws-sdk-sagemakerinferencerouterruntime/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-sagemakerinferencerouterruntime/endpoints'
 
-  GEM_VERSION = '1.4.0'
+  GEM_VERSION = '1.5.0'
 
 end
 

@@ -792,6 +792,25 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # A condition on a boolean value.
+    #
+    # @!attribute [rw] key
+    #   The filter key.
+    #   @return [String]
+    #
+    # @!attribute [rw] comparison
+    #   The comparison operator. Valid values: `IS_TRUE` \| `IS_FALSE`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsBooleanFilterCondition AWS API Documentation
+    #
+    class AnalyticsBooleanFilterCondition < Struct.new(
+      :key,
+      :comparison)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The configuration for conversational analytics.
     #
     # @!attribute [rw] language_configuration
@@ -822,6 +841,430 @@ module Aws::Connect
       :sentiment_configuration,
       :summary_configuration,
       :rules_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The full definition of an analytics dashboard.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The identifier of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the dashboard. Valid values: `PUBLISHED` \| `SAVED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The identifier of the owner of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the dashboard. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_type
+    #   The template type that the dashboard was created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The template version that the dashboard was created from.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] data_segments
+    #   The data segments of the dashboard.
+    #   @return [Array<Types::AnalyticsDataSegment>]
+    #
+    # @!attribute [rw] filter_options
+    #   The filters that users viewing the dashboard can change.
+    #   @return [Array<Types::AnalyticsFilterOption>]
+    #
+    # @!attribute [rw] filters
+    #   The filters applied to all widgets on the dashboard.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @!attribute [rw] widgets
+    #   The widgets on the dashboard.
+    #   @return [Array<Types::AnalyticsDashboardWidget>]
+    #
+    # @!attribute [rw] created_time
+    #   The timestamp of when the dashboard was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_user
+    #   The user or identity that created the dashboard.
+    #   @return [Types::CreatedByInfo]
+    #
+    # @!attribute [rw] last_modified_region
+    #   The Region where the dashboard was last modified.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The timestamp of when the dashboard was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_user
+    #   The user or identity that last modified the dashboard.
+    #   @return [Types::CreatedByInfo]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. For example, \{ "Tags": \{"key1":"value1",
+    #   "key2":"value2"} }.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardDefinition AWS API Documentation
+    #
+    class AnalyticsDashboardDefinition < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :description,
+      :status,
+      :owner_id,
+      :type,
+      :template_type,
+      :template_version,
+      :data_segments,
+      :filter_options,
+      :filters,
+      :widgets,
+      :created_time,
+      :created_user,
+      :last_modified_region,
+      :last_modified_time,
+      :last_modified_user,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metric configuration of a dashboard widget. An inline widget sets
+    # `Metrics` and the other fields. A linked saved widget sets only
+    # `Overrides`.
+    #
+    # @!attribute [rw] data_segments
+    #   The data segments of the widget.
+    #   @return [Array<Types::AnalyticsDataSegment>]
+    #
+    # @!attribute [rw] groupings
+    #   The groupings of the widget data.
+    #   @return [Array<Types::AnalyticsWidgetGrouping>]
+    #
+    # @!attribute [rw] metrics
+    #   The metrics shown in the widget.
+    #   @return [Array<Types::AnalyticsWidgetMetric>]
+    #
+    # @!attribute [rw] sort_order
+    #   The sort order of the widget data.
+    #   @return [Types::AnalyticsWidgetSortOrder]
+    #
+    # @!attribute [rw] filters
+    #   The filters applied to the widget data.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @!attribute [rw] default_resource_type
+    #   The default resource type of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] overrides
+    #   Overrides for the metric configuration of a linked saved widget.
+    #   @return [Types::AnalyticsMetricConfigurationOverrides]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardMetricConfiguration AWS API Documentation
+    #
+    class AnalyticsDashboardMetricConfiguration < Struct.new(
+      :data_segments,
+      :groupings,
+      :metrics,
+      :sort_order,
+      :filters,
+      :default_resource_type,
+      :overrides)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The search criteria to be used to return analytics dashboards.
+    #
+    # @!attribute [rw] or_conditions
+    #   A list of conditions which would be applied together with an `OR`
+    #   condition.
+    #   @return [Array<Types::AnalyticsDashboardSearchCriteria>]
+    #
+    # @!attribute [rw] and_conditions
+    #   A list of conditions which would be applied together with an `AND`
+    #   condition.
+    #   @return [Array<Types::AnalyticsDashboardSearchCriteria>]
+    #
+    # @!attribute [rw] string_condition
+    #   A leaf node condition which can be used to specify a string
+    #   condition.
+    #
+    #   <note markdown="1"> The currently supported values for `FieldName` are `name`,
+    #   `description`, `status`, `type`, `createdUser`, `lastModifiedUser`,
+    #   and `ownerId`.
+    #
+    #    </note>
+    #   @return [Types::StringCondition]
+    #
+    # @!attribute [rw] date_time_condition
+    #   A leaf node condition which can be used to specify a date and time
+    #   condition.
+    #   @return [Types::DateTimeCondition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardSearchCriteria AWS API Documentation
+    #
+    class AnalyticsDashboardSearchCriteria < Struct.new(
+      :or_conditions,
+      :and_conditions,
+      :string_condition,
+      :date_time_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Filters to apply when searching for analytics dashboards.
+    #
+    # @!attribute [rw] tag_filter
+    #   An object that can be used to specify tag conditions inside the
+    #   `SearchFilter`. This accepts an OR of AND (List of List) input
+    #   where:
+    #
+    #   * The top level list specifies conditions that need to be applied
+    #     with OR operator.
+    #
+    #   * The inner list specifies conditions that need to be applied with
+    #     AND operator.
+    #   @return [Types::ControlPlaneTagFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardSearchFilter AWS API Documentation
+    #
+    class AnalyticsDashboardSearchFilter < Struct.new(
+      :tag_filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about an analytics dashboard.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The identifier of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_region
+    #   The Region where the dashboard was last modified.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The timestamp of when the dashboard was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardSummary AWS API Documentation
+    #
+    class AnalyticsDashboardSummary < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :status,
+      :type,
+      :last_modified_region,
+      :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A widget on a dashboard. A widget is either a link to a saved
+    # analytics widget or an inline widget. To link a saved widget, set
+    # `Id`, and optionally `RefId`, `Overrides`, and
+    # `MetricConfiguration.Overrides`. To define an inline widget, leave out
+    # `Id` and set `Name`, `Presentation`, and `MetricConfiguration`. The
+    # inline widget can also optionally include `Description`,
+    # `FilterOptions`, `RefId`, `TemplateType`, and `TemplateVersion`.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the saved widget to link.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of an inline widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of an inline widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] presentation
+    #   The presentation of an inline widget, as a JSON string. Some
+    #   presentation properties are required as indicated below.
+    #
+    #   * `Type`: The presentation type for the widget. Valid values are:
+    #     `SUMMARY_ROW` \| `TABLE` \| `CHART`.
+    #
+    #     Required: Yes
+    #
+    #   * `ColSpan`: The column span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 6.
+    #
+    #     Required: Yes
+    #
+    #   * `RowSpan`: The row span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 100.
+    #
+    #     Required: Yes
+    #
+    #   * `PageSize`: The page size of the widget, for a `TABLE` or `CHART`
+    #     type.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 200.
+    #
+    #     Required: No
+    #
+    #   * `Layout`: The layout for the widget. It applies to type `CHART`.
+    #     Valid values are: `VERTICAL` \| `HORIZONTAL`. It defaults to
+    #     `VERTICAL`.
+    #
+    #     Required: No
+    #
+    #   * `StackingProperties`: The stacking properties for the widget,
+    #     which enables series stacking. It applies to type `CHART`. It
+    #     includes the following:
+    #
+    #     * `Id`: The identifier of the second grouping set to enable
+    #       stacking on.
+    #
+    #     ^
+    #     Required: No
+    #
+    #   * `Mark`: The mark applied to all data for the widget. It applies to
+    #     type `CHART`. Valid values are: `BAR` \| `LINE`.
+    #
+    #     Required: No
+    #
+    #   * `ExpandAll`: The display setting for rows to be all expanded, for
+    #     a `TABLE` type. Valid values are: `true` \| `false`. It defaults
+    #     to `false`.
+    #
+    #     Required: No
+    #
+    #   * `Annotations`: The annotations for the widget. It applies to type
+    #     `CHART`. It includes the following:
+    #
+    #     * `Mark`: The mark for the annotation. Valid values are: `LINE`.
+    #
+    #       Required: Yes
+    #
+    #     * `AnnotationType`: The type for the annotation. Valid values are:
+    #
+    #       * `LAST_UPDATE`: The most recent metric update. Useful for
+    #         intraday timeseries charts.
+    #
+    #       ^
+    #       Required: Yes
+    #
+    #     * `Points`: The points for the annotation. It includes the
+    #       following:
+    #
+    #       * `X`: The point on the x-axis. Can be set to `{now}` for when
+    #         `LAST_UPDATE` is set for the type.
+    #
+    #       ^
+    #       Required: Yes
+    #     Required: No
+    #   @return [String]
+    #
+    # @!attribute [rw] filter_options
+    #   The filters that users viewing an inline widget can change.
+    #   @return [Array<Types::AnalyticsFilterOption>]
+    #
+    # @!attribute [rw] metric_configuration
+    #   The metric configuration of the widget. For an inline widget, this
+    #   defines the metrics. For a linked widget, set only `Overrides`.
+    #   @return [Types::AnalyticsDashboardMetricConfiguration]
+    #
+    # @!attribute [rw] template_type
+    #   The template type of an inline widget. This is only relevant for
+    #   Amazon Web Services managed widget templates.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The template version of an inline widget. This is only relevant for
+    #   Amazon Web Services managed widget templates.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ref_id
+    #   The reference ID of the widget on this dashboard. If you leave it
+    #   out, Connect Customer generates a new one on every create and
+    #   update, so set it when the reference ID must stay stable.
+    #   @return [String]
+    #
+    # @!attribute [rw] overrides
+    #   Overrides for a linked saved widget, as a JSON string.
+    #
+    #   * `Name`: The name for the widget.
+    #
+    #   * `ColSpan`: The column span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 6.
+    #
+    #   * `RowSpan`: The row span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 100.
+    #
+    #   * `PageSize`: The page size of the widget, for a `TABLE` or `CHART`
+    #     type.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 200.
+    #
+    #   * `ExpandAll`: The display setting for rows to be all expanded, for
+    #     a `TABLE` type. Valid values are: `true` \| `false`. It defaults
+    #     to `false`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDashboardWidget AWS API Documentation
+    #
+    class AnalyticsDashboardWidget < Struct.new(
+      :id,
+      :name,
+      :description,
+      :presentation,
+      :filter_options,
+      :metric_configuration,
+      :template_type,
+      :template_version,
+      :ref_id,
+      :overrides)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -865,6 +1308,32 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # A data segment. A data segment has a time range or filters, which the
+    # metrics in a widget read from.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the data segment. Valid values: `Initial` \|
+    #   `Benchmark`.
+    #   @return [String]
+    #
+    # @!attribute [rw] time_range
+    #   The time range of the data segment.
+    #   @return [Types::AnalyticsTimeRangeSegment]
+    #
+    # @!attribute [rw] filters
+    #   The filters of the data segment.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsDataSegment AWS API Documentation
+    #
+    class AnalyticsDataSegment < Struct.new(
+      :id,
+      :time_range,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Information about datasets that are available to associate with:
     # `DataSetId`, `DataSetName`.
     #
@@ -881,6 +1350,783 @@ module Aws::Connect
     class AnalyticsDataSetsResult < Struct.new(
       :data_set_id,
       :data_set_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A filter that users viewing a dashboard or widget can change.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the filter.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsFilterOption AWS API Documentation
+    #
+    class AnalyticsFilterOption < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Filter criteria. Combine conditions with `AndConditions` and
+    # `OrConditions`. Set one condition type, or one combination, per
+    # criteria.
+    #
+    # @!attribute [rw] or_conditions
+    #   Criteria of which at least one must match.
+    #   @return [Array<Types::AnalyticsFilterSearchCriteria>]
+    #
+    # @!attribute [rw] and_conditions
+    #   Criteria that must all match.
+    #   @return [Array<Types::AnalyticsFilterSearchCriteria>]
+    #
+    # @!attribute [rw] number_condition
+    #   A condition on a number value.
+    #   @return [Types::AnalyticsNumberFilterCondition]
+    #
+    # @!attribute [rw] string_condition
+    #   A condition on a string value.
+    #   @return [Types::AnalyticsStringFilterCondition]
+    #
+    # @!attribute [rw] boolean_condition
+    #   A condition on a boolean value.
+    #   @return [Types::AnalyticsBooleanFilterCondition]
+    #
+    # @!attribute [rw] metric_condition
+    #   A condition on a metric value.
+    #   @return [Types::AnalyticsMetricFilterCondition]
+    #
+    # @!attribute [rw] tag_condition
+    #   A condition on resource tags.
+    #   @return [Types::AnalyticsTagFilterCondition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsFilterSearchCriteria AWS API Documentation
+    #
+    class AnalyticsFilterSearchCriteria < Struct.new(
+      :or_conditions,
+      :and_conditions,
+      :number_condition,
+      :string_condition,
+      :boolean_condition,
+      :metric_condition,
+      :tag_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Overrides for the metric configuration of a linked saved widget.
+    #
+    # @!attribute [rw] sort_order
+    #   The sort order to use instead of the sort order of the saved widget.
+    #   @return [Types::AnalyticsWidgetSortOrder]
+    #
+    # @!attribute [rw] filters
+    #   The filters to use instead of the filters of the saved widget.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsMetricConfigurationOverrides AWS API Documentation
+    #
+    class AnalyticsMetricConfigurationOverrides < Struct.new(
+      :sort_order,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metric to show, as a metric ID or a metric expression.
+    #
+    # @!attribute [rw] metric_id
+    #   The identifier of the metric.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_expression
+    #   A metric expression that combines the metrics in
+    #   `MetricExpressionComponents`, for example `PERCENTAGE(m0, m1)`.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_expression_components
+    #   The metrics that are used in the expression.
+    #   @return [Array<Types::AnalyticsMetricExpressionComponent>]
+    #
+    # @!attribute [rw] segment_id
+    #   The data segment that the metric reads.
+    #   @return [String]
+    #
+    # @!attribute [rw] alias
+    #   The alias of the metric.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_filters
+    #   The filters of the metric.
+    #   @return [Array<Types::MetricFilterV2>]
+    #
+    # @!attribute [rw] thresholds
+    #   The thresholds of the metric.
+    #   @return [Array<Types::MetricThreshold>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsMetricDefinition AWS API Documentation
+    #
+    class AnalyticsMetricDefinition < Struct.new(
+      :metric_id,
+      :metric_expression,
+      :metric_expression_components,
+      :segment_id,
+      :alias,
+      :metric_filters,
+      :thresholds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A metric that is used inside a metric expression.
+    #
+    # @!attribute [rw] metric_id
+    #   The identifier of the metric.
+    #   @return [String]
+    #
+    # @!attribute [rw] segment_id
+    #   The data segment that the metric reads.
+    #   @return [String]
+    #
+    # @!attribute [rw] alias
+    #   The alias that is used for the metric in the expression.
+    #   @return [String]
+    #
+    # @!attribute [rw] thresholds
+    #   The thresholds of the metric.
+    #   @return [Array<Types::MetricThreshold>]
+    #
+    # @!attribute [rw] metric_filters
+    #   The filters of the metric.
+    #   @return [Array<Types::MetricFilterV2>]
+    #
+    # @!attribute [rw] drop_last_grouping
+    #   Specifies whether to drop the last grouping for this component.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsMetricExpressionComponent AWS API Documentation
+    #
+    class AnalyticsMetricExpressionComponent < Struct.new(
+      :metric_id,
+      :segment_id,
+      :alias,
+      :thresholds,
+      :metric_filters,
+      :drop_last_grouping)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A condition on a metric value.
+    #
+    # @!attribute [rw] metric_alias
+    #   The alias of the metric.
+    #   @return [String]
+    #
+    # @!attribute [rw] comparison
+    #   The comparison operator. Valid values: `LESSER` \| `LESSER_OR_EQUAL`
+    #   \| `GREATER` \| `GREATER_OR_EQUAL` \| `EQUAL` \| `NOT_APPLICABLE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to compare against.
+    #   @return [Array<Float>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsMetricFilterCondition AWS API Documentation
+    #
+    class AnalyticsMetricFilterCondition < Struct.new(
+      :metric_alias,
+      :comparison,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A condition on a number value.
+    #
+    # @!attribute [rw] key
+    #   The filter key.
+    #   @return [String]
+    #
+    # @!attribute [rw] comparison
+    #   The comparison operator. Valid values: `LESSER` \| `LESSER_OR_EQUAL`
+    #   \| `GREATER` \| `GREATER_OR_EQUAL` \| `BETWEEN` \| `EQUAL`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to compare against.
+    #   @return [Array<Float>]
+    #
+    # @!attribute [rw] filter_key_type
+    #   The type of the filter key.
+    #   @return [String]
+    #
+    # @!attribute [rw] unit
+    #   The unit of the values. Valid values: `SECONDS` \| `MINUTES` \|
+    #   `HOURS` \| `DAYS`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsNumberFilterCondition AWS API Documentation
+    #
+    class AnalyticsNumberFilterCondition < Struct.new(
+      :key,
+      :comparison,
+      :values,
+      :filter_key_type,
+      :unit)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A condition on a string value.
+    #
+    # @!attribute [rw] key
+    #   The filter key.
+    #   @return [String]
+    #
+    # @!attribute [rw] comparison
+    #   The comparison operator. Valid values: `MATCHES_ANY` \|
+    #   `NOT_EXISTS`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to compare against.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] filter_key_type
+    #   The type of the filter key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsStringFilterCondition AWS API Documentation
+    #
+    class AnalyticsStringFilterCondition < Struct.new(
+      :key,
+      :comparison,
+      :values,
+      :filter_key_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A condition on resource tags.
+    #
+    # @!attribute [rw] resource_type
+    #   The resource type that the tags belong to.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The tags to match.
+    #   @return [Array<Types::AnalyticsTagFilterValue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsTagFilterCondition AWS API Documentation
+    #
+    class AnalyticsTagFilterCondition < Struct.new(
+      :resource_type,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A tag key and value.
+    #
+    # @!attribute [rw] key
+    #   The tag key.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The tag value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsTagFilterValue AWS API Documentation
+    #
+    class AnalyticsTagFilterValue < Struct.new(
+      :key,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The time range of a data segment.
+    #
+    # @!attribute [rw] start
+    #   The start of the time range, for example `now-15m`.
+    #   @return [String]
+    #
+    # @!attribute [rw] end
+    #   The end of the time range, for example `now`.
+    #   @return [String]
+    #
+    # @!attribute [rw] timezone
+    #   The time zone of the time range, for example `America/Los_Angeles`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsTimeRangeSegment AWS API Documentation
+    #
+    class AnalyticsTimeRangeSegment < Struct.new(
+      :start,
+      :end,
+      :timezone)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the full definition of an analytics widget.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The identifier of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the widget. Valid values: `PUBLISHED` \| `SAVED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the widget. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] category
+    #   The category of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] presentation
+    #   The presentation of the widget, as a JSON string.
+    #
+    #   * `Type`: The presentation type for the widget. Valid values are:
+    #     `SUMMARY_ROW` \| `TABLE` \| `CHART`.
+    #
+    #     Required: Yes
+    #
+    #   * `ColSpan`: The column span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 6.
+    #
+    #     Required: Yes
+    #
+    #   * `RowSpan`: The row span of the widget.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 100.
+    #
+    #     Required: Yes
+    #
+    #   * `PageSize`: The page size of the widget, for a `TABLE` or `CHART`
+    #     type.
+    #
+    #     Valid Range: Minimum value of 1. Maximum value of 200.
+    #
+    #     Required: No
+    #
+    #   * `Layout`: The layout for the widget. It applies to type `CHART`.
+    #     Valid values are: `VERTICAL` \| `HORIZONTAL`. It defaults to
+    #     `VERTICAL`.
+    #
+    #     Required: No
+    #
+    #   * `StackingProperties`: The stacking properties for the widget,
+    #     which enables series stacking. It applies to type `CHART`. It
+    #     includes the following:
+    #
+    #     * `Id`: The identifier of the second grouping set to enable
+    #       stacking on.
+    #
+    #     ^
+    #     Required: No
+    #
+    #   * `Mark`: The mark applied to all data for the widget. It applies to
+    #     type `CHART`. Valid values are: `BAR` \| `LINE`.
+    #
+    #     Required: No
+    #
+    #   * `ExpandAll`: The display setting for rows to be all expanded, for
+    #     a `TABLE` type. Valid values are: `true` \| `false`. It defaults
+    #     to `false`.
+    #
+    #     Required: No
+    #
+    #   * `Annotations`: The annotations for the widget. It applies to type
+    #     `CHART`. It includes the following:
+    #
+    #     * `Mark`: The mark for the annotation. Valid values are: `LINE`.
+    #
+    #       Required: Yes
+    #
+    #     * `AnnotationType`: The type for the annotation. Valid values are:
+    #
+    #       * `LAST_UPDATE`: The most recent metric update. Useful for
+    #         intraday timeseries charts.
+    #
+    #       ^
+    #       Required: Yes
+    #
+    #     * `Points`: The points for the annotation. It includes the
+    #       following:
+    #
+    #       * `X`: The point on the x-axis. Can be set to `{now}` for when
+    #         `LAST_UPDATE` is set for the type.
+    #
+    #       ^
+    #       Required: Yes
+    #     Required: No
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_configuration
+    #   The metric configuration of the widget.
+    #   @return [Types::AnalyticsWidgetMetricConfiguration]
+    #
+    # @!attribute [rw] created_time
+    #   The timestamp of when the widget was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_user
+    #   The user or identity that created the widget.
+    #   @return [Types::CreatedByInfo]
+    #
+    # @!attribute [rw] last_modified_region
+    #   The Region where the widget was last modified.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The timestamp of when the widget was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_user
+    #   The user or identity that last modified the widget.
+    #   @return [Types::CreatedByInfo]
+    #
+    # @!attribute [rw] template_type
+    #   The template type that the widget was created from. This is mostly
+    #   relevant for Amazon Web Services managed widget templates.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The template version that the widget was created from. This is
+    #   mostly relevant for Amazon Web Services managed widget templates.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. For example, \{ "Tags": \{"key1":"value1",
+    #   "key2":"value2"} }.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetDefinition AWS API Documentation
+    #
+    class AnalyticsWidgetDefinition < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :description,
+      :status,
+      :type,
+      :category,
+      :presentation,
+      :metric_configuration,
+      :created_time,
+      :created_user,
+      :last_modified_region,
+      :last_modified_time,
+      :last_modified_user,
+      :template_type,
+      :template_version,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A grouping of the widget data.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the grouping.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_properties
+    #   The display properties of the grouping, as a JSON string.
+    #
+    #   * `RenderForm`: The way the grouping will be rendered. Valid values
+    #     are: `TEXT` \| `LINK`.
+    #
+    #   ^
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetGrouping AWS API Documentation
+    #
+    class AnalyticsWidgetGrouping < Struct.new(
+      :id,
+      :display_properties)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A metric shown in a widget.
+    #
+    # @!attribute [rw] metric_definition
+    #   The metric to show, as a metric ID or a metric expression.
+    #   @return [Types::AnalyticsMetricDefinition]
+    #
+    # @!attribute [rw] display_properties
+    #   The display properties of the metric, as a JSON string.
+    #
+    #   * `Mark`: The mark applied to this metric. It applies to widget
+    #     presentation type `CHART`. Valid values are: `BAR` \| `LINE`.
+    #
+    #   * `CellType`: The cell format for the specified metric, for a
+    #     `TABLE` presentation type. Valid values are: `MINI_BAR_CHART` \|
+    #     `MINI_PROGRESS_BAR`.
+    #
+    #   * `Width`: The width for the specified metric, for a `TABLE`
+    #     presentation type.
+    #
+    #   * `ConditionalFormats`: The conditional formats for the widget,
+    #     defined as a list. Each list item includes the following:
+    #
+    #     * `Color`: The color for the conditional format. Valid values are:
+    #       `RED` \| `YELLOW` \| `GREEN`.
+    #
+    #       Required: Yes
+    #
+    #     * `AndConditions`: The list of conditions (defined by Condition
+    #       below) to match in order to display the above color.
+    #
+    #       Required: Yes if Condition is not defined
+    #
+    #     * `Condition`: The condition to meet to display the above color.
+    #       It includes the following:
+    #
+    #       * `MetricAlias`: The point on the x-axis. Can be set to `{now}`
+    #         for when `LAST_UPDATE` is set for the type.
+    #
+    #       * `MetricAlias`: The alias for the metric set in `Metrics`.
+    #
+    #         Required: Yes
+    #
+    #       * `Comparison`: The comparison to use for the metric. Valid
+    #         values are: `MATCHES_ANY` \| `LESSER` \| `LESSER_OR_EQUAL` \|
+    #         `GREATER` \| `GREATER_OR_EQUAL` \| `BETWEEN`.
+    #
+    #         Required: Yes
+    #
+    #       * `Values`: The value(s) set for comparison. It should include
+    #         two values when using a comparison of `BETWEEN`.
+    #
+    #         Required: Yes
+    #
+    #       * `Unit`: The unit to use for comparison. Can be set to `{now}`
+    #         for when `LAST_UPDATE` is set for the type.
+    #
+    #         Required: No
+    #       Required: Yes if AndConditions is not defined
+    #   * `Tooltip`: The tooltip displayed next to the metric header. It
+    #     includes the following:
+    #
+    #     * `Content`: The content to be displayed in the tooltip.
+    #
+    #     ^
+    #   @return [String]
+    #
+    # @!attribute [rw] overrides
+    #   Overrides for the metric.
+    #   @return [Types::AnalyticsWidgetMetricOverrides]
+    #
+    # @!attribute [rw] visibility
+    #   The visibility of the metric.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetMetric AWS API Documentation
+    #
+    class AnalyticsWidgetMetric < Struct.new(
+      :metric_definition,
+      :display_properties,
+      :overrides,
+      :visibility)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metric configuration of a widget.
+    #
+    # @!attribute [rw] metrics
+    #   The metrics shown in the widget.
+    #   @return [Array<Types::AnalyticsWidgetMetric>]
+    #
+    # @!attribute [rw] data_segments
+    #   The data segments of the widget.
+    #   @return [Array<Types::AnalyticsDataSegment>]
+    #
+    # @!attribute [rw] groupings
+    #   The groupings of the widget data.
+    #   @return [Array<Types::AnalyticsWidgetGrouping>]
+    #
+    # @!attribute [rw] sort_order
+    #   The sort order of the widget data.
+    #   @return [Types::AnalyticsWidgetSortOrder]
+    #
+    # @!attribute [rw] filters
+    #   The filters applied to the widget data.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @!attribute [rw] default_resource_type
+    #   The default resource type of the widget.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetMetricConfiguration AWS API Documentation
+    #
+    class AnalyticsWidgetMetricConfiguration < Struct.new(
+      :metrics,
+      :data_segments,
+      :groupings,
+      :sort_order,
+      :filters,
+      :default_resource_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Overrides for a widget metric.
+    #
+    # @!attribute [rw] name
+    #   The display name of the metric.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetMetricOverrides AWS API Documentation
+    #
+    class AnalyticsWidgetMetricOverrides < Struct.new(
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The search criteria to be used to return analytics widgets.
+    #
+    # @!attribute [rw] or_conditions
+    #   A list of conditions which would be applied together with an `OR`
+    #   condition.
+    #   @return [Array<Types::AnalyticsWidgetSearchCriteria>]
+    #
+    # @!attribute [rw] and_conditions
+    #   A list of conditions which would be applied together with an `AND`
+    #   condition.
+    #   @return [Array<Types::AnalyticsWidgetSearchCriteria>]
+    #
+    # @!attribute [rw] string_condition
+    #   A leaf node condition which can be used to specify a string
+    #   condition.
+    #
+    #   <note markdown="1"> The currently supported values for `FieldName` are `name`,
+    #   `description`, `status`, `type`, `createdUser`, and
+    #   `lastModifiedUser`.
+    #
+    #    </note>
+    #   @return [Types::StringCondition]
+    #
+    # @!attribute [rw] date_time_condition
+    #   A leaf node condition which can be used to specify a date and time
+    #   condition.
+    #   @return [Types::DateTimeCondition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetSearchCriteria AWS API Documentation
+    #
+    class AnalyticsWidgetSearchCriteria < Struct.new(
+      :or_conditions,
+      :and_conditions,
+      :string_condition,
+      :date_time_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Filters to apply when searching for analytics widgets.
+    #
+    # @!attribute [rw] tag_filter
+    #   An object that can be used to specify tag conditions inside the
+    #   `SearchFilter`. This accepts an OR of AND (List of List) input
+    #   where:
+    #
+    #   * The top level list specifies conditions that need to be applied
+    #     with OR operator.
+    #
+    #   * The inner list specifies conditions that need to be applied with
+    #     AND operator.
+    #   @return [Types::ControlPlaneTagFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetSearchFilter AWS API Documentation
+    #
+    class AnalyticsWidgetSearchFilter < Struct.new(
+      :tag_filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The sort order of the widget data.
+    #
+    # @!attribute [rw] metric_alias
+    #   The alias of the metric to sort by.
+    #   @return [String]
+    #
+    # @!attribute [rw] direction
+    #   The sort direction. Valid values: `ASC` \| `DESC`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetSortOrder AWS API Documentation
+    #
+    class AnalyticsWidgetSortOrder < Struct.new(
+      :metric_alias,
+      :direction)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about an analytics widget.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The identifier of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_region
+    #   The Region where the widget was last modified.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The timestamp of when the widget was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AnalyticsWidgetSummary AWS API Documentation
+    #
+    class AnalyticsWidgetSummary < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :status,
+      :type,
+      :last_modified_region,
+      :last_modified_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2269,7 +3515,7 @@ module Aws::Connect
     # @!attribute [rw] is_default
     #   Shows whether the authentication profile is the default
     #   authentication profile for the Connect Customer instance. The
-    #   default authentication profile applies to all agents in an Connect
+    #   default authentication profile applies to all agents in a Connect
     #   Customer instance, unless overridden by another authentication
     #   profile.
     #   @return [Boolean]
@@ -2362,7 +3608,7 @@ module Aws::Connect
     # @!attribute [rw] is_default
     #   Shows whether the authentication profile is the default
     #   authentication profile for the Connect Customer instance. The
-    #   default authentication profile applies to all agents in an Connect
+    #   default authentication profile applies to all agents in a Connect
     #   Customer instance, unless overridden by another authentication
     #   profile.
     #   @return [Boolean]
@@ -4025,7 +5271,9 @@ module Aws::Connect
     #   @return [Types::QueueInfo]
     #
     # @!attribute [rw] agent_info
-    #   Information about the agent who accepted the contact.
+    #   This field contains information about the agent who connected to the
+    #   contact or, for outbound campaign contacts in preview dialing mode,
+    #   the agent who accepted the contact.
     #   @return [Types::AgentInfo]
     #
     # @!attribute [rw] initiation_timestamp
@@ -6039,6 +7287,215 @@ module Aws::Connect
     class CreateAgentStatusResponse < Struct.new(
       :agent_status_arn,
       :agent_status_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the dashboard. Valid values: `PUBLISHED` \| `SAVED`.
+    #   Set to `PUBLISHED` to make the dashboard available to users, or
+    #   `SAVED` to keep it in draft state.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The identifier of the owner of the dashboard. This would correspond
+    #   to a Connect Customer user id.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_segments
+    #   The data segments of the dashboard, which narrows the set of data to
+    #   retrieve to a specified time range or filters. A dashboard has one
+    #   or two data segments, and one of them must have the `Id` `Initial`
+    #   with a time range set.
+    #   @return [Array<Types::AnalyticsDataSegment>]
+    #
+    # @!attribute [rw] filters
+    #   The filters applied to all widgets on the dashboard.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @!attribute [rw] filter_options
+    #   The filters that users viewing the dashboard can change.
+    #   @return [Array<Types::AnalyticsFilterOption>]
+    #
+    # @!attribute [rw] template_type
+    #   The template type that the dashboard is created from.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The template version that the dashboard is created from.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. For example, \{ "Tags": \{"key1":"value1",
+    #   "key2":"value2"} }.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] widgets
+    #   The widgets on the dashboard. A dashboard can have 1 to 11 widgets.
+    #   @return [Array<Types::AnalyticsDashboardWidget>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If not provided, the Amazon Web Services
+    #   SDK populates this field. For more information about idempotency,
+    #   see [Making retries safe with idempotent APIs][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboardRequest AWS API Documentation
+    #
+    class CreateAnalyticsDashboardRequest < Struct.new(
+      :instance_id,
+      :name,
+      :description,
+      :status,
+      :owner_id,
+      :data_segments,
+      :filters,
+      :filter_options,
+      :template_type,
+      :template_version,
+      :tags,
+      :widgets,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dashboard_arn
+    #   The Amazon Resource Name (ARN) of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] dashboard_id
+    #   The identifier of the dashboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboardResponse AWS API Documentation
+    #
+    class CreateAnalyticsDashboardResponse < Struct.new(
+      :dashboard_arn,
+      :dashboard_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the widget. Valid values: `PUBLISHED` \| `SAVED`. Set
+    #   to `PUBLISHED` to make the widget available for use in dashboards,
+    #   or `SAVED` to keep it in draft state.
+    #   @return [String]
+    #
+    # @!attribute [rw] presentation
+    #   The presentation of the widget, as a JSON string.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_configuration
+    #   The metric configuration of the widget, including its metrics,
+    #   groupings, data segments, sort order, and filters.
+    #   @return [Types::AnalyticsWidgetMetricConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. For example, \{ "Tags": \{"key1":"value1",
+    #   "key2":"value2"} }.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] template_type
+    #   The template type that the widget is created from. This is mostly
+    #   relevant for Amazon Web Services managed widget templates.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The template version that the widget is created from. This is mostly
+    #   relevant for Amazon Web Services managed widget templates.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If not provided, the Amazon Web Services
+    #   SDK populates this field. For more information about idempotency,
+    #   see [Making retries safe with idempotent APIs][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidgetRequest AWS API Documentation
+    #
+    class CreateAnalyticsWidgetRequest < Struct.new(
+      :instance_id,
+      :name,
+      :description,
+      :status,
+      :presentation,
+      :metric_configuration,
+      :tags,
+      :template_type,
+      :template_version,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] widget_arn
+    #   The Amazon Resource Name (ARN) of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] widget_id
+    #   The identifier of the widget. Use it as the `Id` of a dashboard
+    #   widget to link this widget from a dashboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidgetResponse AWS API Documentation
+    #
+    class CreateAnalyticsWidgetResponse < Struct.new(
+      :widget_arn,
+      :widget_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10279,6 +11736,58 @@ module Aws::Connect
     #
     class DeleteAllEntitySessionsResponse < Aws::EmptyStructure; end
 
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dashboard_id
+    #   The identifier of the dashboard to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboardRequest AWS API Documentation
+    #
+    class DeleteAnalyticsDashboardRequest < Struct.new(
+      :instance_id,
+      :dashboard_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboardResponse AWS API Documentation
+    #
+    class DeleteAnalyticsDashboardResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] widget_id
+    #   The identifier of the widget to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidgetRequest AWS API Documentation
+    #
+    class DeleteAnalyticsWidgetRequest < Struct.new(
+      :instance_id,
+      :widget_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidgetResponse AWS API Documentation
+    #
+    class DeleteAnalyticsWidgetResponse < Aws::EmptyStructure; end
+
     # Request to DeleteAttachedFile API
     #
     # @!attribute [rw] instance_id
@@ -11414,6 +12923,74 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
     #   @return [String]
     #
+    # @!attribute [rw] dashboard_id
+    #   The identifier of the dashboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboardRequest AWS API Documentation
+    #
+    class DescribeAnalyticsDashboardRequest < Struct.new(
+      :instance_id,
+      :dashboard_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dashboard
+    #   The definition of the dashboard.
+    #   @return [Types::AnalyticsDashboardDefinition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboardResponse AWS API Documentation
+    #
+    class DescribeAnalyticsDashboardResponse < Struct.new(
+      :dashboard)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] widget_id
+    #   The identifier of the widget.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidgetRequest AWS API Documentation
+    #
+    class DescribeAnalyticsWidgetRequest < Struct.new(
+      :instance_id,
+      :widget_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] widget
+    #   The definition of the widget.
+    #   @return [Types::AnalyticsWidgetDefinition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidgetResponse AWS API Documentation
+    #
+    class DescribeAnalyticsWidgetResponse < Struct.new(
+      :widget)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
     # @!attribute [rw] attachment_scope
     #   The scope of the attachment. Valid values are `EMAIL`, `CHAT`,
     #   `CASE`, and `TASK`.
@@ -12035,7 +13612,7 @@ module Aws::Connect
     # @!attribute [rw] replication_configuration
     #   Status information about the replication process. This field is
     #   included only when you are using the [ReplicateInstance][1] API to
-    #   replicate an Connect Customer instance across Amazon Web Services
+    #   replicate a Connect Customer instance across Amazon Web Services
     #   Regions. For information about replicating Connect Customer
     #   instances, see [Create a replica of your existing Connect Customer
     #   instance][2] in the *Connect Customer Administrator Guide*.
@@ -18401,7 +19978,7 @@ module Aws::Connect
 
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the resource. This includes the
-    #   `instanceId` an Connect Customer instance.
+    #   `instanceId` a Connect Customer instance.
     #   @return [String]
     #
     # @!attribute [rw] start_time
@@ -23161,6 +24738,59 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
     #   @return [String]
     #
+    # @!attribute [rw] type
+    #   The type of dashboards to list. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboardsRequest AWS API Documentation
+    #
+    class ListAnalyticsDashboardsRequest < Struct.new(
+      :instance_id,
+      :type,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dashboard_summary_list
+    #   The list of dashboard summaries.
+    #   @return [Array<Types::AnalyticsDashboardSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboardsResponse AWS API Documentation
+    #
+    class ListAnalyticsDashboardsResponse < Struct.new(
+      :dashboard_summary_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
     # @!attribute [rw] data_set_id
     #   The identifier of the dataset to get the association status.
     #   @return [String]
@@ -23250,6 +24880,59 @@ module Aws::Connect
     #
     class ListAnalyticsDataLakeDataSetsResponse < Struct.new(
       :results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of widgets to list. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgetsRequest AWS API Documentation
+    #
+    class ListAnalyticsWidgetsRequest < Struct.new(
+      :instance_id,
+      :type,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] widget_summary_list
+    #   The list of widget summaries.
+    #   @return [Array<Types::AnalyticsWidgetSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgetsResponse AWS API Documentation
+    #
+    class ListAnalyticsWidgetsResponse < Struct.new(
+      :widget_summary_list,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -27928,6 +29611,32 @@ module Aws::Connect
       :type,
       :last_modified_region,
       :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A threshold on a metric.
+    #
+    # @!attribute [rw] comparison
+    #   The comparison operator. Valid values: `LESSER` \| `LESSER_OR_EQUAL`
+    #   \| `GREATER`.
+    #   @return [String]
+    #
+    # @!attribute [rw] threshold_value
+    #   The threshold value.
+    #   @return [Float]
+    #
+    # @!attribute [rw] unit
+    #   The unit of the threshold value. Valid values: `SECONDS` \|
+    #   `MINUTES` \| `HOURS` \| `DAYS`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/MetricThreshold AWS API Documentation
+    #
+    class MetricThreshold < Struct.new(
+      :comparison,
+      :threshold_value,
+      :unit)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -32931,6 +34640,132 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] search_filter
+    #   Filters to be applied to search results.
+    #   @return [Types::AnalyticsDashboardSearchFilter]
+    #
+    # @!attribute [rw] search_criteria
+    #   The search criteria to be used to return dashboards.
+    #   @return [Types::AnalyticsDashboardSearchCriteria]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboardsRequest AWS API Documentation
+    #
+    class SearchAnalyticsDashboardsRequest < Struct.new(
+      :instance_id,
+      :next_token,
+      :max_results,
+      :search_filter,
+      :search_criteria)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dashboards
+    #   The dashboards that matched the search criteria.
+    #   @return [Array<Types::AnalyticsDashboardDefinition>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] approximate_total_count
+    #   The approximate total number of dashboards that matched your search
+    #   criteria.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboardsResponse AWS API Documentation
+    #
+    class SearchAnalyticsDashboardsResponse < Struct.new(
+      :dashboards,
+      :next_token,
+      :approximate_total_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] search_filter
+    #   Filters to be applied to search results.
+    #   @return [Types::AnalyticsWidgetSearchFilter]
+    #
+    # @!attribute [rw] search_criteria
+    #   The search criteria to be used to return widgets.
+    #   @return [Types::AnalyticsWidgetSearchCriteria]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgetsRequest AWS API Documentation
+    #
+    class SearchAnalyticsWidgetsRequest < Struct.new(
+      :instance_id,
+      :next_token,
+      :max_results,
+      :search_filter,
+      :search_criteria)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] widgets
+    #   The widgets that matched the search criteria.
+    #   @return [Array<Types::AnalyticsWidgetDefinition>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] approximate_total_count
+    #   The approximate total number of widgets that matched your search
+    #   criteria.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgetsResponse AWS API Documentation
+    #
+    class SearchAnalyticsWidgetsResponse < Struct.new(
+      :widgets,
+      :next_token,
+      :approximate_total_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] target_arn
     #   The Amazon Resource Name (ARN) for Connect Customer instances or
     #   traffic distribution groups that phone number inbound traffic is
@@ -35850,7 +37685,7 @@ module Aws::Connect
     #   @return [Types::PersistentChat]
     #
     # @!attribute [rw] related_contact_id
-    #   The identifier of an Connect Customer contact related to the new
+    #   The identifier of a Connect Customer contact related to the new
     #   assistant contact.
     #
     #   <note markdown="1"> You cannot provide both `RelatedContactId` and `PersistentChat`.
@@ -36124,7 +37959,7 @@ module Aws::Connect
     #   @return [Types::PersistentChat]
     #
     # @!attribute [rw] related_contact_id
-    #   The unique identifier for an Connect Customer contact. This
+    #   The unique identifier for a Connect Customer contact. This
     #   identifier is related to the chat starting.
     #
     #   <note markdown="1"> You cannot provide data for both RelatedContactId and
@@ -36824,7 +38659,7 @@ module Aws::Connect
     #   @return [Types::TemplatedMessageConfig]
     #
     # @!attribute [rw] related_contact_id
-    #   The unique identifier for an Connect Customer contact. This
+    #   The unique identifier for a Connect Customer contact. This
     #   identifier is related to the contact starting.
     #   @return [String]
     #
@@ -37449,7 +39284,7 @@ module Aws::Connect
     #   @return [Types::ParticipantDetails]
     #
     # @!attribute [rw] related_contact_id
-    #   The unique identifier for an Connect Customer contact. This
+    #   The unique identifier for a Connect Customer contact. This
     #   identifier is related to the contact starting.
     #   @return [String]
     #
@@ -39222,6 +41057,201 @@ module Aws::Connect
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dashboard_id
+    #   The identifier of the dashboard to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_segments
+    #   The updated data segments of the dashboard. One of them must have
+    #   the `Id` `Initial`.
+    #   @return [Array<Types::AnalyticsDataSegment>]
+    #
+    # @!attribute [rw] filters
+    #   The updated filters applied to all widgets on the dashboard.
+    #   @return [Types::AnalyticsFilterSearchCriteria]
+    #
+    # @!attribute [rw] filter_options
+    #   The updated filters that users viewing the dashboard can change.
+    #   @return [Array<Types::AnalyticsFilterOption>]
+    #
+    # @!attribute [rw] template_type
+    #   The updated template type of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The updated template version of the dashboard.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] widgets
+    #   The updated widgets on the dashboard. A dashboard can have 1 to 11
+    #   widgets.
+    #   @return [Array<Types::AnalyticsDashboardWidget>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContentRequest AWS API Documentation
+    #
+    class UpdateAnalyticsDashboardContentRequest < Struct.new(
+      :instance_id,
+      :dashboard_id,
+      :data_segments,
+      :filters,
+      :filter_options,
+      :template_type,
+      :template_version,
+      :widgets)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContentResponse AWS API Documentation
+    #
+    class UpdateAnalyticsDashboardContentResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dashboard_id
+    #   The identifier of the dashboard to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The updated name of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The updated description of the dashboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The updated status of the dashboard. Valid values: `PUBLISHED` \|
+    #   `SAVED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The updated identifier of the owner of the dashboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadataRequest AWS API Documentation
+    #
+    class UpdateAnalyticsDashboardMetadataRequest < Struct.new(
+      :instance_id,
+      :dashboard_id,
+      :name,
+      :description,
+      :status,
+      :owner_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadataResponse AWS API Documentation
+    #
+    class UpdateAnalyticsDashboardMetadataResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] widget_id
+    #   The identifier of the widget to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] presentation
+    #   The updated presentation of the widget, as a JSON string.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_configuration
+    #   The updated metric configuration of the widget.
+    #   @return [Types::AnalyticsWidgetMetricConfiguration]
+    #
+    # @!attribute [rw] template_type
+    #   The updated template type of the widget. This is mostly relevant for
+    #   Amazon Web Services managed widget templates.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_version
+    #   The updated template version of the widget. This is mostly relevant
+    #   for Amazon Web Services managed widget templates.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContentRequest AWS API Documentation
+    #
+    class UpdateAnalyticsWidgetContentRequest < Struct.new(
+      :instance_id,
+      :widget_id,
+      :presentation,
+      :metric_configuration,
+      :template_type,
+      :template_version)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContentResponse AWS API Documentation
+    #
+    class UpdateAnalyticsWidgetContentResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] widget_id
+    #   The identifier of the widget to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The updated name of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The updated description of the widget.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The updated status of the widget. Valid values: `PUBLISHED` \|
+    #   `SAVED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadataRequest AWS API Documentation
+    #
+    class UpdateAnalyticsWidgetMetadataRequest < Struct.new(
+      :instance_id,
+      :widget_id,
+      :name,
+      :description,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadataResponse AWS API Documentation
+    #
+    class UpdateAnalyticsWidgetMetadataResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] instance_id
     #   The identifier of the Connect Customer instance. You can [find the
@@ -42639,7 +44669,7 @@ module Aws::Connect
       include Aws::Structure
     end
 
-    # Contains information about a user account for an Connect Customer
+    # Contains information about a user account for a Connect Customer
     # instance.
     #
     # @!attribute [rw] id

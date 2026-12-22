@@ -165,13 +165,14 @@ module Aws
         def description: () -> ::String
         def name: () -> ::String
         def status: () -> ("ACTIVE" | "INACTIVE" | "DELETING" | "PENDING")
-        def status_code: () -> ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
+        def status_code: () -> ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_LOCKING" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
         def status_message: () -> ::String
         def update_session_arn: () -> ::String
         def version_id: () -> ::String
         def policies: () -> ::Array[Types::PolicyReference]
         def last_update_time: () -> ::Time
         def pending_update: () -> Types::PendingUpdate
+        def deletion_failure_details: () -> ::Array[Types::DeletionFailureDetail]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MPA/Client.html#get_approval_team-instance_method
       def get_approval_team: (

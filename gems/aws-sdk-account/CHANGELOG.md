@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.81.0 (2026-12-22)
+------------------
+
+* Feature - This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
+
 1.80.0 (2026-12-17)
 ------------------
 

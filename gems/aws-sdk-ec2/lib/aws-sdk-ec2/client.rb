@@ -50168,6 +50168,9 @@ module Aws::EC2
     #   * `association.transit-gateway-route-table-id` - The ID of the route
     #     table for the transit gateway.
     #
+    #   * `association.transit-gateway-policy-table-id` - The ID of the policy
+    #     table for the transit gateway.
+    #
     #   * `resource-id` - The ID of the resource.
     #
     #   * `resource-owner-id` - The ID of the Amazon Web Services account that
@@ -63308,6 +63311,8 @@ module Aws::EC2
     #
     #   * Application Load Balancers
     #
+    #   * Network Load Balancers
+    #
     #   * Amazon RDS
     #
     #   * NAT gateways in regional availability mode
@@ -63339,7 +63344,7 @@ module Aws::EC2
     #       },
     #     ],
     #     locale: "String",
-    #     resource_type: "alb", # accepts alb, eip, rds, rnat, lambda-network-connector, igw-firewall
+    #     resource_type: "alb", # accepts alb, eip, rds, rnat, lambda-network-connector, igw-firewall, nlb
     #     max_results: 1,
     #     next_token: "NextToken",
     #   })
@@ -63349,7 +63354,7 @@ module Aws::EC2
     #   resp.ipam_policy_documents #=> Array
     #   resp.ipam_policy_documents[0].ipam_policy_id #=> String
     #   resp.ipam_policy_documents[0].locale #=> String
-    #   resp.ipam_policy_documents[0].resource_type #=> String, one of "alb", "eip", "rds", "rnat", "lambda-network-connector", "igw-firewall"
+    #   resp.ipam_policy_documents[0].resource_type #=> String, one of "alb", "eip", "rds", "rnat", "lambda-network-connector", "igw-firewall", "nlb"
     #   resp.ipam_policy_documents[0].allocation_rules #=> Array
     #   resp.ipam_policy_documents[0].allocation_rules[0].source_ipam_pool_id #=> String
     #   resp.next_token #=> String
@@ -71217,6 +71222,8 @@ module Aws::EC2
     #
     #   * Application Load Balancers
     #
+    #   * Network Load Balancers
+    #
     #   * Amazon RDS
     #
     #   * NAT gateways in regional availability mode
@@ -71243,7 +71250,7 @@ module Aws::EC2
     #     dry_run: false,
     #     ipam_policy_id: "IpamPolicyId", # required
     #     locale: "String", # required
-    #     resource_type: "alb", # required, accepts alb, eip, rds, rnat, lambda-network-connector, igw-firewall
+    #     resource_type: "alb", # required, accepts alb, eip, rds, rnat, lambda-network-connector, igw-firewall, nlb
     #     allocation_rules: [
     #       {
     #         source_ipam_pool_id: "IpamPoolId",
@@ -71255,7 +71262,7 @@ module Aws::EC2
     #
     #   resp.ipam_policy_document.ipam_policy_id #=> String
     #   resp.ipam_policy_document.locale #=> String
-    #   resp.ipam_policy_document.resource_type #=> String, one of "alb", "eip", "rds", "rnat", "lambda-network-connector", "igw-firewall"
+    #   resp.ipam_policy_document.resource_type #=> String, one of "alb", "eip", "rds", "rnat", "lambda-network-connector", "igw-firewall", "nlb"
     #   resp.ipam_policy_document.allocation_rules #=> Array
     #   resp.ipam_policy_document.allocation_rules[0].source_ipam_pool_id #=> String
     #
@@ -82279,6 +82286,14 @@ module Aws::EC2
     # * If any of the AMIs have a product code attached for which the user
     #   has not subscribed, the request fails.
     #
+    # * You can no longer launch an instance from an Amazon S3-backed AMI.
+    #   The request fails with the `UnsupportedOperation` error and the
+    #   following message: `Amazon S3-backed AMI ami-id can no longer be
+    #   used to launch instances. Use an Amazon EBS-backed AMI instead.`
+    #   Amazon EC2 returns the same error when you specify `DryRun`. This
+    #   restriction applies whether you specify the AMI directly on the
+    #   request or through a launch template.
+    #
     # You can create a [launch template][3], which is a resource that
     # contains the parameters to launch an instance. When you launch an
     # instance using RunInstances, you can specify the launch template
@@ -82329,6 +82344,10 @@ module Aws::EC2
     # @option params [String] :image_id
     #   The ID of the AMI. An AMI ID is required to launch an instance and
     #   must be specified here or in a launch template.
+    #
+    #   You can no longer use an Amazon S3-backed AMI to launch an instance,
+    #   whether specified directly here or through a launch template. Use an
+    #   Amazon EBS-backed AMI instead.
     #
     # @option params [String] :instance_type
     #   The instance type. For more information, see [Amazon EC2 Instance
@@ -82486,6 +82505,8 @@ module Aws::EC2
     #   * Spot Instance requests
     #
     #   * Network interfaces
+    #
+    #   * Secondary interfaces
     #
     #   To tag a resource after it has been created, see [CreateTags][1].
     #
@@ -86160,7 +86181,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.682.0'
+      context[:gem_version] = '1.683.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

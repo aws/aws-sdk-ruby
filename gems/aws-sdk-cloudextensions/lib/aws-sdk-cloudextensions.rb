@@ -54,7 +54,7 @@ module Aws::CloudExtensions
   autoload :EndpointProvider, 'aws-sdk-cloudextensions/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-cloudextensions/endpoints'
 
-  GEM_VERSION = '1.3.0'
+  GEM_VERSION = '1.4.0'
 
 end
 

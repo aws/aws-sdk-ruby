@@ -486,7 +486,7 @@ module Aws::Account
     # update the primary email address (also known as the root user email
     # address) for the specified account.
     #
-    # @option params [required, String] :account_id
+    # @option params [String] :account_id
     #   Specifies the 12-digit account ID number of the Amazon Web Services
     #   account that you want to access or modify with this operation. To use
     #   this parameter, the caller must be an identity in the [organization's
@@ -500,6 +500,11 @@ module Aws::Account
     #   This operation can only be called from the management account or the
     #   delegated administrator account of an organization for a member
     #   account.
+    #
+    #   The `AccountId` is optional. If you omit it, the operation applies to
+    #   the calling account. Omitting `AccountId` is supported when the caller
+    #   is the management account of an organization that has multi-party
+    #   approval enabled.
     #
     #   <note markdown="1"> The management account can't specify its own `AccountId`.
     #
@@ -521,21 +526,30 @@ module Aws::Account
     #   The OTP code sent to the `PrimaryEmail` specified on the
     #   `StartPrimaryEmailUpdate` API call.
     #
+    # @option params [String] :requester_comment
+    #   An optional comment, up to 200 characters. When multi-party approval
+    #   protects the account, accepting the update starts an approval session
+    #   for the associated team, and the approvers see this comment with the
+    #   approval request.
+    #
     # @return [Types::AcceptPrimaryEmailUpdateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::AcceptPrimaryEmailUpdateResponse#status #status} => String
+    #   * {Types::AcceptPrimaryEmailUpdateResponse#mpa_session_arn #mpa_session_arn} => String
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.accept_primary_email_update({
-    #     account_id: "AccountId", # required
+    #     account_id: "AccountId",
     #     primary_email: "PrimaryEmailAddress", # required
     #     otp: "Otp", # required
+    #     requester_comment: "RequesterComment",
     #   })
     #
     # @example Response structure
     #
-    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED"
+    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED", "PENDING_APPROVAL"
+    #   resp.mpa_session_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/AcceptPrimaryEmailUpdate AWS API Documentation
     #
@@ -617,6 +631,53 @@ module Aws::Account
     # @param [Hash] params ({})
     def delete_alternate_contact(params = {}, options = {})
       req = build_request(:delete_alternate_contact, params)
+      req.send_request(options)
+    end
+
+    # Removes multi-party approval from the calling management account. This
+    # operation starts an approval session for the currently associated team
+    # and returns an HTTP 202 response. Multi-party approval stays in effect
+    # for your account until the team approves the session.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry a request with the same
+    #   client token and the same parameters, the operation returns the result
+    #   of the original request without an error and doesn't start a new
+    #   approval session. If you use the same client token with different
+    #   parameters, the operation returns a `ConflictException`. Amazon Web
+    #   Services SDKs generate a client token for you if you don't specify
+    #   one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [String] :requester_comment
+    #   An optional comment, up to 200 characters, that the approvers see with
+    #   the approval request. Use it to explain why you're removing
+    #   multi-party approval.
+    #
+    # @return [Types::DeleteMpaConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteMpaConfigurationResponse#mpa_session_arn #mpa_session_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_mpa_configuration({
+    #     client_token: "String",
+    #     requester_comment: "RequesterComment",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.mpa_session_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/DeleteMpaConfiguration AWS API Documentation
+    #
+    # @overload delete_mpa_configuration(params = {})
+    # @param [Hash] params ({})
+    def delete_mpa_configuration(params = {}, options = {})
+      req = build_request(:delete_mpa_configuration, params)
       req.send_request(options)
     end
 
@@ -1036,9 +1097,41 @@ module Aws::Account
       req.send_request(options)
     end
 
+    # Returns the multi-party approval configuration of the calling account,
+    # which must be the management account of an organization. A call from
+    # any other account returns an `AccessDeniedException`.
+    #
+    # @return [Types::GetMpaConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetMpaConfigurationResponse#mpa_approval_team_arn #mpa_approval_team_arn} => String
+    #   * {Types::GetMpaConfigurationResponse#protected_actions_version #protected_actions_version} => String
+    #   * {Types::GetMpaConfigurationResponse#configuration_request #configuration_request} => Types::ConfigurationRequestDetails
+    #
+    # @example Response structure
+    #
+    #   resp.mpa_approval_team_arn #=> String
+    #   resp.protected_actions_version #=> String, one of "V1"
+    #   resp.configuration_request.current_team_session_arn #=> String
+    #   resp.configuration_request.new_team_session_arn #=> String
+    #   resp.configuration_request.operation #=> String, one of "PutMpaConfiguration", "DeleteMpaConfiguration"
+    #   resp.configuration_request.status #=> String, one of "PENDING", "APPROVED", "FAILED", "CANCELLED"
+    #   resp.configuration_request.requested_team_arn #=> String
+    #   resp.configuration_request.requested_protected_actions_version #=> String, one of "V1"
+    #   resp.configuration_request.started_at #=> Time
+    #   resp.configuration_request.completed_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetMpaConfiguration AWS API Documentation
+    #
+    # @overload get_mpa_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_mpa_configuration(params = {}, options = {})
+      req = build_request(:get_mpa_configuration, params)
+      req.send_request(options)
+    end
+
     # Retrieves the primary email address for the specified account.
     #
-    # @option params [required, String] :account_id
+    # @option params [String] :account_id
     #   Specifies the 12-digit account ID number of the Amazon Web Services
     #   account that you want to access or modify with this operation. To use
     #   this parameter, the caller must be an identity in the [organization's
@@ -1052,6 +1145,11 @@ module Aws::Account
     #   This operation can only be called from the management account or the
     #   delegated administrator account of an organization for a member
     #   account.
+    #
+    #   The `AccountId` is optional. If you omit it, the operation returns the
+    #   primary email address of the calling account. Omitting `AccountId` is
+    #   supported when the caller is the management account of an organization
+    #   that has multi-party approval enabled.
     #
     #   <note markdown="1"> The management account can't specify its own `AccountId`.
     #
@@ -1071,7 +1169,7 @@ module Aws::Account
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_primary_email({
-    #     account_id: "AccountId", # required
+    #     account_id: "AccountId",
     #   })
     #
     # @example Response structure
@@ -1088,9 +1186,9 @@ module Aws::Account
     end
 
     # Retrieves the status of the most recent primary email update for the
-    # specified account. For complete details about how to update the
-    # primary email address, see [Update the primary email address for your
-    # AWS account][1].
+    # specified account. For more information about updating the primary
+    # email address, see [Update the primary email address for your AWS
+    # account][1].
     #
     #
     #
@@ -1111,6 +1209,10 @@ module Aws::Account
     #   delegated administrator account of an organization for a member
     #   account.
     #
+    #   The `AccountId` is optional. If you omit it, the operation returns the
+    #   status of the most recent primary email update request for the calling
+    #   account.
+    #
     #   <note markdown="1"> The management account can't specify its own `AccountId`.
     #
     #    </note>
@@ -1126,6 +1228,7 @@ module Aws::Account
     #
     #   * {Types::GetPrimaryEmailUpdateStatusResponse#status #status} => String
     #   * {Types::GetPrimaryEmailUpdateStatusResponse#updated_at #updated_at} => Time
+    #   * {Types::GetPrimaryEmailUpdateStatusResponse#mpa_status #mpa_status} => Types::PrimaryEmailMpaStatus
     #
     # @example Request syntax with placeholder values
     #
@@ -1135,8 +1238,10 @@ module Aws::Account
     #
     # @example Response structure
     #
-    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED"
+    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED", "PENDING_APPROVAL"
     #   resp.updated_at #=> Time
+    #   resp.mpa_status.session_arn #=> String
+    #   resp.mpa_status.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "CANCELLED", "FAILED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetPrimaryEmailUpdateStatus AWS API Documentation
     #
@@ -1458,6 +1563,9 @@ module Aws::Account
     # Updates the primary contact information of an Amazon Web Services
     # account.
     #
+    # Changing the phone number doesn't send a verification code. To verify
+    # the new phone number, call SendPhoneNumberVerification.
+    #
     # For complete details about how to use the primary contact operations,
     # see [Update the primary contact for your Amazon Web Services
     # account][1].
@@ -1532,9 +1640,89 @@ module Aws::Account
       req.send_request(options)
     end
 
-    # Sends a one-time passcode to the phone number in the primary contact
-    # information of an Amazon Web Services account. Use VerifyPhoneNumber
-    # to submit the passcode and complete the verification.
+    # Enables multi-party approval for the calling management account, or
+    # changes its approval team. The operation starts the required approval
+    # sessions and returns an HTTP 202 response. The change takes effect
+    # only after every session is approved.
+    #
+    # To enable multi-party approval, the new team must approve. To change
+    # the team, both the new team and the currently associated team must
+    # approve.
+    #
+    # Each approval session lasts 24 hours. If a session is rejected or
+    # expires, the configuration doesn't change. The account can have only
+    # one pending configuration request at a time.
+    #
+    # When multi-party approval isn't yet enabled, the request must come
+    # from the root user of the management account.
+    #
+    # @option params [required, String] :mpa_approval_team_arn
+    #   The Amazon Resource Name (ARN) of the multi-party approval team to
+    #   associate with the account. The team must be an
+    #   `AWS::MPA::ApprovalTeam` in the calling account, must be active, and
+    #   must not be pending deletion. It must be different from the team that
+    #   is currently associated with the account.
+    #
+    # @option params [required, String] :protected_actions_version
+    #   The version of protected actions to apply to the account. When you
+    #   enable multi-party approval, including when you re-enable it after
+    #   removing it, you must specify the newest version (`V1`). When you
+    #   change an existing configuration, you can keep the current version or
+    #   move to a newer version. You can't move to an older version.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry a request with the same
+    #   client token and the same parameters, the operation returns the result
+    #   of the original request without an error and doesn't start new
+    #   approval sessions. If you use the same client token with different
+    #   parameters, the operation returns a `ConflictException`. Amazon Web
+    #   Services SDKs generate a client token for you if you don't specify
+    #   one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [String] :requester_comment
+    #   An optional comment, up to 200 characters, that the approvers see with
+    #   the approval request. Use it to explain why you're making the change.
+    #
+    # @return [Types::PutMpaConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutMpaConfigurationResponse#current_team_session_arn #current_team_session_arn} => String
+    #   * {Types::PutMpaConfigurationResponse#new_team_session_arn #new_team_session_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_mpa_configuration({
+    #     mpa_approval_team_arn: "MpaApprovalTeamArn", # required
+    #     protected_actions_version: "V1", # required, accepts V1
+    #     client_token: "String",
+    #     requester_comment: "RequesterComment",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.current_team_session_arn #=> String
+    #   resp.new_team_session_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/PutMpaConfiguration AWS API Documentation
+    #
+    # @overload put_mpa_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_mpa_configuration(params = {}, options = {})
+      req = build_request(:put_mpa_configuration, params)
+      req.send_request(options)
+    end
+
+    # Sends a one-time passcode (OTP) by SMS to the primary contact phone
+    # number that is currently associated with the specified Amazon Web
+    # Services account, to begin verifying that phone number. You do not
+    # supply a phone number in the request; the operation uses the number
+    # currently on file for the account. To use this operation, you must
+    # have the `account:SendPhoneNumberVerification` IAM permission. After
+    # the code is delivered, call VerifyPhoneNumber with that code to
+    # complete verification.
     #
     # For complete details about how to use the primary contact operations,
     # see [Update the primary contact for your Amazon Web Services
@@ -1603,7 +1791,7 @@ module Aws::Account
     # Starts the process to update the primary email address for the
     # specified account.
     #
-    # @option params [required, String] :account_id
+    # @option params [String] :account_id
     #   Specifies the 12-digit account ID number of the Amazon Web Services
     #   account that you want to access or modify with this operation. To use
     #   this parameter, the caller must be an identity in the [organization's
@@ -1617,6 +1805,11 @@ module Aws::Account
     #   This operation can only be called from the management account or the
     #   delegated administrator account of an organization for a member
     #   account.
+    #
+    #   The `AccountId` is optional. If you omit it, the operation applies to
+    #   the calling account. Omitting `AccountId` is supported when the caller
+    #   is the management account of an organization that has multi-party
+    #   approval enabled.
     #
     #   <note markdown="1"> The management account can't specify its own `AccountId`.
     #
@@ -1640,13 +1833,13 @@ module Aws::Account
     # @example Request syntax with placeholder values
     #
     #   resp = client.start_primary_email_update({
-    #     account_id: "AccountId", # required
+    #     account_id: "AccountId",
     #     primary_email: "PrimaryEmailAddress", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED"
+    #   resp.status #=> String, one of "PENDING", "ACCEPTED", "COMPLETED", "FAILED", "PENDING_APPROVAL"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/StartPrimaryEmailUpdate AWS API Documentation
     #
@@ -1657,9 +1850,18 @@ module Aws::Account
       req.send_request(options)
     end
 
-    # Verifies the phone number in the primary contact information of an
-    # Amazon Web Services account by submitting the one-time passcode that
-    # SendPhoneNumberVerification sent to that phone number.
+    # Completes verification of the primary contact phone number for the
+    # specified Amazon Web Services account by submitting the one-time
+    # passcode (OTP) that was delivered by SendPhoneNumberVerification. You
+    # do not supply a phone number in the request; the operation verifies
+    # the number that the code was sent to. To use this operation, you must
+    # have the `account:VerifyPhoneNumber` IAM permission.
+    #
+    # If the primary contact phone number changes after you call
+    # SendPhoneNumberVerification, this operation returns a
+    # `ConflictException`. Call SendPhoneNumberVerification again to send a
+    # code to the current phone number. If the code is incorrect or has
+    # expired, request a new code and try again.
     #
     # For complete details about how to use the primary contact operations,
     # see [Update the primary contact for your Amazon Web Services
@@ -1703,8 +1905,11 @@ module Aws::Account
     #   [4]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin
     #
     # @option params [required, String] :otp
-    #   The one-time passcode sent to the phone number in the primary contact
-    #   information by the `SendPhoneNumberVerification` operation.
+    #   The one-time passcode (OTP) that was sent by SMS to the account's
+    #   primary contact phone number by a call to SendPhoneNumberVerification.
+    #   The code expires 5 minutes after it is sent. If you call
+    #   SendPhoneNumberVerification again, codes that were sent earlier no
+    #   longer work.
     #
     # @return [Types::VerifyPhoneNumberResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1748,7 +1953,7 @@ module Aws::Account
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-account'
-      context[:gem_version] = '1.80.0'
+      context[:gem_version] = '1.81.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

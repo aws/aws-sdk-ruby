@@ -92,6 +92,9 @@ module Aws
         def recovery_details: () -> Types::RecoveryDetails
         def source: () -> Types::ClusterSourceDetails
         def metric_groups: () -> ::Array[Types::MetricGroupResponse]
+        def versions: () -> ::Array[Types::VersionEntryResponse]
+        def ephemeral: () -> Types::EphemeralDetails
+        def early_access: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#create_cluster-instance_method
       def create_cluster: (
@@ -123,7 +126,14 @@ module Aws
                                 metric_group: ("STATEMENT_STATISTICS")
                               }
                             ],
-                            ?bypass_policy_lockout_safety_check: bool
+                            ?bypass_policy_lockout_safety_check: bool,
+                            ?ephemeral: ::String,
+                            ?early_access: Array[::String],
+                            ?versions: Array[
+                              {
+                                version: ::String
+                              }
+                            ]
                           ) -> _CreateClusterResponseSuccess
                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateClusterResponseSuccess
 
@@ -212,6 +222,9 @@ module Aws
         def creation_progress_percent: () -> ::Integer
         def status_reason: () -> Types::ClusterStatusReason
         def metric_groups: () -> ::Array[Types::MetricGroupResponse]
+        def versions: () -> ::Array[Types::VersionEntryResponse]
+        def ephemeral: () -> Types::EphemeralDetails
+        def early_access: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#get_cluster-instance_method
       def get_cluster: (

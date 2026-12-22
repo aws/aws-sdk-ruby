@@ -3870,7 +3870,7 @@ module Aws::KinesisAnalyticsV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-kinesisanalyticsv2'
-      context[:gem_version] = '1.112.0'
+      context[:gem_version] = '1.113.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

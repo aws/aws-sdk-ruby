@@ -54,7 +54,7 @@ module Aws::RDSDataService
   autoload :EndpointProvider, 'aws-sdk-rdsdataservice/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-rdsdataservice/endpoints'
 
-  GEM_VERSION = '1.107.0'
+  GEM_VERSION = '1.108.0'
 
 end
 

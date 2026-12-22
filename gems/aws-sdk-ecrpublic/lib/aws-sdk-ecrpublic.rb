@@ -55,7 +55,7 @@ module Aws::ECRPublic
   autoload :EndpointProvider, 'aws-sdk-ecrpublic/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-ecrpublic/endpoints'
 
-  GEM_VERSION = '1.86.0'
+  GEM_VERSION = '1.87.0'
 
 end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.311.0 (2026-12-22)
+------------------
+
+* Feature - Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.
+
 1.310.0 (2026-12-17)
 ------------------
 

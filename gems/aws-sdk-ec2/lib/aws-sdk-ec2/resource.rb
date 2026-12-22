@@ -340,6 +340,10 @@ module Aws::EC2
     # @option options [String] :image_id
     #   The ID of the AMI. An AMI ID is required to launch an instance and
     #   must be specified here or in a launch template.
+    #
+    #   You can no longer use an Amazon S3-backed AMI to launch an instance,
+    #   whether specified directly here or through a launch template. Use an
+    #   Amazon EBS-backed AMI instead.
     # @option options [String] :instance_type
     #   The instance type. For more information, see [Amazon EC2 Instance
     #   Types Guide][1].
@@ -480,6 +484,8 @@ module Aws::EC2
     #   * Spot Instance requests
     #
     #   * Network interfaces
+    #
+    #   * Secondary interfaces
     #
     #   To tag a resource after it has been created, see [CreateTags][1].
     #

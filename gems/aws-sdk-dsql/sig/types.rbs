@@ -64,6 +64,9 @@ module Aws::DSQL
       attr_accessor source: Types::ClusterSource
       attr_accessor metric_groups: ::Array[Types::MetricGroupRequest]
       attr_accessor bypass_policy_lockout_safety_check: bool
+      attr_accessor ephemeral: ::String
+      attr_accessor early_access: ::Array[::String]
+      attr_accessor versions: ::Array[Types::CreateClusterVersionEntry]
       SENSITIVE: []
     end
 
@@ -79,6 +82,14 @@ module Aws::DSQL
       attr_accessor recovery_details: Types::RecoveryDetails
       attr_accessor source: Types::ClusterSourceDetails
       attr_accessor metric_groups: ::Array[Types::MetricGroupResponse]
+      attr_accessor versions: ::Array[Types::VersionEntryResponse]
+      attr_accessor ephemeral: Types::EphemeralDetails
+      attr_accessor early_access: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CreateClusterVersionEntry
+      attr_accessor version: ::String
       SENSITIVE: []
     end
 
@@ -152,6 +163,11 @@ module Aws::DSQL
       SENSITIVE: []
     end
 
+    class EphemeralDetails
+      attr_accessor cluster_will_be_deleted_at: ::Time
+      SENSITIVE: []
+    end
+
     class GetClusterInput
       attr_accessor identifier: ::String
       attr_accessor include_deleted: bool
@@ -174,6 +190,9 @@ module Aws::DSQL
       attr_accessor creation_progress_percent: ::Integer
       attr_accessor status_reason: Types::ClusterStatusReason
       attr_accessor metric_groups: ::Array[Types::MetricGroupResponse]
+      attr_accessor versions: ::Array[Types::VersionEntryResponse]
+      attr_accessor ephemeral: Types::EphemeralDetails
+      attr_accessor early_access: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -427,6 +446,14 @@ module Aws::DSQL
     class ValidationExceptionField
       attr_accessor name: ::String
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class VersionEntryResponse
+      attr_accessor version: ::String
+      attr_accessor action: ("DEFAULT" | "ALLOW" | "DRAIN" | "CANCEL" | "DECOMMISSION")
+      attr_accessor status: ("IN_PROGRESS" | "PENDING_MULTI_REGION_SYNC" | "COMPLETE" | "FAILED")
+      attr_accessor status_reason: ::String
       SENSITIVE: []
     end
   end

@@ -210,12 +210,90 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class AnalyticsBooleanFilterCondition
+      attr_accessor key: ::String
+      attr_accessor comparison: ("IS_TRUE" | "IS_FALSE")
+      SENSITIVE: []
+    end
+
     class AnalyticsConfiguration
       attr_accessor language_configuration: Types::LanguageConfiguration
       attr_accessor redaction_configuration: Types::RedactionConfiguration
       attr_accessor sentiment_configuration: Types::SentimentConfiguration
       attr_accessor summary_configuration: Types::SummaryConfiguration
       attr_accessor rules_configuration: Types::RulesConfiguration
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardDefinition
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor owner_id: ::String
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor data_segments: ::Array[Types::AnalyticsDataSegment]
+      attr_accessor filter_options: ::Array[Types::AnalyticsFilterOption]
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      attr_accessor widgets: ::Array[Types::AnalyticsDashboardWidget]
+      attr_accessor created_time: ::Time
+      attr_accessor created_user: Types::CreatedByInfo
+      attr_accessor last_modified_region: ::String
+      attr_accessor last_modified_time: ::Time
+      attr_accessor last_modified_user: Types::CreatedByInfo
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardMetricConfiguration
+      attr_accessor data_segments: ::Array[Types::AnalyticsDataSegment]
+      attr_accessor groupings: ::Array[Types::AnalyticsWidgetGrouping]
+      attr_accessor metrics: ::Array[Types::AnalyticsWidgetMetric]
+      attr_accessor sort_order: Types::AnalyticsWidgetSortOrder
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      attr_accessor default_resource_type: ::String
+      attr_accessor overrides: Types::AnalyticsMetricConfigurationOverrides
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardSearchCriteria
+      attr_accessor or_conditions: ::Array[Types::AnalyticsDashboardSearchCriteria]
+      attr_accessor and_conditions: ::Array[Types::AnalyticsDashboardSearchCriteria]
+      attr_accessor string_condition: Types::StringCondition
+      attr_accessor date_time_condition: Types::DateTimeCondition
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardSearchFilter
+      attr_accessor tag_filter: Types::ControlPlaneTagFilter
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardSummary
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor last_modified_region: ::String
+      attr_accessor last_modified_time: ::Time
+      SENSITIVE: []
+    end
+
+    class AnalyticsDashboardWidget
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor presentation: ::String
+      attr_accessor filter_options: ::Array[Types::AnalyticsFilterOption]
+      attr_accessor metric_configuration: Types::AnalyticsDashboardMetricConfiguration
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor ref_id: ::String
+      attr_accessor overrides: ::String
       SENSITIVE: []
     end
 
@@ -228,9 +306,182 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class AnalyticsDataSegment
+      attr_accessor id: ::String
+      attr_accessor time_range: Types::AnalyticsTimeRangeSegment
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      SENSITIVE: []
+    end
+
     class AnalyticsDataSetsResult
       attr_accessor data_set_id: ::String
       attr_accessor data_set_name: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsFilterOption
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsFilterSearchCriteria
+      attr_accessor or_conditions: ::Array[Types::AnalyticsFilterSearchCriteria]
+      attr_accessor and_conditions: ::Array[Types::AnalyticsFilterSearchCriteria]
+      attr_accessor number_condition: Types::AnalyticsNumberFilterCondition
+      attr_accessor string_condition: Types::AnalyticsStringFilterCondition
+      attr_accessor boolean_condition: Types::AnalyticsBooleanFilterCondition
+      attr_accessor metric_condition: Types::AnalyticsMetricFilterCondition
+      attr_accessor tag_condition: Types::AnalyticsTagFilterCondition
+      SENSITIVE: []
+    end
+
+    class AnalyticsMetricConfigurationOverrides
+      attr_accessor sort_order: Types::AnalyticsWidgetSortOrder
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      SENSITIVE: []
+    end
+
+    class AnalyticsMetricDefinition
+      attr_accessor metric_id: ::String
+      attr_accessor metric_expression: ::String
+      attr_accessor metric_expression_components: ::Array[Types::AnalyticsMetricExpressionComponent]
+      attr_accessor segment_id: ::String
+      attr_accessor alias: ::String
+      attr_accessor metric_filters: ::Array[Types::MetricFilterV2]
+      attr_accessor thresholds: ::Array[Types::MetricThreshold]
+      SENSITIVE: []
+    end
+
+    class AnalyticsMetricExpressionComponent
+      attr_accessor metric_id: ::String
+      attr_accessor segment_id: ::String
+      attr_accessor alias: ::String
+      attr_accessor thresholds: ::Array[Types::MetricThreshold]
+      attr_accessor metric_filters: ::Array[Types::MetricFilterV2]
+      attr_accessor drop_last_grouping: bool
+      SENSITIVE: []
+    end
+
+    class AnalyticsMetricFilterCondition
+      attr_accessor metric_alias: ::String
+      attr_accessor comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "EQUAL" | "NOT_APPLICABLE")
+      attr_accessor values: ::Array[::Float]
+      SENSITIVE: []
+    end
+
+    class AnalyticsNumberFilterCondition
+      attr_accessor key: ::String
+      attr_accessor comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "BETWEEN" | "EQUAL")
+      attr_accessor values: ::Array[::Float]
+      attr_accessor filter_key_type: ::String
+      attr_accessor unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")
+      SENSITIVE: []
+    end
+
+    class AnalyticsStringFilterCondition
+      attr_accessor key: ::String
+      attr_accessor comparison: ("MATCHES_ANY" | "NOT_EXISTS")
+      attr_accessor values: ::Array[::String]
+      attr_accessor filter_key_type: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsTagFilterCondition
+      attr_accessor resource_type: ::String
+      attr_accessor values: ::Array[Types::AnalyticsTagFilterValue]
+      SENSITIVE: []
+    end
+
+    class AnalyticsTagFilterValue
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsTimeRangeSegment
+      attr_accessor start: ::String
+      attr_accessor end: ::String
+      attr_accessor timezone: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetDefinition
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor category: ::String
+      attr_accessor presentation: ::String
+      attr_accessor metric_configuration: Types::AnalyticsWidgetMetricConfiguration
+      attr_accessor created_time: ::Time
+      attr_accessor created_user: Types::CreatedByInfo
+      attr_accessor last_modified_region: ::String
+      attr_accessor last_modified_time: ::Time
+      attr_accessor last_modified_user: Types::CreatedByInfo
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetGrouping
+      attr_accessor id: ::String
+      attr_accessor display_properties: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetMetric
+      attr_accessor metric_definition: Types::AnalyticsMetricDefinition
+      attr_accessor display_properties: ::String
+      attr_accessor overrides: Types::AnalyticsWidgetMetricOverrides
+      attr_accessor visibility: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetMetricConfiguration
+      attr_accessor metrics: ::Array[Types::AnalyticsWidgetMetric]
+      attr_accessor data_segments: ::Array[Types::AnalyticsDataSegment]
+      attr_accessor groupings: ::Array[Types::AnalyticsWidgetGrouping]
+      attr_accessor sort_order: Types::AnalyticsWidgetSortOrder
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      attr_accessor default_resource_type: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetMetricOverrides
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetSearchCriteria
+      attr_accessor or_conditions: ::Array[Types::AnalyticsWidgetSearchCriteria]
+      attr_accessor and_conditions: ::Array[Types::AnalyticsWidgetSearchCriteria]
+      attr_accessor string_condition: Types::StringCondition
+      attr_accessor date_time_condition: Types::DateTimeCondition
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetSearchFilter
+      attr_accessor tag_filter: Types::ControlPlaneTagFilter
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetSortOrder
+      attr_accessor metric_alias: ::String
+      attr_accessor direction: ("ASC" | "DESC")
+      SENSITIVE: []
+    end
+
+    class AnalyticsWidgetSummary
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor last_modified_region: ::String
+      attr_accessor last_modified_time: ::Time
       SENSITIVE: []
     end
 
@@ -1459,6 +1710,49 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class CreateAnalyticsDashboardRequest
+      attr_accessor instance_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor owner_id: ::String
+      attr_accessor data_segments: ::Array[Types::AnalyticsDataSegment]
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      attr_accessor filter_options: ::Array[Types::AnalyticsFilterOption]
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor widgets: ::Array[Types::AnalyticsDashboardWidget]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAnalyticsDashboardResponse
+      attr_accessor dashboard_arn: ::String
+      attr_accessor dashboard_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAnalyticsWidgetRequest
+      attr_accessor instance_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor presentation: ::String
+      attr_accessor metric_configuration: Types::AnalyticsWidgetMetricConfiguration
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAnalyticsWidgetResponse
+      attr_accessor widget_arn: ::String
+      attr_accessor widget_id: ::String
+      SENSITIVE: []
+    end
+
     class CreateAttachedFileRequest
       attr_accessor client_token: ::String
       attr_accessor instance_id: ::String
@@ -2422,6 +2716,24 @@ module Aws::Connect
     class DeleteAllEntitySessionsResponse < Aws::EmptyStructure
     end
 
+    class DeleteAnalyticsDashboardRequest
+      attr_accessor instance_id: ::String
+      attr_accessor dashboard_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAnalyticsDashboardResponse < Aws::EmptyStructure
+    end
+
+    class DeleteAnalyticsWidgetRequest
+      attr_accessor instance_id: ::String
+      attr_accessor widget_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAnalyticsWidgetResponse < Aws::EmptyStructure
+    end
+
     class DeleteAttachedFileRequest
       attr_accessor instance_id: ::String
       attr_accessor file_id: ::String
@@ -2770,6 +3082,28 @@ module Aws::Connect
 
     class DescribeAgentStatusResponse
       attr_accessor agent_status: Types::AgentStatus
+      SENSITIVE: []
+    end
+
+    class DescribeAnalyticsDashboardRequest
+      attr_accessor instance_id: ::String
+      attr_accessor dashboard_id: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeAnalyticsDashboardResponse
+      attr_accessor dashboard: Types::AnalyticsDashboardDefinition
+      SENSITIVE: []
+    end
+
+    class DescribeAnalyticsWidgetRequest
+      attr_accessor instance_id: ::String
+      attr_accessor widget_id: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeAnalyticsWidgetResponse
+      attr_accessor widget: Types::AnalyticsWidgetDefinition
       SENSITIVE: []
     end
 
@@ -5075,6 +5409,20 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class ListAnalyticsDashboardsRequest
+      attr_accessor instance_id: ::String
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAnalyticsDashboardsResponse
+      attr_accessor dashboard_summary_list: ::Array[Types::AnalyticsDashboardSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListAnalyticsDataAssociationsRequest
       attr_accessor instance_id: ::String
       attr_accessor data_set_id: ::String
@@ -5098,6 +5446,20 @@ module Aws::Connect
 
     class ListAnalyticsDataLakeDataSetsResponse
       attr_accessor results: ::Array[Types::AnalyticsDataSetsResult]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAnalyticsWidgetsRequest
+      attr_accessor instance_id: ::String
+      attr_accessor type: ("CUSTOMER_MANAGED" | "AWS_MANAGED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAnalyticsWidgetsResponse
+      attr_accessor widget_summary_list: ::Array[Types::AnalyticsWidgetSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -6302,6 +6664,13 @@ module Aws::Connect
       attr_accessor type: ("AWS_MANAGED" | "CUSTOMER_MANAGED")
       attr_accessor last_modified_region: ::String
       attr_accessor last_modified_time: ::Time
+      SENSITIVE: []
+    end
+
+    class MetricThreshold
+      attr_accessor comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER")
+      attr_accessor threshold_value: ::Float
+      attr_accessor unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")
       SENSITIVE: []
     end
 
@@ -7584,6 +7953,38 @@ module Aws::Connect
 
     class SearchAgentStatusesResponse
       attr_accessor agent_statuses: ::Array[Types::AgentStatus]
+      attr_accessor next_token: ::String
+      attr_accessor approximate_total_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class SearchAnalyticsDashboardsRequest
+      attr_accessor instance_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor search_filter: Types::AnalyticsDashboardSearchFilter
+      attr_accessor search_criteria: Types::AnalyticsDashboardSearchCriteria
+      SENSITIVE: []
+    end
+
+    class SearchAnalyticsDashboardsResponse
+      attr_accessor dashboards: ::Array[Types::AnalyticsDashboardDefinition]
+      attr_accessor next_token: ::String
+      attr_accessor approximate_total_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class SearchAnalyticsWidgetsRequest
+      attr_accessor instance_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor search_filter: Types::AnalyticsWidgetSearchFilter
+      attr_accessor search_criteria: Types::AnalyticsWidgetSearchCriteria
+      SENSITIVE: []
+    end
+
+    class SearchAnalyticsWidgetsResponse
+      attr_accessor widgets: ::Array[Types::AnalyticsWidgetDefinition]
       attr_accessor next_token: ::String
       attr_accessor approximate_total_count: ::Integer
       SENSITIVE: []
@@ -9043,6 +9444,59 @@ module Aws::Connect
       attr_accessor display_order: ::Integer
       attr_accessor reset_order_number: bool
       SENSITIVE: []
+    end
+
+    class UpdateAnalyticsDashboardContentRequest
+      attr_accessor instance_id: ::String
+      attr_accessor dashboard_id: ::String
+      attr_accessor data_segments: ::Array[Types::AnalyticsDataSegment]
+      attr_accessor filters: Types::AnalyticsFilterSearchCriteria
+      attr_accessor filter_options: ::Array[Types::AnalyticsFilterOption]
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      attr_accessor widgets: ::Array[Types::AnalyticsDashboardWidget]
+      SENSITIVE: []
+    end
+
+    class UpdateAnalyticsDashboardContentResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAnalyticsDashboardMetadataRequest
+      attr_accessor instance_id: ::String
+      attr_accessor dashboard_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor owner_id: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAnalyticsDashboardMetadataResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAnalyticsWidgetContentRequest
+      attr_accessor instance_id: ::String
+      attr_accessor widget_id: ::String
+      attr_accessor presentation: ::String
+      attr_accessor metric_configuration: Types::AnalyticsWidgetMetricConfiguration
+      attr_accessor template_type: ::String
+      attr_accessor template_version: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateAnalyticsWidgetContentResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAnalyticsWidgetMetadataRequest
+      attr_accessor instance_id: ::String
+      attr_accessor widget_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("PUBLISHED" | "SAVED")
+      SENSITIVE: []
+    end
+
+    class UpdateAnalyticsWidgetMetadataResponse < Aws::EmptyStructure
     end
 
     class UpdateAttachedFilesConfigurationRequest

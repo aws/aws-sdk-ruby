@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.37.0 (2026-12-22)
+------------------
+
+* Feature - Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+
 1.36.0 (2026-12-17)
 ------------------
 

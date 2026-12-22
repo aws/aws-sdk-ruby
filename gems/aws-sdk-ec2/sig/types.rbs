@@ -11466,7 +11466,7 @@ module Aws::EC2
       attr_accessor ipam_policy_id: ::String
       attr_accessor filters: ::Array[Types::Filter]
       attr_accessor locale: ::String
-      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall")
+      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall" | "nlb")
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       SENSITIVE: []
@@ -13720,7 +13720,7 @@ module Aws::EC2
     class IpamPolicyDocument
       attr_accessor ipam_policy_id: ::String
       attr_accessor locale: ::String
-      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall")
+      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall" | "nlb")
       attr_accessor allocation_rules: ::Array[Types::IpamPolicyAllocationRule]
       SENSITIVE: []
     end
@@ -15392,7 +15392,7 @@ module Aws::EC2
       attr_accessor dry_run: bool
       attr_accessor ipam_policy_id: ::String
       attr_accessor locale: ::String
-      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall")
+      attr_accessor resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall" | "nlb")
       attr_accessor allocation_rules: ::Array[Types::IpamPolicyAllocationRuleRequest]
       SENSITIVE: []
     end

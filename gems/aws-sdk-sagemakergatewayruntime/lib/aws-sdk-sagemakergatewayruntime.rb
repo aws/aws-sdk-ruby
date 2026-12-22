@@ -55,7 +55,7 @@ module Aws::SageMakerGatewayRuntime
   autoload :Endpoints, 'aws-sdk-sagemakergatewayruntime/endpoints'
   autoload :EventStreams, 'aws-sdk-sagemakergatewayruntime/event_streams'
 
-  GEM_VERSION = '1.3.0'
+  GEM_VERSION = '1.4.0'
 
 end
 

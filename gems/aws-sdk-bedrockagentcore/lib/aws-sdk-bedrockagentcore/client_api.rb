@@ -5359,6 +5359,7 @@ module Aws::BedrockAgentCore
         o.name = "SearchRegistryRecords"
         o.http_method = "POST"
         o.http_request_uri = "/registry-records/search"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: SearchRegistryRecordsRequest)
         o.output = Shapes::ShapeRef.new(shape: SearchRegistryRecordsResponse)
         o.errors << Shapes::ShapeRef.new(shape: UnauthorizedException)

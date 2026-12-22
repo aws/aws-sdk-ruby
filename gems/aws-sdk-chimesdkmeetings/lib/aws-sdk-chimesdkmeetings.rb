@@ -54,7 +54,7 @@ module Aws::ChimeSDKMeetings
   autoload :EndpointProvider, 'aws-sdk-chimesdkmeetings/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-chimesdkmeetings/endpoints'
 
-  GEM_VERSION = '1.85.0'
+  GEM_VERSION = '1.86.0'
 
 end
 

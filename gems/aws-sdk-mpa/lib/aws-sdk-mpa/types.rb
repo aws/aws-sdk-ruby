@@ -323,6 +323,21 @@ module Aws::MPA
     #
     class DeleteInactiveApprovalTeamVersionResponse < Aws::EmptyStructure; end
 
+    # Contains details about a service that prevented an approval team from
+    # being deleted.
+    #
+    # @!attribute [rw] service_name
+    #   The name of the service that prevented the team from being deleted.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mpa-2022-07-26/DeletionFailureDetail AWS API Documentation
+    #
+    class DeletionFailureDetail < Struct.new(
+      :service_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains the filter to apply to requests. You can specify up to 10
     # filters for a request.
     #
@@ -470,6 +485,12 @@ module Aws::MPA
     #   for the team, if applicable.
     #   @return [Types::PendingUpdate]
     #
+    # @!attribute [rw] deletion_failure_details
+    #   An array of `DeletionFailureDetail` objects. Contains details about
+    #   the services that prevented the team from being deleted. Returned
+    #   only when the team's status code is `DELETE_FAILED_VALIDATION`.
+    #   @return [Array<Types::DeletionFailureDetail>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mpa-2022-07-26/GetApprovalTeamResponse AWS API Documentation
     #
     class GetApprovalTeamResponse < Struct.new(
@@ -487,7 +508,8 @@ module Aws::MPA
       :version_id,
       :policies,
       :last_update_time,
-      :pending_update)
+      :pending_update,
+      :deletion_failure_details)
       SENSITIVE = [:description]
       include Aws::Structure
     end

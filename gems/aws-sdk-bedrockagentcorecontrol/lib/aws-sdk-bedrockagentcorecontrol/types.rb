@@ -6314,7 +6314,7 @@ module Aws::BedrockAgentCoreControl
     #
     # @!attribute [rw] token_refresh_config
     #   The configuration for access token refresh. This controls how long
-    #   before an access token expires AgentCore Identity will attempt to
+    #   before an access token expires, AgentCore Identity attempts to
     #   obtain a new access token.
     #   @return [Types::TokenRefreshConfigType]
     #
@@ -6385,7 +6385,7 @@ module Aws::BedrockAgentCoreControl
     #
     # @!attribute [rw] token_refresh_config
     #   The configuration for access token refresh. This controls how long
-    #   before an access token expires AgentCore Identity will attempt to
+    #   before an access token expires, AgentCore Identity attempts to
     #   obtain a new access token.
     #   @return [Types::TokenRefreshConfigType]
     #
@@ -22961,8 +22961,8 @@ module Aws::BedrockAgentCoreControl
     #   AgentCore Identity attempts to obtain a new access token. When the
     #   remaining lifetime of a stored access token is at or below this
     #   value, AgentCore Identity no longer returns the stored access token
-    #   from the token vault. Instead, AgentCore Identity will attempt to
-    #   obtain a new access token. Valid values are 0 to 3600.
+    #   from the token vault. Instead, AgentCore Identity attempts to obtain
+    #   a new access token. Valid values are 0 to 3600.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/TokenRefreshConfigType AWS API Documentation

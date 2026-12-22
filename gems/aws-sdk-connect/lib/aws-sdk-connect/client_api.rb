@@ -96,13 +96,90 @@ module Aws::Connect
     AllowedMonitorCapabilities = Shapes::ListShape.new(name: 'AllowedMonitorCapabilities')
     AllowedUserAction = Shapes::StringShape.new(name: 'AllowedUserAction')
     AllowedUserActions = Shapes::ListShape.new(name: 'AllowedUserActions')
+    AnalyticsBooleanConditionComparison = Shapes::StringShape.new(name: 'AnalyticsBooleanConditionComparison')
+    AnalyticsBooleanFilterCondition = Shapes::StructureShape.new(name: 'AnalyticsBooleanFilterCondition')
     AnalyticsConfiguration = Shapes::StructureShape.new(name: 'AnalyticsConfiguration')
+    AnalyticsDashboardDefinition = Shapes::StructureShape.new(name: 'AnalyticsDashboardDefinition')
+    AnalyticsDashboardDefinitionList = Shapes::ListShape.new(name: 'AnalyticsDashboardDefinitionList')
+    AnalyticsDashboardDescription = Shapes::StringShape.new(name: 'AnalyticsDashboardDescription')
+    AnalyticsDashboardId = Shapes::StringShape.new(name: 'AnalyticsDashboardId')
+    AnalyticsDashboardMetricConfiguration = Shapes::StructureShape.new(name: 'AnalyticsDashboardMetricConfiguration')
+    AnalyticsDashboardName = Shapes::StringShape.new(name: 'AnalyticsDashboardName')
+    AnalyticsDashboardOwnerId = Shapes::StringShape.new(name: 'AnalyticsDashboardOwnerId')
+    AnalyticsDashboardSearchCriteria = Shapes::StructureShape.new(name: 'AnalyticsDashboardSearchCriteria')
+    AnalyticsDashboardSearchCriteriaList = Shapes::ListShape.new(name: 'AnalyticsDashboardSearchCriteriaList')
+    AnalyticsDashboardSearchFilter = Shapes::StructureShape.new(name: 'AnalyticsDashboardSearchFilter')
+    AnalyticsDashboardStatus = Shapes::StringShape.new(name: 'AnalyticsDashboardStatus')
+    AnalyticsDashboardSummary = Shapes::StructureShape.new(name: 'AnalyticsDashboardSummary')
+    AnalyticsDashboardSummaryList = Shapes::ListShape.new(name: 'AnalyticsDashboardSummaryList')
+    AnalyticsDashboardTemplateType = Shapes::StringShape.new(name: 'AnalyticsDashboardTemplateType')
+    AnalyticsDashboardTemplateVersion = Shapes::IntegerShape.new(name: 'AnalyticsDashboardTemplateVersion')
+    AnalyticsDashboardType = Shapes::StringShape.new(name: 'AnalyticsDashboardType')
+    AnalyticsDashboardWidget = Shapes::StructureShape.new(name: 'AnalyticsDashboardWidget')
+    AnalyticsDashboardWidgetList = Shapes::ListShape.new(name: 'AnalyticsDashboardWidgetList')
     AnalyticsDataAssociationResult = Shapes::StructureShape.new(name: 'AnalyticsDataAssociationResult')
     AnalyticsDataAssociationResults = Shapes::ListShape.new(name: 'AnalyticsDataAssociationResults')
+    AnalyticsDataSegment = Shapes::StructureShape.new(name: 'AnalyticsDataSegment')
+    AnalyticsDataSegmentList = Shapes::ListShape.new(name: 'AnalyticsDataSegmentList')
     AnalyticsDataSetsResult = Shapes::StructureShape.new(name: 'AnalyticsDataSetsResult')
     AnalyticsDataSetsResults = Shapes::ListShape.new(name: 'AnalyticsDataSetsResults')
+    AnalyticsFilterKeyType = Shapes::StringShape.new(name: 'AnalyticsFilterKeyType')
+    AnalyticsFilterOption = Shapes::StructureShape.new(name: 'AnalyticsFilterOption')
+    AnalyticsFilterOptionList = Shapes::ListShape.new(name: 'AnalyticsFilterOptionList')
+    AnalyticsFilterSearchCriteria = Shapes::StructureShape.new(name: 'AnalyticsFilterSearchCriteria')
+    AnalyticsFilterSearchCriteriaList = Shapes::ListShape.new(name: 'AnalyticsFilterSearchCriteriaList')
+    AnalyticsMetricConditionComparison = Shapes::StringShape.new(name: 'AnalyticsMetricConditionComparison')
+    AnalyticsMetricConfigurationOverrides = Shapes::StructureShape.new(name: 'AnalyticsMetricConfigurationOverrides')
+    AnalyticsMetricDefinition = Shapes::StructureShape.new(name: 'AnalyticsMetricDefinition')
+    AnalyticsMetricExpressionComponent = Shapes::StructureShape.new(name: 'AnalyticsMetricExpressionComponent')
+    AnalyticsMetricExpressionComponentsList = Shapes::ListShape.new(name: 'AnalyticsMetricExpressionComponentsList')
+    AnalyticsMetricFilterCondition = Shapes::StructureShape.new(name: 'AnalyticsMetricFilterCondition')
     AnalyticsMode = Shapes::StringShape.new(name: 'AnalyticsMode')
     AnalyticsModes = Shapes::ListShape.new(name: 'AnalyticsModes')
+    AnalyticsNumberConditionComparison = Shapes::StringShape.new(name: 'AnalyticsNumberConditionComparison')
+    AnalyticsNumberFilterCondition = Shapes::StructureShape.new(name: 'AnalyticsNumberFilterCondition')
+    AnalyticsSegmentId = Shapes::StringShape.new(name: 'AnalyticsSegmentId')
+    AnalyticsStringConditionComparison = Shapes::StringShape.new(name: 'AnalyticsStringConditionComparison')
+    AnalyticsStringFilterCondition = Shapes::StructureShape.new(name: 'AnalyticsStringFilterCondition')
+    AnalyticsTagFilterCondition = Shapes::StructureShape.new(name: 'AnalyticsTagFilterCondition')
+    AnalyticsTagFilterValue = Shapes::StructureShape.new(name: 'AnalyticsTagFilterValue')
+    AnalyticsTagFilterValueList = Shapes::ListShape.new(name: 'AnalyticsTagFilterValueList')
+    AnalyticsTimeRangeSegment = Shapes::StructureShape.new(name: 'AnalyticsTimeRangeSegment')
+    AnalyticsWidgetCategory = Shapes::StringShape.new(name: 'AnalyticsWidgetCategory')
+    AnalyticsWidgetDefaultResourceType = Shapes::StringShape.new(name: 'AnalyticsWidgetDefaultResourceType')
+    AnalyticsWidgetDefinition = Shapes::StructureShape.new(name: 'AnalyticsWidgetDefinition')
+    AnalyticsWidgetDefinitionList = Shapes::ListShape.new(name: 'AnalyticsWidgetDefinitionList')
+    AnalyticsWidgetDescription = Shapes::StringShape.new(name: 'AnalyticsWidgetDescription')
+    AnalyticsWidgetDoubleList = Shapes::ListShape.new(name: 'AnalyticsWidgetDoubleList')
+    AnalyticsWidgetGrouping = Shapes::StructureShape.new(name: 'AnalyticsWidgetGrouping')
+    AnalyticsWidgetGroupingDisplayProperties = Shapes::StringShape.new(name: 'AnalyticsWidgetGroupingDisplayProperties')
+    AnalyticsWidgetGroupingList = Shapes::ListShape.new(name: 'AnalyticsWidgetGroupingList')
+    AnalyticsWidgetId = Shapes::StringShape.new(name: 'AnalyticsWidgetId')
+    AnalyticsWidgetMetric = Shapes::StructureShape.new(name: 'AnalyticsWidgetMetric')
+    AnalyticsWidgetMetricConfiguration = Shapes::StructureShape.new(name: 'AnalyticsWidgetMetricConfiguration')
+    AnalyticsWidgetMetricDisplayProperties = Shapes::StringShape.new(name: 'AnalyticsWidgetMetricDisplayProperties')
+    AnalyticsWidgetMetricList = Shapes::ListShape.new(name: 'AnalyticsWidgetMetricList')
+    AnalyticsWidgetMetricOverrides = Shapes::StructureShape.new(name: 'AnalyticsWidgetMetricOverrides')
+    AnalyticsWidgetMetricVisibility = Shapes::StringShape.new(name: 'AnalyticsWidgetMetricVisibility')
+    AnalyticsWidgetName = Shapes::StringShape.new(name: 'AnalyticsWidgetName')
+    AnalyticsWidgetOverrides = Shapes::StringShape.new(name: 'AnalyticsWidgetOverrides')
+    AnalyticsWidgetPresentation = Shapes::StringShape.new(name: 'AnalyticsWidgetPresentation')
+    AnalyticsWidgetRefId = Shapes::StringShape.new(name: 'AnalyticsWidgetRefId')
+    AnalyticsWidgetSearchCriteria = Shapes::StructureShape.new(name: 'AnalyticsWidgetSearchCriteria')
+    AnalyticsWidgetSearchCriteriaList = Shapes::ListShape.new(name: 'AnalyticsWidgetSearchCriteriaList')
+    AnalyticsWidgetSearchFilter = Shapes::StructureShape.new(name: 'AnalyticsWidgetSearchFilter')
+    AnalyticsWidgetSortDirection = Shapes::StringShape.new(name: 'AnalyticsWidgetSortDirection')
+    AnalyticsWidgetSortOrder = Shapes::StructureShape.new(name: 'AnalyticsWidgetSortOrder')
+    AnalyticsWidgetStatus = Shapes::StringShape.new(name: 'AnalyticsWidgetStatus')
+    AnalyticsWidgetStringList = Shapes::ListShape.new(name: 'AnalyticsWidgetStringList')
+    AnalyticsWidgetSummary = Shapes::StructureShape.new(name: 'AnalyticsWidgetSummary')
+    AnalyticsWidgetSummaryList = Shapes::ListShape.new(name: 'AnalyticsWidgetSummaryList')
+    AnalyticsWidgetTemplateType = Shapes::StringShape.new(name: 'AnalyticsWidgetTemplateType')
+    AnalyticsWidgetTemplateVersion = Shapes::IntegerShape.new(name: 'AnalyticsWidgetTemplateVersion')
+    AnalyticsWidgetTimeRangeValue = Shapes::StringShape.new(name: 'AnalyticsWidgetTimeRangeValue')
+    AnalyticsWidgetTimezone = Shapes::StringShape.new(name: 'AnalyticsWidgetTimezone')
+    AnalyticsWidgetType = Shapes::StringShape.new(name: 'AnalyticsWidgetType')
+    AnalyticsWidgetUnit = Shapes::StringShape.new(name: 'AnalyticsWidgetUnit')
     AnswerMachineDetectionConfig = Shapes::StructureShape.new(name: 'AnswerMachineDetectionConfig')
     AnsweringMachineDetectionStatus = Shapes::StringShape.new(name: 'AnsweringMachineDetectionStatus')
     Application = Shapes::StructureShape.new(name: 'Application')
@@ -425,6 +502,10 @@ module Aws::Connect
     Count = Shapes::IntegerShape.new(name: 'Count')
     CreateAgentStatusRequest = Shapes::StructureShape.new(name: 'CreateAgentStatusRequest')
     CreateAgentStatusResponse = Shapes::StructureShape.new(name: 'CreateAgentStatusResponse')
+    CreateAnalyticsDashboardRequest = Shapes::StructureShape.new(name: 'CreateAnalyticsDashboardRequest')
+    CreateAnalyticsDashboardResponse = Shapes::StructureShape.new(name: 'CreateAnalyticsDashboardResponse')
+    CreateAnalyticsWidgetRequest = Shapes::StructureShape.new(name: 'CreateAnalyticsWidgetRequest')
+    CreateAnalyticsWidgetResponse = Shapes::StructureShape.new(name: 'CreateAnalyticsWidgetResponse')
     CreateAttachedFileRequest = Shapes::StructureShape.new(name: 'CreateAttachedFileRequest')
     CreateAttachedFileResponse = Shapes::StructureShape.new(name: 'CreateAttachedFileResponse')
     CreateAuthCodeRequest = Shapes::StructureShape.new(name: 'CreateAuthCodeRequest')
@@ -578,6 +659,10 @@ module Aws::Connect
     Delay = Shapes::IntegerShape.new(name: 'Delay')
     DeleteAllEntitySessionsRequest = Shapes::StructureShape.new(name: 'DeleteAllEntitySessionsRequest')
     DeleteAllEntitySessionsResponse = Shapes::StructureShape.new(name: 'DeleteAllEntitySessionsResponse')
+    DeleteAnalyticsDashboardRequest = Shapes::StructureShape.new(name: 'DeleteAnalyticsDashboardRequest')
+    DeleteAnalyticsDashboardResponse = Shapes::StructureShape.new(name: 'DeleteAnalyticsDashboardResponse')
+    DeleteAnalyticsWidgetRequest = Shapes::StructureShape.new(name: 'DeleteAnalyticsWidgetRequest')
+    DeleteAnalyticsWidgetResponse = Shapes::StructureShape.new(name: 'DeleteAnalyticsWidgetResponse')
     DeleteAttachedFileRequest = Shapes::StructureShape.new(name: 'DeleteAttachedFileRequest')
     DeleteAttachedFileResponse = Shapes::StructureShape.new(name: 'DeleteAttachedFileResponse')
     DeleteContactDataRequest = Shapes::StructureShape.new(name: 'DeleteContactDataRequest')
@@ -646,6 +731,10 @@ module Aws::Connect
     DeleteWorkspaceResponse = Shapes::StructureShape.new(name: 'DeleteWorkspaceResponse')
     DescribeAgentStatusRequest = Shapes::StructureShape.new(name: 'DescribeAgentStatusRequest')
     DescribeAgentStatusResponse = Shapes::StructureShape.new(name: 'DescribeAgentStatusResponse')
+    DescribeAnalyticsDashboardRequest = Shapes::StructureShape.new(name: 'DescribeAnalyticsDashboardRequest')
+    DescribeAnalyticsDashboardResponse = Shapes::StructureShape.new(name: 'DescribeAnalyticsDashboardResponse')
+    DescribeAnalyticsWidgetRequest = Shapes::StructureShape.new(name: 'DescribeAnalyticsWidgetRequest')
+    DescribeAnalyticsWidgetResponse = Shapes::StructureShape.new(name: 'DescribeAnalyticsWidgetResponse')
     DescribeAttachedFilesConfigurationRequest = Shapes::StructureShape.new(name: 'DescribeAttachedFilesConfigurationRequest')
     DescribeAttachedFilesConfigurationResponse = Shapes::StructureShape.new(name: 'DescribeAttachedFilesConfigurationResponse')
     DescribeAuthenticationProfileRequest = Shapes::StructureShape.new(name: 'DescribeAuthenticationProfileRequest')
@@ -1226,10 +1315,14 @@ module Aws::Connect
     LimitExceededException = Shapes::StructureShape.new(name: 'LimitExceededException')
     ListAgentStatusRequest = Shapes::StructureShape.new(name: 'ListAgentStatusRequest')
     ListAgentStatusResponse = Shapes::StructureShape.new(name: 'ListAgentStatusResponse')
+    ListAnalyticsDashboardsRequest = Shapes::StructureShape.new(name: 'ListAnalyticsDashboardsRequest')
+    ListAnalyticsDashboardsResponse = Shapes::StructureShape.new(name: 'ListAnalyticsDashboardsResponse')
     ListAnalyticsDataAssociationsRequest = Shapes::StructureShape.new(name: 'ListAnalyticsDataAssociationsRequest')
     ListAnalyticsDataAssociationsResponse = Shapes::StructureShape.new(name: 'ListAnalyticsDataAssociationsResponse')
     ListAnalyticsDataLakeDataSetsRequest = Shapes::StructureShape.new(name: 'ListAnalyticsDataLakeDataSetsRequest')
     ListAnalyticsDataLakeDataSetsResponse = Shapes::StructureShape.new(name: 'ListAnalyticsDataLakeDataSetsResponse')
+    ListAnalyticsWidgetsRequest = Shapes::StructureShape.new(name: 'ListAnalyticsWidgetsRequest')
+    ListAnalyticsWidgetsResponse = Shapes::StructureShape.new(name: 'ListAnalyticsWidgetsResponse')
     ListApprovedOriginsRequest = Shapes::StructureShape.new(name: 'ListApprovedOriginsRequest')
     ListApprovedOriginsResponse = Shapes::StructureShape.new(name: 'ListApprovedOriginsResponse')
     ListAssociatedContactsRequest = Shapes::StructureShape.new(name: 'ListAssociatedContactsRequest')
@@ -1413,6 +1506,7 @@ module Aws::Connect
     MessageTemplateId = Shapes::StringShape.new(name: 'MessageTemplateId')
     MessageTemplateKnowledgeBaseId = Shapes::StringShape.new(name: 'MessageTemplateKnowledgeBaseId')
     MetadataUrl = Shapes::StringShape.new(name: 'MetadataUrl')
+    MetricAlias = Shapes::StringShape.new(name: 'MetricAlias')
     MetricCalculation = Shapes::StructureShape.new(name: 'MetricCalculation')
     MetricCategory = Shapes::StringShape.new(name: 'MetricCategory')
     MetricCreationMethod = Shapes::StringShape.new(name: 'MetricCreationMethod')
@@ -1420,6 +1514,7 @@ module Aws::Connect
     MetricDataV2 = Shapes::StructureShape.new(name: 'MetricDataV2')
     MetricDefinition = Shapes::StructureShape.new(name: 'MetricDefinition')
     MetricDescription = Shapes::StringShape.new(name: 'MetricDescription')
+    MetricExpression = Shapes::StringShape.new(name: 'MetricExpression')
     MetricFilter = Shapes::StructureShape.new(name: 'MetricFilter')
     MetricFilterBooleanCondition = Shapes::StructureShape.new(name: 'MetricFilterBooleanCondition')
     MetricFilterBooleanConditionComparison = Shapes::StringShape.new(name: 'MetricFilterBooleanConditionComparison')
@@ -1446,6 +1541,9 @@ module Aws::Connect
     MetricStatus = Shapes::StringShape.new(name: 'MetricStatus')
     MetricSummary = Shapes::StructureShape.new(name: 'MetricSummary')
     MetricSummaryList = Shapes::ListShape.new(name: 'MetricSummaryList')
+    MetricThreshold = Shapes::StructureShape.new(name: 'MetricThreshold')
+    MetricThresholdComparison = Shapes::StringShape.new(name: 'MetricThresholdComparison')
+    MetricThresholdList = Shapes::ListShape.new(name: 'MetricThresholdList')
     MetricType = Shapes::StringShape.new(name: 'MetricType')
     MetricUnit = Shapes::StringShape.new(name: 'MetricUnit')
     MetricV2 = Shapes::StructureShape.new(name: 'MetricV2')
@@ -1899,6 +1997,10 @@ module Aws::Connect
     ScreenShareCapability = Shapes::StringShape.new(name: 'ScreenShareCapability')
     SearchAgentStatusesRequest = Shapes::StructureShape.new(name: 'SearchAgentStatusesRequest')
     SearchAgentStatusesResponse = Shapes::StructureShape.new(name: 'SearchAgentStatusesResponse')
+    SearchAnalyticsDashboardsRequest = Shapes::StructureShape.new(name: 'SearchAnalyticsDashboardsRequest')
+    SearchAnalyticsDashboardsResponse = Shapes::StructureShape.new(name: 'SearchAnalyticsDashboardsResponse')
+    SearchAnalyticsWidgetsRequest = Shapes::StructureShape.new(name: 'SearchAnalyticsWidgetsRequest')
+    SearchAnalyticsWidgetsResponse = Shapes::StructureShape.new(name: 'SearchAnalyticsWidgetsResponse')
     SearchAvailablePhoneNumbersRequest = Shapes::StructureShape.new(name: 'SearchAvailablePhoneNumbersRequest')
     SearchAvailablePhoneNumbersResponse = Shapes::StructureShape.new(name: 'SearchAvailablePhoneNumbersResponse')
     SearchContactEvaluationsRequest = Shapes::StructureShape.new(name: 'SearchContactEvaluationsRequest')
@@ -2236,6 +2338,14 @@ module Aws::Connect
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UpdateAgentStatusDescription = Shapes::StringShape.new(name: 'UpdateAgentStatusDescription')
     UpdateAgentStatusRequest = Shapes::StructureShape.new(name: 'UpdateAgentStatusRequest')
+    UpdateAnalyticsDashboardContentRequest = Shapes::StructureShape.new(name: 'UpdateAnalyticsDashboardContentRequest')
+    UpdateAnalyticsDashboardContentResponse = Shapes::StructureShape.new(name: 'UpdateAnalyticsDashboardContentResponse')
+    UpdateAnalyticsDashboardMetadataRequest = Shapes::StructureShape.new(name: 'UpdateAnalyticsDashboardMetadataRequest')
+    UpdateAnalyticsDashboardMetadataResponse = Shapes::StructureShape.new(name: 'UpdateAnalyticsDashboardMetadataResponse')
+    UpdateAnalyticsWidgetContentRequest = Shapes::StructureShape.new(name: 'UpdateAnalyticsWidgetContentRequest')
+    UpdateAnalyticsWidgetContentResponse = Shapes::StructureShape.new(name: 'UpdateAnalyticsWidgetContentResponse')
+    UpdateAnalyticsWidgetMetadataRequest = Shapes::StructureShape.new(name: 'UpdateAnalyticsWidgetMetadataRequest')
+    UpdateAnalyticsWidgetMetadataResponse = Shapes::StructureShape.new(name: 'UpdateAnalyticsWidgetMetadataResponse')
     UpdateAttachedFilesConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateAttachedFilesConfigurationRequest')
     UpdateAttachedFilesConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateAttachedFilesConfigurationResponse')
     UpdateAuthenticationProfileRequest = Shapes::StructureShape.new(name: 'UpdateAuthenticationProfileRequest')
@@ -2686,12 +2796,84 @@ module Aws::Connect
 
     AllowedUserActions.member = Shapes::ShapeRef.new(shape: AllowedUserAction)
 
+    AnalyticsBooleanFilterCondition.add_member(:key, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Key"))
+    AnalyticsBooleanFilterCondition.add_member(:comparison, Shapes::ShapeRef.new(shape: AnalyticsBooleanConditionComparison, required: true, location_name: "Comparison"))
+    AnalyticsBooleanFilterCondition.struct_class = Types::AnalyticsBooleanFilterCondition
+
     AnalyticsConfiguration.add_member(:language_configuration, Shapes::ShapeRef.new(shape: LanguageConfiguration, required: true, location_name: "LanguageConfiguration"))
     AnalyticsConfiguration.add_member(:redaction_configuration, Shapes::ShapeRef.new(shape: RedactionConfiguration, required: true, location_name: "RedactionConfiguration"))
     AnalyticsConfiguration.add_member(:sentiment_configuration, Shapes::ShapeRef.new(shape: SentimentConfiguration, required: true, location_name: "SentimentConfiguration"))
     AnalyticsConfiguration.add_member(:summary_configuration, Shapes::ShapeRef.new(shape: SummaryConfiguration, required: true, location_name: "SummaryConfiguration"))
     AnalyticsConfiguration.add_member(:rules_configuration, Shapes::ShapeRef.new(shape: RulesConfiguration, required: true, location_name: "RulesConfiguration"))
     AnalyticsConfiguration.struct_class = Types::AnalyticsConfiguration
+
+    AnalyticsDashboardDefinition.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "Arn"))
+    AnalyticsDashboardDefinition.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location_name: "Id"))
+    AnalyticsDashboardDefinition.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsDashboardName, required: true, location_name: "Name"))
+    AnalyticsDashboardDefinition.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsDashboardDescription, location_name: "Description"))
+    AnalyticsDashboardDefinition.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsDashboardStatus, required: true, location_name: "Status"))
+    AnalyticsDashboardDefinition.add_member(:owner_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardOwnerId, location_name: "OwnerId"))
+    AnalyticsDashboardDefinition.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsDashboardType, required: true, location_name: "Type"))
+    AnalyticsDashboardDefinition.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateType, location_name: "TemplateType"))
+    AnalyticsDashboardDefinition.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateVersion, location_name: "TemplateVersion"))
+    AnalyticsDashboardDefinition.add_member(:data_segments, Shapes::ShapeRef.new(shape: AnalyticsDataSegmentList, required: true, location_name: "DataSegments"))
+    AnalyticsDashboardDefinition.add_member(:filter_options, Shapes::ShapeRef.new(shape: AnalyticsFilterOptionList, location_name: "FilterOptions"))
+    AnalyticsDashboardDefinition.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    AnalyticsDashboardDefinition.add_member(:widgets, Shapes::ShapeRef.new(shape: AnalyticsDashboardWidgetList, required: true, location_name: "Widgets"))
+    AnalyticsDashboardDefinition.add_member(:created_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTime"))
+    AnalyticsDashboardDefinition.add_member(:created_user, Shapes::ShapeRef.new(shape: CreatedByInfo, location_name: "CreatedUser"))
+    AnalyticsDashboardDefinition.add_member(:last_modified_region, Shapes::ShapeRef.new(shape: RegionName, location_name: "LastModifiedRegion"))
+    AnalyticsDashboardDefinition.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    AnalyticsDashboardDefinition.add_member(:last_modified_user, Shapes::ShapeRef.new(shape: CreatedByInfo, location_name: "LastModifiedUser"))
+    AnalyticsDashboardDefinition.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    AnalyticsDashboardDefinition.struct_class = Types::AnalyticsDashboardDefinition
+
+    AnalyticsDashboardDefinitionList.member = Shapes::ShapeRef.new(shape: AnalyticsDashboardDefinition)
+
+    AnalyticsDashboardMetricConfiguration.add_member(:data_segments, Shapes::ShapeRef.new(shape: AnalyticsDataSegmentList, location_name: "DataSegments"))
+    AnalyticsDashboardMetricConfiguration.add_member(:groupings, Shapes::ShapeRef.new(shape: AnalyticsWidgetGroupingList, location_name: "Groupings"))
+    AnalyticsDashboardMetricConfiguration.add_member(:metrics, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricList, location_name: "Metrics"))
+    AnalyticsDashboardMetricConfiguration.add_member(:sort_order, Shapes::ShapeRef.new(shape: AnalyticsWidgetSortOrder, location_name: "SortOrder"))
+    AnalyticsDashboardMetricConfiguration.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    AnalyticsDashboardMetricConfiguration.add_member(:default_resource_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetDefaultResourceType, location_name: "DefaultResourceType"))
+    AnalyticsDashboardMetricConfiguration.add_member(:overrides, Shapes::ShapeRef.new(shape: AnalyticsMetricConfigurationOverrides, location_name: "Overrides"))
+    AnalyticsDashboardMetricConfiguration.struct_class = Types::AnalyticsDashboardMetricConfiguration
+
+    AnalyticsDashboardSearchCriteria.add_member(:or_conditions, Shapes::ShapeRef.new(shape: AnalyticsDashboardSearchCriteriaList, location_name: "OrConditions"))
+    AnalyticsDashboardSearchCriteria.add_member(:and_conditions, Shapes::ShapeRef.new(shape: AnalyticsDashboardSearchCriteriaList, location_name: "AndConditions"))
+    AnalyticsDashboardSearchCriteria.add_member(:string_condition, Shapes::ShapeRef.new(shape: StringCondition, location_name: "StringCondition"))
+    AnalyticsDashboardSearchCriteria.add_member(:date_time_condition, Shapes::ShapeRef.new(shape: DateTimeCondition, location_name: "DateTimeCondition"))
+    AnalyticsDashboardSearchCriteria.struct_class = Types::AnalyticsDashboardSearchCriteria
+
+    AnalyticsDashboardSearchCriteriaList.member = Shapes::ShapeRef.new(shape: AnalyticsDashboardSearchCriteria)
+
+    AnalyticsDashboardSearchFilter.add_member(:tag_filter, Shapes::ShapeRef.new(shape: ControlPlaneTagFilter, location_name: "TagFilter"))
+    AnalyticsDashboardSearchFilter.struct_class = Types::AnalyticsDashboardSearchFilter
+
+    AnalyticsDashboardSummary.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "Arn"))
+    AnalyticsDashboardSummary.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location_name: "Id"))
+    AnalyticsDashboardSummary.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsDashboardName, required: true, location_name: "Name"))
+    AnalyticsDashboardSummary.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsDashboardStatus, required: true, location_name: "Status"))
+    AnalyticsDashboardSummary.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsDashboardType, required: true, location_name: "Type"))
+    AnalyticsDashboardSummary.add_member(:last_modified_region, Shapes::ShapeRef.new(shape: RegionName, location_name: "LastModifiedRegion"))
+    AnalyticsDashboardSummary.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    AnalyticsDashboardSummary.struct_class = Types::AnalyticsDashboardSummary
+
+    AnalyticsDashboardSummaryList.member = Shapes::ShapeRef.new(shape: AnalyticsDashboardSummary)
+
+    AnalyticsDashboardWidget.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, location_name: "Id"))
+    AnalyticsDashboardWidget.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, location_name: "Name"))
+    AnalyticsDashboardWidget.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsWidgetDescription, location_name: "Description"))
+    AnalyticsDashboardWidget.add_member(:presentation, Shapes::ShapeRef.new(shape: AnalyticsWidgetPresentation, location_name: "Presentation"))
+    AnalyticsDashboardWidget.add_member(:filter_options, Shapes::ShapeRef.new(shape: AnalyticsFilterOptionList, location_name: "FilterOptions"))
+    AnalyticsDashboardWidget.add_member(:metric_configuration, Shapes::ShapeRef.new(shape: AnalyticsDashboardMetricConfiguration, location_name: "MetricConfiguration"))
+    AnalyticsDashboardWidget.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateType, location_name: "TemplateType"))
+    AnalyticsDashboardWidget.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateVersion, location_name: "TemplateVersion", metadata: {"box" => true}))
+    AnalyticsDashboardWidget.add_member(:ref_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetRefId, location_name: "RefId"))
+    AnalyticsDashboardWidget.add_member(:overrides, Shapes::ShapeRef.new(shape: AnalyticsWidgetOverrides, location_name: "Overrides"))
+    AnalyticsDashboardWidget.struct_class = Types::AnalyticsDashboardWidget
+
+    AnalyticsDashboardWidgetList.member = Shapes::ShapeRef.new(shape: AnalyticsDashboardWidget)
 
     AnalyticsDataAssociationResult.add_member(:data_set_id, Shapes::ShapeRef.new(shape: DataSetId, location_name: "DataSetId"))
     AnalyticsDataAssociationResult.add_member(:target_account_id, Shapes::ShapeRef.new(shape: AWSAccountId, location_name: "TargetAccountId"))
@@ -2702,13 +2884,168 @@ module Aws::Connect
 
     AnalyticsDataAssociationResults.member = Shapes::ShapeRef.new(shape: AnalyticsDataAssociationResult)
 
+    AnalyticsDataSegment.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsSegmentId, location_name: "Id"))
+    AnalyticsDataSegment.add_member(:time_range, Shapes::ShapeRef.new(shape: AnalyticsTimeRangeSegment, location_name: "TimeRange"))
+    AnalyticsDataSegment.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    AnalyticsDataSegment.struct_class = Types::AnalyticsDataSegment
+
+    AnalyticsDataSegmentList.member = Shapes::ShapeRef.new(shape: AnalyticsDataSegment)
+
     AnalyticsDataSetsResult.add_member(:data_set_id, Shapes::ShapeRef.new(shape: DataSetId, location_name: "DataSetId"))
     AnalyticsDataSetsResult.add_member(:data_set_name, Shapes::ShapeRef.new(shape: String, location_name: "DataSetName"))
     AnalyticsDataSetsResult.struct_class = Types::AnalyticsDataSetsResult
 
     AnalyticsDataSetsResults.member = Shapes::ShapeRef.new(shape: AnalyticsDataSetsResult)
 
+    AnalyticsFilterOption.add_member(:id, Shapes::ShapeRef.new(shape: String, location_name: "Id"))
+    AnalyticsFilterOption.struct_class = Types::AnalyticsFilterOption
+
+    AnalyticsFilterOptionList.member = Shapes::ShapeRef.new(shape: AnalyticsFilterOption)
+
+    AnalyticsFilterSearchCriteria.add_member(:or_conditions, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteriaList, location_name: "OrConditions"))
+    AnalyticsFilterSearchCriteria.add_member(:and_conditions, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteriaList, location_name: "AndConditions"))
+    AnalyticsFilterSearchCriteria.add_member(:number_condition, Shapes::ShapeRef.new(shape: AnalyticsNumberFilterCondition, location_name: "NumberCondition"))
+    AnalyticsFilterSearchCriteria.add_member(:string_condition, Shapes::ShapeRef.new(shape: AnalyticsStringFilterCondition, location_name: "StringCondition"))
+    AnalyticsFilterSearchCriteria.add_member(:boolean_condition, Shapes::ShapeRef.new(shape: AnalyticsBooleanFilterCondition, location_name: "BooleanCondition"))
+    AnalyticsFilterSearchCriteria.add_member(:metric_condition, Shapes::ShapeRef.new(shape: AnalyticsMetricFilterCondition, location_name: "MetricCondition"))
+    AnalyticsFilterSearchCriteria.add_member(:tag_condition, Shapes::ShapeRef.new(shape: AnalyticsTagFilterCondition, location_name: "TagCondition"))
+    AnalyticsFilterSearchCriteria.struct_class = Types::AnalyticsFilterSearchCriteria
+
+    AnalyticsFilterSearchCriteriaList.member = Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria)
+
+    AnalyticsMetricConfigurationOverrides.add_member(:sort_order, Shapes::ShapeRef.new(shape: AnalyticsWidgetSortOrder, location_name: "SortOrder"))
+    AnalyticsMetricConfigurationOverrides.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    AnalyticsMetricConfigurationOverrides.struct_class = Types::AnalyticsMetricConfigurationOverrides
+
+    AnalyticsMetricDefinition.add_member(:metric_id, Shapes::ShapeRef.new(shape: MetricId, location_name: "MetricId"))
+    AnalyticsMetricDefinition.add_member(:metric_expression, Shapes::ShapeRef.new(shape: MetricExpression, location_name: "MetricExpression"))
+    AnalyticsMetricDefinition.add_member(:metric_expression_components, Shapes::ShapeRef.new(shape: AnalyticsMetricExpressionComponentsList, location_name: "MetricExpressionComponents"))
+    AnalyticsMetricDefinition.add_member(:segment_id, Shapes::ShapeRef.new(shape: AnalyticsSegmentId, location_name: "SegmentId"))
+    AnalyticsMetricDefinition.add_member(:alias, Shapes::ShapeRef.new(shape: MetricAlias, location_name: "Alias"))
+    AnalyticsMetricDefinition.add_member(:metric_filters, Shapes::ShapeRef.new(shape: MetricFiltersV2List, location_name: "MetricFilters"))
+    AnalyticsMetricDefinition.add_member(:thresholds, Shapes::ShapeRef.new(shape: MetricThresholdList, location_name: "Thresholds"))
+    AnalyticsMetricDefinition.struct_class = Types::AnalyticsMetricDefinition
+
+    AnalyticsMetricExpressionComponent.add_member(:metric_id, Shapes::ShapeRef.new(shape: MetricId, location_name: "MetricId"))
+    AnalyticsMetricExpressionComponent.add_member(:segment_id, Shapes::ShapeRef.new(shape: AnalyticsSegmentId, location_name: "SegmentId"))
+    AnalyticsMetricExpressionComponent.add_member(:alias, Shapes::ShapeRef.new(shape: MetricAlias, location_name: "Alias"))
+    AnalyticsMetricExpressionComponent.add_member(:thresholds, Shapes::ShapeRef.new(shape: MetricThresholdList, location_name: "Thresholds"))
+    AnalyticsMetricExpressionComponent.add_member(:metric_filters, Shapes::ShapeRef.new(shape: MetricFiltersV2List, location_name: "MetricFilters"))
+    AnalyticsMetricExpressionComponent.add_member(:drop_last_grouping, Shapes::ShapeRef.new(shape: Boolean, location_name: "DropLastGrouping", metadata: {"box" => true}))
+    AnalyticsMetricExpressionComponent.struct_class = Types::AnalyticsMetricExpressionComponent
+
+    AnalyticsMetricExpressionComponentsList.member = Shapes::ShapeRef.new(shape: AnalyticsMetricExpressionComponent)
+
+    AnalyticsMetricFilterCondition.add_member(:metric_alias, Shapes::ShapeRef.new(shape: MetricAlias, required: true, location_name: "MetricAlias"))
+    AnalyticsMetricFilterCondition.add_member(:comparison, Shapes::ShapeRef.new(shape: AnalyticsMetricConditionComparison, required: true, location_name: "Comparison"))
+    AnalyticsMetricFilterCondition.add_member(:values, Shapes::ShapeRef.new(shape: AnalyticsWidgetDoubleList, location_name: "Values"))
+    AnalyticsMetricFilterCondition.struct_class = Types::AnalyticsMetricFilterCondition
+
     AnalyticsModes.member = Shapes::ShapeRef.new(shape: AnalyticsMode)
+
+    AnalyticsNumberFilterCondition.add_member(:key, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Key"))
+    AnalyticsNumberFilterCondition.add_member(:comparison, Shapes::ShapeRef.new(shape: AnalyticsNumberConditionComparison, required: true, location_name: "Comparison"))
+    AnalyticsNumberFilterCondition.add_member(:values, Shapes::ShapeRef.new(shape: AnalyticsWidgetDoubleList, required: true, location_name: "Values"))
+    AnalyticsNumberFilterCondition.add_member(:filter_key_type, Shapes::ShapeRef.new(shape: AnalyticsFilterKeyType, location_name: "FilterKeyType"))
+    AnalyticsNumberFilterCondition.add_member(:unit, Shapes::ShapeRef.new(shape: AnalyticsWidgetUnit, location_name: "Unit"))
+    AnalyticsNumberFilterCondition.struct_class = Types::AnalyticsNumberFilterCondition
+
+    AnalyticsStringFilterCondition.add_member(:key, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Key"))
+    AnalyticsStringFilterCondition.add_member(:comparison, Shapes::ShapeRef.new(shape: AnalyticsStringConditionComparison, required: true, location_name: "Comparison"))
+    AnalyticsStringFilterCondition.add_member(:values, Shapes::ShapeRef.new(shape: AnalyticsWidgetStringList, location_name: "Values"))
+    AnalyticsStringFilterCondition.add_member(:filter_key_type, Shapes::ShapeRef.new(shape: AnalyticsFilterKeyType, location_name: "FilterKeyType"))
+    AnalyticsStringFilterCondition.struct_class = Types::AnalyticsStringFilterCondition
+
+    AnalyticsTagFilterCondition.add_member(:resource_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ResourceType"))
+    AnalyticsTagFilterCondition.add_member(:values, Shapes::ShapeRef.new(shape: AnalyticsTagFilterValueList, location_name: "Values"))
+    AnalyticsTagFilterCondition.struct_class = Types::AnalyticsTagFilterCondition
+
+    AnalyticsTagFilterValue.add_member(:key, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Key"))
+    AnalyticsTagFilterValue.add_member(:value, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Value"))
+    AnalyticsTagFilterValue.struct_class = Types::AnalyticsTagFilterValue
+
+    AnalyticsTagFilterValueList.member = Shapes::ShapeRef.new(shape: AnalyticsTagFilterValue)
+
+    AnalyticsTimeRangeSegment.add_member(:start, Shapes::ShapeRef.new(shape: AnalyticsWidgetTimeRangeValue, required: true, location_name: "Start"))
+    AnalyticsTimeRangeSegment.add_member(:end, Shapes::ShapeRef.new(shape: AnalyticsWidgetTimeRangeValue, location_name: "End"))
+    AnalyticsTimeRangeSegment.add_member(:timezone, Shapes::ShapeRef.new(shape: AnalyticsWidgetTimezone, location_name: "Timezone"))
+    AnalyticsTimeRangeSegment.struct_class = Types::AnalyticsTimeRangeSegment
+
+    AnalyticsWidgetDefinition.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "Arn"))
+    AnalyticsWidgetDefinition.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location_name: "Id"))
+    AnalyticsWidgetDefinition.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, required: true, location_name: "Name"))
+    AnalyticsWidgetDefinition.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsWidgetDescription, location_name: "Description"))
+    AnalyticsWidgetDefinition.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsWidgetStatus, required: true, location_name: "Status"))
+    AnalyticsWidgetDefinition.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsWidgetType, required: true, location_name: "Type"))
+    AnalyticsWidgetDefinition.add_member(:category, Shapes::ShapeRef.new(shape: AnalyticsWidgetCategory, location_name: "Category"))
+    AnalyticsWidgetDefinition.add_member(:presentation, Shapes::ShapeRef.new(shape: AnalyticsWidgetPresentation, required: true, location_name: "Presentation"))
+    AnalyticsWidgetDefinition.add_member(:metric_configuration, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricConfiguration, required: true, location_name: "MetricConfiguration"))
+    AnalyticsWidgetDefinition.add_member(:created_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTime"))
+    AnalyticsWidgetDefinition.add_member(:created_user, Shapes::ShapeRef.new(shape: CreatedByInfo, location_name: "CreatedUser"))
+    AnalyticsWidgetDefinition.add_member(:last_modified_region, Shapes::ShapeRef.new(shape: RegionName, location_name: "LastModifiedRegion"))
+    AnalyticsWidgetDefinition.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    AnalyticsWidgetDefinition.add_member(:last_modified_user, Shapes::ShapeRef.new(shape: CreatedByInfo, location_name: "LastModifiedUser"))
+    AnalyticsWidgetDefinition.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateType, location_name: "TemplateType"))
+    AnalyticsWidgetDefinition.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateVersion, location_name: "TemplateVersion"))
+    AnalyticsWidgetDefinition.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    AnalyticsWidgetDefinition.struct_class = Types::AnalyticsWidgetDefinition
+
+    AnalyticsWidgetDefinitionList.member = Shapes::ShapeRef.new(shape: AnalyticsWidgetDefinition)
+
+    AnalyticsWidgetDoubleList.member = Shapes::ShapeRef.new(shape: Double)
+
+    AnalyticsWidgetGrouping.add_member(:id, Shapes::ShapeRef.new(shape: String, location_name: "Id"))
+    AnalyticsWidgetGrouping.add_member(:display_properties, Shapes::ShapeRef.new(shape: AnalyticsWidgetGroupingDisplayProperties, location_name: "DisplayProperties"))
+    AnalyticsWidgetGrouping.struct_class = Types::AnalyticsWidgetGrouping
+
+    AnalyticsWidgetGroupingList.member = Shapes::ShapeRef.new(shape: AnalyticsWidgetGrouping)
+
+    AnalyticsWidgetMetric.add_member(:metric_definition, Shapes::ShapeRef.new(shape: AnalyticsMetricDefinition, required: true, location_name: "MetricDefinition"))
+    AnalyticsWidgetMetric.add_member(:display_properties, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricDisplayProperties, location_name: "DisplayProperties"))
+    AnalyticsWidgetMetric.add_member(:overrides, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricOverrides, location_name: "Overrides"))
+    AnalyticsWidgetMetric.add_member(:visibility, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricVisibility, location_name: "Visibility"))
+    AnalyticsWidgetMetric.struct_class = Types::AnalyticsWidgetMetric
+
+    AnalyticsWidgetMetricConfiguration.add_member(:metrics, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricList, required: true, location_name: "Metrics"))
+    AnalyticsWidgetMetricConfiguration.add_member(:data_segments, Shapes::ShapeRef.new(shape: AnalyticsDataSegmentList, location_name: "DataSegments"))
+    AnalyticsWidgetMetricConfiguration.add_member(:groupings, Shapes::ShapeRef.new(shape: AnalyticsWidgetGroupingList, location_name: "Groupings"))
+    AnalyticsWidgetMetricConfiguration.add_member(:sort_order, Shapes::ShapeRef.new(shape: AnalyticsWidgetSortOrder, location_name: "SortOrder"))
+    AnalyticsWidgetMetricConfiguration.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    AnalyticsWidgetMetricConfiguration.add_member(:default_resource_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetDefaultResourceType, location_name: "DefaultResourceType"))
+    AnalyticsWidgetMetricConfiguration.struct_class = Types::AnalyticsWidgetMetricConfiguration
+
+    AnalyticsWidgetMetricList.member = Shapes::ShapeRef.new(shape: AnalyticsWidgetMetric)
+
+    AnalyticsWidgetMetricOverrides.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, location_name: "Name"))
+    AnalyticsWidgetMetricOverrides.struct_class = Types::AnalyticsWidgetMetricOverrides
+
+    AnalyticsWidgetSearchCriteria.add_member(:or_conditions, Shapes::ShapeRef.new(shape: AnalyticsWidgetSearchCriteriaList, location_name: "OrConditions"))
+    AnalyticsWidgetSearchCriteria.add_member(:and_conditions, Shapes::ShapeRef.new(shape: AnalyticsWidgetSearchCriteriaList, location_name: "AndConditions"))
+    AnalyticsWidgetSearchCriteria.add_member(:string_condition, Shapes::ShapeRef.new(shape: StringCondition, location_name: "StringCondition"))
+    AnalyticsWidgetSearchCriteria.add_member(:date_time_condition, Shapes::ShapeRef.new(shape: DateTimeCondition, location_name: "DateTimeCondition"))
+    AnalyticsWidgetSearchCriteria.struct_class = Types::AnalyticsWidgetSearchCriteria
+
+    AnalyticsWidgetSearchCriteriaList.member = Shapes::ShapeRef.new(shape: AnalyticsWidgetSearchCriteria)
+
+    AnalyticsWidgetSearchFilter.add_member(:tag_filter, Shapes::ShapeRef.new(shape: ControlPlaneTagFilter, location_name: "TagFilter"))
+    AnalyticsWidgetSearchFilter.struct_class = Types::AnalyticsWidgetSearchFilter
+
+    AnalyticsWidgetSortOrder.add_member(:metric_alias, Shapes::ShapeRef.new(shape: MetricAlias, location_name: "MetricAlias"))
+    AnalyticsWidgetSortOrder.add_member(:direction, Shapes::ShapeRef.new(shape: AnalyticsWidgetSortDirection, location_name: "Direction"))
+    AnalyticsWidgetSortOrder.struct_class = Types::AnalyticsWidgetSortOrder
+
+    AnalyticsWidgetStringList.member = Shapes::ShapeRef.new(shape: String)
+
+    AnalyticsWidgetSummary.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "Arn"))
+    AnalyticsWidgetSummary.add_member(:id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location_name: "Id"))
+    AnalyticsWidgetSummary.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, required: true, location_name: "Name"))
+    AnalyticsWidgetSummary.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsWidgetStatus, required: true, location_name: "Status"))
+    AnalyticsWidgetSummary.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsWidgetType, required: true, location_name: "Type"))
+    AnalyticsWidgetSummary.add_member(:last_modified_region, Shapes::ShapeRef.new(shape: RegionName, location_name: "LastModifiedRegion"))
+    AnalyticsWidgetSummary.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    AnalyticsWidgetSummary.struct_class = Types::AnalyticsWidgetSummary
+
+    AnalyticsWidgetSummaryList.member = Shapes::ShapeRef.new(shape: AnalyticsWidgetSummary)
 
     AnswerMachineDetectionConfig.add_member(:enable_answer_machine_detection, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableAnswerMachineDetection"))
     AnswerMachineDetectionConfig.add_member(:await_answer_machine_prompt, Shapes::ShapeRef.new(shape: Boolean, location_name: "AwaitAnswerMachinePrompt"))
@@ -3753,6 +4090,41 @@ module Aws::Connect
     CreateAgentStatusResponse.add_member(:agent_status_id, Shapes::ShapeRef.new(shape: AgentStatusId, location_name: "AgentStatusId"))
     CreateAgentStatusResponse.struct_class = Types::CreateAgentStatusResponse
 
+    CreateAnalyticsDashboardRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    CreateAnalyticsDashboardRequest.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsDashboardName, required: true, location_name: "Name"))
+    CreateAnalyticsDashboardRequest.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsDashboardDescription, location_name: "Description"))
+    CreateAnalyticsDashboardRequest.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsDashboardStatus, required: true, location_name: "Status"))
+    CreateAnalyticsDashboardRequest.add_member(:owner_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardOwnerId, location_name: "OwnerId", metadata: {"box" => true}))
+    CreateAnalyticsDashboardRequest.add_member(:data_segments, Shapes::ShapeRef.new(shape: AnalyticsDataSegmentList, location_name: "DataSegments"))
+    CreateAnalyticsDashboardRequest.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    CreateAnalyticsDashboardRequest.add_member(:filter_options, Shapes::ShapeRef.new(shape: AnalyticsFilterOptionList, location_name: "FilterOptions"))
+    CreateAnalyticsDashboardRequest.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateType, location_name: "TemplateType"))
+    CreateAnalyticsDashboardRequest.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateVersion, location_name: "TemplateVersion", metadata: {"box" => true}))
+    CreateAnalyticsDashboardRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    CreateAnalyticsDashboardRequest.add_member(:widgets, Shapes::ShapeRef.new(shape: AnalyticsDashboardWidgetList, location_name: "Widgets"))
+    CreateAnalyticsDashboardRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateAnalyticsDashboardRequest.struct_class = Types::CreateAnalyticsDashboardRequest
+
+    CreateAnalyticsDashboardResponse.add_member(:dashboard_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "DashboardArn"))
+    CreateAnalyticsDashboardResponse.add_member(:dashboard_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location_name: "DashboardId"))
+    CreateAnalyticsDashboardResponse.struct_class = Types::CreateAnalyticsDashboardResponse
+
+    CreateAnalyticsWidgetRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    CreateAnalyticsWidgetRequest.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, required: true, location_name: "Name"))
+    CreateAnalyticsWidgetRequest.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsWidgetDescription, location_name: "Description"))
+    CreateAnalyticsWidgetRequest.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsWidgetStatus, required: true, location_name: "Status"))
+    CreateAnalyticsWidgetRequest.add_member(:presentation, Shapes::ShapeRef.new(shape: AnalyticsWidgetPresentation, required: true, location_name: "Presentation"))
+    CreateAnalyticsWidgetRequest.add_member(:metric_configuration, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricConfiguration, required: true, location_name: "MetricConfiguration"))
+    CreateAnalyticsWidgetRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    CreateAnalyticsWidgetRequest.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateType, location_name: "TemplateType"))
+    CreateAnalyticsWidgetRequest.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateVersion, location_name: "TemplateVersion", metadata: {"box" => true}))
+    CreateAnalyticsWidgetRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateAnalyticsWidgetRequest.struct_class = Types::CreateAnalyticsWidgetRequest
+
+    CreateAnalyticsWidgetResponse.add_member(:widget_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "WidgetArn"))
+    CreateAnalyticsWidgetResponse.add_member(:widget_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location_name: "WidgetId"))
+    CreateAnalyticsWidgetResponse.struct_class = Types::CreateAnalyticsWidgetResponse
+
     CreateAttachedFileRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateAttachedFileRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     CreateAttachedFileRequest.add_member(:file_use_case_type, Shapes::ShapeRef.new(shape: FileUseCaseType, required: true, location_name: "FileUseCaseType"))
@@ -4514,6 +4886,18 @@ module Aws::Connect
 
     DeleteAllEntitySessionsResponse.struct_class = Types::DeleteAllEntitySessionsResponse
 
+    DeleteAnalyticsDashboardRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    DeleteAnalyticsDashboardRequest.add_member(:dashboard_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location: "uri", location_name: "DashboardId"))
+    DeleteAnalyticsDashboardRequest.struct_class = Types::DeleteAnalyticsDashboardRequest
+
+    DeleteAnalyticsDashboardResponse.struct_class = Types::DeleteAnalyticsDashboardResponse
+
+    DeleteAnalyticsWidgetRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    DeleteAnalyticsWidgetRequest.add_member(:widget_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location: "uri", location_name: "WidgetId"))
+    DeleteAnalyticsWidgetRequest.struct_class = Types::DeleteAnalyticsWidgetRequest
+
+    DeleteAnalyticsWidgetResponse.struct_class = Types::DeleteAnalyticsWidgetResponse
+
     DeleteAttachedFileRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     DeleteAttachedFileRequest.add_member(:file_id, Shapes::ShapeRef.new(shape: FileId, required: true, location: "uri", location_name: "FileId"))
     DeleteAttachedFileRequest.add_member(:associated_resource_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location: "querystring", location_name: "associatedResourceArn"))
@@ -4751,6 +5135,20 @@ module Aws::Connect
 
     DescribeAgentStatusResponse.add_member(:agent_status, Shapes::ShapeRef.new(shape: AgentStatus, location_name: "AgentStatus"))
     DescribeAgentStatusResponse.struct_class = Types::DescribeAgentStatusResponse
+
+    DescribeAnalyticsDashboardRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    DescribeAnalyticsDashboardRequest.add_member(:dashboard_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location: "uri", location_name: "DashboardId"))
+    DescribeAnalyticsDashboardRequest.struct_class = Types::DescribeAnalyticsDashboardRequest
+
+    DescribeAnalyticsDashboardResponse.add_member(:dashboard, Shapes::ShapeRef.new(shape: AnalyticsDashboardDefinition, required: true, location_name: "Dashboard"))
+    DescribeAnalyticsDashboardResponse.struct_class = Types::DescribeAnalyticsDashboardResponse
+
+    DescribeAnalyticsWidgetRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    DescribeAnalyticsWidgetRequest.add_member(:widget_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location: "uri", location_name: "WidgetId"))
+    DescribeAnalyticsWidgetRequest.struct_class = Types::DescribeAnalyticsWidgetRequest
+
+    DescribeAnalyticsWidgetResponse.add_member(:widget, Shapes::ShapeRef.new(shape: AnalyticsWidgetDefinition, required: true, location_name: "Widget"))
+    DescribeAnalyticsWidgetResponse.struct_class = Types::DescribeAnalyticsWidgetResponse
 
     DescribeAttachedFilesConfigurationRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     DescribeAttachedFilesConfigurationRequest.add_member(:attachment_scope, Shapes::ShapeRef.new(shape: AttachmentScope, required: true, location: "uri", location_name: "AttachmentScope"))
@@ -6569,6 +6967,16 @@ module Aws::Connect
     ListAgentStatusResponse.add_member(:agent_status_summary_list, Shapes::ShapeRef.new(shape: AgentStatusSummaryList, location_name: "AgentStatusSummaryList"))
     ListAgentStatusResponse.struct_class = Types::ListAgentStatusResponse
 
+    ListAnalyticsDashboardsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    ListAnalyticsDashboardsRequest.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsDashboardType, location: "querystring", location_name: "type"))
+    ListAnalyticsDashboardsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location: "querystring", location_name: "maxResults", metadata: {"box" => true}))
+    ListAnalyticsDashboardsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListAnalyticsDashboardsRequest.struct_class = Types::ListAnalyticsDashboardsRequest
+
+    ListAnalyticsDashboardsResponse.add_member(:dashboard_summary_list, Shapes::ShapeRef.new(shape: AnalyticsDashboardSummaryList, required: true, location_name: "DashboardSummaryList"))
+    ListAnalyticsDashboardsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListAnalyticsDashboardsResponse.struct_class = Types::ListAnalyticsDashboardsResponse
+
     ListAnalyticsDataAssociationsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     ListAnalyticsDataAssociationsRequest.add_member(:data_set_id, Shapes::ShapeRef.new(shape: DataSetId, location: "querystring", location_name: "DataSetId"))
     ListAnalyticsDataAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
@@ -6587,6 +6995,16 @@ module Aws::Connect
     ListAnalyticsDataLakeDataSetsResponse.add_member(:results, Shapes::ShapeRef.new(shape: AnalyticsDataSetsResults, location_name: "Results"))
     ListAnalyticsDataLakeDataSetsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListAnalyticsDataLakeDataSetsResponse.struct_class = Types::ListAnalyticsDataLakeDataSetsResponse
+
+    ListAnalyticsWidgetsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    ListAnalyticsWidgetsRequest.add_member(:type, Shapes::ShapeRef.new(shape: AnalyticsWidgetType, location: "querystring", location_name: "type"))
+    ListAnalyticsWidgetsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location: "querystring", location_name: "maxResults", metadata: {"box" => true}))
+    ListAnalyticsWidgetsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListAnalyticsWidgetsRequest.struct_class = Types::ListAnalyticsWidgetsRequest
+
+    ListAnalyticsWidgetsResponse.add_member(:widget_summary_list, Shapes::ShapeRef.new(shape: AnalyticsWidgetSummaryList, required: true, location_name: "WidgetSummaryList"))
+    ListAnalyticsWidgetsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListAnalyticsWidgetsResponse.struct_class = Types::ListAnalyticsWidgetsResponse
 
     ListApprovedOriginsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     ListApprovedOriginsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
@@ -7482,6 +7900,13 @@ module Aws::Connect
     MetricSummary.struct_class = Types::MetricSummary
 
     MetricSummaryList.member = Shapes::ShapeRef.new(shape: MetricSummary)
+
+    MetricThreshold.add_member(:comparison, Shapes::ShapeRef.new(shape: MetricThresholdComparison, required: true, location_name: "Comparison"))
+    MetricThreshold.add_member(:threshold_value, Shapes::ShapeRef.new(shape: ThresholdValue, required: true, location_name: "ThresholdValue"))
+    MetricThreshold.add_member(:unit, Shapes::ShapeRef.new(shape: AnalyticsWidgetUnit, location_name: "Unit"))
+    MetricThreshold.struct_class = Types::MetricThreshold
+
+    MetricThresholdList.member = Shapes::ShapeRef.new(shape: MetricThreshold)
 
     MetricV2.add_member(:name, Shapes::ShapeRef.new(shape: MetricNameV2, location_name: "Name"))
     MetricV2.add_member(:threshold, Shapes::ShapeRef.new(shape: ThresholdCollections, location_name: "Threshold"))
@@ -8588,6 +9013,30 @@ module Aws::Connect
     SearchAgentStatusesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken2500, location_name: "NextToken"))
     SearchAgentStatusesResponse.add_member(:approximate_total_count, Shapes::ShapeRef.new(shape: ApproximateTotalCount, location_name: "ApproximateTotalCount"))
     SearchAgentStatusesResponse.struct_class = Types::SearchAgentStatusesResponse
+
+    SearchAnalyticsDashboardsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
+    SearchAnalyticsDashboardsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    SearchAnalyticsDashboardsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location_name: "MaxResults", metadata: {"box" => true}))
+    SearchAnalyticsDashboardsRequest.add_member(:search_filter, Shapes::ShapeRef.new(shape: AnalyticsDashboardSearchFilter, location_name: "SearchFilter"))
+    SearchAnalyticsDashboardsRequest.add_member(:search_criteria, Shapes::ShapeRef.new(shape: AnalyticsDashboardSearchCriteria, location_name: "SearchCriteria"))
+    SearchAnalyticsDashboardsRequest.struct_class = Types::SearchAnalyticsDashboardsRequest
+
+    SearchAnalyticsDashboardsResponse.add_member(:dashboards, Shapes::ShapeRef.new(shape: AnalyticsDashboardDefinitionList, required: true, location_name: "Dashboards"))
+    SearchAnalyticsDashboardsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    SearchAnalyticsDashboardsResponse.add_member(:approximate_total_count, Shapes::ShapeRef.new(shape: ApproximateTotalCount, location_name: "ApproximateTotalCount"))
+    SearchAnalyticsDashboardsResponse.struct_class = Types::SearchAnalyticsDashboardsResponse
+
+    SearchAnalyticsWidgetsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
+    SearchAnalyticsWidgetsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    SearchAnalyticsWidgetsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location_name: "MaxResults", metadata: {"box" => true}))
+    SearchAnalyticsWidgetsRequest.add_member(:search_filter, Shapes::ShapeRef.new(shape: AnalyticsWidgetSearchFilter, location_name: "SearchFilter"))
+    SearchAnalyticsWidgetsRequest.add_member(:search_criteria, Shapes::ShapeRef.new(shape: AnalyticsWidgetSearchCriteria, location_name: "SearchCriteria"))
+    SearchAnalyticsWidgetsRequest.struct_class = Types::SearchAnalyticsWidgetsRequest
+
+    SearchAnalyticsWidgetsResponse.add_member(:widgets, Shapes::ShapeRef.new(shape: AnalyticsWidgetDefinitionList, required: true, location_name: "Widgets"))
+    SearchAnalyticsWidgetsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    SearchAnalyticsWidgetsResponse.add_member(:approximate_total_count, Shapes::ShapeRef.new(shape: ApproximateTotalCount, location_name: "ApproximateTotalCount"))
+    SearchAnalyticsWidgetsResponse.struct_class = Types::SearchAnalyticsWidgetsResponse
 
     SearchAvailablePhoneNumbersRequest.add_member(:target_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "TargetArn"))
     SearchAvailablePhoneNumbersRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, location_name: "InstanceId"))
@@ -9773,6 +10222,47 @@ module Aws::Connect
     UpdateAgentStatusRequest.add_member(:display_order, Shapes::ShapeRef.new(shape: AgentStatusOrderNumber, location_name: "DisplayOrder", metadata: {"box" => true}))
     UpdateAgentStatusRequest.add_member(:reset_order_number, Shapes::ShapeRef.new(shape: Boolean, location_name: "ResetOrderNumber"))
     UpdateAgentStatusRequest.struct_class = Types::UpdateAgentStatusRequest
+
+    UpdateAnalyticsDashboardContentRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:dashboard_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location: "uri", location_name: "DashboardId"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:data_segments, Shapes::ShapeRef.new(shape: AnalyticsDataSegmentList, location_name: "DataSegments"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:filters, Shapes::ShapeRef.new(shape: AnalyticsFilterSearchCriteria, location_name: "Filters"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:filter_options, Shapes::ShapeRef.new(shape: AnalyticsFilterOptionList, location_name: "FilterOptions"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateType, location_name: "TemplateType"))
+    UpdateAnalyticsDashboardContentRequest.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsDashboardTemplateVersion, location_name: "TemplateVersion", metadata: {"box" => true}))
+    UpdateAnalyticsDashboardContentRequest.add_member(:widgets, Shapes::ShapeRef.new(shape: AnalyticsDashboardWidgetList, location_name: "Widgets"))
+    UpdateAnalyticsDashboardContentRequest.struct_class = Types::UpdateAnalyticsDashboardContentRequest
+
+    UpdateAnalyticsDashboardContentResponse.struct_class = Types::UpdateAnalyticsDashboardContentResponse
+
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:dashboard_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardId, required: true, location: "uri", location_name: "DashboardId"))
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsDashboardName, location_name: "Name"))
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsDashboardDescription, location_name: "Description"))
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsDashboardStatus, location_name: "Status"))
+    UpdateAnalyticsDashboardMetadataRequest.add_member(:owner_id, Shapes::ShapeRef.new(shape: AnalyticsDashboardOwnerId, location_name: "OwnerId", metadata: {"box" => true}))
+    UpdateAnalyticsDashboardMetadataRequest.struct_class = Types::UpdateAnalyticsDashboardMetadataRequest
+
+    UpdateAnalyticsDashboardMetadataResponse.struct_class = Types::UpdateAnalyticsDashboardMetadataResponse
+
+    UpdateAnalyticsWidgetContentRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    UpdateAnalyticsWidgetContentRequest.add_member(:widget_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location: "uri", location_name: "WidgetId"))
+    UpdateAnalyticsWidgetContentRequest.add_member(:presentation, Shapes::ShapeRef.new(shape: AnalyticsWidgetPresentation, location_name: "Presentation"))
+    UpdateAnalyticsWidgetContentRequest.add_member(:metric_configuration, Shapes::ShapeRef.new(shape: AnalyticsWidgetMetricConfiguration, location_name: "MetricConfiguration"))
+    UpdateAnalyticsWidgetContentRequest.add_member(:template_type, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateType, location_name: "TemplateType"))
+    UpdateAnalyticsWidgetContentRequest.add_member(:template_version, Shapes::ShapeRef.new(shape: AnalyticsWidgetTemplateVersion, location_name: "TemplateVersion", metadata: {"box" => true}))
+    UpdateAnalyticsWidgetContentRequest.struct_class = Types::UpdateAnalyticsWidgetContentRequest
+
+    UpdateAnalyticsWidgetContentResponse.struct_class = Types::UpdateAnalyticsWidgetContentResponse
+
+    UpdateAnalyticsWidgetMetadataRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
+    UpdateAnalyticsWidgetMetadataRequest.add_member(:widget_id, Shapes::ShapeRef.new(shape: AnalyticsWidgetId, required: true, location: "uri", location_name: "WidgetId"))
+    UpdateAnalyticsWidgetMetadataRequest.add_member(:name, Shapes::ShapeRef.new(shape: AnalyticsWidgetName, location_name: "Name"))
+    UpdateAnalyticsWidgetMetadataRequest.add_member(:description, Shapes::ShapeRef.new(shape: AnalyticsWidgetDescription, location_name: "Description"))
+    UpdateAnalyticsWidgetMetadataRequest.add_member(:status, Shapes::ShapeRef.new(shape: AnalyticsWidgetStatus, location_name: "Status"))
+    UpdateAnalyticsWidgetMetadataRequest.struct_class = Types::UpdateAnalyticsWidgetMetadataRequest
+
+    UpdateAnalyticsWidgetMetadataResponse.struct_class = Types::UpdateAnalyticsWidgetMetadataResponse
 
     UpdateAttachedFilesConfigurationRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     UpdateAttachedFilesConfigurationRequest.add_member(:attachment_scope, Shapes::ShapeRef.new(shape: AttachmentScope, required: true, location: "uri", location_name: "AttachmentScope"))
@@ -11311,6 +11801,37 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
       end)
 
+      api.add_operation(:create_analytics_dashboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAnalyticsDashboard"
+        o.http_method = "PUT"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}"
+        o.input = Shapes::ShapeRef.new(shape: CreateAnalyticsDashboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateAnalyticsDashboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:create_analytics_widget, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAnalyticsWidget"
+        o.http_method = "PUT"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}"
+        o.input = Shapes::ShapeRef.new(shape: CreateAnalyticsWidgetRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateAnalyticsWidgetResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
       api.add_operation(:create_attached_file, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateAttachedFile"
         o.http_method = "PUT"
@@ -11969,6 +12490,35 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:delete_analytics_dashboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAnalyticsDashboard"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}/{DashboardId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAnalyticsDashboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAnalyticsDashboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:delete_analytics_widget, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAnalyticsWidget"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}/{WidgetId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAnalyticsWidgetRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAnalyticsWidgetResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceInUseException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+      end)
+
       api.add_operation(:delete_attached_file, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteAttachedFile"
         o.http_method = "DELETE"
@@ -12539,6 +13089,32 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+      end)
+
+      api.add_operation(:describe_analytics_dashboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeAnalyticsDashboard"
+        o.http_method = "GET"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}/{DashboardId}"
+        o.input = Shapes::ShapeRef.new(shape: DescribeAnalyticsDashboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeAnalyticsDashboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+      end)
+
+      api.add_operation(:describe_analytics_widget, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeAnalyticsWidget"
+        o.http_method = "GET"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}/{WidgetId}"
+        o.input = Shapes::ShapeRef.new(shape: DescribeAnalyticsWidgetRequest)
+        o.output = Shapes::ShapeRef.new(shape: DescribeAnalyticsWidgetResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
       end)
@@ -13575,6 +14151,26 @@ module Aws::Connect
         )
       end)
 
+      api.add_operation(:list_analytics_dashboards, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAnalyticsDashboards"
+        o.http_method = "GET"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}"
+        o.input = Shapes::ShapeRef.new(shape: ListAnalyticsDashboardsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAnalyticsDashboardsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_analytics_data_associations, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListAnalyticsDataAssociations"
         o.http_method = "GET"
@@ -13599,6 +14195,25 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+      end)
+
+      api.add_operation(:list_analytics_widgets, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAnalyticsWidgets"
+        o.http_method = "GET"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}"
+        o.input = Shapes::ShapeRef.new(shape: ListAnalyticsWidgetsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAnalyticsWidgetsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
       end)
 
       api.add_operation(:list_approved_origins, Seahorse::Model::Operation.new.tap do |o|
@@ -15052,6 +15667,44 @@ module Aws::Connect
         )
       end)
 
+      api.add_operation(:search_analytics_dashboards, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "SearchAnalyticsDashboards"
+        o.http_method = "POST"
+        o.http_request_uri = "/search-analytics-dashboards"
+        o.input = Shapes::ShapeRef.new(shape: SearchAnalyticsDashboardsRequest)
+        o.output = Shapes::ShapeRef.new(shape: SearchAnalyticsDashboardsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:search_analytics_widgets, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "SearchAnalyticsWidgets"
+        o.http_method = "POST"
+        o.http_request_uri = "/search-analytics-widgets"
+        o.input = Shapes::ShapeRef.new(shape: SearchAnalyticsWidgetsRequest)
+        o.output = Shapes::ShapeRef.new(shape: SearchAnalyticsWidgetsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:search_available_phone_numbers, Seahorse::Model::Operation.new.tap do |o|
         o.name = "SearchAvailablePhoneNumbers"
         o.http_method = "POST"
@@ -16002,6 +16655,64 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: DuplicateResourceException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+      end)
+
+      api.add_operation(:update_analytics_dashboard_content, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAnalyticsDashboardContent"
+        o.http_method = "POST"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}/{DashboardId}/content"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAnalyticsDashboardContentRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAnalyticsDashboardContentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:update_analytics_dashboard_metadata, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAnalyticsDashboardMetadata"
+        o.http_method = "POST"
+        o.http_request_uri = "/analytics-dashboards/{InstanceId}/{DashboardId}/metadata"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAnalyticsDashboardMetadataRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAnalyticsDashboardMetadataResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: DuplicateResourceException)
+      end)
+
+      api.add_operation(:update_analytics_widget_content, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAnalyticsWidgetContent"
+        o.http_method = "POST"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}/{WidgetId}/content"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAnalyticsWidgetContentRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAnalyticsWidgetContentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:update_analytics_widget_metadata, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAnalyticsWidgetMetadata"
+        o.http_method = "POST"
+        o.http_request_uri = "/analytics-widgets/{InstanceId}/{WidgetId}/metadata"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAnalyticsWidgetMetadataRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAnalyticsWidgetMetadataResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: DuplicateResourceException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
       end)

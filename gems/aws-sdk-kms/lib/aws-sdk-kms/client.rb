@@ -2003,10 +2003,13 @@ module Aws::KMS
     #
     #       * **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the
     #         ED25519\_SHA\_512 signing algorithm requires [ `MessageType:RAW`
-    #         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType),
-    #         while ED25519\_PH\_SHA\_512 requires [ `MessageType:DIGEST`
     #         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType).
-    #         These message types cannot be used interchangeably.
+    #         The ED25519\_PH\_SHA\_512 signing algorithm accepts
+    #         `MessageType:RAW` for a full message. It also accepts
+    #         `MessageType:PRE_HASH` for the SHA-512 digest of a message. With
+    #         `MessageType:DIGEST`, ED25519\_PH\_SHA\_512 hashes the input
+    #         again. In the China Regions, ED25519\_PH\_SHA\_512 supports only
+    #         `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
     #
     #       ^
     #   * Other asymmetric elliptic curve key pairs (signing and verification)
@@ -5558,12 +5561,14 @@ module Aws::KMS
     # an asymmetric KMS key or a KMS key in a custom key store. To get the
     # type and origin of your KMS key, use the DescribeKey operation.
     #
-    # Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve
-    # (ECC) data key pair. In China Regions, you can also choose an SM2 data
-    # key pair. KMS recommends that you use ECC key pairs for signing, and
-    # use RSA and SM2 key pairs for either encryption or signing, but not
-    # both. However, KMS cannot enforce any restrictions on the use of data
-    # key pairs outside of KMS.
+    # Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or
+    # ML-DSA data key pair. In the China Regions, you can also choose an SM2
+    # data key pair. Use ECC key pairs for either ECDSA signing or ECDH key
+    # agreement, but not both. Use RSA key pairs for either encryption or
+    # signing, but not both. Use SM2 key pairs for encryption, signing, or
+    # ECDH key agreement, but only one of these purposes. However, KMS
+    # cannot enforce any restrictions on the use of data key pairs outside
+    # of KMS.
     #
     # If you are using the data key pair to encrypt data, or for any
     # operation where you don't immediately need a private key, consider
@@ -5581,9 +5586,9 @@ module Aws::KMS
     # 5280][1]. The private key is a DER-encoded PKCS8 PrivateKeyInfo, as
     # specified in [RFC 5958][2].
     #
-    # <note markdown="1"> For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
-    # contains the private key in seed format. As a result, the length of
-    # the private key is the same for all ML-KEM key pair specs.
+    # <note markdown="1"> For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8
+    # PrivateKeyInfo contains the private key in seed format. The private
+    # key length is the same for all key pair specs within each family.
     #
     #  </note>
     #
@@ -5699,13 +5704,15 @@ module Aws::KMS
     # @option params [required, String] :key_pair_spec
     #   Determines the type of data key pair that is generated.
     #
-    #   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys
-    #   to encrypt and decrypt or to sign and verify (but not both), the rule
-    #   that permits you to use ECC KMS keys only to sign and verify, and the
-    #   rule that permits you to use ML-DSA key pairs to sign and verify only
-    #   are not effective on data key pairs, which are used outside of KMS.
-    #   The SM2 key spec is only available in China Regions. The ML-KEM key
-    #   specs are not available in China Regions.
+    #   RSA KMS keys can be used for either encryption and decryption or
+    #   signing and verification. ECC KMS keys can be used for signing and
+    #   verification or, for supported key specs, key agreement. SM2 KMS keys
+    #   can be used for encryption and decryption, signing and verification,
+    #   or key agreement. Each KMS key is limited to one of these usages, but
+    #   these restrictions do not apply to data key pairs, which are used
+    #   outside of KMS. The SM2 key spec is only available in the China
+    #   Regions. The ML-KEM and ML-DSA key specs are not available in the
+    #   China Regions.
     #
     # @option params [Array<String>] :grant_tokens
     #   A list of grant tokens.
@@ -5834,7 +5841,7 @@ module Aws::KMS
     #       "EncryptionContextKey" => "EncryptionContextValue",
     #     },
     #     key_id: "KeyIdType", # required
-    #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024
+    #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024, ML_DSA_44, ML_DSA_65, ML_DSA_87
     #     grant_tokens: ["GrantTokenType"],
     #     recipient: {
     #       key_encryption_algorithm: "RSAES_OAEP_SHA_256", # accepts RSAES_OAEP_SHA_256
@@ -5849,7 +5856,7 @@ module Aws::KMS
     #   resp.private_key_plaintext #=> String
     #   resp.public_key #=> String
     #   resp.key_id #=> String
-    #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024"
+    #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024", "ML_DSA_44", "ML_DSA_65", "ML_DSA_87"
     #   resp.ciphertext_for_recipient #=> String
     #   resp.key_material_id #=> String
     #
@@ -5880,12 +5887,14 @@ module Aws::KMS
     # an asymmetric KMS key or a KMS key in a custom key store. To get the
     # type and origin of your KMS key, use the DescribeKey operation.
     #
-    # Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve
-    # (ECC) data key pair. In China Regions, you can also choose an SM2 data
-    # key pair. KMS recommends that you use ECC key pairs for signing, and
-    # use RSA and SM2 key pairs for either encryption or signing, but not
-    # both. However, KMS cannot enforce any restrictions on the use of data
-    # key pairs outside of KMS.
+    # Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or
+    # ML-DSA data key pair. In the China Regions, you can also choose an SM2
+    # data key pair. Use ECC key pairs for either ECDSA signing or ECDH key
+    # agreement, but not both. Use RSA key pairs for either encryption or
+    # signing, but not both. Use SM2 key pairs for encryption, signing, or
+    # ECDH key agreement, but only one of these purposes. However, KMS
+    # cannot enforce any restrictions on the use of data key pairs outside
+    # of KMS.
     #
     # `GenerateDataKeyPairWithoutPlaintext` returns a unique data key pair
     # for each request. The bytes in the key are not related to the caller
@@ -5893,9 +5902,9 @@ module Aws::KMS
     # a DER-encoded X.509 SubjectPublicKeyInfo, as specified in [RFC
     # 5280][1].
     #
-    # <note markdown="1"> For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
-    # contains the private key in seed format. As a result, the length of
-    # the private key is the same for all ML-KEM key pair specs.
+    # <note markdown="1"> For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8
+    # PrivateKeyInfo contains the private key in seed format. The private
+    # key length is the same for all key pair specs within each family.
     #
     #  </note>
     #
@@ -5992,13 +6001,15 @@ module Aws::KMS
     # @option params [required, String] :key_pair_spec
     #   Determines the type of data key pair that is generated.
     #
-    #   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys
-    #   to encrypt and decrypt or to sign and verify (but not both), the rule
-    #   that permits you to use ECC KMS keys only to sign and verify, and the
-    #   rule that permits you to use ML-DSA key pairs to sign and verify only
-    #   are not effective on data key pairs, which are used outside of KMS.
-    #   The SM2 key spec is only available in China Regions. The ML-KEM key
-    #   specs are not available in China Regions.
+    #   RSA KMS keys can be used for either encryption and decryption or
+    #   signing and verification. ECC KMS keys can be used for signing and
+    #   verification or, for supported key specs, key agreement. SM2 KMS keys
+    #   can be used for encryption and decryption, signing and verification,
+    #   or key agreement. Each KMS key is limited to one of these usages, but
+    #   these restrictions do not apply to data key pairs, which are used
+    #   outside of KMS. The SM2 key spec is only available in the China
+    #   Regions. The ML-KEM and ML-DSA key specs are not available in the
+    #   China Regions.
     #
     # @option params [Array<String>] :grant_tokens
     #   A list of grant tokens.
@@ -6059,7 +6070,7 @@ module Aws::KMS
     #       "EncryptionContextKey" => "EncryptionContextValue",
     #     },
     #     key_id: "KeyIdType", # required
-    #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024
+    #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024, ML_DSA_44, ML_DSA_65, ML_DSA_87
     #     grant_tokens: ["GrantTokenType"],
     #     dry_run: false,
     #   })
@@ -6069,7 +6080,7 @@ module Aws::KMS
     #   resp.private_key_ciphertext_blob #=> String
     #   resp.public_key #=> String
     #   resp.key_id #=> String
-    #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024"
+    #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024", "ML_DSA_44", "ML_DSA_65", "ML_DSA_87"
     #   resp.key_material_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairWithoutPlaintext AWS API Documentation
@@ -10486,8 +10497,9 @@ module Aws::KMS
     #   to sign. You can submit messages of up to 4096 bytes. To sign a
     #   larger message, generate a hash digest of the message, and then
     #   provide the hash digest in the `Message` parameter. To indicate
-    #   whether the message is a full message, a digest, or an ML-DSA
-    #   EXTERNAL\_MU, use the `MessageType` parameter.
+    #   whether the message is a full message, a digest, an ML-DSA
+    #   EXTERNAL\_MU, or an Ed25519ph pre-hash, use the `MessageType`
+    #   parameter.
     #
     # * Choose a signing algorithm that is compatible with the KMS key.
     #
@@ -10562,37 +10574,46 @@ module Aws::KMS
     #
     #   If you provide a message digest, use the `DIGEST` value of
     #   `MessageType` to prevent the digest from being hashed again while
-    #   signing.
+    #   signing. For ED25519\_PH\_SHA\_512, provide the SHA-512 digest and use
+    #   the `PRE_HASH` value instead.
     #
     # @option params [String] :message_type
     #   Tells KMS whether the value of the `Message` parameter should be
     #   hashed as part of the signing algorithm. Use `RAW` for unhashed
     #   messages; use `DIGEST` for message digests, which are already hashed;
     #   use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing
-    #   as defined in NIST FIPS 204 Section 6.2.
+    #   as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the
+    #   64-byte SHA-512 digest of a message used in ED25519\_PH\_SHA\_512
+    #   (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
     #
     #   When the value of `MessageType` is `RAW`, KMS uses the standard
     #   signing algorithm, which begins with a hash function. When the value
     #   is `DIGEST`, KMS skips the hashing step in the signing algorithm. When
     #   the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the
     #   public key hash and the message done in the ML-DSA signing algorithm.
+    #   When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the
+    #   message done in the HashEdDSA signing algorithm.
     #
-    #   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-    #   `Message` parameter is a message digest. If you use the `DIGEST` value
-    #   with an unhashed message, the security of the signing operation can be
-    #   compromised.
+    #   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+    #   value of the `Message` parameter is a message digest. If you use the
+    #   `DIGEST` value with an unhashed message, the security of the signing
+    #   operation can be compromised.
     #
     #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
     #
-    #   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+    #   * The ED25519\_SHA\_512 signing algorithm requires `MessageType:RAW`.
     #
-    #   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-    #     `MessageType:DIGEST`
+    #   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+    #     `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for
+    #     the 64-byte SHA-512 digest of a message. Both produce the same
+    #     standard HashEdDSA signature. Use `PRE_HASH` to sign messages larger
+    #     than 4096 bytes.
     #
     #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
     #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
     #   in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means the input is
-    #   hashed twice: once by you and once by KMS.
+    #   hashed twice: once by you and once by KMS. To sign a SHA-512 digest
+    #   without hashing it again, use `MessageType:PRE_HASH`.
     #
     #   When the value of `MessageType` is `DIGEST`, the length of the
     #   `Message` value must match the length of hashed messages for the
@@ -10600,6 +10621,11 @@ module Aws::KMS
     #
     #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
     #   `Message` value must be 64 bytes.
+    #
+    #   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+    #   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+    #   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512 supports
+    #   only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
     #
     #   You can submit a message digest and omit the `MessageType` or specify
     #   `RAW` so the digest is hashed again while signing. However, this can
@@ -10712,7 +10738,7 @@ module Aws::KMS
     #   resp = client.sign({
     #     key_id: "KeyIdType", # required
     #     message: "data", # required
-    #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU
+    #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU, PRE_HASH
     #     grant_tokens: ["GrantTokenType"],
     #     signing_algorithm: "RSASSA_PSS_SHA_256", # required, accepts RSASSA_PSS_SHA_256, RSASSA_PSS_SHA_384, RSASSA_PSS_SHA_512, RSASSA_PKCS1_V1_5_SHA_256, RSASSA_PKCS1_V1_5_SHA_384, RSASSA_PKCS1_V1_5_SHA_512, ECDSA_SHA_256, ECDSA_SHA_384, ECDSA_SHA_512, SM2DSA, ML_DSA_SHAKE_256, ED25519_SHA_512, ED25519_PH_SHA_512
     #     dry_run: false,
@@ -11769,7 +11795,8 @@ module Aws::KMS
     # @option params [required, String, StringIO, File] :message
     #   Specifies the message that was signed. You can submit a raw message of
     #   up to 4096 bytes, or a hash digest of the message. If you submit a
-    #   digest, use the `MessageType` parameter with a value of `DIGEST`.
+    #   digest, use the `MessageType` parameter with a value of `DIGEST`, or
+    #   `PRE_HASH` for ED25519\_PH\_SHA\_512.
     #
     #   If the message specified here is different from the message that was
     #   signed, the signature verification fails. A message and its hash
@@ -11780,30 +11807,38 @@ module Aws::KMS
     #   hashed as part of the signing algorithm. Use `RAW` for unhashed
     #   messages; use `DIGEST` for message digests, which are already hashed;
     #   use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing
-    #   as defined in NIST FIPS 204 Section 6.2.
+    #   as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the
+    #   64-byte SHA-512 digest of a message used in ED25519\_PH\_SHA\_512
+    #   (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
     #
     #   When the value of `MessageType` is `RAW`, KMS uses the standard
     #   signing algorithm, which begins with a hash function. When the value
     #   is `DIGEST`, KMS skips the hashing step in the signing algorithm. When
     #   the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the
     #   public key hash and the message done in the ML-DSA signing algorithm.
+    #   When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the
+    #   message done in the HashEdDSA signing algorithm.
     #
-    #   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-    #   `Message` parameter is a message digest. If you use the `DIGEST` value
-    #   with an unhashed message, the security of the signing operation can be
-    #   compromised.
+    #   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+    #   value of the `Message` parameter is a message digest. If you use the
+    #   `DIGEST` value with an unhashed message, the security of the signing
+    #   operation can be compromised.
     #
     #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
     #
-    #   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+    #   * The ED25519\_SHA\_512 signing algorithm requires `MessageType:RAW`.
     #
-    #   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-    #     `MessageType:DIGEST`
+    #   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+    #     `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for
+    #     the 64-byte SHA-512 digest of a message. Both verify the same
+    #     standard HashEdDSA signature. Use `PRE_HASH` to verify signatures
+    #     over messages larger than 4096 bytes.
     #
     #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
     #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
     #   in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means the input is
-    #   hashed twice: once by you and once by KMS.
+    #   hashed twice: once by you and once by KMS. To verify a signature over
+    #   a SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.
     #
     #   When the value of `MessageType` is `DIGEST`, the length of the
     #   `Message` value must match the length of hashed messages for the
@@ -11811,6 +11846,11 @@ module Aws::KMS
     #
     #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
     #   `Message` value must be 64 bytes.
+    #
+    #   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+    #   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+    #   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512 supports
+    #   only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
     #
     #   You can submit a message digest and omit the `MessageType` or specify
     #   `RAW` so the digest is hashed again while signing. However, if the
@@ -11924,7 +11964,7 @@ module Aws::KMS
     #   resp = client.verify({
     #     key_id: "KeyIdType", # required
     #     message: "data", # required
-    #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU
+    #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU, PRE_HASH
     #     signature: "data", # required
     #     signing_algorithm: "RSASSA_PSS_SHA_256", # required, accepts RSASSA_PSS_SHA_256, RSASSA_PSS_SHA_384, RSASSA_PSS_SHA_512, RSASSA_PKCS1_V1_5_SHA_256, RSASSA_PKCS1_V1_5_SHA_384, RSASSA_PKCS1_V1_5_SHA_512, ECDSA_SHA_256, ECDSA_SHA_384, ECDSA_SHA_512, SM2DSA, ML_DSA_SHAKE_256, ED25519_SHA_512, ED25519_PH_SHA_512
     #     grant_tokens: ["GrantTokenType"],
@@ -12104,7 +12144,7 @@ module Aws::KMS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-kms'
-      context[:gem_version] = '1.148.0'
+      context[:gem_version] = '1.149.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

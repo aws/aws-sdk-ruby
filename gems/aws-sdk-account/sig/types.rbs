@@ -12,11 +12,13 @@ module Aws::Account
       attr_accessor account_id: ::String
       attr_accessor primary_email: ::String
       attr_accessor otp: ::String
-      SENSITIVE: [:primary_email, :otp]
+      attr_accessor requester_comment: ::String
+      SENSITIVE: [:primary_email, :otp, :requester_comment]
     end
 
     class AcceptPrimaryEmailUpdateResponse
-      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
+      attr_accessor mpa_session_arn: ::String
       SENSITIVE: []
     end
 
@@ -33,6 +35,18 @@ module Aws::Account
       attr_accessor phone_number: ::String
       attr_accessor alternate_contact_type: ("BILLING" | "OPERATIONS" | "SECURITY")
       SENSITIVE: [:name, :title, :email_address, :phone_number]
+    end
+
+    class ConfigurationRequestDetails
+      attr_accessor current_team_session_arn: ::String
+      attr_accessor new_team_session_arn: ::String
+      attr_accessor operation: ("PutMpaConfiguration" | "DeleteMpaConfiguration")
+      attr_accessor status: ("PENDING" | "APPROVED" | "FAILED" | "CANCELLED")
+      attr_accessor requested_team_arn: ::String
+      attr_accessor requested_protected_actions_version: ("V1")
+      attr_accessor started_at: ::Time
+      attr_accessor completed_at: ::Time
+      SENSITIVE: []
     end
 
     class ConflictException
@@ -60,6 +74,17 @@ module Aws::Account
     class DeleteAlternateContactRequest
       attr_accessor alternate_contact_type: ("BILLING" | "OPERATIONS" | "SECURITY")
       attr_accessor account_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteMpaConfigurationRequest
+      attr_accessor client_token: ::String
+      attr_accessor requester_comment: ::String
+      SENSITIVE: [:requester_comment]
+    end
+
+    class DeleteMpaConfigurationResponse
+      attr_accessor mpa_session_arn: ::String
       SENSITIVE: []
     end
 
@@ -121,6 +146,16 @@ module Aws::Account
       SENSITIVE: []
     end
 
+    class GetMpaConfigurationRequest < Aws::EmptyStructure
+    end
+
+    class GetMpaConfigurationResponse
+      attr_accessor mpa_approval_team_arn: ::String
+      attr_accessor protected_actions_version: ("V1")
+      attr_accessor configuration_request: Types::ConfigurationRequestDetails
+      SENSITIVE: []
+    end
+
     class GetPrimaryEmailRequest
       attr_accessor account_id: ::String
       SENSITIVE: []
@@ -137,8 +172,9 @@ module Aws::Account
     end
 
     class GetPrimaryEmailUpdateStatusResponse
-      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
       attr_accessor updated_at: ::Time
+      attr_accessor mpa_status: Types::PrimaryEmailMpaStatus
       SENSITIVE: []
     end
 
@@ -174,6 +210,12 @@ module Aws::Account
       SENSITIVE: []
     end
 
+    class PrimaryEmailMpaStatus
+      attr_accessor session_arn: ::String
+      attr_accessor status: ("PENDING_APPROVAL" | "APPROVED" | "CANCELLED" | "FAILED")
+      SENSITIVE: []
+    end
+
     class PutAccountNameRequest
       attr_accessor account_name: ::String
       attr_accessor account_id: ::String
@@ -193,6 +235,20 @@ module Aws::Account
     class PutContactInformationRequest
       attr_accessor contact_information: Types::ContactInformation
       attr_accessor account_id: ::String
+      SENSITIVE: []
+    end
+
+    class PutMpaConfigurationRequest
+      attr_accessor mpa_approval_team_arn: ::String
+      attr_accessor protected_actions_version: ("V1")
+      attr_accessor client_token: ::String
+      attr_accessor requester_comment: ::String
+      SENSITIVE: [:requester_comment]
+    end
+
+    class PutMpaConfigurationResponse
+      attr_accessor current_team_session_arn: ::String
+      attr_accessor new_team_session_arn: ::String
       SENSITIVE: []
     end
 
@@ -231,7 +287,7 @@ module Aws::Account
     end
 
     class StartPrimaryEmailUpdateResponse
-      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+      attr_accessor status: ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
       SENSITIVE: []
     end
 

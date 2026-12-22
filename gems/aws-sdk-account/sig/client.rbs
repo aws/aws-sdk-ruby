@@ -81,13 +81,15 @@ module Aws
 
       interface _AcceptPrimaryEmailUpdateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AcceptPrimaryEmailUpdateResponse]
-        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
+        def mpa_session_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#accept_primary_email_update-instance_method
       def accept_primary_email_update: (
-                                         account_id: ::String,
+                                         ?account_id: ::String,
                                          primary_email: ::String,
-                                         otp: ::String
+                                         otp: ::String,
+                                         ?requester_comment: ::String
                                        ) -> _AcceptPrimaryEmailUpdateResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptPrimaryEmailUpdateResponseSuccess
 
@@ -97,6 +99,17 @@ module Aws
                                       ?account_id: ::String
                                     ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _DeleteMpaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteMpaConfigurationResponse]
+        def mpa_session_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#delete_mpa_configuration-instance_method
+      def delete_mpa_configuration: (
+                                      ?client_token: ::String,
+                                      ?requester_comment: ::String
+                                    ) -> _DeleteMpaConfigurationResponseSuccess
+                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteMpaConfigurationResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#disable_region-instance_method
       def disable_region: (
@@ -158,20 +171,32 @@ module Aws
                                              ) -> _GetGovCloudAccountInformationResponseSuccess
                                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetGovCloudAccountInformationResponseSuccess
 
+      interface _GetMpaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetMpaConfigurationResponse]
+        def mpa_approval_team_arn: () -> ::String
+        def protected_actions_version: () -> ("V1")
+        def configuration_request: () -> Types::ConfigurationRequestDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#get_mpa_configuration-instance_method
+      def get_mpa_configuration: (
+                                 ) -> _GetMpaConfigurationResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetMpaConfigurationResponseSuccess
+
       interface _GetPrimaryEmailResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetPrimaryEmailResponse]
         def primary_email: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#get_primary_email-instance_method
       def get_primary_email: (
-                               account_id: ::String
+                               ?account_id: ::String
                              ) -> _GetPrimaryEmailResponseSuccess
-                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPrimaryEmailResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPrimaryEmailResponseSuccess
 
       interface _GetPrimaryEmailUpdateStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetPrimaryEmailUpdateStatusResponse]
-        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
         def updated_at: () -> ::Time
+        def mpa_status: () -> Types::PrimaryEmailMpaStatus
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#get_primary_email_update_status-instance_method
       def get_primary_email_update_status: (
@@ -243,6 +268,20 @@ module Aws
                                    ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _PutMpaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutMpaConfigurationResponse]
+        def current_team_session_arn: () -> ::String
+        def new_team_session_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#put_mpa_configuration-instance_method
+      def put_mpa_configuration: (
+                                   mpa_approval_team_arn: ::String,
+                                   protected_actions_version: ("V1"),
+                                   ?client_token: ::String,
+                                   ?requester_comment: ::String
+                                 ) -> _PutMpaConfigurationResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutMpaConfigurationResponseSuccess
+
       interface _SendPhoneNumberVerificationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SendPhoneNumberVerificationResponse]
         def status: () -> ("PENDING" | "VERIFIED" | "UNVERIFIED" | "NOT_SUPPORTED")
@@ -255,11 +294,11 @@ module Aws
 
       interface _StartPrimaryEmailUpdateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartPrimaryEmailUpdateResponse]
-        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED")
+        def status: () -> ("PENDING" | "ACCEPTED" | "COMPLETED" | "FAILED" | "PENDING_APPROVAL")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Account/Client.html#start_primary_email_update-instance_method
       def start_primary_email_update: (
-                                        account_id: ::String,
+                                        ?account_id: ::String,
                                         primary_email: ::String
                                       ) -> _StartPrimaryEmailUpdateResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPrimaryEmailUpdateResponseSuccess

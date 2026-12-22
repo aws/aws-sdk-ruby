@@ -11759,7 +11759,7 @@ module Aws
                                                 }
                                               ],
                                               ?locale: ::String,
-                                              ?resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall"),
+                                              ?resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall" | "nlb"),
                                               ?max_results: ::Integer,
                                               ?next_token: ::String
                                             ) -> _GetIpamPolicyAllocationRulesResponseSuccess
@@ -13355,7 +13355,7 @@ module Aws
                                                  ?dry_run: bool,
                                                  ipam_policy_id: ::String,
                                                  locale: ::String,
-                                                 resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall"),
+                                                 resource_type: ("alb" | "eip" | "rds" | "rnat" | "lambda-network-connector" | "igw-firewall" | "nlb"),
                                                  ?allocation_rules: Array[
                                                    {
                                                      source_ipam_pool_id: ::String?

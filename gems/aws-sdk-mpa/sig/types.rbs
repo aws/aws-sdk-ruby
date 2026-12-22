@@ -101,6 +101,11 @@ module Aws::MPA
     class DeleteInactiveApprovalTeamVersionResponse < Aws::EmptyStructure
     end
 
+    class DeletionFailureDetail
+      attr_accessor service_name: ::String
+      SENSITIVE: []
+    end
+
     class Filter
       attr_accessor field_name: ("ActionName" | "ApprovalTeamName" | "VotingTime" | "Vote" | "SessionStatus" | "InitiationTime")
       attr_accessor operator: ("EQ" | "NE" | "GT" | "LT" | "GTE" | "LTE" | "CONTAINS" | "NOT_CONTAINS" | "BETWEEN")
@@ -122,13 +127,14 @@ module Aws::MPA
       attr_accessor description: ::String
       attr_accessor name: ::String
       attr_accessor status: ("ACTIVE" | "INACTIVE" | "DELETING" | "PENDING")
-      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
+      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_LOCKING" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
       attr_accessor status_message: ::String
       attr_accessor update_session_arn: ::String
       attr_accessor version_id: ::String
       attr_accessor policies: ::Array[Types::PolicyReference]
       attr_accessor last_update_time: ::Time
       attr_accessor pending_update: Types::PendingUpdate
+      attr_accessor deletion_failure_details: ::Array[Types::DeletionFailureDetail]
       SENSITIVE: [:description]
     end
 
@@ -317,7 +323,7 @@ module Aws::MPA
       attr_accessor name: ::String
       attr_accessor description: ::String
       attr_accessor status: ("ACTIVE" | "INACTIVE" | "DELETING" | "PENDING")
-      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
+      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_LOCKING" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
       attr_accessor status_message: ::String
       SENSITIVE: [:description]
     end
@@ -442,7 +448,7 @@ module Aws::MPA
       attr_accessor approval_strategy: Types::ApprovalStrategyResponse
       attr_accessor number_of_approvers: ::Integer
       attr_accessor status: ("ACTIVE" | "INACTIVE" | "DELETING" | "PENDING")
-      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
+      attr_accessor status_code: ("VALIDATING" | "PENDING_ACTIVATION" | "FAILED_VALIDATION" | "FAILED_ACTIVATION" | "UPDATE_PENDING_APPROVAL" | "UPDATE_PENDING_ACTIVATION" | "UPDATE_FAILED_APPROVAL" | "UPDATE_FAILED_ACTIVATION" | "UPDATE_FAILED_VALIDATION" | "DELETE_PENDING_LOCKING" | "DELETE_PENDING_APPROVAL" | "DELETE_FAILED_APPROVAL" | "DELETE_FAILED_VALIDATION")
       attr_accessor status_message: ::String
       attr_accessor approvers: ::Array[Types::GetApprovalTeamResponseApprover]
       attr_accessor update_initiation_time: ::Time

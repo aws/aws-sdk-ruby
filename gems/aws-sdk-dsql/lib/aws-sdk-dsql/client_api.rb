@@ -36,6 +36,7 @@ module Aws::DSQL
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     CreateClusterInput = Shapes::StructureShape.new(name: 'CreateClusterInput')
     CreateClusterOutput = Shapes::StructureShape.new(name: 'CreateClusterOutput')
+    CreateClusterVersionEntry = Shapes::StructureShape.new(name: 'CreateClusterVersionEntry')
     CreateStreamInput = Shapes::StructureShape.new(name: 'CreateStreamInput')
     CreateStreamOutput = Shapes::StructureShape.new(name: 'CreateStreamOutput')
     CreationProgressPercent = Shapes::IntegerShape.new(name: 'CreationProgressPercent')
@@ -46,10 +47,14 @@ module Aws::DSQL
     DeleteStreamInput = Shapes::StructureShape.new(name: 'DeleteStreamInput')
     DeleteStreamOutput = Shapes::StructureShape.new(name: 'DeleteStreamOutput')
     DeletionProtectionEnabled = Shapes::BooleanShape.new(name: 'DeletionProtectionEnabled')
+    EarlyAccessFeature = Shapes::StringShape.new(name: 'EarlyAccessFeature')
+    EarlyAccessFeatureList = Shapes::ListShape.new(name: 'EarlyAccessFeatureList')
     EncryptionDetails = Shapes::StructureShape.new(name: 'EncryptionDetails')
     EncryptionStatus = Shapes::StringShape.new(name: 'EncryptionStatus')
     EncryptionType = Shapes::StringShape.new(name: 'EncryptionType')
     Endpoint = Shapes::StringShape.new(name: 'Endpoint')
+    EphemeralDetails = Shapes::StructureShape.new(name: 'EphemeralDetails')
+    EphemeralDuration = Shapes::StringShape.new(name: 'EphemeralDuration')
     GetClusterInput = Shapes::StructureShape.new(name: 'GetClusterInput')
     GetClusterOutput = Shapes::StructureShape.new(name: 'GetClusterOutput')
     GetClusterPolicyInput = Shapes::StructureShape.new(name: 'GetClusterPolicyInput')
@@ -78,6 +83,7 @@ module Aws::DSQL
     MetricGroupResponse = Shapes::StructureShape.new(name: 'MetricGroupResponse')
     MetricGroupResponseList = Shapes::ListShape.new(name: 'MetricGroupResponseList')
     MultiRegionProperties = Shapes::StructureShape.new(name: 'MultiRegionProperties')
+    MvrVersion = Shapes::StringShape.new(name: 'MvrVersion')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     PointInTimeSource = Shapes::StructureShape.new(name: 'PointInTimeSource')
     PointInTimeSourceDetails = Shapes::StructureShape.new(name: 'PointInTimeSourceDetails')
@@ -122,6 +128,12 @@ module Aws::DSQL
     ValidationExceptionField = Shapes::StructureShape.new(name: 'ValidationExceptionField')
     ValidationExceptionFieldList = Shapes::ListShape.new(name: 'ValidationExceptionFieldList')
     ValidationExceptionReason = Shapes::StringShape.new(name: 'ValidationExceptionReason')
+    VersionAction = Shapes::StringShape.new(name: 'VersionAction')
+    VersionEntryResponse = Shapes::StructureShape.new(name: 'VersionEntryResponse')
+    VersionEntryResponseList = Shapes::ListShape.new(name: 'VersionEntryResponseList')
+    VersionEntryResponseStatusReasonString = Shapes::StringShape.new(name: 'VersionEntryResponseStatusReasonString')
+    VersionList = Shapes::ListShape.new(name: 'VersionList')
+    VersionStatus = Shapes::StringShape.new(name: 'VersionStatus')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
@@ -164,6 +176,9 @@ module Aws::DSQL
     CreateClusterInput.add_member(:source, Shapes::ShapeRef.new(shape: ClusterSource, location_name: "source"))
     CreateClusterInput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupRequestList, location_name: "metricGroups"))
     CreateClusterInput.add_member(:bypass_policy_lockout_safety_check, Shapes::ShapeRef.new(shape: BypassPolicyLockoutSafetyCheck, location_name: "bypassPolicyLockoutSafetyCheck"))
+    CreateClusterInput.add_member(:ephemeral, Shapes::ShapeRef.new(shape: EphemeralDuration, location_name: "ephemeral"))
+    CreateClusterInput.add_member(:early_access, Shapes::ShapeRef.new(shape: EarlyAccessFeatureList, location_name: "earlyAccess"))
+    CreateClusterInput.add_member(:versions, Shapes::ShapeRef.new(shape: VersionList, location_name: "versions"))
     CreateClusterInput.struct_class = Types::CreateClusterInput
 
     CreateClusterOutput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location_name: "identifier"))
@@ -177,7 +192,13 @@ module Aws::DSQL
     CreateClusterOutput.add_member(:recovery_details, Shapes::ShapeRef.new(shape: RecoveryDetails, location_name: "recoveryDetails"))
     CreateClusterOutput.add_member(:source, Shapes::ShapeRef.new(shape: ClusterSourceDetails, location_name: "source"))
     CreateClusterOutput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupResponseList, location_name: "metricGroups"))
+    CreateClusterOutput.add_member(:versions, Shapes::ShapeRef.new(shape: VersionEntryResponseList, location_name: "versions"))
+    CreateClusterOutput.add_member(:ephemeral, Shapes::ShapeRef.new(shape: EphemeralDetails, location_name: "ephemeral"))
+    CreateClusterOutput.add_member(:early_access, Shapes::ShapeRef.new(shape: EarlyAccessFeatureList, location_name: "earlyAccess"))
     CreateClusterOutput.struct_class = Types::CreateClusterOutput
+
+    CreateClusterVersionEntry.add_member(:version, Shapes::ShapeRef.new(shape: MvrVersion, required: true, location_name: "version"))
+    CreateClusterVersionEntry.struct_class = Types::CreateClusterVersionEntry
 
     CreateStreamInput.add_member(:cluster_identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location: "uri", location_name: "clusterIdentifier"))
     CreateStreamInput.add_member(:target_definition, Shapes::ShapeRef.new(shape: TargetDefinition, required: true, location_name: "targetDefinition"))
@@ -226,10 +247,15 @@ module Aws::DSQL
     DeleteStreamOutput.add_member(:creation_time, Shapes::ShapeRef.new(shape: StreamCreationTime, required: true, location_name: "creationTime"))
     DeleteStreamOutput.struct_class = Types::DeleteStreamOutput
 
+    EarlyAccessFeatureList.member = Shapes::ShapeRef.new(shape: EarlyAccessFeature)
+
     EncryptionDetails.add_member(:encryption_type, Shapes::ShapeRef.new(shape: EncryptionType, required: true, location_name: "encryptionType"))
     EncryptionDetails.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "kmsKeyArn"))
     EncryptionDetails.add_member(:encryption_status, Shapes::ShapeRef.new(shape: EncryptionStatus, required: true, location_name: "encryptionStatus"))
     EncryptionDetails.struct_class = Types::EncryptionDetails
+
+    EphemeralDetails.add_member(:cluster_will_be_deleted_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "clusterWillBeDeletedAt"))
+    EphemeralDetails.struct_class = Types::EphemeralDetails
 
     GetClusterInput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location: "uri", location_name: "identifier"))
     GetClusterInput.add_member(:include_deleted, Shapes::ShapeRef.new(shape: IncludeDeleted, location: "querystring", location_name: "include-deleted"))
@@ -250,6 +276,9 @@ module Aws::DSQL
     GetClusterOutput.add_member(:creation_progress_percent, Shapes::ShapeRef.new(shape: CreationProgressPercent, location_name: "creationProgressPercent"))
     GetClusterOutput.add_member(:status_reason, Shapes::ShapeRef.new(shape: ClusterStatusReason, location_name: "statusReason"))
     GetClusterOutput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupResponseList, location_name: "metricGroups"))
+    GetClusterOutput.add_member(:versions, Shapes::ShapeRef.new(shape: VersionEntryResponseList, location_name: "versions"))
+    GetClusterOutput.add_member(:ephemeral, Shapes::ShapeRef.new(shape: EphemeralDetails, location_name: "ephemeral"))
+    GetClusterOutput.add_member(:early_access, Shapes::ShapeRef.new(shape: EarlyAccessFeatureList, location_name: "earlyAccess"))
     GetClusterOutput.struct_class = Types::GetClusterOutput
 
     GetClusterPolicyInput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location: "uri", location_name: "identifier"))
@@ -438,6 +467,16 @@ module Aws::DSQL
     ValidationExceptionField.struct_class = Types::ValidationExceptionField
 
     ValidationExceptionFieldList.member = Shapes::ShapeRef.new(shape: ValidationExceptionField)
+
+    VersionEntryResponse.add_member(:version, Shapes::ShapeRef.new(shape: MvrVersion, required: true, location_name: "version"))
+    VersionEntryResponse.add_member(:action, Shapes::ShapeRef.new(shape: VersionAction, required: true, location_name: "action"))
+    VersionEntryResponse.add_member(:status, Shapes::ShapeRef.new(shape: VersionStatus, required: true, location_name: "status"))
+    VersionEntryResponse.add_member(:status_reason, Shapes::ShapeRef.new(shape: VersionEntryResponseStatusReasonString, location_name: "statusReason"))
+    VersionEntryResponse.struct_class = Types::VersionEntryResponse
+
+    VersionEntryResponseList.member = Shapes::ShapeRef.new(shape: VersionEntryResponse)
+
+    VersionList.member = Shapes::ShapeRef.new(shape: CreateClusterVersionEntry)
 
 
     # @api private

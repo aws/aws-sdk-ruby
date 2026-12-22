@@ -55,7 +55,7 @@ module Aws::WellArchitected
   autoload :EndpointProvider, 'aws-sdk-wellarchitected/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-wellarchitected/endpoints'
 
-  GEM_VERSION = '1.90.0'
+  GEM_VERSION = '1.91.0'
 
 end
 

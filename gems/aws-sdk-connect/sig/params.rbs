@@ -85,6 +85,246 @@ module Aws
       config: Params::outbound_strategy_config?
     }
 
+      type analytics_filter_search_criteria = {
+      or_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          number_condition: {
+            key: ::String,
+            comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "BETWEEN" | "EQUAL"),
+            values: Array[::Float],
+            filter_key_type: ::String?,
+            unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")?
+          }?,
+          string_condition: {
+            key: ::String,
+            comparison: ("MATCHES_ANY" | "NOT_EXISTS"),
+            values: Array[::String]?,
+            filter_key_type: ::String?
+          }?,
+          boolean_condition: {
+            key: ::String,
+            comparison: ("IS_TRUE" | "IS_FALSE")
+          }?,
+          metric_condition: {
+            metric_alias: ::String,
+            comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "EQUAL" | "NOT_APPLICABLE"),
+            values: Array[::Float]?
+          }?,
+          tag_condition: {
+            resource_type: ::String,
+            values: Array[
+              {
+                key: ::String,
+                value: ::String
+              }
+            ]?
+          }?
+        }
+      ]?,
+      and_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          number_condition: {
+            key: ::String,
+            comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "BETWEEN" | "EQUAL"),
+            values: Array[::Float],
+            filter_key_type: ::String?,
+            unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")?
+          }?,
+          string_condition: {
+            key: ::String,
+            comparison: ("MATCHES_ANY" | "NOT_EXISTS"),
+            values: Array[::String]?,
+            filter_key_type: ::String?
+          }?,
+          boolean_condition: {
+            key: ::String,
+            comparison: ("IS_TRUE" | "IS_FALSE")
+          }?,
+          metric_condition: {
+            metric_alias: ::String,
+            comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "EQUAL" | "NOT_APPLICABLE"),
+            values: Array[::Float]?
+          }?,
+          tag_condition: {
+            resource_type: ::String,
+            values: Array[
+              {
+                key: ::String,
+                value: ::String
+              }
+            ]?
+          }?
+        }
+      ]?,
+      number_condition: {
+        key: ::String,
+        comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "BETWEEN" | "EQUAL"),
+        values: Array[::Float],
+        filter_key_type: ::String?,
+        unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")?
+      }?,
+      string_condition: {
+        key: ::String,
+        comparison: ("MATCHES_ANY" | "NOT_EXISTS"),
+        values: Array[::String]?,
+        filter_key_type: ::String?
+      }?,
+      boolean_condition: {
+        key: ::String,
+        comparison: ("IS_TRUE" | "IS_FALSE")
+      }?,
+      metric_condition: {
+        metric_alias: ::String,
+        comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL" | "EQUAL" | "NOT_APPLICABLE"),
+        values: Array[::Float]?
+      }?,
+      tag_condition: {
+        resource_type: ::String,
+        values: Array[
+          {
+            key: ::String,
+            value: ::String
+          }
+        ]?
+      }?
+    }
+
+      type analytics_data_segment = {
+      id: ::String?,
+      time_range: {
+        start: ::String,
+        end: ::String?,
+        timezone: ::String?
+      }?,
+      filters: Params::analytics_filter_search_criteria?
+    }
+
+      type analytics_metric_configuration_overrides = {
+      sort_order: {
+        metric_alias: ::String?,
+        direction: ("ASC" | "DESC")?
+      }?,
+      filters: Params::analytics_filter_search_criteria?
+    }
+
+      type analytics_dashboard_metric_configuration = {
+      data_segments: Array[
+        Params::analytics_data_segment
+      ]?,
+      groupings: Array[
+        {
+          id: ::String?,
+          display_properties: ::String?
+        }
+      ]?,
+      metrics: Array[
+        Params::analytics_widget_metric
+      ]?,
+      sort_order: {
+        metric_alias: ::String?,
+        direction: ("ASC" | "DESC")?
+      }?,
+      filters: Params::analytics_filter_search_criteria?,
+      default_resource_type: ::String?,
+      overrides: Params::analytics_metric_configuration_overrides?
+    }
+
+      type analytics_dashboard_widget = {
+      id: ::String?,
+      name: ::String?,
+      description: ::String?,
+      presentation: ::String?,
+      filter_options: Array[
+        {
+          id: ::String?
+        }
+      ]?,
+      metric_configuration: Params::analytics_dashboard_metric_configuration?,
+      template_type: ::String?,
+      template_version: ::Integer?,
+      ref_id: ::String?,
+      overrides: ::String?
+    }
+
+      type analytics_metric_definition = {
+      metric_id: ::String?,
+      metric_expression: ::String?,
+      metric_expression_components: Array[
+        Params::analytics_metric_expression_component
+      ]?,
+      segment_id: ::String?,
+      alias: ::String?,
+      metric_filters: Array[
+        {
+          metric_filter_key: ::String?,
+          metric_filter_values: Array[::String]?,
+          negate: bool?
+        }
+      ]?,
+      thresholds: Array[
+        {
+          comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER"),
+          threshold_value: ::Float,
+          unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")?
+        }
+      ]?
+    }
+
+      type analytics_widget_metric = {
+      metric_definition: Params::analytics_metric_definition,
+      display_properties: ::String?,
+      overrides: {
+        name: ::String?
+      }?,
+      visibility: ::String?
+    }
+
+      type analytics_metric_expression_component = {
+      metric_id: ::String?,
+      segment_id: ::String?,
+      alias: ::String?,
+      thresholds: Array[
+        {
+          comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER"),
+          threshold_value: ::Float,
+          unit: ("SECONDS" | "MINUTES" | "HOURS" | "DAYS")?
+        }
+      ]?,
+      metric_filters: Array[
+        {
+          metric_filter_key: ::String?,
+          metric_filter_values: Array[::String]?,
+          negate: bool?
+        }
+      ]?,
+      drop_last_grouping: bool?
+    }
+
+      type analytics_widget_metric_configuration = {
+      metrics: Array[
+        Params::analytics_widget_metric
+      ],
+      data_segments: Array[
+        Params::analytics_data_segment
+      ]?,
+      groupings: Array[
+        {
+          id: ::String?,
+          display_properties: ::String?
+        }
+      ]?,
+      sort_order: {
+        metric_alias: ::String?,
+        direction: ("ASC" | "DESC")?
+      }?,
+      filters: Params::analytics_filter_search_criteria?,
+      default_resource_type: ::String?
+    }
+
       type segment_attribute_value = {
       value_string: ::String?,
       value_map: Hash[::String, {
@@ -846,6 +1086,123 @@ module Aws
       }?
     }
 
+      type control_plane_tag_filter = {
+      or_conditions: Array[
+        Array[
+          {
+            tag_key: ::String?,
+            tag_value: ::String?
+          }
+        ]
+      ]?,
+      and_conditions: Array[
+        {
+          tag_key: ::String?,
+          tag_value: ::String?
+        }
+      ]?,
+      tag_condition: {
+        tag_key: ::String?,
+        tag_value: ::String?
+      }?
+    }
+
+      type analytics_dashboard_search_criteria = {
+      or_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+          }?
+        }
+      ]?,
+      and_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+          }?
+        }
+      ]?,
+      string_condition: {
+        field_name: ::String?,
+        value: ::String?,
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+      }?,
+      date_time_condition: {
+        field_name: ::String?,
+        min_value: ::String?,
+        max_value: ::String?,
+        comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+      }?
+    }
+
+      type analytics_widget_search_criteria = {
+      or_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+          }?
+        }
+      ]?,
+      and_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+          }?
+        }
+      ]?,
+      string_condition: {
+        field_name: ::String?,
+        value: ::String?,
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+      }?,
+      date_time_condition: {
+        field_name: ::String?,
+        min_value: ::String?,
+        max_value: ::String?,
+        comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
+      }?
+    }
+
       type evaluation_search_criteria = {
       or_conditions: Array[
         {
@@ -958,27 +1315,6 @@ module Aws
           comparison_type: ("EXACT")?
         }
       ]?
-    }
-
-      type control_plane_tag_filter = {
-      or_conditions: Array[
-        Array[
-          {
-            tag_key: ::String?,
-            tag_value: ::String?
-          }
-        ]
-      ]?,
-      and_conditions: Array[
-        {
-          tag_key: ::String?,
-          tag_value: ::String?
-        }
-      ]?,
-      tag_condition: {
-        tag_key: ::String?,
-        tag_value: ::String?
-      }?
     }
 
       type contact_flow_module_search_criteria = {

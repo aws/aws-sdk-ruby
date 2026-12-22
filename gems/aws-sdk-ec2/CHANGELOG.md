@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.683.0 (2026-12-22)
+------------------
+
+* Feature - Add nlb to IpamPolicyResourceType.
+
 1.682.0 (2026-12-17)
 ------------------
 

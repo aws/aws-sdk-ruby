@@ -539,6 +539,57 @@ module Aws
                                ) -> _CreateAgentStatusResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentStatusResponseSuccess
 
+      interface _CreateAnalyticsDashboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAnalyticsDashboardResponse]
+        def dashboard_arn: () -> ::String
+        def dashboard_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#create_analytics_dashboard-instance_method
+      def create_analytics_dashboard: (
+                                        instance_id: ::String,
+                                        name: ::String,
+                                        ?description: ::String,
+                                        status: ("PUBLISHED" | "SAVED"),
+                                        ?owner_id: ::String,
+                                        ?data_segments: Array[
+                                          Params::analytics_data_segment
+                                        ],
+                                        ?filters: Params::analytics_filter_search_criteria,
+                                        ?filter_options: Array[
+                                          {
+                                            id: ::String?
+                                          }
+                                        ],
+                                        ?template_type: ::String,
+                                        ?template_version: ::Integer,
+                                        ?tags: Hash[::String, ::String],
+                                        ?widgets: Array[
+                                          Params::analytics_dashboard_widget
+                                        ],
+                                        ?client_token: ::String
+                                      ) -> _CreateAnalyticsDashboardResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAnalyticsDashboardResponseSuccess
+
+      interface _CreateAnalyticsWidgetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAnalyticsWidgetResponse]
+        def widget_arn: () -> ::String
+        def widget_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#create_analytics_widget-instance_method
+      def create_analytics_widget: (
+                                     instance_id: ::String,
+                                     name: ::String,
+                                     ?description: ::String,
+                                     status: ("PUBLISHED" | "SAVED"),
+                                     presentation: ::String,
+                                     metric_configuration: Params::analytics_widget_metric_configuration,
+                                     ?tags: Hash[::String, ::String],
+                                     ?template_type: ::String,
+                                     ?template_version: ::Integer,
+                                     ?client_token: ::String
+                                   ) -> _CreateAnalyticsWidgetResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAnalyticsWidgetResponseSuccess
+
       interface _CreateAttachedFileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateAttachedFileResponse]
         def file_arn: () -> ::String
@@ -1407,6 +1458,26 @@ module Aws
                                       ) -> _DeleteAllEntitySessionsResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAllEntitySessionsResponseSuccess
 
+      interface _DeleteAnalyticsDashboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAnalyticsDashboardResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#delete_analytics_dashboard-instance_method
+      def delete_analytics_dashboard: (
+                                        instance_id: ::String,
+                                        dashboard_id: ::String
+                                      ) -> _DeleteAnalyticsDashboardResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAnalyticsDashboardResponseSuccess
+
+      interface _DeleteAnalyticsWidgetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAnalyticsWidgetResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#delete_analytics_widget-instance_method
+      def delete_analytics_widget: (
+                                     instance_id: ::String,
+                                     widget_id: ::String
+                                   ) -> _DeleteAnalyticsWidgetResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAnalyticsWidgetResponseSuccess
+
       interface _DeleteAttachedFileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAttachedFileResponse]
       end
@@ -1796,6 +1867,28 @@ module Aws
                                    agent_status_id: ::String
                                  ) -> _DescribeAgentStatusResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeAgentStatusResponseSuccess
+
+      interface _DescribeAnalyticsDashboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeAnalyticsDashboardResponse]
+        def dashboard: () -> Types::AnalyticsDashboardDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#describe_analytics_dashboard-instance_method
+      def describe_analytics_dashboard: (
+                                          instance_id: ::String,
+                                          dashboard_id: ::String
+                                        ) -> _DescribeAnalyticsDashboardResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeAnalyticsDashboardResponseSuccess
+
+      interface _DescribeAnalyticsWidgetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeAnalyticsWidgetResponse]
+        def widget: () -> Types::AnalyticsWidgetDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#describe_analytics_widget-instance_method
+      def describe_analytics_widget: (
+                                       instance_id: ::String,
+                                       widget_id: ::String
+                                     ) -> _DescribeAnalyticsWidgetResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeAnalyticsWidgetResponseSuccess
 
       interface _DescribeAttachedFilesConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeAttachedFilesConfigurationResponse]
@@ -2795,6 +2888,20 @@ module Aws
                                ) -> _ListAgentStatusesResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgentStatusesResponseSuccess
 
+      interface _ListAnalyticsDashboardsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAnalyticsDashboardsResponse]
+        def dashboard_summary_list: () -> ::Array[Types::AnalyticsDashboardSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#list_analytics_dashboards-instance_method
+      def list_analytics_dashboards: (
+                                       instance_id: ::String,
+                                       ?type: ("CUSTOMER_MANAGED" | "AWS_MANAGED"),
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListAnalyticsDashboardsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAnalyticsDashboardsResponseSuccess
+
       interface _ListAnalyticsDataAssociationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAnalyticsDataAssociationsResponse]
         def results: () -> ::Array[Types::AnalyticsDataAssociationResult]
@@ -2821,6 +2928,20 @@ module Aws
                                                 ?max_results: ::Integer
                                               ) -> _ListAnalyticsDataLakeDataSetsResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAnalyticsDataLakeDataSetsResponseSuccess
+
+      interface _ListAnalyticsWidgetsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAnalyticsWidgetsResponse]
+        def widget_summary_list: () -> ::Array[Types::AnalyticsWidgetSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#list_analytics_widgets-instance_method
+      def list_analytics_widgets: (
+                                    instance_id: ::String,
+                                    ?type: ("CUSTOMER_MANAGED" | "AWS_MANAGED"),
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListAnalyticsWidgetsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAnalyticsWidgetsResponseSuccess
 
       interface _ListApprovedOriginsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListApprovedOriginsResponse]
@@ -3979,6 +4100,42 @@ module Aws
                                    ?search_criteria: Params::agent_status_search_criteria
                                  ) -> _SearchAgentStatusesResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchAgentStatusesResponseSuccess
+
+      interface _SearchAnalyticsDashboardsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SearchAnalyticsDashboardsResponse]
+        def dashboards: () -> ::Array[Types::AnalyticsDashboardDefinition]
+        def next_token: () -> ::String
+        def approximate_total_count: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#search_analytics_dashboards-instance_method
+      def search_analytics_dashboards: (
+                                         instance_id: ::String,
+                                         ?next_token: ::String,
+                                         ?max_results: ::Integer,
+                                         ?search_filter: {
+                                           tag_filter: Params::control_plane_tag_filter?
+                                         },
+                                         ?search_criteria: Params::analytics_dashboard_search_criteria
+                                       ) -> _SearchAnalyticsDashboardsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchAnalyticsDashboardsResponseSuccess
+
+      interface _SearchAnalyticsWidgetsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SearchAnalyticsWidgetsResponse]
+        def widgets: () -> ::Array[Types::AnalyticsWidgetDefinition]
+        def next_token: () -> ::String
+        def approximate_total_count: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#search_analytics_widgets-instance_method
+      def search_analytics_widgets: (
+                                      instance_id: ::String,
+                                      ?next_token: ::String,
+                                      ?max_results: ::Integer,
+                                      ?search_filter: {
+                                        tag_filter: Params::control_plane_tag_filter?
+                                      },
+                                      ?search_criteria: Params::analytics_widget_search_criteria
+                                    ) -> _SearchAnalyticsWidgetsResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchAnalyticsWidgetsResponseSuccess
 
       interface _SearchAvailablePhoneNumbersResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SearchAvailablePhoneNumbersResponse]
@@ -5326,6 +5483,71 @@ module Aws
                                  ?reset_order_number: bool
                                ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _UpdateAnalyticsDashboardContentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAnalyticsDashboardContentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#update_analytics_dashboard_content-instance_method
+      def update_analytics_dashboard_content: (
+                                                instance_id: ::String,
+                                                dashboard_id: ::String,
+                                                ?data_segments: Array[
+                                                  Params::analytics_data_segment
+                                                ],
+                                                ?filters: Params::analytics_filter_search_criteria,
+                                                ?filter_options: Array[
+                                                  {
+                                                    id: ::String?
+                                                  }
+                                                ],
+                                                ?template_type: ::String,
+                                                ?template_version: ::Integer,
+                                                ?widgets: Array[
+                                                  Params::analytics_dashboard_widget
+                                                ]
+                                              ) -> _UpdateAnalyticsDashboardContentResponseSuccess
+                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAnalyticsDashboardContentResponseSuccess
+
+      interface _UpdateAnalyticsDashboardMetadataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAnalyticsDashboardMetadataResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#update_analytics_dashboard_metadata-instance_method
+      def update_analytics_dashboard_metadata: (
+                                                 instance_id: ::String,
+                                                 dashboard_id: ::String,
+                                                 ?name: ::String,
+                                                 ?description: ::String,
+                                                 ?status: ("PUBLISHED" | "SAVED"),
+                                                 ?owner_id: ::String
+                                               ) -> _UpdateAnalyticsDashboardMetadataResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAnalyticsDashboardMetadataResponseSuccess
+
+      interface _UpdateAnalyticsWidgetContentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAnalyticsWidgetContentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#update_analytics_widget_content-instance_method
+      def update_analytics_widget_content: (
+                                             instance_id: ::String,
+                                             widget_id: ::String,
+                                             ?presentation: ::String,
+                                             ?metric_configuration: Params::analytics_widget_metric_configuration,
+                                             ?template_type: ::String,
+                                             ?template_version: ::Integer
+                                           ) -> _UpdateAnalyticsWidgetContentResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAnalyticsWidgetContentResponseSuccess
+
+      interface _UpdateAnalyticsWidgetMetadataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAnalyticsWidgetMetadataResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#update_analytics_widget_metadata-instance_method
+      def update_analytics_widget_metadata: (
+                                              instance_id: ::String,
+                                              widget_id: ::String,
+                                              ?name: ::String,
+                                              ?description: ::String,
+                                              ?status: ("PUBLISHED" | "SAVED")
+                                            ) -> _UpdateAnalyticsWidgetMetadataResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAnalyticsWidgetMetadataResponseSuccess
 
       interface _UpdateAttachedFilesConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAttachedFilesConfigurationResponse]

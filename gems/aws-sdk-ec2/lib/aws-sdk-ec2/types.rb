@@ -38322,6 +38322,9 @@ module Aws::EC2
     #   * `association.transit-gateway-route-table-id` - The ID of the route
     #     table for the transit gateway.
     #
+    #   * `association.transit-gateway-policy-table-id` - The ID of the
+    #     policy table for the transit gateway.
+    #
     #   * `resource-id` - The ID of the resource.
     #
     #   * `resource-owner-id` - The ID of the Amazon Web Services account
@@ -52396,6 +52399,8 @@ module Aws::EC2
     #
     #   * Application Load Balancers
     #
+    #   * Network Load Balancers
+    #
     #   * Amazon RDS
     #
     #   * NAT gateways in regional availability mode
@@ -63556,6 +63561,8 @@ module Aws::EC2
     #
     #   * Application Load Balancers
     #
+    #   * Network Load Balancers
+    #
     #   * Amazon RDS
     #
     #   * NAT gateways in regional availability mode
@@ -71901,6 +71908,8 @@ module Aws::EC2
     #   * Elastic IP addresses
     #
     #   * Application Load Balancers
+    #
+    #   * Network Load Balancers
     #
     #   * Amazon RDS
     #
@@ -86452,6 +86461,10 @@ module Aws::EC2
     # @!attribute [rw] image_id
     #   The ID of the AMI. An AMI ID is required to launch an instance and
     #   must be specified here or in a launch template.
+    #
+    #   You can no longer use an Amazon S3-backed AMI to launch an instance,
+    #   whether specified directly here or through a launch template. Use an
+    #   Amazon EBS-backed AMI instead.
     #   @return [String]
     #
     # @!attribute [rw] instance_type
@@ -86628,6 +86641,8 @@ module Aws::EC2
     #   * Spot Instance requests
     #
     #   * Network interfaces
+    #
+    #   * Secondary interfaces
     #
     #   To tag a resource after it has been created, see [CreateTags][1].
     #
@@ -101467,7 +101482,7 @@ module Aws::EC2
     #
     #   Constraints: A value greater than or equal to 30.
     #
-    #   Default: `30`
+    #   Default: `40`
     #   @return [Integer]
     #
     # @!attribute [rw] dpd_timeout_action

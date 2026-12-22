@@ -586,7 +586,7 @@ module Aws::Connect
     # This API is in preview release for Connect Customer and is subject to
     # change.
     #
-    # Associates an approved origin to an Connect Customer instance.
+    # Associates an approved origin to a Connect Customer instance.
     #
     # @option params [required, String] :instance_id
     #   The identifier of the Connect Customer instance. You can [find the
@@ -810,7 +810,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Associates an email address alias with an existing email address in an
+    # Associates an email address alias with an existing email address in a
     # Connect Customer instance. This creates a forwarding relationship
     # where emails sent to the alias email address are automatically
     # forwarded to the primary email address.
@@ -859,7 +859,7 @@ module Aws::Connect
     # **Related operations**
     #
     # * [DisassociateEmailAddressAlias][3]: Removes the alias association
-    #   between two email addresses in an Connect Customer instance.
+    #   between two email addresses in a Connect Customer instance.
     #
     # * [DescribeEmailAddress][1]: View current alias configurations for an
     #   email address.
@@ -2528,6 +2528,688 @@ module Aws::Connect
       req.send_request(options)
     end
 
+    # Creates an analytics dashboard for the specified Connect Customer
+    # instance. A dashboard contains data segments, optional filters and
+    # filter options, and a list of widgets. Each widget is either a link to
+    # a saved analytics widget or an inline widget that is defined in the
+    # dashboard itself.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :name
+    #   The name of the dashboard.
+    #
+    # @option params [String] :description
+    #   The description of the dashboard.
+    #
+    # @option params [required, String] :status
+    #   The status of the dashboard. Valid values: `PUBLISHED` \| `SAVED`. Set
+    #   to `PUBLISHED` to make the dashboard available to users, or `SAVED` to
+    #   keep it in draft state.
+    #
+    # @option params [String] :owner_id
+    #   The identifier of the owner of the dashboard. This would correspond to
+    #   a Connect Customer user id.
+    #
+    # @option params [Array<Types::AnalyticsDataSegment>] :data_segments
+    #   The data segments of the dashboard, which narrows the set of data to
+    #   retrieve to a specified time range or filters. A dashboard has one or
+    #   two data segments, and one of them must have the `Id` `Initial` with a
+    #   time range set.
+    #
+    # @option params [Types::AnalyticsFilterSearchCriteria] :filters
+    #   The filters applied to all widgets on the dashboard.
+    #
+    # @option params [Array<Types::AnalyticsFilterOption>] :filter_options
+    #   The filters that users viewing the dashboard can change.
+    #
+    # @option params [String] :template_type
+    #   The template type that the dashboard is created from.
+    #
+    # @option params [Integer] :template_version
+    #   The template version that the dashboard is created from.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags used to organize, track, or control access for this resource.
+    #   For example, \{ "Tags": \{"key1":"value1", "key2":"value2"}
+    #   }.
+    #
+    # @option params [Array<Types::AnalyticsDashboardWidget>] :widgets
+    #   The widgets on the dashboard. A dashboard can have 1 to 11 widgets.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If not provided, the Amazon Web Services
+    #   SDK populates this field. For more information about idempotency, see
+    #   [Making retries safe with idempotent APIs][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    #
+    #
+    #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    #
+    # @return [Types::CreateAnalyticsDashboardResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAnalyticsDashboardResponse#dashboard_arn #dashboard_arn} => String
+    #   * {Types::CreateAnalyticsDashboardResponse#dashboard_id #dashboard_id} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_analytics_dashboard({
+    #     instance_id: "InstanceId", # required
+    #     name: "AnalyticsDashboardName", # required
+    #     description: "AnalyticsDashboardDescription",
+    #     status: "PUBLISHED", # required, accepts PUBLISHED, SAVED
+    #     owner_id: "AnalyticsDashboardOwnerId",
+    #     data_segments: [
+    #       {
+    #         id: "AnalyticsSegmentId",
+    #         time_range: {
+    #           start: "AnalyticsWidgetTimeRangeValue", # required
+    #           end: "AnalyticsWidgetTimeRangeValue",
+    #           timezone: "AnalyticsWidgetTimezone",
+    #         },
+    #         filters: {
+    #           or_conditions: [
+    #             {
+    #               # recursive AnalyticsFilterSearchCriteria
+    #             },
+    #           ],
+    #           and_conditions: [
+    #             {
+    #               # recursive AnalyticsFilterSearchCriteria
+    #             },
+    #           ],
+    #           number_condition: {
+    #             key: "String", # required
+    #             comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #             values: [1.0], # required
+    #             filter_key_type: "AnalyticsFilterKeyType",
+    #             unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #           },
+    #           string_condition: {
+    #             key: "String", # required
+    #             comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #             values: ["String"],
+    #             filter_key_type: "AnalyticsFilterKeyType",
+    #           },
+    #           boolean_condition: {
+    #             key: "String", # required
+    #             comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #           },
+    #           metric_condition: {
+    #             metric_alias: "MetricAlias", # required
+    #             comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #             values: [1.0],
+    #           },
+    #           tag_condition: {
+    #             resource_type: "String", # required
+    #             values: [
+    #               {
+    #                 key: "String", # required
+    #                 value: "String", # required
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #     ],
+    #     filters: {
+    #       or_conditions: [
+    #         {
+    #           # recursive AnalyticsFilterSearchCriteria
+    #         },
+    #       ],
+    #       and_conditions: [
+    #         {
+    #           # recursive AnalyticsFilterSearchCriteria
+    #         },
+    #       ],
+    #       number_condition: {
+    #         key: "String", # required
+    #         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #         values: [1.0], # required
+    #         filter_key_type: "AnalyticsFilterKeyType",
+    #         unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #       },
+    #       string_condition: {
+    #         key: "String", # required
+    #         comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #         values: ["String"],
+    #         filter_key_type: "AnalyticsFilterKeyType",
+    #       },
+    #       boolean_condition: {
+    #         key: "String", # required
+    #         comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #       },
+    #       metric_condition: {
+    #         metric_alias: "MetricAlias", # required
+    #         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #         values: [1.0],
+    #       },
+    #       tag_condition: {
+    #         resource_type: "String", # required
+    #         values: [
+    #           {
+    #             key: "String", # required
+    #             value: "String", # required
+    #           },
+    #         ],
+    #       },
+    #     },
+    #     filter_options: [
+    #       {
+    #         id: "String",
+    #       },
+    #     ],
+    #     template_type: "AnalyticsDashboardTemplateType",
+    #     template_version: 1,
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     widgets: [
+    #       {
+    #         id: "AnalyticsWidgetId",
+    #         name: "AnalyticsWidgetName",
+    #         description: "AnalyticsWidgetDescription",
+    #         presentation: "AnalyticsWidgetPresentation",
+    #         filter_options: [
+    #           {
+    #             id: "String",
+    #           },
+    #         ],
+    #         metric_configuration: {
+    #           data_segments: [
+    #             {
+    #               id: "AnalyticsSegmentId",
+    #               time_range: {
+    #                 start: "AnalyticsWidgetTimeRangeValue", # required
+    #                 end: "AnalyticsWidgetTimeRangeValue",
+    #                 timezone: "AnalyticsWidgetTimezone",
+    #               },
+    #               filters: {
+    #                 or_conditions: [
+    #                   {
+    #                     # recursive AnalyticsFilterSearchCriteria
+    #                   },
+    #                 ],
+    #                 and_conditions: [
+    #                   {
+    #                     # recursive AnalyticsFilterSearchCriteria
+    #                   },
+    #                 ],
+    #                 number_condition: {
+    #                   key: "String", # required
+    #                   comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #                   values: [1.0], # required
+    #                   filter_key_type: "AnalyticsFilterKeyType",
+    #                   unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                 },
+    #                 string_condition: {
+    #                   key: "String", # required
+    #                   comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #                   values: ["String"],
+    #                   filter_key_type: "AnalyticsFilterKeyType",
+    #                 },
+    #                 boolean_condition: {
+    #                   key: "String", # required
+    #                   comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #                 },
+    #                 metric_condition: {
+    #                   metric_alias: "MetricAlias", # required
+    #                   comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #                   values: [1.0],
+    #                 },
+    #                 tag_condition: {
+    #                   resource_type: "String", # required
+    #                   values: [
+    #                     {
+    #                       key: "String", # required
+    #                       value: "String", # required
+    #                     },
+    #                   ],
+    #                 },
+    #               },
+    #             },
+    #           ],
+    #           groupings: [
+    #             {
+    #               id: "String",
+    #               display_properties: "AnalyticsWidgetGroupingDisplayProperties",
+    #             },
+    #           ],
+    #           metrics: [
+    #             {
+    #               metric_definition: { # required
+    #                 metric_id: "MetricId",
+    #                 metric_expression: "MetricExpression",
+    #                 metric_expression_components: [
+    #                   {
+    #                     metric_id: "MetricId",
+    #                     segment_id: "AnalyticsSegmentId",
+    #                     alias: "MetricAlias",
+    #                     thresholds: [
+    #                       {
+    #                         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                         threshold_value: 1.0, # required
+    #                         unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                       },
+    #                     ],
+    #                     metric_filters: [
+    #                       {
+    #                         metric_filter_key: "String",
+    #                         metric_filter_values: ["String"],
+    #                         negate: false,
+    #                       },
+    #                     ],
+    #                     drop_last_grouping: false,
+    #                   },
+    #                 ],
+    #                 segment_id: "AnalyticsSegmentId",
+    #                 alias: "MetricAlias",
+    #                 metric_filters: [
+    #                   {
+    #                     metric_filter_key: "String",
+    #                     metric_filter_values: ["String"],
+    #                     negate: false,
+    #                   },
+    #                 ],
+    #                 thresholds: [
+    #                   {
+    #                     comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                     threshold_value: 1.0, # required
+    #                     unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                   },
+    #                 ],
+    #               },
+    #               display_properties: "AnalyticsWidgetMetricDisplayProperties",
+    #               overrides: {
+    #                 name: "AnalyticsWidgetName",
+    #               },
+    #               visibility: "AnalyticsWidgetMetricVisibility",
+    #             },
+    #           ],
+    #           sort_order: {
+    #             metric_alias: "MetricAlias",
+    #             direction: "ASC", # accepts ASC, DESC
+    #           },
+    #           filters: {
+    #             or_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             and_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             number_condition: {
+    #               key: "String", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #               values: [1.0], # required
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #               unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #             },
+    #             string_condition: {
+    #               key: "String", # required
+    #               comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #               values: ["String"],
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #             },
+    #             boolean_condition: {
+    #               key: "String", # required
+    #               comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #             },
+    #             metric_condition: {
+    #               metric_alias: "MetricAlias", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #               values: [1.0],
+    #             },
+    #             tag_condition: {
+    #               resource_type: "String", # required
+    #               values: [
+    #                 {
+    #                   key: "String", # required
+    #                   value: "String", # required
+    #                 },
+    #               ],
+    #             },
+    #           },
+    #           default_resource_type: "AnalyticsWidgetDefaultResourceType",
+    #           overrides: {
+    #             sort_order: {
+    #               metric_alias: "MetricAlias",
+    #               direction: "ASC", # accepts ASC, DESC
+    #             },
+    #             filters: {
+    #               or_conditions: [
+    #                 {
+    #                   # recursive AnalyticsFilterSearchCriteria
+    #                 },
+    #               ],
+    #               and_conditions: [
+    #                 {
+    #                   # recursive AnalyticsFilterSearchCriteria
+    #                 },
+    #               ],
+    #               number_condition: {
+    #                 key: "String", # required
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #                 values: [1.0], # required
+    #                 filter_key_type: "AnalyticsFilterKeyType",
+    #                 unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #               },
+    #               string_condition: {
+    #                 key: "String", # required
+    #                 comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #                 values: ["String"],
+    #                 filter_key_type: "AnalyticsFilterKeyType",
+    #               },
+    #               boolean_condition: {
+    #                 key: "String", # required
+    #                 comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #               },
+    #               metric_condition: {
+    #                 metric_alias: "MetricAlias", # required
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #                 values: [1.0],
+    #               },
+    #               tag_condition: {
+    #                 resource_type: "String", # required
+    #                 values: [
+    #                   {
+    #                     key: "String", # required
+    #                     value: "String", # required
+    #                   },
+    #                 ],
+    #               },
+    #             },
+    #           },
+    #         },
+    #         template_type: "AnalyticsWidgetTemplateType",
+    #         template_version: 1,
+    #         ref_id: "AnalyticsWidgetRefId",
+    #         overrides: "AnalyticsWidgetOverrides",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.dashboard_arn #=> String
+    #   resp.dashboard_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboard AWS API Documentation
+    #
+    # @overload create_analytics_dashboard(params = {})
+    # @param [Hash] params ({})
+    def create_analytics_dashboard(params = {}, options = {})
+      req = build_request(:create_analytics_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Creates an analytics widget for the specified Connect Customer
+    # instance. A widget defines the metrics, groupings, data segments,
+    # filters, and presentation of a visualization. You can link a saved
+    # widget from one or more dashboards.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :name
+    #   The name of the widget.
+    #
+    # @option params [String] :description
+    #   The description of the widget.
+    #
+    # @option params [required, String] :status
+    #   The status of the widget. Valid values: `PUBLISHED` \| `SAVED`. Set to
+    #   `PUBLISHED` to make the widget available for use in dashboards, or
+    #   `SAVED` to keep it in draft state.
+    #
+    # @option params [required, String] :presentation
+    #   The presentation of the widget, as a JSON string.
+    #
+    # @option params [required, Types::AnalyticsWidgetMetricConfiguration] :metric_configuration
+    #   The metric configuration of the widget, including its metrics,
+    #   groupings, data segments, sort order, and filters.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags used to organize, track, or control access for this resource.
+    #   For example, \{ "Tags": \{"key1":"value1", "key2":"value2"}
+    #   }.
+    #
+    # @option params [String] :template_type
+    #   The template type that the widget is created from. This is mostly
+    #   relevant for Amazon Web Services managed widget templates.
+    #
+    # @option params [Integer] :template_version
+    #   The template version that the widget is created from. This is mostly
+    #   relevant for Amazon Web Services managed widget templates.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If not provided, the Amazon Web Services
+    #   SDK populates this field. For more information about idempotency, see
+    #   [Making retries safe with idempotent APIs][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    #
+    #
+    #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    #
+    # @return [Types::CreateAnalyticsWidgetResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAnalyticsWidgetResponse#widget_arn #widget_arn} => String
+    #   * {Types::CreateAnalyticsWidgetResponse#widget_id #widget_id} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_analytics_widget({
+    #     instance_id: "InstanceId", # required
+    #     name: "AnalyticsWidgetName", # required
+    #     description: "AnalyticsWidgetDescription",
+    #     status: "PUBLISHED", # required, accepts PUBLISHED, SAVED
+    #     presentation: "AnalyticsWidgetPresentation", # required
+    #     metric_configuration: { # required
+    #       metrics: [ # required
+    #         {
+    #           metric_definition: { # required
+    #             metric_id: "MetricId",
+    #             metric_expression: "MetricExpression",
+    #             metric_expression_components: [
+    #               {
+    #                 metric_id: "MetricId",
+    #                 segment_id: "AnalyticsSegmentId",
+    #                 alias: "MetricAlias",
+    #                 thresholds: [
+    #                   {
+    #                     comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                     threshold_value: 1.0, # required
+    #                     unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                   },
+    #                 ],
+    #                 metric_filters: [
+    #                   {
+    #                     metric_filter_key: "String",
+    #                     metric_filter_values: ["String"],
+    #                     negate: false,
+    #                   },
+    #                 ],
+    #                 drop_last_grouping: false,
+    #               },
+    #             ],
+    #             segment_id: "AnalyticsSegmentId",
+    #             alias: "MetricAlias",
+    #             metric_filters: [
+    #               {
+    #                 metric_filter_key: "String",
+    #                 metric_filter_values: ["String"],
+    #                 negate: false,
+    #               },
+    #             ],
+    #             thresholds: [
+    #               {
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                 threshold_value: 1.0, # required
+    #                 unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #               },
+    #             ],
+    #           },
+    #           display_properties: "AnalyticsWidgetMetricDisplayProperties",
+    #           overrides: {
+    #             name: "AnalyticsWidgetName",
+    #           },
+    #           visibility: "AnalyticsWidgetMetricVisibility",
+    #         },
+    #       ],
+    #       data_segments: [
+    #         {
+    #           id: "AnalyticsSegmentId",
+    #           time_range: {
+    #             start: "AnalyticsWidgetTimeRangeValue", # required
+    #             end: "AnalyticsWidgetTimeRangeValue",
+    #             timezone: "AnalyticsWidgetTimezone",
+    #           },
+    #           filters: {
+    #             or_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             and_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             number_condition: {
+    #               key: "String", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #               values: [1.0], # required
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #               unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #             },
+    #             string_condition: {
+    #               key: "String", # required
+    #               comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #               values: ["String"],
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #             },
+    #             boolean_condition: {
+    #               key: "String", # required
+    #               comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #             },
+    #             metric_condition: {
+    #               metric_alias: "MetricAlias", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #               values: [1.0],
+    #             },
+    #             tag_condition: {
+    #               resource_type: "String", # required
+    #               values: [
+    #                 {
+    #                   key: "String", # required
+    #                   value: "String", # required
+    #                 },
+    #               ],
+    #             },
+    #           },
+    #         },
+    #       ],
+    #       groupings: [
+    #         {
+    #           id: "String",
+    #           display_properties: "AnalyticsWidgetGroupingDisplayProperties",
+    #         },
+    #       ],
+    #       sort_order: {
+    #         metric_alias: "MetricAlias",
+    #         direction: "ASC", # accepts ASC, DESC
+    #       },
+    #       filters: {
+    #         or_conditions: [
+    #           {
+    #             # recursive AnalyticsFilterSearchCriteria
+    #           },
+    #         ],
+    #         and_conditions: [
+    #           {
+    #             # recursive AnalyticsFilterSearchCriteria
+    #           },
+    #         ],
+    #         number_condition: {
+    #           key: "String", # required
+    #           comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #           values: [1.0], # required
+    #           filter_key_type: "AnalyticsFilterKeyType",
+    #           unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #         },
+    #         string_condition: {
+    #           key: "String", # required
+    #           comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #           values: ["String"],
+    #           filter_key_type: "AnalyticsFilterKeyType",
+    #         },
+    #         boolean_condition: {
+    #           key: "String", # required
+    #           comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #         },
+    #         metric_condition: {
+    #           metric_alias: "MetricAlias", # required
+    #           comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #           values: [1.0],
+    #         },
+    #         tag_condition: {
+    #           resource_type: "String", # required
+    #           values: [
+    #             {
+    #               key: "String", # required
+    #               value: "String", # required
+    #             },
+    #           ],
+    #         },
+    #       },
+    #       default_resource_type: "AnalyticsWidgetDefaultResourceType",
+    #     },
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     template_type: "AnalyticsWidgetTemplateType",
+    #     template_version: 1,
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.widget_arn #=> String
+    #   resp.widget_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidget AWS API Documentation
+    #
+    # @overload create_analytics_widget(params = {})
+    # @param [Hash] params ({})
+    def create_analytics_widget(params = {}, options = {})
+      req = build_request(:create_analytics_widget, params)
+      req.send_request(options)
+    end
+
     # Creates an attached file for a completed voice contact by copying a
     # recording from a source S3 URI into Connect Customer managed storage.
     # Use this API to attach voice recordings to contacts for downstream
@@ -4053,7 +4735,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Creates an hours of operation override in an Connect Customer hours of
+    # Creates an hours of operation override in a Connect Customer hours of
     # operation resource.
     #
     # @option params [required, String] :instance_id
@@ -4146,12 +4828,12 @@ module Aws::Connect
     # This API is in preview release for Connect Customer and is subject to
     # change.
     #
-    # Initiates an Connect Customer instance with all the supported channels
+    # Initiates a Connect Customer instance with all the supported channels
     # enabled. It does not attach any storage, such as Amazon Simple Storage
     # Service (Amazon S3) or Amazon Kinesis. It also does not allow for any
     # configurations on features, such as Contact Lens for Connect Customer.
     #
-    # For more information, see [Create an Connect Customer instance][1] in
+    # For more information, see [Create a Connect Customer instance][1] in
     # the *Connect Customer Administrator Guide*.
     #
     # Connect Customer enforces a limit on the total number of instances
@@ -4223,7 +4905,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Creates an Amazon Web Services resource association with an Connect
+    # Creates an Amazon Web Services resource association with a Connect
     # Customer instance.
     #
     # @option params [required, String] :instance_id
@@ -5878,8 +6560,8 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Creates a traffic distribution group given an Connect Customer
-    # instance that has been replicated.
+    # Creates a traffic distribution group given a Connect Customer instance
+    # that has been replicated.
     #
     # <note markdown="1"> The `SignInConfig` distribution is available only on a default
     # `TrafficDistributionGroup` (see the `IsDefault` parameter in the
@@ -6799,6 +7481,71 @@ module Aws::Connect
       req.send_request(options)
     end
 
+    # Deletes an analytics dashboard from the specified Connect Customer
+    # instance.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :dashboard_id
+    #   The identifier of the dashboard to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_analytics_dashboard({
+    #     instance_id: "InstanceId", # required
+    #     dashboard_id: "AnalyticsDashboardId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboard AWS API Documentation
+    #
+    # @overload delete_analytics_dashboard(params = {})
+    # @param [Hash] params ({})
+    def delete_analytics_dashboard(params = {}, options = {})
+      req = build_request(:delete_analytics_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Deletes an analytics widget from the specified Connect Customer
+    # instance. This operation fails with `ResourceInUseException` if the
+    # widget is linked from a dashboard.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :widget_id
+    #   The identifier of the widget to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_analytics_widget({
+    #     instance_id: "InstanceId", # required
+    #     widget_id: "AnalyticsWidgetId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidget AWS API Documentation
+    #
+    # @overload delete_analytics_widget(params = {})
+    # @param [Hash] params ({})
+    def delete_analytics_widget(params = {}, options = {})
+      req = build_request(:delete_analytics_widget, params)
+      req.send_request(options)
+    end
+
     # Deletes an attached file along with the underlying S3 Object.
     #
     # The attached file is **permanently deleted** if S3 bucket versioning
@@ -7343,7 +8090,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Deletes an hours of operation override in an Connect Customer hours of
+    # Deletes an hours of operation override in a Connect Customer hours of
     # operation resource.
     #
     # @option params [required, String] :instance_id
@@ -7431,7 +8178,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Deletes an Amazon Web Services resource association from an Connect
+    # Deletes an Amazon Web Services resource association from a Connect
     # Customer instance. The association must not have any use cases
     # associated with it.
     #
@@ -8286,6 +9033,396 @@ module Aws::Connect
     # @param [Hash] params ({})
     def describe_agent_status(params = {}, options = {})
       req = build_request(:describe_agent_status, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the full definition of an analytics dashboard in the
+    # specified Connect Customer instance.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :dashboard_id
+    #   The identifier of the dashboard.
+    #
+    # @return [Types::DescribeAnalyticsDashboardResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeAnalyticsDashboardResponse#dashboard #dashboard} => Types::AnalyticsDashboardDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_analytics_dashboard({
+    #     instance_id: "InstanceId", # required
+    #     dashboard_id: "AnalyticsDashboardId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.dashboard.arn #=> String
+    #   resp.dashboard.id #=> String
+    #   resp.dashboard.name #=> String
+    #   resp.dashboard.description #=> String
+    #   resp.dashboard.status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.dashboard.owner_id #=> String
+    #   resp.dashboard.type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.dashboard.template_type #=> String
+    #   resp.dashboard.template_version #=> Integer
+    #   resp.dashboard.data_segments #=> Array
+    #   resp.dashboard.data_segments[0].id #=> String
+    #   resp.dashboard.data_segments[0].time_range.start #=> String
+    #   resp.dashboard.data_segments[0].time_range.end #=> String
+    #   resp.dashboard.data_segments[0].time_range.timezone #=> String
+    #   resp.dashboard.data_segments[0].filters.or_conditions #=> Array
+    #   resp.dashboard.data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.data_segments[0].filters.and_conditions #=> Array
+    #   resp.dashboard.data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.data_segments[0].filters.number_condition.key #=> String
+    #   resp.dashboard.data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboard.data_segments[0].filters.number_condition.values #=> Array
+    #   resp.dashboard.data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.dashboard.data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.dashboard.data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.data_segments[0].filters.string_condition.key #=> String
+    #   resp.dashboard.data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboard.data_segments[0].filters.string_condition.values #=> Array
+    #   resp.dashboard.data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.dashboard.data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.dashboard.data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.dashboard.data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboard.data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.dashboard.data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboard.data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.dashboard.data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.dashboard.data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.dashboard.data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.dashboard.data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.dashboard.data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.dashboard.filter_options #=> Array
+    #   resp.dashboard.filter_options[0].id #=> String
+    #   resp.dashboard.filters.or_conditions #=> Array
+    #   resp.dashboard.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.filters.and_conditions #=> Array
+    #   resp.dashboard.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.filters.number_condition.key #=> String
+    #   resp.dashboard.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboard.filters.number_condition.values #=> Array
+    #   resp.dashboard.filters.number_condition.values[0] #=> Float
+    #   resp.dashboard.filters.number_condition.filter_key_type #=> String
+    #   resp.dashboard.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.filters.string_condition.key #=> String
+    #   resp.dashboard.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboard.filters.string_condition.values #=> Array
+    #   resp.dashboard.filters.string_condition.values[0] #=> String
+    #   resp.dashboard.filters.string_condition.filter_key_type #=> String
+    #   resp.dashboard.filters.boolean_condition.key #=> String
+    #   resp.dashboard.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboard.filters.metric_condition.metric_alias #=> String
+    #   resp.dashboard.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboard.filters.metric_condition.values #=> Array
+    #   resp.dashboard.filters.metric_condition.values[0] #=> Float
+    #   resp.dashboard.filters.tag_condition.resource_type #=> String
+    #   resp.dashboard.filters.tag_condition.values #=> Array
+    #   resp.dashboard.filters.tag_condition.values[0].key #=> String
+    #   resp.dashboard.filters.tag_condition.values[0].value #=> String
+    #   resp.dashboard.widgets #=> Array
+    #   resp.dashboard.widgets[0].id #=> String
+    #   resp.dashboard.widgets[0].name #=> String
+    #   resp.dashboard.widgets[0].description #=> String
+    #   resp.dashboard.widgets[0].presentation #=> String
+    #   resp.dashboard.widgets[0].filter_options #=> Array
+    #   resp.dashboard.widgets[0].filter_options[0].id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].time_range.start #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].time_range.end #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].time_range.timezone #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.or_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.and_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.string_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.string_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.groupings #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.groupings[0].id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.groupings[0].display_properties #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].segment_id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].threshold_value #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].negate #=> Boolean
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].drop_last_grouping #=> Boolean
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.segment_id #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].negate #=> Boolean
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].threshold_value #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].display_properties #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].overrides.name #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.metrics[0].visibility #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.sort_order.metric_alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.or_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.filters.and_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.string_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.string_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.string_condition.values[0] #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.string_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.boolean_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.metric_condition.metric_alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboard.widgets[0].metric_configuration.filters.metric_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.metric_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.filters.tag_condition.resource_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.tag_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.filters.tag_condition.values[0].key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.filters.tag_condition.values[0].value #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.default_resource_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.sort_order.metric_alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.or_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.and_conditions #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.string_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.string_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.string_condition.values[0] #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.string_condition.filter_key_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.boolean_condition.key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.metric_condition.metric_alias #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.metric_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.metric_condition.values[0] #=> Float
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.tag_condition.resource_type #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.tag_condition.values #=> Array
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.tag_condition.values[0].key #=> String
+    #   resp.dashboard.widgets[0].metric_configuration.overrides.filters.tag_condition.values[0].value #=> String
+    #   resp.dashboard.widgets[0].template_type #=> String
+    #   resp.dashboard.widgets[0].template_version #=> Integer
+    #   resp.dashboard.widgets[0].ref_id #=> String
+    #   resp.dashboard.widgets[0].overrides #=> String
+    #   resp.dashboard.created_time #=> Time
+    #   resp.dashboard.created_user.connect_user_arn #=> String
+    #   resp.dashboard.created_user.aws_identity_arn #=> String
+    #   resp.dashboard.last_modified_region #=> String
+    #   resp.dashboard.last_modified_time #=> Time
+    #   resp.dashboard.last_modified_user.connect_user_arn #=> String
+    #   resp.dashboard.last_modified_user.aws_identity_arn #=> String
+    #   resp.dashboard.tags #=> Hash
+    #   resp.dashboard.tags["TagKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboard AWS API Documentation
+    #
+    # @overload describe_analytics_dashboard(params = {})
+    # @param [Hash] params ({})
+    def describe_analytics_dashboard(params = {}, options = {})
+      req = build_request(:describe_analytics_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the full definition of an analytics widget in the specified
+    # Connect Customer instance.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :widget_id
+    #   The identifier of the widget.
+    #
+    # @return [Types::DescribeAnalyticsWidgetResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeAnalyticsWidgetResponse#widget #widget} => Types::AnalyticsWidgetDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_analytics_widget({
+    #     instance_id: "InstanceId", # required
+    #     widget_id: "AnalyticsWidgetId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.widget.arn #=> String
+    #   resp.widget.id #=> String
+    #   resp.widget.name #=> String
+    #   resp.widget.description #=> String
+    #   resp.widget.status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.widget.type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.widget.category #=> String
+    #   resp.widget.presentation #=> String
+    #   resp.widget.metric_configuration.metrics #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_id #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_id #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].segment_id #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].alias #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].threshold_value #=> Float
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_key #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].negate #=> Boolean
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_expression_components[0].drop_last_grouping #=> Boolean
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.segment_id #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.alias #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_filters #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_key #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.metric_filters[0].negate #=> Boolean
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.thresholds #=> Array
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.thresholds[0].threshold_value #=> Float
+    #   resp.widget.metric_configuration.metrics[0].metric_definition.thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widget.metric_configuration.metrics[0].display_properties #=> String
+    #   resp.widget.metric_configuration.metrics[0].overrides.name #=> String
+    #   resp.widget.metric_configuration.metrics[0].visibility #=> String
+    #   resp.widget.metric_configuration.data_segments #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].id #=> String
+    #   resp.widget.metric_configuration.data_segments[0].time_range.start #=> String
+    #   resp.widget.metric_configuration.data_segments[0].time_range.end #=> String
+    #   resp.widget.metric_configuration.data_segments[0].time_range.timezone #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.or_conditions #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widget.metric_configuration.data_segments[0].filters.and_conditions #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.key #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.values #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widget.metric_configuration.data_segments[0].filters.string_condition.key #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.widget.metric_configuration.data_segments[0].filters.string_condition.values #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.widget.metric_configuration.data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.widget.metric_configuration.data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.widget.metric_configuration.data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.widget.metric_configuration.data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.widget.metric_configuration.data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.widget.metric_configuration.groupings #=> Array
+    #   resp.widget.metric_configuration.groupings[0].id #=> String
+    #   resp.widget.metric_configuration.groupings[0].display_properties #=> String
+    #   resp.widget.metric_configuration.sort_order.metric_alias #=> String
+    #   resp.widget.metric_configuration.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.widget.metric_configuration.filters.or_conditions #=> Array
+    #   resp.widget.metric_configuration.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widget.metric_configuration.filters.and_conditions #=> Array
+    #   resp.widget.metric_configuration.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widget.metric_configuration.filters.number_condition.key #=> String
+    #   resp.widget.metric_configuration.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.widget.metric_configuration.filters.number_condition.values #=> Array
+    #   resp.widget.metric_configuration.filters.number_condition.values[0] #=> Float
+    #   resp.widget.metric_configuration.filters.number_condition.filter_key_type #=> String
+    #   resp.widget.metric_configuration.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widget.metric_configuration.filters.string_condition.key #=> String
+    #   resp.widget.metric_configuration.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.widget.metric_configuration.filters.string_condition.values #=> Array
+    #   resp.widget.metric_configuration.filters.string_condition.values[0] #=> String
+    #   resp.widget.metric_configuration.filters.string_condition.filter_key_type #=> String
+    #   resp.widget.metric_configuration.filters.boolean_condition.key #=> String
+    #   resp.widget.metric_configuration.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.widget.metric_configuration.filters.metric_condition.metric_alias #=> String
+    #   resp.widget.metric_configuration.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.widget.metric_configuration.filters.metric_condition.values #=> Array
+    #   resp.widget.metric_configuration.filters.metric_condition.values[0] #=> Float
+    #   resp.widget.metric_configuration.filters.tag_condition.resource_type #=> String
+    #   resp.widget.metric_configuration.filters.tag_condition.values #=> Array
+    #   resp.widget.metric_configuration.filters.tag_condition.values[0].key #=> String
+    #   resp.widget.metric_configuration.filters.tag_condition.values[0].value #=> String
+    #   resp.widget.metric_configuration.default_resource_type #=> String
+    #   resp.widget.created_time #=> Time
+    #   resp.widget.created_user.connect_user_arn #=> String
+    #   resp.widget.created_user.aws_identity_arn #=> String
+    #   resp.widget.last_modified_region #=> String
+    #   resp.widget.last_modified_time #=> Time
+    #   resp.widget.last_modified_user.connect_user_arn #=> String
+    #   resp.widget.last_modified_user.aws_identity_arn #=> String
+    #   resp.widget.template_type #=> String
+    #   resp.widget.template_version #=> Integer
+    #   resp.widget.tags #=> Hash
+    #   resp.widget.tags["TagKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidget AWS API Documentation
+    #
+    # @overload describe_analytics_widget(params = {})
+    # @param [Hash] params ({})
+    def describe_analytics_widget(params = {}, options = {})
+      req = build_request(:describe_analytics_widget, params)
       req.send_request(options)
     end
 
@@ -10872,7 +12009,7 @@ module Aws::Connect
     # `$SAVED` needs to be supplied if a view is unpublished.
     #
     # The view identifier can contain an optional qualifier, for example,
-    # `<view-id>:$SAVED`, which is either an actual version number or an
+    # `<view-id>:$SAVED`, which is either an actual version number or a
     # Connect Customer managed qualifier `$SAVED | $LATEST`. If it is not
     # supplied, then `$LATEST` is assumed for customer managed views and an
     # error is returned if there is no published content available. Version
@@ -11204,11 +12341,11 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Removes the alias association between two email addresses in an
-    # Connect Customer instance. After disassociation, emails sent to the
-    # former alias email address are no longer forwarded to the primary
-    # email address. Both email addresses continue to exist independently
-    # and can receive emails directly.
+    # Removes the alias association between two email addresses in a Connect
+    # Customer instance. After disassociation, emails sent to the former
+    # alias email address are no longer forwarded to the primary email
+    # address. Both email addresses continue to exist independently and can
+    # receive emails directly.
     #
     # **Use cases**
     #
@@ -11254,7 +12391,7 @@ module Aws::Connect
     # **Related operations**
     #
     # * [AssociateEmailAddressAlias][2]: Associates an email address alias
-    #   with an existing email address in an Connect Customer instance.
+    #   with an existing email address in a Connect Customer instance.
     #
     # * [DescribeEmailAddress][3]: View current alias configurations for an
     #   email address.
@@ -13504,7 +14641,7 @@ module Aws::Connect
     #
     # @option params [required, String] :resource_arn
     #   The Amazon Resource Name (ARN) of the resource. This includes the
-    #   `instanceId` an Connect Customer instance.
+    #   `instanceId` a Connect Customer instance.
     #
     # @option params [required, Time,DateTime,Date,Integer,String] :start_time
     #   The timestamp, in UNIX Epoch time format, at which to start the
@@ -16286,7 +17423,7 @@ module Aws::Connect
     end
 
     # Imports a claimed phone number from an external service, such as
-    # Amazon Web Services End User Messaging, into an Connect Customer
+    # Amazon Web Services End User Messaging, into a Connect Customer
     # instance. You can call this API only in the same Amazon Web Services
     # Region where the Connect Customer instance was created.
     #
@@ -16480,6 +17617,67 @@ module Aws::Connect
       req.send_request(options)
     end
 
+    # Retrieves a paginated list of analytics dashboard summaries for the
+    # specified Connect Customer instance. Use pagination to ensure that the
+    # operation returns quickly and successfully.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [String] :type
+    #   The type of dashboards to list. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @return [Types::ListAnalyticsDashboardsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAnalyticsDashboardsResponse#dashboard_summary_list #dashboard_summary_list} => Array&lt;Types::AnalyticsDashboardSummary&gt;
+    #   * {Types::ListAnalyticsDashboardsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_analytics_dashboards({
+    #     instance_id: "InstanceId", # required
+    #     type: "CUSTOMER_MANAGED", # accepts CUSTOMER_MANAGED, AWS_MANAGED
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.dashboard_summary_list #=> Array
+    #   resp.dashboard_summary_list[0].arn #=> String
+    #   resp.dashboard_summary_list[0].id #=> String
+    #   resp.dashboard_summary_list[0].name #=> String
+    #   resp.dashboard_summary_list[0].status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.dashboard_summary_list[0].type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.dashboard_summary_list[0].last_modified_region #=> String
+    #   resp.dashboard_summary_list[0].last_modified_time #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboards AWS API Documentation
+    #
+    # @overload list_analytics_dashboards(params = {})
+    # @param [Hash] params ({})
+    def list_analytics_dashboards(params = {}, options = {})
+      req = build_request(:list_analytics_dashboards, params)
+      req.send_request(options)
+    end
+
     # Lists the association status of requested dataset ID for a given
     # Connect Customer instance.
     #
@@ -16580,6 +17778,67 @@ module Aws::Connect
     # @param [Hash] params ({})
     def list_analytics_data_lake_data_sets(params = {}, options = {})
       req = build_request(:list_analytics_data_lake_data_sets, params)
+      req.send_request(options)
+    end
+
+    # Retrieves a paginated list of analytics widget summaries for the
+    # specified Connect Customer instance. Use pagination to ensure that the
+    # operation returns quickly and successfully.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [String] :type
+    #   The type of widgets to list. Valid values: `CUSTOMER_MANAGED` \|
+    #   `AWS_MANAGED`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @return [Types::ListAnalyticsWidgetsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAnalyticsWidgetsResponse#widget_summary_list #widget_summary_list} => Array&lt;Types::AnalyticsWidgetSummary&gt;
+    #   * {Types::ListAnalyticsWidgetsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_analytics_widgets({
+    #     instance_id: "InstanceId", # required
+    #     type: "CUSTOMER_MANAGED", # accepts CUSTOMER_MANAGED, AWS_MANAGED
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.widget_summary_list #=> Array
+    #   resp.widget_summary_list[0].arn #=> String
+    #   resp.widget_summary_list[0].id #=> String
+    #   resp.widget_summary_list[0].name #=> String
+    #   resp.widget_summary_list[0].status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.widget_summary_list[0].type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.widget_summary_list[0].last_modified_region #=> String
+    #   resp.widget_summary_list[0].last_modified_time #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgets AWS API Documentation
+    #
+    # @overload list_analytics_widgets(params = {})
+    # @param [Hash] params ({})
+    def list_analytics_widgets(params = {}, options = {})
+      req = build_request(:list_analytics_widgets, params)
       req.send_request(options)
     end
 
@@ -21288,7 +22547,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Releases a phone number previously claimed to an Connect Customer
+    # Releases a phone number previously claimed to a Connect Customer
     # instance or traffic distribution group. You can call this API only in
     # the Amazon Web Services Region where the number was claimed.
     #
@@ -21352,11 +22611,11 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Replicates an Connect Customer instance in the specified Amazon Web
+    # Replicates a Connect Customer instance in the specified Amazon Web
     # Services Region and copies configuration information for Connect
     # Customer resources across Amazon Web Services Regions.
     #
-    # For more information about replicating an Connect Customer instance,
+    # For more information about replicating a Connect Customer instance,
     # see [Create a replica of your existing Connect Customer instance][1]
     # in the *Connect Customer Administrator Guide*.
     #
@@ -21499,7 +22758,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches AgentStatuses in an Connect Customer instance, with optional
+    # Searches AgentStatuses in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -21605,6 +22864,528 @@ module Aws::Connect
       req.send_request(options)
     end
 
+    # Searches for analytics dashboards in the specified Connect Customer
+    # instance using search criteria and optional tag-based filters. Use
+    # pagination to ensure that the operation returns quickly and
+    # successfully.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [Types::AnalyticsDashboardSearchFilter] :search_filter
+    #   Filters to be applied to search results.
+    #
+    # @option params [Types::AnalyticsDashboardSearchCriteria] :search_criteria
+    #   The search criteria to be used to return dashboards.
+    #
+    # @return [Types::SearchAnalyticsDashboardsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::SearchAnalyticsDashboardsResponse#dashboards #dashboards} => Array&lt;Types::AnalyticsDashboardDefinition&gt;
+    #   * {Types::SearchAnalyticsDashboardsResponse#next_token #next_token} => String
+    #   * {Types::SearchAnalyticsDashboardsResponse#approximate_total_count #approximate_total_count} => Integer
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.search_analytics_dashboards({
+    #     instance_id: "InstanceId", # required
+    #     next_token: "NextToken",
+    #     max_results: 1,
+    #     search_filter: {
+    #       tag_filter: {
+    #         or_conditions: [
+    #           [
+    #             {
+    #               tag_key: "String",
+    #               tag_value: "String",
+    #             },
+    #           ],
+    #         ],
+    #         and_conditions: [
+    #           {
+    #             tag_key: "String",
+    #             tag_value: "String",
+    #           },
+    #         ],
+    #         tag_condition: {
+    #           tag_key: "String",
+    #           tag_value: "String",
+    #         },
+    #       },
+    #     },
+    #     search_criteria: {
+    #       or_conditions: [
+    #         {
+    #           # recursive AnalyticsDashboardSearchCriteria
+    #         },
+    #       ],
+    #       and_conditions: [
+    #         {
+    #           # recursive AnalyticsDashboardSearchCriteria
+    #         },
+    #       ],
+    #       string_condition: {
+    #         field_name: "String",
+    #         value: "String",
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #       },
+    #       date_time_condition: {
+    #         field_name: "String",
+    #         min_value: "DateTimeFormat",
+    #         max_value: "DateTimeFormat",
+    #         comparison_type: "GREATER_THAN", # accepts GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, EQUAL_TO, RANGE
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.dashboards #=> Array
+    #   resp.dashboards[0].arn #=> String
+    #   resp.dashboards[0].id #=> String
+    #   resp.dashboards[0].name #=> String
+    #   resp.dashboards[0].description #=> String
+    #   resp.dashboards[0].status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.dashboards[0].owner_id #=> String
+    #   resp.dashboards[0].type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.dashboards[0].template_type #=> String
+    #   resp.dashboards[0].template_version #=> Integer
+    #   resp.dashboards[0].data_segments #=> Array
+    #   resp.dashboards[0].data_segments[0].id #=> String
+    #   resp.dashboards[0].data_segments[0].time_range.start #=> String
+    #   resp.dashboards[0].data_segments[0].time_range.end #=> String
+    #   resp.dashboards[0].data_segments[0].time_range.timezone #=> String
+    #   resp.dashboards[0].data_segments[0].filters.or_conditions #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].data_segments[0].filters.and_conditions #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.key #=> String
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.values #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.dashboards[0].data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].data_segments[0].filters.string_condition.key #=> String
+    #   resp.dashboards[0].data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboards[0].data_segments[0].filters.string_condition.values #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.dashboards[0].data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.dashboards[0].data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.dashboards[0].data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboards[0].data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.dashboards[0].data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboards[0].data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.dashboards[0].data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.dashboards[0].data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.dashboards[0].data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.dashboards[0].data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.dashboards[0].filter_options #=> Array
+    #   resp.dashboards[0].filter_options[0].id #=> String
+    #   resp.dashboards[0].filters.or_conditions #=> Array
+    #   resp.dashboards[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].filters.and_conditions #=> Array
+    #   resp.dashboards[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].filters.number_condition.key #=> String
+    #   resp.dashboards[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboards[0].filters.number_condition.values #=> Array
+    #   resp.dashboards[0].filters.number_condition.values[0] #=> Float
+    #   resp.dashboards[0].filters.number_condition.filter_key_type #=> String
+    #   resp.dashboards[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].filters.string_condition.key #=> String
+    #   resp.dashboards[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboards[0].filters.string_condition.values #=> Array
+    #   resp.dashboards[0].filters.string_condition.values[0] #=> String
+    #   resp.dashboards[0].filters.string_condition.filter_key_type #=> String
+    #   resp.dashboards[0].filters.boolean_condition.key #=> String
+    #   resp.dashboards[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboards[0].filters.metric_condition.metric_alias #=> String
+    #   resp.dashboards[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboards[0].filters.metric_condition.values #=> Array
+    #   resp.dashboards[0].filters.metric_condition.values[0] #=> Float
+    #   resp.dashboards[0].filters.tag_condition.resource_type #=> String
+    #   resp.dashboards[0].filters.tag_condition.values #=> Array
+    #   resp.dashboards[0].filters.tag_condition.values[0].key #=> String
+    #   resp.dashboards[0].filters.tag_condition.values[0].value #=> String
+    #   resp.dashboards[0].widgets #=> Array
+    #   resp.dashboards[0].widgets[0].id #=> String
+    #   resp.dashboards[0].widgets[0].name #=> String
+    #   resp.dashboards[0].widgets[0].description #=> String
+    #   resp.dashboards[0].widgets[0].presentation #=> String
+    #   resp.dashboards[0].widgets[0].filter_options #=> Array
+    #   resp.dashboards[0].widgets[0].filter_options[0].id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].time_range.start #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].time_range.end #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].time_range.timezone #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.or_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.and_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.string_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.string_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.groupings #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.groupings[0].id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.groupings[0].display_properties #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].segment_id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].threshold_value #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].negate #=> Boolean
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].drop_last_grouping #=> Boolean
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.segment_id #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].negate #=> Boolean
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.thresholds #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].threshold_value #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].display_properties #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].overrides.name #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.metrics[0].visibility #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.sort_order.metric_alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.or_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.and_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.string_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.string_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.string_condition.values[0] #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.string_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.boolean_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.metric_condition.metric_alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.metric_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.metric_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.tag_condition.resource_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.tag_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.tag_condition.values[0].key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.filters.tag_condition.values[0].value #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.default_resource_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.sort_order.metric_alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.or_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.and_conditions #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.string_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.string_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.string_condition.values[0] #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.string_condition.filter_key_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.boolean_condition.key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.metric_condition.metric_alias #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.metric_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.metric_condition.values[0] #=> Float
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.tag_condition.resource_type #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.tag_condition.values #=> Array
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.tag_condition.values[0].key #=> String
+    #   resp.dashboards[0].widgets[0].metric_configuration.overrides.filters.tag_condition.values[0].value #=> String
+    #   resp.dashboards[0].widgets[0].template_type #=> String
+    #   resp.dashboards[0].widgets[0].template_version #=> Integer
+    #   resp.dashboards[0].widgets[0].ref_id #=> String
+    #   resp.dashboards[0].widgets[0].overrides #=> String
+    #   resp.dashboards[0].created_time #=> Time
+    #   resp.dashboards[0].created_user.connect_user_arn #=> String
+    #   resp.dashboards[0].created_user.aws_identity_arn #=> String
+    #   resp.dashboards[0].last_modified_region #=> String
+    #   resp.dashboards[0].last_modified_time #=> Time
+    #   resp.dashboards[0].last_modified_user.connect_user_arn #=> String
+    #   resp.dashboards[0].last_modified_user.aws_identity_arn #=> String
+    #   resp.dashboards[0].tags #=> Hash
+    #   resp.dashboards[0].tags["TagKey"] #=> String
+    #   resp.next_token #=> String
+    #   resp.approximate_total_count #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboards AWS API Documentation
+    #
+    # @overload search_analytics_dashboards(params = {})
+    # @param [Hash] params ({})
+    def search_analytics_dashboards(params = {}, options = {})
+      req = build_request(:search_analytics_dashboards, params)
+      req.send_request(options)
+    end
+
+    # Searches for analytics widgets in the specified Connect Customer
+    # instance using search criteria and optional tag-based filters. Use
+    # pagination to ensure that the operation returns quickly and
+    # successfully.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [Types::AnalyticsWidgetSearchFilter] :search_filter
+    #   Filters to be applied to search results.
+    #
+    # @option params [Types::AnalyticsWidgetSearchCriteria] :search_criteria
+    #   The search criteria to be used to return widgets.
+    #
+    # @return [Types::SearchAnalyticsWidgetsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::SearchAnalyticsWidgetsResponse#widgets #widgets} => Array&lt;Types::AnalyticsWidgetDefinition&gt;
+    #   * {Types::SearchAnalyticsWidgetsResponse#next_token #next_token} => String
+    #   * {Types::SearchAnalyticsWidgetsResponse#approximate_total_count #approximate_total_count} => Integer
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.search_analytics_widgets({
+    #     instance_id: "InstanceId", # required
+    #     next_token: "NextToken",
+    #     max_results: 1,
+    #     search_filter: {
+    #       tag_filter: {
+    #         or_conditions: [
+    #           [
+    #             {
+    #               tag_key: "String",
+    #               tag_value: "String",
+    #             },
+    #           ],
+    #         ],
+    #         and_conditions: [
+    #           {
+    #             tag_key: "String",
+    #             tag_value: "String",
+    #           },
+    #         ],
+    #         tag_condition: {
+    #           tag_key: "String",
+    #           tag_value: "String",
+    #         },
+    #       },
+    #     },
+    #     search_criteria: {
+    #       or_conditions: [
+    #         {
+    #           # recursive AnalyticsWidgetSearchCriteria
+    #         },
+    #       ],
+    #       and_conditions: [
+    #         {
+    #           # recursive AnalyticsWidgetSearchCriteria
+    #         },
+    #       ],
+    #       string_condition: {
+    #         field_name: "String",
+    #         value: "String",
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #       },
+    #       date_time_condition: {
+    #         field_name: "String",
+    #         min_value: "DateTimeFormat",
+    #         max_value: "DateTimeFormat",
+    #         comparison_type: "GREATER_THAN", # accepts GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, EQUAL_TO, RANGE
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.widgets #=> Array
+    #   resp.widgets[0].arn #=> String
+    #   resp.widgets[0].id #=> String
+    #   resp.widgets[0].name #=> String
+    #   resp.widgets[0].description #=> String
+    #   resp.widgets[0].status #=> String, one of "PUBLISHED", "SAVED"
+    #   resp.widgets[0].type #=> String, one of "CUSTOMER_MANAGED", "AWS_MANAGED"
+    #   resp.widgets[0].category #=> String
+    #   resp.widgets[0].presentation #=> String
+    #   resp.widgets[0].metric_configuration.metrics #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_id #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_id #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].segment_id #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].alias #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].threshold_value #=> Float
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_key #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].metric_filters[0].negate #=> Boolean
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_expression_components[0].drop_last_grouping #=> Boolean
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.segment_id #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.alias #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_key #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].metric_filter_values[0] #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.metric_filters[0].negate #=> Boolean
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds #=> Array
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER"
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].threshold_value #=> Float
+    #   resp.widgets[0].metric_configuration.metrics[0].metric_definition.thresholds[0].unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widgets[0].metric_configuration.metrics[0].display_properties #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].overrides.name #=> String
+    #   resp.widgets[0].metric_configuration.metrics[0].visibility #=> String
+    #   resp.widgets[0].metric_configuration.data_segments #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].id #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].time_range.start #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].time_range.end #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].time_range.timezone #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.or_conditions #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.and_conditions #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.values[0] #=> Float
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.filter_key_type #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.string_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.string_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.string_condition.values[0] #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.string_condition.filter_key_type #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.metric_alias #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.metric_condition.values[0] #=> Float
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.resource_type #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].key #=> String
+    #   resp.widgets[0].metric_configuration.data_segments[0].filters.tag_condition.values[0].value #=> String
+    #   resp.widgets[0].metric_configuration.groupings #=> Array
+    #   resp.widgets[0].metric_configuration.groupings[0].id #=> String
+    #   resp.widgets[0].metric_configuration.groupings[0].display_properties #=> String
+    #   resp.widgets[0].metric_configuration.sort_order.metric_alias #=> String
+    #   resp.widgets[0].metric_configuration.sort_order.direction #=> String, one of "ASC", "DESC"
+    #   resp.widgets[0].metric_configuration.filters.or_conditions #=> Array
+    #   resp.widgets[0].metric_configuration.filters.or_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widgets[0].metric_configuration.filters.and_conditions #=> Array
+    #   resp.widgets[0].metric_configuration.filters.and_conditions[0] #=> Types::AnalyticsFilterSearchCriteria
+    #   resp.widgets[0].metric_configuration.filters.number_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.filters.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "BETWEEN", "EQUAL"
+    #   resp.widgets[0].metric_configuration.filters.number_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.filters.number_condition.values[0] #=> Float
+    #   resp.widgets[0].metric_configuration.filters.number_condition.filter_key_type #=> String
+    #   resp.widgets[0].metric_configuration.filters.number_condition.unit #=> String, one of "SECONDS", "MINUTES", "HOURS", "DAYS"
+    #   resp.widgets[0].metric_configuration.filters.string_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.filters.string_condition.comparison #=> String, one of "MATCHES_ANY", "NOT_EXISTS"
+    #   resp.widgets[0].metric_configuration.filters.string_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.filters.string_condition.values[0] #=> String
+    #   resp.widgets[0].metric_configuration.filters.string_condition.filter_key_type #=> String
+    #   resp.widgets[0].metric_configuration.filters.boolean_condition.key #=> String
+    #   resp.widgets[0].metric_configuration.filters.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.widgets[0].metric_configuration.filters.metric_condition.metric_alias #=> String
+    #   resp.widgets[0].metric_configuration.filters.metric_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL", "EQUAL", "NOT_APPLICABLE"
+    #   resp.widgets[0].metric_configuration.filters.metric_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.filters.metric_condition.values[0] #=> Float
+    #   resp.widgets[0].metric_configuration.filters.tag_condition.resource_type #=> String
+    #   resp.widgets[0].metric_configuration.filters.tag_condition.values #=> Array
+    #   resp.widgets[0].metric_configuration.filters.tag_condition.values[0].key #=> String
+    #   resp.widgets[0].metric_configuration.filters.tag_condition.values[0].value #=> String
+    #   resp.widgets[0].metric_configuration.default_resource_type #=> String
+    #   resp.widgets[0].created_time #=> Time
+    #   resp.widgets[0].created_user.connect_user_arn #=> String
+    #   resp.widgets[0].created_user.aws_identity_arn #=> String
+    #   resp.widgets[0].last_modified_region #=> String
+    #   resp.widgets[0].last_modified_time #=> Time
+    #   resp.widgets[0].last_modified_user.connect_user_arn #=> String
+    #   resp.widgets[0].last_modified_user.aws_identity_arn #=> String
+    #   resp.widgets[0].template_type #=> String
+    #   resp.widgets[0].template_version #=> Integer
+    #   resp.widgets[0].tags #=> Hash
+    #   resp.widgets[0].tags["TagKey"] #=> String
+    #   resp.next_token #=> String
+    #   resp.approximate_total_count #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgets AWS API Documentation
+    #
+    # @overload search_analytics_widgets(params = {})
+    # @param [Hash] params ({})
+    def search_analytics_widgets(params = {}, options = {})
+      req = build_request(:search_analytics_widgets, params)
+      req.send_request(options)
+    end
+
     # Searches for available phone numbers that you can claim to your
     # Connect Customer instance or traffic distribution group. If the
     # provided `TargetArn` is a traffic distribution group, you can call
@@ -21680,7 +23461,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches contact evaluations in an Connect Customer instance, with
+    # Searches contact evaluations in a Connect Customer instance, with
     # optional filtering.
     #
     # **Use cases**
@@ -21902,7 +23683,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches the flow modules in an Connect Customer instance, with
+    # Searches the flow modules in a Connect Customer instance, with
     # optional filtering.
     #
     # @option params [required, String] :instance_id
@@ -22016,7 +23797,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches the flows in an Connect Customer instance, with optional
+    # Searches the flows in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -22165,7 +23946,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches contacts in an Connect Customer instance.
+    # Searches contacts in a Connect Customer instance.
     #
     # @option params [required, String] :instance_id
     #   The identifier of Connect Customer instance. You can find the instance
@@ -22606,7 +24387,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches evaluation forms in an Connect Customer instance, with
+    # Searches evaluation forms in a Connect Customer instance, with
     # optional filtering.
     #
     # **Use cases**
@@ -22883,7 +24664,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches the hours of operation in an Connect Customer instance, with
+    # Searches the hours of operation in a Connect Customer instance, with
     # optional filtering.
     #
     # @option params [required, String] :instance_id
@@ -23357,7 +25138,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches prompts in an Connect Customer instance, with optional
+    # Searches prompts in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -23460,7 +25241,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches queues in an Connect Customer instance, with optional
+    # Searches queues in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -23578,7 +25359,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches quick connects in an Connect Customer instance, with optional
+    # Searches quick connects in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -23688,7 +25469,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches tags used in an Connect Customer instance using optional
+    # Searches tags used in a Connect Customer instance using optional
     # search criteria.
     #
     # @option params [required, String] :instance_id
@@ -23775,7 +25556,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches routing profiles in an Connect Customer instance, with
+    # Searches routing profiles in a Connect Customer instance, with
     # optional filtering.
     #
     # <note markdown="1"> `SearchRoutingProfiles` does not populate LastModifiedRegion,
@@ -23915,7 +25696,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches rules in an Connect Customer instance, with optional
+    # Searches rules in a Connect Customer instance, with optional
     # filtering.
     #
     # @option params [required, String] :instance_id
@@ -24078,7 +25859,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches security profiles in an Connect Customer instance, with
+    # Searches security profiles in a Connect Customer instance, with
     # optional filtering.
     #
     # For information about security profiles, see [Security Profiles][1] in
@@ -24329,7 +26110,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches UserHierarchyGroups in an Connect Customer instance, with
+    # Searches UserHierarchyGroups in a Connect Customer instance, with
     # optional filtering.
     #
     # The UserHierarchyGroup with `"LevelId": "0"` is the foundation for
@@ -24461,7 +26242,7 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Searches users in an Connect Customer instance, with optional
+    # Searches users in a Connect Customer instance, with optional
     # filtering.
     #
     # <note markdown="1"> `AfterContactWorkTimeLimit` is returned in milliseconds.
@@ -25432,7 +27213,7 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html
     #
     # @option params [String] :related_contact_id
-    #   The identifier of an Connect Customer contact related to the new
+    #   The identifier of a Connect Customer contact related to the new
     #   assistant contact.
     #
     #   <note markdown="1"> You cannot provide both `RelatedContactId` and `PersistentChat`.
@@ -25732,7 +27513,7 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html
     #
     # @option params [String] :related_contact_id
-    #   The unique identifier for an Connect Customer contact. This identifier
+    #   The unique identifier for a Connect Customer contact. This identifier
     #   is related to the chat starting.
     #
     #   <note markdown="1"> You cannot provide data for both RelatedContactId and PersistentChat.
@@ -26593,7 +28374,7 @@ module Aws::Connect
     #   Information about template message configuration.
     #
     # @option params [String] :related_contact_id
-    #   The unique identifier for an Connect Customer contact. This identifier
+    #   The unique identifier for a Connect Customer contact. This identifier
     #   is related to the contact starting.
     #
     # @option params [Array<String>] :supported_messaging_content_types
@@ -27404,7 +29185,7 @@ module Aws::Connect
     #   The details of the participant, including their display name.
     #
     # @option params [String] :related_contact_id
-    #   The unique identifier for an Connect Customer contact. This identifier
+    #   The unique identifier for a Connect Customer contact. This identifier
     #   is related to the contact starting.
     #
     # @option params [Hash<String,Types::Reference>] :references
@@ -27520,8 +29301,18 @@ module Aws::Connect
     #
     # * MONITOR
     #
-    # Chat and task contacts can be terminated in any state, regardless of
+    # For voice contacts that use these initiation methods, `StopContact`
+    # returns `InvalidRequestException`. If the contact has already
+    # disconnected, `StopContact` may result in receiving its contact record
+    # more than once. For more information, see *Important things to know*
+    # in [Data model for contact records][1].
+    #
+    # You can end chat and task contacts in any state, regardless of
     # initiation method.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html
     #
     # @option params [required, String] :contact_id
     #   The ID of the contact.
@@ -28152,6 +29943,696 @@ module Aws::Connect
     # @param [Hash] params ({})
     def update_agent_status(params = {}, options = {})
       req = build_request(:update_agent_status, params)
+      req.send_request(options)
+    end
+
+    # Updates the content of an analytics dashboard in the specified Connect
+    # Customer instance: its data segments, filters, filter options,
+    # template, and widgets. To update the name, description, status, or
+    # owner, use `UpdateAnalyticsDashboardMetadata`.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :dashboard_id
+    #   The identifier of the dashboard to update.
+    #
+    # @option params [Array<Types::AnalyticsDataSegment>] :data_segments
+    #   The updated data segments of the dashboard. One of them must have the
+    #   `Id` `Initial`.
+    #
+    # @option params [Types::AnalyticsFilterSearchCriteria] :filters
+    #   The updated filters applied to all widgets on the dashboard.
+    #
+    # @option params [Array<Types::AnalyticsFilterOption>] :filter_options
+    #   The updated filters that users viewing the dashboard can change.
+    #
+    # @option params [String] :template_type
+    #   The updated template type of the dashboard.
+    #
+    # @option params [Integer] :template_version
+    #   The updated template version of the dashboard.
+    #
+    # @option params [Array<Types::AnalyticsDashboardWidget>] :widgets
+    #   The updated widgets on the dashboard. A dashboard can have 1 to 11
+    #   widgets.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_analytics_dashboard_content({
+    #     instance_id: "InstanceId", # required
+    #     dashboard_id: "AnalyticsDashboardId", # required
+    #     data_segments: [
+    #       {
+    #         id: "AnalyticsSegmentId",
+    #         time_range: {
+    #           start: "AnalyticsWidgetTimeRangeValue", # required
+    #           end: "AnalyticsWidgetTimeRangeValue",
+    #           timezone: "AnalyticsWidgetTimezone",
+    #         },
+    #         filters: {
+    #           or_conditions: [
+    #             {
+    #               # recursive AnalyticsFilterSearchCriteria
+    #             },
+    #           ],
+    #           and_conditions: [
+    #             {
+    #               # recursive AnalyticsFilterSearchCriteria
+    #             },
+    #           ],
+    #           number_condition: {
+    #             key: "String", # required
+    #             comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #             values: [1.0], # required
+    #             filter_key_type: "AnalyticsFilterKeyType",
+    #             unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #           },
+    #           string_condition: {
+    #             key: "String", # required
+    #             comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #             values: ["String"],
+    #             filter_key_type: "AnalyticsFilterKeyType",
+    #           },
+    #           boolean_condition: {
+    #             key: "String", # required
+    #             comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #           },
+    #           metric_condition: {
+    #             metric_alias: "MetricAlias", # required
+    #             comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #             values: [1.0],
+    #           },
+    #           tag_condition: {
+    #             resource_type: "String", # required
+    #             values: [
+    #               {
+    #                 key: "String", # required
+    #                 value: "String", # required
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #     ],
+    #     filters: {
+    #       or_conditions: [
+    #         {
+    #           # recursive AnalyticsFilterSearchCriteria
+    #         },
+    #       ],
+    #       and_conditions: [
+    #         {
+    #           # recursive AnalyticsFilterSearchCriteria
+    #         },
+    #       ],
+    #       number_condition: {
+    #         key: "String", # required
+    #         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #         values: [1.0], # required
+    #         filter_key_type: "AnalyticsFilterKeyType",
+    #         unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #       },
+    #       string_condition: {
+    #         key: "String", # required
+    #         comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #         values: ["String"],
+    #         filter_key_type: "AnalyticsFilterKeyType",
+    #       },
+    #       boolean_condition: {
+    #         key: "String", # required
+    #         comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #       },
+    #       metric_condition: {
+    #         metric_alias: "MetricAlias", # required
+    #         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #         values: [1.0],
+    #       },
+    #       tag_condition: {
+    #         resource_type: "String", # required
+    #         values: [
+    #           {
+    #             key: "String", # required
+    #             value: "String", # required
+    #           },
+    #         ],
+    #       },
+    #     },
+    #     filter_options: [
+    #       {
+    #         id: "String",
+    #       },
+    #     ],
+    #     template_type: "AnalyticsDashboardTemplateType",
+    #     template_version: 1,
+    #     widgets: [
+    #       {
+    #         id: "AnalyticsWidgetId",
+    #         name: "AnalyticsWidgetName",
+    #         description: "AnalyticsWidgetDescription",
+    #         presentation: "AnalyticsWidgetPresentation",
+    #         filter_options: [
+    #           {
+    #             id: "String",
+    #           },
+    #         ],
+    #         metric_configuration: {
+    #           data_segments: [
+    #             {
+    #               id: "AnalyticsSegmentId",
+    #               time_range: {
+    #                 start: "AnalyticsWidgetTimeRangeValue", # required
+    #                 end: "AnalyticsWidgetTimeRangeValue",
+    #                 timezone: "AnalyticsWidgetTimezone",
+    #               },
+    #               filters: {
+    #                 or_conditions: [
+    #                   {
+    #                     # recursive AnalyticsFilterSearchCriteria
+    #                   },
+    #                 ],
+    #                 and_conditions: [
+    #                   {
+    #                     # recursive AnalyticsFilterSearchCriteria
+    #                   },
+    #                 ],
+    #                 number_condition: {
+    #                   key: "String", # required
+    #                   comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #                   values: [1.0], # required
+    #                   filter_key_type: "AnalyticsFilterKeyType",
+    #                   unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                 },
+    #                 string_condition: {
+    #                   key: "String", # required
+    #                   comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #                   values: ["String"],
+    #                   filter_key_type: "AnalyticsFilterKeyType",
+    #                 },
+    #                 boolean_condition: {
+    #                   key: "String", # required
+    #                   comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #                 },
+    #                 metric_condition: {
+    #                   metric_alias: "MetricAlias", # required
+    #                   comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #                   values: [1.0],
+    #                 },
+    #                 tag_condition: {
+    #                   resource_type: "String", # required
+    #                   values: [
+    #                     {
+    #                       key: "String", # required
+    #                       value: "String", # required
+    #                     },
+    #                   ],
+    #                 },
+    #               },
+    #             },
+    #           ],
+    #           groupings: [
+    #             {
+    #               id: "String",
+    #               display_properties: "AnalyticsWidgetGroupingDisplayProperties",
+    #             },
+    #           ],
+    #           metrics: [
+    #             {
+    #               metric_definition: { # required
+    #                 metric_id: "MetricId",
+    #                 metric_expression: "MetricExpression",
+    #                 metric_expression_components: [
+    #                   {
+    #                     metric_id: "MetricId",
+    #                     segment_id: "AnalyticsSegmentId",
+    #                     alias: "MetricAlias",
+    #                     thresholds: [
+    #                       {
+    #                         comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                         threshold_value: 1.0, # required
+    #                         unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                       },
+    #                     ],
+    #                     metric_filters: [
+    #                       {
+    #                         metric_filter_key: "String",
+    #                         metric_filter_values: ["String"],
+    #                         negate: false,
+    #                       },
+    #                     ],
+    #                     drop_last_grouping: false,
+    #                   },
+    #                 ],
+    #                 segment_id: "AnalyticsSegmentId",
+    #                 alias: "MetricAlias",
+    #                 metric_filters: [
+    #                   {
+    #                     metric_filter_key: "String",
+    #                     metric_filter_values: ["String"],
+    #                     negate: false,
+    #                   },
+    #                 ],
+    #                 thresholds: [
+    #                   {
+    #                     comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                     threshold_value: 1.0, # required
+    #                     unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                   },
+    #                 ],
+    #               },
+    #               display_properties: "AnalyticsWidgetMetricDisplayProperties",
+    #               overrides: {
+    #                 name: "AnalyticsWidgetName",
+    #               },
+    #               visibility: "AnalyticsWidgetMetricVisibility",
+    #             },
+    #           ],
+    #           sort_order: {
+    #             metric_alias: "MetricAlias",
+    #             direction: "ASC", # accepts ASC, DESC
+    #           },
+    #           filters: {
+    #             or_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             and_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             number_condition: {
+    #               key: "String", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #               values: [1.0], # required
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #               unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #             },
+    #             string_condition: {
+    #               key: "String", # required
+    #               comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #               values: ["String"],
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #             },
+    #             boolean_condition: {
+    #               key: "String", # required
+    #               comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #             },
+    #             metric_condition: {
+    #               metric_alias: "MetricAlias", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #               values: [1.0],
+    #             },
+    #             tag_condition: {
+    #               resource_type: "String", # required
+    #               values: [
+    #                 {
+    #                   key: "String", # required
+    #                   value: "String", # required
+    #                 },
+    #               ],
+    #             },
+    #           },
+    #           default_resource_type: "AnalyticsWidgetDefaultResourceType",
+    #           overrides: {
+    #             sort_order: {
+    #               metric_alias: "MetricAlias",
+    #               direction: "ASC", # accepts ASC, DESC
+    #             },
+    #             filters: {
+    #               or_conditions: [
+    #                 {
+    #                   # recursive AnalyticsFilterSearchCriteria
+    #                 },
+    #               ],
+    #               and_conditions: [
+    #                 {
+    #                   # recursive AnalyticsFilterSearchCriteria
+    #                 },
+    #               ],
+    #               number_condition: {
+    #                 key: "String", # required
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #                 values: [1.0], # required
+    #                 filter_key_type: "AnalyticsFilterKeyType",
+    #                 unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #               },
+    #               string_condition: {
+    #                 key: "String", # required
+    #                 comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #                 values: ["String"],
+    #                 filter_key_type: "AnalyticsFilterKeyType",
+    #               },
+    #               boolean_condition: {
+    #                 key: "String", # required
+    #                 comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #               },
+    #               metric_condition: {
+    #                 metric_alias: "MetricAlias", # required
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #                 values: [1.0],
+    #               },
+    #               tag_condition: {
+    #                 resource_type: "String", # required
+    #                 values: [
+    #                   {
+    #                     key: "String", # required
+    #                     value: "String", # required
+    #                   },
+    #                 ],
+    #               },
+    #             },
+    #           },
+    #         },
+    #         template_type: "AnalyticsWidgetTemplateType",
+    #         template_version: 1,
+    #         ref_id: "AnalyticsWidgetRefId",
+    #         overrides: "AnalyticsWidgetOverrides",
+    #       },
+    #     ],
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContent AWS API Documentation
+    #
+    # @overload update_analytics_dashboard_content(params = {})
+    # @param [Hash] params ({})
+    def update_analytics_dashboard_content(params = {}, options = {})
+      req = build_request(:update_analytics_dashboard_content, params)
+      req.send_request(options)
+    end
+
+    # Updates the name, description, status, and owner of an analytics
+    # dashboard in the specified Connect Customer instance. To update the
+    # widgets, filters, or data segments, use
+    # `UpdateAnalyticsDashboardContent`.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :dashboard_id
+    #   The identifier of the dashboard to update.
+    #
+    # @option params [String] :name
+    #   The updated name of the dashboard.
+    #
+    # @option params [String] :description
+    #   The updated description of the dashboard.
+    #
+    # @option params [String] :status
+    #   The updated status of the dashboard. Valid values: `PUBLISHED` \|
+    #   `SAVED`.
+    #
+    # @option params [String] :owner_id
+    #   The updated identifier of the owner of the dashboard.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_analytics_dashboard_metadata({
+    #     instance_id: "InstanceId", # required
+    #     dashboard_id: "AnalyticsDashboardId", # required
+    #     name: "AnalyticsDashboardName",
+    #     description: "AnalyticsDashboardDescription",
+    #     status: "PUBLISHED", # accepts PUBLISHED, SAVED
+    #     owner_id: "AnalyticsDashboardOwnerId",
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadata AWS API Documentation
+    #
+    # @overload update_analytics_dashboard_metadata(params = {})
+    # @param [Hash] params ({})
+    def update_analytics_dashboard_metadata(params = {}, options = {})
+      req = build_request(:update_analytics_dashboard_metadata, params)
+      req.send_request(options)
+    end
+
+    # Updates the presentation and metric configuration of an analytics
+    # widget in the specified Connect Customer instance. To update the name,
+    # description, or status, use `UpdateAnalyticsWidgetMetadata`.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :widget_id
+    #   The identifier of the widget to update.
+    #
+    # @option params [String] :presentation
+    #   The updated presentation of the widget, as a JSON string.
+    #
+    # @option params [Types::AnalyticsWidgetMetricConfiguration] :metric_configuration
+    #   The updated metric configuration of the widget.
+    #
+    # @option params [String] :template_type
+    #   The updated template type of the widget. This is mostly relevant for
+    #   Amazon Web Services managed widget templates.
+    #
+    # @option params [Integer] :template_version
+    #   The updated template version of the widget. This is mostly relevant
+    #   for Amazon Web Services managed widget templates.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_analytics_widget_content({
+    #     instance_id: "InstanceId", # required
+    #     widget_id: "AnalyticsWidgetId", # required
+    #     presentation: "AnalyticsWidgetPresentation",
+    #     metric_configuration: {
+    #       metrics: [ # required
+    #         {
+    #           metric_definition: { # required
+    #             metric_id: "MetricId",
+    #             metric_expression: "MetricExpression",
+    #             metric_expression_components: [
+    #               {
+    #                 metric_id: "MetricId",
+    #                 segment_id: "AnalyticsSegmentId",
+    #                 alias: "MetricAlias",
+    #                 thresholds: [
+    #                   {
+    #                     comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                     threshold_value: 1.0, # required
+    #                     unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #                   },
+    #                 ],
+    #                 metric_filters: [
+    #                   {
+    #                     metric_filter_key: "String",
+    #                     metric_filter_values: ["String"],
+    #                     negate: false,
+    #                   },
+    #                 ],
+    #                 drop_last_grouping: false,
+    #               },
+    #             ],
+    #             segment_id: "AnalyticsSegmentId",
+    #             alias: "MetricAlias",
+    #             metric_filters: [
+    #               {
+    #                 metric_filter_key: "String",
+    #                 metric_filter_values: ["String"],
+    #                 negate: false,
+    #               },
+    #             ],
+    #             thresholds: [
+    #               {
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER
+    #                 threshold_value: 1.0, # required
+    #                 unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #               },
+    #             ],
+    #           },
+    #           display_properties: "AnalyticsWidgetMetricDisplayProperties",
+    #           overrides: {
+    #             name: "AnalyticsWidgetName",
+    #           },
+    #           visibility: "AnalyticsWidgetMetricVisibility",
+    #         },
+    #       ],
+    #       data_segments: [
+    #         {
+    #           id: "AnalyticsSegmentId",
+    #           time_range: {
+    #             start: "AnalyticsWidgetTimeRangeValue", # required
+    #             end: "AnalyticsWidgetTimeRangeValue",
+    #             timezone: "AnalyticsWidgetTimezone",
+    #           },
+    #           filters: {
+    #             or_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             and_conditions: [
+    #               {
+    #                 # recursive AnalyticsFilterSearchCriteria
+    #               },
+    #             ],
+    #             number_condition: {
+    #               key: "String", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #               values: [1.0], # required
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #               unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #             },
+    #             string_condition: {
+    #               key: "String", # required
+    #               comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #               values: ["String"],
+    #               filter_key_type: "AnalyticsFilterKeyType",
+    #             },
+    #             boolean_condition: {
+    #               key: "String", # required
+    #               comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #             },
+    #             metric_condition: {
+    #               metric_alias: "MetricAlias", # required
+    #               comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #               values: [1.0],
+    #             },
+    #             tag_condition: {
+    #               resource_type: "String", # required
+    #               values: [
+    #                 {
+    #                   key: "String", # required
+    #                   value: "String", # required
+    #                 },
+    #               ],
+    #             },
+    #           },
+    #         },
+    #       ],
+    #       groupings: [
+    #         {
+    #           id: "String",
+    #           display_properties: "AnalyticsWidgetGroupingDisplayProperties",
+    #         },
+    #       ],
+    #       sort_order: {
+    #         metric_alias: "MetricAlias",
+    #         direction: "ASC", # accepts ASC, DESC
+    #       },
+    #       filters: {
+    #         or_conditions: [
+    #           {
+    #             # recursive AnalyticsFilterSearchCriteria
+    #           },
+    #         ],
+    #         and_conditions: [
+    #           {
+    #             # recursive AnalyticsFilterSearchCriteria
+    #           },
+    #         ],
+    #         number_condition: {
+    #           key: "String", # required
+    #           comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, BETWEEN, EQUAL
+    #           values: [1.0], # required
+    #           filter_key_type: "AnalyticsFilterKeyType",
+    #           unit: "SECONDS", # accepts SECONDS, MINUTES, HOURS, DAYS
+    #         },
+    #         string_condition: {
+    #           key: "String", # required
+    #           comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, NOT_EXISTS
+    #           values: ["String"],
+    #           filter_key_type: "AnalyticsFilterKeyType",
+    #         },
+    #         boolean_condition: {
+    #           key: "String", # required
+    #           comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #         },
+    #         metric_condition: {
+    #           metric_alias: "MetricAlias", # required
+    #           comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL, EQUAL, NOT_APPLICABLE
+    #           values: [1.0],
+    #         },
+    #         tag_condition: {
+    #           resource_type: "String", # required
+    #           values: [
+    #             {
+    #               key: "String", # required
+    #               value: "String", # required
+    #             },
+    #           ],
+    #         },
+    #       },
+    #       default_resource_type: "AnalyticsWidgetDefaultResourceType",
+    #     },
+    #     template_type: "AnalyticsWidgetTemplateType",
+    #     template_version: 1,
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContent AWS API Documentation
+    #
+    # @overload update_analytics_widget_content(params = {})
+    # @param [Hash] params ({})
+    def update_analytics_widget_content(params = {}, options = {})
+      req = build_request(:update_analytics_widget_content, params)
+      req.send_request(options)
+    end
+
+    # Updates the name, description, and status of an analytics widget in
+    # the specified Connect Customer instance. To update the presentation or
+    # the metrics, use `UpdateAnalyticsWidgetContent`.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [required, String] :widget_id
+    #   The identifier of the widget to update.
+    #
+    # @option params [String] :name
+    #   The updated name of the widget.
+    #
+    # @option params [String] :description
+    #   The updated description of the widget.
+    #
+    # @option params [String] :status
+    #   The updated status of the widget. Valid values: `PUBLISHED` \|
+    #   `SAVED`.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_analytics_widget_metadata({
+    #     instance_id: "InstanceId", # required
+    #     widget_id: "AnalyticsWidgetId", # required
+    #     name: "AnalyticsWidgetName",
+    #     description: "AnalyticsWidgetDescription",
+    #     status: "PUBLISHED", # accepts PUBLISHED, SAVED
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadata AWS API Documentation
+    #
+    # @overload update_analytics_widget_metadata(params = {})
+    # @param [Hash] params ({})
+    def update_analytics_widget_metadata(params = {}, options = {})
+      req = build_request(:update_analytics_widget_metadata, params)
       req.send_request(options)
     end
 
@@ -33039,7 +35520,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.310.0'
+      context[:gem_version] = '1.311.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

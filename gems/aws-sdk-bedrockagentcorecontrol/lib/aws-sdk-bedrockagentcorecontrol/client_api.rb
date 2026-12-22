@@ -7604,6 +7604,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "CreateRegistry"
         o.http_method = "POST"
         o.http_request_uri = "/registries"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: CreateRegistryRequest)
         o.output = Shapes::ShapeRef.new(shape: CreateRegistryResponse)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
@@ -7618,6 +7619,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "CreateRegistryRecord"
         o.http_method = "POST"
         o.http_request_uri = "/registries/{registryId}/records"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: CreateRegistryRecordRequest)
         o.output = Shapes::ShapeRef.new(shape: CreateRegistryRecordResponse)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
@@ -8013,6 +8015,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "DeleteRegistry"
         o.http_method = "DELETE"
         o.http_request_uri = "/registries/{registryId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: DeleteRegistryRequest)
         o.output = Shapes::ShapeRef.new(shape: DeleteRegistryResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -8027,6 +8030,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "DeleteRegistryRecord"
         o.http_method = "DELETE"
         o.http_request_uri = "/registries/{registryId}/records/{recordId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: DeleteRegistryRecordRequest)
         o.output = Shapes::ShapeRef.new(shape: DeleteRegistryRecordResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -8479,6 +8483,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "GetRegistry"
         o.http_method = "GET"
         o.http_request_uri = "/registries/{registryId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: GetRegistryRequest)
         o.output = Shapes::ShapeRef.new(shape: GetRegistryResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -8492,6 +8497,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "GetRegistryRecord"
         o.http_method = "GET"
         o.http_request_uri = "/registries/{registryId}/records/{recordId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: GetRegistryRecordRequest)
         o.output = Shapes::ShapeRef.new(shape: GetRegistryRecordResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -9236,6 +9242,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "ListRegistries"
         o.http_method = "GET"
         o.http_request_uri = "/registries"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: ListRegistriesRequest)
         o.output = Shapes::ShapeRef.new(shape: ListRegistriesResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -9254,6 +9261,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "ListRegistryRecords"
         o.http_method = "GET"
         o.http_request_uri = "/registries/{registryId}/records"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: ListRegistryRecordsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListRegistryRecordsResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -9380,6 +9388,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "SubmitRegistryRecordForApproval"
         o.http_method = "POST"
         o.http_request_uri = "/registries/{registryId}/records/{recordId}/submit-for-approval"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: SubmitRegistryRecordForApprovalRequest)
         o.output = Shapes::ShapeRef.new(shape: SubmitRegistryRecordForApprovalResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -9802,6 +9811,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "UpdateRegistry"
         o.http_method = "PATCH"
         o.http_request_uri = "/registries/{registryId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: UpdateRegistryRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateRegistryResponse)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
@@ -9817,6 +9827,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "UpdateRegistryRecord"
         o.http_method = "PATCH"
         o.http_request_uri = "/registries/{registryId}/records/{recordId}"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: UpdateRegistryRecordRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateRegistryRecordResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
@@ -9831,6 +9842,7 @@ module Aws::BedrockAgentCoreControl
         o.name = "UpdateRegistryRecordStatus"
         o.http_method = "PATCH"
         o.http_request_uri = "/registries/{registryId}/records/{recordId}/status"
+        o.deprecated = true
         o.input = Shapes::ShapeRef.new(shape: UpdateRegistryRecordStatusRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateRegistryRecordStatusResponse)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)

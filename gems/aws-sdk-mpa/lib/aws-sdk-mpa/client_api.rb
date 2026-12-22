@@ -40,6 +40,8 @@ module Aws::MPA
     DeleteIdentitySourceRequest = Shapes::StructureShape.new(name: 'DeleteIdentitySourceRequest')
     DeleteInactiveApprovalTeamVersionRequest = Shapes::StructureShape.new(name: 'DeleteInactiveApprovalTeamVersionRequest')
     DeleteInactiveApprovalTeamVersionResponse = Shapes::StructureShape.new(name: 'DeleteInactiveApprovalTeamVersionResponse')
+    DeletionFailureDetail = Shapes::StructureShape.new(name: 'DeletionFailureDetail')
+    DeletionFailureDetailsList = Shapes::ListShape.new(name: 'DeletionFailureDetailsList')
     Description = Shapes::StringShape.new(name: 'Description')
     Filter = Shapes::StructureShape.new(name: 'Filter')
     FilterField = Shapes::StringShape.new(name: 'FilterField')
@@ -222,6 +224,11 @@ module Aws::MPA
 
     DeleteInactiveApprovalTeamVersionResponse.struct_class = Types::DeleteInactiveApprovalTeamVersionResponse
 
+    DeletionFailureDetail.add_member(:service_name, Shapes::ShapeRef.new(shape: String, location_name: "ServiceName"))
+    DeletionFailureDetail.struct_class = Types::DeletionFailureDetail
+
+    DeletionFailureDetailsList.member = Shapes::ShapeRef.new(shape: DeletionFailureDetail)
+
     Filter.add_member(:field_name, Shapes::ShapeRef.new(shape: FilterField, location_name: "FieldName"))
     Filter.add_member(:operator, Shapes::ShapeRef.new(shape: Operator, location_name: "Operator"))
     Filter.add_member(:value, Shapes::ShapeRef.new(shape: String, location_name: "Value"))
@@ -247,6 +254,7 @@ module Aws::MPA
     GetApprovalTeamResponse.add_member(:policies, Shapes::ShapeRef.new(shape: PoliciesReferences, location_name: "Policies"))
     GetApprovalTeamResponse.add_member(:last_update_time, Shapes::ShapeRef.new(shape: IsoTimestamp, location_name: "LastUpdateTime"))
     GetApprovalTeamResponse.add_member(:pending_update, Shapes::ShapeRef.new(shape: PendingUpdate, location_name: "PendingUpdate"))
+    GetApprovalTeamResponse.add_member(:deletion_failure_details, Shapes::ShapeRef.new(shape: DeletionFailureDetailsList, location_name: "DeletionFailureDetails"))
     GetApprovalTeamResponse.struct_class = Types::GetApprovalTeamResponse
 
     GetApprovalTeamResponseApprover.add_member(:approver_id, Shapes::ShapeRef.new(shape: ParticipantId, location_name: "ApproverId"))

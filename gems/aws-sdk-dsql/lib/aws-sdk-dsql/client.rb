@@ -484,9 +484,9 @@ module Aws::DSQL
 
     # The CreateCluster API allows you to create both single-Region clusters
     # and multi-Region clusters. Use the *multiRegionProperties* parameter
-    # to create a cluster that is part of a multi-Region cluster. A
-    # multi-Region cluster has either two peer Regions and a witness Region,
-    # or three peer Regions and no witness Region.
+    # to create a multi-Region cluster. A multi-Region cluster has either
+    # two peer Regions and a witness Region, or three peer Regions and no
+    # witness Region.
     #
     # <note markdown="1"> Creating multi-Region clusters requires additional IAM permissions
     # beyond those needed for single-Region clusters, as detailed in the
@@ -585,7 +585,7 @@ module Aws::DSQL
     # @option params [Types::MultiRegionProperties] :multi_region_properties
     #   Specifies the multi-Region cluster configuration for the new cluster,
     #   such as the `multiRegionEnabled` setting, a witness Region, or a set
-    #   of linked clusters. The members you provide depend on the cluster's
+    #   of peer clusters. The members you provide depend on the cluster's
     #   topology.
     #
     # @option params [String] :policy
@@ -600,7 +600,13 @@ module Aws::DSQL
     #   If you don't specify `recoveryPeriodInDays` and you create a new
     #   cluster, it defaults to 0. If you create a cluster from a source and
     #   don't specify it, the new cluster copies the source cluster's
-    #   recovery period.
+    #   recovery period, unless the new cluster is ephemeral.
+    #
+    #   You can't recover an ephemeral cluster to an earlier point in time.
+    #   If you specify `ephemeral`, the recovery period is 0, even if you
+    #   create the cluster from a source cluster that has a recovery period.
+    #   If you specify `ephemeral` and a `recoveryPeriodInDays` greater than
+    #   0, the request fails.
     #
     # @option params [Types::ClusterSource] :source
     #   The data to create the cluster from. To create a cluster from a source
@@ -610,6 +616,9 @@ module Aws::DSQL
     #   Creating a cluster from a source doesn't change the source cluster.
     #   The new cluster is `CREATING` until its data is restored. While it is,
     #   *GetCluster* returns its progress in `creationProgressPercent`.
+    #
+    #   To create an ephemeral copy of the source cluster, also specify
+    #   `ephemeral` and `earlyAccess`.
     #
     #   To create a multi-Region cluster from a multi-Region source, call
     #   *CreateCluster* in each Region with that Region's source cluster and
@@ -628,6 +637,61 @@ module Aws::DSQL
     #   prevention check. When set to true, this parameter allows you to apply
     #   a policy that might lock you out of the cluster. Use with caution.
     #
+    # @option params [String] :ephemeral
+    #   The amount of time that the cluster exists before Aurora DSQL deletes
+    #   it automatically, as an ISO 8601 duration such as `PT12H` or `P3D`.
+    #   The maximum is 7 days (`P7D`). If you omit this parameter, the cluster
+    #   isn't ephemeral.
+    #
+    #   If you specify `ephemeral`, you must also specify at least one feature
+    #   in `earlyAccess`. You can't create an ephemeral multi-Region cluster,
+    #   and you can't change how long an ephemeral cluster exists after you
+    #   create it.
+    #
+    #   You can't recover an ephemeral cluster to an earlier point in time.
+    #   Its recovery period is 0, even if you create it from a source cluster
+    #   that has a recovery period. If you specify `ephemeral` and a
+    #   `recoveryPeriodInDays` greater than 0, the request fails.
+    #
+    # @option params [Array<String>] :early_access
+    #   The early-access features to enable for the cluster. Each feature can
+    #   appear only once. For example:
+    #
+    #   version-upgrades
+    #
+    #   : Makes the cluster eligible for a major version upgrade. To upgrade
+    #     the cluster, use the Aurora DSQL console.
+    #
+    #   preview-versions
+    #
+    #   : You can create the cluster on a preview major version. You must
+    #     specify the preview version in `versions`.
+    #
+    #   Both `version-upgrades` and `preview-versions` require an ephemeral
+    #   cluster, so you must also specify `ephemeral`:
+    #
+    #   * To create an ephemeral cluster on a preview version, specify
+    #     `ephemeral`, `preview-versions` in `earlyAccess`, and one preview
+    #     version in `versions`.
+    #
+    #   * To create an ephemeral cluster from a source, specify `ephemeral`
+    #     and `version-upgrades` in `earlyAccess`, and omit `versions`. You
+    #     can't specify `preview-versions` together with `source`.
+    #
+    #   You can't add or remove early-access features after you create the
+    #   cluster.
+    #
+    # @option params [Array<Types::CreateClusterVersionEntry>] :versions
+    #   The major version to create the cluster on. Specify one version. If
+    #   you omit this parameter, Aurora DSQL chooses the version.
+    #
+    #   To create a cluster on a preview version, such as `MVR.2026.1`, also
+    #   specify `preview-versions` in `earlyAccess` and a duration in
+    #   `ephemeral`.
+    #
+    #   You can't specify `versions` together with `source`. A cluster that
+    #   you create from a source uses the source cluster's version.
+    #
     # @return [Types::CreateClusterOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateClusterOutput#identifier #identifier} => String
@@ -641,6 +705,9 @@ module Aws::DSQL
     #   * {Types::CreateClusterOutput#recovery_details #recovery_details} => Types::RecoveryDetails
     #   * {Types::CreateClusterOutput#source #source} => Types::ClusterSourceDetails
     #   * {Types::CreateClusterOutput#metric_groups #metric_groups} => Array&lt;Types::MetricGroupResponse&gt;
+    #   * {Types::CreateClusterOutput#versions #versions} => Array&lt;Types::VersionEntryResponse&gt;
+    #   * {Types::CreateClusterOutput#ephemeral #ephemeral} => Types::EphemeralDetails
+    #   * {Types::CreateClusterOutput#early_access #early_access} => Array&lt;String&gt;
     #
     #
     # @example Example: Create Cluster
@@ -686,6 +753,13 @@ module Aws::DSQL
     #       },
     #     ],
     #     bypass_policy_lockout_safety_check: false,
+    #     ephemeral: "EphemeralDuration",
+    #     early_access: ["EarlyAccessFeature"],
+    #     versions: [
+    #       {
+    #         version: "MvrVersion", # required
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
@@ -709,6 +783,14 @@ module Aws::DSQL
     #   resp.source.point_in_time.source_cluster_arn #=> String
     #   resp.metric_groups #=> Array
     #   resp.metric_groups[0].metric_group #=> String, one of "STATEMENT_STATISTICS"
+    #   resp.versions #=> Array
+    #   resp.versions[0].version #=> String
+    #   resp.versions[0].action #=> String, one of "DEFAULT", "ALLOW", "DRAIN", "CANCEL", "DECOMMISSION"
+    #   resp.versions[0].status #=> String, one of "IN_PROGRESS", "PENDING_MULTI_REGION_SYNC", "COMPLETE", "FAILED"
+    #   resp.versions[0].status_reason #=> String
+    #   resp.ephemeral.cluster_will_be_deleted_at #=> Time
+    #   resp.early_access #=> Array
+    #   resp.early_access[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/CreateCluster AWS API Documentation
     #
@@ -1006,6 +1088,9 @@ module Aws::DSQL
     #   * {Types::GetClusterOutput#creation_progress_percent #creation_progress_percent} => Integer
     #   * {Types::GetClusterOutput#status_reason #status_reason} => Types::ClusterStatusReason
     #   * {Types::GetClusterOutput#metric_groups #metric_groups} => Array&lt;Types::MetricGroupResponse&gt;
+    #   * {Types::GetClusterOutput#versions #versions} => Array&lt;Types::VersionEntryResponse&gt;
+    #   * {Types::GetClusterOutput#ephemeral #ephemeral} => Types::EphemeralDetails
+    #   * {Types::GetClusterOutput#early_access #early_access} => Array&lt;String&gt;
     #
     #
     # @example Example: Get Cluster
@@ -1047,6 +1132,14 @@ module Aws::DSQL
     #   resp.status_reason.error #=> String, one of "SOURCE_CMK_INACCESSIBLE", "CLUSTER_CMK_INACCESSIBLE", "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE", "REMOTE_CLUSTER_CMK_INACCESSIBLE", "SOURCE_TIME_OUT_OF_RANGE", "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE", "REMOTE_SOURCE_CLUSTER_ID_MISMATCH", "REMOTE_SOURCE_TIME_MISMATCH", "REMOTE_SOURCE_PRESENCE_MISMATCH", "INTERNAL_ERROR"
     #   resp.metric_groups #=> Array
     #   resp.metric_groups[0].metric_group #=> String, one of "STATEMENT_STATISTICS"
+    #   resp.versions #=> Array
+    #   resp.versions[0].version #=> String
+    #   resp.versions[0].action #=> String, one of "DEFAULT", "ALLOW", "DRAIN", "CANCEL", "DECOMMISSION"
+    #   resp.versions[0].status #=> String, one of "IN_PROGRESS", "PENDING_MULTI_REGION_SYNC", "COMPLETE", "FAILED"
+    #   resp.versions[0].status_reason #=> String
+    #   resp.ephemeral.cluster_will_be_deleted_at #=> Time
+    #   resp.early_access #=> Array
+    #   resp.early_access[0] #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -1593,6 +1686,8 @@ module Aws::DSQL
     #   specify 0. If you omit this parameter, the recovery period doesn't
     #   change.
     #
+    #   You can't specify a value greater than 0 for an ephemeral cluster.
+    #
     # @option params [Array<Types::MetricGroupRequest>] :metric_groups
     #   The complete set of metric groups to enable for advanced monitoring on
     #   the cluster. This list replaces the current set, so any metric group
@@ -1671,7 +1766,7 @@ module Aws::DSQL
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dsql'
-      context[:gem_version] = '1.51.0'
+      context[:gem_version] = '1.52.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 
