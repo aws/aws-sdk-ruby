@@ -74,6 +74,9 @@ module Seahorse
       #
       class Formatter
 
+        # Symbol keys matching this pattern are logged without quoting
+        SAFE_SYMBOL_KEY = /\A[A-Za-z_][A-Za-z0-9_]*\z/.freeze
+
         # @param [String] pattern The log format pattern should be a string
         #   and may contain substitutions.
         #
@@ -200,8 +203,23 @@ module Seahorse
 
         def summarize_symbol_hash(hash)
           hash.map do |key,v|
-            "#{key}:#{summarize_value(v)}"
+            "#{summarize_key(key)}#{summarize_value(v)}"
           end.join(",")
+        end
+
+        # Returns the key with its separator. Only plain ASCII identifier
+        # symbols are written bare, every other key is inspected.
+        def summarize_key(key)
+          if key.is_a?(Symbol)
+            name = key.to_s
+            if name.valid_encoding? && name.match?(SAFE_SYMBOL_KEY)
+              "#{name}:"
+            else
+              "#{name.inspect}:"
+            end
+          else
+            "#{key.inspect}=>"
+          end
         end
 
         def summarize_string_hash(hash)
@@ -239,7 +257,7 @@ module Seahorse
         # @param [String] path
         # @return [String]
         def summarize_file path
-          "#<File:#{path} (#{File.size(path)} bytes)>"
+          "#<File:#{path.to_s.inspect} (#{File.size(path)} bytes)>"
         end
 
         # @param [Array] array
