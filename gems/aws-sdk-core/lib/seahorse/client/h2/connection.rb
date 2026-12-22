@@ -219,7 +219,8 @@ module Seahorse
         end
 
         def _tls_context
-          ssl_ctx = OpenSSL::SSL::SSLContext.new(:TLSv1_2)
+          ssl_ctx = OpenSSL::SSL::SSLContext.new
+          ssl_ctx.min_version = OpenSSL::SSL::TLS1_2_VERSION
           if @ssl_verify_peer
             ssl_ctx.verify_mode = OpenSSL::SSL::VERIFY_PEER
             ssl_ctx.verify_hostname = true
