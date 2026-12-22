@@ -85,6 +85,39 @@ module Aws
           )
         end
 
+        it 'escapes a String key that follows a Symbol key' do
+          response.context.params = {
+            temperature: 1,
+            "x\nFORGED\e[31m" => 'v'
+          }
+          formatted = format(':request_params')
+          expect(formatted).to eq(
+            'temperature:1,"x\\nFORGED\\e[31m"=>"v"'
+          )
+          expect(formatted).not_to include("\n")
+          expect(formatted).not_to include("\e")
+        end
+
+        it 'escapes Symbol keys that are not plain identifiers' do
+          response.context.params = { :"a\r\nb" => 1 }
+          formatted = format(':request_params')
+          expect(formatted).to eq('"a\\r\\nb":1')
+          expect(formatted).not_to include("\n")
+          expect(formatted).not_to include("\r")
+        end
+
+        it 'escapes unsafe keys in nested hashes and arrays' do
+          response.context.params = {
+            doc: { list: [{ ok: 1, :"a\nb" => 2, "c\e" => 3 }] }
+          }
+          formatted = format(':request_params')
+          expect(formatted).to eq(
+            'doc:{list:[{ok:1,"a\\nb":2,"c\\e"=>3}]}'
+          )
+          expect(formatted).not_to include("\n")
+          expect(formatted).not_to include("\e")
+        end
+
         it 'provides a :time replacement' do
           now = Time.now
           response.context[:logging_started_at] = now - 1.54321

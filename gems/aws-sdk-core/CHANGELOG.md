@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Escape hash keys that are not plain identifiers, including String keys after a leading Symbol key, when logging request parameters.
+
 3.277.0 (2026-12-17)
 ------------------
 
