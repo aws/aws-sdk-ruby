@@ -39,13 +39,17 @@ module Aws::STS
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        region: config.region,
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        use_global_endpoint: config.sts_regional_endpoints == "legacy",
-      }.compact)
+
+      instance = allocate
+      instance.region = config.region
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      value = config.sts_regional_endpoints == "legacy"
+      instance.use_global_endpoint = value.nil? ? false : value
+      instance
     end
   end
 end
