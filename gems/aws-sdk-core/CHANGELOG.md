@@ -5,6 +5,8 @@ Unreleased Changes
 
 * Issue - Use Smithy RPC v2 CBOR instead of AWS JSON for services that support both.
 
+* Issue - Do not modify `String` blobs passed to Smithy RPC v2 CBOR requests, and accept frozen `String` blobs.
+
 3.278.0 (2026-12-22)
 ------------------
 
