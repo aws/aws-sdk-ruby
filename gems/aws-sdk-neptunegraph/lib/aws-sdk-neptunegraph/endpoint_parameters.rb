@@ -183,12 +183,16 @@ module Aws::NeptuneGraph
           {}
         end
 
-      new({
-        region: config.region,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        endpoint: config.endpoint,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.api_type = operation_params[:api_type]
+      raise ArgumentError, "missing required parameter: :api_type" if instance.api_type.nil?
+      instance
     end
   end
 end

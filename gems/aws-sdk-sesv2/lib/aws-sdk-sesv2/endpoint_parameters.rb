@@ -54,12 +54,15 @@ module Aws::SESv2
           {}
         end
 
-      new({
-        region: config.region,
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.endpoint_id = operation_params[:endpoint_id]
+      instance
     end
   end
 end

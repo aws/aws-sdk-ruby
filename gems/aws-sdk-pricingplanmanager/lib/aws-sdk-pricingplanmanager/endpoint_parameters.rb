@@ -25,10 +25,12 @@ module Aws::PricingPlanManager
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        endpoint: config.endpoint,
-        region: config.region,
-      }.compact)
+
+      instance = allocate
+      instance.endpoint = config.endpoint
+      instance.region = config.region
+      raise ArgumentError, "missing required parameter: :region" if instance.region.nil?
+      instance
     end
   end
 end

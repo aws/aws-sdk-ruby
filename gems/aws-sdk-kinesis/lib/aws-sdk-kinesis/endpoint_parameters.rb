@@ -336,14 +336,22 @@ module Aws::Kinesis
           {}
         end
 
-      new({
-        region: config.region,
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        account_id: config.credentials_provider.identity.account_id,
-        account_id_endpoint_mode: config.account_id_endpoint_mode,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.operation_type = operation_params[:operation_type]
+      instance.stream_id = operation_params[:stream_id]
+      instance.stream_arn = operation_params[:stream_arn]
+      instance.consumer_arn = operation_params[:consumer_arn]
+      instance.resource_arn = operation_params[:resource_arn]
+      instance.channel_arn = operation_params[:channel_arn]
+      instance.account_id = config.credentials_provider.identity.account_id
+      instance.account_id_endpoint_mode = config.account_id_endpoint_mode
+      instance
     end
   end
 end

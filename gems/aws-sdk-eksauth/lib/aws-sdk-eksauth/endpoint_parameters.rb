@@ -29,11 +29,13 @@ module Aws::EKSAuth
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        region: config.region,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-      }.compact)
+
+      instance = allocate
+      instance.region = config.region
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance
     end
   end
 end

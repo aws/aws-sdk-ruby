@@ -642,18 +642,31 @@ module Aws::S3
           {}
         end
 
-      new({
-        region: config.region,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        endpoint: config.endpoint,
-        force_path_style: config.s3_force_path_style,
-        accelerate: config.s3_use_accelerate_endpoint,
-        use_global_endpoint: config.s3_us_east_1_regional_endpoint == "legacy",
-        disable_multi_region_access_points: config.s3_disable_multiregion_access_points,
-        use_arn_region: config.s3_use_arn_region,
-        disable_s3_express_session_auth: config.disable_s3_express_session_auth,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.bucket = operation_params[:bucket]
+      instance.region = config.region
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      value = config.s3_force_path_style
+      instance.force_path_style = value.nil? ? false : value
+      value = config.s3_use_accelerate_endpoint
+      instance.accelerate = value.nil? ? false : value
+      value = config.s3_us_east_1_regional_endpoint == "legacy"
+      instance.use_global_endpoint = value.nil? ? false : value
+      instance.use_object_lambda_endpoint = operation_params[:use_object_lambda_endpoint]
+      instance.key = operation_params[:key]
+      instance.prefix = operation_params[:prefix]
+      instance.copy_source = operation_params[:copy_source]
+      instance.disable_access_points = operation_params[:disable_access_points]
+      value = config.s3_disable_multiregion_access_points
+      instance.disable_multi_region_access_points = value.nil? ? false : value
+      instance.use_arn_region = config.s3_use_arn_region
+      instance.use_s3_express_control_endpoint = operation_params[:use_s3_express_control_endpoint]
+      instance.disable_s3_express_session_auth = operation_params.key?(:disable_s3_express_session_auth) ? operation_params[:disable_s3_express_session_auth] : config.disable_s3_express_session_auth
+      instance
     end
   end
 end
