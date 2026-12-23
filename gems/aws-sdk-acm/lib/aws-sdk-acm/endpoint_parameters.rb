@@ -208,13 +208,17 @@ module Aws::ACM
           {}
         end
 
-      new({
-        region: config.region,
-        endpoint: config.endpoint,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        service_type: config.service_type,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      instance.endpoint = config.endpoint
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.service_type = operation_params.key?(:service_type) ? operation_params[:service_type] : config.service_type
+      raise ArgumentError, "missing required parameter: :region" if instance.region.nil?
+      raise ArgumentError, "missing required parameter: :service_type" if instance.service_type.nil?
+      instance
     end
   end
 end

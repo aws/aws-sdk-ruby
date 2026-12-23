@@ -271,14 +271,19 @@ module Aws::DynamoDB
           {}
         end
 
-      new({
-        region: config.region,
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        account_id: config.credentials_provider.identity.account_id,
-        account_id_endpoint_mode: config.account_id_endpoint_mode,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.account_id = config.credentials_provider.identity.account_id
+      instance.account_id_endpoint_mode = config.account_id_endpoint_mode
+      instance.resource_arn = operation_params[:resource_arn]
+      instance.resource_arn_list = operation_params[:resource_arn_list]
+      instance.is_search_operation = operation_params[:is_search_operation]
+      instance
     end
   end
 end

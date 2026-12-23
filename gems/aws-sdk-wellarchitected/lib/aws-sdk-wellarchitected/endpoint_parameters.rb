@@ -138,12 +138,15 @@ module Aws::WellArchitected
           {}
         end
 
-      new({
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        region: config.region,
-      }.merge(operation_params).compact)
+      instance = allocate
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.region = config.region
+      instance.sub_service_type = operation_params[:sub_service_type]
+      instance
     end
   end
 end

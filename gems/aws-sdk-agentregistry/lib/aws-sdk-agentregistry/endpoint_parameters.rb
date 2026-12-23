@@ -24,10 +24,11 @@ module Aws::AgentRegistry
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        region: config.region,
-        endpoint: config.endpoint,
-      }.compact)
+
+      instance = allocate
+      instance.region = config.region
+      instance.endpoint = config.endpoint
+      instance
     end
   end
 end
