@@ -232,7 +232,7 @@ Known AWS regions include (not specific to this service):
           expect(helper).to be_a(Aws::Stubbing::Protocols::Query)
         end
 
-        it 'prioritizes Json over RpcV2 when both protocols are supported' do
+        it 'returns the configured protocol when multiple protocols are supported' do
           service = ApiHelper.sample_service(
             metadata: {
               'protocol' => 'smithy-rpc-v2-cbor',
@@ -243,7 +243,7 @@ Known AWS regions include (not specific to this service):
           client = client_class.new(options)
 
           helper = client.send(:protocol_helper)
-          expect(helper).to be_a(Aws::Stubbing::Protocols::Json)
+          expect(helper).to be_a(Aws::Stubbing::Protocols::RpcV2)
         end
 
         it 'raises error for unsupported protocol' do

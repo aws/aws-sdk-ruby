@@ -3,6 +3,8 @@ Unreleased Changes
 
 * Issue - Allow `AsyncClient` HTTP/2 connections to negotiate TLS 1.3. TLS 1.2 is now the minimum version instead of the only version.
 
+* Issue - Use Smithy RPC v2 CBOR instead of AWS JSON for services that support both.
+
 3.278.0 (2026-12-22)
 ------------------
 
