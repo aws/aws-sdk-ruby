@@ -78,6 +78,7 @@ module Aws::ConnectCampaignsV2
       attr_accessor sms: Types::SmsChannelSubtypeConfig
       attr_accessor email: Types::EmailChannelSubtypeConfig
       attr_accessor whats_app: Types::WhatsAppChannelSubtypeConfig
+      attr_accessor task: Types::TaskChannelSubtypeConfig
       SENSITIVE: []
     end
 
@@ -86,6 +87,7 @@ module Aws::ConnectCampaignsV2
       attr_accessor sms: Types::SmsChannelSubtypeParameters
       attr_accessor email: Types::EmailChannelSubtypeParameters
       attr_accessor whats_app: Types::WhatsAppChannelSubtypeParameters
+      attr_accessor task: Types::TaskChannelSubtypeParameters
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -96,6 +98,8 @@ module Aws::ConnectCampaignsV2
       class Email < ChannelSubtypeParameters
       end
       class WhatsApp < ChannelSubtypeParameters
+      end
+      class Task < ChannelSubtypeParameters
       end
       class Unknown < ChannelSubtypeParameters
       end
@@ -164,7 +168,7 @@ module Aws::ConnectCampaignsV2
 
     class CustomerProfilesIntegrationConfig
       attr_accessor domain_arn: ::String
-      attr_accessor object_type_names: ::Hash[("Campaign-Email" | "Campaign-SMS" | "Campaign-Telephony" | "Campaign-Orchestration" | "Campaign-WhatsApp" | "Campaign-WebNotification"), ::String]
+      attr_accessor object_type_names: ::Hash[("Campaign-Email" | "Campaign-SMS" | "Campaign-Telephony" | "Campaign-Orchestration" | "Campaign-WhatsApp" | "Campaign-WebNotification" | "Campaign-Task"), ::String]
       SENSITIVE: []
     end
 
@@ -175,7 +179,7 @@ module Aws::ConnectCampaignsV2
 
     class CustomerProfilesIntegrationSummary
       attr_accessor domain_arn: ::String
-      attr_accessor object_type_names: ::Hash[("Campaign-Email" | "Campaign-SMS" | "Campaign-Telephony" | "Campaign-Orchestration" | "Campaign-WhatsApp" | "Campaign-WebNotification"), ::String]
+      attr_accessor object_type_names: ::Hash[("Campaign-Email" | "Campaign-SMS" | "Campaign-Telephony" | "Campaign-Orchestration" | "Campaign-WhatsApp" | "Campaign-WebNotification" | "Campaign-Task"), ::String]
       SENSITIVE: []
     end
 
@@ -662,6 +666,13 @@ module Aws::ConnectCampaignsV2
       SENSITIVE: []
     end
 
+    class SegmentAttributeValue
+      attr_accessor value_string: ::String
+      attr_accessor value_integer: ::Integer
+      attr_accessor value_map: ::Hash[::String, Types::SegmentAttributeValue]
+      SENSITIVE: []
+    end
+
     class ServiceQuotaExceededException
       attr_accessor message: ::String
       attr_accessor x_amz_error_type: ::String
@@ -756,6 +767,52 @@ module Aws::ConnectCampaignsV2
     class TagResourceRequest
       attr_accessor arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TaskChannelSubtypeConfig
+      attr_accessor capacity: ::Float
+      attr_accessor connect_queue_id: ::String
+      attr_accessor outbound_mode: Types::TaskOutboundMode
+      attr_accessor default_outbound_config: Types::TaskOutboundConfig
+      SENSITIVE: []
+    end
+
+    class TaskChannelSubtypeParameters
+      attr_accessor task_name: ::String
+      attr_accessor task_description: ::String
+      attr_accessor contact_flow_id: ::String
+      attr_accessor quick_connect_id: ::String
+      attr_accessor task_template_id: ::String
+      attr_accessor attributes: ::Hash[::String, ::String]
+      attr_accessor references: ::Hash[::String, Types::TaskReference]
+      attr_accessor scheduled_time: ::Time
+      attr_accessor previous_contact_id: ::String
+      attr_accessor related_contact_id: ::String
+      attr_accessor segment_attributes: ::Hash[::String, Types::SegmentAttributeValue]
+      SENSITIVE: [:attributes]
+    end
+
+    class TaskOutboundConfig
+      attr_accessor contact_flow_id: ::String
+      attr_accessor task_template_id: ::String
+      SENSITIVE: []
+    end
+
+    class TaskOutboundMode
+      attr_accessor agentless: Types::AgentlessConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Agentless < TaskOutboundMode
+      end
+      class Unknown < TaskOutboundMode
+      end
+    end
+
+    class TaskReference
+      attr_accessor value: ::String
+      attr_accessor type: ("URL" | "NUMBER" | "STRING" | "DATE" | "EMAIL")
       SENSITIVE: []
     end
 

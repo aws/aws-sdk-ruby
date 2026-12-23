@@ -1860,6 +1860,14 @@ module Aws::Lightsail
     # for your Amazon Lightsail container services][1] in the *Amazon
     # Lightsail Developer Guide*.
     #
+    # Amazon Lightsail container services run on the `x86_64` architecture.
+    # The container images you deploy must be built for the `linux/amd64`
+    # platform. This matters most if you build on an `arm64` machine, such
+    # as a Mac with Apple silicon or a Graviton instance. Add the
+    # `--platform linux/amd64` option to your `docker build` command.
+    # Containers built for another platform fail to start, and the
+    # deployment fails.
+    #
     #
     #
     # [1]: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images
@@ -7352,6 +7360,7 @@ module Aws::Lightsail
     #   resp.disk_snapshot.from_instance_name #=> String
     #   resp.disk_snapshot.from_instance_arn #=> String
     #   resp.disk_snapshot.is_from_auto_snapshot #=> Boolean
+    #   resp.disk_snapshot.full_snapshot_size_in_bytes #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/GetDiskSnapshot AWS API Documentation
     #
@@ -7404,6 +7413,7 @@ module Aws::Lightsail
     #   resp.disk_snapshots[0].from_instance_name #=> String
     #   resp.disk_snapshots[0].from_instance_arn #=> String
     #   resp.disk_snapshots[0].is_from_auto_snapshot #=> Boolean
+    #   resp.disk_snapshots[0].full_snapshot_size_in_bytes #=> Integer
     #   resp.next_page_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/GetDiskSnapshots AWS API Documentation
@@ -8610,6 +8620,7 @@ module Aws::Lightsail
     #   resp.instance_snapshot.from_bundle_id #=> String
     #   resp.instance_snapshot.is_from_auto_snapshot #=> Boolean
     #   resp.instance_snapshot.size_in_gb #=> Integer
+    #   resp.instance_snapshot.full_snapshot_size_in_bytes #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/GetInstanceSnapshot AWS API Documentation
     #
@@ -8690,6 +8701,7 @@ module Aws::Lightsail
     #   resp.instance_snapshots[0].from_bundle_id #=> String
     #   resp.instance_snapshots[0].is_from_auto_snapshot #=> Boolean
     #   resp.instance_snapshots[0].size_in_gb #=> Integer
+    #   resp.instance_snapshots[0].full_snapshot_size_in_bytes #=> Integer
     #   resp.next_page_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/GetInstanceSnapshots AWS API Documentation
@@ -11171,6 +11183,13 @@ module Aws::Lightsail
     #
     #  </note>
     #
+    # Amazon Lightsail container services run on the `x86_64` architecture.
+    # You must build a `linux/amd64` image. This matters most if you build
+    # on an `arm64` machine, such as a Mac with Apple silicon or a Graviton
+    # instance. Add the `--platform linux/amd64` option to your `docker
+    # build` command. Containers built for another platform fail to start,
+    # and the deployment fails.
+    #
     #
     #
     # [1]: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images
@@ -13465,7 +13484,7 @@ module Aws::Lightsail
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-lightsail'
-      context[:gem_version] = '1.156.0'
+      context[:gem_version] = '1.157.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

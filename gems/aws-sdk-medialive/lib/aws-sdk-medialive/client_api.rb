@@ -1473,6 +1473,7 @@ module Aws::MediaLive
     AudioDescription.add_member(:stream_name, Shapes::ShapeRef.new(shape: __string, location_name: "streamName"))
     AudioDescription.add_member(:audio_dash_roles, Shapes::ShapeRef.new(shape: __listOfDashRoleAudio, location_name: "audioDashRoles"))
     AudioDescription.add_member(:dvb_dash_accessibility, Shapes::ShapeRef.new(shape: DvbDashAccessibility, location_name: "dvbDashAccessibility"))
+    AudioDescription.add_member(:arib_dynamic_audio_track, Shapes::ShapeRef.new(shape: __integerMin0Max3, location_name: "aribDynamicAudioTrack"))
     AudioDescription.struct_class = Types::AudioDescription
 
     AudioDolbyEDecode.add_member(:program_selection, Shapes::ShapeRef.new(shape: DolbyEProgramSelection, required: true, location_name: "programSelection"))

@@ -57,6 +57,7 @@ module Aws::ConnectCampaignsV2
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     ConnectionStartPoint = Shapes::StringShape.new(name: 'ConnectionStartPoint')
     ContactFlowId = Shapes::StringShape.new(name: 'ContactFlowId')
+    ContactId = Shapes::StringShape.new(name: 'ContactId')
     CreateCampaignRequest = Shapes::StructureShape.new(name: 'CreateCampaignRequest')
     CreateCampaignResponse = Shapes::StructureShape.new(name: 'CreateCampaignResponse')
     CustomerProfilesIntegrationConfig = Shapes::StructureShape.new(name: 'CustomerProfilesIntegrationConfig')
@@ -121,6 +122,7 @@ module Aws::ConnectCampaignsV2
     InstanceOnboardingJobFailureCode = Shapes::StringShape.new(name: 'InstanceOnboardingJobFailureCode')
     InstanceOnboardingJobStatus = Shapes::StructureShape.new(name: 'InstanceOnboardingJobStatus')
     InstanceOnboardingJobStatusCode = Shapes::StringShape.new(name: 'InstanceOnboardingJobStatusCode')
+    Integer = Shapes::IntegerShape.new(name: 'Integer')
     IntegrationConfig = Shapes::UnionShape.new(name: 'IntegrationConfig')
     IntegrationIdentifier = Shapes::UnionShape.new(name: 'IntegrationIdentifier')
     IntegrationSummary = Shapes::UnionShape.new(name: 'IntegrationSummary')
@@ -173,6 +175,10 @@ module Aws::ConnectCampaignsV2
     QConnectIntegrationIdentifier = Shapes::StructureShape.new(name: 'QConnectIntegrationIdentifier')
     QConnectIntegrationSummary = Shapes::StructureShape.new(name: 'QConnectIntegrationSummary')
     QueueId = Shapes::StringShape.new(name: 'QueueId')
+    QuickConnectId = Shapes::StringShape.new(name: 'QuickConnectId')
+    ReferenceName = Shapes::StringShape.new(name: 'ReferenceName')
+    ReferenceType = Shapes::StringShape.new(name: 'ReferenceType')
+    ReferenceValue = Shapes::StringShape.new(name: 'ReferenceValue')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     RestrictedPeriod = Shapes::StructureShape.new(name: 'RestrictedPeriod')
     RestrictedPeriodList = Shapes::ListShape.new(name: 'RestrictedPeriodList')
@@ -181,6 +187,10 @@ module Aws::ConnectCampaignsV2
     ResumeCampaignRequest = Shapes::StructureShape.new(name: 'ResumeCampaignRequest')
     RingTimeout = Shapes::IntegerShape.new(name: 'RingTimeout')
     Schedule = Shapes::StructureShape.new(name: 'Schedule')
+    SegmentAttributeName = Shapes::StringShape.new(name: 'SegmentAttributeName')
+    SegmentAttributeValue = Shapes::StructureShape.new(name: 'SegmentAttributeValue')
+    SegmentAttributeValueValueStringString = Shapes::StringShape.new(name: 'SegmentAttributeValueValueStringString')
+    SegmentAttributes = Shapes::MapShape.new(name: 'SegmentAttributes')
     ServiceLinkedRoleArn = Shapes::StringShape.new(name: 'ServiceLinkedRoleArn')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     SessionId = Shapes::StringShape.new(name: 'SessionId')
@@ -208,6 +218,15 @@ module Aws::ConnectCampaignsV2
     TagResourceRequest = Shapes::StructureShape.new(name: 'TagResourceRequest')
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     TargetRate = Shapes::FloatShape.new(name: 'TargetRate')
+    TaskChannelSubtypeConfig = Shapes::StructureShape.new(name: 'TaskChannelSubtypeConfig')
+    TaskChannelSubtypeParameters = Shapes::StructureShape.new(name: 'TaskChannelSubtypeParameters')
+    TaskDescription = Shapes::StringShape.new(name: 'TaskDescription')
+    TaskName = Shapes::StringShape.new(name: 'TaskName')
+    TaskOutboundConfig = Shapes::StructureShape.new(name: 'TaskOutboundConfig')
+    TaskOutboundMode = Shapes::UnionShape.new(name: 'TaskOutboundMode')
+    TaskReference = Shapes::StructureShape.new(name: 'TaskReference')
+    TaskReferences = Shapes::MapShape.new(name: 'TaskReferences')
+    TaskTemplateId = Shapes::StringShape.new(name: 'TaskTemplateId')
     TelephonyChannelSubtypeConfig = Shapes::StructureShape.new(name: 'TelephonyChannelSubtypeConfig')
     TelephonyChannelSubtypeParameters = Shapes::StructureShape.new(name: 'TelephonyChannelSubtypeParameters')
     TelephonyOutboundConfig = Shapes::StructureShape.new(name: 'TelephonyOutboundConfig')
@@ -298,6 +317,7 @@ module Aws::ConnectCampaignsV2
     ChannelSubtypeConfig.add_member(:sms, Shapes::ShapeRef.new(shape: SmsChannelSubtypeConfig, location_name: "sms"))
     ChannelSubtypeConfig.add_member(:email, Shapes::ShapeRef.new(shape: EmailChannelSubtypeConfig, location_name: "email"))
     ChannelSubtypeConfig.add_member(:whats_app, Shapes::ShapeRef.new(shape: WhatsAppChannelSubtypeConfig, location_name: "whatsApp"))
+    ChannelSubtypeConfig.add_member(:task, Shapes::ShapeRef.new(shape: TaskChannelSubtypeConfig, location_name: "task"))
     ChannelSubtypeConfig.struct_class = Types::ChannelSubtypeConfig
 
     ChannelSubtypeList.member = Shapes::ShapeRef.new(shape: ChannelSubtype)
@@ -306,11 +326,13 @@ module Aws::ConnectCampaignsV2
     ChannelSubtypeParameters.add_member(:sms, Shapes::ShapeRef.new(shape: SmsChannelSubtypeParameters, location_name: "sms"))
     ChannelSubtypeParameters.add_member(:email, Shapes::ShapeRef.new(shape: EmailChannelSubtypeParameters, location_name: "email"))
     ChannelSubtypeParameters.add_member(:whats_app, Shapes::ShapeRef.new(shape: WhatsAppChannelSubtypeParameters, location_name: "whatsApp"))
+    ChannelSubtypeParameters.add_member(:task, Shapes::ShapeRef.new(shape: TaskChannelSubtypeParameters, location_name: "task"))
     ChannelSubtypeParameters.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ChannelSubtypeParameters.add_member_subclass(:telephony, Types::ChannelSubtypeParameters::Telephony)
     ChannelSubtypeParameters.add_member_subclass(:sms, Types::ChannelSubtypeParameters::Sms)
     ChannelSubtypeParameters.add_member_subclass(:email, Types::ChannelSubtypeParameters::Email)
     ChannelSubtypeParameters.add_member_subclass(:whats_app, Types::ChannelSubtypeParameters::WhatsApp)
+    ChannelSubtypeParameters.add_member_subclass(:task, Types::ChannelSubtypeParameters::Task)
     ChannelSubtypeParameters.add_member_subclass(:unknown, Types::ChannelSubtypeParameters::Unknown)
     ChannelSubtypeParameters.struct_class = Types::ChannelSubtypeParameters
 
@@ -707,6 +729,14 @@ module Aws::ConnectCampaignsV2
     Schedule.add_member(:refresh_frequency, Shapes::ShapeRef.new(shape: Iso8601Duration, location_name: "refreshFrequency"))
     Schedule.struct_class = Types::Schedule
 
+    SegmentAttributeValue.add_member(:value_string, Shapes::ShapeRef.new(shape: SegmentAttributeValueValueStringString, location_name: "valueString"))
+    SegmentAttributeValue.add_member(:value_integer, Shapes::ShapeRef.new(shape: Integer, location_name: "valueInteger"))
+    SegmentAttributeValue.add_member(:value_map, Shapes::ShapeRef.new(shape: SegmentAttributes, location_name: "valueMap"))
+    SegmentAttributeValue.struct_class = Types::SegmentAttributeValue
+
+    SegmentAttributes.key = Shapes::ShapeRef.new(shape: SegmentAttributeName)
+    SegmentAttributes.value = Shapes::ShapeRef.new(shape: SegmentAttributeValue)
+
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ServiceQuotaExceededException.add_member(:x_amz_error_type, Shapes::ShapeRef.new(shape: XAmazonErrorType, location: "header", location_name: "x-amzn-ErrorType"))
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
@@ -779,6 +809,42 @@ module Aws::ConnectCampaignsV2
     TagResourceRequest.add_member(:arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "uri", location_name: "arn"))
     TagResourceRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, required: true, location_name: "tags"))
     TagResourceRequest.struct_class = Types::TagResourceRequest
+
+    TaskChannelSubtypeConfig.add_member(:capacity, Shapes::ShapeRef.new(shape: Capacity, location_name: "capacity"))
+    TaskChannelSubtypeConfig.add_member(:connect_queue_id, Shapes::ShapeRef.new(shape: QueueId, location_name: "connectQueueId"))
+    TaskChannelSubtypeConfig.add_member(:outbound_mode, Shapes::ShapeRef.new(shape: TaskOutboundMode, required: true, location_name: "outboundMode"))
+    TaskChannelSubtypeConfig.add_member(:default_outbound_config, Shapes::ShapeRef.new(shape: TaskOutboundConfig, required: true, location_name: "defaultOutboundConfig"))
+    TaskChannelSubtypeConfig.struct_class = Types::TaskChannelSubtypeConfig
+
+    TaskChannelSubtypeParameters.add_member(:task_name, Shapes::ShapeRef.new(shape: TaskName, required: true, location_name: "taskName"))
+    TaskChannelSubtypeParameters.add_member(:task_description, Shapes::ShapeRef.new(shape: TaskDescription, location_name: "taskDescription"))
+    TaskChannelSubtypeParameters.add_member(:contact_flow_id, Shapes::ShapeRef.new(shape: ContactFlowId, location_name: "contactFlowId"))
+    TaskChannelSubtypeParameters.add_member(:quick_connect_id, Shapes::ShapeRef.new(shape: QuickConnectId, location_name: "quickConnectId"))
+    TaskChannelSubtypeParameters.add_member(:task_template_id, Shapes::ShapeRef.new(shape: TaskTemplateId, location_name: "taskTemplateId"))
+    TaskChannelSubtypeParameters.add_member(:attributes, Shapes::ShapeRef.new(shape: Attributes, location_name: "attributes"))
+    TaskChannelSubtypeParameters.add_member(:references, Shapes::ShapeRef.new(shape: TaskReferences, location_name: "references"))
+    TaskChannelSubtypeParameters.add_member(:scheduled_time, Shapes::ShapeRef.new(shape: TimeStamp, location_name: "scheduledTime"))
+    TaskChannelSubtypeParameters.add_member(:previous_contact_id, Shapes::ShapeRef.new(shape: ContactId, location_name: "previousContactId"))
+    TaskChannelSubtypeParameters.add_member(:related_contact_id, Shapes::ShapeRef.new(shape: ContactId, location_name: "relatedContactId"))
+    TaskChannelSubtypeParameters.add_member(:segment_attributes, Shapes::ShapeRef.new(shape: SegmentAttributes, location_name: "segmentAttributes"))
+    TaskChannelSubtypeParameters.struct_class = Types::TaskChannelSubtypeParameters
+
+    TaskOutboundConfig.add_member(:contact_flow_id, Shapes::ShapeRef.new(shape: ContactFlowId, location_name: "contactFlowId"))
+    TaskOutboundConfig.add_member(:task_template_id, Shapes::ShapeRef.new(shape: TaskTemplateId, location_name: "taskTemplateId"))
+    TaskOutboundConfig.struct_class = Types::TaskOutboundConfig
+
+    TaskOutboundMode.add_member(:agentless, Shapes::ShapeRef.new(shape: AgentlessConfig, location_name: "agentless"))
+    TaskOutboundMode.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    TaskOutboundMode.add_member_subclass(:agentless, Types::TaskOutboundMode::Agentless)
+    TaskOutboundMode.add_member_subclass(:unknown, Types::TaskOutboundMode::Unknown)
+    TaskOutboundMode.struct_class = Types::TaskOutboundMode
+
+    TaskReference.add_member(:value, Shapes::ShapeRef.new(shape: ReferenceValue, required: true, location_name: "value"))
+    TaskReference.add_member(:type, Shapes::ShapeRef.new(shape: ReferenceType, required: true, location_name: "type"))
+    TaskReference.struct_class = Types::TaskReference
+
+    TaskReferences.key = Shapes::ShapeRef.new(shape: ReferenceName)
+    TaskReferences.value = Shapes::ShapeRef.new(shape: TaskReference)
 
     TelephonyChannelSubtypeConfig.add_member(:capacity, Shapes::ShapeRef.new(shape: Capacity, location_name: "capacity"))
     TelephonyChannelSubtypeConfig.add_member(:connect_queue_id, Shapes::ShapeRef.new(shape: QueueId, location_name: "connectQueueId"))

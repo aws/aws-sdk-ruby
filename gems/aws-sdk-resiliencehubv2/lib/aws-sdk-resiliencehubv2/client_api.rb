@@ -42,6 +42,7 @@ module Aws::Resiliencehubv2
     AssessmentSummaryList = Shapes::ListShape.new(name: 'AssessmentSummaryList')
     AssociatedSystem = Shapes::StructureShape.new(name: 'AssociatedSystem')
     AssociatedSystemList = Shapes::ListShape.new(name: 'AssociatedSystemList')
+    AttributedResource = Shapes::StructureShape.new(name: 'AttributedResource')
     AvailabilitySlo = Shapes::StructureShape.new(name: 'AvailabilitySlo')
     AvailabilitySloTargetDouble = Shapes::FloatShape.new(name: 'AvailabilitySloTargetDouble')
     AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
@@ -527,6 +528,7 @@ module Aws::Resiliencehubv2
     TestingRecommendationsList = Shapes::ListShape.new(name: 'TestingRecommendationsList')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
     Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
+    TopAttributedResourceList = Shapes::ListShape.new(name: 'TopAttributedResourceList')
     TopologyType = Shapes::StringShape.new(name: 'TopologyType')
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UntagResourceResponse = Shapes::StructureShape.new(name: 'UntagResourceResponse')
@@ -630,6 +632,13 @@ module Aws::Resiliencehubv2
     AssociatedSystem.struct_class = Types::AssociatedSystem
 
     AssociatedSystemList.member = Shapes::ShapeRef.new(shape: AssociatedSystem)
+
+    AttributedResource.add_member(:identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "identifier"))
+    AttributedResource.add_member(:resource_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "resourceType"))
+    AttributedResource.add_member(:aws_region, Shapes::ShapeRef.new(shape: AwsRegion, required: true, location_name: "awsRegion"))
+    AttributedResource.add_member(:name, Shapes::ShapeRef.new(shape: String, location_name: "name"))
+    AttributedResource.add_member(:query_count, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "queryCount"))
+    AttributedResource.struct_class = Types::AttributedResource
 
     AvailabilitySlo.add_member(:target, Shapes::ShapeRef.new(shape: AvailabilitySloTargetDouble, location_name: "target"))
     AvailabilitySlo.struct_class = Types::AvailabilitySlo
@@ -880,6 +889,8 @@ module Aws::Resiliencehubv2
     DependencySummary.add_member(:query_range, Shapes::ShapeRef.new(shape: QueryRange, required: true, location_name: "queryRange"))
     DependencySummary.add_member(:criticality, Shapes::ShapeRef.new(shape: DependencyCriticality, required: true, location_name: "criticality"))
     DependencySummary.add_member(:comment, Shapes::ShapeRef.new(shape: String, location_name: "comment"))
+    DependencySummary.add_member(:top_attributed_resources, Shapes::ShapeRef.new(shape: TopAttributedResourceList, location_name: "topAttributedResources"))
+    DependencySummary.add_member(:attributed_resource_count, Shapes::ShapeRef.new(shape: Integer, location_name: "attributedResourceCount"))
     DependencySummary.struct_class = Types::DependencySummary
 
     DependencySummaryList.member = Shapes::ShapeRef.new(shape: DependencySummary)
@@ -1582,6 +1593,7 @@ module Aws::Resiliencehubv2
 
     QueryDataPoint.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "timestamp"))
     QueryDataPoint.add_member(:query_count, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "queryCount"))
+    QueryDataPoint.add_member(:attributed_resource_count, Shapes::ShapeRef.new(shape: Integer, location_name: "attributedResourceCount"))
     QueryDataPoint.struct_class = Types::QueryDataPoint
 
     QueryDataPointList.member = Shapes::ShapeRef.new(shape: QueryDataPoint)
@@ -2431,6 +2443,8 @@ module Aws::Resiliencehubv2
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ThrottlingException.add_member(:retry_after_seconds, Shapes::ShapeRef.new(shape: Integer, location_name: "retryAfterSeconds"))
     ThrottlingException.struct_class = Types::ThrottlingException
+
+    TopAttributedResourceList.member = Shapes::ShapeRef.new(shape: AttributedResource)
 
     UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "uri", location_name: "resourceArn"))
     UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))

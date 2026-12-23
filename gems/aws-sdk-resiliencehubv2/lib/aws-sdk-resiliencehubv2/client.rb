@@ -2890,8 +2890,16 @@ module Aws::Resiliencehubv2
     #   resp.dependency_summaries[0].query_range.data_points #=> Array
     #   resp.dependency_summaries[0].query_range.data_points[0].timestamp #=> Time
     #   resp.dependency_summaries[0].query_range.data_points[0].query_count #=> Integer
+    #   resp.dependency_summaries[0].query_range.data_points[0].attributed_resource_count #=> Integer
     #   resp.dependency_summaries[0].criticality #=> String, one of "HARD", "SOFT", "UNKNOWN"
     #   resp.dependency_summaries[0].comment #=> String
+    #   resp.dependency_summaries[0].top_attributed_resources #=> Array
+    #   resp.dependency_summaries[0].top_attributed_resources[0].identifier #=> String
+    #   resp.dependency_summaries[0].top_attributed_resources[0].resource_type #=> String
+    #   resp.dependency_summaries[0].top_attributed_resources[0].aws_region #=> String
+    #   resp.dependency_summaries[0].top_attributed_resources[0].name #=> String
+    #   resp.dependency_summaries[0].top_attributed_resources[0].query_count #=> Integer
+    #   resp.dependency_summaries[0].attributed_resource_count #=> Integer
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListDependencies AWS API Documentation
@@ -5575,7 +5583,7 @@ module Aws::Resiliencehubv2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-resiliencehubv2'
-      context[:gem_version] = '1.25.0'
+      context[:gem_version] = '1.26.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+3.278.1 (2026-12-23)
+------------------
+
 * Issue - Allow `AsyncClient` HTTP/2 connections to negotiate TLS 1.3. TLS 1.2 is now the minimum version instead of the only version.
 
 3.278.0 (2026-12-22)

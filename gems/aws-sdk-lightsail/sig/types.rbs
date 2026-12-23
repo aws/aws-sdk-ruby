@@ -1242,6 +1242,7 @@ module Aws::Lightsail
       attr_accessor from_instance_name: ::String
       attr_accessor from_instance_arn: ::String
       attr_accessor is_from_auto_snapshot: bool
+      attr_accessor full_snapshot_size_in_bytes: ::Integer
       SENSITIVE: []
     end
 
@@ -2327,6 +2328,7 @@ module Aws::Lightsail
       attr_accessor from_bundle_id: ::String
       attr_accessor is_from_auto_snapshot: bool
       attr_accessor size_in_gb: ::Integer
+      attr_accessor full_snapshot_size_in_bytes: ::Integer
       SENSITIVE: []
     end
 

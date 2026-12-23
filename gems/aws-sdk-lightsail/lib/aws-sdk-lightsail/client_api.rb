@@ -1714,6 +1714,7 @@ module Aws::Lightsail
     DiskSnapshot.add_member(:from_instance_name, Shapes::ShapeRef.new(shape: ResourceName, location_name: "fromInstanceName"))
     DiskSnapshot.add_member(:from_instance_arn, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "fromInstanceArn"))
     DiskSnapshot.add_member(:is_from_auto_snapshot, Shapes::ShapeRef.new(shape: boolean, location_name: "isFromAutoSnapshot"))
+    DiskSnapshot.add_member(:full_snapshot_size_in_bytes, Shapes::ShapeRef.new(shape: long, location_name: "fullSnapshotSizeInBytes"))
     DiskSnapshot.struct_class = Types::DiskSnapshot
 
     DiskSnapshotInfo.add_member(:size_in_gb, Shapes::ShapeRef.new(shape: integer, location_name: "sizeInGb"))
@@ -2512,6 +2513,7 @@ module Aws::Lightsail
     InstanceSnapshot.add_member(:from_bundle_id, Shapes::ShapeRef.new(shape: string, location_name: "fromBundleId"))
     InstanceSnapshot.add_member(:is_from_auto_snapshot, Shapes::ShapeRef.new(shape: boolean, location_name: "isFromAutoSnapshot"))
     InstanceSnapshot.add_member(:size_in_gb, Shapes::ShapeRef.new(shape: integer, location_name: "sizeInGb"))
+    InstanceSnapshot.add_member(:full_snapshot_size_in_bytes, Shapes::ShapeRef.new(shape: long, location_name: "fullSnapshotSizeInBytes"))
     InstanceSnapshot.struct_class = Types::InstanceSnapshot
 
     InstanceSnapshotInfo.add_member(:from_bundle_id, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "fromBundleId"))

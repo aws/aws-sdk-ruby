@@ -294,12 +294,69 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # A resource that a dependency's DNS queries are attributed to.
+    #
+    # @!attribute [rw] identifier
+    #   The identifier of the resource, such as its ARN. For a VPC, this is
+    #   the VPC ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_type
+    #   The CloudFormation resource type of the resource, such as
+    #   `AWS::Lambda::Function`.
+    #   @return [String]
+    #
+    # @!attribute [rw] aws_region
+    #   The AWS Region of the resource.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the resource. The response includes this member only for
+    #   the following resource types:
+    #
+    #   * For an `AWS::AutoScaling::AutoScalingGroup` resource, this member
+    #     contains the name of the Auto Scaling group.
+    #
+    #   * For an `AWS::EC2::Instance` resource, this member contains the ID
+    #     of the Amazon EC2 instance.
+    #
+    #   * For an `AWS::EC2::VPC` resource, this member contains the ID of
+    #     the VPC.
+    #
+    #   * For an `AWS::Lambda::Function` resource, this member contains the
+    #     name of the AWS Lambda function.
+    #   @return [String]
+    #
+    # @!attribute [rw] query_count
+    #   The number of DNS queries for the dependency that are attributed to
+    #   the resource over the query range.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/AttributedResource AWS API Documentation
+    #
+    class AttributedResource < Struct.new(
+      :identifier,
+      :resource_type,
+      :aws_region,
+      :name,
+      :query_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Defines the availability service level objective (SLO) for a
     # resilience policy.
     #
     # @!attribute [rw] target
-    #   The target availability percentage, expressed as a value between 0
-    #   and 100.
+    #   The target availability percentage. Choose the value that matches
+    #   how much downtime your service can tolerate. There's no default
+    #   value. Valid values:
+    #
+    #   * 99.9 - Allows about 8.8 hours of downtime per year.
+    #
+    #   * 99.95 - Allows about 4.4 hours of downtime per year.
+    #
+    #   * 99.99 - Allows about 53 minutes of downtime per year.
     #   @return [Float]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/AvailabilitySlo AWS API Documentation
@@ -1016,7 +1073,9 @@ module Aws::Resiliencehubv2
     # Defines data recovery targets for a resilience policy.
     #
     # @!attribute [rw] time_between_backups_in_minutes
-    #   The target time between backups, in minutes.
+    #   Specifies the target time between backups, in minutes. This is the
+    #   longest interval between backups that your workload can tolerate.
+    #   Valid values are 0–129,600 (90 days).
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DataRecoveryTargets AWS API Documentation
@@ -1454,6 +1513,18 @@ module Aws::Resiliencehubv2
     #   A user-provided comment about the dependency.
     #   @return [String]
     #
+    # @!attribute [rw] top_attributed_resources
+    #   The resources with the most DNS queries for the dependency over the
+    #   query range, up to three, in descending order of query count.
+    #   @return [Array<Types::AttributedResource>]
+    #
+    # @!attribute [rw] attributed_resource_count
+    #   The number of distinct resources that the dependency's DNS queries
+    #   are attributed to over the query range. If more than 25 resources
+    #   queried the dependency in any hour of the range, this is a lower
+    #   bound.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DependencySummary AWS API Documentation
     #
     class DependencySummary < Struct.new(
@@ -1467,7 +1538,9 @@ module Aws::Resiliencehubv2
       :provider,
       :query_range,
       :criticality,
-      :comment)
+      :comment,
+      :top_attributed_resources,
+      :attributed_resource_count)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4070,11 +4143,17 @@ module Aws::Resiliencehubv2
     # policy.
     #
     # @!attribute [rw] rto_in_minutes
-    #   The recovery time objective (RTO) target for multi-AZ, in minutes.
+    #   Specifies the recovery time objective (RTO) target for multiple
+    #   Availability Zones (multi-AZ), in minutes. This is the longest time
+    #   that your workload can take to recover if an Availability Zone
+    #   fails. Valid values are 0–129,600 (90 days).
     #   @return [Integer]
     #
     # @!attribute [rw] rpo_in_minutes
-    #   The recovery point objective (RPO) target for multi-AZ, in minutes.
+    #   Specifies the recovery point objective (RPO) target for multiple
+    #   Availability Zones (multi-AZ), in minutes. This is the most data
+    #   loss, measured in time, that your workload can tolerate if an
+    #   Availability Zone fails. Valid values are 0–129,600 (90 days).
     #   @return [Integer]
     #
     # @!attribute [rw] disaster_recovery_approach
@@ -4095,13 +4174,16 @@ module Aws::Resiliencehubv2
     # policy.
     #
     # @!attribute [rw] rto_in_minutes
-    #   The recovery time objective (RTO) target for multi-Region, in
-    #   minutes.
+    #   Specifies the recovery time objective (RTO) target for multi-Region,
+    #   in minutes. This is the longest time that your workload can take to
+    #   recover if a Region fails. Valid values are 0–129,600 (90 days).
     #   @return [Integer]
     #
     # @!attribute [rw] rpo_in_minutes
-    #   The recovery point objective (RPO) target for multi-Region, in
-    #   minutes.
+    #   Specifies the recovery point objective (RPO) target for
+    #   multi-Region, in minutes. This is the most data loss, measured in
+    #   time, that your workload can tolerate if a Region fails. Valid
+    #   values are 0–129,600 (90 days).
     #   @return [Integer]
     #
     # @!attribute [rw] disaster_recovery_approach
@@ -4628,11 +4710,19 @@ module Aws::Resiliencehubv2
     #   The number of queries at this data point.
     #   @return [Integer]
     #
+    # @!attribute [rw] attributed_resource_count
+    #   The number of distinct resources that the dependency's DNS queries
+    #   are attributed to in the data point's period. For an hourly data
+    #   point, the count is exact. For a daily data point, a count above 25
+    #   can be a lower bound.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/QueryDataPoint AWS API Documentation
     #
     class QueryDataPoint < Struct.new(
       :timestamp,
-      :query_count)
+      :query_count,
+      :attributed_resource_count)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -594,6 +594,9 @@ module Aws::CognitoIdentityProvider
     # client. Supports up to 2 active secrets per app client for
     # zero-downtime credential rotation workflows.
     #
+    # `DescribeUserPoolClient` and `UpdateUserPoolClient` don't return
+    # secrets that you add with this operation.
+    #
     # @option params [required, String] :user_pool_id
     #   The ID of the user pool that contains the app client.
     #
@@ -2698,6 +2701,11 @@ module Aws::CognitoIdentityProvider
     #
     #   [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event
     #
+    # @option params [String] :message_action
+    #   Set to `SUPPRESS` to suppress sending the password-reset message. Set
+    #   to `SEND`, or omit this parameter, to send the user a message with a
+    #   password-reset code. You can specify only one value.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -2708,6 +2716,7 @@ module Aws::CognitoIdentityProvider
     #     client_metadata: {
     #       "StringType" => "StringType",
     #     },
+    #     message_action: "SEND", # accepts SEND, SUPPRESS
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AdminResetUserPassword AWS API Documentation
@@ -3848,6 +3857,81 @@ module Aws::CognitoIdentityProvider
       req.send_request(options)
     end
 
+    # Assigns an Amazon Cognito managed login branding style to an app
+    # client. The app client then displays that style in managed login. You
+    # can assign one style to multiple app clients and reuse a single style
+    # across your user pool.
+    #
+    # When the app client currently displays another style, this operation
+    # moves it to the requested style in one step, so that managed login is
+    # never without a style. The style that the app client left remains in
+    # your user pool, even when it has no other app clients. You can assign
+    # it to app clients again, or delete it.
+    #
+    # When the app client already displays the requested style, this
+    # operation changes nothing and returns the existing assignment.
+    #
+    # You can assign a style to a maximum of 100 app clients. For more
+    # information about quotas, see [Quotas in Amazon Cognito][1].
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][2]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][3]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [3]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the branding style and the app
+    #   client.
+    #
+    # @option params [required, String] :managed_login_branding_id
+    #   The ID of the branding style that you want the app client to display.
+    #
+    # @option params [required, String] :client_id
+    #   The ID of the app client that you want to display the requested
+    #   branding style. Must be an app client in the requested user pool.
+    #
+    # @return [Types::AssociateManagedLoginBrandingResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociateManagedLoginBrandingResponse#managed_login_branding_association #managed_login_branding_association} => Types::ManagedLoginBrandingAssociationType
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_managed_login_branding({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     managed_login_branding_id: "ManagedLoginBrandingIdType", # required
+    #     client_id: "ClientIdType", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.managed_login_branding_association.user_pool_id #=> String
+    #   resp.managed_login_branding_association.managed_login_branding_id #=> String
+    #   resp.managed_login_branding_association.client_id #=> String
+    #   resp.managed_login_branding_association.creation_date #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateManagedLoginBranding AWS API Documentation
+    #
+    # @overload associate_managed_login_branding(params = {})
+    # @param [Hash] params ({})
+    def associate_managed_login_branding(params = {}, options = {})
+      req = build_request(:associate_managed_login_branding, params)
+      req.send_request(options)
+    end
+
     # Begins setup of time-based one-time password (TOTP) multi-factor
     # authentication (MFA) for a user, with a unique private key that Amazon
     # Cognito generates and returns in the API response. You can authorize
@@ -3907,6 +3991,90 @@ module Aws::CognitoIdentityProvider
     # @param [Hash] params ({})
     def associate_software_token(params = {}, options = {})
       req = build_request(:associate_software_token, params)
+      req.send_request(options)
+    end
+
+    # Assigns a set of Amazon Cognito terms documents to an app client. The
+    # app client then displays links to those documents in the sign-up page
+    # of managed login. You can assign one set of terms documents to
+    # multiple app clients and reuse a single set across your user pool.
+    #
+    # An app client displays one set of terms documents for each
+    # `TermsName`, for example one `terms-of-use` document and one
+    # `privacy-policy` document. When the app client is already assigned
+    # another set with the same `TermsName`, this operation moves it to the
+    # requested set in one step. The set that the app client left remains in
+    # your user pool, even when it has no other app clients. You can assign
+    # it to app clients again, or delete it.
+    #
+    # When the `TermsName` differs, the app client keeps its existing
+    # assignment and gains an additional one.
+    #
+    # When the app client is already assigned the requested terms documents,
+    # this operation changes nothing and returns the existing assignment.
+    #
+    # You can assign a set of terms documents to a maximum of 100 app
+    # clients. For more information about quotas, see [Quotas in Amazon
+    # Cognito][1].
+    #
+    # For more information, see [Terms documents][2].
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][3]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][4]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html
+    # [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
+    # [3]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [4]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the terms documents and the app
+    #   client.
+    #
+    # @option params [required, String] :terms_id
+    #   The ID of the terms documents that you want the app client to display.
+    #
+    # @option params [required, String] :client_id
+    #   The ID of the app client that you want to display the requested terms
+    #   documents. Must be an app client in the requested user pool.
+    #
+    # @return [Types::AssociateTermsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociateTermsResponse#terms_association #terms_association} => Types::TermsAssociationType
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_terms({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     terms_id: "TermsIdType", # required
+    #     client_id: "ClientIdType", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.terms_association.user_pool_id #=> String
+    #   resp.terms_association.terms_id #=> String
+    #   resp.terms_association.client_id #=> String
+    #   resp.terms_association.creation_date #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateTerms AWS API Documentation
+    #
+    # @overload associate_terms(params = {})
+    # @param [Hash] params ({})
+    def associate_terms(params = {}, options = {})
+      req = build_request(:associate_terms, params)
       req.send_request(options)
     end
 
@@ -4440,9 +4608,9 @@ module Aws::CognitoIdentityProvider
     end
 
     # Creates a Client ID Metadata Document (CIMD) policy for an app client.
-    # A CIMD policy lets OAuth clients identify themselves to your user pool
-    # with an HTTPS URL as their client ID. Amazon Cognito retrieves the
-    # client metadata document from that URL and accepts the client only
+    # With a CIMD policy, OAuth clients can identify themselves to your user
+    # pool with an HTTPS URL as their client ID. Amazon Cognito retrieves
+    # the client metadata document from that URL and accepts the client only
     # when the URL matches one of the URL patterns in the policy.
     #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
@@ -4475,14 +4643,20 @@ module Aws::CognitoIdentityProvider
     #
     # @option params [Integer] :cache_duration
     #   The length of time, in seconds, that Amazon Cognito caches a client
-    #   metadata document that it retrieved from a URL that matches the
-    #   policy. The value must be between 86,400 seconds (one day) and
-    #   31,556,952 seconds (one year).
+    #   metadata document when the document's `Cache-Control` header doesn't
+    #   set a `max-age` between one day and one year. When the header sets a
+    #   `max-age` in that range, Amazon Cognito uses the header value instead.
+    #   The value must be between 86,400 seconds (one day) and 31,556,952
+    #   seconds (one year). If you don't set a value, the default is 86,400
+    #   seconds.
     #
     # @option params [required, Array<String>] :url_patterns
     #   One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    #   metadata document URL only when it matches one of these patterns.
-    #   Patterns can contain the `*` wildcard character.
+    #   metadata document URL only when it matches one of these patterns. Each
+    #   pattern can contain at most one `*` wildcard, which must replace a
+    #   whole domain label or path segment. For example,
+    #   `https://*.example.com/client.json` or
+    #   `https://client.example.com/cimd/*`.
     #
     # @return [Types::CreateCIMDPolicyResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4853,9 +5027,13 @@ module Aws::CognitoIdentityProvider
       req.send_request(options)
     end
 
-    # Creates a new set of branding settings for a user pool style and
-    # associates it with an app client. This operation is the programmatic
-    # option for the creation of a new style in the branding editor.
+    # Creates a new set of branding settings for a user pool style in Amazon
+    # Cognito. This operation programmatically creates a new style in the
+    # branding editor.
+    #
+    # To assign the new style to an app client immediately, provide a
+    # `ClientId`. To create a style that you want to assign to app clients
+    # later, omit `ClientId` and then assign the style with .
     #
     # Provides values for UI customization in a `Settings` JSON object and
     # image files in an `Assets` array. To send the JSON object `Document`
@@ -4893,9 +5071,17 @@ module Aws::CognitoIdentityProvider
     # @option params [required, String] :user_pool_id
     #   The ID of the user pool where you want to create a new branding style.
     #
-    # @option params [required, String] :client_id
-    #   The app client that you want to create the branding style for. Each
-    #   style is linked to an app client until you delete it.
+    # @option params [String] :client_id
+    #   The app client that you want to display the new branding style. Must
+    #   be an app client in the requested user pool.
+    #
+    #   When you omit this parameter, Amazon Cognito creates the style without
+    #   an app client. Assign it to app clients later with .
+    #
+    # @option params [String] :managed_login_branding_name
+    #   A friendly name that identifies the new branding style in responses
+    #   and in the branding editor. When you reuse a style across app clients,
+    #   a name tells you what the style is for.
     #
     # @option params [Boolean] :use_cognito_provided_values
     #   When true, applies the default branding style options. These default
@@ -4943,7 +5129,8 @@ module Aws::CognitoIdentityProvider
     #
     #   resp = client.create_managed_login_branding({
     #     user_pool_id: "UserPoolIdType", # required
-    #     client_id: "ClientIdType", # required
+    #     client_id: "OptionalClientIdType",
+    #     managed_login_branding_name: "ManagedLoginBrandingNameType",
     #     use_cognito_provided_values: false,
     #     settings: {
     #     },
@@ -4961,6 +5148,7 @@ module Aws::CognitoIdentityProvider
     # @example Response structure
     #
     #   resp.managed_login_branding.managed_login_branding_id #=> String
+    #   resp.managed_login_branding.managed_login_branding_name #=> String
     #   resp.managed_login_branding.user_pool_id #=> String
     #   resp.managed_login_branding.use_cognito_provided_values #=> Boolean
     #   resp.managed_login_branding.assets #=> Array
@@ -5064,10 +5252,15 @@ module Aws::CognitoIdentityProvider
       req.send_request(options)
     end
 
-    # Creates terms documents for the requested app client. When Terms and
-    # conditions and Privacy policy documents are configured, the app client
-    # displays links to them in the sign-up page of managed login for the
-    # app client.
+    # Creates terms documents in an Amazon Cognito user pool. When Terms and
+    # conditions and Privacy policy documents are configured, an app client
+    # that is assigned them displays links to them in the sign-up page of
+    # managed login for the app client.
+    #
+    # To assign the new terms documents to an app client immediately,
+    # provide a `ClientId`. To create terms documents that you want to
+    # assign to app clients later, omit `ClientId` and then assign them with
+    # .
     #
     # You can provide URLs for terms documents in the languages that are
     # supported by [managed login localization][1]. Amazon Cognito directs
@@ -5104,9 +5297,13 @@ module Aws::CognitoIdentityProvider
     # @option params [required, String] :user_pool_id
     #   The ID of the user pool where you want to create terms documents.
     #
-    # @option params [required, String] :client_id
-    #   The ID of the app client where you want to create terms documents.
-    #   Must be an app client in the requested user pool.
+    # @option params [String] :client_id
+    #   The ID of the app client that you want to display the new terms
+    #   documents. Must be an app client in the requested user pool.
+    #
+    #   When you omit this parameter, Amazon Cognito creates the terms
+    #   documents without an app client. Assign them to app clients later with
+    #   .
     #
     # @option params [required, String] :terms_name
     #   A friendly name for the document that you want to create in the
@@ -5139,7 +5336,7 @@ module Aws::CognitoIdentityProvider
     #
     #   resp = client.create_terms({
     #     user_pool_id: "UserPoolIdType", # required
-    #     client_id: "ClientIdType", # required
+    #     client_id: "OptionalClientIdType",
     #     terms_name: "TermsNameType", # required
     #     terms_source: "LINK", # required, accepts LINK
     #     enforcement: "NONE", # required, accepts NONE
@@ -6453,11 +6650,19 @@ module Aws::CognitoIdentityProvider
     #   value for any attribute in this list.
     #
     #   When you don't specify the `WriteAttributes` for your app client,
-    #   your app can write the values of the Standard attributes of your user
-    #   pool. When your user pool has write access to these default
+    #   your app can write the values of all standard and custom attributes of
+    #   your user pool. When your user pool has write access to these default
     #   attributes, `WriteAttributes` doesn't return any information. Amazon
     #   Cognito only populates `WriteAttributes` in the API response if you
     #   have specified your own custom set of write attributes.
+    #
+    #   User attributes are shared by all app clients in a user pool. A value
+    #   that a user writes through one app client appears in the tokens that
+    #   every app client issues for that user. If you use an attribute for
+    #   authorization decisions, for example as a principal tag in an identity
+    #   pool, remove that attribute from the `WriteAttributes` of every app
+    #   client in your user pool. For more information, see [Using attributes
+    #   for access control][1].
     #
     #   If your app client allows users to sign in through an IdP, this array
     #   must include all attributes that you have mapped to IdP attributes.
@@ -6465,11 +6670,12 @@ module Aws::CognitoIdentityProvider
     #   application through an IdP. If your app client does not have write
     #   access to a mapped attribute, Amazon Cognito throws an error when it
     #   tries to update the attribute. For more information, see [Specifying
-    #   IdP Attribute Mappings for Your user pool][1].
+    #   IdP Attribute Mappings for Your user pool][2].
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
+    #   [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html
+    #   [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
     #
     # @option params [Array<String>] :explicit_auth_flows
     #   The [authentication flows][1] that you want your user pool client to
@@ -7340,6 +7546,11 @@ module Aws::CognitoIdentityProvider
     # client are nonfunctional until you create a new style or switch the
     # domain branding version.
     #
+    # <note markdown="1"> You can't delete a style that more than one app client displays.
+    # Remove the additional assignments with before you delete the style.
+    #
+    #  </note>
+    #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
     # in requests for this API operation. For this operation, you must use
     # IAM credentials to authorize requests, and you must grant yourself the
@@ -7436,6 +7647,12 @@ module Aws::CognitoIdentityProvider
 
     # Deletes the terms documents with the requested ID from your app
     # client.
+    #
+    # <note markdown="1"> You can't delete terms documents that more than one app client
+    # displays. Remove the additional assignments with before you delete the
+    # documents.
+    #
+    #  </note>
     #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
     # in requests for this API operation. For this operation, you must use
@@ -7609,6 +7826,13 @@ module Aws::CognitoIdentityProvider
     # Deletes a user pool app client. After you delete an app client, users
     # can no longer sign in to the associated application.
     #
+    # <note markdown="1"> Deleting an app client doesn't delete the managed login branding
+    # style or the terms documents that the app client displayed. Those
+    # resources remain in your user pool, and you can assign them to other
+    # app clients or delete them.
+    #
+    #  </note>
+    #
     # @option params [required, String] :user_pool_id
     #   The ID of the user pool where you want to delete the client.
     #
@@ -7635,6 +7859,10 @@ module Aws::CognitoIdentityProvider
 
     # Deletes a specific client secret from a user pool app client. You
     # cannot delete the last remaining secret for an app client.
+    #
+    # When you delete the secret that the app client had when you created
+    # it, `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer
+    # return `ClientSecret` for the app client.
     #
     # @option params [required, String] :user_pool_id
     #   The ID of the user pool that contains the app client.
@@ -7950,6 +8178,7 @@ module Aws::CognitoIdentityProvider
     # @example Response structure
     #
     #   resp.managed_login_branding.managed_login_branding_id #=> String
+    #   resp.managed_login_branding.managed_login_branding_name #=> String
     #   resp.managed_login_branding.user_pool_id #=> String
     #   resp.managed_login_branding.use_cognito_provided_values #=> Boolean
     #   resp.managed_login_branding.assets #=> Array
@@ -8002,6 +8231,7 @@ module Aws::CognitoIdentityProvider
     # @example Response structure
     #
     #   resp.managed_login_branding.managed_login_branding_id #=> String
+    #   resp.managed_login_branding.managed_login_branding_name #=> String
     #   resp.managed_login_branding.user_pool_id #=> String
     #   resp.managed_login_branding.use_cognito_provided_values #=> Boolean
     #   resp.managed_login_branding.assets #=> Array
@@ -8563,6 +8793,15 @@ module Aws::CognitoIdentityProvider
     # and programmatically replicate the configuration to another app
     # client. For more information about app clients, see [App clients][1].
     #
+    # The response includes `ClientSecret` only when Amazon Cognito
+    # generated the app client's original secret and you haven't deleted
+    # it. The response doesn't include custom secrets that you provided, or
+    # secrets that you added with `AddUserPoolClientSecret`. After you
+    # delete the original secret with `DeleteUserPoolClientSecret`, the
+    # response doesn't include `ClientSecret`. To get the IDs and creation
+    # dates of all of an app client's secrets without their values, use
+    # `ListUserPoolClientSecrets`.
+    #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
     # in requests for this API operation. For this operation, you must use
     # IAM credentials to authorize requests, and you must grant yourself the
@@ -8720,6 +8959,133 @@ module Aws::CognitoIdentityProvider
     # @param [Hash] params ({})
     def describe_user_pool_domain(params = {}, options = {})
       req = build_request(:describe_user_pool_domain, params)
+      req.send_request(options)
+    end
+
+    # Removes the assignment of a managed login branding style from an app
+    # client. The app client then displays the default Amazon Cognito style
+    # in managed login.
+    #
+    # The branding style remains in your user pool, even when the requested
+    # app client was its last one. You can assign it to app clients again,
+    # or delete it with .
+    #
+    # When the requested app client doesn't display the requested style,
+    # this operation changes nothing and succeeds. When the requested style
+    # doesn't exist, this operation returns a `ResourceNotFoundException`
+    # error.
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][1]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][2]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the branding style and the app
+    #   client.
+    #
+    # @option params [required, String] :managed_login_branding_id
+    #   The ID of the branding style that you want the app client to stop
+    #   displaying.
+    #
+    # @option params [required, String] :client_id
+    #   The ID of the app client that you want to stop displaying the
+    #   requested branding style.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_managed_login_branding({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     managed_login_branding_id: "ManagedLoginBrandingIdType", # required
+    #     client_id: "ClientIdType", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateManagedLoginBranding AWS API Documentation
+    #
+    # @overload disassociate_managed_login_branding(params = {})
+    # @param [Hash] params ({})
+    def disassociate_managed_login_branding(params = {}, options = {})
+      req = build_request(:disassociate_managed_login_branding, params)
+      req.send_request(options)
+    end
+
+    # Removes the assignment of a set of terms documents from an app client.
+    # The sign-up page of managed login for the app client stops displaying
+    # links to those documents.
+    #
+    # The terms documents remain in your user pool, even when the requested
+    # app client was their last one. You can assign them to app clients
+    # again, or delete them with .
+    #
+    # When the requested app client isn't assigned the requested terms
+    # documents, this operation changes nothing and succeeds. When the
+    # requested terms documents don't exist, this operation returns a
+    # `ResourceNotFoundException` error.
+    #
+    # For more information, see [Terms documents][1].
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][2]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][3]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [3]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the terms documents and the app
+    #   client.
+    #
+    # @option params [required, String] :terms_id
+    #   The ID of the terms documents that you want the app client to stop
+    #   displaying.
+    #
+    # @option params [required, String] :client_id
+    #   The ID of the app client that you want to stop displaying the
+    #   requested terms documents.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_terms({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     terms_id: "TermsIdType", # required
+    #     client_id: "ClientIdType", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateTerms AWS API Documentation
+    #
+    # @overload disassociate_terms(params = {})
+    # @param [Hash] params ({})
+    def disassociate_terms(params = {}, options = {})
+      req = build_request(:disassociate_terms, params)
       req.send_request(options)
     end
 
@@ -9155,7 +9521,9 @@ module Aws::CognitoIdentityProvider
     # @option params [required, String] :subject_token
     #   The token that you want to exchange for a new token. This is the
     #   credential that represents the identity of the party on behalf of whom
-    #   the request is being made.
+    #   the request is being made. If you use a Amazon Cognito token, use one
+    #   that belongs to the user pool of the app client that you use to make
+    #   the request.
     #
     # @option params [required, String] :subject_token_type
     #   The type of the `SubjectToken` that you want to exchange. Valid
@@ -9181,7 +9549,8 @@ module Aws::CognitoIdentityProvider
     #   token that Amazon Cognito issues carries an `act` claim that
     #   identifies the intermediary, so that downstream services can
     #   distinguish a user acting directly from an intermediary acting on the
-    #   user's behalf.
+    #   user's behalf. This token is subject to the same user pool
+    #   restriction as `SubjectToken`.
     #
     # @option params [String] :actor_token_type
     #   The type of the `ActorToken` that you provide. Required when you
@@ -11204,6 +11573,159 @@ module Aws::CognitoIdentityProvider
       req.send_request(options)
     end
 
+    # Returns the app clients that display a managed login branding style.
+    # Results are paginated. To retrieve additional results, present the
+    # pagination token from the response in a new request with the same
+    # parameters.
+    #
+    # A pagination token is bound to the user pool and the branding style
+    # that you requested it with. To list the app clients of another style,
+    # start a new request without a pagination token.
+    #
+    # When the requested style doesn't exist in the requested user pool,
+    # this operation returns a `ResourceNotFoundException` error.
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][1]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][2]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the branding style.
+    #
+    # @option params [required, String] :managed_login_branding_id
+    #   The ID of the branding style whose app clients you want to list.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of app clients that you want Amazon Cognito to
+    #   return in the response. When you don't provide a value, Amazon
+    #   Cognito returns up to 60 app clients.
+    #
+    # @option params [String] :next_token
+    #   This API operation returns a limited number of results. The pagination
+    #   token is an identifier that you can present in an additional API
+    #   request with the same parameters. When you include the pagination
+    #   token, Amazon Cognito returns the next set of items after the current
+    #   list. Subsequent requests return a new pagination token. By use of
+    #   this token, you can paginate through the full list of items.
+    #
+    # @return [Types::ListManagedLoginBrandingAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListManagedLoginBrandingAssociationsResponse#managed_login_branding_associations #managed_login_branding_associations} => Array&lt;Types::ManagedLoginBrandingAssociationType&gt;
+    #   * {Types::ListManagedLoginBrandingAssociationsResponse#next_token #next_token} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_managed_login_branding_associations({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     managed_login_branding_id: "ManagedLoginBrandingIdType", # required
+    #     max_results: 1,
+    #     next_token: "StringType",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.managed_login_branding_associations #=> Array
+    #   resp.managed_login_branding_associations[0].user_pool_id #=> String
+    #   resp.managed_login_branding_associations[0].managed_login_branding_id #=> String
+    #   resp.managed_login_branding_associations[0].client_id #=> String
+    #   resp.managed_login_branding_associations[0].creation_date #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandingAssociations AWS API Documentation
+    #
+    # @overload list_managed_login_branding_associations(params = {})
+    # @param [Hash] params ({})
+    def list_managed_login_branding_associations(params = {}, options = {})
+      req = build_request(:list_managed_login_branding_associations, params)
+      req.send_request(options)
+    end
+
+    # Returns the managed login branding styles in a user pool, with a
+    # summary of each. Results are paginated. To retrieve additional
+    # results, present the pagination token from the response in a new
+    # request with the same parameters.
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][1]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][2]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool where you want to list branding styles.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of branding styles that you want Amazon Cognito to
+    #   return in the response. When you don't provide a value, Amazon
+    #   Cognito returns up to 60 branding styles.
+    #
+    # @option params [String] :next_token
+    #   This API operation returns a limited number of results. The pagination
+    #   token is an identifier that you can present in an additional API
+    #   request with the same parameters. When you include the pagination
+    #   token, Amazon Cognito returns the next set of items after the current
+    #   list. Subsequent requests return a new pagination token. By use of
+    #   this token, you can paginate through the full list of items.
+    #
+    # @return [Types::ListManagedLoginBrandingsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListManagedLoginBrandingsResponse#managed_login_brandings #managed_login_brandings} => Array&lt;Types::ManagedLoginBrandingsDescriptionType&gt;
+    #   * {Types::ListManagedLoginBrandingsResponse#next_token #next_token} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_managed_login_brandings({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     max_results: 1,
+    #     next_token: "StringType",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.managed_login_brandings #=> Array
+    #   resp.managed_login_brandings[0].managed_login_branding_id #=> String
+    #   resp.managed_login_brandings[0].managed_login_branding_name #=> String
+    #   resp.managed_login_brandings[0].user_pool_id #=> String
+    #   resp.managed_login_brandings[0].use_cognito_provided_values #=> Boolean
+    #   resp.managed_login_brandings[0].creation_date #=> Time
+    #   resp.managed_login_brandings[0].last_modified_date #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandings AWS API Documentation
+    #
+    # @overload list_managed_login_brandings(params = {})
+    # @param [Hash] params ({})
+    def list_managed_login_brandings(params = {}, options = {})
+      req = build_request(:list_managed_login_brandings, params)
+      req.send_request(options)
+    end
+
     # Lists the point-in-time recoveries of a user pool, including the
     # active recovery and past recoveries. The response lists the most
     # recent recoveries first and doesn't include recovery previews. To get
@@ -11447,6 +11969,89 @@ module Aws::CognitoIdentityProvider
     # @param [Hash] params ({})
     def list_terms(params = {}, options = {})
       req = build_request(:list_terms, params)
+      req.send_request(options)
+    end
+
+    # Returns the app clients that display a set of terms documents. Results
+    # are paginated. To retrieve additional results, present the pagination
+    # token from the response in a new request with the same parameters.
+    #
+    # A pagination token is bound to the user pool and the terms documents
+    # that you requested it with. To list the app clients of another set of
+    # terms documents, start a new request without a pagination token.
+    #
+    # When the requested terms documents don't exist in the requested user
+    # pool, this operation returns a `ResourceNotFoundException` error.
+    #
+    # For more information, see [Terms documents][1].
+    #
+    # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
+    # in requests for this API operation. For this operation, you must use
+    # IAM credentials to authorize requests, and you must grant yourself the
+    # corresponding IAM permission in a policy.
+    #
+    #  **Learn more**
+    #
+    #  * [Signing Amazon Web Services API Requests][2]
+    #
+    # * [Using the Amazon Cognito user pools API and user pool endpoints][3]
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+    # [3]: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+    #
+    # @option params [required, String] :user_pool_id
+    #   The ID of the user pool that contains the terms documents.
+    #
+    # @option params [required, String] :terms_id
+    #   The ID of the terms documents whose app clients you want to list.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of app clients that you want Amazon Cognito to
+    #   return in the response. When you don't provide a value, Amazon
+    #   Cognito returns up to 60 app clients.
+    #
+    # @option params [String] :next_token
+    #   This API operation returns a limited number of results. The pagination
+    #   token is an identifier that you can present in an additional API
+    #   request with the same parameters. When you include the pagination
+    #   token, Amazon Cognito returns the next set of items after the current
+    #   list. Subsequent requests return a new pagination token. By use of
+    #   this token, you can paginate through the full list of items.
+    #
+    # @return [Types::ListTermsAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListTermsAssociationsResponse#terms_associations #terms_associations} => Array&lt;Types::TermsAssociationType&gt;
+    #   * {Types::ListTermsAssociationsResponse#next_token #next_token} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_terms_associations({
+    #     user_pool_id: "UserPoolIdType", # required
+    #     terms_id: "TermsIdType", # required
+    #     max_results: 1,
+    #     next_token: "StringType",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.terms_associations #=> Array
+    #   resp.terms_associations[0].user_pool_id #=> String
+    #   resp.terms_associations[0].terms_id #=> String
+    #   resp.terms_associations[0].client_id #=> String
+    #   resp.terms_associations[0].creation_date #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListTermsAssociations AWS API Documentation
+    #
+    # @overload list_terms_associations(params = {})
+    # @param [Hash] params ({})
+    def list_terms_associations(params = {}, options = {})
+      req = build_request(:list_terms_associations, params)
       req.send_request(options)
     end
 
@@ -14390,18 +14995,25 @@ module Aws::CognitoIdentityProvider
     #   policy.
     #
     # @option params [String] :policy_name
-    #   A friendly name for the CIMD policy.
+    #   A friendly name for the CIMD policy. If you don't set a value, Amazon
+    #   Cognito keeps the current name.
     #
     # @option params [Integer] :cache_duration
     #   The length of time, in seconds, that Amazon Cognito caches a client
-    #   metadata document that it retrieved from a URL that matches the
-    #   policy. The value must be between 86,400 seconds (one day) and
-    #   31,556,952 seconds (one year).
+    #   metadata document when the document's `Cache-Control` header doesn't
+    #   set a `max-age` between one day and one year. When the header sets a
+    #   `max-age` in that range, Amazon Cognito uses the header value instead.
+    #   The value must be between 86,400 seconds (one day) and 31,556,952
+    #   seconds (one year). If you don't set a value, Amazon Cognito keeps
+    #   the current cache duration.
     #
     # @option params [required, Array<String>] :url_patterns
     #   One to five HTTPS URL patterns. Amazon Cognito accepts a client ID
-    #   metadata document URL only when it matches one of these patterns.
-    #   Patterns can contain the `*` wildcard character.
+    #   metadata document URL only when it matches one of these patterns. Each
+    #   pattern can contain at most one `*` wildcard, which must replace a
+    #   whole domain label or path segment. For example,
+    #   `https://*.example.com/client.json` or
+    #   `https://client.example.com/cimd/*`.
     #
     # @return [Types::UpdateCIMDPolicyResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -14439,8 +15051,8 @@ module Aws::CognitoIdentityProvider
       req.send_request(options)
     end
 
-    # Changes the cache state of a client metadata document URL for a client
-    # ID metadata document (CIMD) policy. Refresh a URL to make Amazon
+    # Changes the cache state of a client metadata document URL for a Client
+    # ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon
     # Cognito retrieve the client metadata document again, or invalidate it
     # to remove the cached document.
     #
@@ -14472,9 +15084,12 @@ module Aws::CognitoIdentityProvider
     #   The client metadata document URL whose cache state you want to change.
     #
     # @option params [required, String] :action
-    #   The action to take on the cached client metadata document. `REFRESH`
-    #   retrieves the document from the URL again. `INVALIDATE` removes the
-    #   cached document.
+    #   The action to take on the cached client metadata document. Valid
+    #   values are as follows:
+    #
+    #   * `REFRESH`: Retrieve the document from the URL again.
+    #
+    #   * `INVALIDATE`: Remove the cached document.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -14915,6 +15530,11 @@ module Aws::CognitoIdentityProvider
     # @option params [String] :managed_login_branding_id
     #   The ID of the managed login branding style that you want to update.
     #
+    # @option params [String] :managed_login_branding_name
+    #   The new friendly name that you want to apply to the requested branding
+    #   style. Amazon Cognito returns this name in responses and displays it
+    #   in the branding editor.
+    #
     # @option params [Boolean] :use_cognito_provided_values
     #   When `true`, applies the default branding style options. This option
     #   reverts to default style options that are managed by Amazon Cognito.
@@ -14962,6 +15582,7 @@ module Aws::CognitoIdentityProvider
     #   resp = client.update_managed_login_branding({
     #     user_pool_id: "UserPoolIdType",
     #     managed_login_branding_id: "ManagedLoginBrandingIdType",
+    #     managed_login_branding_name: "ManagedLoginBrandingNameType",
     #     use_cognito_provided_values: false,
     #     settings: {
     #     },
@@ -14979,6 +15600,7 @@ module Aws::CognitoIdentityProvider
     # @example Response structure
     #
     #   resp.managed_login_branding.managed_login_branding_id #=> String
+    #   resp.managed_login_branding.managed_login_branding_name #=> String
     #   resp.managed_login_branding.user_pool_id #=> String
     #   resp.managed_login_branding.use_cognito_provided_values #=> Boolean
     #   resp.managed_login_branding.assets #=> Array
@@ -15003,9 +15625,10 @@ module Aws::CognitoIdentityProvider
     # be between the default limit and your account-level maximum limit in
     # Service Quotas.
     #
-    # Managed login user pools don't support adjustments to the
-    # `UserAuthentication` or `UserFederation` categories. To increase these
-    # limits, submit a Service Quotas increase request.
+    # If you use managed login user pools, submit an Amazon Web Services
+    # Support case and receive Amazon Cognito approval before you adjust the
+    # `UserAuthentication` or `UserFederation` categories. Without approval,
+    # adjustments succeed but don't apply to managed login.
     #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
     # in requests for this API operation. For this operation, you must use
@@ -15195,6 +15818,13 @@ module Aws::CognitoIdentityProvider
     #
     # For more information, see [Terms documents][2].
     #
+    # <note markdown="1"> You can't rename terms documents that more than one app client
+    # displays. To give an app client terms documents with a different name,
+    # assign it another set of documents with . To change where the current
+    # documents point, update `Links`.
+    #
+    #  </note>
+    #
     # <note markdown="1"> Amazon Cognito evaluates Identity and Access Management (IAM) policies
     # in requests for this API operation. For this operation, you must use
     # IAM credentials to authorize requests, and you must grant yourself the
@@ -15224,6 +15854,8 @@ module Aws::CognitoIdentityProvider
     #
     # @option params [String] :terms_name
     #   The new name that you want to apply to the requested terms documents.
+    #   You can't rename terms documents that more than one app client
+    #   displays.
     #
     # @option params [String] :terms_source
     #   This parameter is reserved for future use and currently accepts only
@@ -15955,11 +16587,19 @@ module Aws::CognitoIdentityProvider
     #   value for any attribute in this list.
     #
     #   When you don't specify the `WriteAttributes` for your app client,
-    #   your app can write the values of the Standard attributes of your user
-    #   pool. When your user pool has write access to these default
+    #   your app can write the values of all standard and custom attributes of
+    #   your user pool. When your user pool has write access to these default
     #   attributes, `WriteAttributes` doesn't return any information. Amazon
     #   Cognito only populates `WriteAttributes` in the API response if you
     #   have specified your own custom set of write attributes.
+    #
+    #   User attributes are shared by all app clients in a user pool. A value
+    #   that a user writes through one app client appears in the tokens that
+    #   every app client issues for that user. If you use an attribute for
+    #   authorization decisions, for example as a principal tag in an identity
+    #   pool, remove that attribute from the `WriteAttributes` of every app
+    #   client in your user pool. For more information, see [Using attributes
+    #   for access control][1].
     #
     #   If your app client allows users to sign in through an IdP, this array
     #   must include all attributes that you have mapped to IdP attributes.
@@ -15967,11 +16607,12 @@ module Aws::CognitoIdentityProvider
     #   application through an IdP. If your app client does not have write
     #   access to a mapped attribute, Amazon Cognito throws an error when it
     #   tries to update the attribute. For more information, see [Specifying
-    #   IdP Attribute Mappings for Your user pool][1].
+    #   IdP Attribute Mappings for Your user pool][2].
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
+    #   [1]: https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html
+    #   [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
     #
     # @option params [Array<String>] :explicit_auth_flows
     #   The [authentication flows][1] that you want your user pool client to
@@ -16690,7 +17331,7 @@ module Aws::CognitoIdentityProvider
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cognitoidentityprovider'
-      context[:gem_version] = '1.172.0'
+      context[:gem_version] = '1.173.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

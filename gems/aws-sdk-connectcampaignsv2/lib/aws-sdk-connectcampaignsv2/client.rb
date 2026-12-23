@@ -604,6 +604,18 @@ module Aws::ConnectCampaignsV2
     #           wisdom_template_arn: "Arn", # required
     #         },
     #       },
+    #       task: {
+    #         capacity: 1.0,
+    #         connect_queue_id: "QueueId",
+    #         outbound_mode: { # required
+    #           agentless: {
+    #           },
+    #         },
+    #         default_outbound_config: { # required
+    #           contact_flow_id: "ContactFlowId",
+    #           task_template_id: "TaskTemplateId",
+    #         },
+    #       },
     #     },
     #     type: "MANAGED", # accepts MANAGED, JOURNEY
     #     source: {
@@ -1007,6 +1019,10 @@ module Aws::ConnectCampaignsV2
     #   resp.campaign.channel_subtype_config.whats_app.capacity #=> Float
     #   resp.campaign.channel_subtype_config.whats_app.default_outbound_config.connect_source_phone_number_arn #=> String
     #   resp.campaign.channel_subtype_config.whats_app.default_outbound_config.wisdom_template_arn #=> String
+    #   resp.campaign.channel_subtype_config.task.capacity #=> Float
+    #   resp.campaign.channel_subtype_config.task.connect_queue_id #=> String
+    #   resp.campaign.channel_subtype_config.task.default_outbound_config.contact_flow_id #=> String
+    #   resp.campaign.channel_subtype_config.task.default_outbound_config.task_template_id #=> String
     #   resp.campaign.type #=> String, one of "MANAGED", "JOURNEY"
     #   resp.campaign.source.customer_profiles_segment_arn #=> String
     #   resp.campaign.source.event_trigger.customer_profiles_domain_arn #=> String
@@ -1517,6 +1533,34 @@ module Aws::ConnectCampaignsV2
     #               "AttributeName" => "AttributeValue",
     #             },
     #           },
+    #           task: {
+    #             task_name: "TaskName", # required
+    #             task_description: "TaskDescription",
+    #             contact_flow_id: "ContactFlowId",
+    #             quick_connect_id: "QuickConnectId",
+    #             task_template_id: "TaskTemplateId",
+    #             attributes: {
+    #               "AttributeName" => "AttributeValue",
+    #             },
+    #             references: {
+    #               "ReferenceName" => {
+    #                 value: "ReferenceValue", # required
+    #                 type: "URL", # required, accepts URL, NUMBER, STRING, DATE, EMAIL
+    #               },
+    #             },
+    #             scheduled_time: Time.now,
+    #             previous_contact_id: "ContactId",
+    #             related_contact_id: "ContactId",
+    #             segment_attributes: {
+    #               "SegmentAttributeName" => {
+    #                 value_string: "SegmentAttributeValueValueStringString",
+    #                 value_integer: 1,
+    #                 value_map: {
+    #                   # recursive SegmentAttributes
+    #                 },
+    #               },
+    #             },
+    #           },
     #         },
     #       },
     #     ],
@@ -1845,6 +1889,18 @@ module Aws::ConnectCampaignsV2
     #         default_outbound_config: { # required
     #           connect_source_phone_number_arn: "Arn", # required
     #           wisdom_template_arn: "Arn", # required
+    #         },
+    #       },
+    #       task: {
+    #         capacity: 1.0,
+    #         connect_queue_id: "QueueId",
+    #         outbound_mode: { # required
+    #           agentless: {
+    #           },
+    #         },
+    #         default_outbound_config: { # required
+    #           contact_flow_id: "ContactFlowId",
+    #           task_template_id: "TaskTemplateId",
     #         },
     #       },
     #     },
@@ -2176,7 +2232,7 @@ module Aws::ConnectCampaignsV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connectcampaignsv2'
-      context[:gem_version] = '1.50.0'
+      context[:gem_version] = '1.51.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

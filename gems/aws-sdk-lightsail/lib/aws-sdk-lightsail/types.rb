@@ -2248,6 +2248,11 @@ module Aws::Lightsail
     #
     #   Container images sourced from a public registry like Docker Hub
     #   don't start with a colon. For example, `nginx:latest` or `nginx`.
+    #
+    #   The container image must be built for the `linux/amd64` platform,
+    #   because Amazon Lightsail container services run on the `x86_64`
+    #   architecture. An image built for another platform fails to start,
+    #   and the deployment fails.
     #   @return [String]
     #
     # @!attribute [rw] command
@@ -6192,6 +6197,19 @@ module Aws::Lightsail
     #   automatic snapshot.
     #   @return [Boolean]
     #
+    # @!attribute [rw] full_snapshot_size_in_bytes
+    #   The full size of the disk snapshot, in bytes. This is the total
+    #   amount of data stored for the snapshot, including the data that it
+    #   references from earlier snapshots of the same disk.
+    #
+    #   This is **not** the incremental size of the snapshot. This is the
+    #   full snapshot size and represents the size of all the blocks that
+    #   were written to the source volume at the time the snapshot was
+    #   created.
+    #
+    #   This value is not returned while the snapshot is being created.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/DiskSnapshot AWS API Documentation
     #
     class DiskSnapshot < Struct.new(
@@ -6209,7 +6227,8 @@ module Aws::Lightsail
       :from_disk_arn,
       :from_instance_name,
       :from_instance_arn,
-      :is_from_auto_snapshot)
+      :is_from_auto_snapshot,
+      :full_snapshot_size_in_bytes)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11530,6 +11549,21 @@ module Aws::Lightsail
     #   The size in GB of the SSD.
     #   @return [Integer]
     #
+    # @!attribute [rw] full_snapshot_size_in_bytes
+    #   The full size of the instance snapshot, in bytes. This is the sum of
+    #   the full snapshot sizes of the instance's system disk and any
+    #   attached disks included in the snapshot. Each full snapshot size
+    #   includes the data that the snapshot references from earlier
+    #   snapshots of the same disk.
+    #
+    #   This is **not** the incremental size of the snapshot. This is the
+    #   full snapshot size and represents the size of all the blocks that
+    #   were written to the source volume at the time the snapshot was
+    #   created.
+    #
+    #   This value is not returned while the snapshot is being created.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/InstanceSnapshot AWS API Documentation
     #
     class InstanceSnapshot < Struct.new(
@@ -11548,7 +11582,8 @@ module Aws::Lightsail
       :from_blueprint_id,
       :from_bundle_id,
       :is_from_auto_snapshot,
-      :size_in_gb)
+      :size_in_gb,
+      :full_snapshot_size_in_bytes)
       SENSITIVE = []
       include Aws::Structure
     end

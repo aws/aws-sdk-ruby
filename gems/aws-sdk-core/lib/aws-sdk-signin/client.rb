@@ -1418,7 +1418,7 @@ module Aws::Signin
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-core'
-      context[:gem_version] = '3.278.0'
+      context[:gem_version] = '3.278.1'
       Seahorse::Client::Request.new(handlers, context)
     end
 

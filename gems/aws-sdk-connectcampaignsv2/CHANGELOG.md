@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.51.0 (2026-12-23)
+------------------
+
+* Feature - Amazon Connect Campaigns SDK update for task campaigns
+
 1.50.0 (2026-12-22)
 ------------------
 
