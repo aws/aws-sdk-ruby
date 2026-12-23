@@ -49,6 +49,7 @@ module Aws
                 child: { wide: (1..24).to_h { |i| [:"field#{i}", 'v'] } } }
             },
             'String keys' => -> { { 'string' => 'x', 'child' => { 'integer' => 1 }, 'renamed' => 'w' } },
+            'a frozen String for a blob' => -> { { blob: 'frozen' } },
             'a Struct for a structure' => -> { { child: Struct.new(:string, :integer).new('x', 2) } },
             'unknown keys and nil values' => -> { { string: nil, not_a_member: 'x', 'not_a_member' => 'y', integer: 3 } },
             'a Symbol and a BINARY String for string members' => -> { { string: :sym, child: { string: "\xff".b } } },
@@ -90,7 +91,6 @@ module Aws
             }
           }],
           'params the original rejects, so the fast path raises the same error' => [:same_error, {
-            'a frozen String for a blob' => -> { { blob: 'frozen' } },
             'non-UTF-8 strings with invalid bytes' => lambda {
               { string: "a\xffb".dup.force_encoding('US-ASCII'), string_list: ['abc'.encode('UTF-16LE')],
                 string_map: { "caf\xe9".dup.force_encoding('ISO-8859-1') => 'v' } }
