@@ -28,6 +28,20 @@ module Aws
         expect(Cbor::Decoder.new(bytes).decode).to eq(expected)
       end
 
+      describe 'blob members' do
+        it 'serializes frozen strings' do
+          bytes = build(blob: 'raw')
+          expect(Cbor::Decoder.new(bytes).decode).to eq('Blob' => 'raw'.b)
+        end
+
+        it 'does not change the encoding of the string it is given' do
+          blob = +'héllo'
+          bytes = build(blob: blob)
+          expect(blob.encoding).to eq(Encoding::UTF_8)
+          expect(Cbor::Decoder.new(bytes).decode).to eq('Blob' => 'héllo'.b)
+        end
+      end
+
       it 'raises a Timeout::Error from the fast path without falling back' do
         builder = Builder.new(rules)
         allow_any_instance_of(Cbor::Encoder).to receive(:add_counted_map).and_raise(Timeout::Error)
