@@ -119,38 +119,40 @@ setting, caching, and fallback behavior.
 
           # Return the common prefix of the keys, regardless of the delimiter.
           # For example, given keys ['foo/bar', 'foo/baz'], the common prefix
-          # is 'foo/ba'.
+          # is 'foo/ba'. Runs in time linear in the key lengths, up to a log
+          # factor.
           def common_prefixes(keys)
             return '' if keys.empty?
 
             first_key = keys[0]
-            common_ancestor = first_key
-            last_prefix = ''
-            keys.each do |k|
-              until common_ancestor.empty?
-                break if k.start_with?(common_ancestor)
+            common = common_prefix_length(keys)
+            return first_key if common == first_key.length
 
-                last_index = common_ancestor.rindex('/')
-                return '' if last_index.nil?
+            slash = first_key.rindex('/', common)
+            return '' if slash.nil?
 
-                last_prefix = common_ancestor[(last_index + 1)..-1]
-                common_ancestor = common_ancestor[0...last_index]
+            segment_end = first_key.index('/', slash + 1) || first_key.length
+            keep = [[segment_end, common].min - slash - 1, 0].max
+            "#{first_key[0...slash]}/#{first_key[slash + 1, keep]}"
+          end
+
+          # Length in characters of the longest prefix shared by all keys,
+          # found by binary search. Indexing character by character is
+          # avoided because it is not constant time for multibyte strings.
+          def common_prefix_length(keys)
+            first_key = keys[0]
+            low = 0
+            high = keys.map(&:length).min
+            while low < high
+              mid = (low + high + 1) / 2
+              candidate = first_key[0, mid]
+              if keys.all? { |k| k.start_with?(candidate) }
+                low = mid
+              else
+                high = mid - 1
               end
             end
-            new_common_ancestor = "#{common_ancestor}/#{last_prefix}"
-            keys.each do |k|
-              until last_prefix.empty?
-                break if k.start_with?(new_common_ancestor)
-
-                last_prefix = last_prefix[0...-1]
-                new_common_ancestor = "#{common_ancestor}/#{last_prefix}"
-              end
-            end
-            if new_common_ancestor == "#{first_key}/"
-              first_key
-            else
-              new_common_ancestor
-            end
+            low
           end
         end
 
