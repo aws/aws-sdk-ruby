@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Bound CPU cost of S3 Access Grants credential cache lookups and common prefix computation for very long object keys.
+
 1.250.0 (2026-12-22)
 ------------------
 

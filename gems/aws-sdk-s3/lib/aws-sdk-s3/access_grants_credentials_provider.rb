@@ -19,6 +19,14 @@ module Aws
     # params and other configuration as options. See
     # {Aws::S3Control::Client#get_data_access} for details.
     class AccessGrantsCredentialsProvider
+      # The maximum length of an S3 Access Grants target. This is the max of
+      # the S3Control `S3Prefix` shape, used by GetDataAccess `Target` and
+      # `MatchedGrantTarget`. Cached targets come from `MatchedGrantTarget`,
+      # so a cache probe longer than this can never match. Keep this in sync
+      # with the S3Control model.
+      # @api private
+      MAX_TARGET_LENGTH = 2000
+
       # @param [Hash] options
       # @option options [Hash] :s3_control_client_options The S3 Control
       #  client options used to create regional S3 Control clients to
@@ -121,6 +129,11 @@ module Aws
 
       def broad_search_credentials_cache_prefix(target, permission, credentials)
         prefix = target
+        # skip candidates longer than any cached target can be
+        if prefix.length > MAX_TARGET_LENGTH
+          slash = prefix.rindex('/', MAX_TARGET_LENGTH)
+          prefix = slash ? prefix[0...slash] : 's3:'
+        end
         while prefix != 's3:'
           key = credentials_cache_key(prefix, permission, credentials)
           return @credentials_cache[key] if @credentials_cache.key?(key)
@@ -131,7 +144,8 @@ module Aws
       end
 
       def broad_search_credentials_cache_characters(target, permission, credentials)
-        prefix = target
+        # skip candidates longer than any cached target can be
+        prefix = target[0, MAX_TARGET_LENGTH]
         while prefix != 's3://'
           key = credentials_cache_key("#{prefix}*", permission, credentials)
           return @credentials_cache[key] if @credentials_cache.key?(key)

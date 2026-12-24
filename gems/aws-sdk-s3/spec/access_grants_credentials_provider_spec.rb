@@ -235,6 +235,44 @@ module Aws
               permission: permission
             )
           end
+
+          it 'finds a cached grant for a very long key' do
+            expect(AccessGrantsCredentials).to receive(:new).with(
+              target: 's3://bucket/folder/key',
+              account_id: '120987654321',
+              permission: 'READ',
+              client: s3_control_client
+            ).and_return(access_grants_credentials)
+            subject.access_grants_credentials_for(
+              bucket: bucket,
+              key: 'folder/key',
+              permission: permission
+            )
+            expect(AccessGrantsCredentials).not_to receive(:new)
+            creds = subject.access_grants_credentials_for(
+              bucket: bucket,
+              key: 'folder/' + 'a/' * 10_000,
+              permission: permission
+            )
+            expect(creds).to be(access_grants_credentials)
+          end
+
+          ['a' * 20_000, 'a/' * 10_000].each do |long_key|
+            it "bounds cache probes for a #{long_key.length} character " \
+               "key with #{long_key.count('/')} slashes" do
+              allow(AccessGrantsCredentials).to receive(:new)
+                .and_return(access_grants_credentials)
+              max_probes =
+                4 * (AccessGrantsCredentialsProvider::MAX_TARGET_LENGTH + 10)
+              expect(subject).to receive(:credentials_cache_key)
+                .at_most(max_probes).times.and_call_original
+              subject.access_grants_credentials_for(
+                bucket: bucket,
+                key: long_key,
+                permission: permission
+              )
+            end
+          end
         end
 
         context 'caching disabled' do
