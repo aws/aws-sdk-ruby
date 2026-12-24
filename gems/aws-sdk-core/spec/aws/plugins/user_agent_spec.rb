@@ -180,6 +180,22 @@ module Aws
           ua = user_agent_for(['('], '/x/gems/abc-1.2.3/lib/abc.rb:1')
           expect(ua).not_to include('lib/')
         end
+
+        it 'keeps a framework appended to the default for later requests' do
+          allow(Kernel).to receive(:caller)
+            .and_return(['/x/gems/aws-record-2.0.0/lib/aws-record.rb:1'])
+          client.config.user_agent_frameworks << 'aws-record'
+          resp = client.example_operation
+          ua = resp.context.http_request.headers['User-Agent']
+          expect(ua).to include('lib/aws-record#2.0.0')
+        end
+
+        it 'does not share the default between clients' do
+          other = client_class.new(stub_responses: true)
+          client.config.user_agent_frameworks << 'aws-record'
+          expect(client.config.user_agent_frameworks).to eq(['aws-record'])
+          expect(other.config.user_agent_frameworks).to eq([])
+        end
       end
 
       context 'test runner' do
