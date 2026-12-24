@@ -275,6 +275,50 @@ module Aws
           end
         end
 
+        context 'character-level grant' do
+          let(:matched_grant_target) { 's3://bucket/fo*' }
+
+          before do
+            expect(AccessGrantsCredentials).to receive(:new).with(
+              target: 's3://bucket/fo1',
+              account_id: '120987654321',
+              permission: 'READ',
+              client: s3_control_client
+            ).and_return(access_grants_credentials)
+            subject.access_grants_credentials_for(
+              bucket: bucket,
+              key: 'fo1',
+              permission: permission
+            )
+          end
+
+          it 'finds the grant for keys under its prefix' do
+            expect(AccessGrantsCredentials).not_to receive(:new)
+            %w[fo2 foo foo/bar].each do |k|
+              creds = subject.access_grants_credentials_for(
+                bucket: bucket,
+                key: k,
+                permission: permission
+              )
+              expect(creds).to be(access_grants_credentials)
+            end
+          end
+
+          it 'does not use the grant for keys outside its prefix' do
+            expect(AccessGrantsCredentials).to receive(:new).with(
+              target: 's3://bucket/f/x',
+              account_id: '120987654321',
+              permission: 'READ',
+              client: s3_control_client
+            ).and_return(access_grants_credentials)
+            subject.access_grants_credentials_for(
+              bucket: bucket,
+              key: 'f/x',
+              permission: permission
+            )
+          end
+        end
+
         context 'caching disabled' do
           subject do
             AccessGrantsCredentialsProvider.new(

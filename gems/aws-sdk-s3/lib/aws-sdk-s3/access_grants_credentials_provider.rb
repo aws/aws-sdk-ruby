@@ -118,13 +118,18 @@ module Aws
         end
 
         creds = new_credentials_for(target, permission, credentials)
-        if creds.matched_grant_target.end_with?('*')
-          # remove /* from the end of the target
-          key = credentials_cache_key(creds.matched_grant_target[0...-2], permission, credentials)
-          @credentials_cache[key] = creds
-        end
-
+        cache_credentials(creds, permission, credentials) if creds.matched_grant_target.end_with?('*')
         creds
+      end
+
+      # A prefix grant (s3://bucket/prefix/*) is cached without its "/*",
+      # where the prefix search finds it. A character grant
+      # (s3://bucket/prefix*) keeps its "*", where the character search
+      # finds it.
+      def cache_credentials(creds, permission, credentials)
+        grant_target = creds.matched_grant_target
+        grant_target = grant_target[0...-2] if grant_target.end_with?('/*')
+        @credentials_cache[credentials_cache_key(grant_target, permission, credentials)] = creds
       end
 
       def broad_search_credentials_cache_prefix(target, permission, credentials)
