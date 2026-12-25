@@ -10,6 +10,7 @@ module Aws
     module AsymmetricCredentials
 
       N_MINUS_2 = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551 - 2
+      KDF_FIXED_COUNTER = [0, 0, 0, 0x01].freeze
 
       # @return [OpenSSL::PKey::EC, Hash]
       def self.derive_asymmetric_key(access_key_id, secret_access_key)
@@ -23,7 +24,7 @@ module Aws
 
           kdf_context = access_key_id.unpack('C*') + [counter].pack('C').unpack('C') #1 byte for counter
           input = label.unpack('C*') + [0x00] + kdf_context + [bit_len].pack('L>').unpack('CCCC') # 4 bytes (change endianess)
-          k0 = OpenSSL::HMAC.digest("SHA256", input_key, ([0, 0, 0, 0x01] + input).pack('C*'))
+          k0 = OpenSSL::HMAC.digest("SHA256", input_key, (KDF_FIXED_COUNTER + input).pack('C*'))
           c = be_bytes_to_num( k0.unpack('C*') )
           if c <= N_MINUS_2
             d = c + 1

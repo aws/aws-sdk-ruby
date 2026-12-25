@@ -12,7 +12,7 @@ module Aws
           @cipher = cipher
           # Ensure that IO is reset between retries
           @io = io.tap { |io| io.truncate(0) if io.respond_to?(:truncate) }
-          @cipher_buffer = String.new
+          @cipher_buffer = ''.b
         end
 
         # @return [#write]

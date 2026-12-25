@@ -47,7 +47,7 @@ module Aws
 
       # create a relative signed URL for RTMP distribution
       def rtmp_url(uri)
-        result = uri.path.gsub(' ', '/')
+        result = uri.path.tr(' ', '/')
         result[0] = ''
         if uri.query
           "#{result}?#{uri.query}"
@@ -64,7 +64,7 @@ module Aws
           url_info = URI.parse(url)
           path = url_info.path
           path[0] = ''
-          resource_content = "#{File.dirname(path)}/#{File.basename(path)}".gsub(' ', '/')
+          resource_content = "#{File.dirname(path)}/#{File.basename(path)}".tr(' ', '/')
           if url_info.query
             "#{resource_content}?#{uri.query}"
           else

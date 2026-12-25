@@ -136,9 +136,8 @@ describe 'Types Interface:' do
           gem_version: '1.0.0'
         )
         view = AwsSdkCodeGenerator::Views::RBS::TypesModule.new(service: service)
-        structs = view.structures.select do |struct|
-          %w[KitchenSink NestedCollections NestedStructures CollectionMemberStruct].include?(struct.class_name)
-        end
+        expected_structs = %w[KitchenSink NestedCollections NestedStructures CollectionMemberStruct]
+        structs = view.structures.select { |struct| expected_structs.include?(struct.class_name) }
         expect(structs.size).to eq(4)
         structs.each do |struct|
           expected = Sensitive::Types.const_get(struct.class_name)::SENSITIVE

@@ -281,7 +281,7 @@ module Aws
 
       def verify_pem_format!(pem)
         cert_regex = /\A[\s]*-----BEGIN [A-Z]+-----\n[A-Za-z\d+\/\n]+[=]{0,2}\n-----END [A-Z]+-----[\s]*\Z/
-        unless pem =~ cert_regex
+        unless pem&.match?(cert_regex)
           msg = 'The certificate does not match expected X509 PEM format.'
           raise VerificationError, msg
         end

@@ -28,7 +28,7 @@ module Aws
 
         # Helper to stub get_object for instruction file decryption
         def stub_get_with_instruction_file(s3_client, data)
-          resp_headers = Hash[*data[:object_metadata].map { |k, v| ["x-amz-meta-#{k.to_s}", v] }.flatten(1)]
+          resp_headers = Hash[*data[:object_metadata].flat_map { |k, v| ["x-amz-meta-#{k.to_s}", v] }]
           resp_headers['content-length'] = data[:object_body].length
           auth_tag = data[:object_body].unpack('C*')[-16, 16].pack('C*')
           

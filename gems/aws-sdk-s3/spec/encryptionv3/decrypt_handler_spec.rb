@@ -1,5 +1,4 @@
 require_relative '../spec_helper'
-require 'ostruct'
 require 'base64'
 require 'openssl'
 
@@ -400,6 +399,9 @@ module Aws
         end
 
         context 'Envelope merging with nil secondary source' do
+          let(:context_struct) { Struct.new(:http_response, :params, :encryption, :client, keyword_init: true) }
+          let(:http_response_struct) { Struct.new(:headers, keyword_init: true) }
+
           it 'uses metadata when instruction file does not exist' do
             # Test case 1: envelope_location: :instruction_file
             # Instruction file doesn't exist (returns nil)
@@ -432,8 +434,8 @@ module Aws
             # Should not raise an error - envelope is nil but secondary (metadata) has complete data
             expect {
               envelope = Decryption.get_encryption_envelope(
-                OpenStruct.new(
-                  http_response: OpenStruct.new(
+                context_struct.new(
+                  http_response: http_response_struct.new(
                     headers: complete_metadata.map { |k, v| ["x-amz-meta-#{k}", v] }.to_h.merge('content-length' => '17')
                   ),
                   params: { bucket: test_bucket, key: test_object },
@@ -477,8 +479,8 @@ module Aws
             # Should raise DecryptionError because envelope is incomplete and secondary is nil
             expect {
               Decryption.get_encryption_envelope(
-                OpenStruct.new(
-                  http_response: OpenStruct.new(
+                context_struct.new(
+                  http_response: http_response_struct.new(
                     headers: incomplete_metadata.map { |k, v| ["x-amz-meta-#{k}", v] }.to_h.merge('content-length' => '17')
                   ),
                   params: { bucket: test_bucket, key: test_object },
@@ -519,8 +521,8 @@ module Aws
             # Should raise DecryptionError because envelope is nil but secondary is incomplete
             expect {
               Decryption.get_encryption_envelope(
-                OpenStruct.new(
-                  http_response: OpenStruct.new(
+                context_struct.new(
+                  http_response: http_response_struct.new(
                     headers: incomplete_metadata.map { |k, v| ["x-amz-meta-#{k}", v] }.to_h.merge('content-length' => '17')
                   ),
                   params: { bucket: test_bucket, key: test_object },

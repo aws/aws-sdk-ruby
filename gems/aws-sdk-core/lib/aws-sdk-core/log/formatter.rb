@@ -109,7 +109,7 @@ module Aws
 
       # @api private
       def method_missing(method_name, *args)
-        if method_name.to_s.chars.first == '_'
+        if method_name.to_s[0] == '_'
           ":#{method_name.to_s[1..-1]}"
         else
           super

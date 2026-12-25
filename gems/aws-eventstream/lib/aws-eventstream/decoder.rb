@@ -99,7 +99,7 @@ module Aws
         return wrap_as_enumerator(decoded_message) unless block_given?
         # fetch message only
         raw_event, _eof = decoded_message
-        block.call(raw_event)
+        yield(raw_event)
       end
 
       # Decodes a single message from a chunk of string

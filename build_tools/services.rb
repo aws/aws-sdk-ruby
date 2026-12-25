@@ -135,7 +135,7 @@ module BuildTools
       if parts[0] == 'plugins'
         gem = 'core'
       else
-        gem = parts.shift.gsub('_', '')
+        gem = parts.shift.delete('_')
       end
 
       gems_dir = File.expand_path('../../gems', __FILE__)
@@ -161,11 +161,8 @@ module BuildTools
       core_version_string = "', '>= #{min_core}"
       dependencies['aws-sdk-core'] = "~> #{version_file.split('.')[0]}#{core_version_string}"
 
-      api['metadata'].fetch('auth', []).each do |auth|
-        if %w[aws.auth#sigv4 aws.auth#sigv4a].include?(auth)
-          dependencies['aws-sigv4'] = '~> 1.5'
-        end
-      end
+      sigv4_auth = api['metadata'].fetch('auth', []) & %w[aws.auth#sigv4 aws.auth#sigv4a]
+      dependencies['aws-sigv4'] = '~> 1.5' unless sigv4_auth.empty?
 
       # deprecated auth but a reasonable fallback
       case api['metadata']['signatureVersion']

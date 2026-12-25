@@ -37,7 +37,7 @@ module AwsDocs
     end
 
     def pins
-      ENV.fetch('DOCS_PIN', DEFAULT_PIN.join(',')).split(',').map(&:strip).reject(&:empty?)
+      ENV.fetch('DOCS_PIN', DEFAULT_PIN.join(',')).strip.split(/\s*,\s*/).reject(&:empty?)
     end
 
     # "Aws::EC2::Client" => "Aws::EC2", "Seahorse::Client" => "Seahorse"
@@ -111,12 +111,12 @@ module AwsDocs
     def run_worker(index, first, rest, queue, &render)
       YARD::Logger.instance.show_progress = false
       started = now
-      errors = first.count { |object| !render.call(object) }
+      errors = first.count { |object| !yield(object) }
       pinned_secs = now - started
       pages = first.size
       while (n = next_index(queue))
         pages += 1
-        errors += 1 unless render.call(rest[n])
+        errors += 1 unless yield(rest[n])
       end
       log format('[worker %<i>d] %<n>d pages (%<p>d pinned in %<ps>.1fs) in %<s>.1fs, page errors=%<e>d',
                  i: index, n: pages, p: first.size, ps: pinned_secs, s: now - started, e: errors)

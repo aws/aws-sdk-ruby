@@ -32,7 +32,7 @@ module AwsSdkCodeGenerator
 
     def documented_plugin_options(plugins)
       i = 0
-      plugins.map(&:options).flatten.select(&:documented?).sort_by do |opt|
+      plugins.flat_map { |plugin| plugin.options.select(&:documented?) }.sort_by do |opt|
         # Stable sort, first required options, then sort by name, then if
         # two plugins of the same name, use an incrementer.
         # options.fetch(:plugins) will be ordered.

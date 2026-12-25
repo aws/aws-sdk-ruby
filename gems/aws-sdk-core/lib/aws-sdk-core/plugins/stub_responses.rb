@@ -141,7 +141,7 @@ requests are made, and retries are disabled.
             'Handler.StubResponses',
             attributes: Aws::Telemetry.http_request_attrs(context)
           ) do |span|
-            block.call.tap do
+            yield.tap do
               span.add_attributes(
                 Aws::Telemetry.http_response_attrs(context)
               )

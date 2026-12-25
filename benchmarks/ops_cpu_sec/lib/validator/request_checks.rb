@@ -8,6 +8,7 @@ module OpsCpuSec
       BLOB_PATH = /\.(B|BS\[\d+\])\z/.freeze
       # One sent request: Http::Request, header Hash and body bytes.
       Sent = Struct.new(:req, :headers, :body)
+      QUERY_ENVELOPE_KEYS = %w[Action Version].freeze
 
       class << self
         def check(test_case, req, headers, body)
@@ -80,7 +81,7 @@ module OpsCpuSec
           action = form.assoc('Action')&.last
           errors << "Action #{action}" unless action == test_case.operation
           errors << 'no Version' unless form.assoc('Version')
-          values = form.reject { |key, _| %w[Action Version].include?(key) }.map(&:last)
+          values = form.filter_map { |key, value| value unless QUERY_ENVELOPE_KEYS.include?(key) }
           expected = Values.leaves(test_case.spec['params'])
           unless values.size == expected.size
             errors << "form has #{values.size} values, params have #{expected.size} scalars"

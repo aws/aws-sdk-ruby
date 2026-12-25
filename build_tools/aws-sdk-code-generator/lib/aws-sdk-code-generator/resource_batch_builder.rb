@@ -125,7 +125,7 @@ module AwsSdkCodeGenerator
         part = underscore(part)
         unless @context == :response
           part = part.gsub(/\w+/) { |word| "[:#{word}]" }
-          part = part.gsub(/\./, '')
+          part = part.delete('.')
         end
         part = "#{loop_var}#{part}"
         loop_var = loop_letter(part, used_vars)

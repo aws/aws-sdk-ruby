@@ -64,8 +64,9 @@ module Aws
 
       def merge_options(source_or_target, options)
         if source_or_target.is_a?(Hash)
+          identifier_keys = %i[bucket key version_id]
           source_or_target.each_with_object(options.dup) do |(key, value), opts|
-            opts[key] = value unless %i[bucket key version_id].include?(key)
+            opts[key] = value unless identifier_keys.include?(key)
           end
         else
           options.dup

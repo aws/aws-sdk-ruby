@@ -69,7 +69,7 @@ module OpsCpuSec
 
     def install
       HttpsLoopback.target = @server
-      Net::HTTP.prepend(Redirect) unless Net::HTTP.ancestors.include?(Redirect)
+      Net::HTTP.prepend(Redirect) unless Net::HTTP <= Redirect
     end
 
     def client_options(_canned, capture: false)

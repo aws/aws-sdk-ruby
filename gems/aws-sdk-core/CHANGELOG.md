@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Fix `rubocop-performance` offenses in hand-written and generated code (fewer intermediate allocations; no functional change).
+
 3.278.1 (2026-12-23)
 ------------------
 

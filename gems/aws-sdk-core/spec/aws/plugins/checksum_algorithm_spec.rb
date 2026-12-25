@@ -648,8 +648,8 @@ module Aws
             read.call(length, buffer)
           end
 
-          output = String.new
-          buffer = String.new
+          output = ''.b
+          buffer = ''.b
           output << buffer while body.read(7, buffer)
 
           expect(output).to eq(encoded_payload)
@@ -672,8 +672,8 @@ module Aws
 
         [16, 17, 64].each do |length|
           it "preserves chunk boundaries and the trailer with #{length}-byte reads" do
-            output = String.new
-            buffer = String.new
+            output = ''.b
+            buffer = ''.b
             while (chunk = body.read(length, buffer))
               expect(chunk).to equal(buffer)
               expect(chunk.bytesize).to be <= length

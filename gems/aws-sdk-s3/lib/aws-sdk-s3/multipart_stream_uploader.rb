@@ -66,7 +66,7 @@ module Aws
               )
             end
 
-            block.call(write_pipe)
+            yield(write_pipe)
           ensure
             # Ensure the pipe is closed to avoid https://github.com/jruby/jruby/issues/6111
             write_pipe.close

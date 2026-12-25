@@ -74,7 +74,7 @@ module AwsSdkCodeGenerator
     end
 
     def upcase_first(name)
-      if name[0] =~ /[a-z]/
+      if /[a-z]/.match?(name[0])
         name.size == 1 ? name.upcase : name[0].upcase + name[1..-1]
       else
         name
@@ -82,7 +82,7 @@ module AwsSdkCodeGenerator
     end
 
     def downcase_first(name)
-      if name[0] =~/[A-Z]/
+      if /[A-Z]/.match?(name[0])
         name.size == 1 ? name.downcase : name[0].downcase + name[1..-1]
       else
         name

@@ -116,7 +116,7 @@ module AwsSdkCodeGenerator
         # TODO : this section of code is **very slow** and runs many times
         #   while building a service.
         if html
-          html = "<p>#{html}</p>" unless html.match(/<\w+>/)
+          html = "<p>#{html}</p>" unless html =~ /<\w+>/
 
           # Kramdown generates invalid markup when there are attributes
           # on the code tag, have to reduce these down to get the proper markdown.

@@ -99,7 +99,7 @@ only when the client uses an SDK-resolved endpoint or a configured
             return false unless partition
 
             host = host.downcase
-            partition.values_at('dnsSuffix', 'dualStackDnsSuffix').compact.any? do |suffix|
+            [partition['dnsSuffix'], partition['dualStackDnsSuffix']].compact.any? do |suffix|
               suffix = ".#{suffix}"
               next false unless host.end_with?(suffix)
 

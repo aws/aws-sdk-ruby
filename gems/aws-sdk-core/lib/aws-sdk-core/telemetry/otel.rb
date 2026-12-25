@@ -113,7 +113,7 @@ module Aws
       # @return [Aws::Telemetry::OTelSpan]
       def in_span(name, attributes: nil, kind: nil, &block)
         @tracer.in_span(name, attributes: attributes, kind: kind) do |span|
-          block.call(OTelSpan.new(span))
+          yield(OTelSpan.new(span))
         end
       end
 

@@ -101,7 +101,7 @@ all generated client side metrics. Defaults to an empty string.
       def self.resolve_client_side_monitoring(cfg)
         env_source = ENV["AWS_CSM_ENABLED"]
         env_source = nil if env_source == ""
-        if env_source.is_a?(String) && (env_source.downcase == "false" || env_source.downcase == "f")
+        if env_source.is_a?(String) && (env_source.casecmp?("false") || env_source.casecmp?("f"))
           env_source = false
         end
         cfg_source = Aws.shared_config.csm_enabled(profile: cfg.profile)

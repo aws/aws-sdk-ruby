@@ -32,7 +32,7 @@ request URI and never moved to the host as a sub-domain.
           # @return [Boolean]
           def dns_compatible?(bucket_name, ssl)
             if valid_subdomain?(bucket_name)
-              bucket_name.match(/\./) && ssl ? false : true
+              bucket_name.include?('.') && ssl ? false : true
             else
               false
             end

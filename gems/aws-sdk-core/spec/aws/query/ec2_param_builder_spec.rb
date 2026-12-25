@@ -17,7 +17,7 @@ module Aws
       def query(params = {})
         param_list = ParamList.new
         EC2ParamBuilder.new(param_list).apply(rules, params)
-        param_list.map { |param| [param.name, param.value] }.sort
+        param_list.map { |param| [param.name, param.value] }.sort!
       end
 
       it 'can serialize structures' do

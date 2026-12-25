@@ -59,7 +59,7 @@ for different buckets.
           end
 
           def with_metric(credentials, &block)
-            return block.call unless credentials
+            return yield unless credentials
 
             Aws::Plugins::UserAgent.metric('S3_EXPRESS_BUCKET', &block)
           end

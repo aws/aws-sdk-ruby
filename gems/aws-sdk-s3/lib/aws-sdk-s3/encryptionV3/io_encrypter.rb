@@ -66,11 +66,11 @@ module Aws
           # The relevant line is:
           # if (mlen > ((U64(1) << 36) - 32) || (sizeof(len) == 8 && mlen < len))
           #   return -1;
-          while (chunk = io.read(ONE_MEGABYTE, read_buffer ||= String.new))
+          while (chunk = io.read(ONE_MEGABYTE, read_buffer ||= ''.b))
             if cipher.method(:update).arity == 1
               encrypted.write(cipher.update(chunk))
             else
-              encrypted.write(cipher.update(chunk, cipher_buffer ||= String.new))
+              encrypted.write(cipher.update(chunk, cipher_buffer ||= ''.b))
             end
           end
           encrypted.write(cipher.final)

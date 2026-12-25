@@ -75,7 +75,7 @@ module Aws
 
     module Union
       def member
-        self.members.select { |k| self[k] != nil }.first
+        self.members.find { |k| self[k] != nil }
       end
 
       def value

@@ -10,7 +10,7 @@ module AwsSdkCodeGenerator
       def initialize(options)
         @module_name = options.fetch(:module_name)
         endpoint = options.fetch(:default_endpoint)
-        unless endpoint.start_with?('http://') || endpoint.start_with?('https://')
+        unless endpoint.start_with?('http://', 'https://')
           endpoint = "https://#{endpoint}"
         end
         @default_endpoint = endpoint
