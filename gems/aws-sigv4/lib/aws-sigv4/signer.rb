@@ -580,7 +580,7 @@ module Aws
 
       def normalized_querystring(querystring)
         params = querystring.split('&')
-        params = params.map { |p| p.match(/=/) ? p : p + '=' }
+        params = params.map { |p| p.include?('=') ? p : p + '=' }
         # From: https://docs.aws.amazon.com/general/latest/gr/sigv4-create-canonical-request.html
         # Sort the parameter names by character code point in ascending order.
         # Parameters with duplicate names should be sorted by value.
@@ -604,7 +604,7 @@ module Aws
           else
             a_name <=> b_name
           end
-        end.map(&:first).join('&')
+        end.map!(&:first).join('&')
       end
 
       def signed_headers(headers)

@@ -45,7 +45,7 @@ This should only be disabled for local testing.
             return unless context.config.require_https_for_sse_cpk
 
             unless URI::HTTPS === context.config.endpoint
-              msg = <<-MSG.strip.gsub("\n", ' ')
+              msg = <<-MSG.strip.tr("\n", ' ')
                 Attempting to send customer-provided-keys for S3
                 server-side-encryption over HTTP; Please configure a HTTPS
                 endpoint. If you are attempting to use a test endpoint,

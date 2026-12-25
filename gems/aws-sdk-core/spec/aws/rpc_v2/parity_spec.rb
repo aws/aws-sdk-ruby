@@ -92,8 +92,8 @@ module Aws
           'params the original rejects, so the fast path raises the same error' => [:same_error, {
             'a frozen String for a blob' => -> { { blob: 'frozen' } },
             'non-UTF-8 strings with invalid bytes' => lambda {
-              { string: "a\xffb".dup.force_encoding('US-ASCII'), string_list: ['abc'.encode('UTF-16LE')],
-                string_map: { "caf\xe9".dup.force_encoding('ISO-8859-1') => 'v' } }
+              { string: (+"a\xffb").force_encoding('US-ASCII'), string_list: ['abc'.encode('UTF-16LE')],
+                string_map: { (+"caf\xe9").force_encoding('ISO-8859-1') => 'v' } }
             },
             'a nil element in a list of structures' => -> { { children: [nil, { string: 'x' }] } },
             'a non-Symbol, non-String key with a nil value' => -> { { string: 'x', 1 => nil } },

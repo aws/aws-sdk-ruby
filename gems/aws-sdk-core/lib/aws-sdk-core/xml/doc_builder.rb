@@ -11,7 +11,7 @@ module Aws
         @target = options[:target] || (
           # The String has to be mutable
           # because @target implements `<<` method.
-          String.new
+          +''
         )
         @indent = options[:indent] || ''
         @pad = options[:pad] || ''
@@ -88,7 +88,7 @@ module Aws
       def increase_pad(&block)
         pre_increase = @pad
         @pad = @pad + @indent
-        block.call
+        yield
         @pad = pre_increase
       end
 

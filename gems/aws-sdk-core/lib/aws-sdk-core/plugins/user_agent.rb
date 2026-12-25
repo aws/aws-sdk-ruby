@@ -84,14 +84,14 @@ variable AWS_SDK_UA_APP_ID or the shared config profile attribute sdk_ua_app_id.
 
       # Deprecated - must exist for old service gems
       def self.feature(_feature, &block)
-        block.call
+        yield
       end
 
       def self.metric(*metrics, &block)
         Thread.current[:aws_sdk_core_user_agent_metric] ||= []
-        metrics = metrics.map { |metric| METRICS[metric] }.compact
+        metrics = metrics.filter_map { |metric| METRICS[metric] }
         Thread.current[:aws_sdk_core_user_agent_metric].concat(metrics)
-        block.call
+        yield
       ensure
         Thread.current[:aws_sdk_core_user_agent_metric].pop(metrics.size)
       end
@@ -145,7 +145,7 @@ variable AWS_SDK_UA_APP_ID or the shared config profile attribute sdk_ua_app_id.
             service_id = @context.config.api.metadata['serviceId']
             return unless service_id
 
-            service_id = service_id.gsub(' ', '_').downcase
+            service_id = service_id.tr(' ', '_').downcase
             gem_version = @context[:gem_version]
             "api/#{service_id}##{gem_version}"
           end

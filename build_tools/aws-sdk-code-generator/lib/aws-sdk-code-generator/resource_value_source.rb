@@ -17,10 +17,10 @@ module AwsSdkCodeGenerator
       path = param['path']
       if path == '@'
         'data'
-      elsif path.match(/^(\w(\[0\])?)+(\.\w+)*$/)
+      elsif /^(\w(\[0\])?)+(\.\w+)*$/.match?(path)
         data_path = underscore_path(path).gsub(/\w+/) { |word| "[:#{word}]" }
         # In case resource model path contains x.[:0].y
-        'data' + data_path.gsub(/\[\[\:/, '[').gsub(/\]\]/, ']').gsub(/\./, '')
+        'data' + data_path.gsub(/\[\[\:/, '[').gsub(/\]\]/, ']').delete('.')
       else
         raise "unsupported path: #{path.inspect}"
       end
@@ -35,7 +35,7 @@ module AwsSdkCodeGenerator
     end
 
     def param_request_parameter(param)
-      if param['path'].match(/^\w+(\.\w+)*$/)
+      if /^\w+(\.\w+)*$/.match?(param['path'])
         "options" + path_parts(param['path']).map { |part| "[:#{part}]" }.join
       else
         raise "unsupported path expression: #{param['path']}"

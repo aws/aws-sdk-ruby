@@ -243,9 +243,10 @@ module Aws
               end
             end
           ]
+          akids = %w[akid-a akid-b]
           subclasses.each do |subclass|
             provider = subclass.new
-            clients = %w[akid-a akid-b].map do |a|
+            clients = akids.map do |a|
               express_client(a, express_credentials_provider: provider)
             end
             expect(clients.map { |c| session_token(c) })

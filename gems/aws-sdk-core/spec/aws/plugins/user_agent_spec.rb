@@ -67,7 +67,7 @@ module Aws
             exact_order = exact_order.each
             actual_order.each do |a|
               # special case
-              a = 'aws-sdk-{language}/{version}' if a =~ /aws-sdk-ruby3/
+              a = 'aws-sdk-{language}/{version}' if a.include?('aws-sdk-ruby3')
               a == exact_order.peek ? exact_order.next : next
             end
             raise 'Exhausted user agent metadata before expected order was met'

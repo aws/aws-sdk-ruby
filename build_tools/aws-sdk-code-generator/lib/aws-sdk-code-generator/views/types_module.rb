@@ -49,8 +49,8 @@ module AwsSdkCodeGenerator
             list
           elsif shape['type'] == 'structure' && !shape['document']
             struct_members = struct_members(shape)
-            sensitive_params = struct_members.select(&:sensitive).map do |m|
-              m.member_name.to_sym
+            sensitive_params = struct_members.filter_map do |m|
+              m.member_name.to_sym if m.sensitive
             end
             list << StructClass.new(
               class_name: shape_name,

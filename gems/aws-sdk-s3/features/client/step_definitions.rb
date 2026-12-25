@@ -266,7 +266,7 @@ end
 
 Then(/^the keys in my bucket should be$/) do |table|
   keys = @client.list_objects(bucket: @bucket_name).contents.map(&:key)
-  expect(keys.sort).to eq(table.rows.map(&:first).sort)
+  expect(keys.sort).to eq(table.rows.map(&:first).sort!)
 end
 
 Then(/^the presigned URL should use virtual-hosted bucket addressing$/) do

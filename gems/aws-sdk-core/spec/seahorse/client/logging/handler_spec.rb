@@ -11,7 +11,7 @@ module Seahorse
         class LogNullDevice
           attr_reader :messages
           def write(msg)
-            @messages ||= String.new
+            @messages ||= +''
             @messages << msg
           end
           def close; end

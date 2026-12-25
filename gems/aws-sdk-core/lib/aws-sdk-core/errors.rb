@@ -350,7 +350,7 @@ Known AWS regions include (not specific to this service):
     module DynamicErrors
 
       def self.extended(submodule)
-        submodule.instance_variable_set('@const_set_mutex', Mutex.new)
+        submodule.instance_variable_set(:@const_set_mutex, Mutex.new)
         submodule.const_set(:ServiceError, Class.new(ServiceError))
       end
 
@@ -390,7 +390,7 @@ Known AWS regions include (not specific to this service):
         constant = error_code.to_s
         constant = constant.gsub(/https?:.*$/, '')
         constant = constant.gsub(/[^a-zA-Z0-9]/, '')
-        constant = 'Error' + constant unless constant.match(/^[a-z]/i)
+        constant = 'Error' + constant unless /^[a-z]/i.match?(constant)
         constant = constant[0].upcase + constant[1..-1]
         constant.to_sym
       end

@@ -357,7 +357,7 @@ module Aws
                   end
                 end
               end
-              data = StringIO.new(String.new)
+              data = StringIO.new(''.b)
               client.get_object(
                 bucket: 'bucket', key: 'key', response_target: data
               )
@@ -594,7 +594,7 @@ module Aws
               if defined?(JRUBY_VERSION)
                 resp.context.http_request.body_contents
               else
-                resp.context.http_request.body.instance_variable_get('@io').read
+                resp.context.http_request.body.instance_variable_get(:@io).read
               end
             expect(Base64.encode64(result)).to eq("4FAj3kTOIisQ+9b8/kia8g==\n")
           end

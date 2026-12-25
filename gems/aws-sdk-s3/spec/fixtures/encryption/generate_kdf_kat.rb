@@ -63,7 +63,7 @@ module Aws
         # @param plaintext [String] The plaintext to use for all entries
         # @return [Array<Hash>] Array of KAT entries
         def self.generate_multiple(count:, plaintext: "Hello, World!")
-          count.times.map do |i|
+          Array.new(count) do |i|
             generate_kat_entry(
               plaintext: plaintext,
               comment: "Generated KAT entry #{i + 1}"

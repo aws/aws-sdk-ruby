@@ -38,7 +38,7 @@ rescue StandardError => e
 end
 
 def class_list(root = Registry.root, tree = TreeContext.new)
-  out = String.new('')
+  out = +''
   children = run_verifier(root.children)
   if root == Registry.root
     children += @items.select {|o| o.namespace.is_a?(CodeObjects::Proxy) }
@@ -69,14 +69,14 @@ end
 
 def class_list_children(children, tree, options = {})
   skip_services = options[:skip_services]
-  out = String.new("")
+  out = +""
   children.compact.sort_by(&:path).each do |child|
     next unless child.is_a?(CodeObjects::NamespaceObject)
     next if skip_services && child.group == 'service'
 
     name = child.namespace.is_a?(CodeObjects::Proxy) ? child.path : child.name
     grand_children = run_verifier(child.children)
-    is_parent = grand_children.any? {|o| o.is_a?(CodeObjects::NamespaceObject) }
+    is_parent = grand_children.any?(CodeObjects::NamespaceObject)
     out << "<li id='object_#{child.path}' class='#{tree.classes.join(' ')}'>"
     out << "<div class='item' style='padding-left:#{tree.indent}'>"
     accessible_props = "aria-label='#{name} child nodes' aria-expanded='false' aria-controls='object_#{child.path}'"

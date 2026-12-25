@@ -151,7 +151,7 @@ module Aws
         @thread_count.times do
           threads << copy_part_thread(queue)
         end
-        threads.map(&:value).flatten.sort_by { |part| part[:part_number] }
+        threads.flat_map(&:value).sort_by { |part| part[:part_number] }
       end
 
       def copy_part_thread(queue) # rubocop:disable Metrics/MethodLength

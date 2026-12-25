@@ -159,7 +159,7 @@ module Aws
         end
 
         it 'transcodes non-UTF-8 strings and frozen strings' do
-          latin1 = 'caf'.encode('ISO-8859-1') + "\xe9".dup.force_encoding('ISO-8859-1')
+          latin1 = 'caf'.encode('ISO-8859-1') + (+"\xe9").force_encoding('ISO-8859-1')
           expect(hex([latin1])).to eq('8165636166c3a9')
           expect(hex(['naïve'.freeze])).to eq('81666e61c3af7665')
         end
@@ -177,9 +177,9 @@ module Aws
         end
 
         it 'raises for strings that cannot be transcoded to UTF-8' do
-          expect { Encoder.new.add("a\xffb".dup.force_encoding('US-ASCII')) }
+          expect { Encoder.new.add((+"a\xffb").force_encoding('US-ASCII')) }
             .to raise_error(Encoding::InvalidByteSequenceError)
-          expect { Encoder.new.add("a\x81b".dup.force_encoding('Windows-1252')) }
+          expect { Encoder.new.add((+"a\x81b").force_encoding('Windows-1252')) }
             .to raise_error(Encoding::UndefinedConversionError)
         end
       end

@@ -48,9 +48,9 @@ module Aws
             else value.split(', ').map { |v| cast_value(ref.shape.member, v) }
             end
           when TimestampShape
-            if value =~ /^\d+(\.\d*)/
+            if /^\d+(\.\d*)/.match?(value)
               Time.at(value.to_f)
-            elsif value =~ /^\d+$/
+            elsif /^\d+$/.match?(value)
               Time.at(value.to_i)
             else
               begin

@@ -487,7 +487,7 @@ module Aws
             expect(auth_tag_candidate.bytesize).to eq(16)
             
             # Verify successful decryption (which confirms tag is valid)
-            resp_headers = Hash[*data[:metadata].map { |k, v| ["x-amz-meta-#{k.to_s}", v] }.flatten(1)]
+            resp_headers = Hash[*data[:metadata].flat_map { |k, v| ["x-amz-meta-#{k.to_s}", v] }]
             resp_headers['content-length'] = data[:enc_body].length
             s3_client.stub_responses(
               :get_object,

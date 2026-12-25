@@ -77,7 +77,7 @@ module Seahorse
 
       # Gives each plugin the opportunity to modify this client.
       def after_initialize(plugins)
-        plugins.reverse.each do |plugin|
+        plugins.reverse_each do |plugin|
           plugin.after_initialize(self) if plugin.respond_to?(:after_initialize)
         end
       end
@@ -216,7 +216,7 @@ module Seahorse
 
         def inherited(subclass)
           super
-          subclass.instance_variable_set('@plugins', PluginList.new(@plugins))
+          subclass.instance_variable_set(:@plugins, PluginList.new(@plugins))
         end
 
       end

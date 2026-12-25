@@ -19,7 +19,7 @@ module Aws
 
         # Given data from stub_put, stub a get for the same object
         def stub_get(s3_client, data, stub_auth_tag)
-          resp_headers = Hash[*data[:metadata].map { |k, v| ["x-amz-meta-#{k.to_s}", v] }.flatten(1)]
+          resp_headers = Hash[*data[:metadata].flat_map { |k, v| ["x-amz-meta-#{k.to_s}", v] }]
           resp_headers['content-length'] = data[:enc_body].length
           if stub_auth_tag
             auth_tag = data[:enc_body].unpack('C*')[-16, 16].pack('C*')

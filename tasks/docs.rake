@@ -20,9 +20,9 @@ def sdk_dependencies(sdk_gem)
   all_gems = Dir.glob("gems/*").to_a
   spec = Gem::Specification::load("gems/#{sdk_gem}/#{sdk_gem}.gemspec")
   puts "Gemspec loaded"
-  spec.dependencies.select do |d|
-    all_gems.any? { |g| g.include? d.name }
-  end.map { |d| d.name }
+  spec.dependencies.filter_map do |d|
+    d.name if all_gems.any? { |g| g.include?(d.name) }
+  end
 end
 
 desc 'Builds API documentation for a single gem (and its dependencies), e.g. docs:aws-sdk-s3'

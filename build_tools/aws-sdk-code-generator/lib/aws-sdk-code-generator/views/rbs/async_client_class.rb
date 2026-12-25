@@ -48,7 +48,7 @@ module AwsSdkCodeGenerator
 
         def operations
           shapes = @api['shapes']
-          @api['operations'].map do |name, body|
+          @api['operations'].filter_map do |name, body|
             next unless async_operation?(body)
 
             method_name = Underscore.underscore(name)
@@ -108,7 +108,7 @@ module AwsSdkCodeGenerator
               returns_members: returns_members,
               empty_structure: output_shape.nil?
             }
-          end.compact
+          end
         end
 
         def label_value(input, label, params)
@@ -142,7 +142,7 @@ module AwsSdkCodeGenerator
 
         def documented_plugin_options(plugins)
           i = 0
-          plugins.map(&:options).flatten.select(&:documented?).sort_by do |opt|
+          plugins.flat_map { |plugin| plugin.options.select(&:documented?) }.sort_by do |opt|
             [opt.required ? 'a' : 'b', opt.name, i += 1]
           end
         end

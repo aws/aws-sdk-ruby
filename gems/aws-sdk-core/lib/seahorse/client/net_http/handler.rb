@@ -203,7 +203,7 @@ module Seahorse
             'Handler.NetHttp',
             attributes: Aws::Telemetry.http_request_attrs(context)
           ) do |span|
-            block.call
+            yield
             span.add_attributes(
               Aws::Telemetry.http_response_attrs(context)
             )

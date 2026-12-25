@@ -23,7 +23,7 @@ module Aws
         end
 
         it 'raises for undefined reserved' do
-          buffer = String.new
+          buffer = ''.b
           buffer << 0xf8 # 111_11000- Major type 7 (Float) + value: 24
           expect do
             Decoder.new(buffer).decode
@@ -33,7 +33,7 @@ module Aws
         context 'half precision floats' do
           def decode_half_bytes(half)
             half_bytes = 0xf9 # 111_11001 - Major type 7 (Float) + value: 25
-            buffer = String.new
+            buffer = ''.b
             buffer << half_bytes << [half].pack('n')
             Decoder.new(buffer).decode
           end
@@ -57,7 +57,7 @@ module Aws
 
         it 'decodes undefined' do
           undefined_bytes = 0xf7 # 111_10111- Major type 7 (Float) + value: 23
-          buffer = String.new
+          buffer = ''.b
           buffer << undefined_bytes
           expect(Decoder.new(buffer).decode).to eq(:undefined)
         end

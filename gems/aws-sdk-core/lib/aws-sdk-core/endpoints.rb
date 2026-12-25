@@ -112,7 +112,7 @@ module Aws
       end
 
       def modeled_auth_scheme_preference(modeled_auth, preferred_auth)
-        ordered_auth = preferred_auth.map { |pref| MODELED_AUTH_PREFERENCE_MAP[pref] }.compact
+        ordered_auth = preferred_auth.filter_map { |pref| MODELED_AUTH_PREFERENCE_MAP[pref] }
         ordered_auth += modeled_auth
         ordered_auth.find { |auth| SUPPORTED_MODELED_AUTH.include?(auth) }
       end

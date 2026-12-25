@@ -9,8 +9,8 @@ module BuildTools
     files.inject({}) do |examples, path|
       parts = path.split('/')
       operation = parts[-2]
-      title = File.basename(path).split(/\./).first
-      title = title.sub(/^\d+_/, '').gsub(/_/, ' ')
+      title = File.basename(path).split(".").first
+      title = title.sub(/^\d+_/, '').tr('_', ' ')
       title = title[0].upcase + title[1..-1]
       examples[operation] ||= []
       examples[operation] << {

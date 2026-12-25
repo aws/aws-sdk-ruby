@@ -7,7 +7,7 @@ module Aws
     describe GlobalConfiguration do
 
       GlobalConfigClient = ApiHelper.sample_service::Client
-      GlobalConfigClient.instance_variable_set("@identifier", :svc)
+      GlobalConfigClient.instance_variable_set(:@identifier, :svc)
       GlobalConfigClient.add_plugin(Class.new(Seahorse::Client::Plugin) do
         option(:endpoint, 'https://endpoint.com')
         option(:property, 'plugin-default')

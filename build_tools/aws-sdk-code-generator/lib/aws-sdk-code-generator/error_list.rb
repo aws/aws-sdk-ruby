@@ -21,7 +21,7 @@ module AwsSdkCodeGenerator
             arr << {
               name: member_name,
               type: Docstring.ucfirst(v['type'] ||'String'),
-              shared: k.downcase == 'message' || k.downcase == 'code',
+              shared: k.casecmp?('message') || k.casecmp?('code'),
               exception_method: EXCEPTION_KWARGS_METHODS.include?(member_name)
             }
             arr

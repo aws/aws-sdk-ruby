@@ -255,7 +255,7 @@ module Aws
       end
 
       def bignum_to_bytes(value)
-        s = String.new
+        s = ''.b
         while value != 0
           s << (value & 0xFF)
           value >>= 8

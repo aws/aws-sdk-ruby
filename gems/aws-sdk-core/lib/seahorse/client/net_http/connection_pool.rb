@@ -141,7 +141,7 @@ module Seahorse
         # @return [nil]
         def empty!
           @pool_mutex.synchronize do
-            @pool.values.flatten.map(&:finish)
+            @pool.values.flatten.each(&:finish)
             @pool.clear
           end
           nil

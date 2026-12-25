@@ -32,7 +32,7 @@ module Aws
 
       def remove_paging_tokens(stub)
         if @pager
-          @pager.instance_variable_get("@tokens").keys.each do |path|
+          @pager.instance_variable_get(:@tokens).keys.each do |path|
             if divide = (path[' || '] || path[' or '])
               path = path.split(divide)[0]
             end
@@ -42,7 +42,7 @@ module Aws
             # as it requires reverse JMESPATH search
             stub[parts[0]] = nil if parts.size == 1
           end
-          if more_results = @pager.instance_variable_get('@more_results')
+          if more_results = @pager.instance_variable_get(:@more_results)
             parts = more_results.split(/\b/)
             # if nested struct/expression, EmptyStub auto-pop false value
             # no further work needed

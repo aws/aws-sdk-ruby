@@ -115,7 +115,7 @@ module AwsSdkCodeGenerator
     def apply_comments(ref, text, options = {})
       required = options.fetch(:required)
       lines = text.lines.to_a
-      if lines[0].match(/\n$/)
+      if /\n$/.match?(lines[0])
         lines[0] = lines[0].sub(/\n$/, comments(ref, required) + "\n")
       else
         lines[0] += comments(ref, required)

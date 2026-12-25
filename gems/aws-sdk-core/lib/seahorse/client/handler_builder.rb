@@ -10,7 +10,7 @@ module Seahorse
 
       def handle_request(*args, &block)
         handler(*args) do |context|
-          block.call(context)
+          yield(context)
           @handler.call(context)
         end
       end
@@ -18,7 +18,7 @@ module Seahorse
       def handle_response(*args, &block)
         handler(*args) do |context|
           resp = @handler.call(context)
-          block.call(resp) if resp.context.http_response.status_code > 0
+          yield(resp) if resp.context.http_response.status_code > 0
           resp
         end
       end
