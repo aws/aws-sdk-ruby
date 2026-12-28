@@ -7,39 +7,44 @@ module Aws
     # @api private
     module EndpointRules
       VALID_S3_BUCKET = /\A(?!-)[a-z0-9-]{3,63}(?<!-)\z/
-      IP_ADDRESS = /(\d+\.){3}\d+/
+
+      # The value `aws.parseArn` returns. Read by string key but
+      # `resourceId` is only split when it is read.
+      class ParsedARN
+        RESOURCE_SPLIT = %r{[:/]}
+
+        # @param [Aws::ARN] arn
+        def initialize(arn)
+          @arn = arn
+        end
+
+        # @param [String] key
+        def [](key)
+          case key
+          when 'partition' then @arn.partition
+          when 'service' then @arn.service
+          when 'region' then @arn.region
+          when 'accountId' then @arn.account_id
+          when 'resourceId' then @resource_id ||= @arn.resource.split(RESOURCE_SPLIT, -1)
+          end
+        end
+      end
 
       class << self
         # aws.partition(region: string) Option<Partition>
-        def partition(region) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+        def partition(region)
           partitions = Aws::Partitions.partitions
           partition =
-            partitions.find { |p| p.regions.map(&:name).include?(region) } ||
+            partitions.find { |p| p.region?(region) } ||
             partitions.find { |p| region =~ p.region_regex } ||
             partitions.find { |p| p.id == 'aws' }
 
-          return nil unless partition
-
-          {
-            'dnsSuffix' => partition.dns_suffix,
-            'dualStackDnsSuffix' => partition.dual_stack_dns_suffix,
-            'implicitGlobalRegion' => partition.implicit_global_region,
-            'name' => partition.id,
-            'supportsDualStack' => partition.supports_dual_stack?,
-            'supportsFIPS' => partition.supports_fips?
-          }
+          partition&.endpoint_rules_metadata
         end
 
         # aws.parseArn(value: string) Option<ARN>
         def parse_arn(value)
-          arn = ARNParser.parse(value)
-          {
-            'partition' => arn.partition,
-            'service' => arn.service,
-            'region' => arn.region,
-            'accountId' => arn.account_id,
-            'resourceId' => arn.resource.split(%r{[:/]}, -1)
-          }
+          ParsedARN.new(ARNParser.parse(value))
         rescue ARNParser::InvalidARNError
           nil
         end
@@ -54,9 +59,9 @@ module Aws
             return labels.all? { |l| is_virtual_hostable_s3_bucket?(l) }
           end
 
-          # TODO: look at improving performance
-          # must be between 3 and 63 characters long, no uppercase and not an IP address
-          value.match?(VALID_S3_BUCKET) && !value.match?(IP_ADDRESS)
+          # Must be between 3 and 63 characters long and have no uppercase.
+          # A single label has no dots, so it can never be an IP address.
+          value.match?(VALID_S3_BUCKET)
         end
       end
     end

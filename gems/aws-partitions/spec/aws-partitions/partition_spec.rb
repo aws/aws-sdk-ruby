@@ -85,6 +85,33 @@ module Aws
         end
       end
 
+      describe '#region?' do
+        it 'returns whether the partition has a region with the given name' do
+          partition.add_region(Region.new('us-east-1', partition_name: 'aws'))
+          expect(partition.region?('us-east-1')).to be(true)
+          expect(partition.region?('us-west-2')).to be(false)
+        end
+
+        it 'sees regions added after the first lookup' do
+          expect(partition.region?('us-west-2')).to be(false)
+          partition.add_region(Region.new('us-west-2', partition_name: 'aws'))
+          expect(partition.region?('us-west-2')).to be(true)
+        end
+      end
+
+      describe '#endpoint_rules_metadata' do
+        it 'returns the values used by the aws.partition endpoint function' do
+          expect(partition.endpoint_rules_metadata).to eq(
+            'dnsSuffix' => 'amazonaws.com',
+            'dualStackDnsSuffix' => 'api.aws',
+            'implicitGlobalRegion' => 'us-east-1',
+            'name' => 'aws',
+            'supportsDualStack' => true,
+            'supportsFIPS' => true
+          )
+        end
+      end
+
       describe '#add_region' do
         it 'adds a region to the partition' do
           region = Region.new('us-east-1', partition_name: 'aws')

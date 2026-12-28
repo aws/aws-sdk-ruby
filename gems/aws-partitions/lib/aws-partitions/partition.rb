@@ -61,6 +61,26 @@ module Aws
 
         @regions[region.name] = region
       end
+
+      # @param [String] region_name
+      # @api private
+      def region?(region_name)
+        @regions.key?(region_name)
+      end
+
+      # The partition values returned by `aws.partition`,
+      # built once per partition and frozen.
+      # @api private
+      def endpoint_rules_metadata
+        @endpoint_rules_metadata ||= {
+          'dnsSuffix' => @dns_suffix,
+          'dualStackDnsSuffix' => @dual_stack_dns_suffix,
+          'implicitGlobalRegion' => @implicit_global_region,
+          'name' => @id,
+          'supportsDualStack' => @supports_dual_stack,
+          'supportsFIPS' => @supports_fips
+        }.freeze
+      end
     end
   end
 end
