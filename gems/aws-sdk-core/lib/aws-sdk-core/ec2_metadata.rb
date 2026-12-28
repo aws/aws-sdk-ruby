@@ -198,7 +198,8 @@ module Aws
       begin
         yield
       # These errors should not be retried.
-      rescue TokenRetrievalError, MetadataNotFoundError, RequestForbiddenError
+      rescue TokenRetrievalError, MetadataNotFoundError, RequestForbiddenError,
+             ArgumentError
         raise
       # StandardError is not ideal but it covers Net::HTTP errors.
       # https://gist.github.com/tenderlove/245188

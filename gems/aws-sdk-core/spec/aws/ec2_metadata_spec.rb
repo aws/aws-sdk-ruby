@@ -87,8 +87,10 @@ module Aws
           .to_return(status: 200, body: 'my-token')
         get_stub = stub_request(:get, metadata_endpoint)
           .to_return(status: 200, body: "foo\n")
-        client = EC2Metadata.new(retries: 0)
+        backoffs = 0
+        client = EC2Metadata.new(backoff: ->(_) { backoffs += 1 })
         expect { client.get(metadata_path) }.to raise_error(ArgumentError)
+        expect(backoffs).to eq(0)
         expect(token_stub).not_to have_been_requested
         expect(get_stub).not_to have_been_requested
       end
