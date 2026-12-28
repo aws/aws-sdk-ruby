@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+3.278.2 (2026-12-28)
+------------------
+
 * Issue - Fix default `user_agent_frameworks` being shared across clients.
 
 3.278.1 (2026-12-23)

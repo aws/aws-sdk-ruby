@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.221.0 (2026-12-28)
+------------------
+
+* Feature - Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+
 1.220.0 (2026-12-23)
 ------------------
 

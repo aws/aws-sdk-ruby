@@ -422,6 +422,7 @@ module Aws::MediaConvert
       attr_accessor destination: ::String
       attr_accessor destination_settings: Types::DestinationSettings
       attr_accessor encryption: Types::CmafEncryptionSettings
+      attr_accessor final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")
       attr_accessor fragment_length: ::Integer
       attr_accessor image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")
       attr_accessor image_based_trick_play_settings: Types::CmafImageBasedTrickPlaySettings
@@ -671,6 +672,7 @@ module Aws::MediaConvert
       attr_accessor destination: ::String
       attr_accessor destination_settings: Types::DestinationSettings
       attr_accessor encryption: Types::DashIsoEncryptionSettings
+      attr_accessor final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")
       attr_accessor fragment_length: ::Integer
       attr_accessor hbbtv_compliance: ("HBBTV_1_5" | "NONE")
       attr_accessor image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")
@@ -891,6 +893,7 @@ module Aws::MediaConvert
     end
 
     class DynamicMultiviewSettings
+      attr_accessor border_width: ::Integer
       attr_accessor enabled: ("DISABLED" | "ENABLED")
       attr_accessor regions: ::Array[Types::Rectangle]
       SENSITIVE: []
@@ -1331,6 +1334,7 @@ module Aws::MediaConvert
       attr_accessor destination_settings: Types::DestinationSettings
       attr_accessor directory_structure: ("SINGLE_DIRECTORY" | "SUBDIRECTORY_PER_STREAM")
       attr_accessor encryption: Types::HlsEncryptionSettings
+      attr_accessor final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")
       attr_accessor image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")
       attr_accessor image_based_trick_play_settings: Types::HlsImageBasedTrickPlaySettings
       attr_accessor image_based_trick_play_variants: ::Array[Types::HlsImageBasedTrickPlayVariant]
@@ -1854,6 +1858,8 @@ module Aws::MediaConvert
     end
 
     class MotionImageInserter
+      attr_accessor duration: ::Integer
+      attr_accessor end_time: ::String
       attr_accessor framerate: Types::MotionImageInsertionFramerate
       attr_accessor input: ::String
       attr_accessor insertion_mode: ("MOV" | "PNG")
@@ -2006,9 +2012,15 @@ module Aws::MediaConvert
       SENSITIVE: []
     end
 
+    class MxfAs10ProfileSettings
+      attr_accessor shim_name: ("HIGH_HD_2014")
+      SENSITIVE: []
+    end
+
     class MxfSettings
       attr_accessor afd_signaling: ("NO_COPY" | "COPY_FROM_VIDEO")
-      attr_accessor profile: ("D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9")
+      attr_accessor as_10_profile_settings: Types::MxfAs10ProfileSettings
+      attr_accessor profile: ("D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9" | "AS10")
       attr_accessor uncompressed_audio_wrapping: ("AUTO" | "AES3")
       attr_accessor xavc_profile_settings: Types::MxfXavcProfileSettings
       SENSITIVE: []

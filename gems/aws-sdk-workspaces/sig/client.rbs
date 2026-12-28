@@ -570,7 +570,10 @@ module Aws
                                    ]?,
                                    workspace_name: ::String?,
                                    ipv_6_address: ::String?,
-                                   agentic_persona_configuration_id: ::String?
+                                   agentic_persona_configuration_id: ::String?,
+                                   iam_properties: {
+                                     workspace_iam_role_arn: ::String?
+                                   }?
                                  }
                                ]
                              ) -> _CreateWorkspacesResponseSuccess
@@ -1570,6 +1573,17 @@ module Aws
                                                   }
                                                 ) -> _ModifyWorkspaceCreationPropertiesResponseSuccess
                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyWorkspaceCreationPropertiesResponseSuccess
+
+      interface _ModifyWorkspaceIamPropertiesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ModifyWorkspaceIamPropertiesResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#modify_workspace_iam_properties-instance_method
+      def modify_workspace_iam_properties: (
+                                             resource_id: ::String,
+                                             ?workspace_iam_role_arn: ::String,
+                                             ?properties_to_delete: Array[("WORKSPACE_IAM_ROLE_ARN")]
+                                           ) -> _ModifyWorkspaceIamPropertiesResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyWorkspaceIamPropertiesResponseSuccess
 
       interface _ModifyWorkspacePropertiesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ModifyWorkspacePropertiesResult]

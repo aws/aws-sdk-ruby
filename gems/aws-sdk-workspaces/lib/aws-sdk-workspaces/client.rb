@@ -2540,6 +2540,9 @@ module Aws::WorkSpaces
     #         workspace_name: "WorkspaceName",
     #         ipv_6_address: "Ipv6Address",
     #         agentic_persona_configuration_id: "AgenticPersonaConfigurationId",
+    #         iam_properties: {
+    #           workspace_iam_role_arn: "ARN",
+    #         },
     #       },
     #     ],
     #   })
@@ -2570,6 +2573,7 @@ module Aws::WorkSpaces
     #   resp.failed_requests[0].workspace_request.workspace_name #=> String
     #   resp.failed_requests[0].workspace_request.ipv_6_address #=> String
     #   resp.failed_requests[0].workspace_request.agentic_persona_configuration_id #=> String
+    #   resp.failed_requests[0].workspace_request.iam_properties.workspace_iam_role_arn #=> String
     #   resp.failed_requests[0].error_code #=> String
     #   resp.failed_requests[0].error_message #=> String
     #   resp.pending_requests #=> Array
@@ -2588,6 +2592,7 @@ module Aws::WorkSpaces
     #   resp.pending_requests[0].user_volume_encryption_enabled #=> Boolean
     #   resp.pending_requests[0].root_volume_encryption_enabled #=> Boolean
     #   resp.pending_requests[0].workspace_name #=> String
+    #   resp.pending_requests[0].iam_properties.workspace_iam_role_arn #=> String
     #   resp.pending_requests[0].workspace_properties.running_mode #=> String, one of "AUTO_STOP", "ALWAYS_ON", "MANUAL"
     #   resp.pending_requests[0].workspace_properties.running_mode_auto_stop_timeout_in_minutes #=> Integer
     #   resp.pending_requests[0].workspace_properties.root_volume_size_gib #=> Integer
@@ -4108,6 +4113,7 @@ module Aws::WorkSpaces
     #   resp.directories[0].streaming_properties.global_accelerator.mode #=> String, one of "ENABLED_AUTO", "DISABLED"
     #   resp.directories[0].streaming_properties.global_accelerator.preferred_protocol #=> String, one of "TCP", "NONE"
     #   resp.directories[0].workspace_os_user_mode #=> String, one of "LOCAL_USER", "DOMAIN_JOIN", "ENTRA_JOIN", "SELF_MANAGED"
+    #   resp.directories[0].iam_properties.workspace_iam_role_arn #=> String
     #   resp.directories[0].error_message #=> String
     #   resp.next_token #=> String
     #
@@ -4341,6 +4347,7 @@ module Aws::WorkSpaces
     #   resp.workspaces[0].user_volume_encryption_enabled #=> Boolean
     #   resp.workspaces[0].root_volume_encryption_enabled #=> Boolean
     #   resp.workspaces[0].workspace_name #=> String
+    #   resp.workspaces[0].iam_properties.workspace_iam_role_arn #=> String
     #   resp.workspaces[0].workspace_properties.running_mode #=> String, one of "AUTO_STOP", "ALWAYS_ON", "MANUAL"
     #   resp.workspaces[0].workspace_properties.running_mode_auto_stop_timeout_in_minutes #=> Integer
     #   resp.workspaces[0].workspace_properties.root_volume_size_gib #=> Integer
@@ -6421,6 +6428,58 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Modifies the IAM role associated with a WorkSpace or with a WorkSpace
+    # directory.
+    #
+    # Specify the identifier of a WorkSpace to set the role for that
+    # WorkSpace, or the identifier of a directory to set the default role
+    # for the WorkSpaces in that directory. WorkSpaces that have a role of
+    # their own keep it; a WorkSpace that has no role of its own uses the
+    # default role of its directory.
+    #
+    # To remove a role instead of replacing it, specify
+    # `WORKSPACE_IAM_ROLE_ARN` in `PropertiesToDelete`.
+    #
+    # <note markdown="1"> Removing or replacing a role does not revoke credentials that a
+    # WorkSpace already obtained for it. Those credentials remain valid
+    # until they expire. To end them sooner, revoke the active sessions for
+    # the role in IAM.
+    #
+    #  Revoking sessions affects every use of the role, not only the
+    # WorkSpaces that you changed. A WorkSpace that still uses the role
+    # obtains new credentials the next time it requests them.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :resource_id
+    #   The identifier of the WorkSpace or of the WorkSpace directory.
+    #
+    # @option params [String] :workspace_iam_role_arn
+    #   The ARN of the IAM role to associate. Omit this member when you are
+    #   removing the role with `PropertiesToDelete`.
+    #
+    # @option params [Array<String>] :properties_to_delete
+    #   The IAM properties to remove.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.modify_workspace_iam_properties({
+    #     resource_id: "WorkspaceIamResourceId", # required
+    #     workspace_iam_role_arn: "ARN",
+    #     properties_to_delete: ["WORKSPACE_IAM_ROLE_ARN"], # accepts WORKSPACE_IAM_ROLE_ARN
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamProperties AWS API Documentation
+    #
+    # @overload modify_workspace_iam_properties(params = {})
+    # @param [Hash] params ({})
+    def modify_workspace_iam_properties(params = {}, options = {})
+      req = build_request(:modify_workspace_iam_properties, params)
+      req.send_request(options)
+    end
+
     # Modifies the specified WorkSpace properties. For important information
     # about how to modify the size of the root and user volumes, see [
     # Modify a WorkSpace][1].
@@ -7598,7 +7657,7 @@ module Aws::WorkSpaces
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-workspaces'
-      context[:gem_version] = '1.187.0'
+      context[:gem_version] = '1.188.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

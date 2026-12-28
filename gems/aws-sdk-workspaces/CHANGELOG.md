@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.188.0 (2026-12-28)
+------------------
+
+* Feature - This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+
 1.187.0 (2026-12-22)
 ------------------
 

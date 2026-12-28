@@ -1411,6 +1411,11 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class IamProperties
+      attr_accessor workspace_iam_role_arn: ::String
+      SENSITIVE: []
+    end
+
     class ImagePermission
       attr_accessor shared_account_id: ::String
       SENSITIVE: []
@@ -1796,6 +1801,16 @@ module Aws::WorkSpaces
     end
 
     class ModifyWorkspaceCreationPropertiesResult < Aws::EmptyStructure
+    end
+
+    class ModifyWorkspaceIamPropertiesRequest
+      attr_accessor resource_id: ::String
+      attr_accessor workspace_iam_role_arn: ::String
+      attr_accessor properties_to_delete: ::Array[("WORKSPACE_IAM_ROLE_ARN")]
+      SENSITIVE: []
+    end
+
+    class ModifyWorkspaceIamPropertiesResult < Aws::EmptyStructure
     end
 
     class ModifyWorkspacePropertiesRequest
@@ -2324,6 +2339,7 @@ module Aws::WorkSpaces
       attr_accessor user_volume_encryption_enabled: bool
       attr_accessor root_volume_encryption_enabled: bool
       attr_accessor workspace_name: ::String
+      attr_accessor iam_properties: Types::IamProperties
       attr_accessor workspace_properties: Types::WorkspaceProperties
       attr_accessor modification_states: ::Array[Types::ModificationState]
       attr_accessor related_workspaces: ::Array[Types::RelatedWorkspaceProperties]
@@ -2431,6 +2447,7 @@ module Aws::WorkSpaces
       attr_accessor active_directory_config: Types::ActiveDirectoryConfig
       attr_accessor streaming_properties: Types::StreamingProperties
       attr_accessor workspace_os_user_mode: ("LOCAL_USER" | "DOMAIN_JOIN" | "ENTRA_JOIN" | "SELF_MANAGED")
+      attr_accessor iam_properties: Types::IamProperties
       attr_accessor error_message: ::String
       SENSITIVE: []
     end
@@ -2521,6 +2538,7 @@ module Aws::WorkSpaces
       attr_accessor workspace_name: ::String
       attr_accessor ipv_6_address: ::String
       attr_accessor agentic_persona_configuration_id: ::String
+      attr_accessor iam_properties: Types::IamProperties
       SENSITIVE: []
     end
 

@@ -36,9 +36,12 @@ module Aws::Connect
     AfterContactWorkConfig = Shapes::StructureShape.new(name: 'AfterContactWorkConfig')
     AfterContactWorkConfigPerChannel = Shapes::StructureShape.new(name: 'AfterContactWorkConfigPerChannel')
     AfterContactWorkConfigs = Shapes::ListShape.new(name: 'AfterContactWorkConfigs')
+    AfterContactWorkHandling = Shapes::StringShape.new(name: 'AfterContactWorkHandling')
+    AfterContactWorkMode = Shapes::StringShape.new(name: 'AfterContactWorkMode')
     AfterContactWorkTimeLimit = Shapes::IntegerShape.new(name: 'AfterContactWorkTimeLimit')
     AgentAvailabilityTimer = Shapes::StringShape.new(name: 'AgentAvailabilityTimer')
     AgentConfig = Shapes::StructureShape.new(name: 'AgentConfig')
+    AgentContactHandlingConfig = Shapes::StructureShape.new(name: 'AgentContactHandlingConfig')
     AgentContactReference = Shapes::StructureShape.new(name: 'AgentContactReference')
     AgentContactReferenceList = Shapes::ListShape.new(name: 'AgentContactReferenceList')
     AgentFirst = Shapes::StructureShape.new(name: 'AgentFirst')
@@ -2637,7 +2640,8 @@ module Aws::Connect
     AdditionalEmailRecipients.add_member(:cc_list, Shapes::ShapeRef.new(shape: EmailRecipientsList, location_name: "CcList"))
     AdditionalEmailRecipients.struct_class = Types::AdditionalEmailRecipients
 
-    AfterContactWorkConfig.add_member(:after_contact_work_time_limit, Shapes::ShapeRef.new(shape: AfterContactWorkTimeLimit, location_name: "AfterContactWorkTimeLimit"))
+    AfterContactWorkConfig.add_member(:after_contact_work_mode, Shapes::ShapeRef.new(shape: AfterContactWorkMode, location_name: "AfterContactWorkMode"))
+    AfterContactWorkConfig.add_member(:after_contact_work_time_limit, Shapes::ShapeRef.new(shape: AfterContactWorkTimeLimit, location_name: "AfterContactWorkTimeLimit", metadata: {"box" => true}))
     AfterContactWorkConfig.struct_class = Types::AfterContactWorkConfig
 
     AfterContactWorkConfigPerChannel.add_member(:channel, Shapes::ShapeRef.new(shape: Channel, required: true, location_name: "Channel"))
@@ -2649,6 +2653,9 @@ module Aws::Connect
 
     AgentConfig.add_member(:distributions, Shapes::ShapeRef.new(shape: DistributionList, required: true, location_name: "Distributions"))
     AgentConfig.struct_class = Types::AgentConfig
+
+    AgentContactHandlingConfig.add_member(:after_contact_work_handling, Shapes::ShapeRef.new(shape: AfterContactWorkHandling, location_name: "AfterContactWorkHandling"))
+    AgentContactHandlingConfig.struct_class = Types::AgentContactHandlingConfig
 
     AgentContactReference.add_member(:contact_id, Shapes::ShapeRef.new(shape: ContactId, location_name: "ContactId"))
     AgentContactReference.add_member(:channel, Shapes::ShapeRef.new(shape: Channel, location_name: "Channel"))
@@ -3714,6 +3721,7 @@ module Aws::Connect
     Contact.add_member(:global_resiliency_metadata, Shapes::ShapeRef.new(shape: GlobalResiliencyMetadata, location_name: "GlobalResiliencyMetadata"))
     Contact.add_member(:contact_lens, Shapes::ShapeRef.new(shape: ContactLens, location_name: "ContactLens"))
     Contact.add_member(:voicemail_info, Shapes::ShapeRef.new(shape: VoicemailInfo, location_name: "VoicemailInfo"))
+    Contact.add_member(:agent_contact_handling_config, Shapes::ShapeRef.new(shape: AgentContactHandlingConfig, location_name: "AgentContactHandlingConfig"))
     Contact.struct_class = Types::Contact
 
     ContactAnalysis.add_member(:transcript, Shapes::ShapeRef.new(shape: Transcript, location_name: "Transcript"))
@@ -10381,6 +10389,7 @@ module Aws::Connect
     UpdateContactRequest.add_member(:customer_endpoint, Shapes::ShapeRef.new(shape: Endpoint, location_name: "CustomerEndpoint"))
     UpdateContactRequest.add_member(:system_endpoint, Shapes::ShapeRef.new(shape: Endpoint, location_name: "SystemEndpoint"))
     UpdateContactRequest.add_member(:additional_recipients, Shapes::ShapeRef.new(shape: NullableAdditionalRecipients, location_name: "AdditionalRecipients"))
+    UpdateContactRequest.add_member(:agent_contact_handling_config, Shapes::ShapeRef.new(shape: AgentContactHandlingConfig, location_name: "AgentContactHandlingConfig"))
     UpdateContactRequest.struct_class = Types::UpdateContactRequest
 
     UpdateContactResponse.struct_class = Types::UpdateContactResponse

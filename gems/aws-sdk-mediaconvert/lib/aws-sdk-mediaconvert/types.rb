@@ -2829,6 +2829,53 @@ module Aws::MediaConvert
     #   DRM settings.
     #   @return [Types::CmafEncryptionSettings]
     #
+    # @!attribute [rw] final_segment_fill
+    #   Specify what MediaConvert does when your input ends partway through
+    #   a segment, so that the final segment of each output in this output
+    #   group would be shorter than the others. To write the final segment
+    #   even when it is shorter: Keep the default value, Disabled. To make
+    #   every segment the same length: Choose Black. MediaConvert completes
+    #   the final segment of each output in this output group with black
+    #   video, so every segment has the full segment length and your outputs
+    #   can be longer than your input by up to one segment length. To also
+    #   complete the audio with silence, set Audio duration to Match video
+    #   duration for your audio outputs. Captions end where your input ends.
+    #   If your input is shorter than one segment, MediaConvert writes one
+    #   full segment. When your input ends exactly at the end of a segment,
+    #   MediaConvert doesn't add a segment. To make every segment the same
+    #   length with a still picture: Choose Last frame. MediaConvert
+    #   completes the final segment of each output in this output group by
+    #   repeating the last picture of your input, so every segment has the
+    #   full segment length and your outputs can be longer than your input
+    #   by up to one segment length. To also complete the audio with
+    #   silence, set Audio duration to Match video duration for your audio
+    #   outputs. Captions end where your input ends. If your input is
+    #   shorter than one segment, MediaConvert writes one full segment. When
+    #   your input ends exactly at the end of a segment, MediaConvert
+    #   doesn't add a segment. Black and Last frame have the following
+    #   requirements: - Segment length control: Choose Exact. - Segment
+    #   control: Choose Segmented files. - Minimum final segment length:
+    #   Leave blank. - Segment length: MediaConvert rounds your segment
+    #   length up to a whole number of fragments. - Video outputs: Include
+    #   at least one video output. Use AVC (H.264) or HEVC (H.265) for every
+    #   video output. Video passthrough and Dolby Vision aren't supported.
+    #   - GOP structure: For every video output, set GOP mode control to
+    #   Specified frames or Specified seconds, and choose a GOP size that
+    #   divides evenly into your fragment length. Set Closed GOP cadence to
+    #   1. Set Scene change detection to Disabled. - Frame rates: Choose
+    #   output frame rates that give the same segment duration, such as 30
+    #   and 15, or 25 and 50. 29.97 and 59.94 give the same segment duration
+    #   only when your fragment length is 16 seconds or less. - Captions:
+    #   Sidecar caption outputs aren't supported. Embedded and burn-in
+    #   captions are supported. - Several inputs: MediaConvert completes the
+    #   final segment after the last input ends. Your inputs play as they do
+    #   without Final segment fill. - Output groups: You can choose a
+    #   different value for Final segment fill in each output group of your
+    #   job. Output groups that keep the default value, Disabled, are not
+    #   changed. - Accelerated transcoding isn't supported. Automated ABR
+    #   isn't supported.
+    #   @return [String]
+    #
     # @!attribute [rw] fragment_length
     #   Specify the length, in whole seconds, of the mp4 fragments. When you
     #   don't specify a value, MediaConvert defaults to 2. Related setting:
@@ -3030,6 +3077,7 @@ module Aws::MediaConvert
       :destination,
       :destination_settings,
       :encryption,
+      :final_segment_fill,
       :fragment_length,
       :image_based_trick_play,
       :image_based_trick_play_settings,
@@ -4424,6 +4472,53 @@ module Aws::MediaConvert
     #   DRM settings.
     #   @return [Types::DashIsoEncryptionSettings]
     #
+    # @!attribute [rw] final_segment_fill
+    #   Specify what MediaConvert does when your input ends partway through
+    #   a segment, so that the final segment of each output in this output
+    #   group would be shorter than the others. To write the final segment
+    #   even when it is shorter: Keep the default value, Disabled. To make
+    #   every segment the same length: Choose Black. MediaConvert completes
+    #   the final segment of each output in this output group with black
+    #   video, so every segment has the full segment length and your outputs
+    #   can be longer than your input by up to one segment length. To also
+    #   complete the audio with silence, set Audio duration to Match video
+    #   duration for your audio outputs. Captions end where your input ends.
+    #   If your input is shorter than one segment, MediaConvert writes one
+    #   full segment. When your input ends exactly at the end of a segment,
+    #   MediaConvert doesn't add a segment. To make every segment the same
+    #   length with a still picture: Choose Last frame. MediaConvert
+    #   completes the final segment of each output in this output group by
+    #   repeating the last picture of your input, so every segment has the
+    #   full segment length and your outputs can be longer than your input
+    #   by up to one segment length. To also complete the audio with
+    #   silence, set Audio duration to Match video duration for your audio
+    #   outputs. Captions end where your input ends. If your input is
+    #   shorter than one segment, MediaConvert writes one full segment. When
+    #   your input ends exactly at the end of a segment, MediaConvert
+    #   doesn't add a segment. Black and Last frame have the following
+    #   requirements: - Segment length control: Choose Exact. - Segment
+    #   control: Choose Segmented files. - Minimum final segment length:
+    #   Leave blank. - Segment length: MediaConvert rounds your segment
+    #   length up to a whole number of fragments. - Video outputs: Include
+    #   at least one video output. Use AVC (H.264) or HEVC (H.265) for every
+    #   video output. Video passthrough and Dolby Vision aren't supported.
+    #   - GOP structure: For every video output, set GOP mode control to
+    #   Specified frames or Specified seconds, and choose a GOP size that
+    #   divides evenly into your fragment length. Set Closed GOP cadence to
+    #   1. Set Scene change detection to Disabled. - Frame rates: Choose
+    #   output frame rates that give the same segment duration, such as 30
+    #   and 15, or 25 and 50. 29.97 and 59.94 give the same segment duration
+    #   only when your fragment length is 16 seconds or less. - Captions:
+    #   Sidecar caption outputs aren't supported. Embedded and burn-in
+    #   captions are supported. - Several inputs: MediaConvert completes the
+    #   final segment after the last input ends. Your inputs play as they do
+    #   without Final segment fill. - Output groups: You can choose a
+    #   different value for Final segment fill in each output group of your
+    #   job. Output groups that keep the default value, Disabled, are not
+    #   changed. - Accelerated transcoding isn't supported. Automated ABR
+    #   isn't supported.
+    #   @return [String]
+    #
     # @!attribute [rw] fragment_length
     #   Length of fragments to generate (in seconds). Fragment length must
     #   be compatible with GOP size and Framerate. Note that fragments will
@@ -4591,6 +4686,7 @@ module Aws::MediaConvert
       :destination,
       :destination_settings,
       :encryption,
+      :final_segment_fill,
       :fragment_length,
       :hbbtv_compliance,
       :image_based_trick_play,
@@ -5656,28 +5752,62 @@ module Aws::MediaConvert
     # and H.265 outputs. Enabling Dynamic Multiview reduces compression
     # efficiency.
     #
+    # @!attribute [rw] border_width
+    #   Width, in pixels, of the black border on this Dynamic Multiview
+    #   output. Applies only when Enabled is ENABLED. Specify an even number
+    #   from 0 to 100, or 0 for no border. Without regions, the border is
+    #   drawn inside the edges of the picture. Use 0 for an output that will
+    #   be shown inside another output, such as an ad in a squeeze-back box.
+    #   With regions, on H.264 only, the border is a black band drawn just
+    #   outside each region, on the region edges that are not at the edge of
+    #   the picture; the regions and the rest of the picture keep their
+    #   size. Use it on a full-frame ad, such as an L-band, that a
+    #   downstream packager places around a program, to carry the outer half
+    #   of the program's border, and set it per output to the border width
+    #   of the program rendition of the same size. If you leave this blank,
+    #   H.264 outputs without regions get an automatic border and other
+    #   outputs get no border. Setting Border width or Position overrides
+    #   the automatic border. You can't use a Border width other than 0
+    #   with Position, or with regions on an H.265 output. Outputs with
+    #   Scaling behavior set to SMART\_CROP ignore Border width and
+    #   Position. On an H.264 output without regions, Border width 0
+    #   requires Entropy encoding set to CABAC, a Profile other than
+    #   Baseline, and Softness set to 0.
+    #   @return [Integer]
+    #
     # @!attribute [rw] enabled
     #   Choose Enabled to encode this video output for Dynamic Multiview.
     #   With no regions, the whole frame is one view in the presentation.
     #   With regions, only those rectangles can be replaced. Keep the
     #   default value, Disabled, to leave Dynamic Multiview off; regions
-    #   must then be empty. Dynamic Multiview outputs must be progressive
-    #   and use a Dynamic sub-GOP of Static. MediaConvert also overrides
-    #   some encoder settings on these outputs: Explicit weighted prediction
-    #   for H.264, and Tree block size and MV temporal predictor for H.265.
+    #   must then be empty and Border width blank. Dynamic Multiview outputs
+    #   must be progressive and use a Dynamic sub-GOP of Static.
+    #   MediaConvert also overrides some encoder settings on these outputs:
+    #   Explicit weighted prediction for H.264, and Tree block size and MV
+    #   temporal predictor for H.265.
     #   @return [String]
     #
     # @!attribute [rw] regions
     #   Optional rectangles that a downstream packager can replace with
     #   other content, such as an ad. MediaConvert fills each region with
     #   black and encodes it independently of the rest of the frame. Leave
-    #   empty to use the whole frame as one view. H.264 outputs support up
-    #   to 8 regions; H.265 outputs support 1.
+    #   empty to use the whole frame as one view. An H.264 output can have
+    #   up to 8 regions. An H.265 output can have only 1 region. Each region
+    #   must lie inside the picture and must not cover all of it. Set x, y,
+    #   width and height to multiples of 16 for H.264, or 32 for H.265. With
+    #   regions, the output resolution doesn't need to be a multiple of 16
+    #   or 32. For H.265, the region must be at least 256 pixels wide and 64
+    #   pixels tall. On each side, it must either touch the edge of the
+    #   picture or leave at least 256 pixels to the left or right edge and
+    #   64 pixels to the top or bottom edge. On H.264, a Border width draws
+    #   a black band that wide just outside each region, on the region edges
+    #   that are not at the edge of the picture.
     #   @return [Array<Types::Rectangle>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediaconvert-2017-08-29/DynamicMultiviewSettings AWS API Documentation
     #
     class DynamicMultiviewSettings < Struct.new(
+      :border_width,
       :enabled,
       :regions)
       SENSITIVE = []
@@ -8500,6 +8630,52 @@ module Aws::MediaConvert
     #   DRM settings.
     #   @return [Types::HlsEncryptionSettings]
     #
+    # @!attribute [rw] final_segment_fill
+    #   Specify what MediaConvert does when your input ends partway through
+    #   a segment, so that the final segment of each output in this output
+    #   group would be shorter than the others. To write the final segment
+    #   even when it is shorter: Keep the default value, Disabled. To make
+    #   every segment the same length: Choose Black. MediaConvert completes
+    #   the final segment of each output in this output group with black
+    #   video, so every segment has the full segment length and your outputs
+    #   can be longer than your input by up to one segment length. To also
+    #   complete the audio with silence, set Audio duration to Match video
+    #   duration for your audio outputs. Captions end where your input ends.
+    #   If your input is shorter than one segment, MediaConvert writes one
+    #   full segment. When your input ends exactly at the end of a segment,
+    #   MediaConvert doesn't add a segment. To make every segment the same
+    #   length with a still picture: Choose Last frame. MediaConvert
+    #   completes the final segment of each output in this output group by
+    #   repeating the last picture of your input, so every segment has the
+    #   full segment length and your outputs can be longer than your input
+    #   by up to one segment length. To also complete the audio with
+    #   silence, set Audio duration to Match video duration for your audio
+    #   outputs. Captions end where your input ends. If your input is
+    #   shorter than one segment, MediaConvert writes one full segment. When
+    #   your input ends exactly at the end of a segment, MediaConvert
+    #   doesn't add a segment. Black and Last frame have the following
+    #   requirements: - Segment length control: Choose Exact. - Segment
+    #   control: Keep the default value, Segmented files. - Minimum final
+    #   segment length: Leave blank. - Video outputs: Include at least one
+    #   video output. Use AVC (H.264) or HEVC (H.265) for every video
+    #   output. Video passthrough and Dolby Vision aren't supported. - GOP
+    #   structure: For every video output, set GOP mode control to Specified
+    #   frames or Specified seconds, and choose a GOP size that divides
+    #   evenly into your segment length. Set Closed GOP cadence to 1. Set
+    #   Scene change detection to Disabled. - Frame rates: Choose output
+    #   frame rates that give the same segment duration, such as 30 and 15,
+    #   or 25 and 50. 29.97 and 59.94 give the same segment duration only
+    #   when your segment length is 16 seconds or less. - Captions: Sidecar
+    #   caption outputs aren't supported. Embedded and burn-in captions are
+    #   supported. - Several inputs: MediaConvert completes the final
+    #   segment after the last input ends. Your inputs play as they do
+    #   without Final segment fill. - Output groups: You can choose a
+    #   different value for Final segment fill in each output group of your
+    #   job. Output groups that keep the default value, Disabled, are not
+    #   changed. - Accelerated transcoding isn't supported. Automated ABR
+    #   isn't supported.
+    #   @return [String]
+    #
     # @!attribute [rw] image_based_trick_play
     #   Specify whether MediaConvert generates images for trick play. Keep
     #   the default value, None, to not generate any images. Choose
@@ -8689,6 +8865,7 @@ module Aws::MediaConvert
       :destination_settings,
       :directory_structure,
       :encryption,
+      :final_segment_fill,
       :image_based_trick_play,
       :image_based_trick_play_settings,
       :image_based_trick_play_variants,
@@ -9217,7 +9394,12 @@ module Aws::MediaConvert
     # @!attribute [rw] image_inserter
     #   Enable the image inserter feature to include a graphic overlay on
     #   your video. Enable or disable this feature for each input
-    #   individually. This setting is disabled by default.
+    #   individually. This setting is disabled by default. When your input
+    #   has an odd-numbered width or height and 4:2:0 chroma subsampling, an
+    #   overlay that extends past a picture edge can leave a line of
+    #   incorrect color along that edge in your output. To avoid this, keep
+    #   the overlay fully inside the picture, or use an output overlay
+    #   instead.
     #   @return [Types::ImageInserter]
     #
     # @!attribute [rw] input_clippings
@@ -9640,7 +9822,12 @@ module Aws::MediaConvert
     # @!attribute [rw] image_inserter
     #   Enable the image inserter feature to include a graphic overlay on
     #   your video. Enable or disable this feature for each input
-    #   individually. This setting is disabled by default.
+    #   individually. This setting is disabled by default. When your input
+    #   has an odd-numbered width or height and 4:2:0 chroma subsampling, an
+    #   overlay that extends past a picture edge can leave a line of
+    #   incorrect color along that edge in your output. To avoid this, keep
+    #   the overlay fully inside the picture, or use an output overlay
+    #   instead.
     #   @return [Types::ImageInserter]
     #
     # @!attribute [rw] input_clippings
@@ -10319,9 +10506,10 @@ module Aws::MediaConvert
     #   specifying these values, you also need to set up your cloud TIC
     #   server. These settings apply to every output in your job. The
     #   MediaConvert implementation is currently with the following Nielsen
-    #   versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-    #   Engine Version 1.3.3 Nielsen Watermark Authenticator \[SID\_TIC\]
-    #   Version \[7.0.0\]
+    #   versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+    #   Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19
+    #   for this SDK version. Update your SID/TIC server to 7.0.19 before
+    #   you submit a job that uses Nielsen non-linear watermarking.
     #   @return [Types::NielsenNonLinearWatermarkSettings]
     #
     # @!attribute [rw] output_groups
@@ -10550,9 +10738,10 @@ module Aws::MediaConvert
     #   specifying these values, you also need to set up your cloud TIC
     #   server. These settings apply to every output in your job. The
     #   MediaConvert implementation is currently with the following Nielsen
-    #   versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-    #   Engine Version 1.3.3 Nielsen Watermark Authenticator \[SID\_TIC\]
-    #   Version \[7.0.0\]
+    #   versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+    #   Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19
+    #   for this SDK version. Update your SID/TIC server to 7.0.19 before
+    #   you submit a job that uses Nielsen non-linear watermarking.
     #   @return [Types::NielsenNonLinearWatermarkSettings]
     #
     # @!attribute [rw] output_groups
@@ -11810,6 +11999,32 @@ module Aws::MediaConvert
     # information, see
     # https://docs.aws.amazon.com/mediaconvert/latest/ug/motion-graphic-overlay.html.
     #
+    # @!attribute [rw] duration
+    #   Optional. Specify how long, in milliseconds, the motion overlay
+    #   remains on your video, starting from the Start time. If you don't
+    #   specify a Start time, the duration starts at the first frame of your
+    #   video and continues across your inputs. MediaConvert rounds the
+    #   duration to the nearest frame of your video, with a minimum of one
+    #   frame. When you specify a Start time, Duration must be less than 24
+    #   hours, and if the overlay continues past midnight, your input
+    #   timecode must reach the Start time before midnight. You can specify
+    #   Duration or End time, but not both.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] end_time
+    #   Optional. Specify when the motion overlay ends. Use timecode format
+    #   (HH:MM:SS:FF or HH:MM:SS;FF), on the same timeline as Start time.
+    #   The overlay appears on frames before the end time and doesn't
+    #   appear on the frame at the end time. If you specify a Start time,
+    #   the end time must be later than the Start time on the same day; to
+    #   continue past midnight, use Duration instead. You can specify End
+    #   time or Duration, but not both. When you specify neither, the
+    #   overlay continues until the end of your video, or until the end of
+    #   the motion graphic when Playback is set to Once. As with Start time,
+    #   when your job has multiple inputs, End time applies to the timecode
+    #   of each input.
+    #   @return [String]
+    #
     # @!attribute [rw] framerate
     #   If your motion graphic asset is a .mov file, keep this setting
     #   unspecified. If your motion graphic asset is a series of .png files,
@@ -11872,6 +12087,8 @@ module Aws::MediaConvert
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediaconvert-2017-08-29/MotionImageInserter AWS API Documentation
     #
     class MotionImageInserter < Struct.new(
+      :duration,
+      :end_time,
       :framerate,
       :input,
       :insertion_mode,
@@ -12878,6 +13095,22 @@ module Aws::MediaConvert
       include Aws::Structure
     end
 
+    # Specify the AMWA AS-10 profile settings for MXF outputs when you set
+    # your MXF profile to AS-10.
+    #
+    # @!attribute [rw] shim_name
+    #   Specify the AMWA AS-10 shim (constraint set) for this output.
+    #   HIGH\_HD\_2014 is the only supported shim.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mediaconvert-2017-08-29/MxfAs10ProfileSettings AWS API Documentation
+    #
+    class MxfAs10ProfileSettings < Struct.new(
+      :shim_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # These settings relate to your MXF output container.
     #
     # @!attribute [rw] afd_signaling
@@ -12892,6 +13125,11 @@ module Aws::MediaConvert
     #   console, find AFD signaling under the output's video encoding
     #   settings.
     #   @return [String]
+    #
+    # @!attribute [rw] as_10_profile_settings
+    #   Specify the AMWA AS-10 profile settings for MXF outputs when you set
+    #   your MXF profile to AS-10.
+    #   @return [Types::MxfAs10ProfileSettings]
     #
     # @!attribute [rw] profile
     #   Specify the MXF profile, also called shim, for this output. To
@@ -12920,6 +13158,7 @@ module Aws::MediaConvert
     #
     class MxfSettings < Struct.new(
       :afd_signaling,
+      :as_10_profile_settings,
       :profile,
       :uncompressed_audio_wrapping,
       :xavc_profile_settings)
@@ -13038,9 +13277,10 @@ module Aws::MediaConvert
     # specifying these values, you also need to set up your cloud TIC
     # server. These settings apply to every output in your job. The
     # MediaConvert implementation is currently with the following Nielsen
-    # versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-    # Engine Version 1.3.3 Nielsen Watermark Authenticator \[SID\_TIC\]
-    # Version \[7.0.0\]
+    # versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+    # Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19
+    # for this SDK version. Update your SID/TIC server to 7.0.19 before you
+    # submit a job that uses Nielsen non-linear watermarking.
     #
     # @!attribute [rw] active_watermark_process
     #   Choose the type of Nielsen watermarks that you want in your outputs.

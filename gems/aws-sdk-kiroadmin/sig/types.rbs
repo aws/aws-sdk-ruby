@@ -1,0 +1,399 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::KiroAdmin
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AssignmentSummary
+      attr_accessor principal_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+      attr_accessor created_at: ::Time
+      attr_accessor expires_at: ::Time
+      attr_accessor scheduled_subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+      attr_accessor scheduled_change_at: ::Time
+      SENSITIVE: []
+    end
+
+    class BatchDescribeGroupsError
+      attr_accessor group_id: ::String
+      attr_accessor code: ("NOT_FOUND" | "INTERNAL_FAILURE")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchDescribeGroupsRequest
+      attr_accessor profile_arn: ::String
+      attr_accessor group_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchDescribeGroupsResponse
+      attr_accessor groups: ::Array[Types::Group]
+      attr_accessor errors: ::Array[Types::BatchDescribeGroupsError]
+      SENSITIVE: []
+    end
+
+    class BatchDescribeUsersError
+      attr_accessor user_id: ::String
+      attr_accessor code: ("NOT_FOUND" | "INTERNAL_FAILURE")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchDescribeUsersRequest
+      attr_accessor profile_arn: ::String
+      attr_accessor user_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchDescribeUsersResponse
+      attr_accessor users: ::Array[Types::User]
+      attr_accessor errors: ::Array[Types::BatchDescribeUsersError]
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAssignmentRequest
+      attr_accessor principal_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+      attr_accessor assignment_type: ("ASSIGN_PRINCIPAL" | "CREATE_POOL")
+      SENSITIVE: []
+    end
+
+    class CreateAssignmentResponse < Aws::EmptyStructure
+    end
+
+    class CreateProfileRequest
+      attr_accessor identity_source: Types::IdentitySource
+      attr_accessor profile_name: ::String
+      attr_accessor description: ::String
+      attr_accessor reference_tracker_configuration: Types::ReferenceTrackerConfiguration
+      attr_accessor client_token: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateProfileResponse
+      attr_accessor profile_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreditPool
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreditPurchase
+      attr_accessor entitlement_id: ::String
+      attr_accessor quantity: ::Integer
+      attr_accessor status: ("ACTIVE" | "CANCELLED")
+      attr_accessor source: ("MANUAL")
+      attr_accessor created_at: ::Time
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class DeleteAssignmentRequest
+      attr_accessor principal_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor deletion_mode: ("IMMEDIATE" | "END_OF_PERIOD")
+      attr_accessor subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+      attr_accessor deletion_scope: ("PRINCIPAL" | "RECONCILE_STALE")
+      SENSITIVE: []
+    end
+
+    class DeleteAssignmentResponse < Aws::EmptyStructure
+    end
+
+    class DeleteProfileRequest
+      attr_accessor profile_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteProfileResponse < Aws::EmptyStructure
+    end
+
+    class ExternalIdentityDetails
+      attr_accessor issuer_url: ::String
+      attr_accessor client_id: ::String
+      attr_accessor scim_endpoint: ::String
+      attr_accessor subscription_start_type: ("ADMIN" | "JUST_IN_TIME")
+      attr_accessor jit_subscription_role_arn: ::String
+      SENSITIVE: [:issuer_url, :client_id]
+    end
+
+    class ExternalIdentitySource
+      attr_accessor issuer_url: ::String
+      attr_accessor client_id: ::String
+      attr_accessor subscription_start_type: ("ADMIN" | "JUST_IN_TIME")
+      attr_accessor jit_subscription_role_arn: ::String
+      attr_accessor oidc_claim_keys: Types::OIDCClaimKeys
+      SENSITIVE: [:issuer_url, :client_id]
+    end
+
+    class GetPaymentModelEligibilityRequest < Aws::EmptyStructure
+    end
+
+    class GetPaymentModelEligibilityResponse
+      attr_accessor payment_model: ("POSTPAID" | "PREPAID")
+      attr_accessor is_member_account: bool
+      attr_accessor is_sor_supported: bool
+      attr_accessor is_individual_subscription_allowed: bool
+      SENSITIVE: []
+    end
+
+    class Group
+      attr_accessor group_id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityDetails
+      attr_accessor sso_identity_details: Types::SSOIdentityDetails
+      attr_accessor external_identity_details: Types::ExternalIdentityDetails
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class SsoIdentityDetails < IdentityDetails
+      end
+      class ExternalIdentityDetails < IdentityDetails
+      end
+      class Unknown < IdentityDetails
+      end
+    end
+
+    class IdentitySource
+      attr_accessor sso_identity_source: Types::SSOIdentitySource
+      attr_accessor external_identity_source: Types::ExternalIdentitySource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class SsoIdentitySource < IdentitySource
+      end
+      class ExternalIdentitySource < IdentitySource
+      end
+      class Unknown < IdentitySource
+      end
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssignmentsRequest
+      attr_accessor assignment_category: ("SUBSCRIPTION" | "CREDIT_POOL")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssignmentsResponse
+      attr_accessor assignments: ::Array[Types::AssignmentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCreditPurchasesRequest
+      attr_accessor status: ("ACTIVE" | "CANCELLED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCreditPurchasesResponse
+      attr_accessor credit_purchases: ::Array[Types::CreditPurchase]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGroupsRequest
+      attr_accessor profile_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGroupsResponse
+      attr_accessor groups: ::Array[Types::Group]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProfilesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProfilesResponse
+      attr_accessor profiles: ::Array[Types::Profile]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListUsageLimitsRequest
+      attr_accessor scope: ("POOL" | "GROUP" | "USER")
+      attr_accessor scope_id: ::String
+      attr_accessor resource_type: ("CREDIT")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListUsageLimitsResponse
+      attr_accessor usage_limits: ::Array[Types::UsageLimitSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListUsersRequest
+      attr_accessor profile_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListUsersResponse
+      attr_accessor users: ::Array[Types::User]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class Name
+      attr_accessor family_name: ::String
+      attr_accessor given_name: ::String
+      SENSITIVE: [:family_name, :given_name]
+    end
+
+    class OIDCClaimKeys
+      attr_accessor token_id_claim_key: ::String
+      attr_accessor user_id_claim_key: ::String
+      attr_accessor app_claim_key: ::String
+      SENSITIVE: [:token_id_claim_key, :user_id_claim_key, :app_claim_key]
+    end
+
+    class Profile
+      attr_accessor arn: ::String
+      attr_accessor identity_details: Types::IdentityDetails
+      attr_accessor profile_name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "CREATING" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      attr_accessor credit_pools: ::Array[Types::CreditPool]
+      SENSITIVE: []
+    end
+
+    class ReferenceTrackerConfiguration
+      attr_accessor recommendations_with_references: ("BLOCK" | "ALLOW")
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SSOIdentityDetails
+      attr_accessor instance_arn: ::String
+      attr_accessor sso_region: ::String
+      SENSITIVE: []
+    end
+
+    class SSOIdentitySource
+      attr_accessor instance_arn: ::String
+      attr_accessor sso_region: ::String
+      SENSITIVE: []
+    end
+
+    class SetUsageLimitRequest
+      attr_accessor scope: ("POOL" | "GROUP" | "USER")
+      attr_accessor scope_id: ::String
+      attr_accessor resource_type: ("CREDIT")
+      attr_accessor usage_limit: ::Float
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class SetUsageLimitResponse
+      attr_accessor scope: ("POOL" | "GROUP" | "USER")
+      attr_accessor scope_id: ::String
+      attr_accessor resource_type: ("CREDIT")
+      attr_accessor usage_limit: ::Float
+      attr_accessor effective_from: ::Time
+      SENSITIVE: []
+    end
+
+    class Tag
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAssignmentRequest
+      attr_accessor principal_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+      SENSITIVE: []
+    end
+
+    class UpdateAssignmentResponse < Aws::EmptyStructure
+    end
+
+    class UpdateProfileRequest
+      attr_accessor profile_arn: ::String
+      attr_accessor profile_name: ::String
+      attr_accessor description: ::String
+      attr_accessor reference_tracker_configuration: Types::ReferenceTrackerConfiguration
+      attr_accessor kms_key_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateProfileResponse
+      attr_accessor profile_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UsageLimitSummary
+      attr_accessor scope: ("POOL" | "GROUP" | "USER")
+      attr_accessor scope_id: ::String
+      attr_accessor resource_type: ("CREDIT")
+      attr_accessor usage_limit: ::Float
+      attr_accessor effective_from: ::Time
+      SENSITIVE: []
+    end
+
+    class User
+      attr_accessor user_id: ::String
+      attr_accessor name: ::String
+      attr_accessor full_name: Types::Name
+      SENSITIVE: [:name]
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      attr_accessor reason: ("UnknownOperation" | "FieldValidationFailed" | "Other" | "ExceededResourceLimit")
+      SENSITIVE: []
+    end
+  end
+end

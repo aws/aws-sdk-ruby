@@ -6850,9 +6850,11 @@ module Aws::Connect
     #       {
     #         channel: "VOICE", # required, accepts VOICE, CHAT, TASK, EMAIL
     #         after_contact_work_config: { # required
+    #           after_contact_work_mode: "ON", # accepts ON, OFF, ON_DEMAND
     #           after_contact_work_time_limit: 1,
     #         },
     #         agent_first_callback_after_contact_work_config: {
+    #           after_contact_work_mode: "ON", # accepts ON, OFF, ON_DEMAND
     #           after_contact_work_time_limit: 1,
     #         },
     #       },
@@ -9802,6 +9804,7 @@ module Aws::Connect
     #   resp.contact.contact_lens.conversational_analytics.contact_analysis_reference_state.status #=> String
     #   resp.contact.contact_lens.conversational_analytics.contact_analysis_reference_state.status_reason #=> String
     #   resp.contact.voicemail_info.number_of_voicemails #=> Integer
+    #   resp.contact.agent_contact_handling_config.after_contact_work_handling #=> String, one of "ENABLED", "DISABLED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeContact AWS API Documentation
     #
@@ -11850,7 +11853,9 @@ module Aws::Connect
     #   resp.user.auto_accept_configs[0].agent_first_callback_auto_accept #=> Boolean
     #   resp.user.after_contact_work_configs #=> Array
     #   resp.user.after_contact_work_configs[0].channel #=> String, one of "VOICE", "CHAT", "TASK", "EMAIL"
+    #   resp.user.after_contact_work_configs[0].after_contact_work_config.after_contact_work_mode #=> String, one of "ON", "OFF", "ON_DEMAND"
     #   resp.user.after_contact_work_configs[0].after_contact_work_config.after_contact_work_time_limit #=> Integer
+    #   resp.user.after_contact_work_configs[0].agent_first_callback_after_contact_work_config.after_contact_work_mode #=> String, one of "ON", "OFF", "ON_DEMAND"
     #   resp.user.after_contact_work_configs[0].agent_first_callback_after_contact_work_config.after_contact_work_time_limit #=> Integer
     #   resp.user.phone_number_configs #=> Array
     #   resp.user.phone_number_configs[0].channel #=> String, one of "VOICE", "CHAT", "TASK", "EMAIL"
@@ -26417,7 +26422,9 @@ module Aws::Connect
     #   resp.users[0].auto_accept_configs[0].agent_first_callback_auto_accept #=> Boolean
     #   resp.users[0].after_contact_work_configs #=> Array
     #   resp.users[0].after_contact_work_configs[0].channel #=> String, one of "VOICE", "CHAT", "TASK", "EMAIL"
+    #   resp.users[0].after_contact_work_configs[0].after_contact_work_config.after_contact_work_mode #=> String, one of "ON", "OFF", "ON_DEMAND"
     #   resp.users[0].after_contact_work_configs[0].after_contact_work_config.after_contact_work_time_limit #=> Integer
+    #   resp.users[0].after_contact_work_configs[0].agent_first_callback_after_contact_work_config.after_contact_work_mode #=> String, one of "ON", "OFF", "ON_DEMAND"
     #   resp.users[0].after_contact_work_configs[0].agent_first_callback_after_contact_work_config.after_contact_work_time_limit #=> Integer
     #   resp.users[0].phone_number_configs #=> Array
     #   resp.users[0].phone_number_configs[0].channel #=> String, one of "VOICE", "CHAT", "TASK", "EMAIL"
@@ -30892,6 +30899,24 @@ module Aws::Connect
     #   update the CC email address recipients of a contact. An empty list
     #   clears the existing CC recipients.
     #
+    # @option params [Types::AgentContactHandlingConfig] :agent_contact_handling_config
+    #   Information about how after contact work (ACW) is handled for the
+    #   contact. Use this parameter to enable or disable ACW for a contact
+    #   that the agent is handling.
+    #
+    #   The ACW mode of the agent must be `ON_DEMAND` for the channel of the
+    #   contact. This parameter cannot be updated for external audio contacts.
+    #
+    #   When you include this parameter, you cannot include `Name`,
+    #   `Description`, `References`, or `SegmentAttributes` in the same
+    #   request.
+    #
+    #   Only the Connect Customer agent workspace and Contact Control Panel
+    #   (CCP) can set this parameter. They call `UpdateContact` through the
+    #   Connect Customer service-linked role. If you include this parameter in
+    #   a request made with other credentials, the request fails with
+    #   `InvalidRequestException`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -30948,6 +30973,9 @@ module Aws::Connect
     #           display_name: "EmailAddressDisplayName",
     #         },
     #       ],
+    #     },
+    #     agent_contact_handling_config: {
+    #       after_contact_work_handling: "ENABLED", # accepts ENABLED, DISABLED
     #     },
     #   })
     #
@@ -34715,9 +34743,11 @@ module Aws::Connect
     #       {
     #         channel: "VOICE", # required, accepts VOICE, CHAT, TASK, EMAIL
     #         after_contact_work_config: { # required
+    #           after_contact_work_mode: "ON", # accepts ON, OFF, ON_DEMAND
     #           after_contact_work_time_limit: 1,
     #         },
     #         agent_first_callback_after_contact_work_config: {
+    #           after_contact_work_mode: "ON", # accepts ON, OFF, ON_DEMAND
     #           after_contact_work_time_limit: 1,
     #         },
     #       },
@@ -35520,7 +35550,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.311.0'
+      context[:gem_version] = '1.312.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

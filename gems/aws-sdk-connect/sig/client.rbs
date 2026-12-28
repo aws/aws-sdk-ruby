@@ -5624,6 +5624,9 @@ module Aws
                                   display_name: ::String?
                                 }
                               ]?
+                            },
+                            ?agent_contact_handling_config: {
+                              after_contact_work_handling: ("ENABLED" | "DISABLED")?
                             }
                           ) -> _UpdateContactResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateContactResponseSuccess

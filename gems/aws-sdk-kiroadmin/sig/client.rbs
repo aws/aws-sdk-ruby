@@ -1,0 +1,325 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module KiroAdmin
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?simple_json: bool,
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _BatchDescribeGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchDescribeGroupsResponse]
+        def groups: () -> ::Array[Types::Group]
+        def errors: () -> ::Array[Types::BatchDescribeGroupsError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#batch_describe_groups-instance_method
+      def batch_describe_groups: (
+                                   profile_arn: ::String,
+                                   group_ids: Array[::String]
+                                 ) -> _BatchDescribeGroupsResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchDescribeGroupsResponseSuccess
+
+      interface _BatchDescribeUsersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchDescribeUsersResponse]
+        def users: () -> ::Array[Types::User]
+        def errors: () -> ::Array[Types::BatchDescribeUsersError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#batch_describe_users-instance_method
+      def batch_describe_users: (
+                                  profile_arn: ::String,
+                                  user_ids: Array[::String]
+                                ) -> _BatchDescribeUsersResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchDescribeUsersResponseSuccess
+
+      interface _CreateAssignmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAssignmentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#create_assignment-instance_method
+      def create_assignment: (
+                               ?principal_id: ::String,
+                               ?principal_type: ("USER" | "GROUP"),
+                               ?subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX"),
+                               ?assignment_type: ("ASSIGN_PRINCIPAL" | "CREATE_POOL")
+                             ) -> _CreateAssignmentResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAssignmentResponseSuccess
+
+      interface _CreateProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProfileResponse]
+        def profile_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#create_profile-instance_method
+      def create_profile: (
+                            identity_source: {
+                              sso_identity_source: {
+                                instance_arn: ::String,
+                                sso_region: ::String?
+                              }?,
+                              external_identity_source: {
+                                issuer_url: ::String,
+                                client_id: ::String,
+                                subscription_start_type: ("ADMIN" | "JUST_IN_TIME")?,
+                                jit_subscription_role_arn: ::String?,
+                                oidc_claim_keys: {
+                                  token_id_claim_key: ::String,
+                                  user_id_claim_key: ::String,
+                                  app_claim_key: ::String
+                                }?
+                              }?
+                            },
+                            profile_name: ::String,
+                            ?description: ::String,
+                            reference_tracker_configuration: {
+                              recommendations_with_references: ("BLOCK" | "ALLOW")
+                            },
+                            ?client_token: ::String,
+                            ?kms_key_arn: ::String,
+                            ?tags: Array[
+                              {
+                                key: ::String,
+                                value: ::String
+                              }
+                            ]
+                          ) -> _CreateProfileResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProfileResponseSuccess
+
+      interface _DeleteAssignmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAssignmentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#delete_assignment-instance_method
+      def delete_assignment: (
+                               ?principal_id: ::String,
+                               ?principal_type: ("USER" | "GROUP"),
+                               ?deletion_mode: ("IMMEDIATE" | "END_OF_PERIOD"),
+                               ?subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX"),
+                               ?deletion_scope: ("PRINCIPAL" | "RECONCILE_STALE")
+                             ) -> _DeleteAssignmentResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAssignmentResponseSuccess
+
+      interface _DeleteProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteProfileResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#delete_profile-instance_method
+      def delete_profile: (
+                            profile_arn: ::String
+                          ) -> _DeleteProfileResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteProfileResponseSuccess
+
+      interface _GetPaymentModelEligibilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPaymentModelEligibilityResponse]
+        def payment_model: () -> ("POSTPAID" | "PREPAID")
+        def is_member_account: () -> bool
+        def is_sor_supported: () -> bool
+        def is_individual_subscription_allowed: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#get_payment_model_eligibility-instance_method
+      def get_payment_model_eligibility: (
+                                         ) -> _GetPaymentModelEligibilityResponseSuccess
+                                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPaymentModelEligibilityResponseSuccess
+
+      interface _ListAssignmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAssignmentsResponse]
+        def assignments: () -> ::Array[Types::AssignmentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_assignments-instance_method
+      def list_assignments: (
+                              assignment_category: ("SUBSCRIPTION" | "CREDIT_POOL"),
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _ListAssignmentsResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAssignmentsResponseSuccess
+
+      interface _ListCreditPurchasesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCreditPurchasesResponse]
+        def credit_purchases: () -> ::Array[Types::CreditPurchase]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_credit_purchases-instance_method
+      def list_credit_purchases: (
+                                   ?status: ("ACTIVE" | "CANCELLED"),
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListCreditPurchasesResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCreditPurchasesResponseSuccess
+
+      interface _ListGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListGroupsResponse]
+        def groups: () -> ::Array[Types::Group]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_groups-instance_method
+      def list_groups: (
+                         profile_arn: ::String,
+                         ?max_results: ::Integer,
+                         ?next_token: ::String
+                       ) -> _ListGroupsResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListGroupsResponseSuccess
+
+      interface _ListProfilesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProfilesResponse]
+        def profiles: () -> ::Array[Types::Profile]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_profiles-instance_method
+      def list_profiles: (
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListProfilesResponseSuccess
+                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProfilesResponseSuccess
+
+      interface _ListUsageLimitsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListUsageLimitsResponse]
+        def usage_limits: () -> ::Array[Types::UsageLimitSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_usage_limits-instance_method
+      def list_usage_limits: (
+                               ?scope: ("POOL" | "GROUP" | "USER"),
+                               ?scope_id: ::String,
+                               ?resource_type: ("CREDIT"),
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListUsageLimitsResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListUsageLimitsResponseSuccess
+
+      interface _ListUsersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListUsersResponse]
+        def users: () -> ::Array[Types::User]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#list_users-instance_method
+      def list_users: (
+                        profile_arn: ::String,
+                        ?max_results: ::Integer,
+                        ?next_token: ::String
+                      ) -> _ListUsersResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListUsersResponseSuccess
+
+      interface _SetUsageLimitResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SetUsageLimitResponse]
+        def scope: () -> ("POOL" | "GROUP" | "USER")
+        def scope_id: () -> ::String
+        def resource_type: () -> ("CREDIT")
+        def usage_limit: () -> ::Float
+        def effective_from: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#set_usage_limit-instance_method
+      def set_usage_limit: (
+                             scope: ("POOL" | "GROUP" | "USER"),
+                             scope_id: ::String,
+                             resource_type: ("CREDIT"),
+                             ?usage_limit: ::Float,
+                             ?client_token: ::String
+                           ) -> _SetUsageLimitResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SetUsageLimitResponseSuccess
+
+      interface _UpdateAssignmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAssignmentResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#update_assignment-instance_method
+      def update_assignment: (
+                               principal_id: ::String,
+                               principal_type: ("USER" | "GROUP"),
+                               ?subscription_type: ("CREDIT_POOL" | "KIRO_PRO" | "KIRO_PRO_PLUS" | "KIRO_POWER" | "KIRO_PRO_MAX")
+                             ) -> _UpdateAssignmentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAssignmentResponseSuccess
+
+      interface _UpdateProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProfileResponse]
+        def profile_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#update_profile-instance_method
+      def update_profile: (
+                            profile_arn: ::String,
+                            ?profile_name: ::String,
+                            ?description: ::String,
+                            ?reference_tracker_configuration: {
+                              recommendations_with_references: ("BLOCK" | "ALLOW")
+                            },
+                            ?kms_key_arn: ::String
+                          ) -> _UpdateProfileResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProfileResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/KiroAdmin/Client.html#wait_until-instance_method
+      def wait_until: (:profile_active waiter_name, 
+                    ?max_results: ::Integer,
+                    ?next_token: ::String
+                  ) -> Client::_ListProfilesResponseSuccess
+                    | (:profile_active waiter_name, ?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_ListProfilesResponseSuccess
+    end
+  end
+end
+

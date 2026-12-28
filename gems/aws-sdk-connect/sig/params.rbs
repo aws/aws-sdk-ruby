@@ -964,9 +964,11 @@ module Aws
       type after_contact_work_config_per_channel = {
       channel: ("VOICE" | "CHAT" | "TASK" | "EMAIL"),
       after_contact_work_config: {
+        after_contact_work_mode: ("ON" | "OFF" | "ON_DEMAND")?,
         after_contact_work_time_limit: ::Integer?
       },
       agent_first_callback_after_contact_work_config: {
+        after_contact_work_mode: ("ON" | "OFF" | "ON_DEMAND")?,
         after_contact_work_time_limit: ::Integer?
       }?
     }

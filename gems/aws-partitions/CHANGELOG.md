@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.1328.0 (2026-12-28)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::KiroAdmin`.
+
 1.1327.0 (2026-12-23)
 ------------------
 

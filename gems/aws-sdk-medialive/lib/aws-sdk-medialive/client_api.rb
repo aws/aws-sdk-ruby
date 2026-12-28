@@ -35,6 +35,17 @@ module Aws::MediaLive
     Ac3LfeFilter = Shapes::StringShape.new(name: 'Ac3LfeFilter')
     Ac3MetadataControl = Shapes::StringShape.new(name: 'Ac3MetadataControl')
     Ac3Settings = Shapes::StructureShape.new(name: 'Ac3Settings')
+    Ac4Bed = Shapes::StructureShape.new(name: 'Ac4Bed')
+    Ac4BitstreamMode = Shapes::StringShape.new(name: 'Ac4BitstreamMode')
+    Ac4CenterMixLevel = Shapes::StringShape.new(name: 'Ac4CenterMixLevel')
+    Ac4CodingMode = Shapes::StringShape.new(name: 'Ac4CodingMode')
+    Ac4DrcProfile = Shapes::StringShape.new(name: 'Ac4DrcProfile')
+    Ac4HeightDownmixGain = Shapes::StringShape.new(name: 'Ac4HeightDownmixGain')
+    Ac4HeightDownmixTarget = Shapes::StringShape.new(name: 'Ac4HeightDownmixTarget')
+    Ac4Presentation = Shapes::StructureShape.new(name: 'Ac4Presentation')
+    Ac4Settings = Shapes::StructureShape.new(name: 'Ac4Settings')
+    Ac4StereoDownmix = Shapes::StringShape.new(name: 'Ac4StereoDownmix')
+    Ac4SurroundMixLevel = Shapes::StringShape.new(name: 'Ac4SurroundMixLevel')
     AcceptHeader = Shapes::StringShape.new(name: 'AcceptHeader')
     AcceptInputDeviceTransferRequest = Shapes::StructureShape.new(name: 'AcceptInputDeviceTransferRequest')
     AcceptInputDeviceTransferResponse = Shapes::StructureShape.new(name: 'AcceptInputDeviceTransferResponse')
@@ -1214,6 +1225,7 @@ module Aws::MediaLive
     __integerMinNegative5Max5 = Shapes::IntegerShape.new(name: '__integerMinNegative5Max5')
     __integerMinNegative60Max6 = Shapes::IntegerShape.new(name: '__integerMinNegative60Max6')
     __integerMinNegative60Max60 = Shapes::IntegerShape.new(name: '__integerMinNegative60Max60')
+    __listOfAc4Presentation = Shapes::ListShape.new(name: '__listOfAc4Presentation')
     __listOfAdditionalDestinations = Shapes::ListShape.new(name: '__listOfAdditionalDestinations')
     __listOfAudioChannelMapping = Shapes::ListShape.new(name: '__listOfAudioChannelMapping')
     __listOfAudioDescription = Shapes::ListShape.new(name: '__listOfAudioDescription')
@@ -1402,6 +1414,30 @@ module Aws::MediaLive
     Ac3Settings.add_member(:attenuation_control, Shapes::ShapeRef.new(shape: Ac3AttenuationControl, location_name: "attenuationControl"))
     Ac3Settings.struct_class = Types::Ac3Settings
 
+    Ac4Bed.add_member(:bitstream_mode, Shapes::ShapeRef.new(shape: Ac4BitstreamMode, location_name: "bitstreamMode"))
+    Ac4Bed.add_member(:coding_mode, Shapes::ShapeRef.new(shape: Ac4CodingMode, location_name: "codingMode"))
+    Ac4Bed.struct_class = Types::Ac4Bed
+
+    Ac4Presentation.add_member(:bed, Shapes::ShapeRef.new(shape: Ac4Bed, location_name: "bed"))
+    Ac4Presentation.add_member(:name, Shapes::ShapeRef.new(shape: __string, location_name: "name"))
+    Ac4Presentation.struct_class = Types::Ac4Presentation
+
+    Ac4Settings.add_member(:bitrate, Shapes::ShapeRef.new(shape: __double, location_name: "bitrate"))
+    Ac4Settings.add_member(:dialogue_enhancement_max_gain, Shapes::ShapeRef.new(shape: __double, location_name: "dialogueEnhancementMaxGain"))
+    Ac4Settings.add_member(:dynamic_range_compression_flat_panel_tv, Shapes::ShapeRef.new(shape: Ac4DrcProfile, location_name: "dynamicRangeCompressionFlatPanelTv"))
+    Ac4Settings.add_member(:dynamic_range_compression_home_theater, Shapes::ShapeRef.new(shape: Ac4DrcProfile, location_name: "dynamicRangeCompressionHomeTheater"))
+    Ac4Settings.add_member(:dynamic_range_compression_portable_headphones, Shapes::ShapeRef.new(shape: Ac4DrcProfile, location_name: "dynamicRangeCompressionPortableHeadphones"))
+    Ac4Settings.add_member(:dynamic_range_compression_portable_speakers, Shapes::ShapeRef.new(shape: Ac4DrcProfile, location_name: "dynamicRangeCompressionPortableSpeakers"))
+    Ac4Settings.add_member(:height_downmix_gain, Shapes::ShapeRef.new(shape: Ac4HeightDownmixGain, location_name: "heightDownmixGain"))
+    Ac4Settings.add_member(:height_downmix_target, Shapes::ShapeRef.new(shape: Ac4HeightDownmixTarget, location_name: "heightDownmixTarget"))
+    Ac4Settings.add_member(:lo_ro_center_mix_level, Shapes::ShapeRef.new(shape: Ac4CenterMixLevel, location_name: "loRoCenterMixLevel"))
+    Ac4Settings.add_member(:lo_ro_surround_mix_level, Shapes::ShapeRef.new(shape: Ac4SurroundMixLevel, location_name: "loRoSurroundMixLevel"))
+    Ac4Settings.add_member(:lt_rt_center_mix_level, Shapes::ShapeRef.new(shape: Ac4CenterMixLevel, location_name: "ltRtCenterMixLevel"))
+    Ac4Settings.add_member(:lt_rt_surround_mix_level, Shapes::ShapeRef.new(shape: Ac4SurroundMixLevel, location_name: "ltRtSurroundMixLevel"))
+    Ac4Settings.add_member(:presentations, Shapes::ShapeRef.new(shape: __listOfAc4Presentation, location_name: "presentations"))
+    Ac4Settings.add_member(:stereo_downmix, Shapes::ShapeRef.new(shape: Ac4StereoDownmix, location_name: "stereoDownmix"))
+    Ac4Settings.struct_class = Types::Ac4Settings
+
     AcceptInputDeviceTransferRequest.add_member(:input_device_id, Shapes::ShapeRef.new(shape: __string, required: true, location: "uri", location_name: "inputDeviceId"))
     AcceptInputDeviceTransferRequest.struct_class = Types::AcceptInputDeviceTransferRequest
 
@@ -1458,6 +1494,7 @@ module Aws::MediaLive
     AudioCodecSettings.add_member(:mp_2_settings, Shapes::ShapeRef.new(shape: Mp2Settings, location_name: "mp2Settings"))
     AudioCodecSettings.add_member(:pass_through_settings, Shapes::ShapeRef.new(shape: PassThroughSettings, location_name: "passThroughSettings"))
     AudioCodecSettings.add_member(:wav_settings, Shapes::ShapeRef.new(shape: WavSettings, location_name: "wavSettings"))
+    AudioCodecSettings.add_member(:ac_4_settings, Shapes::ShapeRef.new(shape: Ac4Settings, location_name: "ac4Settings"))
     AudioCodecSettings.struct_class = Types::AudioCodecSettings
 
     AudioDescription.add_member(:audio_normalization_settings, Shapes::ShapeRef.new(shape: AudioNormalizationSettings, location_name: "audioNormalizationSettings"))
@@ -1958,6 +1995,7 @@ module Aws::MediaLive
     CmafIngestGroupSettings.struct_class = Types::CmafIngestGroupSettings
 
     CmafIngestOutputSettings.add_member(:name_modifier, Shapes::ShapeRef.new(shape: __string, location_name: "nameModifier"))
+    CmafIngestOutputSettings.add_member(:switching_set_id, Shapes::ShapeRef.new(shape: __stringMax256, location_name: "switchingSetId"))
     CmafIngestOutputSettings.struct_class = Types::CmafIngestOutputSettings
 
     CmafIngestWatermarkingSettings.add_member(:cmaf_ingest_ab_watermarker_irdeto_settings, Shapes::ShapeRef.new(shape: CmafIngestAbWatermarkerIrdetoSettings, location_name: "cmafIngestAbWatermarkerIrdetoSettings"))
@@ -6157,6 +6195,8 @@ module Aws::MediaLive
     WebvttSourceSettings.add_member(:group_id, Shapes::ShapeRef.new(shape: __stringMin1, location_name: "groupId"))
     WebvttSourceSettings.add_member(:name, Shapes::ShapeRef.new(shape: __stringMin1, location_name: "name"))
     WebvttSourceSettings.struct_class = Types::WebvttSourceSettings
+
+    __listOfAc4Presentation.member = Shapes::ShapeRef.new(shape: Ac4Presentation)
 
     __listOfAdditionalDestinations.member = Shapes::ShapeRef.new(shape: AdditionalDestinations)
 

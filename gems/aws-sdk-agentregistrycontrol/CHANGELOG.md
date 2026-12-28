@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.27.0 (2026-12-28)
+------------------
+
+* Feature - Update API parameter public documentation.
+
 1.26.0 (2026-12-22)
 ------------------
 

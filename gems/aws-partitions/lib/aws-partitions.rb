@@ -492,6 +492,7 @@ module Aws
             'KinesisVideoMedia' => 'kinesisvideo',
             'KinesisVideoSignalingChannels' => 'kinesisvideo',
             'KinesisVideoWebRTCStorage' => 'kinesisvideo',
+            'KiroAdmin' => 'q',
             'LakeFormation' => 'lakeformation',
             'Lambda' => 'lambda',
             'LambdaCore' => 'lambda',

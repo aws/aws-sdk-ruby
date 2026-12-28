@@ -220,6 +220,8 @@ module Aws
     }
 
       type motion_image_inserter = {
+      duration: ::Integer?,
+      end_time: ::String?,
       framerate: {
         framerate_denominator: ::Integer?,
         framerate_numerator: ::Integer?
@@ -330,6 +332,7 @@ module Aws
       destination: ::String?,
       destination_settings: Params::destination_settings?,
       encryption: Params::cmaf_encryption_settings?,
+      final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")?,
       fragment_length: ::Integer?,
       image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")?,
       image_based_trick_play_settings: Params::cmaf_image_based_trick_play_settings?,
@@ -394,6 +397,7 @@ module Aws
       destination: ::String?,
       destination_settings: Params::destination_settings?,
       encryption: Params::dash_iso_encryption_settings?,
+      final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")?,
       fragment_length: ::Integer?,
       hbbtv_compliance: ("HBBTV_1_5" | "NONE")?,
       image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")?,
@@ -468,6 +472,7 @@ module Aws
       destination_settings: Params::destination_settings?,
       directory_structure: ("SINGLE_DIRECTORY" | "SUBDIRECTORY_PER_STREAM")?,
       encryption: Params::hls_encryption_settings?,
+      final_segment_fill: ("DISABLED" | "BLACK" | "LAST_FRAME")?,
       image_based_trick_play: ("NONE" | "THUMBNAIL" | "THUMBNAIL_AND_FULLFRAME" | "ADVANCED" | "VARIANTS")?,
       image_based_trick_play_settings: Params::hls_image_based_trick_play_settings?,
       image_based_trick_play_variants: Array[
@@ -728,7 +733,10 @@ module Aws
 
       type mxf_settings = {
       afd_signaling: ("NO_COPY" | "COPY_FROM_VIDEO")?,
-      profile: ("D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9")?,
+      as_10_profile_settings: {
+        shim_name: ("HIGH_HD_2014")?
+      }?,
+      profile: ("D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9" | "AS10")?,
       uncompressed_audio_wrapping: ("AUTO" | "AES3")?,
       xavc_profile_settings: {
         duration_mode: ("ALLOW_ANY_DURATION" | "DROP_FRAMES_FOR_COMPLIANCE")?,
@@ -1126,6 +1134,7 @@ module Aws
     }
 
       type dynamic_multiview_settings = {
+      border_width: ::Integer?,
       enabled: ("DISABLED" | "ENABLED")?,
       regions: Array[
         {

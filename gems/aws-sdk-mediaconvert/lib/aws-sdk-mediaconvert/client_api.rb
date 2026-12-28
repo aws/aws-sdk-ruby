@@ -139,6 +139,7 @@ module Aws::MediaConvert
     CmafCodecSpecification = Shapes::StringShape.new(name: 'CmafCodecSpecification')
     CmafEncryptionSettings = Shapes::StructureShape.new(name: 'CmafEncryptionSettings')
     CmafEncryptionType = Shapes::StringShape.new(name: 'CmafEncryptionType')
+    CmafFinalSegmentFill = Shapes::StringShape.new(name: 'CmafFinalSegmentFill')
     CmafGroupSettings = Shapes::StructureShape.new(name: 'CmafGroupSettings')
     CmafImageBasedTrickPlay = Shapes::StringShape.new(name: 'CmafImageBasedTrickPlay')
     CmafImageBasedTrickPlaySettings = Shapes::StructureShape.new(name: 'CmafImageBasedTrickPlaySettings')
@@ -200,6 +201,7 @@ module Aws::MediaConvert
     DashAdaptationSetGrouping = Shapes::StringShape.new(name: 'DashAdaptationSetGrouping')
     DashAdditionalManifest = Shapes::StructureShape.new(name: 'DashAdditionalManifest')
     DashIsoEncryptionSettings = Shapes::StructureShape.new(name: 'DashIsoEncryptionSettings')
+    DashIsoFinalSegmentFill = Shapes::StringShape.new(name: 'DashIsoFinalSegmentFill')
     DashIsoGroupAudioChannelConfigSchemeIdUri = Shapes::StringShape.new(name: 'DashIsoGroupAudioChannelConfigSchemeIdUri')
     DashIsoGroupSettings = Shapes::StructureShape.new(name: 'DashIsoGroupSettings')
     DashIsoHbbtvCompliance = Shapes::StringShape.new(name: 'DashIsoHbbtvCompliance')
@@ -425,6 +427,7 @@ module Aws::MediaConvert
     HlsDirectoryStructure = Shapes::StringShape.new(name: 'HlsDirectoryStructure')
     HlsEncryptionSettings = Shapes::StructureShape.new(name: 'HlsEncryptionSettings')
     HlsEncryptionType = Shapes::StringShape.new(name: 'HlsEncryptionType')
+    HlsFinalSegmentFill = Shapes::StringShape.new(name: 'HlsFinalSegmentFill')
     HlsGroupSettings = Shapes::StructureShape.new(name: 'HlsGroupSettings')
     HlsIFrameOnlyManifest = Shapes::StringShape.new(name: 'HlsIFrameOnlyManifest')
     HlsImageBasedTrickPlay = Shapes::StringShape.new(name: 'HlsImageBasedTrickPlay')
@@ -584,6 +587,8 @@ module Aws::MediaConvert
     MultiViewInput = Shapes::StructureShape.new(name: 'MultiViewInput')
     MultiViewSettings = Shapes::StructureShape.new(name: 'MultiViewSettings')
     MxfAfdSignaling = Shapes::StringShape.new(name: 'MxfAfdSignaling')
+    MxfAs10ProfileSettings = Shapes::StructureShape.new(name: 'MxfAs10ProfileSettings')
+    MxfAs10ShimName = Shapes::StringShape.new(name: 'MxfAs10ShimName')
     MxfProfile = Shapes::StringShape.new(name: 'MxfProfile')
     MxfSettings = Shapes::StructureShape.new(name: 'MxfSettings')
     MxfUncompressedAudioWrapping = Shapes::StringShape.new(name: 'MxfUncompressedAudioWrapping')
@@ -1392,6 +1397,7 @@ module Aws::MediaConvert
     CmafGroupSettings.add_member(:destination, Shapes::ShapeRef.new(shape: __stringPatternS3, location_name: "destination"))
     CmafGroupSettings.add_member(:destination_settings, Shapes::ShapeRef.new(shape: DestinationSettings, location_name: "destinationSettings"))
     CmafGroupSettings.add_member(:encryption, Shapes::ShapeRef.new(shape: CmafEncryptionSettings, location_name: "encryption"))
+    CmafGroupSettings.add_member(:final_segment_fill, Shapes::ShapeRef.new(shape: CmafFinalSegmentFill, location_name: "finalSegmentFill"))
     CmafGroupSettings.add_member(:fragment_length, Shapes::ShapeRef.new(shape: __integerMin1Max2147483647, location_name: "fragmentLength"))
     CmafGroupSettings.add_member(:image_based_trick_play, Shapes::ShapeRef.new(shape: CmafImageBasedTrickPlay, location_name: "imageBasedTrickPlay"))
     CmafGroupSettings.add_member(:image_based_trick_play_settings, Shapes::ShapeRef.new(shape: CmafImageBasedTrickPlaySettings, location_name: "imageBasedTrickPlaySettings"))
@@ -1596,6 +1602,7 @@ module Aws::MediaConvert
     DashIsoGroupSettings.add_member(:destination, Shapes::ShapeRef.new(shape: __stringPatternS3, location_name: "destination"))
     DashIsoGroupSettings.add_member(:destination_settings, Shapes::ShapeRef.new(shape: DestinationSettings, location_name: "destinationSettings"))
     DashIsoGroupSettings.add_member(:encryption, Shapes::ShapeRef.new(shape: DashIsoEncryptionSettings, location_name: "encryption"))
+    DashIsoGroupSettings.add_member(:final_segment_fill, Shapes::ShapeRef.new(shape: DashIsoFinalSegmentFill, location_name: "finalSegmentFill"))
     DashIsoGroupSettings.add_member(:fragment_length, Shapes::ShapeRef.new(shape: __integerMin1Max2147483647, location_name: "fragmentLength"))
     DashIsoGroupSettings.add_member(:hbbtv_compliance, Shapes::ShapeRef.new(shape: DashIsoHbbtvCompliance, location_name: "hbbtvCompliance"))
     DashIsoGroupSettings.add_member(:image_based_trick_play, Shapes::ShapeRef.new(shape: DashIsoImageBasedTrickPlay, location_name: "imageBasedTrickPlay"))
@@ -1762,6 +1769,7 @@ module Aws::MediaConvert
     DynamicAudioSelector.add_member(:selector_type, Shapes::ShapeRef.new(shape: DynamicAudioSelectorType, location_name: "selectorType"))
     DynamicAudioSelector.struct_class = Types::DynamicAudioSelector
 
+    DynamicMultiviewSettings.add_member(:border_width, Shapes::ShapeRef.new(shape: __integerMin0Max100, location_name: "borderWidth"))
     DynamicMultiviewSettings.add_member(:enabled, Shapes::ShapeRef.new(shape: DynamicMultiviewSettingsEnabled, location_name: "enabled"))
     DynamicMultiviewSettings.add_member(:regions, Shapes::ShapeRef.new(shape: __listOfRectangle, location_name: "regions"))
     DynamicMultiviewSettings.struct_class = Types::DynamicMultiviewSettings
@@ -2109,6 +2117,7 @@ module Aws::MediaConvert
     HlsGroupSettings.add_member(:destination_settings, Shapes::ShapeRef.new(shape: DestinationSettings, location_name: "destinationSettings"))
     HlsGroupSettings.add_member(:directory_structure, Shapes::ShapeRef.new(shape: HlsDirectoryStructure, location_name: "directoryStructure"))
     HlsGroupSettings.add_member(:encryption, Shapes::ShapeRef.new(shape: HlsEncryptionSettings, location_name: "encryption"))
+    HlsGroupSettings.add_member(:final_segment_fill, Shapes::ShapeRef.new(shape: HlsFinalSegmentFill, location_name: "finalSegmentFill"))
     HlsGroupSettings.add_member(:image_based_trick_play, Shapes::ShapeRef.new(shape: HlsImageBasedTrickPlay, location_name: "imageBasedTrickPlay"))
     HlsGroupSettings.add_member(:image_based_trick_play_settings, Shapes::ShapeRef.new(shape: HlsImageBasedTrickPlaySettings, location_name: "imageBasedTrickPlaySettings"))
     HlsGroupSettings.add_member(:image_based_trick_play_variants, Shapes::ShapeRef.new(shape: __listOfHlsImageBasedTrickPlayVariant, location_name: "imageBasedTrickPlayVariants"))
@@ -2544,6 +2553,8 @@ module Aws::MediaConvert
     MinTopRenditionSize.add_member(:width, Shapes::ShapeRef.new(shape: __integerMin32Max8192, location_name: "width"))
     MinTopRenditionSize.struct_class = Types::MinTopRenditionSize
 
+    MotionImageInserter.add_member(:duration, Shapes::ShapeRef.new(shape: __integerMin1Max2147483647, location_name: "duration"))
+    MotionImageInserter.add_member(:end_time, Shapes::ShapeRef.new(shape: __stringMin11Max11Pattern01D20305D205D, location_name: "endTime"))
     MotionImageInserter.add_member(:framerate, Shapes::ShapeRef.new(shape: MotionImageInsertionFramerate, location_name: "framerate"))
     MotionImageInserter.add_member(:input, Shapes::ShapeRef.new(shape: __stringMin14PatternS3Mov09PngHttpsMov09Png, location_name: "input"))
     MotionImageInserter.add_member(:insertion_mode, Shapes::ShapeRef.new(shape: MotionImageInsertionMode, location_name: "insertionMode"))
@@ -2669,7 +2680,11 @@ module Aws::MediaConvert
     MultiViewSettings.add_member(:input, Shapes::ShapeRef.new(shape: MultiViewInput, location_name: "input"))
     MultiViewSettings.struct_class = Types::MultiViewSettings
 
+    MxfAs10ProfileSettings.add_member(:shim_name, Shapes::ShapeRef.new(shape: MxfAs10ShimName, location_name: "shimName"))
+    MxfAs10ProfileSettings.struct_class = Types::MxfAs10ProfileSettings
+
     MxfSettings.add_member(:afd_signaling, Shapes::ShapeRef.new(shape: MxfAfdSignaling, location_name: "afdSignaling"))
+    MxfSettings.add_member(:as_10_profile_settings, Shapes::ShapeRef.new(shape: MxfAs10ProfileSettings, location_name: "as10ProfileSettings"))
     MxfSettings.add_member(:profile, Shapes::ShapeRef.new(shape: MxfProfile, location_name: "profile"))
     MxfSettings.add_member(:uncompressed_audio_wrapping, Shapes::ShapeRef.new(shape: MxfUncompressedAudioWrapping, location_name: "uncompressedAudioWrapping"))
     MxfSettings.add_member(:xavc_profile_settings, Shapes::ShapeRef.new(shape: MxfXavcProfileSettings, location_name: "xavcProfileSettings"))

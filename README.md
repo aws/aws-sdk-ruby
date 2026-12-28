@@ -740,6 +740,7 @@ RubyGems.org page under "LINKS" section.
 | Inspector Scan                                        | Aws::InspectorScan                       | aws-sdk-inspectorscan                       | 2023-08-08  |
 | Inspector2                                            | Aws::Inspector2                          | aws-sdk-inspector2                          | 2020-06-08  |
 | Interconnect                                          | Aws::Interconnect                        | aws-sdk-interconnect                        | 2022-07-26  |
+| Kiro Admin                                            | Aws::KiroAdmin                           | aws-sdk-kiroadmin                           | 2025-01-12  |
 | Lambda MicroVMs                                       | Aws::LambdaMicrovms                      | aws-sdk-lambdamicrovms                      | 2025-09-09  |
 | Lambda Web                                            | Aws::LambdaWeb                           | aws-sdk-lambdaweb                           | 2025-03-07  |
 | MailManager                                           | Aws::MailManager                         | aws-sdk-mailmanager                         | 2023-10-17  |

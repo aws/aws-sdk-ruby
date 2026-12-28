@@ -1154,7 +1154,10 @@ module Aws::MediaConvert
     #         },
     #         mxf_settings: {
     #           afd_signaling: "NO_COPY", # accepts NO_COPY, COPY_FROM_VIDEO
-    #           profile: "D_10", # accepts D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9
+    #           as_10_profile_settings: {
+    #             shim_name: "HIGH_HD_2014", # accepts HIGH_HD_2014
+    #           },
+    #           profile: "D_10", # accepts D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9, AS10
     #           uncompressed_audio_wrapping: "AUTO", # accepts AUTO, AES3
     #           xavc_profile_settings: {
     #             duration_mode: "ALLOW_ANY_DURATION", # accepts ALLOW_ANY_DURATION, DROP_FRAMES_FOR_COMPLIANCE
@@ -1509,6 +1512,7 @@ module Aws::MediaConvert
     #         },
     #         drop_frame_timecode: "DISABLED", # accepts DISABLED, ENABLED
     #         dynamic_multiview_settings: {
+    #           border_width: 1,
     #           enabled: "DISABLED", # accepts DISABLED, ENABLED
     #           regions: [
     #             {
@@ -1991,7 +1995,8 @@ module Aws::MediaConvert
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_scheme_id_uri #=> String
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_value #=> String
     #   resp.preset.settings.container_settings.mxf_settings.afd_signaling #=> String, one of "NO_COPY", "COPY_FROM_VIDEO"
-    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9"
+    #   resp.preset.settings.container_settings.mxf_settings.as_10_profile_settings.shim_name #=> String, one of "HIGH_HD_2014"
+    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9", "AS10"
     #   resp.preset.settings.container_settings.mxf_settings.uncompressed_audio_wrapping #=> String, one of "AUTO", "AES3"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.duration_mode #=> String, one of "ALLOW_ANY_DURATION", "DROP_FRAMES_FOR_COMPLIANCE"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.max_anc_data_size #=> Integer
@@ -2293,6 +2298,7 @@ module Aws::MediaConvert
     #   resp.preset.settings.video_description.crop.x #=> Integer
     #   resp.preset.settings.video_description.crop.y #=> Integer
     #   resp.preset.settings.video_description.drop_frame_timecode #=> String, one of "DISABLED", "ENABLED"
+    #   resp.preset.settings.video_description.dynamic_multiview_settings.border_width #=> Integer
     #   resp.preset.settings.video_description.dynamic_multiview_settings.enabled #=> String, one of "DISABLED", "ENABLED"
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions #=> Array
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions[0].height #=> Integer
@@ -3128,7 +3134,8 @@ module Aws::MediaConvert
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_scheme_id_uri #=> String
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_value #=> String
     #   resp.preset.settings.container_settings.mxf_settings.afd_signaling #=> String, one of "NO_COPY", "COPY_FROM_VIDEO"
-    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9"
+    #   resp.preset.settings.container_settings.mxf_settings.as_10_profile_settings.shim_name #=> String, one of "HIGH_HD_2014"
+    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9", "AS10"
     #   resp.preset.settings.container_settings.mxf_settings.uncompressed_audio_wrapping #=> String, one of "AUTO", "AES3"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.duration_mode #=> String, one of "ALLOW_ANY_DURATION", "DROP_FRAMES_FOR_COMPLIANCE"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.max_anc_data_size #=> Integer
@@ -3430,6 +3437,7 @@ module Aws::MediaConvert
     #   resp.preset.settings.video_description.crop.x #=> Integer
     #   resp.preset.settings.video_description.crop.y #=> Integer
     #   resp.preset.settings.video_description.drop_frame_timecode #=> String, one of "DISABLED", "ENABLED"
+    #   resp.preset.settings.video_description.dynamic_multiview_settings.border_width #=> Integer
     #   resp.preset.settings.video_description.dynamic_multiview_settings.enabled #=> String, one of "DISABLED", "ENABLED"
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions #=> Array
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions[0].height #=> Integer
@@ -4074,7 +4082,8 @@ module Aws::MediaConvert
     #   resp.presets[0].settings.container_settings.mpd_settings.timed_metadata_scheme_id_uri #=> String
     #   resp.presets[0].settings.container_settings.mpd_settings.timed_metadata_value #=> String
     #   resp.presets[0].settings.container_settings.mxf_settings.afd_signaling #=> String, one of "NO_COPY", "COPY_FROM_VIDEO"
-    #   resp.presets[0].settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9"
+    #   resp.presets[0].settings.container_settings.mxf_settings.as_10_profile_settings.shim_name #=> String, one of "HIGH_HD_2014"
+    #   resp.presets[0].settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9", "AS10"
     #   resp.presets[0].settings.container_settings.mxf_settings.uncompressed_audio_wrapping #=> String, one of "AUTO", "AES3"
     #   resp.presets[0].settings.container_settings.mxf_settings.xavc_profile_settings.duration_mode #=> String, one of "ALLOW_ANY_DURATION", "DROP_FRAMES_FOR_COMPLIANCE"
     #   resp.presets[0].settings.container_settings.mxf_settings.xavc_profile_settings.max_anc_data_size #=> Integer
@@ -4376,6 +4385,7 @@ module Aws::MediaConvert
     #   resp.presets[0].settings.video_description.crop.x #=> Integer
     #   resp.presets[0].settings.video_description.crop.y #=> Integer
     #   resp.presets[0].settings.video_description.drop_frame_timecode #=> String, one of "DISABLED", "ENABLED"
+    #   resp.presets[0].settings.video_description.dynamic_multiview_settings.border_width #=> Integer
     #   resp.presets[0].settings.video_description.dynamic_multiview_settings.enabled #=> String, one of "DISABLED", "ENABLED"
     #   resp.presets[0].settings.video_description.dynamic_multiview_settings.regions #=> Array
     #   resp.presets[0].settings.video_description.dynamic_multiview_settings.regions[0].height #=> Integer
@@ -5462,7 +5472,10 @@ module Aws::MediaConvert
     #         },
     #         mxf_settings: {
     #           afd_signaling: "NO_COPY", # accepts NO_COPY, COPY_FROM_VIDEO
-    #           profile: "D_10", # accepts D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9
+    #           as_10_profile_settings: {
+    #             shim_name: "HIGH_HD_2014", # accepts HIGH_HD_2014
+    #           },
+    #           profile: "D_10", # accepts D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9, AS10
     #           uncompressed_audio_wrapping: "AUTO", # accepts AUTO, AES3
     #           xavc_profile_settings: {
     #             duration_mode: "ALLOW_ANY_DURATION", # accepts ALLOW_ANY_DURATION, DROP_FRAMES_FOR_COMPLIANCE
@@ -5817,6 +5830,7 @@ module Aws::MediaConvert
     #         },
     #         drop_frame_timecode: "DISABLED", # accepts DISABLED, ENABLED
     #         dynamic_multiview_settings: {
+    #           border_width: 1,
     #           enabled: "DISABLED", # accepts DISABLED, ENABLED
     #           regions: [
     #             {
@@ -6296,7 +6310,8 @@ module Aws::MediaConvert
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_scheme_id_uri #=> String
     #   resp.preset.settings.container_settings.mpd_settings.timed_metadata_value #=> String
     #   resp.preset.settings.container_settings.mxf_settings.afd_signaling #=> String, one of "NO_COPY", "COPY_FROM_VIDEO"
-    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9"
+    #   resp.preset.settings.container_settings.mxf_settings.as_10_profile_settings.shim_name #=> String, one of "HIGH_HD_2014"
+    #   resp.preset.settings.container_settings.mxf_settings.profile #=> String, one of "D_10", "XDCAM", "OP1A", "XAVC", "XDCAM_RDD9", "AS10"
     #   resp.preset.settings.container_settings.mxf_settings.uncompressed_audio_wrapping #=> String, one of "AUTO", "AES3"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.duration_mode #=> String, one of "ALLOW_ANY_DURATION", "DROP_FRAMES_FOR_COMPLIANCE"
     #   resp.preset.settings.container_settings.mxf_settings.xavc_profile_settings.max_anc_data_size #=> Integer
@@ -6598,6 +6613,7 @@ module Aws::MediaConvert
     #   resp.preset.settings.video_description.crop.x #=> Integer
     #   resp.preset.settings.video_description.crop.y #=> Integer
     #   resp.preset.settings.video_description.drop_frame_timecode #=> String, one of "DISABLED", "ENABLED"
+    #   resp.preset.settings.video_description.dynamic_multiview_settings.border_width #=> Integer
     #   resp.preset.settings.video_description.dynamic_multiview_settings.enabled #=> String, one of "DISABLED", "ENABLED"
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions #=> Array
     #   resp.preset.settings.video_description.dynamic_multiview_settings.regions[0].height #=> Integer
@@ -6802,7 +6818,7 @@ module Aws::MediaConvert
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mediaconvert'
-      context[:gem_version] = '1.212.0'
+      context[:gem_version] = '1.213.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 
