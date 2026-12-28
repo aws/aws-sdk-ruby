@@ -29,11 +29,13 @@ module Aws::CodeCatalyst
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        use_fips: config.use_fips_endpoint,
-        region: config.region,
-        endpoint: config.endpoint,
-      }.compact)
+
+      instance = allocate
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.region = config.region
+      instance.endpoint = config.endpoint
+      instance
     end
   end
 end

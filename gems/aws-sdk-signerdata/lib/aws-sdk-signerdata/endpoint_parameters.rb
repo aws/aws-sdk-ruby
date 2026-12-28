@@ -35,12 +35,16 @@ module Aws::SignerData
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        region: config.region,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        endpoint: config.endpoint,
-      }.compact)
+
+      instance = allocate
+      instance.region = config.region
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      raise ArgumentError, "missing required parameter: :region" if instance.region.nil?
+      instance
     end
   end
 end

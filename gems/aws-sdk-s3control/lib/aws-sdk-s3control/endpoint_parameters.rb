@@ -602,13 +602,22 @@ module Aws::S3Control
           {}
         end
 
-      new({
-        region: config.region,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        endpoint: config.endpoint,
-        use_arn_region: config.s3_use_arn_region,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.account_id = operation_params[:account_id]
+      instance.requires_account_id = operation_params[:requires_account_id]
+      instance.outpost_id = operation_params[:outpost_id]
+      instance.bucket = operation_params[:bucket]
+      instance.access_point_name = operation_params[:access_point_name]
+      instance.use_arn_region = config.s3_use_arn_region
+      instance.resource_arn = operation_params[:resource_arn]
+      instance.use_s3_express_control_endpoint = operation_params[:use_s3_express_control_endpoint]
+      instance
     end
   end
 end

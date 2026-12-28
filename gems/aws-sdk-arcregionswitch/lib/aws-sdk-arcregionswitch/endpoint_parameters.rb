@@ -77,11 +77,13 @@ module Aws::ARCRegionswitch
           {}
         end
 
-      new({
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        region: config.region,
-      }.merge(operation_params).compact)
+      instance = allocate
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.region = config.region
+      instance.use_control_plane_endpoint = operation_params[:use_control_plane_endpoint]
+      instance
     end
   end
 end

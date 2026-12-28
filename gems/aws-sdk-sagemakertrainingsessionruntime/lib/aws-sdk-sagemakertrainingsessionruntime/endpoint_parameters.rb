@@ -29,11 +29,13 @@ module Aws::SageMakerTrainingSessionRuntime
     # @api private
     def self.create(context)
       config = context.config
-      new({
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        region: config.region,
-      }.compact)
+
+      instance = allocate
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.region = config.region
+      instance
     end
   end
 end

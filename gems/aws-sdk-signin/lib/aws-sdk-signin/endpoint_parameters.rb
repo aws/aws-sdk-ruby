@@ -95,12 +95,16 @@ module Aws::Signin
           {}
         end
 
-      new({
-        use_dual_stack: config.use_dualstack_endpoint,
-        use_fips: config.use_fips_endpoint,
-        endpoint: config.endpoint,
-        region: config.region,
-      }.merge(operation_params).compact)
+      instance = allocate
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      instance.endpoint = config.endpoint
+      instance.region = config.region
+      instance.is_control_plane = operation_params[:is_control_plane]
+      instance.is_o_auth_endpoint = operation_params[:is_o_auth_endpoint]
+      instance
     end
   end
 end

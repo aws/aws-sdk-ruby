@@ -109,14 +109,18 @@ module Aws::EventBridgeV2
           {}
         end
 
-      new({
-        region: config.region,
-        endpoint: config.endpoint,
-        use_fips: config.use_fips_endpoint,
-        use_dual_stack: config.use_dualstack_endpoint,
-        account_id: config.credentials_provider.identity.account_id,
-        account_id_endpoint_mode: config.account_id_endpoint_mode,
-      }.merge(operation_params).compact)
+      instance = allocate
+      instance.region = config.region
+      instance.endpoint = config.endpoint
+      value = config.use_fips_endpoint
+      instance.use_fips = value.nil? ? false : value
+      value = config.use_dualstack_endpoint
+      instance.use_dual_stack = value.nil? ? false : value
+      instance.account_id = config.credentials_provider.identity.account_id
+      instance.event_bus_arn = operation_params[:event_bus_arn]
+      instance.account_id_endpoint_mode = config.account_id_endpoint_mode
+      raise ArgumentError, "missing required parameter: :region" if instance.region.nil?
+      instance
     end
   end
 end
