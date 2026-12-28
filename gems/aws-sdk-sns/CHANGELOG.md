@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Raise `ArgumentError` in `MessageVerifier` when its `:http_proxy` option or the `http_proxy` environment variable uses the `https` scheme, which it does not support, instead of downloading the signing certificate through that proxy without TLS.
+
 1.137.0 (2026-12-22)
 ------------------
 

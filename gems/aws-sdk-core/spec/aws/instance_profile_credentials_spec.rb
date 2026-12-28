@@ -190,6 +190,20 @@ module Aws
       end
     end
 
+    describe 'with an https proxy in the environment' do
+      it 'raises MissingCredentialsError without making a request' do
+        ENV['http_proxy'] = 'https://u:p@127.0.0.1:9'
+        token_stub = stub_request(:put, ipv4_endpoint_token_path)
+          .to_return(status: 200, body: 'mytoken')
+        path_stub = stub_request(:get, ipv4_endpoint + path)
+          .to_return(status: 200, body: "profile-name\n")
+        expect { InstanceProfileCredentials.new(backoff: 0) }
+          .to raise_error(Aws::Errors::MissingCredentialsError)
+        expect(token_stub).not_to have_been_requested
+        expect(path_stub).not_to have_been_requested
+      end
+    end
+
     describe 'can fail over to insecure flow' do
       let(:expiration) { Time.now.utc + 3600 }
 

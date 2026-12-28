@@ -154,10 +154,29 @@ HqOUdKigPDHYLRo=
         end
 
         it 'can use a configured :http_proxy' do
-          proxy_url = 'https://peccy:password@amazonaws.com:12345'
+          proxy_url = 'http://peccy:password@amazonaws.com:12345'
           verifier = MessageVerifier.new(http_proxy: proxy_url)
           verifier.authenticate!(message_SHA1)
           expect(a_request(:get, signing_cert_url)).to have_been_made
+        end
+
+        it 'raises ArgumentError for an https :http_proxy without a request' do
+          proxy_url = 'https://peccy:password@amazonaws.com:12345'
+          verifier = MessageVerifier.new(http_proxy: proxy_url)
+          expect {
+            verifier.authenticate!(message_SHA1)
+          }.to raise_error(ArgumentError, /HTTPS proxies are not supported/)
+          expect(a_request(:get, signing_cert_url)).not_to have_been_made
+        end
+
+        it 'raises ArgumentError for an https proxy in the environment' do
+          ENV['http_proxy'] = 'https://u:p@127.0.0.1:9'
+          expect {
+            verifier.authenticate!(message_SHA1)
+          }.to raise_error(ArgumentError, /HTTPS proxies are not supported/)
+          expect(a_request(:get, signing_cert_url)).not_to have_been_made
+        ensure
+          ENV.delete('http_proxy')
         end
 
         it 'caches the pem file' do

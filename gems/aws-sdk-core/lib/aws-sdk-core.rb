@@ -51,6 +51,7 @@ module Aws
   autoload :Structure, 'aws-sdk-core/structure'
   autoload :EmptyStructure, 'aws-sdk-core/structure'
   autoload :TypeBuilder, 'aws-sdk-core/type_builder'
+  autoload :ProxyValidation, 'aws-sdk-core/proxy_validation'
   autoload :Util, 'aws-sdk-core/util'
 
   # protocols
