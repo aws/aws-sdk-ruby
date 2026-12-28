@@ -1,6 +1,10 @@
 Unreleased Changes
 ------------------
 
+* Issue - Fix caching of S3 Access Grants credentials for grants that end in `*` without a preceding `/`, such as `s3://bucket/prefix*`.
+
+* Issue - Bound CPU cost of S3 Access Grants credential cache lookups and common prefix computation for very long object keys.
+
 1.250.0 (2026-12-22)
 ------------------
 

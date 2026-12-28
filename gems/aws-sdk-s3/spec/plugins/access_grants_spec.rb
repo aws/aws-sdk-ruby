@@ -136,6 +136,33 @@ module Aws
           delete = { objects: keys.map { |key| { key: key } } }
           client.delete_objects(bucket: 'bucket', delete: delete)
         end
+
+        it 'key with very long keys' do
+          keys = ['x/a' + 'b' * 100_000, 'x/a' + 'c' * 100_000]
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'x/a', permission: 'WRITE', prefix: nil)
+          delete = { objects: keys.map { |key| { key: key } } }
+          client.delete_objects(bucket: 'bucket', delete: delete)
+        end
+
+        it 'key with identical keys' do
+          keys = %w[A/B/log.txt A/B/log.txt]
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'A/B/log.txt', permission: 'WRITE', prefix: nil)
+          delete = { objects: keys.map { |key| { key: key } } }
+          client.delete_objects(bucket: 'bucket', delete: delete)
+        end
+
+        it 'key with non-ASCII keys' do
+          keys = %w[é/ü/pathé1/log.txt é/ü/pathé2/log.txt]
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'é/ü/pathé', permission: 'WRITE', prefix: nil)
+          delete = { objects: keys.map { |key| { key: key } } }
+          client.delete_objects(bucket: 'bucket', delete: delete)
+        end
       end
 
       context 'copy_source' do
@@ -158,6 +185,31 @@ module Aws
             .to receive(:access_grants_credentials_for)
             .with(bucket: 'bucket', key: 'A/path', permission: 'READWRITE', prefix: nil)
           client.copy_object(bucket: 'bucket', key: 'A/path12/log.txt', copy_source: 'bucket/A/path34/log.txt')
+        end
+
+        it 'key with very long keys' do
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'x/a', permission: 'READWRITE', prefix: nil)
+          client.copy_object(
+            bucket: 'bucket',
+            key: 'x/a' + 'b' * 100_000,
+            copy_source: 'bucket/x/a' + 'c' * 100_000
+          )
+        end
+
+        it 'key with identical keys' do
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'A/B/log.txt', permission: 'READWRITE', prefix: nil)
+          client.copy_object(bucket: 'bucket', key: 'A/B/log.txt', copy_source: 'bucket/A/B/log.txt')
+        end
+
+        it 'key with non-ASCII keys' do
+          expect_any_instance_of(Aws::S3::AccessGrantsCredentialsProvider)
+            .to receive(:access_grants_credentials_for)
+            .with(bucket: 'bucket', key: 'é/ü/pathé', permission: 'READWRITE', prefix: nil)
+          client.copy_object(bucket: 'bucket', key: 'é/ü/pathé1/log.txt', copy_source: 'bucket/é/ü/pathé2/log.txt')
         end
       end
     end
