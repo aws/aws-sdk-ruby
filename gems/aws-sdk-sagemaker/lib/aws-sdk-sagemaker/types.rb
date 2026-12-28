@@ -5432,7 +5432,7 @@ module Aws::SageMaker
     #   @return [String]
     #
     # @!attribute [rw] node_ids
-    #   A list of EC2 instance IDs to replace with new hardware. You can
+    #   A list of EC2 instance IDs to replace with new instances. You can
     #   specify between 1 and 25 instance IDs.
     #
     #   Replace operations destroy all instance volumes (root and
@@ -5453,7 +5453,7 @@ module Aws::SageMaker
     #   @return [Array<String>]
     #
     # @!attribute [rw] node_logical_ids
-    #   A list of logical node IDs to replace with new hardware. You can
+    #   A list of logical node IDs to replace with new instances. You can
     #   specify between 1 and 25 logical node IDs.
     #
     #   The `NodeLogicalId` is a unique identifier that persists throughout
@@ -62189,6 +62189,11 @@ module Aws::SageMaker
     #   : * Accelerator: GPU
     #
     #     * NVIDIA driver version: 535
+    #
+    #   al2-ami-sagemaker-batch-gpu-580
+    #   : * Accelerator: GPU
+    #
+    #     * NVIDIA driver version: 580
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/TransformResources AWS API Documentation

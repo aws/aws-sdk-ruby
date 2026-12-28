@@ -85,6 +85,15 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class AttributedResource
+      attr_accessor identifier: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor aws_region: ::String
+      attr_accessor name: ::String
+      attr_accessor query_count: ::Integer
+      SENSITIVE: []
+    end
+
     class AvailabilitySlo
       attr_accessor target: ::Float
       SENSITIVE: []
@@ -434,6 +443,8 @@ module Aws::Resiliencehubv2
       attr_accessor query_range: Types::QueryRange
       attr_accessor criticality: ("HARD" | "SOFT" | "UNKNOWN")
       attr_accessor comment: ::String
+      attr_accessor top_attributed_resources: ::Array[Types::AttributedResource]
+      attr_accessor attributed_resource_count: ::Integer
       SENSITIVE: []
     end
 
@@ -1363,6 +1374,7 @@ module Aws::Resiliencehubv2
     class QueryDataPoint
       attr_accessor timestamp: ::Time
       attr_accessor query_count: ::Integer
+      attr_accessor attributed_resource_count: ::Integer
       SENSITIVE: []
     end
 

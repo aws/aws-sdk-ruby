@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.430.0 (2026-12-23)
+------------------
+
+* Feature - Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.
+
 1.429.0 (2026-12-22)
 ------------------
 

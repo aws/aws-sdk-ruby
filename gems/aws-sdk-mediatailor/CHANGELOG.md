@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.150.0 (2026-12-23)
+------------------
+
+* Feature - Add DASH tag processor function
+
 1.149.0 (2026-12-22)
 ------------------
 

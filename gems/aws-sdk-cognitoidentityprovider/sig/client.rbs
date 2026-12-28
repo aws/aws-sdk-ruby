@@ -378,7 +378,8 @@ module Aws
       def admin_reset_user_password: (
                                        user_pool_id: ::String,
                                        username: ::String,
-                                       ?client_metadata: Hash[::String, ::String]
+                                       ?client_metadata: Hash[::String, ::String],
+                                       ?message_action: ("SEND" | "SUPPRESS")
                                      ) -> _AdminResetUserPasswordResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AdminResetUserPasswordResponseSuccess
 
@@ -521,6 +522,18 @@ module Aws
                                       ) -> _AdminUserGlobalSignOutResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AdminUserGlobalSignOutResponseSuccess
 
+      interface _AssociateManagedLoginBrandingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateManagedLoginBrandingResponse]
+        def managed_login_branding_association: () -> Types::ManagedLoginBrandingAssociationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#associate_managed_login_branding-instance_method
+      def associate_managed_login_branding: (
+                                              user_pool_id: ::String,
+                                              managed_login_branding_id: ::String,
+                                              client_id: ::String
+                                            ) -> _AssociateManagedLoginBrandingResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateManagedLoginBrandingResponseSuccess
+
       interface _AssociateSoftwareTokenResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssociateSoftwareTokenResponse]
         def secret_code: () -> ::String
@@ -532,6 +545,18 @@ module Aws
                                       ?session: ::String
                                     ) -> _AssociateSoftwareTokenResponseSuccess
                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateSoftwareTokenResponseSuccess
+
+      interface _AssociateTermsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateTermsResponse]
+        def terms_association: () -> Types::TermsAssociationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#associate_terms-instance_method
+      def associate_terms: (
+                             user_pool_id: ::String,
+                             terms_id: ::String,
+                             client_id: ::String
+                           ) -> _AssociateTermsResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateTermsResponseSuccess
 
       interface _CancelPointInTimeRecoveryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CancelPointInTimeRecoveryResponse]
@@ -677,7 +702,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#create_managed_login_branding-instance_method
       def create_managed_login_branding: (
                                            user_pool_id: ::String,
-                                           client_id: ::String,
+                                           ?client_id: ::String,
+                                           ?managed_login_branding_name: ::String,
                                            ?use_cognito_provided_values: bool,
                                            ?settings: {
                                            },
@@ -718,7 +744,7 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#create_terms-instance_method
       def create_terms: (
                           user_pool_id: ::String,
-                          client_id: ::String,
+                          ?client_id: ::String,
                           terms_name: ::String,
                           terms_source: ("LINK"),
                           enforcement: ("NONE"),
@@ -1159,6 +1185,28 @@ module Aws
                                      ) -> _DescribeUserPoolDomainResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeUserPoolDomainResponseSuccess
 
+      interface _DisassociateManagedLoginBrandingResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateManagedLoginBrandingResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#disassociate_managed_login_branding-instance_method
+      def disassociate_managed_login_branding: (
+                                                 user_pool_id: ::String,
+                                                 managed_login_branding_id: ::String,
+                                                 client_id: ::String
+                                               ) -> _DisassociateManagedLoginBrandingResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateManagedLoginBrandingResponseSuccess
+
+      interface _DisassociateTermsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateTermsResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#disassociate_terms-instance_method
+      def disassociate_terms: (
+                                user_pool_id: ::String,
+                                terms_id: ::String,
+                                client_id: ::String
+                              ) -> _DisassociateTermsResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateTermsResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#forget_device-instance_method
       def forget_device: (
                            ?access_token: ::String,
@@ -1515,6 +1563,33 @@ module Aws
                                    ) -> _ListIdentityProvidersResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIdentityProvidersResponseSuccess
 
+      interface _ListManagedLoginBrandingAssociationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListManagedLoginBrandingAssociationsResponse]
+        def managed_login_branding_associations: () -> ::Array[Types::ManagedLoginBrandingAssociationType]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_managed_login_branding_associations-instance_method
+      def list_managed_login_branding_associations: (
+                                                      user_pool_id: ::String,
+                                                      managed_login_branding_id: ::String,
+                                                      ?max_results: ::Integer,
+                                                      ?next_token: ::String
+                                                    ) -> _ListManagedLoginBrandingAssociationsResponseSuccess
+                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListManagedLoginBrandingAssociationsResponseSuccess
+
+      interface _ListManagedLoginBrandingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListManagedLoginBrandingsResponse]
+        def managed_login_brandings: () -> ::Array[Types::ManagedLoginBrandingsDescriptionType]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_managed_login_brandings-instance_method
+      def list_managed_login_brandings: (
+                                          user_pool_id: ::String,
+                                          ?max_results: ::Integer,
+                                          ?next_token: ::String
+                                        ) -> _ListManagedLoginBrandingsResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListManagedLoginBrandingsResponseSuccess
+
       interface _ListPointInTimeRecoveriesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListPointInTimeRecoveriesResponse]
         def restorations: () -> ::Array[Types::RestorationDescriptionType]
@@ -1563,6 +1638,20 @@ module Aws
                         ?next_token: ::String
                       ) -> _ListTermsResponseSuccess
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTermsResponseSuccess
+
+      interface _ListTermsAssociationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTermsAssociationsResponse]
+        def terms_associations: () -> ::Array[Types::TermsAssociationType]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_terms_associations-instance_method
+      def list_terms_associations: (
+                                     user_pool_id: ::String,
+                                     terms_id: ::String,
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListTermsAssociationsResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTermsAssociationsResponseSuccess
 
       interface _ListUserImportJobsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListUserImportJobsResponse]
@@ -2134,6 +2223,7 @@ module Aws
       def update_managed_login_branding: (
                                            ?user_pool_id: ::String,
                                            ?managed_login_branding_id: ::String,
+                                           ?managed_login_branding_name: ::String,
                                            ?use_cognito_provided_values: bool,
                                            ?settings: {
                                            },

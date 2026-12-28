@@ -2181,6 +2181,7 @@ module Aws::MediaTailor
     #   * {Types::GetFunctionResponse#sequential_executor_configuration #sequential_executor_configuration} => Types::SequentialExecutorConfiguration
     #   * {Types::GetFunctionResponse#vast_request_configuration #vast_request_configuration} => Types::VastRequestConfiguration
     #   * {Types::GetFunctionResponse#hls_tag_processor_configuration #hls_tag_processor_configuration} => Types::HlsTagProcessorConfiguration
+    #   * {Types::GetFunctionResponse#dash_node_processor_configuration #dash_node_processor_configuration} => Types::DashNodeProcessorConfiguration
     #   * {Types::GetFunctionResponse#tags #tags} => Hash&lt;String,String&gt;
     #   * {Types::GetFunctionResponse#arn #arn} => String
     #
@@ -2193,7 +2194,7 @@ module Aws::MediaTailor
     # @example Response structure
     #
     #   resp.function_id #=> String
-    #   resp.function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR"
+    #   resp.function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR", "DASH_NODE_PROCESSOR"
     #   resp.description #=> String
     #   resp.http_request_configuration.runtime #=> String, one of "JSONATA"
     #   resp.http_request_configuration.output #=> Hash
@@ -2259,6 +2260,12 @@ module Aws::MediaTailor
     #   resp.hls_tag_processor_configuration.tag_filter #=> Array
     #   resp.hls_tag_processor_configuration.tag_filter[0] #=> String, one of "EXT-X-DATERANGE"
     #   resp.hls_tag_processor_configuration.run_condition #=> String
+    #   resp.dash_node_processor_configuration.runtime #=> String, one of "JSONATA"
+    #   resp.dash_node_processor_configuration.output #=> Hash
+    #   resp.dash_node_processor_configuration.output["__string"] #=> String
+    #   resp.dash_node_processor_configuration.node_filter #=> Array
+    #   resp.dash_node_processor_configuration.node_filter[0] #=> String, one of "EVENT_SCTE_35_BINARY", "EVENT_SCTE_35_SPLICE_INFO"
+    #   resp.dash_node_processor_configuration.run_condition #=> String
     #   resp.tags #=> Hash
     #   resp.tags["__string"] #=> String
     #   resp.arn #=> String
@@ -2681,7 +2688,7 @@ module Aws::MediaTailor
     #
     #   resp.items #=> Array
     #   resp.items[0].function_id #=> String
-    #   resp.items[0].function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR"
+    #   resp.items[0].function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR", "DASH_NODE_PROCESSOR"
     #   resp.items[0].description #=> String
     #   resp.items[0].http_request_configuration.runtime #=> String, one of "JSONATA"
     #   resp.items[0].http_request_configuration.output #=> Hash
@@ -2747,6 +2754,12 @@ module Aws::MediaTailor
     #   resp.items[0].hls_tag_processor_configuration.tag_filter #=> Array
     #   resp.items[0].hls_tag_processor_configuration.tag_filter[0] #=> String, one of "EXT-X-DATERANGE"
     #   resp.items[0].hls_tag_processor_configuration.run_condition #=> String
+    #   resp.items[0].dash_node_processor_configuration.runtime #=> String, one of "JSONATA"
+    #   resp.items[0].dash_node_processor_configuration.output #=> Hash
+    #   resp.items[0].dash_node_processor_configuration.output["__string"] #=> String
+    #   resp.items[0].dash_node_processor_configuration.node_filter #=> Array
+    #   resp.items[0].dash_node_processor_configuration.node_filter[0] #=> String, one of "EVENT_SCTE_35_BINARY", "EVENT_SCTE_35_SPLICE_INFO"
+    #   resp.items[0].dash_node_processor_configuration.run_condition #=> String
     #   resp.items[0].tags #=> Hash
     #   resp.items[0].tags["__string"] #=> String
     #   resp.items[0].arn #=> String
@@ -3285,27 +3298,30 @@ module Aws::MediaTailor
     #   The type of the function, which determines what the function can do at
     #   runtime. Valid values:
     #
-    #   * `CUSTOM_OUTPUT` – Evaluates expressions and produces output bindings
+    #   * `CUSTOM_OUTPUT` evaluates expressions and produces output bindings
     #     with no external calls.
     #
-    #   * `HTTP_REQUEST` – Makes an HTTP call to an external service and
+    #   * `HTTP_REQUEST` makes an HTTP call to an external service and
     #     evaluates output expressions that can reference the response.
     #
-    #   * `AWS_SERVICE_REQUEST` – Makes an authenticated request to a
-    #     supported AWS service API and evaluates output expressions that can
-    #     reference the response.
+    #   * `AWS_SERVICE_REQUEST` makes an authenticated request to a supported
+    #     AWS service API and evaluates output expressions that can reference
+    #     the response.
     #
-    #   * `HLS_TAG_PROCESSOR` – Reads and changes HLS tags in the origin
+    #   * `HLS_TAG_PROCESSOR` reads and changes HLS tags in the origin
     #     manifest at the `POST_ORIGIN_RESPONSE` lifecycle hook.
     #
-    #   * `VAST_REQUEST` – Calls a VAST endpoint, parses the response as VAST,
+    #   * `DASH_NODE_PROCESSOR` reads and changes nodes in a DASH origin
+    #     manifest at the `POST_ORIGIN_RESPONSE` lifecycle hook.
+    #
+    #   * `VAST_REQUEST` calls a VAST endpoint, parses the response as VAST,
     #     and makes the parsed ads available to output expressions.
     #
-    #   * `SEQUENTIAL_EXECUTOR` – Runs a sequence of child functions in order,
+    #   * `SEQUENTIAL_EXECUTOR` runs a sequence of child functions in order,
     #     passing data between steps through temporary data.
     #
-    #   * `CONCURRENT_EXECUTOR` – Runs a set of child functions in parallel,
-    #     up to a maximum concurrency, and combines their output when all
+    #   * `CONCURRENT_EXECUTOR` runs a set of child functions in parallel, up
+    #     to a maximum concurrency, and combines their output when all
     #     functions complete.
     #
     #   For more information, see [Function types and composition][1] in the
@@ -3353,6 +3369,12 @@ module Aws::MediaTailor
     #   runtime, tag filter, optional run condition, and output expressions.
     #   Required when `FunctionType` is `HLS_TAG_PROCESSOR`.
     #
+    # @option params [Types::DashNodeProcessorConfiguration] :dash_node_processor_configuration
+    #   The runtime, node filter, optional run condition, and output
+    #   expressions that define how this `DASH_NODE_PROCESSOR` function
+    #   evaluates nodes. You need to configure this when `FunctionType` is
+    #   `DASH_NODE_PROCESSOR`.
+    #
     # @option params [Hash<String,String>] :tags
     #   The tags to assign to the function. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization, access
@@ -3375,6 +3397,7 @@ module Aws::MediaTailor
     #   * {Types::PutFunctionResponse#sequential_executor_configuration #sequential_executor_configuration} => Types::SequentialExecutorConfiguration
     #   * {Types::PutFunctionResponse#vast_request_configuration #vast_request_configuration} => Types::VastRequestConfiguration
     #   * {Types::PutFunctionResponse#hls_tag_processor_configuration #hls_tag_processor_configuration} => Types::HlsTagProcessorConfiguration
+    #   * {Types::PutFunctionResponse#dash_node_processor_configuration #dash_node_processor_configuration} => Types::DashNodeProcessorConfiguration
     #   * {Types::PutFunctionResponse#tags #tags} => Hash&lt;String,String&gt;
     #   * {Types::PutFunctionResponse#arn #arn} => String
     #
@@ -3382,7 +3405,7 @@ module Aws::MediaTailor
     #
     #   resp = client.put_function({
     #     function_id: "__string", # required
-    #     function_type: "HTTP_REQUEST", # required, accepts HTTP_REQUEST, AWS_SERVICE_REQUEST, CUSTOM_OUTPUT, CONCURRENT_EXECUTOR, SEQUENTIAL_EXECUTOR, VAST_REQUEST, HLS_TAG_PROCESSOR
+    #     function_type: "HTTP_REQUEST", # required, accepts HTTP_REQUEST, AWS_SERVICE_REQUEST, CUSTOM_OUTPUT, CONCURRENT_EXECUTOR, SEQUENTIAL_EXECUTOR, VAST_REQUEST, HLS_TAG_PROCESSOR, DASH_NODE_PROCESSOR
     #     description: "__string",
     #     http_request_configuration: {
     #       runtime: "JSONATA", # required, accepts JSONATA
@@ -3483,6 +3506,14 @@ module Aws::MediaTailor
     #       tag_filter: ["EXT-X-DATERANGE"], # required, accepts EXT-X-DATERANGE
     #       run_condition: "__string",
     #     },
+    #     dash_node_processor_configuration: {
+    #       runtime: "JSONATA", # required, accepts JSONATA
+    #       output: {
+    #         "__string" => "__string",
+    #       },
+    #       node_filter: ["EVENT_SCTE_35_BINARY"], # required, accepts EVENT_SCTE_35_BINARY, EVENT_SCTE_35_SPLICE_INFO
+    #       run_condition: "__string",
+    #     },
     #     tags: {
     #       "__string" => "__string",
     #     },
@@ -3491,7 +3522,7 @@ module Aws::MediaTailor
     # @example Response structure
     #
     #   resp.function_id #=> String
-    #   resp.function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR"
+    #   resp.function_type #=> String, one of "HTTP_REQUEST", "AWS_SERVICE_REQUEST", "CUSTOM_OUTPUT", "CONCURRENT_EXECUTOR", "SEQUENTIAL_EXECUTOR", "VAST_REQUEST", "HLS_TAG_PROCESSOR", "DASH_NODE_PROCESSOR"
     #   resp.description #=> String
     #   resp.http_request_configuration.runtime #=> String, one of "JSONATA"
     #   resp.http_request_configuration.output #=> Hash
@@ -3557,6 +3588,12 @@ module Aws::MediaTailor
     #   resp.hls_tag_processor_configuration.tag_filter #=> Array
     #   resp.hls_tag_processor_configuration.tag_filter[0] #=> String, one of "EXT-X-DATERANGE"
     #   resp.hls_tag_processor_configuration.run_condition #=> String
+    #   resp.dash_node_processor_configuration.runtime #=> String, one of "JSONATA"
+    #   resp.dash_node_processor_configuration.output #=> Hash
+    #   resp.dash_node_processor_configuration.output["__string"] #=> String
+    #   resp.dash_node_processor_configuration.node_filter #=> Array
+    #   resp.dash_node_processor_configuration.node_filter[0] #=> String, one of "EVENT_SCTE_35_BINARY", "EVENT_SCTE_35_SPLICE_INFO"
+    #   resp.dash_node_processor_configuration.run_condition #=> String
     #   resp.tags #=> Hash
     #   resp.tags["__string"] #=> String
     #   resp.arn #=> String
@@ -4628,7 +4665,7 @@ module Aws::MediaTailor
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mediatailor'
-      context[:gem_version] = '1.149.0'
+      context[:gem_version] = '1.150.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

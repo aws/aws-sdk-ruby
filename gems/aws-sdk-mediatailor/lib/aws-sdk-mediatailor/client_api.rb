@@ -76,6 +76,9 @@ module Aws::MediaTailor
     CustomOutputConfiguration = Shapes::StructureShape.new(name: 'CustomOutputConfiguration')
     DashConfiguration = Shapes::StructureShape.new(name: 'DashConfiguration')
     DashConfigurationForPut = Shapes::StructureShape.new(name: 'DashConfigurationForPut')
+    DashNodeFilter = Shapes::StringShape.new(name: 'DashNodeFilter')
+    DashNodeFilterList = Shapes::ListShape.new(name: 'DashNodeFilterList')
+    DashNodeProcessorConfiguration = Shapes::StructureShape.new(name: 'DashNodeProcessorConfiguration')
     DashPlaylistSettings = Shapes::StructureShape.new(name: 'DashPlaylistSettings')
     DefaultSegmentDeliveryConfiguration = Shapes::StructureShape.new(name: 'DefaultSegmentDeliveryConfiguration')
     DeleteChannelPolicyRequest = Shapes::StructureShape.new(name: 'DeleteChannelPolicyRequest')
@@ -579,6 +582,14 @@ module Aws::MediaTailor
     DashConfigurationForPut.add_member(:origin_manifest_type, Shapes::ShapeRef.new(shape: OriginManifestType, location_name: "OriginManifestType"))
     DashConfigurationForPut.struct_class = Types::DashConfigurationForPut
 
+    DashNodeFilterList.member = Shapes::ShapeRef.new(shape: DashNodeFilter)
+
+    DashNodeProcessorConfiguration.add_member(:runtime, Shapes::ShapeRef.new(shape: RuntimeType, required: true, location_name: "Runtime"))
+    DashNodeProcessorConfiguration.add_member(:output, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "Output"))
+    DashNodeProcessorConfiguration.add_member(:node_filter, Shapes::ShapeRef.new(shape: DashNodeFilterList, required: true, location_name: "NodeFilter"))
+    DashNodeProcessorConfiguration.add_member(:run_condition, Shapes::ShapeRef.new(shape: __string, location_name: "RunCondition"))
+    DashNodeProcessorConfiguration.struct_class = Types::DashNodeProcessorConfiguration
+
     DashPlaylistSettings.add_member(:manifest_window_seconds, Shapes::ShapeRef.new(shape: __integer, location_name: "ManifestWindowSeconds"))
     DashPlaylistSettings.add_member(:min_buffer_time_seconds, Shapes::ShapeRef.new(shape: __integer, location_name: "MinBufferTimeSeconds"))
     DashPlaylistSettings.add_member(:min_update_period_seconds, Shapes::ShapeRef.new(shape: __integer, location_name: "MinUpdatePeriodSeconds"))
@@ -726,6 +737,7 @@ module Aws::MediaTailor
     Function.add_member(:sequential_executor_configuration, Shapes::ShapeRef.new(shape: SequentialExecutorConfiguration, location_name: "SequentialExecutorConfiguration"))
     Function.add_member(:vast_request_configuration, Shapes::ShapeRef.new(shape: VastRequestConfiguration, location_name: "VastRequestConfiguration"))
     Function.add_member(:hls_tag_processor_configuration, Shapes::ShapeRef.new(shape: HlsTagProcessorConfiguration, location_name: "HlsTagProcessorConfiguration"))
+    Function.add_member(:dash_node_processor_configuration, Shapes::ShapeRef.new(shape: DashNodeProcessorConfiguration, location_name: "DashNodeProcessorConfiguration"))
     Function.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     Function.add_member(:arn, Shapes::ShapeRef.new(shape: __string, location_name: "Arn"))
     Function.struct_class = Types::Function
@@ -768,6 +780,7 @@ module Aws::MediaTailor
     GetFunctionResponse.add_member(:sequential_executor_configuration, Shapes::ShapeRef.new(shape: SequentialExecutorConfiguration, location_name: "SequentialExecutorConfiguration"))
     GetFunctionResponse.add_member(:vast_request_configuration, Shapes::ShapeRef.new(shape: VastRequestConfiguration, location_name: "VastRequestConfiguration"))
     GetFunctionResponse.add_member(:hls_tag_processor_configuration, Shapes::ShapeRef.new(shape: HlsTagProcessorConfiguration, location_name: "HlsTagProcessorConfiguration"))
+    GetFunctionResponse.add_member(:dash_node_processor_configuration, Shapes::ShapeRef.new(shape: DashNodeProcessorConfiguration, location_name: "DashNodeProcessorConfiguration"))
     GetFunctionResponse.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     GetFunctionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: __string, location_name: "Arn"))
     GetFunctionResponse.struct_class = Types::GetFunctionResponse
@@ -1059,6 +1072,7 @@ module Aws::MediaTailor
     PutFunctionRequest.add_member(:sequential_executor_configuration, Shapes::ShapeRef.new(shape: SequentialExecutorConfiguration, location_name: "SequentialExecutorConfiguration"))
     PutFunctionRequest.add_member(:vast_request_configuration, Shapes::ShapeRef.new(shape: VastRequestConfiguration, location_name: "VastRequestConfiguration"))
     PutFunctionRequest.add_member(:hls_tag_processor_configuration, Shapes::ShapeRef.new(shape: HlsTagProcessorConfiguration, location_name: "HlsTagProcessorConfiguration"))
+    PutFunctionRequest.add_member(:dash_node_processor_configuration, Shapes::ShapeRef.new(shape: DashNodeProcessorConfiguration, location_name: "DashNodeProcessorConfiguration"))
     PutFunctionRequest.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     PutFunctionRequest.struct_class = Types::PutFunctionRequest
 
@@ -1072,6 +1086,7 @@ module Aws::MediaTailor
     PutFunctionResponse.add_member(:sequential_executor_configuration, Shapes::ShapeRef.new(shape: SequentialExecutorConfiguration, location_name: "SequentialExecutorConfiguration"))
     PutFunctionResponse.add_member(:vast_request_configuration, Shapes::ShapeRef.new(shape: VastRequestConfiguration, location_name: "VastRequestConfiguration"))
     PutFunctionResponse.add_member(:hls_tag_processor_configuration, Shapes::ShapeRef.new(shape: HlsTagProcessorConfiguration, location_name: "HlsTagProcessorConfiguration"))
+    PutFunctionResponse.add_member(:dash_node_processor_configuration, Shapes::ShapeRef.new(shape: DashNodeProcessorConfiguration, location_name: "DashNodeProcessorConfiguration"))
     PutFunctionResponse.add_member(:tags, Shapes::ShapeRef.new(shape: __mapOf__string, location_name: "tags"))
     PutFunctionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: __string, location_name: "Arn"))
     PutFunctionResponse.struct_class = Types::PutFunctionResponse

@@ -306,6 +306,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor user_pool_id: ::String
       attr_accessor username: ::String
       attr_accessor client_metadata: ::Hash[::String, ::String]
+      attr_accessor message_action: ("SEND" | "SUPPRESS")
       SENSITIVE: [:username]
     end
 
@@ -453,6 +454,18 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class AssociateManagedLoginBrandingRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor managed_login_branding_id: ::String
+      attr_accessor client_id: ::String
+      SENSITIVE: [:client_id]
+    end
+
+    class AssociateManagedLoginBrandingResponse
+      attr_accessor managed_login_branding_association: Types::ManagedLoginBrandingAssociationType
+      SENSITIVE: []
+    end
+
     class AssociateSoftwareTokenRequest
       attr_accessor access_token: ::String
       attr_accessor session: ::String
@@ -463,6 +476,18 @@ module Aws::CognitoIdentityProvider
       attr_accessor secret_code: ::String
       attr_accessor session: ::String
       SENSITIVE: [:secret_code, :session]
+    end
+
+    class AssociateTermsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor terms_id: ::String
+      attr_accessor client_id: ::String
+      SENSITIVE: [:client_id]
+    end
+
+    class AssociateTermsResponse
+      attr_accessor terms_association: Types::TermsAssociationType
+      SENSITIVE: []
     end
 
     class AttributeType
@@ -722,10 +747,11 @@ module Aws::CognitoIdentityProvider
     class CreateManagedLoginBrandingRequest
       attr_accessor user_pool_id: ::String
       attr_accessor client_id: ::String
+      attr_accessor managed_login_branding_name: ::String
       attr_accessor use_cognito_provided_values: bool
       attr_accessor settings: untyped
       attr_accessor assets: ::Array[Types::AssetType]
-      SENSITIVE: [:client_id]
+      SENSITIVE: []
     end
 
     class CreateManagedLoginBrandingResponse
@@ -753,7 +779,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor terms_source: ("LINK")
       attr_accessor enforcement: ("NONE")
       attr_accessor links: ::Hash[::String, ::String]
-      SENSITIVE: [:client_id]
+      SENSITIVE: []
     end
 
     class CreateTermsResponse
@@ -1171,6 +1197,26 @@ module Aws::CognitoIdentityProvider
       attr_accessor device_last_modified_date: ::Time
       attr_accessor device_last_authenticated_date: ::Time
       SENSITIVE: []
+    end
+
+    class DisassociateManagedLoginBrandingRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor managed_login_branding_id: ::String
+      attr_accessor client_id: ::String
+      SENSITIVE: [:client_id]
+    end
+
+    class DisassociateManagedLoginBrandingResponse < Aws::EmptyStructure
+    end
+
+    class DisassociateTermsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor terms_id: ::String
+      attr_accessor client_id: ::String
+      SENSITIVE: [:client_id]
+    end
+
+    class DisassociateTermsResponse < Aws::EmptyStructure
     end
 
     class DomainDescriptionType
@@ -1759,6 +1805,33 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class ListManagedLoginBrandingAssociationsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor managed_login_branding_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListManagedLoginBrandingAssociationsResponse
+      attr_accessor managed_login_branding_associations: ::Array[Types::ManagedLoginBrandingAssociationType]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListManagedLoginBrandingsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListManagedLoginBrandingsResponse
+      attr_accessor managed_login_brandings: ::Array[Types::ManagedLoginBrandingsDescriptionType]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListPointInTimeRecoveriesRequest
       attr_accessor user_pool_id: ::String
       attr_accessor next_token: ::String
@@ -1792,6 +1865,20 @@ module Aws::CognitoIdentityProvider
 
     class ListTagsForResourceResponse
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ListTermsAssociationsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor terms_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTermsAssociationsResponse
+      attr_accessor terms_associations: ::Array[Types::TermsAssociationType]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
@@ -1952,6 +2039,14 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class ManagedLoginBrandingAssociationType
+      attr_accessor user_pool_id: ::String
+      attr_accessor managed_login_branding_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor creation_date: ::Time
+      SENSITIVE: [:client_id]
+    end
+
     class ManagedLoginBrandingExistsException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1959,10 +2054,21 @@ module Aws::CognitoIdentityProvider
 
     class ManagedLoginBrandingType
       attr_accessor managed_login_branding_id: ::String
+      attr_accessor managed_login_branding_name: ::String
       attr_accessor user_pool_id: ::String
       attr_accessor use_cognito_provided_values: bool
       attr_accessor settings: untyped
       attr_accessor assets: ::Array[Types::AssetType]
+      attr_accessor creation_date: ::Time
+      attr_accessor last_modified_date: ::Time
+      SENSITIVE: []
+    end
+
+    class ManagedLoginBrandingsDescriptionType
+      attr_accessor managed_login_branding_id: ::String
+      attr_accessor managed_login_branding_name: ::String
+      attr_accessor user_pool_id: ::String
+      attr_accessor use_cognito_provided_values: bool
       attr_accessor creation_date: ::Time
       attr_accessor last_modified_date: ::Time
       SENSITIVE: []
@@ -2471,6 +2577,14 @@ module Aws::CognitoIdentityProvider
     class TagResourceResponse < Aws::EmptyStructure
     end
 
+    class TermsAssociationType
+      attr_accessor user_pool_id: ::String
+      attr_accessor terms_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor creation_date: ::Time
+      SENSITIVE: [:client_id]
+    end
+
     class TermsDescriptionType
       attr_accessor terms_id: ::String
       attr_accessor terms_name: ::String
@@ -2495,7 +2609,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor links: ::Hash[::String, ::String]
       attr_accessor creation_date: ::Time
       attr_accessor last_modified_date: ::Time
-      SENSITIVE: [:client_id]
+      SENSITIVE: []
     end
 
     class TierChangeNotAllowedException
@@ -2650,6 +2764,7 @@ module Aws::CognitoIdentityProvider
     class UpdateManagedLoginBrandingRequest
       attr_accessor user_pool_id: ::String
       attr_accessor managed_login_branding_id: ::String
+      attr_accessor managed_login_branding_name: ::String
       attr_accessor use_cognito_provided_values: bool
       attr_accessor settings: untyped
       attr_accessor assets: ::Array[Types::AssetType]

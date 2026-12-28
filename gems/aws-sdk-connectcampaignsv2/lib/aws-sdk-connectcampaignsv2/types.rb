@@ -274,13 +274,18 @@ module Aws::ConnectCampaignsV2
     #   WhatsApp Channel Subtype config
     #   @return [Types::WhatsAppChannelSubtypeConfig]
     #
+    # @!attribute [rw] task
+    #   Task Channel Subtype config
+    #   @return [Types::TaskChannelSubtypeConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/ChannelSubtypeConfig AWS API Documentation
     #
     class ChannelSubtypeConfig < Struct.new(
       :telephony,
       :sms,
       :email,
-      :whats_app)
+      :whats_app,
+      :task)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -305,6 +310,10 @@ module Aws::ConnectCampaignsV2
     #   Parameters for the WhatsApp Channel Subtype
     #   @return [Types::WhatsAppChannelSubtypeParameters]
     #
+    # @!attribute [rw] task
+    #   Parameters for the Task Channel Subtype
+    #   @return [Types::TaskChannelSubtypeParameters]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/ChannelSubtypeParameters AWS API Documentation
     #
     class ChannelSubtypeParameters < Struct.new(
@@ -312,6 +321,7 @@ module Aws::ConnectCampaignsV2
       :sms,
       :email,
       :whats_app,
+      :task,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -321,6 +331,7 @@ module Aws::ConnectCampaignsV2
       class Sms < ChannelSubtypeParameters; end
       class Email < ChannelSubtypeParameters; end
       class WhatsApp < ChannelSubtypeParameters; end
+      class Task < ChannelSubtypeParameters; end
       class Unknown < ChannelSubtypeParameters; end
     end
 
@@ -2012,6 +2023,31 @@ module Aws::ConnectCampaignsV2
       include Aws::Structure
     end
 
+    # A segment attribute value. valueMap enables nested values such as
+    # ContactExpiry.ExpiryDuration.
+    #
+    # @!attribute [rw] value_string
+    #   A string value.
+    #   @return [String]
+    #
+    # @!attribute [rw] value_integer
+    #   An integer value, e.g. ContactExpiry.ExpiryDuration in minutes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] value_map
+    #   A nested map of segment attribute values.
+    #   @return [Hash<String,Types::SegmentAttributeValue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/SegmentAttributeValue AWS API Documentation
+    #
+    class SegmentAttributeValue < Struct.new(
+      :value_string,
+      :value_integer,
+      :value_map)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Request would cause a service quota to be exceeded.
     #
     # @!attribute [rw] message
@@ -2296,6 +2332,175 @@ module Aws::ConnectCampaignsV2
     class TagResourceRequest < Struct.new(
       :arn,
       :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Task Channel Subtype config
+    #
+    # @!attribute [rw] capacity
+    #   Allocates outbound capacity for the specific channel subtype of this
+    #   campaign between multiple active campaigns
+    #   @return [Float]
+    #
+    # @!attribute [rw] connect_queue_id
+    #   The queue for the call. If you specify a queue, the phone displayed
+    #   for caller ID is the phone number specified in the queue. If you do
+    #   not specify a queue, the queue defined in the contact flow is used.
+    #   If you do not specify a queue, you must specify a source phone
+    #   number.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_mode
+    #   Task Outbound Mode
+    #   @return [Types::TaskOutboundMode]
+    #
+    # @!attribute [rw] default_outbound_config
+    #   Default Task Outbound config. At least one of contactFlowId or
+    #   taskTemplateId must be provided at task creation time; a contact
+    #   flow is not required when a task template is supplied.
+    #   @return [Types::TaskOutboundConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/TaskChannelSubtypeConfig AWS API Documentation
+    #
+    class TaskChannelSubtypeConfig < Struct.new(
+      :capacity,
+      :connect_queue_id,
+      :outbound_mode,
+      :default_outbound_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Parameters for the Task Channel Subtype
+    #
+    # @!attribute [rw] task_name
+    #   The name of the task shown to the agent in CCP.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_description
+    #   The description of the task shown to the agent in CCP.
+    #   @return [String]
+    #
+    # @!attribute [rw] contact_flow_id
+    #   The identifier of the contact flow for the outbound call.
+    #   @return [String]
+    #
+    # @!attribute [rw] quick_connect_id
+    #   The identifier of the quick connect used to initiate the task.
+    #   Mutually exclusive with contactFlowId/taskTemplateId.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_template_id
+    #   The identifier of the task template.
+    #   @return [String]
+    #
+    # @!attribute [rw] attributes
+    #   A custom key-value pair using an attribute map. The attributes are
+    #   standard Amazon Connect attributes, and can be accessed in contact
+    #   flows just like any other contact attributes.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] references
+    #   References attached to the task, shown in agent CCP.
+    #   @return [Hash<String,Types::TaskReference>]
+    #
+    # @!attribute [rw] scheduled_time
+    #   Timestamp with no UTC offset or timezone
+    #   @return [Time]
+    #
+    # @!attribute [rw] previous_contact_id
+    #   The identifier of a Connect contact. Matches Connect's ContactId,
+    #   which is a string with no UUID pattern enforced.
+    #   @return [String]
+    #
+    # @!attribute [rw] related_contact_id
+    #   The identifier of a Connect contact. Matches Connect's ContactId,
+    #   which is a string with no UUID pattern enforced.
+    #   @return [String]
+    #
+    # @!attribute [rw] segment_attributes
+    #   System-defined segment attributes passed through to
+    #   StartTaskContact, e.g. connect:ContactExpiry.
+    #   @return [Hash<String,Types::SegmentAttributeValue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/TaskChannelSubtypeParameters AWS API Documentation
+    #
+    class TaskChannelSubtypeParameters < Struct.new(
+      :task_name,
+      :task_description,
+      :contact_flow_id,
+      :quick_connect_id,
+      :task_template_id,
+      :attributes,
+      :references,
+      :scheduled_time,
+      :previous_contact_id,
+      :related_contact_id,
+      :segment_attributes)
+      SENSITIVE = [:attributes]
+      include Aws::Structure
+    end
+
+    # Default Task Outbound config. At least one of contactFlowId or
+    # taskTemplateId must be provided at task creation time; a contact flow
+    # is not required when a task template is supplied.
+    #
+    # @!attribute [rw] contact_flow_id
+    #   The identifier of the contact flow for the outbound call.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_template_id
+    #   The identifier of the task template.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/TaskOutboundConfig AWS API Documentation
+    #
+    class TaskOutboundConfig < Struct.new(
+      :contact_flow_id,
+      :task_template_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Task Outbound Mode
+    #
+    # @note TaskOutboundMode is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note TaskOutboundMode is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of TaskOutboundMode corresponding to the set member.
+    #
+    # @!attribute [rw] agentless
+    #   Agentless config
+    #   @return [Types::AgentlessConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/TaskOutboundMode AWS API Documentation
+    #
+    class TaskOutboundMode < Struct.new(
+      :agentless,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Agentless < TaskOutboundMode; end
+      class Unknown < TaskOutboundMode; end
+    end
+
+    # A reference attached to a task
+    #
+    # @!attribute [rw] value
+    #   Reference value
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   Reference type
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connectcampaignsv2-2024-04-23/TaskReference AWS API Documentation
+    #
+    class TaskReference < Struct.new(
+      :value,
+      :type)
       SENSITIVE = []
       include Aws::Structure
     end

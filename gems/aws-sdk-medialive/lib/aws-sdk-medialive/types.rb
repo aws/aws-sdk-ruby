@@ -453,6 +453,13 @@ module Aws::MediaLive
     #   information to packagers.
     #   @return [String]
     #
+    # @!attribute [rw] arib_dynamic_audio_track
+    #   When set to a non-zero value, input audio channel selection and AAC
+    #   settings will be dynamically updated based on the encoding of
+    #   'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track
+    #   1, 2 = Track 2, 3 = Forced Stereo.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/AudioDescription AWS API Documentation
     #
     class AudioDescription < Struct.new(
@@ -468,7 +475,8 @@ module Aws::MediaLive
       :remix_settings,
       :stream_name,
       :audio_dash_roles,
-      :dvb_dash_accessibility)
+      :dvb_dash_accessibility,
+      :arib_dynamic_audio_track)
       SENSITIVE = []
       include Aws::Structure
     end

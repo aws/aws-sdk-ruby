@@ -376,6 +376,14 @@ module Aws::MediaTailor
       SENSITIVE: []
     end
 
+    class DashNodeProcessorConfiguration
+      attr_accessor runtime: ("JSONATA")
+      attr_accessor output: ::Hash[::String, ::String]
+      attr_accessor node_filter: ::Array[("EVENT_SCTE_35_BINARY" | "EVENT_SCTE_35_SPLICE_INFO")]
+      attr_accessor run_condition: ::String
+      SENSITIVE: []
+    end
+
     class DashPlaylistSettings
       attr_accessor manifest_window_seconds: ::Integer
       attr_accessor min_buffer_time_seconds: ::Integer
@@ -566,7 +574,7 @@ module Aws::MediaTailor
 
     class Function
       attr_accessor function_id: ::String
-      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR")
+      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR" | "DASH_NODE_PROCESSOR")
       attr_accessor description: ::String
       attr_accessor http_request_configuration: Types::HttpRequestConfiguration
       attr_accessor aws_service_request_configuration: Types::AwsServiceRequestConfiguration
@@ -575,6 +583,7 @@ module Aws::MediaTailor
       attr_accessor sequential_executor_configuration: Types::SequentialExecutorConfiguration
       attr_accessor vast_request_configuration: Types::VastRequestConfiguration
       attr_accessor hls_tag_processor_configuration: Types::HlsTagProcessorConfiguration
+      attr_accessor dash_node_processor_configuration: Types::DashNodeProcessorConfiguration
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor arn: ::String
       SENSITIVE: []
@@ -619,7 +628,7 @@ module Aws::MediaTailor
 
     class GetFunctionResponse
       attr_accessor function_id: ::String
-      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR")
+      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR" | "DASH_NODE_PROCESSOR")
       attr_accessor description: ::String
       attr_accessor http_request_configuration: Types::HttpRequestConfiguration
       attr_accessor aws_service_request_configuration: Types::AwsServiceRequestConfiguration
@@ -628,6 +637,7 @@ module Aws::MediaTailor
       attr_accessor sequential_executor_configuration: Types::SequentialExecutorConfiguration
       attr_accessor vast_request_configuration: Types::VastRequestConfiguration
       attr_accessor hls_tag_processor_configuration: Types::HlsTagProcessorConfiguration
+      attr_accessor dash_node_processor_configuration: Types::DashNodeProcessorConfiguration
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor arn: ::String
       SENSITIVE: []
@@ -999,7 +1009,7 @@ module Aws::MediaTailor
 
     class PutFunctionRequest
       attr_accessor function_id: ::String
-      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR")
+      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR" | "DASH_NODE_PROCESSOR")
       attr_accessor description: ::String
       attr_accessor http_request_configuration: Types::HttpRequestConfiguration
       attr_accessor aws_service_request_configuration: Types::AwsServiceRequestConfiguration
@@ -1008,13 +1018,14 @@ module Aws::MediaTailor
       attr_accessor sequential_executor_configuration: Types::SequentialExecutorConfiguration
       attr_accessor vast_request_configuration: Types::VastRequestConfiguration
       attr_accessor hls_tag_processor_configuration: Types::HlsTagProcessorConfiguration
+      attr_accessor dash_node_processor_configuration: Types::DashNodeProcessorConfiguration
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
     class PutFunctionResponse
       attr_accessor function_id: ::String
-      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR")
+      attr_accessor function_type: ("HTTP_REQUEST" | "AWS_SERVICE_REQUEST" | "CUSTOM_OUTPUT" | "CONCURRENT_EXECUTOR" | "SEQUENTIAL_EXECUTOR" | "VAST_REQUEST" | "HLS_TAG_PROCESSOR" | "DASH_NODE_PROCESSOR")
       attr_accessor description: ::String
       attr_accessor http_request_configuration: Types::HttpRequestConfiguration
       attr_accessor aws_service_request_configuration: Types::AwsServiceRequestConfiguration
@@ -1023,6 +1034,7 @@ module Aws::MediaTailor
       attr_accessor sequential_executor_configuration: Types::SequentialExecutorConfiguration
       attr_accessor vast_request_configuration: Types::VastRequestConfiguration
       attr_accessor hls_tag_processor_configuration: Types::HlsTagProcessorConfiguration
+      attr_accessor dash_node_processor_configuration: Types::DashNodeProcessorConfiguration
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor arn: ::String
       SENSITIVE: []

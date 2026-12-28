@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.220.0 (2026-12-23)
+------------------
+
+* Feature - This release adds the AribDynamicAudioTrack setting to AWS Elemental MediaLive audio descriptions, which updates input audio channel selection and AAC settings dynamically based on the audio mode signaled in ARIB STD-B39 VANC.
+
 1.219.0 (2026-12-22)
 ------------------
 

@@ -71,6 +71,7 @@ module Aws::CognitoIdentityProvider
     AdminListUserSessionsRequest = Shapes::StructureShape.new(name: 'AdminListUserSessionsRequest')
     AdminListUserSessionsResponse = Shapes::StructureShape.new(name: 'AdminListUserSessionsResponse')
     AdminRemoveUserFromGroupRequest = Shapes::StructureShape.new(name: 'AdminRemoveUserFromGroupRequest')
+    AdminResetUserPasswordMessageActionType = Shapes::StringShape.new(name: 'AdminResetUserPasswordMessageActionType')
     AdminResetUserPasswordRequest = Shapes::StructureShape.new(name: 'AdminResetUserPasswordRequest')
     AdminResetUserPasswordResponse = Shapes::StructureShape.new(name: 'AdminResetUserPasswordResponse')
     AdminRespondToAuthChallengeRequest = Shapes::StructureShape.new(name: 'AdminRespondToAuthChallengeRequest')
@@ -106,8 +107,12 @@ module Aws::CognitoIdentityProvider
     AssetExtensionType = Shapes::StringShape.new(name: 'AssetExtensionType')
     AssetListType = Shapes::ListShape.new(name: 'AssetListType')
     AssetType = Shapes::StructureShape.new(name: 'AssetType')
+    AssociateManagedLoginBrandingRequest = Shapes::StructureShape.new(name: 'AssociateManagedLoginBrandingRequest')
+    AssociateManagedLoginBrandingResponse = Shapes::StructureShape.new(name: 'AssociateManagedLoginBrandingResponse')
     AssociateSoftwareTokenRequest = Shapes::StructureShape.new(name: 'AssociateSoftwareTokenRequest')
     AssociateSoftwareTokenResponse = Shapes::StructureShape.new(name: 'AssociateSoftwareTokenResponse')
+    AssociateTermsRequest = Shapes::StructureShape.new(name: 'AssociateTermsRequest')
+    AssociateTermsResponse = Shapes::StructureShape.new(name: 'AssociateTermsResponse')
     AttributeDataType = Shapes::StringShape.new(name: 'AttributeDataType')
     AttributeListType = Shapes::ListShape.new(name: 'AttributeListType')
     AttributeMappingKeyType = Shapes::StringShape.new(name: 'AttributeMappingKeyType')
@@ -278,6 +283,10 @@ module Aws::CognitoIdentityProvider
     DeviceRememberedStatusType = Shapes::StringShape.new(name: 'DeviceRememberedStatusType')
     DeviceSecretVerifierConfigType = Shapes::StructureShape.new(name: 'DeviceSecretVerifierConfigType')
     DeviceType = Shapes::StructureShape.new(name: 'DeviceType')
+    DisassociateManagedLoginBrandingRequest = Shapes::StructureShape.new(name: 'DisassociateManagedLoginBrandingRequest')
+    DisassociateManagedLoginBrandingResponse = Shapes::StructureShape.new(name: 'DisassociateManagedLoginBrandingResponse')
+    DisassociateTermsRequest = Shapes::StructureShape.new(name: 'DisassociateTermsRequest')
+    DisassociateTermsResponse = Shapes::StructureShape.new(name: 'DisassociateTermsResponse')
     Document = Shapes::DocumentShape.new(name: 'Document', document: true)
     DomainDescriptionType = Shapes::StructureShape.new(name: 'DomainDescriptionType')
     DomainStatusType = Shapes::StringShape.new(name: 'DomainStatusType')
@@ -417,6 +426,11 @@ module Aws::CognitoIdentityProvider
     ListGroupsResponse = Shapes::StructureShape.new(name: 'ListGroupsResponse')
     ListIdentityProvidersRequest = Shapes::StructureShape.new(name: 'ListIdentityProvidersRequest')
     ListIdentityProvidersResponse = Shapes::StructureShape.new(name: 'ListIdentityProvidersResponse')
+    ListManagedLoginBrandingAssociationsRequest = Shapes::StructureShape.new(name: 'ListManagedLoginBrandingAssociationsRequest')
+    ListManagedLoginBrandingAssociationsResponse = Shapes::StructureShape.new(name: 'ListManagedLoginBrandingAssociationsResponse')
+    ListManagedLoginBrandingsRequest = Shapes::StructureShape.new(name: 'ListManagedLoginBrandingsRequest')
+    ListManagedLoginBrandingsResponse = Shapes::StructureShape.new(name: 'ListManagedLoginBrandingsResponse')
+    ListMaxResultsType = Shapes::IntegerShape.new(name: 'ListMaxResultsType')
     ListOfStringTypes = Shapes::ListShape.new(name: 'ListOfStringTypes')
     ListPointInTimeRecoveriesRequest = Shapes::StructureShape.new(name: 'ListPointInTimeRecoveriesRequest')
     ListPointInTimeRecoveriesResponse = Shapes::StructureShape.new(name: 'ListPointInTimeRecoveriesResponse')
@@ -426,6 +440,8 @@ module Aws::CognitoIdentityProvider
     ListResourceServersResponse = Shapes::StructureShape.new(name: 'ListResourceServersResponse')
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
+    ListTermsAssociationsRequest = Shapes::StructureShape.new(name: 'ListTermsAssociationsRequest')
+    ListTermsAssociationsResponse = Shapes::StructureShape.new(name: 'ListTermsAssociationsResponse')
     ListTermsRequest = Shapes::StructureShape.new(name: 'ListTermsRequest')
     ListTermsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListTermsRequestMaxResultsInteger')
     ListTermsResponse = Shapes::StructureShape.new(name: 'ListTermsResponse')
@@ -456,9 +472,14 @@ module Aws::CognitoIdentityProvider
     MFAMethodNotFoundException = Shapes::StructureShape.new(name: 'MFAMethodNotFoundException')
     MFAOptionListType = Shapes::ListShape.new(name: 'MFAOptionListType')
     MFAOptionType = Shapes::StructureShape.new(name: 'MFAOptionType')
+    ManagedLoginBrandingAssociationListType = Shapes::ListShape.new(name: 'ManagedLoginBrandingAssociationListType')
+    ManagedLoginBrandingAssociationType = Shapes::StructureShape.new(name: 'ManagedLoginBrandingAssociationType')
     ManagedLoginBrandingExistsException = Shapes::StructureShape.new(name: 'ManagedLoginBrandingExistsException')
     ManagedLoginBrandingIdType = Shapes::StringShape.new(name: 'ManagedLoginBrandingIdType')
+    ManagedLoginBrandingNameType = Shapes::StringShape.new(name: 'ManagedLoginBrandingNameType')
     ManagedLoginBrandingType = Shapes::StructureShape.new(name: 'ManagedLoginBrandingType')
+    ManagedLoginBrandingsDescriptionListType = Shapes::ListShape.new(name: 'ManagedLoginBrandingsDescriptionListType')
+    ManagedLoginBrandingsDescriptionType = Shapes::StructureShape.new(name: 'ManagedLoginBrandingsDescriptionType')
     MaxSessionsPerUserType = Shapes::IntegerShape.new(name: 'MaxSessionsPerUserType')
     MessageActionType = Shapes::StringShape.new(name: 'MessageActionType')
     MessageTemplateType = Shapes::StructureShape.new(name: 'MessageTemplateType')
@@ -474,6 +495,7 @@ module Aws::CognitoIdentityProvider
     OAuthTokenTypeType = Shapes::StringShape.new(name: 'OAuthTokenTypeType')
     OperationNotEnabledException = Shapes::StructureShape.new(name: 'OperationNotEnabledException')
     OptionalArnType = Shapes::StringShape.new(name: 'OptionalArnType')
+    OptionalClientIdType = Shapes::StringShape.new(name: 'OptionalClientIdType')
     PaginationKey = Shapes::StringShape.new(name: 'PaginationKey')
     PaginationKeyType = Shapes::StringShape.new(name: 'PaginationKeyType')
     PasswordHashingAlgorithmType = Shapes::StringShape.new(name: 'PasswordHashingAlgorithmType')
@@ -619,6 +641,8 @@ module Aws::CognitoIdentityProvider
     TagResourceResponse = Shapes::StructureShape.new(name: 'TagResourceResponse')
     TagValueType = Shapes::StringShape.new(name: 'TagValueType')
     TemporaryPasswordValidityDaysType = Shapes::IntegerShape.new(name: 'TemporaryPasswordValidityDaysType')
+    TermsAssociationListType = Shapes::ListShape.new(name: 'TermsAssociationListType')
+    TermsAssociationType = Shapes::StructureShape.new(name: 'TermsAssociationType')
     TermsDescriptionListType = Shapes::ListShape.new(name: 'TermsDescriptionListType')
     TermsDescriptionType = Shapes::StructureShape.new(name: 'TermsDescriptionType')
     TermsEnforcementType = Shapes::StringShape.new(name: 'TermsEnforcementType')
@@ -962,6 +986,7 @@ module Aws::CognitoIdentityProvider
     AdminResetUserPasswordRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
     AdminResetUserPasswordRequest.add_member(:username, Shapes::ShapeRef.new(shape: UsernameType, required: true, location_name: "Username"))
     AdminResetUserPasswordRequest.add_member(:client_metadata, Shapes::ShapeRef.new(shape: ClientMetadataType, location_name: "ClientMetadata"))
+    AdminResetUserPasswordRequest.add_member(:message_action, Shapes::ShapeRef.new(shape: AdminResetUserPasswordMessageActionType, location_name: "MessageAction"))
     AdminResetUserPasswordRequest.struct_class = Types::AdminResetUserPasswordRequest
 
     AdminResetUserPasswordResponse.struct_class = Types::AdminResetUserPasswordResponse
@@ -1075,6 +1100,14 @@ module Aws::CognitoIdentityProvider
     AssetType.add_member(:resource_id, Shapes::ShapeRef.new(shape: ResourceIdType, location_name: "ResourceId"))
     AssetType.struct_class = Types::AssetType
 
+    AssociateManagedLoginBrandingRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    AssociateManagedLoginBrandingRequest.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, required: true, location_name: "ManagedLoginBrandingId"))
+    AssociateManagedLoginBrandingRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    AssociateManagedLoginBrandingRequest.struct_class = Types::AssociateManagedLoginBrandingRequest
+
+    AssociateManagedLoginBrandingResponse.add_member(:managed_login_branding_association, Shapes::ShapeRef.new(shape: ManagedLoginBrandingAssociationType, required: true, location_name: "ManagedLoginBrandingAssociation"))
+    AssociateManagedLoginBrandingResponse.struct_class = Types::AssociateManagedLoginBrandingResponse
+
     AssociateSoftwareTokenRequest.add_member(:access_token, Shapes::ShapeRef.new(shape: TokenModelType, location_name: "AccessToken"))
     AssociateSoftwareTokenRequest.add_member(:session, Shapes::ShapeRef.new(shape: SessionType, location_name: "Session"))
     AssociateSoftwareTokenRequest.struct_class = Types::AssociateSoftwareTokenRequest
@@ -1082,6 +1115,14 @@ module Aws::CognitoIdentityProvider
     AssociateSoftwareTokenResponse.add_member(:secret_code, Shapes::ShapeRef.new(shape: SecretCodeType, location_name: "SecretCode"))
     AssociateSoftwareTokenResponse.add_member(:session, Shapes::ShapeRef.new(shape: SessionType, location_name: "Session"))
     AssociateSoftwareTokenResponse.struct_class = Types::AssociateSoftwareTokenResponse
+
+    AssociateTermsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    AssociateTermsRequest.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
+    AssociateTermsRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    AssociateTermsRequest.struct_class = Types::AssociateTermsRequest
+
+    AssociateTermsResponse.add_member(:terms_association, Shapes::ShapeRef.new(shape: TermsAssociationType, required: true, location_name: "TermsAssociation"))
+    AssociateTermsResponse.struct_class = Types::AssociateTermsResponse
 
     AttributeListType.member = Shapes::ShapeRef.new(shape: AttributeType)
 
@@ -1312,7 +1353,8 @@ module Aws::CognitoIdentityProvider
     CreateIdentityProviderResponse.struct_class = Types::CreateIdentityProviderResponse
 
     CreateManagedLoginBrandingRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
-    CreateManagedLoginBrandingRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    CreateManagedLoginBrandingRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: OptionalClientIdType, location_name: "ClientId"))
+    CreateManagedLoginBrandingRequest.add_member(:managed_login_branding_name, Shapes::ShapeRef.new(shape: ManagedLoginBrandingNameType, location_name: "ManagedLoginBrandingName"))
     CreateManagedLoginBrandingRequest.add_member(:use_cognito_provided_values, Shapes::ShapeRef.new(shape: BooleanType, location_name: "UseCognitoProvidedValues"))
     CreateManagedLoginBrandingRequest.add_member(:settings, Shapes::ShapeRef.new(shape: Document, location_name: "Settings"))
     CreateManagedLoginBrandingRequest.add_member(:assets, Shapes::ShapeRef.new(shape: AssetListType, location_name: "Assets"))
@@ -1331,7 +1373,7 @@ module Aws::CognitoIdentityProvider
     CreateResourceServerResponse.struct_class = Types::CreateResourceServerResponse
 
     CreateTermsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
-    CreateTermsRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    CreateTermsRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: OptionalClientIdType, location_name: "ClientId"))
     CreateTermsRequest.add_member(:terms_name, Shapes::ShapeRef.new(shape: TermsNameType, required: true, location_name: "TermsName"))
     CreateTermsRequest.add_member(:terms_source, Shapes::ShapeRef.new(shape: TermsSourceType, required: true, location_name: "TermsSource"))
     CreateTermsRequest.add_member(:enforcement, Shapes::ShapeRef.new(shape: TermsEnforcementType, required: true, location_name: "Enforcement"))
@@ -1635,6 +1677,20 @@ module Aws::CognitoIdentityProvider
     DeviceType.add_member(:device_last_modified_date, Shapes::ShapeRef.new(shape: DateType, location_name: "DeviceLastModifiedDate"))
     DeviceType.add_member(:device_last_authenticated_date, Shapes::ShapeRef.new(shape: DateType, location_name: "DeviceLastAuthenticatedDate"))
     DeviceType.struct_class = Types::DeviceType
+
+    DisassociateManagedLoginBrandingRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    DisassociateManagedLoginBrandingRequest.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, required: true, location_name: "ManagedLoginBrandingId"))
+    DisassociateManagedLoginBrandingRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    DisassociateManagedLoginBrandingRequest.struct_class = Types::DisassociateManagedLoginBrandingRequest
+
+    DisassociateManagedLoginBrandingResponse.struct_class = Types::DisassociateManagedLoginBrandingResponse
+
+    DisassociateTermsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    DisassociateTermsRequest.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
+    DisassociateTermsRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    DisassociateTermsRequest.struct_class = Types::DisassociateTermsRequest
+
+    DisassociateTermsResponse.struct_class = Types::DisassociateTermsResponse
 
     DomainDescriptionType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, location_name: "UserPoolId"))
     DomainDescriptionType.add_member(:aws_account_id, Shapes::ShapeRef.new(shape: AWSAccountIdType, location_name: "AWSAccountId"))
@@ -2058,6 +2114,25 @@ module Aws::CognitoIdentityProvider
     ListIdentityProvidersResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationKeyType, location_name: "NextToken"))
     ListIdentityProvidersResponse.struct_class = Types::ListIdentityProvidersResponse
 
+    ListManagedLoginBrandingAssociationsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    ListManagedLoginBrandingAssociationsRequest.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, required: true, location_name: "ManagedLoginBrandingId"))
+    ListManagedLoginBrandingAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListMaxResultsType, location_name: "MaxResults"))
+    ListManagedLoginBrandingAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListManagedLoginBrandingAssociationsRequest.struct_class = Types::ListManagedLoginBrandingAssociationsRequest
+
+    ListManagedLoginBrandingAssociationsResponse.add_member(:managed_login_branding_associations, Shapes::ShapeRef.new(shape: ManagedLoginBrandingAssociationListType, required: true, location_name: "ManagedLoginBrandingAssociations"))
+    ListManagedLoginBrandingAssociationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListManagedLoginBrandingAssociationsResponse.struct_class = Types::ListManagedLoginBrandingAssociationsResponse
+
+    ListManagedLoginBrandingsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    ListManagedLoginBrandingsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListMaxResultsType, location_name: "MaxResults"))
+    ListManagedLoginBrandingsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListManagedLoginBrandingsRequest.struct_class = Types::ListManagedLoginBrandingsRequest
+
+    ListManagedLoginBrandingsResponse.add_member(:managed_login_brandings, Shapes::ShapeRef.new(shape: ManagedLoginBrandingsDescriptionListType, required: true, location_name: "ManagedLoginBrandings"))
+    ListManagedLoginBrandingsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListManagedLoginBrandingsResponse.struct_class = Types::ListManagedLoginBrandingsResponse
+
     ListOfStringTypes.member = Shapes::ShapeRef.new(shape: StringType)
 
     ListPointInTimeRecoveriesRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
@@ -2083,6 +2158,16 @@ module Aws::CognitoIdentityProvider
 
     ListTagsForResourceResponse.add_member(:tags, Shapes::ShapeRef.new(shape: UserPoolTagsType, location_name: "Tags"))
     ListTagsForResourceResponse.struct_class = Types::ListTagsForResourceResponse
+
+    ListTermsAssociationsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    ListTermsAssociationsRequest.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
+    ListTermsAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListMaxResultsType, location_name: "MaxResults"))
+    ListTermsAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListTermsAssociationsRequest.struct_class = Types::ListTermsAssociationsRequest
+
+    ListTermsAssociationsResponse.add_member(:terms_associations, Shapes::ShapeRef.new(shape: TermsAssociationListType, required: true, location_name: "TermsAssociations"))
+    ListTermsAssociationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: StringType, location_name: "NextToken"))
+    ListTermsAssociationsResponse.struct_class = Types::ListTermsAssociationsResponse
 
     ListTermsRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
     ListTermsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListTermsRequestMaxResultsInteger, location_name: "MaxResults"))
@@ -2199,10 +2284,19 @@ module Aws::CognitoIdentityProvider
     MFAOptionType.add_member(:attribute_name, Shapes::ShapeRef.new(shape: AttributeNameType, location_name: "AttributeName"))
     MFAOptionType.struct_class = Types::MFAOptionType
 
+    ManagedLoginBrandingAssociationListType.member = Shapes::ShapeRef.new(shape: ManagedLoginBrandingAssociationType)
+
+    ManagedLoginBrandingAssociationType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    ManagedLoginBrandingAssociationType.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, required: true, location_name: "ManagedLoginBrandingId"))
+    ManagedLoginBrandingAssociationType.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    ManagedLoginBrandingAssociationType.add_member(:creation_date, Shapes::ShapeRef.new(shape: DateType, required: true, location_name: "CreationDate"))
+    ManagedLoginBrandingAssociationType.struct_class = Types::ManagedLoginBrandingAssociationType
+
     ManagedLoginBrandingExistsException.add_member(:message, Shapes::ShapeRef.new(shape: MessageType, location_name: "message"))
     ManagedLoginBrandingExistsException.struct_class = Types::ManagedLoginBrandingExistsException
 
     ManagedLoginBrandingType.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, location_name: "ManagedLoginBrandingId"))
+    ManagedLoginBrandingType.add_member(:managed_login_branding_name, Shapes::ShapeRef.new(shape: ManagedLoginBrandingNameType, location_name: "ManagedLoginBrandingName"))
     ManagedLoginBrandingType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, location_name: "UserPoolId"))
     ManagedLoginBrandingType.add_member(:use_cognito_provided_values, Shapes::ShapeRef.new(shape: BooleanType, location_name: "UseCognitoProvidedValues"))
     ManagedLoginBrandingType.add_member(:settings, Shapes::ShapeRef.new(shape: Document, location_name: "Settings"))
@@ -2210,6 +2304,16 @@ module Aws::CognitoIdentityProvider
     ManagedLoginBrandingType.add_member(:creation_date, Shapes::ShapeRef.new(shape: DateType, location_name: "CreationDate"))
     ManagedLoginBrandingType.add_member(:last_modified_date, Shapes::ShapeRef.new(shape: DateType, location_name: "LastModifiedDate"))
     ManagedLoginBrandingType.struct_class = Types::ManagedLoginBrandingType
+
+    ManagedLoginBrandingsDescriptionListType.member = Shapes::ShapeRef.new(shape: ManagedLoginBrandingsDescriptionType)
+
+    ManagedLoginBrandingsDescriptionType.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, location_name: "ManagedLoginBrandingId"))
+    ManagedLoginBrandingsDescriptionType.add_member(:managed_login_branding_name, Shapes::ShapeRef.new(shape: ManagedLoginBrandingNameType, location_name: "ManagedLoginBrandingName"))
+    ManagedLoginBrandingsDescriptionType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, location_name: "UserPoolId"))
+    ManagedLoginBrandingsDescriptionType.add_member(:use_cognito_provided_values, Shapes::ShapeRef.new(shape: BooleanType, location_name: "UseCognitoProvidedValues"))
+    ManagedLoginBrandingsDescriptionType.add_member(:creation_date, Shapes::ShapeRef.new(shape: DateType, location_name: "CreationDate"))
+    ManagedLoginBrandingsDescriptionType.add_member(:last_modified_date, Shapes::ShapeRef.new(shape: DateType, location_name: "LastModifiedDate"))
+    ManagedLoginBrandingsDescriptionType.struct_class = Types::ManagedLoginBrandingsDescriptionType
 
     MessageTemplateType.add_member(:sms_message, Shapes::ShapeRef.new(shape: SmsInviteMessageType, location_name: "SMSMessage"))
     MessageTemplateType.add_member(:email_message, Shapes::ShapeRef.new(shape: EmailInviteMessageType, location_name: "EmailMessage"))
@@ -2603,6 +2707,14 @@ module Aws::CognitoIdentityProvider
 
     TagResourceResponse.struct_class = Types::TagResourceResponse
 
+    TermsAssociationListType.member = Shapes::ShapeRef.new(shape: TermsAssociationType)
+
+    TermsAssociationType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
+    TermsAssociationType.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
+    TermsAssociationType.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    TermsAssociationType.add_member(:creation_date, Shapes::ShapeRef.new(shape: DateType, required: true, location_name: "CreationDate"))
+    TermsAssociationType.struct_class = Types::TermsAssociationType
+
     TermsDescriptionListType.member = Shapes::ShapeRef.new(shape: TermsDescriptionType)
 
     TermsDescriptionType.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
@@ -2617,7 +2729,7 @@ module Aws::CognitoIdentityProvider
 
     TermsType.add_member(:terms_id, Shapes::ShapeRef.new(shape: TermsIdType, required: true, location_name: "TermsId"))
     TermsType.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, required: true, location_name: "UserPoolId"))
-    TermsType.add_member(:client_id, Shapes::ShapeRef.new(shape: ClientIdType, required: true, location_name: "ClientId"))
+    TermsType.add_member(:client_id, Shapes::ShapeRef.new(shape: OptionalClientIdType, location_name: "ClientId"))
     TermsType.add_member(:terms_name, Shapes::ShapeRef.new(shape: TermsNameType, required: true, location_name: "TermsName"))
     TermsType.add_member(:terms_source, Shapes::ShapeRef.new(shape: TermsSourceType, required: true, location_name: "TermsSource"))
     TermsType.add_member(:enforcement, Shapes::ShapeRef.new(shape: TermsEnforcementType, required: true, location_name: "Enforcement"))
@@ -2733,6 +2845,7 @@ module Aws::CognitoIdentityProvider
 
     UpdateManagedLoginBrandingRequest.add_member(:user_pool_id, Shapes::ShapeRef.new(shape: UserPoolIdType, location_name: "UserPoolId"))
     UpdateManagedLoginBrandingRequest.add_member(:managed_login_branding_id, Shapes::ShapeRef.new(shape: ManagedLoginBrandingIdType, location_name: "ManagedLoginBrandingId"))
+    UpdateManagedLoginBrandingRequest.add_member(:managed_login_branding_name, Shapes::ShapeRef.new(shape: ManagedLoginBrandingNameType, location_name: "ManagedLoginBrandingName"))
     UpdateManagedLoginBrandingRequest.add_member(:use_cognito_provided_values, Shapes::ShapeRef.new(shape: BooleanType, location_name: "UseCognitoProvidedValues"))
     UpdateManagedLoginBrandingRequest.add_member(:settings, Shapes::ShapeRef.new(shape: Document, location_name: "Settings"))
     UpdateManagedLoginBrandingRequest.add_member(:assets, Shapes::ShapeRef.new(shape: AssetListType, location_name: "Assets"))
@@ -3676,6 +3789,21 @@ module Aws::CognitoIdentityProvider
         o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
       end)
 
+      api.add_operation(:associate_managed_login_branding, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateManagedLoginBranding"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateManagedLoginBrandingRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateManagedLoginBrandingResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
       api.add_operation(:associate_software_token, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AssociateSoftwareToken"
         o.http_method = "POST"
@@ -3692,6 +3820,21 @@ module Aws::CognitoIdentityProvider
         o.errors << Shapes::ShapeRef.new(shape: SoftwareTokenMFANotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+      end)
+
+      api.add_operation(:associate_terms, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateTerms"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateTermsRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateTermsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
       end)
 
       api.add_operation(:cancel_point_in_time_recovery, Seahorse::Model::Operation.new.tap do |o|
@@ -4419,6 +4562,36 @@ module Aws::CognitoIdentityProvider
         o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
       end)
 
+      api.add_operation(:disassociate_managed_login_branding, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateManagedLoginBranding"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateManagedLoginBrandingRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateManagedLoginBrandingResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
+      api.add_operation(:disassociate_terms, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateTerms"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateTermsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateTermsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
       api.add_operation(:forget_device, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ForgetDevice"
         o.http_method = "POST"
@@ -4908,6 +5081,34 @@ module Aws::CognitoIdentityProvider
         )
       end)
 
+      api.add_operation(:list_managed_login_branding_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListManagedLoginBrandingAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListManagedLoginBrandingAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListManagedLoginBrandingAssociationsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
+      api.add_operation(:list_managed_login_brandings, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListManagedLoginBrandings"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListManagedLoginBrandingsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListManagedLoginBrandingsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
       api.add_operation(:list_point_in_time_recoveries, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListPointInTimeRecoveries"
         o.http_method = "POST"
@@ -4963,6 +5164,20 @@ module Aws::CognitoIdentityProvider
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ListTermsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListTermsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: NotAuthorizedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalErrorException)
+      end)
+
+      api.add_operation(:list_terms_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListTermsAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListTermsAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListTermsAssociationsResponse)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)

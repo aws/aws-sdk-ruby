@@ -85,11 +85,25 @@ module Aws
       }
     }
 
+      type task_channel_subtype_config = {
+      capacity: ::Float?,
+      connect_queue_id: ::String?,
+      outbound_mode: {
+        agentless: {
+        }?
+      },
+      default_outbound_config: {
+        contact_flow_id: ::String?,
+        task_template_id: ::String?
+      }
+    }
+
       type channel_subtype_config = {
       telephony: Params::telephony_channel_subtype_config?,
       sms: Params::sms_channel_subtype_config?,
       email: Params::email_channel_subtype_config?,
-      whats_app: Params::whats_app_channel_subtype_config?
+      whats_app: Params::whats_app_channel_subtype_config?,
+      task: Params::task_channel_subtype_config?
     }
 
       type pacing_strategy = {
