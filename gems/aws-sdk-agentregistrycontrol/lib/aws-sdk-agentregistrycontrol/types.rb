@@ -750,7 +750,12 @@ module Aws::AgentRegistryControl
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Client token for idempotency
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. The Amazon Web
+    #   Services SDKs and the Amazon Web Services CLI generate one for you.
+    #   If you call the API directly, you must provide one. If you retry a
+    #   request with the same client token and the same parameters, the
+    #   service returns the original record instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -847,10 +852,12 @@ module Aws::AgentRegistryControl
     #   @return [Types::DiscoveryConfiguration]
     #
     # @!attribute [rw] client_token
-    #   A unique, case-sensitive identifier to ensure that the operation
-    #   completes no more than one time. If this token matches a previous
-    #   request, the service ignores the request, but does not return an
-    #   error.
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. The Amazon Web
+    #   Services SDKs and the Amazon Web Services CLI generate one for you.
+    #   If you call the API directly, you must provide one. If you retry a
+    #   request with the same client token and the same parameters, the
+    #   service returns the original registry instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.

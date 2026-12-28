@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+3.292.0 (2026-12-28)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-kiroadmin` gem.
+
 3.291.0 (2026-12-15)
 ------------------
 

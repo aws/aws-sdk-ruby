@@ -363,6 +363,10 @@ module Aws::MediaLive
     #   Wav Settings
     #   @return [Types::WavSettings]
     #
+    # @!attribute [rw] ac_4_settings
+    #   Ac4 Settings
+    #   @return [Types::Ac4Settings]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/AudioCodecSettings AWS API Documentation
     #
     class AudioCodecSettings < Struct.new(
@@ -372,7 +376,8 @@ module Aws::MediaLive
       :eac_3_settings,
       :mp_2_settings,
       :pass_through_settings,
-      :wav_settings)
+      :wav_settings,
+      :ac_4_settings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -14849,10 +14854,17 @@ module Aws::MediaLive
     #   for multiple outputs of the same type.
     #   @return [String]
     #
+    # @!attribute [rw] switching_set_id
+    #   Identifies the switching set (alternative encodings of the same
+    #   content) that this output belongs to. Outputs that share an ID must
+    #   conform to the CMAF switching set constraints.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/CmafIngestOutputSettings AWS API Documentation
     #
     class CmafIngestOutputSettings < Struct.new(
-      :name_modifier)
+      :name_modifier,
+      :switching_set_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -24303,6 +24315,140 @@ module Aws::MediaLive
       :password_param,
       :url,
       :username)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The bed of an AC-4 presentation: the channel-based audio the program
+    # is built on. Its coding mode sets the number and arrangement of
+    # channels, and its bitstream mode indicates the audio service the
+    # program carries.
+    #
+    # @!attribute [rw] bitstream_mode
+    #   The bitstream mode, which indicates the audio service the program
+    #   carries, such as a complete main program.
+    #   @return [String]
+    #
+    # @!attribute [rw] coding_mode
+    #   AC-4 coding mode. Determines the number of output channels.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/Ac4Bed AWS API Documentation
+    #
+    class Ac4Bed < Struct.new(
+      :bitstream_mode,
+      :coding_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A single AC-4 presentation: a complete audio program that a playback
+    # device renders, built on a bed.
+    #
+    # @!attribute [rw] bed
+    #   The bed (channel program) this presentation selects for playback.
+    #   @return [Types::Ac4Bed]
+    #
+    # @!attribute [rw] name
+    #   The presentation name.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/Ac4Presentation AWS API Documentation
+    #
+    class Ac4Presentation < Struct.new(
+      :bed,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Ac4 Settings
+    #
+    # @!attribute [rw] bitrate
+    #   Average bitrate in bits/second. A single bitrate is shared across
+    #   all presentations and must be valid for each presentation's coding
+    #   mode. Leave blank to use the default bitrate for your configuration.
+    #   @return [Float]
+    #
+    # @!attribute [rw] dialogue_enhancement_max_gain
+    #   Maximum gain that a decoder may apply for dialogue enhancement, in
+    #   dB.
+    #   @return [Float]
+    #
+    # @!attribute [rw] dynamic_range_compression_flat_panel_tv
+    #   Dolby dynamic range compression profile presented to flat-panel-TV
+    #   playback devices.
+    #   @return [String]
+    #
+    # @!attribute [rw] dynamic_range_compression_home_theater
+    #   Dolby dynamic range compression profile presented to home-theater
+    #   playback devices.
+    #   @return [String]
+    #
+    # @!attribute [rw] dynamic_range_compression_portable_headphones
+    #   Dolby dynamic range compression profile presented to
+    #   portable-headphone playback devices.
+    #   @return [String]
+    #
+    # @!attribute [rw] dynamic_range_compression_portable_speakers
+    #   Dolby dynamic range compression profile presented to
+    #   portable-speaker playback devices.
+    #   @return [String]
+    #
+    # @!attribute [rw] height_downmix_gain
+    #   Attenuation applied to the height channels when they are folded
+    #   down, in dB.
+    #   @return [String]
+    #
+    # @!attribute [rw] height_downmix_target
+    #   Selects which channels the height content is folded into when
+    #   downmixing.
+    #   @return [String]
+    #
+    # @!attribute [rw] lo_ro_center_mix_level
+    #   Left only/Right only center mix level, in dB.
+    #   @return [String]
+    #
+    # @!attribute [rw] lo_ro_surround_mix_level
+    #   Left only/Right only surround mix level, in dB.
+    #   @return [String]
+    #
+    # @!attribute [rw] lt_rt_center_mix_level
+    #   Left total/Right total center mix level, in dB.
+    #   @return [String]
+    #
+    # @!attribute [rw] lt_rt_surround_mix_level
+    #   Left total/Right total surround mix level, in dB.
+    #   @return [String]
+    #
+    # @!attribute [rw] presentations
+    #   The AC-4 presentations. A presentation is the complete audio program
+    #   that playback devices render; it is built on a bed, the program's
+    #   channel-based audio whose coding mode determines the number and
+    #   arrangement of channels. Exactly one presentation is supported.
+    #   @return [Array<Types::Ac4Presentation>]
+    #
+    # @!attribute [rw] stereo_downmix
+    #   Preferred stereo downmix mode.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/Ac4Settings AWS API Documentation
+    #
+    class Ac4Settings < Struct.new(
+      :bitrate,
+      :dialogue_enhancement_max_gain,
+      :dynamic_range_compression_flat_panel_tv,
+      :dynamic_range_compression_home_theater,
+      :dynamic_range_compression_portable_headphones,
+      :dynamic_range_compression_portable_speakers,
+      :height_downmix_gain,
+      :height_downmix_target,
+      :lo_ro_center_mix_level,
+      :lo_ro_surround_mix_level,
+      :lt_rt_center_mix_level,
+      :lt_rt_surround_mix_level,
+      :presentations,
+      :stereo_downmix)
       SENSITIVE = []
       include Aws::Structure
     end

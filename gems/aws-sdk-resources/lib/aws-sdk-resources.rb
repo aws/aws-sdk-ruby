@@ -248,6 +248,7 @@ module Aws
   autoload :KinesisVideoMedia, 'aws-sdk-kinesisvideomedia'
   autoload :KinesisVideoSignalingChannels, 'aws-sdk-kinesisvideosignalingchannels'
   autoload :KinesisVideoWebRTCStorage, 'aws-sdk-kinesisvideowebrtcstorage'
+  autoload :KiroAdmin, 'aws-sdk-kiroadmin'
   autoload :LakeFormation, 'aws-sdk-lakeformation'
   autoload :Lambda, 'aws-sdk-lambda'
   autoload :LambdaCore, 'aws-sdk-lambdacore'

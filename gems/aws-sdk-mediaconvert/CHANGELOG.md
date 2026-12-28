@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.213.0 (2026-12-28)
+------------------
+
+* Feature - This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+
 1.212.0 (2026-12-22)
 ------------------
 

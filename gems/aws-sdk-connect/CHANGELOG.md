@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.312.0 (2026-12-28)
+------------------
+
+* Feature - This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+
 1.311.0 (2026-12-22)
 ------------------
 

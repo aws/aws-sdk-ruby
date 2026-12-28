@@ -4817,6 +4817,22 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # Describes the IAM role that a WorkSpace uses to obtain short-lived
+    # credentials.
+    #
+    # @!attribute [rw] workspace_iam_role_arn
+    #   The ARN of the IAM role that the WorkSpace assumes to obtain
+    #   short-lived credentials.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/IamProperties AWS API Documentation
+    #
+    class IamProperties < Struct.new(
+      :workspace_iam_role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the Amazon Web Services accounts that have been granted
     # permission to use a shared image. For more information about sharing
     # images, see [ Share or Unshare a Custom WorkSpaces Image][1].
@@ -6183,6 +6199,33 @@ module Aws::WorkSpaces
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceCreationPropertiesResult AWS API Documentation
     #
     class ModifyWorkspaceCreationPropertiesResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] resource_id
+    #   The identifier of the WorkSpace or of the WorkSpace directory.
+    #   @return [String]
+    #
+    # @!attribute [rw] workspace_iam_role_arn
+    #   The ARN of the IAM role to associate. Omit this member when you are
+    #   removing the role with `PropertiesToDelete`.
+    #   @return [String]
+    #
+    # @!attribute [rw] properties_to_delete
+    #   The IAM properties to remove.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamPropertiesRequest AWS API Documentation
+    #
+    class ModifyWorkspaceIamPropertiesRequest < Struct.new(
+      :resource_id,
+      :workspace_iam_role_arn,
+      :properties_to_delete)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamPropertiesResult AWS API Documentation
+    #
+    class ModifyWorkspaceIamPropertiesResult < Aws::EmptyStructure; end
 
     # @!attribute [rw] workspace_id
     #   The identifier of the WorkSpace.
@@ -7978,6 +8021,12 @@ module Aws::WorkSpaces
     #   The name of the user-decoupled WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] iam_properties
+    #   The IAM role that is associated with the WorkSpace. This member is
+    #   absent when the WorkSpace has no role of its own, in which case it
+    #   uses the default role of its directory.
+    #   @return [Types::IamProperties]
+    #
     # @!attribute [rw] workspace_properties
     #   The properties of the WorkSpace.
     #   @return [Types::WorkspaceProperties]
@@ -8021,6 +8070,7 @@ module Aws::WorkSpaces
       :user_volume_encryption_enabled,
       :root_volume_encryption_enabled,
       :workspace_name,
+      :iam_properties,
       :workspace_properties,
       :modification_states,
       :related_workspaces,
@@ -8499,6 +8549,13 @@ module Aws::WorkSpaces
     #   Indicates how users are set up on the WorkSpace operating system.
     #   @return [String]
     #
+    # @!attribute [rw] iam_properties
+    #   The default IAM role for the WorkSpaces in the directory. A
+    #   WorkSpace that has a role of its own uses that role instead. This is
+    #   not the role that Amazon WorkSpaces itself assumes to call other
+    #   services on your behalf, which is reported by `IamRoleId`.
+    #   @return [Types::IamProperties]
+    #
     # @!attribute [rw] error_message
     #   The error message returned.
     #   @return [String]
@@ -8535,6 +8592,7 @@ module Aws::WorkSpaces
       :active_directory_config,
       :streaming_properties,
       :workspace_os_user_mode,
+      :iam_properties,
       :error_message)
       SENSITIVE = []
       include Aws::Structure
@@ -9018,6 +9076,11 @@ module Aws::WorkSpaces
     #   state with the error code `AgenticConfiguration.PersonaNotFound`.
     #   @return [String]
     #
+    # @!attribute [rw] iam_properties
+    #   The IAM role to associate with the WorkSpace. Omit this member to
+    #   have the WorkSpace use the default role of its directory.
+    #   @return [Types::IamProperties]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceRequest AWS API Documentation
     #
     class WorkspaceRequest < Struct.new(
@@ -9031,7 +9094,8 @@ module Aws::WorkSpaces
       :tags,
       :workspace_name,
       :ipv_6_address,
-      :agentic_persona_configuration_id)
+      :agentic_persona_configuration_id,
+      :iam_properties)
       SENSITIVE = []
       include Aws::Structure
     end

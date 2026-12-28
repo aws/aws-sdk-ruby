@@ -770,6 +770,9 @@
   "KinesisVideoWebRTCStorage": {
     "models": "kinesis-video-webrtc-storage/2018-05-10"
   },
+  "KiroAdmin": {
+    "models": "kiro-admin/2025-01-12"
+  },
   "LakeFormation": {
     "models": "lakeformation/2017-03-31"
   },

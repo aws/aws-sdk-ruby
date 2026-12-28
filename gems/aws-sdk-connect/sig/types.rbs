@@ -45,6 +45,7 @@ module Aws::Connect
     end
 
     class AfterContactWorkConfig
+      attr_accessor after_contact_work_mode: ("ON" | "OFF" | "ON_DEMAND")
       attr_accessor after_contact_work_time_limit: ::Integer
       SENSITIVE: []
     end
@@ -58,6 +59,11 @@ module Aws::Connect
 
     class AgentConfig
       attr_accessor distributions: ::Array[Types::Distribution]
+      SENSITIVE: []
+    end
+
+    class AgentContactHandlingConfig
+      attr_accessor after_contact_work_handling: ("ENABLED" | "DISABLED")
       SENSITIVE: []
     end
 
@@ -1286,6 +1292,7 @@ module Aws::Connect
       attr_accessor global_resiliency_metadata: Types::GlobalResiliencyMetadata
       attr_accessor contact_lens: Types::ContactLens
       attr_accessor voicemail_info: Types::VoicemailInfo
+      attr_accessor agent_contact_handling_config: Types::AgentContactHandlingConfig
       SENSITIVE: [:name, :description]
     end
 
@@ -9653,6 +9660,7 @@ module Aws::Connect
       attr_accessor customer_endpoint: Types::Endpoint
       attr_accessor system_endpoint: Types::Endpoint
       attr_accessor additional_recipients: Types::NullableAdditionalRecipients
+      attr_accessor agent_contact_handling_config: Types::AgentContactHandlingConfig
       SENSITIVE: [:name, :description]
     end
 

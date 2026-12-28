@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.431.0 (2026-12-28)
+------------------
+
+* Feature - This release adds t3 instance types for SageMaker inference endpoints.
+
 1.430.0 (2026-12-23)
 ------------------
 

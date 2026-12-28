@@ -275,6 +275,8 @@ module Aws::WorkSpaces
     DefaultWorkspaceCreationProperties = Shapes::StructureShape.new(name: 'DefaultWorkspaceCreationProperties')
     DeletableCertificateBasedAuthPropertiesList = Shapes::ListShape.new(name: 'DeletableCertificateBasedAuthPropertiesList')
     DeletableCertificateBasedAuthProperty = Shapes::StringShape.new(name: 'DeletableCertificateBasedAuthProperty')
+    DeletableIamPropertiesList = Shapes::ListShape.new(name: 'DeletableIamPropertiesList')
+    DeletableIamProperty = Shapes::StringShape.new(name: 'DeletableIamProperty')
     DeletableSamlPropertiesList = Shapes::ListShape.new(name: 'DeletableSamlPropertiesList')
     DeletableSamlProperty = Shapes::StringShape.new(name: 'DeletableSamlProperty')
     DeleteAccountLinkInvitationRequest = Shapes::StructureShape.new(name: 'DeleteAccountLinkInvitationRequest')
@@ -427,6 +429,7 @@ module Aws::WorkSpaces
     GlobalAcceleratorForDirectory = Shapes::StructureShape.new(name: 'GlobalAcceleratorForDirectory')
     GlobalAcceleratorForWorkSpace = Shapes::StructureShape.new(name: 'GlobalAcceleratorForWorkSpace')
     IDCConfig = Shapes::StructureShape.new(name: 'IDCConfig')
+    IamProperties = Shapes::StructureShape.new(name: 'IamProperties')
     IdempotencyToken = Shapes::StringShape.new(name: 'IdempotencyToken')
     IdleDisconnectTimeoutInSeconds = Shapes::IntegerShape.new(name: 'IdleDisconnectTimeoutInSeconds')
     ImageAssociatedResourceType = Shapes::StringShape.new(name: 'ImageAssociatedResourceType')
@@ -538,6 +541,8 @@ module Aws::WorkSpaces
     ModifyWorkspaceAccessPropertiesResult = Shapes::StructureShape.new(name: 'ModifyWorkspaceAccessPropertiesResult')
     ModifyWorkspaceCreationPropertiesRequest = Shapes::StructureShape.new(name: 'ModifyWorkspaceCreationPropertiesRequest')
     ModifyWorkspaceCreationPropertiesResult = Shapes::StructureShape.new(name: 'ModifyWorkspaceCreationPropertiesResult')
+    ModifyWorkspaceIamPropertiesRequest = Shapes::StructureShape.new(name: 'ModifyWorkspaceIamPropertiesRequest')
+    ModifyWorkspaceIamPropertiesResult = Shapes::StructureShape.new(name: 'ModifyWorkspaceIamPropertiesResult')
     ModifyWorkspacePropertiesRequest = Shapes::StructureShape.new(name: 'ModifyWorkspacePropertiesRequest')
     ModifyWorkspacePropertiesResult = Shapes::StructureShape.new(name: 'ModifyWorkspacePropertiesResult')
     ModifyWorkspaceStateRequest = Shapes::StructureShape.new(name: 'ModifyWorkspaceStateRequest')
@@ -739,6 +744,7 @@ module Aws::WorkSpaces
     WorkspaceEnforcedPolicyLookupIdList = Shapes::ListShape.new(name: 'WorkspaceEnforcedPolicyLookupIdList')
     WorkspaceEnforcedPolicySummary = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicySummary')
     WorkspaceErrorCode = Shapes::StringShape.new(name: 'WorkspaceErrorCode')
+    WorkspaceIamResourceId = Shapes::StringShape.new(name: 'WorkspaceIamResourceId')
     WorkspaceId = Shapes::StringShape.new(name: 'WorkspaceId')
     WorkspaceIdList = Shapes::ListShape.new(name: 'WorkspaceIdList')
     WorkspaceImage = Shapes::StructureShape.new(name: 'WorkspaceImage')
@@ -1452,6 +1458,8 @@ module Aws::WorkSpaces
 
     DeletableCertificateBasedAuthPropertiesList.member = Shapes::ShapeRef.new(shape: DeletableCertificateBasedAuthProperty)
 
+    DeletableIamPropertiesList.member = Shapes::ShapeRef.new(shape: DeletableIamProperty)
+
     DeletableSamlPropertiesList.member = Shapes::ShapeRef.new(shape: DeletableSamlProperty)
 
     DeleteAccountLinkInvitationRequest.add_member(:link_id, Shapes::ShapeRef.new(shape: LinkId, required: true, location_name: "LinkId"))
@@ -1891,6 +1899,9 @@ module Aws::WorkSpaces
     IDCConfig.add_member(:application_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "ApplicationArn"))
     IDCConfig.struct_class = Types::IDCConfig
 
+    IamProperties.add_member(:workspace_iam_role_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "WorkspaceIamRoleArn"))
+    IamProperties.struct_class = Types::IamProperties
+
     ImageAssociatedResourceTypeList.member = Shapes::ShapeRef.new(shape: ImageAssociatedResourceType)
 
     ImagePermission.add_member(:shared_account_id, Shapes::ShapeRef.new(shape: AwsAccount, location_name: "SharedAccountId"))
@@ -2188,6 +2199,13 @@ module Aws::WorkSpaces
     ModifyWorkspaceCreationPropertiesRequest.struct_class = Types::ModifyWorkspaceCreationPropertiesRequest
 
     ModifyWorkspaceCreationPropertiesResult.struct_class = Types::ModifyWorkspaceCreationPropertiesResult
+
+    ModifyWorkspaceIamPropertiesRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: WorkspaceIamResourceId, required: true, location_name: "ResourceId"))
+    ModifyWorkspaceIamPropertiesRequest.add_member(:workspace_iam_role_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "WorkspaceIamRoleArn"))
+    ModifyWorkspaceIamPropertiesRequest.add_member(:properties_to_delete, Shapes::ShapeRef.new(shape: DeletableIamPropertiesList, location_name: "PropertiesToDelete"))
+    ModifyWorkspaceIamPropertiesRequest.struct_class = Types::ModifyWorkspaceIamPropertiesRequest
+
+    ModifyWorkspaceIamPropertiesResult.struct_class = Types::ModifyWorkspaceIamPropertiesResult
 
     ModifyWorkspacePropertiesRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
     ModifyWorkspacePropertiesRequest.add_member(:workspace_properties, Shapes::ShapeRef.new(shape: WorkspaceProperties, location_name: "WorkspaceProperties"))
@@ -2596,6 +2614,7 @@ module Aws::WorkSpaces
     Workspace.add_member(:user_volume_encryption_enabled, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "UserVolumeEncryptionEnabled"))
     Workspace.add_member(:root_volume_encryption_enabled, Shapes::ShapeRef.new(shape: BooleanObject, location_name: "RootVolumeEncryptionEnabled"))
     Workspace.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, location_name: "WorkspaceName"))
+    Workspace.add_member(:iam_properties, Shapes::ShapeRef.new(shape: IamProperties, location_name: "IamProperties"))
     Workspace.add_member(:workspace_properties, Shapes::ShapeRef.new(shape: WorkspaceProperties, location_name: "WorkspaceProperties"))
     Workspace.add_member(:modification_states, Shapes::ShapeRef.new(shape: ModificationStateList, location_name: "ModificationStates"))
     Workspace.add_member(:related_workspaces, Shapes::ShapeRef.new(shape: RelatedWorkspaces, location_name: "RelatedWorkspaces"))
@@ -2697,6 +2716,7 @@ module Aws::WorkSpaces
     WorkspaceDirectory.add_member(:active_directory_config, Shapes::ShapeRef.new(shape: ActiveDirectoryConfig, location_name: "ActiveDirectoryConfig"))
     WorkspaceDirectory.add_member(:streaming_properties, Shapes::ShapeRef.new(shape: StreamingProperties, location_name: "StreamingProperties"))
     WorkspaceDirectory.add_member(:workspace_os_user_mode, Shapes::ShapeRef.new(shape: WorkspaceOSUserMode, location_name: "WorkspaceOsUserMode"))
+    WorkspaceDirectory.add_member(:iam_properties, Shapes::ShapeRef.new(shape: IamProperties, location_name: "IamProperties"))
     WorkspaceDirectory.add_member(:error_message, Shapes::ShapeRef.new(shape: Description, location_name: "ErrorMessage"))
     WorkspaceDirectory.struct_class = Types::WorkspaceDirectory
 
@@ -2791,6 +2811,7 @@ module Aws::WorkSpaces
     WorkspaceRequest.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, location_name: "WorkspaceName"))
     WorkspaceRequest.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: Ipv6Address, location_name: "Ipv6Address"))
     WorkspaceRequest.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, location_name: "AgenticPersonaConfigurationId"))
+    WorkspaceRequest.add_member(:iam_properties, Shapes::ShapeRef.new(shape: IamProperties, location_name: "IamProperties"))
     WorkspaceRequest.struct_class = Types::WorkspaceRequest
 
     WorkspaceRequestList.member = Shapes::ShapeRef.new(shape: WorkspaceRequest)
@@ -4219,6 +4240,19 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValuesException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
+      end)
+
+      api.add_operation(:modify_workspace_iam_properties, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifyWorkspaceIamProperties"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifyWorkspaceIamPropertiesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ModifyWorkspaceIamPropertiesResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValuesException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceededException)
       end)
 
       api.add_operation(:modify_workspace_properties, Seahorse::Model::Operation.new.tap do |o|

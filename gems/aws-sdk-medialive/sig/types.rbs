@@ -106,6 +106,7 @@ module Aws::MediaLive
       attr_accessor mp_2_settings: Types::Mp2Settings
       attr_accessor pass_through_settings: Types::PassThroughSettings
       attr_accessor wav_settings: Types::WavSettings
+      attr_accessor ac_4_settings: Types::Ac4Settings
       SENSITIVE: []
     end
 
@@ -3721,6 +3722,7 @@ module Aws::MediaLive
 
     class CmafIngestOutputSettings
       attr_accessor name_modifier: ::String
+      attr_accessor switching_set_id: ::String
       SENSITIVE: []
     end
 
@@ -6213,6 +6215,36 @@ module Aws::MediaLive
       attr_accessor password_param: ::String
       attr_accessor url: ::String
       attr_accessor username: ::String
+      SENSITIVE: []
+    end
+
+    class Ac4Bed
+      attr_accessor bitstream_mode: ("COMPLETE_MAIN" | "EMERGENCY")
+      attr_accessor coding_mode: ("CODING_MODE_2_0" | "CODING_MODE_5_1" | "CODING_MODE_5_1_4")
+      SENSITIVE: []
+    end
+
+    class Ac4Presentation
+      attr_accessor bed: Types::Ac4Bed
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class Ac4Settings
+      attr_accessor bitrate: ::Float
+      attr_accessor dialogue_enhancement_max_gain: ::Float
+      attr_accessor dynamic_range_compression_flat_panel_tv: ("AUTO" | "FILM_LIGHT" | "FILM_STANDARD" | "MUSIC_LIGHT" | "MUSIC_STANDARD" | "NONE" | "SPEECH")
+      attr_accessor dynamic_range_compression_home_theater: ("AUTO" | "FILM_LIGHT" | "FILM_STANDARD" | "MUSIC_LIGHT" | "MUSIC_STANDARD" | "NONE" | "SPEECH")
+      attr_accessor dynamic_range_compression_portable_headphones: ("AUTO" | "FILM_LIGHT" | "FILM_STANDARD" | "MUSIC_LIGHT" | "MUSIC_STANDARD" | "NONE" | "SPEECH")
+      attr_accessor dynamic_range_compression_portable_speakers: ("AUTO" | "FILM_LIGHT" | "FILM_STANDARD" | "MUSIC_LIGHT" | "MUSIC_STANDARD" | "NONE" | "SPEECH")
+      attr_accessor height_downmix_gain: ("AUTO" | "GAIN_0_0" | "GAIN_MINUS_12_0" | "GAIN_MINUS_1_5" | "GAIN_MINUS_3_0" | "GAIN_MINUS_4_5" | "GAIN_MINUS_6_0" | "GAIN_MINUS_9_0" | "GAIN_MINUS_INF")
+      attr_accessor height_downmix_target: ("AUTO" | "FRONT" | "FRONT_AND_SURROUND" | "SURROUND")
+      attr_accessor lo_ro_center_mix_level: ("AUTO" | "LEVEL_0_0" | "LEVEL_MINUS_1_5" | "LEVEL_MINUS_3_0" | "LEVEL_MINUS_4_5" | "LEVEL_MINUS_6_0" | "LEVEL_PLUS_1_5" | "LEVEL_PLUS_3_0")
+      attr_accessor lo_ro_surround_mix_level: ("AUTO" | "LEVEL_0_0" | "LEVEL_MINUS_1_5" | "LEVEL_MINUS_3_0" | "LEVEL_MINUS_4_5" | "LEVEL_MINUS_6_0" | "LEVEL_MINUS_INF")
+      attr_accessor lt_rt_center_mix_level: ("AUTO" | "LEVEL_0_0" | "LEVEL_MINUS_1_5" | "LEVEL_MINUS_3_0" | "LEVEL_MINUS_4_5" | "LEVEL_MINUS_6_0" | "LEVEL_PLUS_1_5" | "LEVEL_PLUS_3_0")
+      attr_accessor lt_rt_surround_mix_level: ("AUTO" | "LEVEL_0_0" | "LEVEL_MINUS_1_5" | "LEVEL_MINUS_3_0" | "LEVEL_MINUS_4_5" | "LEVEL_MINUS_6_0" | "LEVEL_MINUS_INF")
+      attr_accessor presentations: ::Array[Types::Ac4Presentation]
+      attr_accessor stereo_downmix: ("AUTO" | "LO_RO" | "LT_RT")
       SENSITIVE: []
     end
   end

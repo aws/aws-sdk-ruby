@@ -3,6 +3,9 @@ Unreleased Changes
 
 * Feature - Raise `ArgumentError` when the `:http_proxy` option or the `http_proxy` environment variable uses the `https` scheme, which the Net::HTTP handler and the instance metadata clients do not support. With an `https://` proxy in the environment, instance profile credentials are skipped unless the instance metadata endpoint is in `no_proxy`.
 
+3.278.2 (2026-12-28)
+------------------
+
 * Issue - Fix default `user_agent_frameworks` being shared across clients.
 
 3.278.1 (2026-12-23)

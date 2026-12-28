@@ -127,7 +127,27 @@ module Aws::Connect
       include Aws::Structure
     end
 
-    # Configuration settings for after contact work (ACW) timeout.
+    # Configuration settings for after contact work (ACW). These settings
+    # specify whether ACW begins when a contact ends, and how long it lasts.
+    #
+    # @!attribute [rw] after_contact_work_mode
+    #   Specifies how after contact work (ACW) begins when a contact ends.
+    #
+    #   * `ON` – ACW starts automatically when the contact ends. ACW ends
+    #     when the agent closes the contact. If `AfterContactWorkTimeLimit`
+    #     is greater than 0, ACW also ends when that limit elapses.
+    #
+    #   * `OFF` – ACW does not start. The agent becomes available for the
+    #     next contact when the contact ends, and
+    #     `AfterContactWorkTimeLimit` is not applied.
+    #
+    #   * `ON_DEMAND` – ACW does not start automatically. The agent becomes
+    #     available for the next contact, but can request ACW for the
+    #     contact that ended. `AfterContactWorkTimeLimit` applies to ACW
+    #     that the agent requests.
+    #
+    #   If you don't specify a mode, the default is `ON`.
+    #   @return [String]
     #
     # @!attribute [rw] after_contact_work_time_limit
     #   The after contact work (ACW) timeout duration in seconds. Minimum: 1
@@ -136,11 +156,45 @@ module Aws::Connect
     #   higher values end ACW after 90 minutes. For all channels, including
     #   chat, you can enter 0 for an indefinite amount of time, meaning
     #   agents must manually choose to end ACW.
+    #
+    #   This value applies when `AfterContactWorkMode` is `ON`, and to ACW
+    #   that the agent requests when the mode is `ON_DEMAND`. It is not
+    #   applied when the mode is `OFF`.
+    #
+    #   This parameter is optional. If you omit it in an `UpdateUserConfig`
+    #   request, the stored value is unchanged. If you omit it in a
+    #   `CreateUser` request, it is set to 0.
+    #
+    #   <note markdown="1"> Newer Amazon Web Services SDK for Go v2, Rust, and Kotlin versions
+    #   model this parameter as optional. Upgrading to one of these versions
+    #   can cause compile errors in existing code.
+    #
+    #    * Amazon Web Services SDK for Go v2 – The field type changes from
+    #     `int32` to `*int32`. Set it with `aws.Int32(n)` and read it with
+    #     `aws.ToInt32`.
+    #
+    #   * Amazon Web Services SDK for Rust – The accessor returns
+    #     `Option<i32>` instead of `i32`. Builder calls are unchanged.
+    #     Handle the returned value, for example with `unwrap_or(0)`.
+    #
+    #   * Amazon Web Services SDK for Kotlin – The property type changes
+    #     from `Int` to `Int?`. Assignments are unchanged. Handle the
+    #     returned value, for example with `?: 0`.
+    #
+    #    The Amazon Web Services SDKs for Java, Python, JavaScript, and .NET,
+    #   and the Amazon Web Services CLI, are not affected.
+    #
+    #    </note>
+    #
+    #   We recommend that you set `AfterContactWorkTimeLimit` explicitly
+    #   when you want a specific value, including 0 for indefinite ACW time.
+    #   Treat a missing value in a response as not set.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AfterContactWorkConfig AWS API Documentation
     #
     class AfterContactWorkConfig < Struct.new(
+      :after_contact_work_mode,
       :after_contact_work_time_limit)
       SENSITIVE = []
       include Aws::Structure
@@ -183,6 +237,34 @@ module Aws::Connect
     #
     class AgentConfig < Struct.new(
       :distributions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about how after contact work (ACW) is handled for a
+    # contact.
+    #
+    # @!attribute [rw] after_contact_work_handling
+    #   Specifies whether after contact work (ACW) is enabled for this
+    #   contact.
+    #
+    #   * `ENABLED` – The agent enters ACW when the contact ends.
+    #
+    #   * `DISABLED` – The agent does not enter ACW when the contact ends.
+    #     The agent becomes available for the next contact.
+    #
+    #   This value applies only when the ACW mode of the agent is
+    #   `ON_DEMAND` for the channel of the contact. If the mode is
+    #   `ON_DEMAND` and this value is not set, the agent does not enter ACW.
+    #
+    #   The `AfterContactWorkTimeLimit` value of the agent applies to ACW
+    #   that is enabled for this contact.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AgentContactHandlingConfig AWS API Documentation
+    #
+    class AgentContactHandlingConfig < Struct.new(
+      :after_contact_work_handling)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5496,6 +5578,14 @@ module Aws::Connect
     #   contains information about the voicemails.
     #   @return [Types::VoicemailInfo]
     #
+    # @!attribute [rw] agent_contact_handling_config
+    #   Information about how after contact work (ACW) is handled for the
+    #   contact. This value is present only when it was set for the contact.
+    #
+    #   This value reports the setting that was requested for the contact.
+    #   It does not report whether the agent entered ACW.
+    #   @return [Types::AgentContactHandlingConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/Contact AWS API Documentation
     #
     class Contact < Struct.new(
@@ -5549,7 +5639,8 @@ module Aws::Connect
       :next_contacts,
       :global_resiliency_metadata,
       :contact_lens,
-      :voicemail_info)
+      :voicemail_info,
+      :agent_contact_handling_config)
       SENSITIVE = [:name, :description]
       include Aws::Structure
     end
@@ -41905,6 +41996,26 @@ module Aws::Connect
     #   clears the existing CC recipients.
     #   @return [Types::NullableAdditionalRecipients]
     #
+    # @!attribute [rw] agent_contact_handling_config
+    #   Information about how after contact work (ACW) is handled for the
+    #   contact. Use this parameter to enable or disable ACW for a contact
+    #   that the agent is handling.
+    #
+    #   The ACW mode of the agent must be `ON_DEMAND` for the channel of the
+    #   contact. This parameter cannot be updated for external audio
+    #   contacts.
+    #
+    #   When you include this parameter, you cannot include `Name`,
+    #   `Description`, `References`, or `SegmentAttributes` in the same
+    #   request.
+    #
+    #   Only the Connect Customer agent workspace and Contact Control Panel
+    #   (CCP) can set this parameter. They call `UpdateContact` through the
+    #   Connect Customer service-linked role. If you include this parameter
+    #   in a request made with other credentials, the request fails with
+    #   `InvalidRequestException`.
+    #   @return [Types::AgentContactHandlingConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateContactRequest AWS API Documentation
     #
     class UpdateContactRequest < Struct.new(
@@ -41918,7 +42029,8 @@ module Aws::Connect
       :user_info,
       :customer_endpoint,
       :system_endpoint,
-      :additional_recipients)
+      :additional_recipients,
+      :agent_contact_handling_config)
       SENSITIVE = [:name, :description]
       include Aws::Structure
     end
