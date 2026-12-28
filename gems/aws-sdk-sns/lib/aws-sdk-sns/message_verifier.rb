@@ -247,6 +247,9 @@ module Aws
 
       def download_pem(uri)
         verify_uri!(uri)
+        # Checked before #https_get, whose retry would turn the error into a
+        # VerificationError.
+        Aws::ProxyValidation.validate_proxy_scheme!(new_http(uri), configured_proxy)
         pem = https_get(uri)
         verify_pem_format!(pem)
         pem
@@ -288,11 +291,7 @@ module Aws
       end
 
       def https_get(uri, failed_attempts = 0)
-        args = []
-        args << uri.host
-        args << uri.port
-        args += http_proxy_parts
-        http = Net::HTTP.new(*args.compact)
+        http = new_http(uri)
         http.use_ssl = true
         http.verify_mode = OpenSSL::SSL::VERIFY_PEER
         http.start
@@ -307,6 +306,18 @@ module Aws
         failed_attempts += 1
         retry if failed_attempts < 3
         raise VerificationError, error.message
+      end
+
+      def new_http(uri)
+        args = []
+        args << uri.host
+        args << uri.port
+        args += http_proxy_parts
+        Net::HTTP.new(*args.compact)
+      end
+
+      def configured_proxy
+        URI.parse(@http_proxy.to_s) if @http_proxy
       end
 
       def http_proxy_parts
