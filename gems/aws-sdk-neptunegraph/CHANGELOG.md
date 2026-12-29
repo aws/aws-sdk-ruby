@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.74.0 (2026-12-29)
+------------------
+
+* Feature - Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.
+
 1.73.0 (2026-12-22)
 ------------------
 

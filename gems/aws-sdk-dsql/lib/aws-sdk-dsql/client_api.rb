@@ -129,6 +129,8 @@ module Aws::DSQL
     ValidationExceptionFieldList = Shapes::ListShape.new(name: 'ValidationExceptionFieldList')
     ValidationExceptionReason = Shapes::StringShape.new(name: 'ValidationExceptionReason')
     VersionAction = Shapes::StringShape.new(name: 'VersionAction')
+    VersionEntryRequest = Shapes::StructureShape.new(name: 'VersionEntryRequest')
+    VersionEntryRequestList = Shapes::ListShape.new(name: 'VersionEntryRequestList')
     VersionEntryResponse = Shapes::StructureShape.new(name: 'VersionEntryResponse')
     VersionEntryResponseList = Shapes::ListShape.new(name: 'VersionEntryResponseList')
     VersionEntryResponseStatusReasonString = Shapes::StringShape.new(name: 'VersionEntryResponseStatusReasonString')
@@ -449,6 +451,7 @@ module Aws::DSQL
     UpdateClusterInput.add_member(:multi_region_properties, Shapes::ShapeRef.new(shape: MultiRegionProperties, location_name: "multiRegionProperties"))
     UpdateClusterInput.add_member(:recovery_period_in_days, Shapes::ShapeRef.new(shape: RecoveryPeriodInDays, location_name: "recoveryPeriodInDays"))
     UpdateClusterInput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupRequestList, location_name: "metricGroups"))
+    UpdateClusterInput.add_member(:versions, Shapes::ShapeRef.new(shape: VersionEntryRequestList, location_name: "versions"))
     UpdateClusterInput.struct_class = Types::UpdateClusterInput
 
     UpdateClusterOutput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location_name: "identifier"))
@@ -467,6 +470,12 @@ module Aws::DSQL
     ValidationExceptionField.struct_class = Types::ValidationExceptionField
 
     ValidationExceptionFieldList.member = Shapes::ShapeRef.new(shape: ValidationExceptionField)
+
+    VersionEntryRequest.add_member(:version, Shapes::ShapeRef.new(shape: MvrVersion, required: true, location_name: "version"))
+    VersionEntryRequest.add_member(:action, Shapes::ShapeRef.new(shape: VersionAction, required: true, location_name: "action"))
+    VersionEntryRequest.struct_class = Types::VersionEntryRequest
+
+    VersionEntryRequestList.member = Shapes::ShapeRef.new(shape: VersionEntryRequest)
 
     VersionEntryResponse.add_member(:version, Shapes::ShapeRef.new(shape: MvrVersion, required: true, location_name: "version"))
     VersionEntryResponse.add_member(:action, Shapes::ShapeRef.new(shape: VersionAction, required: true, location_name: "action"))

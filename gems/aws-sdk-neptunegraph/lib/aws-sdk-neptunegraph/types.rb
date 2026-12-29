@@ -3432,6 +3432,15 @@ module Aws::NeptuneGraph
     #   enabled.
     #   @return [Boolean]
     #
+    # @!attribute [rw] replica_count
+    #   The number of replicas to run for the graph in other Availability
+    #   Zones. For example, set this to `2` to run two replicas alongside
+    #   the primary.
+    #
+    #   Additional charges equivalent to the m-NCUs selected for the graph
+    #   apply for each replica.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/neptune-graph-2023-11-29/UpdateGraphInput AWS API Documentation
     #
     class UpdateGraphInput < Struct.new(
@@ -3439,7 +3448,8 @@ module Aws::NeptuneGraph
       :public_connectivity,
       :provisioned_memory,
       :compute_configuration,
-      :deletion_protection)
+      :deletion_protection,
+      :replica_count)
       SENSITIVE = []
       include Aws::Structure
     end

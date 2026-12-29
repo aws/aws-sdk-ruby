@@ -2569,6 +2569,32 @@ module Aws::Connect
     # @option params [Array<Types::AnalyticsFilterOption>] :filter_options
     #   The filters that users viewing the dashboard can change.
     #
+    #   Valid filter options: `AGENT` \| `AGENT_STATUS` \| `AI_AGENT_NAME` \|
+    #   `AI_AGENT_TYPE` \| `AI_PROMPT_TYPE` \| `AI_TOOL_NAME` \| `AI_USE_CASE`
+    #   \| `AGENT_HIERARCHY_LEVEL_ONE` \| `AGENT_HIERARCHY_LEVEL_TWO` \|
+    #   `AGENT_HIERARCHY_LEVEL_THREE` \| `AGENT_HIERARCHY_LEVEL_FOUR` \|
+    #   `AGENT_HIERARCHY_LEVEL_FIVE` \| `ASSIGNED_USER` \| `BOT_ID` \|
+    #   `BOT_LOCALE` \| `BOT_VERSION` \| `CAMPAIGN` \|
+    #   `CAMPAIGN_DELIVERY_EVENT_TYPE` \| `CASE_STATUS` \| `CASE_TEMPLATE_ARN`
+    #   \| `CHANNEL` \| `CONTACT_CATEGORY` \| `CONTACT_STATE` \|
+    #   `contact/segmentAttributes/connect:Subtype` \|
+    #   `contact/segmentAttributes/connect:ValidationTestType` \|
+    #   `contact/segmentAttributes/connect:WorkloadType` \|
+    #   `CURRENT_ACTIVE_SLOTS` \| `CURRENT_AGENT_ADHERENCE_STATUS` \|
+    #   `CURRENT_AGENT_SCHEDULED_ACTIVITY` \|
+    #   `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` \|
+    #   `CURRENT_AGENT_SCHEDULE_ADHERENCE` \| `CURRENT_SLOTS_ACTIVE` \|
+    #   `DELIVERY_DISPOSITION` \| `EMAIL_ADDRESS` \|
+    #   `EVALUATED_PARTICIPANT_ID` \| `EVALUATED_PARTICIPANT_TYPE` \|
+    #   `EVALUATION_FORM` \| `EVALUATION_QUESTION` \| `EVALUATION_SECTION` \|
+    #   `EVALUATION_SOURCE` \| `EVALUATOR_ID` \| `FLOW_TYPE` \|
+    #   `FLOWS_MODULE_RESOURCE_ID` \| `FLOWS_RESOURCE_ID` \| `INITIATING_FLOW`
+    #   \| `LAST_UPDATED_USER` \| `LIFETIME_VALUE` \| `PERFORMED_BY_USER_ARN`
+    #   \| `PROFICIENCY` \| `Q_CONNECT_ENABLED` \| `QUEUE` \| `REPEAT_CALLER`
+    #   \| `ROUTING_PROFILE` \| `ROUTING_STEP_EXPRESSION` \| `SLA_NAME` \|
+    #   `SLA_STATUS` \| `TELEPHONE_NUMBER` \| `TEST_CASE` \|
+    #   `TEST_CASE_EXECUTION_RESULT` \|
+    #
     # @option params [String] :template_type
     #   The template type that the dashboard is created from.
     #
@@ -5006,6 +5032,25 @@ module Aws::Connect
     #   metric available for use in dashboards and reports, or `SAVED` to keep
     #   it in draft state.
     #
+    # @option params [Array<Types::RelatedEventSource>] :related_event_sources
+    #   The related event sources that the metric joins onto its primary event
+    #   source. Each related event source adds data to the metric. Calculation
+    #   components and metric filters refer to that data with the related
+    #   event source's `Alias` as a prefix. A metric can use at most three
+    #   related event sources, and each related event source can be at most
+    #   two relationships away from the primary event source. If you omit this
+    #   field, the metric uses only its primary event source. When you provide
+    #   related event sources, each calculation component must name its metric
+    #   with `MetricName`, not `MetricId`.
+    #
+    # @option params [String] :primary_event_source
+    #   The event source whose rows the metric computes values for. Valid
+    #   values: `contact_record`, `contact_evaluation_record`, and
+    #   `contact_flow_events`. You must provide it if `RelatedEventSources` is
+    #   non-empty, and you can't provide it otherwise. If you omit it, Amazon
+    #   Connect infers the primary event source from the first calculation
+    #   component.
+    #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request. If not provided, the Amazon Web Services
@@ -5070,6 +5115,48 @@ module Aws::Connect
     #     },
     #     unit: "INTEGER", # required, accepts INTEGER, DOUBLE, PERCENT, SECONDS
     #     status: "PUBLISHED", # accepts PUBLISHED, SAVED
+    #     related_event_sources: [
+    #       {
+    #         alias: "ComponentAlias", # required
+    #         parent_alias: "ComponentAlias",
+    #         relationship: "RelationshipName", # required
+    #         relationship_cardinality: "TO_ONE", # accepts TO_ONE, TO_MANY
+    #         conditions: [
+    #           {
+    #             attribute: "EventAttributeName", # required
+    #             condition: { # required
+    #               number_condition: {
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL
+    #                 values: [1.0], # required
+    #               },
+    #               string_condition: {
+    #                 comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, MATCHES_NONE
+    #                 values: ["String"], # required
+    #               },
+    #               boolean_condition: {
+    #                 comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #               },
+    #             },
+    #           },
+    #         ],
+    #         relationship_cardinality_reduction: {
+    #           single_event_selection: {
+    #             selected_position: "FIRST", # required, accepts FIRST, LAST
+    #             position_attribute: "EventAttributeName",
+    #           },
+    #           aggregate_reduction: {
+    #             aggregates: [ # required
+    #               {
+    #                 metric_name: "EventAttributeName", # required
+    #                 alias: "ComponentAlias", # required
+    #                 stat: "AggregateStat", # required
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #     ],
+    #     primary_event_source: "PrimaryEventSource",
     #     client_token: "ClientToken",
     #     description: "MetricDescription",
     #     positive_trend_indicator: "POSITIVE", # accepts POSITIVE, NEGATIVE, NEUTRAL
@@ -11034,9 +11121,9 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
     #
     # @option params [required, String] :metric_id
-    #   The identifier of the metric to describe. Adding the `$SAVED`
-    #   qualifier will describe the saved version of the metric. Adding
-    #   `$LATEST` or omitting a qualifier will describe the published version.
+    #   The identifier of the metric to describe. Add the `$SAVED` qualifier
+    #   to describe the saved version of the metric. Add the `$LATEST`
+    #   qualifier or omit a qualifier to describe the published version.
     #
     # @return [Types::DescribeMetricResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -11089,6 +11176,26 @@ module Aws::Connect
     #   resp.metric.supports_preaggregate_calculation #=> Boolean
     #   resp.metric.supports_custom_calculation #=> Boolean
     #   resp.metric.primary_event_source #=> String
+    #   resp.metric.related_event_sources #=> Array
+    #   resp.metric.related_event_sources[0].alias #=> String
+    #   resp.metric.related_event_sources[0].parent_alias #=> String
+    #   resp.metric.related_event_sources[0].relationship #=> String
+    #   resp.metric.related_event_sources[0].relationship_cardinality #=> String, one of "TO_ONE", "TO_MANY"
+    #   resp.metric.related_event_sources[0].conditions #=> Array
+    #   resp.metric.related_event_sources[0].conditions[0].attribute #=> String
+    #   resp.metric.related_event_sources[0].conditions[0].condition.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL"
+    #   resp.metric.related_event_sources[0].conditions[0].condition.number_condition.values #=> Array
+    #   resp.metric.related_event_sources[0].conditions[0].condition.number_condition.values[0] #=> Float
+    #   resp.metric.related_event_sources[0].conditions[0].condition.string_condition.comparison #=> String, one of "MATCHES_ANY", "MATCHES_NONE"
+    #   resp.metric.related_event_sources[0].conditions[0].condition.string_condition.values #=> Array
+    #   resp.metric.related_event_sources[0].conditions[0].condition.string_condition.values[0] #=> String
+    #   resp.metric.related_event_sources[0].conditions[0].condition.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.single_event_selection.selected_position #=> String, one of "FIRST", "LAST"
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.single_event_selection.position_attribute #=> String
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates #=> Array
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].metric_name #=> String
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].alias #=> String
+    #   resp.metric.related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].stat #=> String
     #   resp.metric.primary_event_source_effective_timestamp_type #=> String
     #   resp.metric.created_time #=> Time
     #   resp.metric.created_user.connect_user_arn #=> String
@@ -14648,22 +14755,38 @@ module Aws::Connect
     #   The Amazon Resource Name (ARN) of the resource. This includes the
     #   `instanceId` a Connect Customer instance.
     #
-    # @option params [required, Time,DateTime,Date,Integer,String] :start_time
+    # @option params [Time,DateTime,Date,Integer,String] :start_time
     #   The timestamp, in UNIX Epoch time format, at which to start the
     #   reporting interval for the retrieval of historical metrics data. The
     #   time must be before the end time timestamp. The start and end time
     #   depends on the `IntervalPeriod` selected. By default the time range
     #   between start and end time is 35 days. Historical metrics are
-    #   available for 3 months.
+    #   available for 3 months. Required unless you specify `SnapshotTimes`.
     #
-    # @option params [required, Time,DateTime,Date,Integer,String] :end_time
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
     #   The timestamp, in UNIX Epoch time format, at which to end the
     #   reporting interval for the retrieval of historical metrics data. The
     #   time must be later than the start time timestamp. It cannot be later
-    #   than the current timestamp.
+    #   than the current timestamp. Required unless you specify
+    #   `SnapshotTimes`.
+    #
+    # @option params [Array<Time,DateTime,Date,Integer,String>] :snapshot_times
+    #   A list of timestamps, in UNIX Epoch time format, at which to return
+    #   the value of each metric. Specify `SnapshotTimes` instead of
+    #   `StartTime`, `EndTime`, and `Interval`. The list must contain 1 to 100
+    #   timestamps. A timestamp cannot be in the future, and the earliest
+    #   timestamp must be within the last 30 days. Duplicate timestamps are
+    #   removed. The response contains one result for each timestamp, and each
+    #   result has a `MetricResultType` of `SNAPSHOT`.
+    #
+    #   The following metrics support `SnapshotTimes`:
+    #   `CONTACTS_IN_QUEUE_OBSERVED`, `CONTACTS_CONNECTED_TO_AGENT_OBSERVED`,
+    #   and `CONTACTS_ON_PAUSE_OBSERVED`. A request that includes any other
+    #   metric returns an error.
     #
     # @option params [Types::IntervalDetails] :interval
-    #   The interval period and timezone to apply to returned metrics.
+    #   The interval period and timezone to apply to returned metrics. You
+    #   cannot specify `Interval` with `SnapshotTimes`.
     #
     #   * `IntervalPeriod`: An aggregated grouping applied to request metrics.
     #     Valid `IntervalPeriod` values are: `FIFTEEN_MIN` \| `THIRTY_MIN` \|
@@ -15091,6 +15214,15 @@ module Aws::Connect
     #
     #     UI name: [Average case resolution time][21]
     #
+    #   AVG\_CONNECTED\_TO\_AGENT\_TIME\_OBSERVED
+    #
+    #   : Unit: Seconds
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Average connected to agent time (observed)][22]
+    #
     #   AVG\_CONTACT\_DURATION
     #
     #   : Unit: Seconds
@@ -15099,7 +15231,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     Q in Connect
     #
-    #     UI name: [Average contact duration][22]
+    #     UI name: [Average contact duration][23]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15114,7 +15246,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Agent average contact first response wait time][23]
+    #     UI name: [Agent average contact first response wait time][24]
     #
     #   AVG\_CONVERSATION\_CLOSE\_TIME
     #
@@ -15125,7 +15257,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average conversation close time][24]
+    #     UI name: [Average conversation close time][25]
     #
     #   AVG\_CONVERSATION\_DURATION
     #
@@ -15135,7 +15267,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     Q in Connect
     #
-    #     UI name: [Average conversation duration][25]
+    #     UI name: [Average conversation duration][26]
     #
     #   AVG\_DIALS\_PER\_MINUTE
     #
@@ -15146,7 +15278,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Agent, Campaign, Queue, Routing Profile
     #
-    #     UI name: [Average dials per minute][26]
+    #     UI name: [Average dials per minute][27]
     #
     #   AVG\_EVALUATION\_SCORE
     #
@@ -15156,7 +15288,7 @@ module Aws::Connect
     #     Evaluation Form ID, Evaluation Section ID, Evaluation Question ID,
     #     Evaluation Source, Form Version, Queue, Routing Profile
     #
-    #     UI name: [Average evaluation score][27]
+    #     UI name: [Average evaluation score][28]
     #
     #   AVG\_EVALUATION\_SCORE\_BY\_SUBMIT\_TIME
     #
@@ -15166,7 +15298,7 @@ module Aws::Connect
     #     Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing
     #     Profile
     #
-    #     UI name: [Average evaluation score (Submit time)][28]
+    #     UI name: [Average evaluation score (Submit time)][29]
     #
     #   AVG\_FIRST\_RESPONSE\_TIME\_AGENT
     #
@@ -15177,7 +15309,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average agent first response time][29]
+    #     UI name: [Average agent first response time][30]
     #
     #   AVG\_FLOW\_TIME
     #
@@ -15189,7 +15321,7 @@ module Aws::Connect
     #     Flows outcome type, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Average flow time][30]
+    #     UI name: [Average flow time][31]
     #
     #   AVG\_GREETING\_TIME\_AGENT
     #
@@ -15202,7 +15334,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average agent greeting time][31]
+    #     UI name: [Average agent greeting time][32]
     #
     #   AVG\_HANDLE\_TIME
     #
@@ -15212,7 +15344,7 @@ module Aws::Connect
     #     Agent Hierarchy, AI Use Case, Feature,
     #     contact/segmentAttributes/connect:Subtype, RoutingStepExpression
     #
-    #     UI name: [Average handle time][32]
+    #     UI name: [Average handle time][33]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15226,7 +15358,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [Active AI Agents][33]
+    #     UI name: [Active AI Agents][34]
     #
     #   AI\_HANDOFF\_RATE
     #
@@ -15236,7 +15368,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Handoff Rate][34]
+    #     UI name: [AI Handoff Rate][35]
     #
     #   AI\_HANDOFFS
     #
@@ -15246,7 +15378,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Handoff Count][35]
+    #     UI name: [AI Handoff Count][36]
     #
     #   AI\_AGENT\_INVOCATION\_SUCCESS
     #
@@ -15256,7 +15388,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Invocation Success][36]
+    #     UI name: [AI Agent Invocation Success][37]
     #
     #   AI\_AGENT\_INVOCATION\_SUCCESS\_RATE
     #
@@ -15266,7 +15398,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Invocation Success Rate][37]
+    #     UI name: [AI Agent Invocation Success Rate][38]
     #
     #   AI\_AGENT\_INVOCATIONS
     #
@@ -15276,7 +15408,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Invocation Count][38]
+    #     UI name: [AI Agent Invocation Count][39]
     #
     #   AI\_AGENT\_RESPONSE\_HELPFUL
     #
@@ -15286,7 +15418,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Response Helpful][39]
+    #     UI name: [AI Agent Response Helpful][40]
     #
     #   AI\_AGENT\_RESPONSE\_NOT\_HELPFUL
     #
@@ -15296,7 +15428,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Response Not Helpful][40]
+    #     UI name: [AI Agent Response Not Helpful][41]
     #
     #   AI\_RESPONSE\_COMPLETION\_RATE
     #
@@ -15306,7 +15438,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Response Completion Rate][41]
+    #     UI name: [AI Response Completion Rate][42]
     #
     #   AI\_INVOLVED\_CONTACTS
     #
@@ -15316,7 +15448,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Involved Contacts][42]
+    #     UI name: [AI Involved Contacts][43]
     #
     #   AI\_PROMPT\_INVOCATION\_SUCCESS
     #
@@ -15327,7 +15459,7 @@ module Aws::Connect
     #     Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Prompt Invocation Success][43]
+    #     UI name: [AI Prompt Invocation Success][44]
     #
     #   AI\_PROMPT\_INVOCATION\_SUCCESS\_RATE
     #
@@ -15338,7 +15470,7 @@ module Aws::Connect
     #     Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Prompt Invocation Success Rate][44]
+    #     UI name: [AI Prompt Invocation Success Rate][45]
     #
     #   AI\_PROMPT\_INVOCATIONS
     #
@@ -15349,7 +15481,7 @@ module Aws::Connect
     #     Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Prompt Invocations][45]
+    #     UI name: [AI Prompt Invocations][46]
     #
     #   AI\_TOOL\_INVOCATION\_SUCCESS
     #
@@ -15359,7 +15491,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Invocation Success][46]
+    #     UI name: [AI Tool Invocation Success][47]
     #
     #   AI\_TOOL\_INVOCATION\_SUCCESS\_RATE
     #
@@ -15369,7 +15501,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Invocation Success Rate][47]
+    #     UI name: [AI Tool Invocation Success Rate][48]
     #
     #   AI\_TOOL\_INVOCATIONS
     #
@@ -15379,7 +15511,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Invocations][48]
+    #     UI name: [AI Tool Invocations][49]
     #
     #   AVG\_AI\_AGENT\_CONVERSATION\_TURNS
     #
@@ -15389,7 +15521,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [Average AI Agent Conversation Turns][49]
+    #     UI name: [Average AI Agent Conversation Turns][50]
     #
     #   AVG\_AI\_CONVERSATION\_TURNS
     #
@@ -15399,7 +15531,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Average AI Conversation Turns][50]
+    #     UI name: [Average AI Conversation Turns][51]
     #
     #   AVG\_AI\_PROMPT\_INVOCATION\_LATENCY
     #
@@ -15410,7 +15542,7 @@ module Aws::Connect
     #     Prompt Name, AI Prompt Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Average AI Prompt Invocation Latency][51]
+    #     UI name: [Average AI Prompt Invocation Latency][52]
     #
     #   AVG\_AI\_TOOL\_INVOCATION\_LATENCY
     #
@@ -15420,7 +15552,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [Average AI Tool Invocation Latency][52]
+    #     UI name: [Average AI Tool Invocation Latency][53]
     #
     #   AI\_TOOL\_PARAMETER\_ACCURACY
     #
@@ -15430,7 +15562,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Parameter Accuracy][53]
+    #     UI name: [AI Tool Parameter Accuracy][54]
     #
     #   AI\_TOOL\_SELECTION\_ACCURACY
     #
@@ -15440,7 +15572,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Selection Accuracy][54]
+    #     UI name: [AI Tool Selection Accuracy][55]
     #
     #   AI\_TOOL\_UTILIZATION\_ACCURACY
     #
@@ -15450,7 +15582,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI
     #     Tool Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
     #
-    #     UI name: [AI Tool Utilization Accuracy][55]
+    #     UI name: [AI Tool Utilization Accuracy][56]
     #
     #   COMPLETENESS\_SCORE
     #
@@ -15460,7 +15592,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Completeness Score][56]
+    #     UI name: [Completeness Score][57]
     #
     #   FAITHFULNESS\_SCORE
     #
@@ -15470,7 +15602,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Faithfulness Score][57]
+    #     UI name: [Faithfulness Score][58]
     #
     #   GOAL\_SUCCESS\_RATE
     #
@@ -15480,7 +15612,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Goal Success Rate][58]
+    #     UI name: [Goal Success Rate][59]
     #
     #   KNOWLEDGE\_CONTENT\_REFERENCES
     #
@@ -15490,7 +15622,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel,
     #     Knowledge Base Name, Queue, Routing Profile, Session ID
     #
-    #     UI name: [Knowledge Content References][59]
+    #     UI name: [Knowledge Content References][60]
     #
     #   PROACTIVE\_INTENT\_ENGAGEMENT\_RATE
     #
@@ -15500,7 +15632,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Proactive Intent Engagement Rate][60]
+    #     UI name: [Proactive Intent Engagement Rate][61]
     #
     #   PROACTIVE\_INTENT\_RESPONSE\_RATE
     #
@@ -15510,7 +15642,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Proactive Intent Response Rate][61]
+    #     UI name: [Proactive Intent Response Rate][62]
     #
     #   PROACTIVE\_INTENTS\_ANSWERED
     #
@@ -15520,7 +15652,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Proactive Intents Answered][62]
+    #     UI name: [Proactive Intents Answered][63]
     #
     #   PROACTIVE\_INTENTS\_DETECTED
     #
@@ -15530,7 +15662,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Proactive Intents Detected][63]
+    #     UI name: [Proactive Intents Detected][64]
     #
     #   PROACTIVE\_INTENTS\_ENGAGED
     #
@@ -15540,7 +15672,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [Proactive Intents Engaged][64]
+    #     UI name: [Proactive Intents Engaged][65]
     #
     #   AVG\_HOLD\_TIME
     #
@@ -15550,7 +15682,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     Q in Connect
     #
-    #     UI name: [Average customer hold time][65]
+    #     UI name: [Average customer hold time][66]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15564,7 +15696,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average customer hold time all contacts][66]
+    #     UI name: [Average customer hold time all contacts][67]
     #
     #   AVG\_HOLDS
     #
@@ -15574,7 +15706,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     Q in Connect
     #
-    #     UI name: [Average holds][67]
+    #     UI name: [Average holds][68]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15588,7 +15720,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average agent interaction and customer hold time][68]
+    #     UI name: [Average agent interaction and customer hold time][69]
     #
     #   AVG\_INTERACTION\_TIME
     #
@@ -15599,7 +15731,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile,
     #     Feature, contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Average agent interaction time][69]
+    #     UI name: [Average agent interaction time][70]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15616,7 +15748,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average agent interruptions][70]
+    #     UI name: [Average agent interruptions][71]
     #
     #   AVG\_INTERRUPTION\_TIME\_AGENT
     #
@@ -15629,7 +15761,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average agent interruption time][71]
+    #     UI name: [Average agent interruption time][72]
     #
     #   AVG\_MESSAGE\_LENGTH\_AGENT
     #
@@ -15640,7 +15772,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average agent message length][72]
+    #     UI name: [Average agent message length][73]
     #
     #   AVG\_MESSAGE\_LENGTH\_CUSTOMER
     #
@@ -15651,7 +15783,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average customer message length][73]
+    #     UI name: [Average customer message length][74]
     #
     #   AVG\_MESSAGES
     #
@@ -15662,7 +15794,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average messages][74]
+    #     UI name: [Average messages][75]
     #
     #   AVG\_MESSAGES\_AGENT
     #
@@ -15673,7 +15805,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average agent messages][75]
+    #     UI name: [Average agent messages][76]
     #
     #   AVG\_MESSAGES\_BOT
     #
@@ -15684,7 +15816,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average bot messages][76]
+    #     UI name: [Average bot messages][77]
     #
     #   AVG\_MESSAGES\_CUSTOMER
     #
@@ -15695,7 +15827,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average customer messages][77]
+    #     UI name: [Average customer messages][78]
     #
     #   AVG\_NON\_TALK\_TIME
     #
@@ -15708,7 +15840,25 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average non-talk time][78]
+    #     UI name: [Average non-talk time][79]
+    #
+    #   AVG\_PAUSE\_TIME\_OBSERVED
+    #
+    #   : Unit: Seconds
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Average pause time (observed)][80]
+    #
+    #   AVG\_QUEUE\_TIME\_OBSERVED
+    #
+    #   : Unit: Seconds
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Average queue time (observed)][81]
     #
     #   AVG\_QUEUE\_ANSWER\_TIME
     #
@@ -15717,7 +15867,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile,
     #     Feature, contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Average queue answer time][79]
+    #     UI name: [Average queue answer time][82]
     #
     #     Valid metric level filters: `INITIATION_METHOD`, `FEATURE`,
     #     `DISCONNECT_REASON`
@@ -15734,7 +15884,7 @@ module Aws::Connect
     #     Feature, contact/segmentAttributes/connect:Subtype, Q in Connect,
     #     Agent Hierarchy
     #
-    #     UI name: [Avg. queue answer time - customer first callback][80]
+    #     UI name: [Avg. queue answer time - customer first callback][83]
     #
     #   AVG\_RESPONSE\_TIME\_AGENT
     #
@@ -15745,7 +15895,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average agent response time][81]
+    #     UI name: [Average agent response time][84]
     #
     #   AVG\_RESPONSE\_TIME\_CUSTOMER
     #
@@ -15756,7 +15906,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Average customer response time][82]
+    #     UI name: [Average customer response time][85]
     #
     #   AVG\_RESOLUTION\_TIME
     #
@@ -15765,7 +15915,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile,
     #     contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Average resolution time][83]
+    #     UI name: [Average resolution time][86]
     #
     #   AVG\_TALK\_TIME
     #
@@ -15778,7 +15928,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average talk time][84]
+    #     UI name: [Average talk time][87]
     #
     #   AVG\_TALK\_TIME\_AGENT
     #
@@ -15791,7 +15941,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average agent talk time][85]
+    #     UI name: [Average agent talk time][88]
     #
     #   AVG\_TALK\_TIME\_CUSTOMER
     #
@@ -15804,7 +15954,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Average customer talk time][86]
+    #     UI name: [Average customer talk time][89]
     #
     #   AVG\_WAIT\_TIME\_AFTER\_CUSTOMER\_CONNECTION
     #
@@ -15815,7 +15965,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Campaign
     #
-    #     UI name: [Average wait time after customer connection][87]
+    #     UI name: [Average wait time after customer connection][90]
     #
     #   AVG\_WAIT\_TIME\_AFTER\_CUSTOMER\_FIRST\_CALLBACK\_CONNECTION
     #
@@ -15826,7 +15976,7 @@ module Aws::Connect
     #     Agent Hierarchy
     #
     #     UI name: [Avg. wait time after customer connection - customer first
-    #     callback][88]
+    #     callback][91]
     #
     #   AVG\_WEIGHTED\_EVALUATION\_SCORE
     #
@@ -15836,7 +15986,7 @@ module Aws::Connect
     #     Evaluation Form Id, Evaluation Section ID, Evaluation Question ID,
     #     Evaluation Source, Form Version, Queue, Routing Profile
     #
-    #     UI name: [Average weighted evaluation score][89]
+    #     UI name: [Average weighted evaluation score][92]
     #
     #   BOT\_CONVERSATIONS\_COMPLETED
     #
@@ -15848,7 +15998,7 @@ module Aws::Connect
     #     Flow type, Flow action ID, Invoking resource published timestamp,
     #     Initiation method, Invoking resource type, Parent flows resource ID
     #
-    #     UI name: [Bot conversations completed][90]
+    #     UI name: [Bot conversations completed][93]
     #
     #   BOT\_INTENTS\_COMPLETED
     #
@@ -15861,7 +16011,7 @@ module Aws::Connect
     #     published timestamp, Initiation method, Invoking resource type,
     #     Parent flows resource ID
     #
-    #     UI name: [Bot intents completed][91]
+    #     UI name: [Bot intents completed][94]
     #
     #   CAMPAIGN\_CONTACTS\_ABANDONED\_AFTER\_X
     #
@@ -15876,7 +16026,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you must enter
     #     `GT` (for *Greater than*).
     #
-    #     UI name: [Campaign contacts abandoned after X][92]
+    #     UI name: [Campaign contacts abandoned after X][95]
     #
     #   CAMPAIGN\_CONTACTS\_ABANDONED\_AFTER\_X\_RATE
     #
@@ -15891,7 +16041,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you must enter
     #     `GT` (for *Greater than*).
     #
-    #     UI name: [Campaign contacts abandoned after X rate][93]
+    #     UI name: [Campaign contacts abandoned after X rate][96]
     #
     #   CAMPAIGN\_INTERACTIONS
     #
@@ -15906,7 +16056,7 @@ module Aws::Connect
     #     contact/segmentAttributes/connect:Subtype, Device Model, Device
     #     Type, Web Notification Type
     #
-    #     UI name: [Campaign interactions][94]
+    #     UI name: [Campaign interactions][97]
     #
     #   CAMPAIGN\_PROGRESS\_RATE
     #
@@ -15918,7 +16068,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Campaign, Campaign Execution Timestamp
     #
-    #     UI name: [Campaign progress rate][95]
+    #     UI name: [Campaign progress rate][98]
     #
     #   CAMPAIGN\_SEND\_ATTEMPTS
     #
@@ -15929,7 +16079,7 @@ module Aws::Connect
     #     Valid groupings and filters: Campaign, Channel,
     #     contact/segmentAttributes/connect:Subtype
     #
-    #     UI name: [Campaign send attempts][96]
+    #     UI name: [Campaign send attempts][99]
     #
     #   CAMPAIGN\_SEND\_EXCLUSIONS
     #
@@ -15942,7 +16092,7 @@ module Aws::Connect
     #     Valid groupings and filters: Campaign, Campaign Excluded Event Type,
     #     Campaign Execution Timestamp
     #
-    #     UI name: [Campaign send exclusions][97]
+    #     UI name: [Campaign send exclusions][100]
     #
     #   CASES\_CREATED
     #
@@ -15952,7 +16102,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
     #
-    #     UI name: [Cases created][98]
+    #     UI name: [Cases created][101]
     #
     #   CONTACTS\_CREATED
     #
@@ -15963,11 +16113,36 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile,
     #     Feature, contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Contacts created][99]
+    #     UI name: [Contacts created][102]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
     #      </note>
+    #
+    #   CONTACTS\_CONNECTED\_TO\_AGENT\_OBSERVED
+    #
+    #   : Unit: Count
+    #
+    #     Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the
+    #     number of contacts connected to an agent at each timestamp.
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Contacts connected to agent (observed)][103]
+    #
+    #   CONTACTS\_DEFERRED\_SERVICE\_LEVEL\_OBSERVED
+    #
+    #   : Unit: Percent
+    #
+    #     Threshold: For `ThresholdValue`, enter any whole number from 1 to
+    #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
+    #     (for "Less than") or `LTE` (for "Less than equal").
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Contacts deferred service level (observed)][104]
     #
     #   CONTACTS\_HANDLED
     #
@@ -15979,7 +16154,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     RoutingStepExpression, Q in Connect
     #
-    #     UI name: [Contacts handled][100]
+    #     UI name: [Contacts handled][105]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -15994,7 +16169,28 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy,
     #     contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Contacts handled (connected to agent timestamp)][101]
+    #     UI name: [Contacts handled (connected to agent timestamp)][106]
+    #
+    #   CONTACTS\_INITIATED\_OBSERVED
+    #
+    #   : Unit: Count
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Contacts initiated (observed)][107]
+    #
+    #   CONTACTS\_IN\_QUEUE\_OBSERVED
+    #
+    #   : Unit: Count
+    #
+    #     Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the
+    #     number of contacts in queue at each timestamp.
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Contacts in queue (observed)][108]
     #
     #   CONTACTS\_HOLD\_ABANDONS
     #
@@ -16004,7 +16200,21 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Contacts hold disconnect][102]
+    #     UI name: [Contacts hold disconnect][109]
+    #
+    #   CONTACTS\_ON\_PAUSE\_OBSERVED
+    #
+    #   : Unit: Count
+    #
+    #     Applies to tasks only.
+    #
+    #     Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the
+    #     number of contacts on pause at each timestamp.
+    #
+    #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+    #     contact/segmentAttributes/connect:Subtype
+    #
+    #     UI name: [Contacts on pause (observed)][110]
     #
     #   CONTACTS\_ON\_HOLD\_AGENT\_DISCONNECT
     #
@@ -16013,7 +16223,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contacts hold agent disconnect][103]
+    #     UI name: [Contacts hold agent disconnect][111]
     #
     #   CONTACTS\_ON\_HOLD\_CUSTOMER\_DISCONNECT
     #
@@ -16022,7 +16232,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contacts hold customer disconnect][104]
+    #     UI name: [Contacts hold customer disconnect][112]
     #
     #   CONTACTS\_PUT\_ON\_HOLD
     #
@@ -16031,7 +16241,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contacts put on hold][105]
+    #     UI name: [Contacts put on hold][113]
     #
     #   CONTACTS\_TRANSFERRED\_OUT\_EXTERNAL
     #
@@ -16040,7 +16250,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contacts transferred out external][106]
+    #     UI name: [Contacts transferred out external][114]
     #
     #   CONTACTS\_TRANSFERRED\_OUT\_INTERNAL
     #
@@ -16049,7 +16259,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contacts transferred out internal][107]
+    #     UI name: [Contacts transferred out internal][115]
     #
     #   CONTACTS\_QUEUED
     #
@@ -16059,7 +16269,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Contacts queued][108]
+    #     UI name: [Contacts queued][116]
     #
     #   CONTACTS\_QUEUED\_BY\_ENQUEUE
     #
@@ -16068,7 +16278,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Agent, Agent Hierarchy,
     #     contact/segmentAttributes/connect:Subtype
     #
-    #     UI name: [Contacts queued (enqueue timestamp)][109]
+    #     UI name: [Contacts queued (enqueue timestamp)][117]
     #
     #   CONTACTS\_REMOVED\_FROM\_QUEUE\_IN\_X
     #
@@ -16081,7 +16291,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
     #     (for "Less than") or `LTE` (for "Less than equal").
     #
-    #     UI name: [Contacts removed from queue in X seconds][110]
+    #     UI name: [Contacts removed from queue in X seconds][118]
     #
     #   CONTACTS\_RESOLVED\_IN\_X
     #
@@ -16094,7 +16304,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
     #     (for "Less than") or `LTE` (for "Less than equal").
     #
-    #     UI name: [Contacts resolved in X][111]
+    #     UI name: [Contacts resolved in X][119]
     #
     #   CONTACTS\_TRANSFERRED\_OUT
     #
@@ -16104,7 +16314,7 @@ module Aws::Connect
     #     Agent Hierarchy, Feature, contact/segmentAttributes/connect:Subtype,
     #     Q in Connect
     #
-    #     UI name: [Contacts transferred out][112]
+    #     UI name: [Contacts transferred out][120]
     #
     #     <note markdown="1"> Feature is a valid filter but not a valid grouping.
     #
@@ -16118,7 +16328,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Contacts transferred out by agent][113]
+    #     UI name: [Contacts transferred out by agent][121]
     #
     #   CONTACTS\_TRANSFERRED\_OUT\_FROM\_QUEUE
     #
@@ -16128,7 +16338,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Contacts transferred out queue][114]
+    #     UI name: [Contacts transferred out queue][122]
     #
     #   CURRENT\_CASES
     #
@@ -16138,7 +16348,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
     #
-    #     UI name: [Current cases][115]
+    #     UI name: [Current cases][123]
     #
     #   CONVERSATIONS\_ABANDONED
     #
@@ -16149,7 +16359,7 @@ module Aws::Connect
     #     Feature, RoutingStepExpression, Initiation method, Routing Profile,
     #     Queue, Q in Connect
     #
-    #     UI name: [Conversations abandoned][116]
+    #     UI name: [Conversations abandoned][124]
     #
     #   DELIVERY\_ATTEMPTS
     #
@@ -16166,7 +16376,7 @@ module Aws::Connect
     #     Device Type, Disconnect Reason, Queue, Routing Profile, Web
     #     Notification Type
     #
-    #     UI name: [Delivery attempts][117]
+    #     UI name: [Delivery attempts][125]
     #
     #     <note markdown="1"> Campaign Delivery EventType filter and grouping are only available
     #     for SMS, Email, WhatsApp, and web notification campaign delivery
@@ -16193,7 +16403,7 @@ module Aws::Connect
     #     Type, Disconnect Reason, Queue, Routing Profile, Web Notification
     #     Type
     #
-    #     UI name: [Delivery attempt disposition rate][118]
+    #     UI name: [Delivery attempt disposition rate][126]
     #
     #     <note markdown="1"> Campaign Delivery Event Type filter and grouping are only available
     #     for SMS, Email, WhatsApp, and web notification campaign delivery
@@ -16207,7 +16417,7 @@ module Aws::Connect
     #
     #   : This metric requires an evaluation form with business outcome
     #     questions. For more information, see [Create an evaluation
-    #     form][119] in the *Connect Customer Administrator Guide*.
+    #     form][127] in the *Connect Customer Administrator Guide*.
     #
     #     Unit: Percent
     #
@@ -16227,7 +16437,7 @@ module Aws::Connect
     #     Caller**, Resource Published Timestamp, Routing Profile, Routing
     #     Step Expression, Session ID, Subtype, Telephone Number
     #
-    #     UI name: [Evaluated churn propensity rate][120]
+    #     UI name: [Evaluated churn propensity rate][128]
     #
     #     <note markdown="1"> Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows
     #     Next Resource Type, Flows Outcome Type, Flows Resource Type,
@@ -16247,7 +16457,7 @@ module Aws::Connect
     #
     #   : This metric requires an evaluation form with business outcome
     #     questions. For more information, see [Create an evaluation
-    #     form][119] in the *Connect Customer Administrator Guide*.
+    #     form][127] in the *Connect Customer Administrator Guide*.
     #
     #     Unit: Percent
     #
@@ -16267,7 +16477,7 @@ module Aws::Connect
     #     Caller**, Resource Published Timestamp, Routing Profile, Routing
     #     Step Expression, Session ID, Subtype, Telephone Number
     #
-    #     UI name: [Evaluated CSAT percent][121]
+    #     UI name: [Evaluated CSAT percent][129]
     #
     #     <note markdown="1"> Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows
     #     Next Resource Type, Flows Outcome Type, Flows Resource Type,
@@ -16287,7 +16497,7 @@ module Aws::Connect
     #
     #   : This metric requires an evaluation form with business outcome
     #     questions. For more information, see [Create an evaluation
-    #     form][119] in the *Connect Customer Administrator Guide*.
+    #     form][127] in the *Connect Customer Administrator Guide*.
     #
     #     Unit: Percent
     #
@@ -16307,7 +16517,7 @@ module Aws::Connect
     #     Caller**, Resource Published Timestamp, Routing Profile, Routing
     #     Step Expression, Session ID, Subtype, Telephone Number
     #
-    #     UI name: [Evaluated partial self-service resolution rate][122]
+    #     UI name: [Evaluated partial self-service resolution rate][130]
     #
     #     <note markdown="1"> Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows
     #     Next Resource Type, Flows Outcome Type, Flows Resource Type,
@@ -16327,7 +16537,7 @@ module Aws::Connect
     #
     #   : This metric requires an evaluation form with business outcome
     #     questions. For more information, see [Create an evaluation
-    #     form][119] in the *Connect Customer Administrator Guide*.
+    #     form][127] in the *Connect Customer Administrator Guide*.
     #
     #     Unit: Percent
     #
@@ -16347,7 +16557,7 @@ module Aws::Connect
     #     Caller**, Resource Published Timestamp, Routing Profile, Routing
     #     Step Expression, Session ID, Subtype, Telephone Number
     #
-    #     UI name: [Evaluated self-service resolution rate][123]
+    #     UI name: [Evaluated self-service resolution rate][131]
     #
     #     <note markdown="1"> Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows
     #     Next Resource Type, Flows Outcome Type, Flows Resource Type,
@@ -16367,7 +16577,7 @@ module Aws::Connect
     #
     #   : This metric requires an evaluation form with business outcome
     #     questions. For more information, see [Create an evaluation
-    #     form][119] in the *Connect Customer Administrator Guide*.
+    #     form][127] in the *Connect Customer Administrator Guide*.
     #
     #     Unit: Percent
     #
@@ -16387,7 +16597,7 @@ module Aws::Connect
     #     Caller**, Resource Published Timestamp, Routing Profile, Routing
     #     Step Expression, Session ID, Subtype, Telephone Number
     #
-    #     UI name: [Evaluated successful sale rate][124]
+    #     UI name: [Evaluated successful sale rate][132]
     #
     #     <note markdown="1"> Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows
     #     Next Resource Type, Flows Outcome Type, Flows Resource Type,
@@ -16411,7 +16621,7 @@ module Aws::Connect
     #     Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing
     #     Profile
     #
-    #     UI name: [Evaluations performed][125]
+    #     UI name: [Evaluations performed][133]
     #
     #   EVALUATIONS\_PERFORMED\_BY\_SUBMIT\_TIME
     #
@@ -16421,7 +16631,7 @@ module Aws::Connect
     #     Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing
     #     Profile
     #
-    #     UI name: [Evaluations performed (Submit time)][126]
+    #     UI name: [Evaluations performed (Submit time)][134]
     #
     #   FLOWS\_OUTCOME
     #
@@ -16433,7 +16643,7 @@ module Aws::Connect
     #     Flows outcome type, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Flows outcome][127]
+    #     UI name: [Flows outcome][135]
     #
     #   FLOWS\_STARTED
     #
@@ -16444,7 +16654,7 @@ module Aws::Connect
     #     resource ID, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Flows started][128]
+    #     UI name: [Flows started][136]
     #
     #   HUMAN\_ANSWERED\_CALLS
     #
@@ -16456,7 +16666,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Agent, Campaign
     #
-    #     UI name: [Human answered][129]
+    #     UI name: [Human answered][137]
     #
     #   MAX\_FLOW\_TIME
     #
@@ -16468,7 +16678,7 @@ module Aws::Connect
     #     Flows outcome type, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Maximum flow time][130]
+    #     UI name: [Maximum flow time][138]
     #
     #   MAX\_QUEUED\_TIME
     #
@@ -16478,7 +16688,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Maximum queued time][131]
+    #     UI name: [Maximum queued time][139]
     #
     #   MIN\_FLOW\_TIME
     #
@@ -16490,7 +16700,7 @@ module Aws::Connect
     #     Flows outcome type, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Minimum flow time][132]
+    #     UI name: [Minimum flow time][140]
     #
     #   PERCENT\_AUTOMATIC\_FAILS
     #
@@ -16500,7 +16710,7 @@ module Aws::Connect
     #     Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing
     #     Profile
     #
-    #     UI name: [Automatic fails percent][133]
+    #     UI name: [Automatic fails percent][141]
     #
     #   PERCENT\_BOT\_CONVERSATIONS\_OUTCOME
     #
@@ -16512,7 +16722,7 @@ module Aws::Connect
     #     Flow type, Flow action ID, Invoking resource published timestamp,
     #     Initiation method, Invoking resource type, Parent flows resource ID
     #
-    #     UI name: [Percent bot conversations outcome][134]
+    #     UI name: [Percent bot conversations outcome][142]
     #
     #   PERCENT\_BOT\_INTENTS\_OUTCOME
     #
@@ -16525,7 +16735,7 @@ module Aws::Connect
     #     published timestamp, Initiation method, Invoking resource type,
     #     Parent flows resource ID
     #
-    #     UI name: [Percent bot intents outcome][135]
+    #     UI name: [Percent bot intents outcome][143]
     #
     #   PERCENT\_CASES\_FIRST\_CONTACT\_RESOLVED
     #
@@ -16535,7 +16745,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
     #
-    #     UI name: [Cases resolved on first contact][136]
+    #     UI name: [Cases resolved on first contact][144]
     #
     #   PERCENT\_CONTACTS\_STEP\_EXPIRED
     #
@@ -16567,7 +16777,7 @@ module Aws::Connect
     #     Flows outcome type, Flows resource ID, Initiation method, Resource
     #     published timestamp
     #
-    #     UI name: [Flows outcome percentage][137].
+    #     UI name: [Flows outcome percentage][145].
     #
     #     <note markdown="1"> The `FLOWS_OUTCOME_TYPE` is not a valid grouping.
     #
@@ -16584,7 +16794,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Non-talk time percent][138]
+    #     UI name: [Non-talk time percent][146]
     #
     #   PERCENT\_TALK\_TIME
     #
@@ -16597,7 +16807,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Talk time percent][139]
+    #     UI name: [Talk time percent][147]
     #
     #   PERCENT\_TALK\_TIME\_AGENT
     #
@@ -16610,7 +16820,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Agent talk time percent][140]
+    #     UI name: [Agent talk time percent][148]
     #
     #   PERCENT\_TALK\_TIME\_CUSTOMER
     #
@@ -16623,7 +16833,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Customer talk time percent][141]
+    #     UI name: [Customer talk time percent][149]
     #
     #   RECIPIENTS\_ATTEMPTED
     #
@@ -16635,7 +16845,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Campaign, Campaign Execution Timestamp
     #
-    #     UI name: [Recipients attempted][142]
+    #     UI name: [Recipients attempted][150]
     #
     #   RECIPIENTS\_INTERACTED
     #
@@ -16651,7 +16861,7 @@ module Aws::Connect
     #     contact/segmentAttributes/connect:Subtype, Campaign Execution
     #     Timestamp
     #
-    #     UI name: [Recipients interacted][143]
+    #     UI name: [Recipients interacted][151]
     #
     #   AI\_AGENT\_COLLABORATORS
     #
@@ -16661,7 +16871,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Agent Collaborators][144]
+    #     UI name: [AI Agent Collaborators][152]
     #
     #   AI\_AGENT\_COLLABORATION\_INVOCATIONS
     #
@@ -16671,7 +16881,7 @@ module Aws::Connect
     #     Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing
     #     Profile, Session ID
     #
-    #     UI name: [AI Agent Collaboration Invocations][145]
+    #     UI name: [AI Agent Collaboration Invocations][153]
     #
     #   AI\_AGENT\_SELECTION\_ACCURACY
     #
@@ -16681,7 +16891,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [AI Agent Selection Accuracy][146]
+    #     UI name: [AI Agent Selection Accuracy][154]
     #
     #     <note markdown="1"> This metric is available as part of Connect Customer AI.
     #
@@ -16695,7 +16905,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [Average AI Agent Invocation Latency][147]
+    #     UI name: [Average AI Agent Invocation Latency][155]
     #
     #   CONTEXT\_FIDELITY\_SCORE
     #
@@ -16705,7 +16915,7 @@ module Aws::Connect
     #     AI Agent Name Version, AI Agent Type, AI Use Case, Channel, Queue,
     #     Routing Profile, Session ID
     #
-    #     UI name: [Context Fidelity Score][148]
+    #     UI name: [Context Fidelity Score][156]
     #
     #     <note markdown="1"> This metric is available as part of Connect Customer AI.
     #
@@ -16721,7 +16931,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Campaign, Campaign Execution Timestamp
     #
-    #     UI name: [Recipients targeted][149]
+    #     UI name: [Recipients targeted][157]
     #
     #   REOPENED\_CASE\_ACTIONS
     #
@@ -16731,7 +16941,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
     #
-    #     UI name: [Cases reopened][150]
+    #     UI name: [Cases reopened][158]
     #
     #   RESOLVED\_CASE\_ACTIONS
     #
@@ -16741,7 +16951,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
     #
-    #     UI name: [Cases resolved][151]
+    #     UI name: [Cases resolved][159]
     #
     #   SERVICE\_LEVEL
     #
@@ -16756,7 +16966,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
     #     (for "Less than") or `LTE` (for "Less than equal").
     #
-    #     UI name: [Service level X][152]
+    #     UI name: [Service level X][160]
     #
     #   STEP\_CONTACTS\_QUEUED
     #
@@ -16788,7 +16998,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy
     #
-    #     UI name: [Agent API connecting time][153]
+    #     UI name: [Agent API connecting time][161]
     #
     #     <note markdown="1"> The `Negate` key in metric-level filters is not applicable for this
     #     metric.
@@ -16811,7 +17021,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype,
     #     RoutingStepExpression, Q in Connect
     #
-    #     UI name: [Contact abandoned][154]
+    #     UI name: [Contact abandoned][162]
     #
     #   SUM\_CONTACTS\_ABANDONED\_IN\_X
     #
@@ -16824,7 +17034,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
     #     (for "Less than") or `LTE` (for "Less than equal").
     #
-    #     UI name: [Contacts abandoned in X seconds][155]
+    #     UI name: [Contacts abandoned in X seconds][163]
     #
     #   SUM\_CONTACTS\_ANSWERED\_IN\_X
     #
@@ -16837,7 +17047,7 @@ module Aws::Connect
     #     604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
     #     (for "Less than") or `LTE` (for "Less than equal").
     #
-    #     UI name: [Contacts answered in X seconds][156]
+    #     UI name: [Contacts answered in X seconds][164]
     #
     #   SUM\_CONTACT\_FLOW\_TIME
     #
@@ -16846,7 +17056,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contact flow time][157]
+    #     UI name: [Contact flow time][165]
     #
     #   SUM\_CONTACT\_TIME\_AGENT
     #
@@ -16854,7 +17064,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy
     #
-    #     UI name: [Agent on contact time][158]
+    #     UI name: [Agent on contact time][166]
     #
     #   SUM\_CONTACTS\_DISCONNECTED
     #
@@ -16866,7 +17076,7 @@ module Aws::Connect
     #     Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in
     #     Connect
     #
-    #     UI name: [Contact disconnected][159]
+    #     UI name: [Contact disconnected][167]
     #
     #   SUM\_ERROR\_STATUS\_TIME\_AGENT
     #
@@ -16874,7 +17084,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy
     #
-    #     UI name: [Error status time][160]
+    #     UI name: [Error status time][168]
     #
     #   SUM\_HANDLE\_TIME
     #
@@ -16883,7 +17093,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Contact handle time][161]
+    #     UI name: [Contact handle time][169]
     #
     #   SUM\_HOLD\_TIME
     #
@@ -16892,7 +17102,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Customer hold time][162]
+    #     UI name: [Customer hold time][170]
     #
     #   SUM\_IDLE\_TIME\_AGENT
     #
@@ -16900,7 +17110,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy
     #
-    #     UI name: [Agent idle time][163]
+    #     UI name: [Agent idle time][171]
     #
     #   SUM\_INTERACTION\_AND\_HOLD\_TIME
     #
@@ -16909,7 +17119,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy, Q in Connect
     #
-    #     UI name: [Agent interaction and hold time][164]
+    #     UI name: [Agent interaction and hold time][172]
     #
     #   SUM\_INTERACTION\_TIME
     #
@@ -16918,7 +17128,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
     #     Agent Hierarchy
     #
-    #     UI name: [Agent interaction time][165]
+    #     UI name: [Agent interaction time][173]
     #
     #   SUM\_NON\_PRODUCTIVE\_TIME\_AGENT
     #
@@ -16926,7 +17136,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy
     #
-    #     UI name: [Agent non-productive time][166]
+    #     UI name: [Agent non-productive time][174]
     #
     #   SUM\_ONLINE\_TIME\_AGENT
     #
@@ -16934,7 +17144,7 @@ module Aws::Connect
     #
     #     Valid groupings and filters: Routing Profile, Agent, Agent Hierarchy
     #
-    #     UI name: [Online time][167]
+    #     UI name: [Online time][175]
     #
     #   SUM\_RETRY\_CALLBACK\_ATTEMPTS
     #
@@ -16943,7 +17153,7 @@ module Aws::Connect
     #     Valid groupings and filters: Queue, Channel, Routing Profile,
     #     contact/segmentAttributes/connect:Subtype, Q in Connect
     #
-    #     UI name: [Callback attempts][168]
+    #     UI name: [Callback attempts][176]
     #
     #
     #
@@ -16968,153 +17178,161 @@ module Aws::Connect
     #   [19]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#average-bot-conversation-turns
     #   [20]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contacts-per-case
     #   [21]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time
-    #   [22]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contact-duration
-    #   [23]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-average-contact-first-response-wait-time
-    #   [24]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-conversation-close-time
-    #   [25]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-conversation-duration
-    #   [26]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-dials-per-minute
-    #   [27]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score
-    #   [28]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score-by-submit-time
-    #   [29]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-first-response-time
-    #   [30]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-flow-time
-    #   [31]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-greeting-time
-    #   [32]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-handle-time
-    #   [33]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#active-ai-agents
-    #   [34]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-handoff-rate
-    #   [35]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-handoffs
-    #   [36]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success
-    #   [37]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success-rate
-    #   [38]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocations
-    #   [39]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-response-helpful
-    #   [40]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-response-not-helpful
-    #   [41]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-response-completion-rate
-    #   [42]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-involved-contacts
-    #   [43]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocation-success
-    #   [44]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocation-success-rate
-    #   [45]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocations
-    #   [46]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success
-    #   [47]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success-rate
-    #   [48]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocations
-    #   [49]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-agent-conversation-turns
-    #   [50]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-conversation-turns
-    #   [51]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-prompt-invocation-latency
-    #   [52]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-tool-invocation-latency
-    #   [53]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-parameter-accuracy
-    #   [54]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-selection-accuracy
-    #   [55]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-utilization-accuracy
-    #   [56]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#completeness-score
-    #   [57]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#faithfulness-score
-    #   [58]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#goal-success-rate
-    #   [59]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#knowledge-content-references
-    #   [60]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-engagement-rate
-    #   [61]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-response-rate
-    #   [62]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-answered
-    #   [63]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-detected
-    #   [64]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-engaged
-    #   [65]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-hold-time
-    #   [66]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-hold-time-all-contacts
-    #   [67]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-holds
-    #   [68]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interaction-and-customer-hold-time
-    #   [69]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interaction-time
-    #   [70]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruptions
-    #   [71]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruption-time
-    #   [72]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-message-length
-    #   [73]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-message-length
-    #   [74]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-messages
-    #   [75]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-messages
-    #   [76]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-bot-messages
-    #   [77]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-messages
-    #   [78]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time
-    #   [79]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time
-    #   [80]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time-customer-first-callback
-    #   [81]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-response-time-agent
-    #   [82]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-time-agent
-    #   [83]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-resolution-time
-    #   [84]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-talk-time
-    #   [85]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-talk-time
-    #   [86]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-talk-time
-    #   [87]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-wait-time-after-customer-connection
-    #   [88]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-wait-time-after-customer-connection-customer-first-callback
-    #   [89]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-weighted-evaluation-score
-    #   [90]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-conversations-completed
-    #   [91]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-intents-completed
-    #   [92]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x
-    #   [93]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x-rate
-    #   [94]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-interactions
-    #   [95]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-progress-rate
-    #   [96]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-send-attempts
-    #   [97]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-send-exclusions
-    #   [98]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-created
-    #   [99]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-created
-    #   [100]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled
-    #   [101]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp
-    #   [102]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect
-    #   [103]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-agent-disconnect
-    #   [104]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-customer-disconnect
-    #   [105]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-put-on-hold
-    #   [106]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-external
-    #   [107]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-internal
-    #   [108]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-queued
-    #   [109]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-queued-by-enqueue
-    #   [110]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-removed-from-queue
-    #   [111]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-resolved
-    #   [112]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out
-    #   [113]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-by-agent
-    #   [114]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-queue
-    #   [115]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#current-cases
-    #   [116]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#conversations-abandoned
-    #   [117]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempts
-    #   [118]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempt-disposition-rate
-    #   [119]: https://docs.aws.amazon.com/connect/latest/adminguide/create-evaluation-forms.html
-    #   [120]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-churn-propensity-rate
-    #   [121]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-csat-percent
-    #   [122]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-partial-self-service-resolution-rate
-    #   [123]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-self-service-resolution-rate
-    #   [124]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-successful-sale-rate
-    #   [125]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed
-    #   [126]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed-by-submit-time
-    #   [127]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome
-    #   [128]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-started
-    #   [129]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#human-answered
-    #   [130]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#maximum-flow-time
-    #   [131]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#maximum-queued-time
-    #   [132]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#minimum-flow-time
-    #   [133]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#automatic-fails-percent
-    #   [134]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#percent-bot-conversations-outcome
-    #   [135]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#percent-bot-intents-outcome
-    #   [136]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-resolved-on-first-contact
-    #   [137]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome-percentage
-    #   [138]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#non-talk-time-percent
-    #   [139]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#talk-time-percent
-    #   [140]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-talk-time-percent
-    #   [141]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#customer-talk-time-percent
-    #   [142]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-attempted
-    #   [143]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-interacted
-    #   [144]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaborators
-    #   [145]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaboration-invocations
-    #   [146]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-selection-accuracy
-    #   [147]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-agent-invocation-latency
-    #   [148]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#context-fidelity-score
-    #   [149]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-targeted
-    #   [150]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-reopened
-    #   [151]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-resolved
-    #   [152]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#service-level
-    #   [153]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-api-connecting-time
-    #   [154]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned
-    #   [155]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned-in-x-seconds
-    #   [156]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-answered-in-x-seconds
-    #   [157]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-flow-time
-    #   [158]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-on-contact-time
-    #   [159]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-disconnected
-    #   [160]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#error-status-time
-    #   [161]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-handle-time
-    #   [162]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#customer-hold-time
-    #   [163]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-idle-time
-    #   [164]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-and-hold-time
-    #   [165]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-time
-    #   [166]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-non-productive-time
-    #   [167]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#online-time
-    #   [168]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#callback-attempts
+    #   [22]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed
+    #   [23]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contact-duration
+    #   [24]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-average-contact-first-response-wait-time
+    #   [25]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-conversation-close-time
+    #   [26]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-conversation-duration
+    #   [27]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-dials-per-minute
+    #   [28]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score
+    #   [29]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score-by-submit-time
+    #   [30]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-first-response-time
+    #   [31]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-flow-time
+    #   [32]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-greeting-time
+    #   [33]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-handle-time
+    #   [34]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#active-ai-agents
+    #   [35]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-handoff-rate
+    #   [36]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-handoffs
+    #   [37]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success
+    #   [38]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success-rate
+    #   [39]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocations
+    #   [40]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-response-helpful
+    #   [41]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-response-not-helpful
+    #   [42]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-response-completion-rate
+    #   [43]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-involved-contacts
+    #   [44]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocation-success
+    #   [45]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocation-success-rate
+    #   [46]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocations
+    #   [47]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success
+    #   [48]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success-rate
+    #   [49]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocations
+    #   [50]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-agent-conversation-turns
+    #   [51]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-conversation-turns
+    #   [52]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-prompt-invocation-latency
+    #   [53]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-tool-invocation-latency
+    #   [54]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-parameter-accuracy
+    #   [55]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-selection-accuracy
+    #   [56]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-utilization-accuracy
+    #   [57]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#completeness-score
+    #   [58]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#faithfulness-score
+    #   [59]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#goal-success-rate
+    #   [60]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#knowledge-content-references
+    #   [61]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-engagement-rate
+    #   [62]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-response-rate
+    #   [63]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-answered
+    #   [64]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-detected
+    #   [65]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-engaged
+    #   [66]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-hold-time
+    #   [67]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-hold-time-all-contacts
+    #   [68]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-holds
+    #   [69]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interaction-and-customer-hold-time
+    #   [70]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interaction-time
+    #   [71]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruptions
+    #   [72]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruption-time
+    #   [73]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-message-length
+    #   [74]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-message-length
+    #   [75]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-messages
+    #   [76]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-messages
+    #   [77]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-bot-messages
+    #   [78]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-messages
+    #   [79]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time
+    #   [80]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed
+    #   [81]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed
+    #   [82]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time
+    #   [83]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time-customer-first-callback
+    #   [84]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-response-time-agent
+    #   [85]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-time-agent
+    #   [86]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-resolution-time
+    #   [87]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-talk-time
+    #   [88]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-talk-time
+    #   [89]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-talk-time
+    #   [90]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-wait-time-after-customer-connection
+    #   [91]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-wait-time-after-customer-connection-customer-first-callback
+    #   [92]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-weighted-evaluation-score
+    #   [93]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-conversations-completed
+    #   [94]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-intents-completed
+    #   [95]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x
+    #   [96]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x-rate
+    #   [97]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-interactions
+    #   [98]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-progress-rate
+    #   [99]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-send-attempts
+    #   [100]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-send-exclusions
+    #   [101]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-created
+    #   [102]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-created
+    #   [103]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed
+    #   [104]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed
+    #   [105]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled
+    #   [106]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp
+    #   [107]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed
+    #   [108]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed
+    #   [109]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect
+    #   [110]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed
+    #   [111]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-agent-disconnect
+    #   [112]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-customer-disconnect
+    #   [113]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-put-on-hold
+    #   [114]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-external
+    #   [115]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-internal
+    #   [116]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-queued
+    #   [117]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-queued-by-enqueue
+    #   [118]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-removed-from-queue
+    #   [119]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-resolved
+    #   [120]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out
+    #   [121]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-by-agent
+    #   [122]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-queue
+    #   [123]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#current-cases
+    #   [124]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#conversations-abandoned
+    #   [125]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempts
+    #   [126]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempt-disposition-rate
+    #   [127]: https://docs.aws.amazon.com/connect/latest/adminguide/create-evaluation-forms.html
+    #   [128]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-churn-propensity-rate
+    #   [129]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-csat-percent
+    #   [130]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-partial-self-service-resolution-rate
+    #   [131]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-self-service-resolution-rate
+    #   [132]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-successful-sale-rate
+    #   [133]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed
+    #   [134]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed-by-submit-time
+    #   [135]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome
+    #   [136]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-started
+    #   [137]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#human-answered
+    #   [138]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#maximum-flow-time
+    #   [139]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#maximum-queued-time
+    #   [140]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#minimum-flow-time
+    #   [141]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#automatic-fails-percent
+    #   [142]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#percent-bot-conversations-outcome
+    #   [143]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#percent-bot-intents-outcome
+    #   [144]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-resolved-on-first-contact
+    #   [145]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome-percentage
+    #   [146]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#non-talk-time-percent
+    #   [147]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#talk-time-percent
+    #   [148]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-talk-time-percent
+    #   [149]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#customer-talk-time-percent
+    #   [150]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-attempted
+    #   [151]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-interacted
+    #   [152]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaborators
+    #   [153]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaboration-invocations
+    #   [154]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-selection-accuracy
+    #   [155]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-agent-invocation-latency
+    #   [156]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#context-fidelity-score
+    #   [157]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-targeted
+    #   [158]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-reopened
+    #   [159]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-resolved
+    #   [160]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#service-level
+    #   [161]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-api-connecting-time
+    #   [162]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned
+    #   [163]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned-in-x-seconds
+    #   [164]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-answered-in-x-seconds
+    #   [165]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-flow-time
+    #   [166]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-on-contact-time
+    #   [167]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-disconnected
+    #   [168]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#error-status-time
+    #   [169]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-handle-time
+    #   [170]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#customer-hold-time
+    #   [171]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-idle-time
+    #   [172]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-and-hold-time
+    #   [173]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-time
+    #   [174]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-non-productive-time
+    #   [175]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#online-time
+    #   [176]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#callback-attempts
     #
     # @option params [String] :next_token
     #   The token for the next set of results. Use the value returned in the
@@ -17135,8 +17353,9 @@ module Aws::Connect
     #
     #   resp = client.get_metric_data_v2({
     #     resource_arn: "ARN", # required
-    #     start_time: Time.now, # required
-    #     end_time: Time.now, # required
+    #     start_time: Time.now,
+    #     end_time: Time.now,
+    #     snapshot_times: [Time.now],
     #     interval: {
     #       time_zone: "String",
     #       interval_period: "FIFTEEN_MIN", # accepts FIFTEEN_MIN, THIRTY_MIN, HOUR, DAY, WEEK, TOTAL
@@ -17178,6 +17397,7 @@ module Aws::Connect
     #
     #   resp.next_token #=> String
     #   resp.metric_results #=> Array
+    #   resp.metric_results[0].metric_result_type #=> String, one of "INTERVAL", "SNAPSHOT"
     #   resp.metric_results[0].dimensions #=> Hash
     #   resp.metric_results[0].dimensions["DimensionsV2Key"] #=> String
     #   resp.metric_results[0].metric_interval.interval #=> String, one of "FIFTEEN_MIN", "THIRTY_MIN", "HOUR", "DAY", "WEEK", "TOTAL"
@@ -24865,6 +25085,12 @@ module Aws::Connect
     #         field_name: "String",
     #         comparison_type: "IS_TRUE", # accepts IS_TRUE, IS_FALSE
     #       },
+    #       date_time_condition: {
+    #         field_name: "String",
+    #         min_value: "DateTimeFormat",
+    #         max_value: "DateTimeFormat",
+    #         comparison_type: "GREATER_THAN", # accepts GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL_TO, LESS_THAN_OR_EQUAL_TO, EQUAL_TO, RANGE
+    #       },
     #     },
     #   })
     #
@@ -24909,6 +25135,26 @@ module Aws::Connect
     #   resp.metrics[0].supports_preaggregate_calculation #=> Boolean
     #   resp.metrics[0].supports_custom_calculation #=> Boolean
     #   resp.metrics[0].primary_event_source #=> String
+    #   resp.metrics[0].related_event_sources #=> Array
+    #   resp.metrics[0].related_event_sources[0].alias #=> String
+    #   resp.metrics[0].related_event_sources[0].parent_alias #=> String
+    #   resp.metrics[0].related_event_sources[0].relationship #=> String
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality #=> String, one of "TO_ONE", "TO_MANY"
+    #   resp.metrics[0].related_event_sources[0].conditions #=> Array
+    #   resp.metrics[0].related_event_sources[0].conditions[0].attribute #=> String
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.number_condition.comparison #=> String, one of "LESSER", "LESSER_OR_EQUAL", "GREATER", "GREATER_OR_EQUAL"
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.number_condition.values #=> Array
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.number_condition.values[0] #=> Float
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.string_condition.comparison #=> String, one of "MATCHES_ANY", "MATCHES_NONE"
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.string_condition.values #=> Array
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.string_condition.values[0] #=> String
+    #   resp.metrics[0].related_event_sources[0].conditions[0].condition.boolean_condition.comparison #=> String, one of "IS_TRUE", "IS_FALSE"
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.single_event_selection.selected_position #=> String, one of "FIRST", "LAST"
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.single_event_selection.position_attribute #=> String
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates #=> Array
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].metric_name #=> String
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].alias #=> String
+    #   resp.metrics[0].related_event_sources[0].relationship_cardinality_reduction.aggregate_reduction.aggregates[0].stat #=> String
     #   resp.metrics[0].primary_event_source_effective_timestamp_type #=> String
     #   resp.metrics[0].created_time #=> Time
     #   resp.metrics[0].created_user.connect_user_arn #=> String
@@ -29979,6 +30225,32 @@ module Aws::Connect
     # @option params [Array<Types::AnalyticsFilterOption>] :filter_options
     #   The updated filters that users viewing the dashboard can change.
     #
+    #   Valid filter options: `AGENT` \| `AGENT_STATUS` \| `AI_AGENT_NAME` \|
+    #   `AI_AGENT_TYPE` \| `AI_PROMPT_TYPE` \| `AI_TOOL_NAME` \| `AI_USE_CASE`
+    #   \| `AGENT_HIERARCHY_LEVEL_ONE` \| `AGENT_HIERARCHY_LEVEL_TWO` \|
+    #   `AGENT_HIERARCHY_LEVEL_THREE` \| `AGENT_HIERARCHY_LEVEL_FOUR` \|
+    #   `AGENT_HIERARCHY_LEVEL_FIVE` \| `ASSIGNED_USER` \| `BOT_ID` \|
+    #   `BOT_LOCALE` \| `BOT_VERSION` \| `CAMPAIGN` \|
+    #   `CAMPAIGN_DELIVERY_EVENT_TYPE` \| `CASE_STATUS` \| `CASE_TEMPLATE_ARN`
+    #   \| `CHANNEL` \| `CONTACT_CATEGORY` \| `CONTACT_STATE` \|
+    #   `contact/segmentAttributes/connect:Subtype` \|
+    #   `contact/segmentAttributes/connect:ValidationTestType` \|
+    #   `contact/segmentAttributes/connect:WorkloadType` \|
+    #   `CURRENT_ACTIVE_SLOTS` \| `CURRENT_AGENT_ADHERENCE_STATUS` \|
+    #   `CURRENT_AGENT_SCHEDULED_ACTIVITY` \|
+    #   `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` \|
+    #   `CURRENT_AGENT_SCHEDULE_ADHERENCE` \| `CURRENT_SLOTS_ACTIVE` \|
+    #   `DELIVERY_DISPOSITION` \| `EMAIL_ADDRESS` \|
+    #   `EVALUATED_PARTICIPANT_ID` \| `EVALUATED_PARTICIPANT_TYPE` \|
+    #   `EVALUATION_FORM` \| `EVALUATION_QUESTION` \| `EVALUATION_SECTION` \|
+    #   `EVALUATION_SOURCE` \| `EVALUATOR_ID` \| `FLOW_TYPE` \|
+    #   `FLOWS_MODULE_RESOURCE_ID` \| `FLOWS_RESOURCE_ID` \| `INITIATING_FLOW`
+    #   \| `LAST_UPDATED_USER` \| `LIFETIME_VALUE` \| `PERFORMED_BY_USER_ARN`
+    #   \| `PROFICIENCY` \| `Q_CONNECT_ENABLED` \| `QUEUE` \| `REPEAT_CALLER`
+    #   \| `ROUTING_PROFILE` \| `ROUTING_STEP_EXPRESSION` \| `SLA_NAME` \|
+    #   `SLA_STATUS` \| `TELEPHONE_NUMBER` \| `TEST_CASE` \|
+    #   `TEST_CASE_EXECUTION_RESULT` \|
+    #
     # @option params [String] :template_type
     #   The updated template type of the dashboard.
     #
@@ -32821,9 +33093,9 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
     #
     # @option params [required, String] :metric_id
-    #   The identifier of the metric to update. Adding the `$SAVED` qualifier
-    #   will update the saved version of the metric. Adding `$LATEST` or
-    #   omitting a qualifier will update the published version.
+    #   The identifier of the metric to update. Add the `$SAVED` qualifier to
+    #   update the saved version of the metric. Add the `$LATEST` qualifier or
+    #   omit a qualifier to update the published version.
     #
     # @option params [Types::MetricCalculation] :metric_calculation
     #   The updated calculation definition for the metric.
@@ -32834,6 +33106,20 @@ module Aws::Connect
     # @option params [String] :positive_trend_indicator
     #   How an increase in the metric value should be interpreted. Valid
     #   values: `POSITIVE`, `NEUTRAL`, `NEGATIVE`.
+    #
+    # @option params [Array<Types::RelatedEventSource>] :related_event_sources
+    #   The related event sources that the metric joins onto its primary event
+    #   source. Each related event source contributes attributes to the
+    #   metric, qualified by its `Alias`. If you omit this field, the existing
+    #   related event sources remain unchanged. An empty list removes all
+    #   related event sources.
+    #
+    # @option params [String] :primary_event_source
+    #   The event source whose rows the metric computes values for, for
+    #   example `contact_record`. You must provide it if `RelatedEventSources`
+    #   in the request is non-empty, and you can't provide it otherwise. If
+    #   you omit both this field and `RelatedEventSources`, the primary event
+    #   source remains unchanged.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -32871,6 +33157,48 @@ module Aws::Connect
     #     },
     #     unit: "INTEGER", # accepts INTEGER, DOUBLE, PERCENT, SECONDS
     #     positive_trend_indicator: "POSITIVE", # accepts POSITIVE, NEGATIVE, NEUTRAL
+    #     related_event_sources: [
+    #       {
+    #         alias: "ComponentAlias", # required
+    #         parent_alias: "ComponentAlias",
+    #         relationship: "RelationshipName", # required
+    #         relationship_cardinality: "TO_ONE", # accepts TO_ONE, TO_MANY
+    #         conditions: [
+    #           {
+    #             attribute: "EventAttributeName", # required
+    #             condition: { # required
+    #               number_condition: {
+    #                 comparison: "LESSER", # required, accepts LESSER, LESSER_OR_EQUAL, GREATER, GREATER_OR_EQUAL
+    #                 values: [1.0], # required
+    #               },
+    #               string_condition: {
+    #                 comparison: "MATCHES_ANY", # required, accepts MATCHES_ANY, MATCHES_NONE
+    #                 values: ["String"], # required
+    #               },
+    #               boolean_condition: {
+    #                 comparison: "IS_TRUE", # required, accepts IS_TRUE, IS_FALSE
+    #               },
+    #             },
+    #           },
+    #         ],
+    #         relationship_cardinality_reduction: {
+    #           single_event_selection: {
+    #             selected_position: "FIRST", # required, accepts FIRST, LAST
+    #             position_attribute: "EventAttributeName",
+    #           },
+    #           aggregate_reduction: {
+    #             aggregates: [ # required
+    #               {
+    #                 metric_name: "EventAttributeName", # required
+    #                 alias: "ComponentAlias", # required
+    #                 stat: "AggregateStat", # required
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #     ],
+    #     primary_event_source: "PrimaryEventSource",
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateMetricContent AWS API Documentation
@@ -32894,9 +33222,9 @@ module Aws::Connect
     #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
     #
     # @option params [required, String] :metric_id
-    #   The identifier of the metric to update. Adding the `$SAVED` qualifier
-    #   will update the saved version of the metric. Adding `$LATEST` or
-    #   omitting a qualifier will update the published version.
+    #   The identifier of the metric to update. Add the `$SAVED` qualifier to
+    #   update the saved version of the metric. Add the `$LATEST` qualifier or
+    #   omit a qualifier to update the published version.
     #
     # @option params [String] :name
     #   The updated name of the metric.
@@ -35550,7 +35878,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.312.0'
+      context[:gem_version] = '1.313.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

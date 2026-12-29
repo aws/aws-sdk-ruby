@@ -652,7 +652,7 @@ module Aws::NeptuneGraph
     #
     #    </note>
     #
-    # @option params [Types::ComputeConfiguration] :compute_configuration
+    # @option params [required, Types::ComputeConfiguration] :compute_configuration
     #   The compute configuration for the new graph. Specify
     #   `provisionedGraph` to create a provisioned graph with dedicated,
     #   always-available compute, or `graphSession` to create a graph session
@@ -693,7 +693,7 @@ module Aws::NeptuneGraph
     #     replica_count: 1,
     #     deletion_protection: false,
     #     provisioned_memory: 1,
-    #     compute_configuration: {
+    #     compute_configuration: { # required
     #       provisioned_graph: {
     #         memory: 1, # required
     #       },
@@ -2082,7 +2082,7 @@ module Aws::NeptuneGraph
     #
     #    </note>
     #
-    # @option params [Types::ComputeConfiguration] :compute_configuration
+    # @option params [required, Types::ComputeConfiguration] :compute_configuration
     #   The compute configuration for the restored graph. A snapshot can be
     #   restored into either a provisioned graph or a graph session,
     #   regardless of the compute type of the source graph. A snapshot taken
@@ -2135,7 +2135,7 @@ module Aws::NeptuneGraph
     #     snapshot_identifier: "SnapshotIdentifier", # required
     #     graph_name: "GraphName", # required
     #     provisioned_memory: 1,
-    #     compute_configuration: {
+    #     compute_configuration: { # required
     #       provisioned_graph: {
     #         memory: 1, # required
     #       },
@@ -2629,6 +2629,14 @@ module Aws::NeptuneGraph
     #   enabled. The graph can't be deleted when deletion protection is
     #   enabled.
     #
+    # @option params [Integer] :replica_count
+    #   The number of replicas to run for the graph in other Availability
+    #   Zones. For example, set this to `2` to run two replicas alongside the
+    #   primary.
+    #
+    #   Additional charges equivalent to the m-NCUs selected for the graph
+    #   apply for each replica.
+    #
     # @return [Types::UpdateGraphOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateGraphOutput#id #id} => String
@@ -2663,6 +2671,7 @@ module Aws::NeptuneGraph
     #       },
     #     },
     #     deletion_protection: false,
+    #     replica_count: 1,
     #   })
     #
     # @example Response structure
@@ -2712,7 +2721,7 @@ module Aws::NeptuneGraph
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-neptunegraph'
-      context[:gem_version] = '1.73.0'
+      context[:gem_version] = '1.74.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

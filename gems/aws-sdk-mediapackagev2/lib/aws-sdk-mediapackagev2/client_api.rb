@@ -218,6 +218,7 @@ module Aws::MediaPackageV2
     S3BucketName = Shapes::StringShape.new(name: 'S3BucketName')
     S3DestinationConfig = Shapes::StructureShape.new(name: 'S3DestinationConfig')
     S3DestinationPath = Shapes::StringShape.new(name: 'S3DestinationPath')
+    SampleAesAudioSetupInformationTag = Shapes::StringShape.new(name: 'SampleAesAudioSetupInformationTag')
     Scte = Shapes::StructureShape.new(name: 'Scte')
     ScteDash = Shapes::StructureShape.new(name: 'ScteDash')
     ScteFilter = Shapes::StringShape.new(name: 'ScteFilter')
@@ -249,6 +250,7 @@ module Aws::MediaPackageV2
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
     Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
     TsEncryptionMethod = Shapes::StringShape.new(name: 'TsEncryptionMethod')
+    TsId3Configuration = Shapes::StructureShape.new(name: 'TsId3Configuration')
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UpdateChannelGroupRequest = Shapes::StructureShape.new(name: 'UpdateChannelGroupRequest')
     UpdateChannelGroupResponse = Shapes::StructureShape.new(name: 'UpdateChannelGroupResponse')
@@ -998,6 +1000,7 @@ module Aws::MediaPackageV2
     Segment.add_member(:scte, Shapes::ShapeRef.new(shape: Scte, location_name: "Scte"))
     Segment.add_member(:encryption, Shapes::ShapeRef.new(shape: Encryption, location_name: "Encryption"))
     Segment.add_member(:output_timestamp_mode, Shapes::ShapeRef.new(shape: OutputTimestampMode, location_name: "OutputTimestampMode"))
+    Segment.add_member(:ts_id_3_configuration, Shapes::ShapeRef.new(shape: TsId3Configuration, location_name: "TsId3Configuration"))
     Segment.struct_class = Types::Segment
 
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
@@ -1030,6 +1033,9 @@ module Aws::MediaPackageV2
 
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: String, location_name: "Message"))
     ThrottlingException.struct_class = Types::ThrottlingException
+
+    TsId3Configuration.add_member(:sample_aes_audio_setup_information_tag, Shapes::ShapeRef.new(shape: SampleAesAudioSetupInformationTag, location_name: "SampleAesAudioSetupInformationTag"))
+    TsId3Configuration.struct_class = Types::TsId3Configuration
 
     UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: TagArn, required: true, location: "uri", location_name: "ResourceArn"))
     UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))

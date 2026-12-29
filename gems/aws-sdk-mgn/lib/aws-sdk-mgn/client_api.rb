@@ -44,6 +44,7 @@ module Aws::Mgn
     AssociationUserProvidedID = Shapes::StringShape.new(name: 'AssociationUserProvidedID')
     AssociationUserProvidedIDList = Shapes::ListShape.new(name: 'AssociationUserProvidedIDList')
     AssociationVmUUIDList = Shapes::ListShape.new(name: 'AssociationVmUUIDList')
+    AvailabilityZoneID = Shapes::StringShape.new(name: 'AvailabilityZoneID')
     BandwidthThrottling = Shapes::IntegerShape.new(name: 'BandwidthThrottling')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BootMode = Shapes::StringShape.new(name: 'BootMode')
@@ -468,6 +469,7 @@ module Aws::Mgn
     ReplicationType = Shapes::StringShape.new(name: 'ReplicationType')
     ReplicationTypes = Shapes::ListShape.new(name: 'ReplicationTypes')
     ReplicatorID = Shapes::StringShape.new(name: 'ReplicatorID')
+    ResourceConfiguration = Shapes::StructureShape.new(name: 'ResourceConfiguration')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     ResumeReplicationRequest = Shapes::StructureShape.new(name: 'ResumeReplicationRequest')
     RetryDataReplicationRequest = Shapes::StructureShape.new(name: 'RetryDataReplicationRequest')
@@ -566,6 +568,7 @@ module Aws::Mgn
     StorageVirtualMachineId = Shapes::StringShape.new(name: 'StorageVirtualMachineId')
     StrictlyPositiveInteger = Shapes::IntegerShape.new(name: 'StrictlyPositiveInteger')
     String = Shapes::StringShape.new(name: 'String')
+    SubnetConfiguration = Shapes::StructureShape.new(name: 'SubnetConfiguration')
     SubnetID = Shapes::StringShape.new(name: 'SubnetID')
     TagKey = Shapes::StringShape.new(name: 'TagKey')
     TagKeys = Shapes::ListShape.new(name: 'TagKeys')
@@ -1951,6 +1954,7 @@ module Aws::Mgn
     NetworkMigrationMapperSegmentConstruct.add_member(:properties, Shapes::ShapeRef.new(shape: ConstructProperties, location_name: "properties"))
     NetworkMigrationMapperSegmentConstruct.add_member(:enriched_properties, Shapes::ShapeRef.new(shape: EnrichedProperties, location_name: "enrichedProperties"))
     NetworkMigrationMapperSegmentConstruct.add_member(:configuration, Shapes::ShapeRef.new(shape: OperationConfigurationUnion, location_name: "configuration"))
+    NetworkMigrationMapperSegmentConstruct.add_member(:resource_configuration, Shapes::ShapeRef.new(shape: ResourceConfiguration, location_name: "resourceConfiguration"))
     NetworkMigrationMapperSegmentConstruct.struct_class = Types::NetworkMigrationMapperSegmentConstruct
 
     NetworkMigrationMapperSegmentConstructs.member = Shapes::ShapeRef.new(shape: NetworkMigrationMapperSegmentConstruct)
@@ -2193,6 +2197,9 @@ module Aws::Mgn
     ReplicationServersSecurityGroupsIDs.member = Shapes::ShapeRef.new(shape: SecurityGroupID)
 
     ReplicationTypes.member = Shapes::ShapeRef.new(shape: ReplicationType)
+
+    ResourceConfiguration.add_member(:subnet, Shapes::ShapeRef.new(shape: SubnetConfiguration, location_name: "subnet"))
+    ResourceConfiguration.struct_class = Types::ResourceConfiguration
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: LargeBoundedString, location_name: "message"))
     ResourceNotFoundException.add_member(:code, Shapes::ShapeRef.new(shape: LargeBoundedString, location_name: "code"))
@@ -2500,6 +2507,9 @@ module Aws::Mgn
     StorageConfiguration.add_member(:storage_type, Shapes::ShapeRef.new(shape: StorageType, required: true, location_name: "storageType"))
     StorageConfiguration.add_member(:fsx_ontap_configuration, Shapes::ShapeRef.new(shape: FsxOntapConfiguration, location_name: "fsxOntapConfiguration"))
     StorageConfiguration.struct_class = Types::StorageConfiguration
+
+    SubnetConfiguration.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneID, location_name: "availabilityZoneID"))
+    SubnetConfiguration.struct_class = Types::SubnetConfiguration
 
     TagKeys.member = Shapes::ShapeRef.new(shape: TagKey)
 

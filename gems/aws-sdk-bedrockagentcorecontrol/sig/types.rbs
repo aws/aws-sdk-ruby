@@ -4647,6 +4647,7 @@ module Aws::BedrockAgentCoreControl
     class McpLambdaTargetConfiguration
       attr_accessor lambda_arn: ::String
       attr_accessor tool_schema: Types::ToolSchema
+      attr_accessor propagated_headers_encoding: ("JSON_NESTED" | "JSON_STRING")
       SENSITIVE: []
     end
 

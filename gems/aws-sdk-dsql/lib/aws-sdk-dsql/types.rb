@@ -249,7 +249,9 @@ module Aws::DSQL
     #   version-upgrades
     #
     #   : Makes the cluster eligible for a major version upgrade. To upgrade
-    #     the cluster, use the Aurora DSQL console.
+    #     the cluster, specify `versions` in *UpdateCluster* or use the
+    #     Aurora DSQL console. For more information, see [Upgrading cluster
+    #     versions in Aurora DSQL][1] in the *Aurora DSQL User Guide*.
     #
     #   preview-versions
     #
@@ -269,6 +271,14 @@ module Aws::DSQL
     #
     #   You can't add or remove early-access features after you create the
     #   cluster.
+    #
+    #   For more information, see [Early-access features and ephemeral
+    #   clusters in Aurora DSQL][2] in the *Aurora DSQL User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html
+    #   [2]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] versions
@@ -1661,6 +1671,51 @@ module Aws::DSQL
     #   To view the metric groups enabled on a cluster, use *GetCluster*.
     #   @return [Array<Types::MetricGroupRequest>]
     #
+    # @!attribute [rw] versions
+    #   The complete list of major versions for the cluster, with the action
+    #   for each version. This list replaces the current list. If you omit
+    #   this parameter, the versions don't change.
+    #
+    #   You can specify `versions` only for a cluster that has the
+    #   `version-upgrades` early-access feature. To enable this feature,
+    #   specify it in `earlyAccess` when you create the cluster with
+    #   *CreateCluster*. You can't add it later. For more information, see
+    #   [Early-access features and ephemeral clusters in Aurora DSQL][1] in
+    #   the *Aurora DSQL User Guide*.
+    #
+    #   The list can contain at most two versions. Each version can appear
+    #   only once, and exactly one version must have the `DEFAULT` action.
+    #   Use this parameter to do the following:
+    #
+    #   * To start an upgrade, keep the current version as `DEFAULT` and add
+    #     the new version with the `ALLOW` action. You can't add a new
+    #     version as `DEFAULT`.
+    #
+    #   * To make the new version the default for new connections, specify
+    #     `DEFAULT` for the new version and `ALLOW` for the previous
+    #     version.
+    #
+    #   * To retire the previous version, specify `DRAIN` for it. After the
+    #     drain is complete, specify `DECOMMISSION`. You can't undo
+    #     `DECOMMISSION`. After the decommission is complete, *GetCluster*
+    #     continues to return the most recently decommissioned version, with
+    #     the `DECOMMISSION` action and the `COMPLETE` status.
+    #
+    #   * To cancel an upgrade, omit the new version from the list. You
+    #     can't specify `CANCEL`.
+    #
+    #   *UpdateCluster* returns before the change is complete. To view the
+    #   action and status of each version, use *GetCluster*.
+    #
+    #   For more information, see [Upgrading cluster versions in Aurora
+    #   DSQL][2] in the *Aurora DSQL User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html
+    #   [2]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html
+    #   @return [Array<Types::VersionEntryRequest>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/UpdateClusterInput AWS API Documentation
     #
     class UpdateClusterInput < Struct.new(
@@ -1670,7 +1725,8 @@ module Aws::DSQL
       :client_token,
       :multi_region_properties,
       :recovery_period_in_days,
-      :metric_groups)
+      :metric_groups,
+      :versions)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1744,6 +1800,50 @@ module Aws::DSQL
     class ValidationExceptionField < Struct.new(
       :name,
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A major version of a cluster and the action for that version, in an
+    # *UpdateCluster* request.
+    #
+    # @!attribute [rw] version
+    #   The major version, such as `MVR.2026.1`.
+    #   @return [String]
+    #
+    # @!attribute [rw] action
+    #   The action for the version. You can specify the following actions:
+    #
+    #   DEFAULT
+    #
+    #   : The version accepts connections and is the default for new
+    #     connections. Exactly one version in the list must have this
+    #     action.
+    #
+    #   ALLOW
+    #
+    #   : The version accepts connections that request it, but isn't the
+    #     default.
+    #
+    #   DRAIN
+    #
+    #   : The version stops accepting new connections and ends existing
+    #     connections.
+    #
+    #   DECOMMISSION
+    #
+    #   : Aurora DSQL retires the version permanently. You can't undo this
+    #     action.
+    #
+    #   You can't specify `CANCEL`, which appears only in responses. To
+    #   cancel an upgrade, omit the new version from the list.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/VersionEntryRequest AWS API Documentation
+    #
+    class VersionEntryRequest < Struct.new(
+      :version,
+      :action)
       SENSITIVE = []
       include Aws::Structure
     end

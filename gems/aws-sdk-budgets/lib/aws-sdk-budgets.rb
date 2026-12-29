@@ -54,7 +54,7 @@ module Aws::Budgets
   autoload :EndpointProvider, 'aws-sdk-budgets/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-budgets/endpoints'
 
-  GEM_VERSION = '1.131.0'
+  GEM_VERSION = '1.132.0'
 
 end
 

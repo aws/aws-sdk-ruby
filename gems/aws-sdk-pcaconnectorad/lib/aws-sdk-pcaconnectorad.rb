@@ -55,7 +55,7 @@ module Aws::PcaConnectorAd
   autoload :EndpointProvider, 'aws-sdk-pcaconnectorad/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-pcaconnectorad/endpoints'
 
-  GEM_VERSION = '1.60.0'
+  GEM_VERSION = '1.61.0'
 
 end
 

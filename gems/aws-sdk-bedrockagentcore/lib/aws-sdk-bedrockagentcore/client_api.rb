@@ -157,6 +157,7 @@ module Aws::BedrockAgentCore
     CommandExecutionStatus = Shapes::StringShape.new(name: 'CommandExecutionStatus')
     CompleteResourceTokenAuthRequest = Shapes::StructureShape.new(name: 'CompleteResourceTokenAuthRequest')
     CompleteResourceTokenAuthResponse = Shapes::StructureShape.new(name: 'CompleteResourceTokenAuthResponse')
+    CompletionCode = Shapes::StringShape.new(name: 'CompletionCode')
     ConfidenceInterval = Shapes::StructureShape.new(name: 'ConfidenceInterval')
     ConfigurationBundleArn = Shapes::StringShape.new(name: 'ConfigurationBundleArn')
     ConfigurationBundleRef = Shapes::StructureShape.new(name: 'ConfigurationBundleRef')
@@ -1451,6 +1452,7 @@ module Aws::BedrockAgentCore
 
     CompleteResourceTokenAuthRequest.add_member(:user_identifier, Shapes::ShapeRef.new(shape: UserIdentifier, required: true, location_name: "userIdentifier"))
     CompleteResourceTokenAuthRequest.add_member(:session_uri, Shapes::ShapeRef.new(shape: RequestUri, required: true, location_name: "sessionUri"))
+    CompleteResourceTokenAuthRequest.add_member(:completion_code, Shapes::ShapeRef.new(shape: CompletionCode, location_name: "completionCode"))
     CompleteResourceTokenAuthRequest.struct_class = Types::CompleteResourceTokenAuthRequest
 
     CompleteResourceTokenAuthResponse.struct_class = Types::CompleteResourceTokenAuthResponse

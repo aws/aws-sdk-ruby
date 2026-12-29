@@ -660,7 +660,9 @@ module Aws::DSQL
     #   version-upgrades
     #
     #   : Makes the cluster eligible for a major version upgrade. To upgrade
-    #     the cluster, use the Aurora DSQL console.
+    #     the cluster, specify `versions` in *UpdateCluster* or use the Aurora
+    #     DSQL console. For more information, see [Upgrading cluster versions
+    #     in Aurora DSQL][1] in the *Aurora DSQL User Guide*.
     #
     #   preview-versions
     #
@@ -680,6 +682,14 @@ module Aws::DSQL
     #
     #   You can't add or remove early-access features after you create the
     #   cluster.
+    #
+    #   For more information, see [Early-access features and ephemeral
+    #   clusters in Aurora DSQL][2] in the *Aurora DSQL User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html
+    #   [2]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html
     #
     # @option params [Array<Types::CreateClusterVersionEntry>] :versions
     #   The major version to create the cluster on. Specify one version. If
@@ -1554,11 +1564,12 @@ module Aws::DSQL
       req.send_request(options)
     end
 
-    # The *UpdateCluster* API allows you to modify both single-Region and
+    # With the *UpdateCluster* API, you can modify both single-Region and
     # multi-Region cluster configurations. Use the *multiRegionProperties*
     # parameter to set the peer clusters of a multi-Region cluster. For a
     # cluster that has a witness Region, you can also set the witness
-    # Region.
+    # Region. Use the *versions* parameter to start and manage a major
+    # version upgrade.
     #
     # <note markdown="1"> *UpdateCluster* accepts *multiRegionProperties* when a multi-Region
     # cluster is in the `PENDING_SETUP` state. After peering completes,
@@ -1585,6 +1596,15 @@ module Aws::DSQL
     #
     # : With this permission, you can set the cluster's recovery period.
     #   You need this permission when you specify `recoveryPeriodInDays`.
+    #
+    #   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
+    # ^
+    #
+    # dsql:UpdateClusterVersions
+    #
+    # : To specify `versions` in *UpdateCluster*, you must have the
+    #   `dsql:UpdateClusterVersions` permission. You specify `versions` to
+    #   start and manage a major version upgrade of the cluster.
     #
     #   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
     # ^
@@ -1697,6 +1717,49 @@ module Aws::DSQL
     #
     #   To view the metric groups enabled on a cluster, use *GetCluster*.
     #
+    # @option params [Array<Types::VersionEntryRequest>] :versions
+    #   The complete list of major versions for the cluster, with the action
+    #   for each version. This list replaces the current list. If you omit
+    #   this parameter, the versions don't change.
+    #
+    #   You can specify `versions` only for a cluster that has the
+    #   `version-upgrades` early-access feature. To enable this feature,
+    #   specify it in `earlyAccess` when you create the cluster with
+    #   *CreateCluster*. You can't add it later. For more information, see
+    #   [Early-access features and ephemeral clusters in Aurora DSQL][1] in
+    #   the *Aurora DSQL User Guide*.
+    #
+    #   The list can contain at most two versions. Each version can appear
+    #   only once, and exactly one version must have the `DEFAULT` action. Use
+    #   this parameter to do the following:
+    #
+    #   * To start an upgrade, keep the current version as `DEFAULT` and add
+    #     the new version with the `ALLOW` action. You can't add a new
+    #     version as `DEFAULT`.
+    #
+    #   * To make the new version the default for new connections, specify
+    #     `DEFAULT` for the new version and `ALLOW` for the previous version.
+    #
+    #   * To retire the previous version, specify `DRAIN` for it. After the
+    #     drain is complete, specify `DECOMMISSION`. You can't undo
+    #     `DECOMMISSION`. After the decommission is complete, *GetCluster*
+    #     continues to return the most recently decommissioned version, with
+    #     the `DECOMMISSION` action and the `COMPLETE` status.
+    #
+    #   * To cancel an upgrade, omit the new version from the list. You can't
+    #     specify `CANCEL`.
+    #
+    #   *UpdateCluster* returns before the change is complete. To view the
+    #   action and status of each version, use *GetCluster*.
+    #
+    #   For more information, see [Upgrading cluster versions in Aurora
+    #   DSQL][2] in the *Aurora DSQL User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html
+    #   [2]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html
+    #
     # @return [Types::UpdateClusterOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateClusterOutput#identifier #identifier} => String
@@ -1728,6 +1791,12 @@ module Aws::DSQL
     #     metric_groups: [
     #       {
     #         metric_group: "STATEMENT_STATISTICS", # required, accepts STATEMENT_STATISTICS
+    #       },
+    #     ],
+    #     versions: [
+    #       {
+    #         version: "MvrVersion", # required
+    #         action: "DEFAULT", # required, accepts DEFAULT, ALLOW, DRAIN, CANCEL, DECOMMISSION
     #       },
     #     ],
     #   })
@@ -1766,7 +1835,7 @@ module Aws::DSQL
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dsql'
-      context[:gem_version] = '1.52.0'
+      context[:gem_version] = '1.53.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

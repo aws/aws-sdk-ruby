@@ -1078,6 +1078,18 @@ module Aws::BedrockAgentCore
     #   across multiple requests and responses during the OAuth2
     #   authentication process.
     #
+    # @option params [String] :completion_code
+    #   The single-use code issued for this authorization session. AgentCore
+    #   Identity appends this code to the authorization redirect as the
+    #   `completion_code` query parameter. Read the value from the redirect
+    #   that your application endpoint received, and pass that value through
+    #   unchanged.
+    #
+    #   Treat the completion code as a secret for your session, because any
+    #   system that has the code can complete that session. Don't write the
+    #   code to logs, metrics, or error messages. Don't store the code.
+    #   Don't reuse a code for another session.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -1088,6 +1100,7 @@ module Aws::BedrockAgentCore
     #       user_id: "UserIdType",
     #     },
     #     session_uri: "RequestUri", # required
+    #     completion_code: "CompletionCode",
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CompleteResourceTokenAuth AWS API Documentation
@@ -8125,7 +8138,7 @@ module Aws::BedrockAgentCore
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcore'
-      context[:gem_version] = '1.80.0'
+      context[:gem_version] = '1.81.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

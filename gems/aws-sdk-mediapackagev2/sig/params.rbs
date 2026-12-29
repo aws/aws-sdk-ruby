@@ -48,7 +48,10 @@ module Aws
         custom_ad_types: Array[("PROGRAM" | "CHAPTER" | "UNSCHEDULED_EVENT" | "ALTERNATE_CONTENT_OPPORTUNITY" | "NETWORK")]?
       }?,
       encryption: Params::encryption?,
-      output_timestamp_mode: ("PASSTHROUGH" | "REBASED_TO_CHANNEL_START")?
+      output_timestamp_mode: ("PASSTHROUGH" | "REBASED_TO_CHANNEL_START")?,
+      ts_id_3_configuration: {
+        sample_aes_audio_setup_information_tag: ("SEPARATE" | "COMBINED_WITH_TIMESTAMP")?
+      }?
     }
 
       type filter_configuration = {

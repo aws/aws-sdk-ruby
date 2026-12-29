@@ -1612,6 +1612,7 @@ module Aws::Mgn
       attr_accessor properties: ::Hash[::String, ::String]
       attr_accessor enriched_properties: ::Hash[::String, untyped]
       attr_accessor configuration: Types::OperationConfigurationUnion
+      attr_accessor resource_configuration: Types::ResourceConfiguration
       SENSITIVE: []
     end
 
@@ -1866,6 +1867,11 @@ module Aws::Mgn
       attr_accessor outpost_snapshot_location: ("OUTPOST" | "REGION")
       attr_accessor storage_configuration: Types::StorageConfiguration
       SENSITIVE: [:staging_area_tags, :tags]
+    end
+
+    class ResourceConfiguration
+      attr_accessor subnet: Types::SubnetConfiguration
+      SENSITIVE: []
     end
 
     class ResourceNotFoundException
@@ -2252,6 +2258,11 @@ module Aws::Mgn
     class StorageConfiguration
       attr_accessor storage_type: ("EBS" | "FSX_ONTAP")
       attr_accessor fsx_ontap_configuration: Types::FsxOntapConfiguration
+      SENSITIVE: []
+    end
+
+    class SubnetConfiguration
+      attr_accessor availability_zone_id: ::String
       SENSITIVE: []
     end
 

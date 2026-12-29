@@ -151,7 +151,7 @@ module Aws
                           ?replica_count: ::Integer,
                           ?deletion_protection: bool,
                           ?provisioned_memory: ::Integer,
-                          ?compute_configuration: Params::compute_configuration
+                          compute_configuration: Params::compute_configuration
                         ) -> _CreateGraphResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateGraphResponseSuccess
 
@@ -555,7 +555,7 @@ module Aws
                                          snapshot_identifier: ::String,
                                          graph_name: ::String,
                                          ?provisioned_memory: ::Integer,
-                                         ?compute_configuration: Params::compute_configuration,
+                                         compute_configuration: Params::compute_configuration,
                                          ?deletion_protection: bool,
                                          ?tags: Hash[::String, ::String],
                                          ?replica_count: ::Integer,
@@ -723,7 +723,8 @@ module Aws
                           ?public_connectivity: bool,
                           ?provisioned_memory: ::Integer,
                           ?compute_configuration: Params::compute_configuration,
-                          ?deletion_protection: bool
+                          ?deletion_protection: bool,
+                          ?replica_count: ::Integer
                         ) -> _UpdateGraphResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateGraphResponseSuccess
 

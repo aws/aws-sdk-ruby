@@ -2956,6 +2956,7 @@ module Aws::BedrockAgentCoreControl
     #               },
     #             ],
     #           },
+    #           propagated_headers_encoding: "JSON_NESTED", # accepts JSON_NESTED, JSON_STRING
     #         },
     #         mcp_server: {
     #           endpoint: "McpServerTargetConfigurationEndpointString", # required
@@ -3186,6 +3187,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.required[0] #=> String
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.items #=> Types::SchemaDefinition
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.description #=> String
+    #   resp.target_configuration.mcp.lambda.propagated_headers_encoding #=> String, one of "JSON_NESTED", "JSON_STRING"
     #   resp.target_configuration.mcp.mcp_server.endpoint #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.uri #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.bucket_owner_account_id #=> String
@@ -8906,6 +8908,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.required[0] #=> String
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.items #=> Types::SchemaDefinition
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.description #=> String
+    #   resp.target_configuration.mcp.lambda.propagated_headers_encoding #=> String, one of "JSON_NESTED", "JSON_STRING"
     #   resp.target_configuration.mcp.mcp_server.endpoint #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.uri #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.bucket_owner_account_id #=> String
@@ -13281,6 +13284,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.required[0] #=> String
     #   resp.targets[0].target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.items #=> Types::SchemaDefinition
     #   resp.targets[0].target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.description #=> String
+    #   resp.targets[0].target_configuration.mcp.lambda.propagated_headers_encoding #=> String, one of "JSON_NESTED", "JSON_STRING"
     #   resp.targets[0].target_configuration.mcp.mcp_server.endpoint #=> String
     #   resp.targets[0].target_configuration.mcp.mcp_server.mcp_tool_schema.s3.uri #=> String
     #   resp.targets[0].target_configuration.mcp.mcp_server.mcp_tool_schema.s3.bucket_owner_account_id #=> String
@@ -15299,6 +15303,7 @@ module Aws::BedrockAgentCoreControl
     #               },
     #             ],
     #           },
+    #           propagated_headers_encoding: "JSON_NESTED", # accepts JSON_NESTED, JSON_STRING
     #         },
     #         mcp_server: {
     #           endpoint: "McpServerTargetConfigurationEndpointString", # required
@@ -15529,6 +15534,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.required[0] #=> String
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.items #=> Types::SchemaDefinition
     #   resp.target_configuration.mcp.lambda.tool_schema.inline_payload[0].output_schema.description #=> String
+    #   resp.target_configuration.mcp.lambda.propagated_headers_encoding #=> String, one of "JSON_NESTED", "JSON_STRING"
     #   resp.target_configuration.mcp.mcp_server.endpoint #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.uri #=> String
     #   resp.target_configuration.mcp.mcp_server.mcp_tool_schema.s3.bucket_owner_account_id #=> String
@@ -18704,7 +18710,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.105.0'
+      context[:gem_version] = '1.106.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

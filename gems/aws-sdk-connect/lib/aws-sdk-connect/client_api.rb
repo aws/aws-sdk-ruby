@@ -77,6 +77,8 @@ module Aws::Connect
     AgentUsername = Shapes::StringShape.new(name: 'AgentUsername')
     AgentsCriteria = Shapes::StructureShape.new(name: 'AgentsCriteria')
     AgentsMinOneMaxHundred = Shapes::ListShape.new(name: 'AgentsMinOneMaxHundred')
+    AggregateReduction = Shapes::StructureShape.new(name: 'AggregateReduction')
+    AggregateStat = Shapes::StringShape.new(name: 'AggregateStat')
     AiAgentId = Shapes::StringShape.new(name: 'AiAgentId')
     AiAgentInfo = Shapes::StructureShape.new(name: 'AiAgentInfo')
     AiAgentInput = Shapes::StructureShape.new(name: 'AiAgentInput')
@@ -1084,8 +1086,12 @@ module Aws::Connect
     EvaluationTranscriptType = Shapes::StringShape.new(name: 'EvaluationTranscriptType')
     EvaluationType = Shapes::StringShape.new(name: 'EvaluationType')
     EvaluatorUserUnion = Shapes::UnionShape.new(name: 'EvaluatorUserUnion')
+    EventAggregate = Shapes::StructureShape.new(name: 'EventAggregate')
+    EventAggregateList = Shapes::ListShape.new(name: 'EventAggregateList')
+    EventAttributeName = Shapes::StringShape.new(name: 'EventAttributeName')
     EventBridgeActionDefinition = Shapes::StructureShape.new(name: 'EventBridgeActionDefinition')
     EventBridgeActionName = Shapes::StringShape.new(name: 'EventBridgeActionName')
+    EventPosition = Shapes::StringShape.new(name: 'EventPosition')
     EventSourceName = Shapes::StringShape.new(name: 'EventSourceName')
     ExecutionRecord = Shapes::StructureShape.new(name: 'ExecutionRecord')
     ExecutionRecordList = Shapes::ListShape.new(name: 'ExecutionRecordList')
@@ -1535,6 +1541,7 @@ module Aws::Connect
     MetricInterval = Shapes::StructureShape.new(name: 'MetricInterval')
     MetricName = Shapes::StringShape.new(name: 'MetricName')
     MetricNameV2 = Shapes::StringShape.new(name: 'MetricNameV2')
+    MetricResultType = Shapes::StringShape.new(name: 'MetricResultType')
     MetricResultV2 = Shapes::StructureShape.new(name: 'MetricResultV2')
     MetricResultsV2 = Shapes::ListShape.new(name: 'MetricResultsV2')
     MetricSearchConditionList = Shapes::ListShape.new(name: 'MetricSearchConditionList')
@@ -1894,6 +1901,14 @@ module Aws::Connect
     RegionName = Shapes::StringShape.new(name: 'RegionName')
     RegistrationId = Shapes::StringShape.new(name: 'RegistrationId')
     RehydrationType = Shapes::StringShape.new(name: 'RehydrationType')
+    RelatedEventSource = Shapes::StructureShape.new(name: 'RelatedEventSource')
+    RelatedEventSourceAttributeCondition = Shapes::UnionShape.new(name: 'RelatedEventSourceAttributeCondition')
+    RelatedEventSourceCondition = Shapes::StructureShape.new(name: 'RelatedEventSourceCondition')
+    RelatedEventSourceConditionList = Shapes::ListShape.new(name: 'RelatedEventSourceConditionList')
+    RelatedEventSourceList = Shapes::ListShape.new(name: 'RelatedEventSourceList')
+    RelationshipCardinality = Shapes::StringShape.new(name: 'RelationshipCardinality')
+    RelationshipCardinalityReduction = Shapes::UnionShape.new(name: 'RelationshipCardinalityReduction')
+    RelationshipName = Shapes::StringShape.new(name: 'RelationshipName')
     ReleasePhoneNumberRequest = Shapes::StructureShape.new(name: 'ReleasePhoneNumberRequest')
     ReplicateInstanceRequest = Shapes::StructureShape.new(name: 'ReplicateInstanceRequest')
     ReplicateInstanceResponse = Shapes::StructureShape.new(name: 'ReplicateInstanceResponse')
@@ -2133,6 +2148,7 @@ module Aws::Connect
     SignInConfig = Shapes::StructureShape.new(name: 'SignInConfig')
     SignInDistribution = Shapes::StructureShape.new(name: 'SignInDistribution')
     SignInDistributionList = Shapes::ListShape.new(name: 'SignInDistributionList')
+    SingleEventSelection = Shapes::StructureShape.new(name: 'SingleEventSelection')
     SingleSelectOptions = Shapes::ListShape.new(name: 'SingleSelectOptions')
     SingleSelectQuestionAutomationRule = Shapes::StructureShape.new(name: 'SingleSelectQuestionAutomationRule')
     SingleSelectQuestionRuleCategoryAutomation = Shapes::StructureShape.new(name: 'SingleSelectQuestionRuleCategoryAutomation')
@@ -2143,6 +2159,7 @@ module Aws::Connect
     SlaName = Shapes::StringShape.new(name: 'SlaName')
     SlaType = Shapes::StringShape.new(name: 'SlaType')
     Slug = Shapes::StringShape.new(name: 'Slug')
+    SnapshotTimesList = Shapes::ListShape.new(name: 'SnapshotTimesList')
     SnapshotVersion = Shapes::StringShape.new(name: 'SnapshotVersion')
     Sort = Shapes::StructureShape.new(name: 'Sort')
     SortOrder = Shapes::StringShape.new(name: 'SortOrder')
@@ -2756,6 +2773,9 @@ module Aws::Connect
     AgentsCriteria.struct_class = Types::AgentsCriteria
 
     AgentsMinOneMaxHundred.member = Shapes::ShapeRef.new(shape: UserId)
+
+    AggregateReduction.add_member(:aggregates, Shapes::ShapeRef.new(shape: EventAggregateList, required: true, location_name: "Aggregates"))
+    AggregateReduction.struct_class = Types::AggregateReduction
 
     AiAgentInfo.add_member(:ai_use_case, Shapes::ShapeRef.new(shape: AiUseCase, location_name: "AiUseCase"))
     AiAgentInfo.add_member(:ai_agent_version_id, Shapes::ShapeRef.new(shape: AiAgentVersionId, location_name: "AiAgentVersionId"))
@@ -4385,6 +4405,8 @@ module Aws::Connect
     CreateMetricRequest.add_member(:metric_calculation, Shapes::ShapeRef.new(shape: MetricCalculation, required: true, location_name: "MetricCalculation"))
     CreateMetricRequest.add_member(:unit, Shapes::ShapeRef.new(shape: MetricUnit, required: true, location_name: "Unit"))
     CreateMetricRequest.add_member(:status, Shapes::ShapeRef.new(shape: MetricStatus, location_name: "Status"))
+    CreateMetricRequest.add_member(:related_event_sources, Shapes::ShapeRef.new(shape: RelatedEventSourceList, location_name: "RelatedEventSources"))
+    CreateMetricRequest.add_member(:primary_event_source, Shapes::ShapeRef.new(shape: PrimaryEventSource, location_name: "PrimaryEventSource"))
     CreateMetricRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateMetricRequest.add_member(:description, Shapes::ShapeRef.new(shape: MetricDescription, location_name: "Description"))
     CreateMetricRequest.add_member(:positive_trend_indicator, Shapes::ShapeRef.new(shape: TrendIndicator, location_name: "PositiveTrendIndicator"))
@@ -6276,6 +6298,13 @@ module Aws::Connect
     EvaluatorUserUnion.add_member_subclass(:unknown, Types::EvaluatorUserUnion::Unknown)
     EvaluatorUserUnion.struct_class = Types::EvaluatorUserUnion
 
+    EventAggregate.add_member(:metric_name, Shapes::ShapeRef.new(shape: EventAttributeName, required: true, location_name: "MetricName"))
+    EventAggregate.add_member(:alias, Shapes::ShapeRef.new(shape: ComponentAlias, required: true, location_name: "Alias"))
+    EventAggregate.add_member(:stat, Shapes::ShapeRef.new(shape: AggregateStat, required: true, location_name: "Stat"))
+    EventAggregate.struct_class = Types::EventAggregate
+
+    EventAggregateList.member = Shapes::ShapeRef.new(shape: EventAggregate)
+
     EventBridgeActionDefinition.add_member(:name, Shapes::ShapeRef.new(shape: EventBridgeActionName, required: true, location_name: "Name"))
     EventBridgeActionDefinition.struct_class = Types::EventBridgeActionDefinition
 
@@ -6536,8 +6565,9 @@ module Aws::Connect
     GetMetricDataResponse.struct_class = Types::GetMetricDataResponse
 
     GetMetricDataV2Request.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "ResourceArn"))
-    GetMetricDataV2Request.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "StartTime"))
-    GetMetricDataV2Request.add_member(:end_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "EndTime"))
+    GetMetricDataV2Request.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartTime"))
+    GetMetricDataV2Request.add_member(:end_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "EndTime"))
+    GetMetricDataV2Request.add_member(:snapshot_times, Shapes::ShapeRef.new(shape: SnapshotTimesList, location_name: "SnapshotTimes"))
     GetMetricDataV2Request.add_member(:interval, Shapes::ShapeRef.new(shape: IntervalDetails, location_name: "Interval"))
     GetMetricDataV2Request.add_member(:filters, Shapes::ShapeRef.new(shape: FiltersV2List, required: true, location_name: "Filters"))
     GetMetricDataV2Request.add_member(:groupings, Shapes::ShapeRef.new(shape: GroupingsV2, location_name: "Groupings"))
@@ -7833,6 +7863,7 @@ module Aws::Connect
     MetricDefinition.add_member(:supports_preaggregate_calculation, Shapes::ShapeRef.new(shape: SupportsPreaggregateCalculation, required: true, location_name: "SupportsPreaggregateCalculation"))
     MetricDefinition.add_member(:supports_custom_calculation, Shapes::ShapeRef.new(shape: SupportsCustomCalculation, required: true, location_name: "SupportsCustomCalculation"))
     MetricDefinition.add_member(:primary_event_source, Shapes::ShapeRef.new(shape: PrimaryEventSource, location_name: "PrimaryEventSource"))
+    MetricDefinition.add_member(:related_event_sources, Shapes::ShapeRef.new(shape: RelatedEventSourceList, location_name: "RelatedEventSources"))
     MetricDefinition.add_member(:primary_event_source_effective_timestamp_type, Shapes::ShapeRef.new(shape: PrimaryEventSourceEffectiveTimestampType, location_name: "PrimaryEventSourceEffectiveTimestampType"))
     MetricDefinition.add_member(:created_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTime"))
     MetricDefinition.add_member(:created_user, Shapes::ShapeRef.new(shape: CreatedByInfo, location_name: "CreatedUser"))
@@ -7878,6 +7909,7 @@ module Aws::Connect
     MetricInterval.add_member(:end_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "EndTime"))
     MetricInterval.struct_class = Types::MetricInterval
 
+    MetricResultV2.add_member(:metric_result_type, Shapes::ShapeRef.new(shape: MetricResultType, location_name: "MetricResultType"))
     MetricResultV2.add_member(:dimensions, Shapes::ShapeRef.new(shape: DimensionsV2Map, location_name: "Dimensions"))
     MetricResultV2.add_member(:metric_interval, Shapes::ShapeRef.new(shape: MetricInterval, location_name: "MetricInterval"))
     MetricResultV2.add_member(:collections, Shapes::ShapeRef.new(shape: MetricDataCollectionsV2, location_name: "Collections"))
@@ -7891,6 +7923,7 @@ module Aws::Connect
     MetricSearchCriteria.add_member(:and_conditions, Shapes::ShapeRef.new(shape: MetricSearchConditionList, location_name: "AndConditions"))
     MetricSearchCriteria.add_member(:string_condition, Shapes::ShapeRef.new(shape: StringCondition, location_name: "StringCondition"))
     MetricSearchCriteria.add_member(:boolean_condition, Shapes::ShapeRef.new(shape: BooleanCondition, location_name: "BooleanCondition"))
+    MetricSearchCriteria.add_member(:date_time_condition, Shapes::ShapeRef.new(shape: DateTimeCondition, location_name: "DateTimeCondition"))
     MetricSearchCriteria.struct_class = Types::MetricSearchCriteria
 
     MetricSearchFilter.add_member(:tag_filter, Shapes::ShapeRef.new(shape: ControlPlaneTagFilter, location_name: "TagFilter"))
@@ -8715,6 +8748,40 @@ module Aws::Connect
     ReferenceSummaryList.member = Shapes::ShapeRef.new(shape: ReferenceSummary)
 
     ReferenceTypes.member = Shapes::ShapeRef.new(shape: ReferenceType)
+
+    RelatedEventSource.add_member(:alias, Shapes::ShapeRef.new(shape: ComponentAlias, required: true, location_name: "Alias"))
+    RelatedEventSource.add_member(:parent_alias, Shapes::ShapeRef.new(shape: ComponentAlias, location_name: "ParentAlias"))
+    RelatedEventSource.add_member(:relationship, Shapes::ShapeRef.new(shape: RelationshipName, required: true, location_name: "Relationship"))
+    RelatedEventSource.add_member(:relationship_cardinality, Shapes::ShapeRef.new(shape: RelationshipCardinality, location_name: "RelationshipCardinality"))
+    RelatedEventSource.add_member(:conditions, Shapes::ShapeRef.new(shape: RelatedEventSourceConditionList, location_name: "Conditions"))
+    RelatedEventSource.add_member(:relationship_cardinality_reduction, Shapes::ShapeRef.new(shape: RelationshipCardinalityReduction, location_name: "RelationshipCardinalityReduction"))
+    RelatedEventSource.struct_class = Types::RelatedEventSource
+
+    RelatedEventSourceAttributeCondition.add_member(:number_condition, Shapes::ShapeRef.new(shape: MetricFilterNumberCondition, location_name: "NumberCondition"))
+    RelatedEventSourceAttributeCondition.add_member(:string_condition, Shapes::ShapeRef.new(shape: MetricFilterStringCondition, location_name: "StringCondition"))
+    RelatedEventSourceAttributeCondition.add_member(:boolean_condition, Shapes::ShapeRef.new(shape: MetricFilterBooleanCondition, location_name: "BooleanCondition"))
+    RelatedEventSourceAttributeCondition.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    RelatedEventSourceAttributeCondition.add_member_subclass(:number_condition, Types::RelatedEventSourceAttributeCondition::NumberCondition)
+    RelatedEventSourceAttributeCondition.add_member_subclass(:string_condition, Types::RelatedEventSourceAttributeCondition::StringCondition)
+    RelatedEventSourceAttributeCondition.add_member_subclass(:boolean_condition, Types::RelatedEventSourceAttributeCondition::BooleanCondition)
+    RelatedEventSourceAttributeCondition.add_member_subclass(:unknown, Types::RelatedEventSourceAttributeCondition::Unknown)
+    RelatedEventSourceAttributeCondition.struct_class = Types::RelatedEventSourceAttributeCondition
+
+    RelatedEventSourceCondition.add_member(:attribute, Shapes::ShapeRef.new(shape: EventAttributeName, required: true, location_name: "Attribute"))
+    RelatedEventSourceCondition.add_member(:condition, Shapes::ShapeRef.new(shape: RelatedEventSourceAttributeCondition, required: true, location_name: "Condition"))
+    RelatedEventSourceCondition.struct_class = Types::RelatedEventSourceCondition
+
+    RelatedEventSourceConditionList.member = Shapes::ShapeRef.new(shape: RelatedEventSourceCondition)
+
+    RelatedEventSourceList.member = Shapes::ShapeRef.new(shape: RelatedEventSource)
+
+    RelationshipCardinalityReduction.add_member(:single_event_selection, Shapes::ShapeRef.new(shape: SingleEventSelection, location_name: "SingleEventSelection"))
+    RelationshipCardinalityReduction.add_member(:aggregate_reduction, Shapes::ShapeRef.new(shape: AggregateReduction, location_name: "AggregateReduction"))
+    RelationshipCardinalityReduction.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    RelationshipCardinalityReduction.add_member_subclass(:single_event_selection, Types::RelationshipCardinalityReduction::SingleEventSelection)
+    RelationshipCardinalityReduction.add_member_subclass(:aggregate_reduction, Types::RelationshipCardinalityReduction::AggregateReduction)
+    RelationshipCardinalityReduction.add_member_subclass(:unknown, Types::RelationshipCardinalityReduction::Unknown)
+    RelationshipCardinalityReduction.struct_class = Types::RelationshipCardinalityReduction
 
     ReleasePhoneNumberRequest.add_member(:phone_number_id, Shapes::ShapeRef.new(shape: PhoneNumberId, required: true, location: "uri", location_name: "PhoneNumberId"))
     ReleasePhoneNumberRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location: "querystring", location_name: "clientToken", metadata: {"idempotencyToken" => true}))
@@ -9592,6 +9659,10 @@ module Aws::Connect
 
     SignInDistributionList.member = Shapes::ShapeRef.new(shape: SignInDistribution)
 
+    SingleEventSelection.add_member(:selected_position, Shapes::ShapeRef.new(shape: EventPosition, required: true, location_name: "SelectedPosition"))
+    SingleEventSelection.add_member(:position_attribute, Shapes::ShapeRef.new(shape: EventAttributeName, location_name: "PositionAttribute"))
+    SingleEventSelection.struct_class = Types::SingleEventSelection
+
     SingleSelectOptions.member = Shapes::ShapeRef.new(shape: TaskTemplateSingleSelectOption)
 
     SingleSelectQuestionAutomationRule.add_member(:condition, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementCondition, required: true, location_name: "Condition"))
@@ -9604,6 +9675,8 @@ module Aws::Connect
     SingleSelectQuestionRuleCategoryAutomation.struct_class = Types::SingleSelectQuestionRuleCategoryAutomation
 
     SlaFieldValueUnionList.member = Shapes::ShapeRef.new(shape: FieldValueUnion)
+
+    SnapshotTimesList.member = Shapes::ShapeRef.new(shape: Timestamp)
 
     Sort.add_member(:field_name, Shapes::ShapeRef.new(shape: SortableFieldName, required: true, location_name: "FieldName"))
     Sort.add_member(:order, Shapes::ShapeRef.new(shape: SortOrder, required: true, location_name: "Order"))
@@ -10539,6 +10612,8 @@ module Aws::Connect
     UpdateMetricContentRequest.add_member(:metric_calculation, Shapes::ShapeRef.new(shape: MetricCalculation, location_name: "MetricCalculation"))
     UpdateMetricContentRequest.add_member(:unit, Shapes::ShapeRef.new(shape: MetricUnit, location_name: "Unit"))
     UpdateMetricContentRequest.add_member(:positive_trend_indicator, Shapes::ShapeRef.new(shape: TrendIndicator, location_name: "PositiveTrendIndicator"))
+    UpdateMetricContentRequest.add_member(:related_event_sources, Shapes::ShapeRef.new(shape: RelatedEventSourceList, location_name: "RelatedEventSources"))
+    UpdateMetricContentRequest.add_member(:primary_event_source, Shapes::ShapeRef.new(shape: PrimaryEventSource, location_name: "PrimaryEventSource"))
     UpdateMetricContentRequest.struct_class = Types::UpdateMetricContentRequest
 
     UpdateMetricContentResponse.struct_class = Types::UpdateMetricContentResponse

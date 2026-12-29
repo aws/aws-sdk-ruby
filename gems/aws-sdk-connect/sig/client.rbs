@@ -957,6 +957,10 @@ module Aws
                            metric_calculation: Params::metric_calculation,
                            unit: ("INTEGER" | "DOUBLE" | "PERCENT" | "SECONDS"),
                            ?status: ("PUBLISHED" | "SAVED"),
+                           ?related_event_sources: Array[
+                             Params::related_event_source
+                           ],
+                           ?primary_event_source: ::String,
                            ?client_token: ::String,
                            ?description: ::String,
                            ?positive_trend_indicator: ("POSITIVE" | "NEGATIVE" | "NEUTRAL"),
@@ -2737,8 +2741,9 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#get_metric_data_v2-instance_method
       def get_metric_data_v2: (
                                 resource_arn: ::String,
-                                start_time: ::Time,
-                                end_time: ::Time,
+                                ?start_time: ::Time,
+                                ?end_time: ::Time,
+                                ?snapshot_times: Array[::Time],
                                 ?interval: {
                                   time_zone: ::String?,
                                   interval_period: ("FIFTEEN_MIN" | "THIRTY_MIN" | "HOUR" | "DAY" | "WEEK" | "TOTAL")?
@@ -5996,7 +6001,11 @@ module Aws
                                    metric_id: ::String,
                                    ?metric_calculation: Params::metric_calculation,
                                    ?unit: ("INTEGER" | "DOUBLE" | "PERCENT" | "SECONDS"),
-                                   ?positive_trend_indicator: ("POSITIVE" | "NEGATIVE" | "NEUTRAL")
+                                   ?positive_trend_indicator: ("POSITIVE" | "NEGATIVE" | "NEUTRAL"),
+                                   ?related_event_sources: Array[
+                                     Params::related_event_source
+                                   ],
+                                   ?primary_event_source: ::String
                                  ) -> _UpdateMetricContentResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateMetricContentResponseSuccess
 

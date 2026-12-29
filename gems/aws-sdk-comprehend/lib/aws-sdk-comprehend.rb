@@ -54,7 +54,7 @@ module Aws::Comprehend
   autoload :EndpointProvider, 'aws-sdk-comprehend/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-comprehend/endpoints'
 
-  GEM_VERSION = '1.135.0'
+  GEM_VERSION = '1.136.0'
 
 end
 

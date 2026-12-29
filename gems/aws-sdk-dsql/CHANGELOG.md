@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.53.0 (2026-12-29)
+------------------
+
+* Feature - Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+
 1.52.0 (2026-12-22)
 ------------------
 

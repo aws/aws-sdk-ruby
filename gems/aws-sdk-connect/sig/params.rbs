@@ -686,6 +686,52 @@ module Aws
       }?
     }
 
+      type relationship_cardinality_reduction = {
+      single_event_selection: {
+        selected_position: ("FIRST" | "LAST"),
+        position_attribute: ::String?
+      }?,
+      aggregate_reduction: {
+        aggregates: Array[
+          {
+            metric_name: ::String,
+            alias: ::String,
+            stat: ::String
+          }
+        ]
+      }?
+    }
+
+      type related_event_source = {
+      alias: ::String,
+      parent_alias: ::String?,
+      relationship: ::String,
+      relationship_cardinality: ("TO_ONE" | "TO_MANY")?,
+      conditions: Array[
+        Params::related_event_source_condition
+      ]?,
+      relationship_cardinality_reduction: Params::relationship_cardinality_reduction?
+    }
+
+      type related_event_source_attribute_condition = {
+      number_condition: {
+        comparison: ("LESSER" | "LESSER_OR_EQUAL" | "GREATER" | "GREATER_OR_EQUAL"),
+        values: Array[::Float]
+      }?,
+      string_condition: {
+        comparison: ("MATCHES_ANY" | "MATCHES_NONE"),
+        values: Array[::String]
+      }?,
+      boolean_condition: {
+        comparison: ("IS_TRUE" | "IS_FALSE")
+      }?
+    }
+
+      type related_event_source_condition = {
+      attribute: ::String,
+      condition: Params::related_event_source_attribute_condition
+    }
+
       type quick_connect_config = {
       quick_connect_type: ("USER" | "QUEUE" | "PHONE_NUMBER" | "FLOW"),
       user_config: {
@@ -1636,6 +1682,12 @@ module Aws
           boolean_condition: {
             field_name: ::String?,
             comparison_type: ("IS_TRUE" | "IS_FALSE")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
           }?
         }
       ]?,
@@ -1651,6 +1703,12 @@ module Aws
           boolean_condition: {
             field_name: ::String?,
             comparison_type: ("IS_TRUE" | "IS_FALSE")?
+          }?,
+          date_time_condition: {
+            field_name: ::String?,
+            min_value: ::String?,
+            max_value: ::String?,
+            comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
           }?
         }
       ]?,
@@ -1662,6 +1720,12 @@ module Aws
       boolean_condition: {
         field_name: ::String?,
         comparison_type: ("IS_TRUE" | "IS_FALSE")?
+      }?,
+      date_time_condition: {
+        field_name: ::String?,
+        min_value: ::String?,
+        max_value: ::String?,
+        comparison_type: ("GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO" | "EQUAL_TO" | "RANGE")?
       }?
     }
 

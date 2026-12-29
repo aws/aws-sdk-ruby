@@ -1190,6 +1190,7 @@ module Aws::BedrockAgentCoreControl
     PrivateKeySource = Shapes::UnionShape.new(name: 'PrivateKeySource')
     PrivilegeMode = Shapes::StringShape.new(name: 'PrivilegeMode')
     Prompt = Shapes::StringShape.new(name: 'Prompt')
+    PropagatedHeadersEncoding = Shapes::StringShape.new(name: 'PropagatedHeadersEncoding')
     ProtocolConfiguration = Shapes::StructureShape.new(name: 'ProtocolConfiguration')
     Provider = Shapes::StringShape.new(name: 'Provider')
     ProviderPrefix = Shapes::StructureShape.new(name: 'ProviderPrefix')
@@ -5154,6 +5155,7 @@ module Aws::BedrockAgentCoreControl
 
     McpLambdaTargetConfiguration.add_member(:lambda_arn, Shapes::ShapeRef.new(shape: LambdaFunctionArn, required: true, location_name: "lambdaArn"))
     McpLambdaTargetConfiguration.add_member(:tool_schema, Shapes::ShapeRef.new(shape: ToolSchema, required: true, location_name: "toolSchema"))
+    McpLambdaTargetConfiguration.add_member(:propagated_headers_encoding, Shapes::ShapeRef.new(shape: PropagatedHeadersEncoding, location_name: "propagatedHeadersEncoding"))
     McpLambdaTargetConfiguration.struct_class = Types::McpLambdaTargetConfiguration
 
     McpServerTargetConfiguration.add_member(:endpoint, Shapes::ShapeRef.new(shape: McpServerTargetConfigurationEndpointString, required: true, location_name: "endpoint"))

@@ -223,7 +223,8 @@ module Aws
                                             user_token: ::String?,
                                             user_id: ::String?
                                           },
-                                          session_uri: ::String
+                                          session_uri: ::String,
+                                          ?completion_code: ::String
                                         ) -> _CompleteResourceTokenAuthResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CompleteResourceTokenAuthResponseSuccess
 

@@ -529,7 +529,8 @@ module Aws::BedrockAgentCore
     class CompleteResourceTokenAuthRequest
       attr_accessor user_identifier: Types::UserIdentifier
       attr_accessor session_uri: ::String
-      SENSITIVE: []
+      attr_accessor completion_code: ::String
+      SENSITIVE: [:completion_code]
     end
 
     class CompleteResourceTokenAuthResponse < Aws::EmptyStructure

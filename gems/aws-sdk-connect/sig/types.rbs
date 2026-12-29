@@ -175,6 +175,11 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class AggregateReduction
+      attr_accessor aggregates: ::Array[Types::EventAggregate]
+      SENSITIVE: []
+    end
+
     class AiAgentInfo
       attr_accessor ai_use_case: ("AgentAssistance" | "SelfService")
       attr_accessor ai_agent_version_id: ::String
@@ -2087,6 +2092,8 @@ module Aws::Connect
       attr_accessor metric_calculation: Types::MetricCalculation
       attr_accessor unit: ("INTEGER" | "DOUBLE" | "PERCENT" | "SECONDS")
       attr_accessor status: ("PUBLISHED" | "SAVED")
+      attr_accessor related_event_sources: ::Array[Types::RelatedEventSource]
+      attr_accessor primary_event_source: ::String
       attr_accessor client_token: ::String
       attr_accessor description: ::String
       attr_accessor positive_trend_indicator: ("POSITIVE" | "NEGATIVE" | "NEUTRAL")
@@ -4555,6 +4562,13 @@ module Aws::Connect
       end
     end
 
+    class EventAggregate
+      attr_accessor metric_name: ::String
+      attr_accessor alias: ::String
+      attr_accessor stat: ::String
+      SENSITIVE: []
+    end
+
     class EventBridgeActionDefinition
       attr_accessor name: ::String
       SENSITIVE: []
@@ -4886,6 +4900,7 @@ module Aws::Connect
       attr_accessor resource_arn: ::String
       attr_accessor start_time: ::Time
       attr_accessor end_time: ::Time
+      attr_accessor snapshot_times: ::Array[::Time]
       attr_accessor interval: Types::IntervalDetails
       attr_accessor filters: ::Array[Types::FilterV2]
       attr_accessor groupings: ::Array[::String]
@@ -6593,6 +6608,7 @@ module Aws::Connect
       attr_accessor supports_preaggregate_calculation: bool
       attr_accessor supports_custom_calculation: bool
       attr_accessor primary_event_source: ::String
+      attr_accessor related_event_sources: ::Array[Types::RelatedEventSource]
       attr_accessor primary_event_source_effective_timestamp_type: ::String
       attr_accessor created_time: ::Time
       attr_accessor created_user: Types::CreatedByInfo
@@ -6644,6 +6660,7 @@ module Aws::Connect
     end
 
     class MetricResultV2
+      attr_accessor metric_result_type: ("INTERVAL" | "SNAPSHOT")
       attr_accessor dimensions: ::Hash[::String, ::String]
       attr_accessor metric_interval: Types::MetricInterval
       attr_accessor collections: ::Array[Types::MetricDataV2]
@@ -6655,6 +6672,7 @@ module Aws::Connect
       attr_accessor and_conditions: ::Array[Types::MetricSearchCriteria]
       attr_accessor string_condition: Types::StringCondition
       attr_accessor boolean_condition: Types::BooleanCondition
+      attr_accessor date_time_condition: Types::DateTimeCondition
       SENSITIVE: []
     end
 
@@ -7612,6 +7630,53 @@ module Aws::Connect
       class VoicemailAnalysisRedacted < ReferenceSummary
       end
       class Unknown < ReferenceSummary
+      end
+    end
+
+    class RelatedEventSource
+      attr_accessor alias: ::String
+      attr_accessor parent_alias: ::String
+      attr_accessor relationship: ::String
+      attr_accessor relationship_cardinality: ("TO_ONE" | "TO_MANY")
+      attr_accessor conditions: ::Array[Types::RelatedEventSourceCondition]
+      attr_accessor relationship_cardinality_reduction: Types::RelationshipCardinalityReduction
+      SENSITIVE: []
+    end
+
+    class RelatedEventSourceAttributeCondition
+      attr_accessor number_condition: Types::MetricFilterNumberCondition
+      attr_accessor string_condition: Types::MetricFilterStringCondition
+      attr_accessor boolean_condition: Types::MetricFilterBooleanCondition
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class NumberCondition < RelatedEventSourceAttributeCondition
+      end
+      class StringCondition < RelatedEventSourceAttributeCondition
+      end
+      class BooleanCondition < RelatedEventSourceAttributeCondition
+      end
+      class Unknown < RelatedEventSourceAttributeCondition
+      end
+    end
+
+    class RelatedEventSourceCondition
+      attr_accessor attribute: ::String
+      attr_accessor condition: Types::RelatedEventSourceAttributeCondition
+      SENSITIVE: []
+    end
+
+    class RelationshipCardinalityReduction
+      attr_accessor single_event_selection: Types::SingleEventSelection
+      attr_accessor aggregate_reduction: Types::AggregateReduction
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class SingleEventSelection < RelationshipCardinalityReduction
+      end
+      class AggregateReduction < RelationshipCardinalityReduction
+      end
+      class Unknown < RelationshipCardinalityReduction
       end
     end
 
@@ -8677,6 +8742,12 @@ module Aws::Connect
     class SignInDistribution
       attr_accessor region: ::String
       attr_accessor enabled: bool
+      SENSITIVE: []
+    end
+
+    class SingleEventSelection
+      attr_accessor selected_position: ("FIRST" | "LAST")
+      attr_accessor position_attribute: ::String
       SENSITIVE: []
     end
 
@@ -9856,6 +9927,8 @@ module Aws::Connect
       attr_accessor metric_calculation: Types::MetricCalculation
       attr_accessor unit: ("INTEGER" | "DOUBLE" | "PERCENT" | "SECONDS")
       attr_accessor positive_trend_indicator: ("POSITIVE" | "NEGATIVE" | "NEUTRAL")
+      attr_accessor related_event_sources: ::Array[Types::RelatedEventSource]
+      attr_accessor primary_event_source: ::String
       SENSITIVE: []
     end
 

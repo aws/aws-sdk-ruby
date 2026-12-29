@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.313.0 (2026-12-29)
+------------------
+
+* Feature - Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.
+
 1.312.0 (2026-12-28)
 ------------------
 

@@ -1999,6 +1999,9 @@ module Aws::MediaPackageV2
     #         },
     #       },
     #       output_timestamp_mode: "PASSTHROUGH", # accepts PASSTHROUGH, REBASED_TO_CHANNEL_START
+    #       ts_id_3_configuration: {
+    #         sample_aes_audio_setup_information_tag: "SEPARATE", # accepts SEPARATE, COMBINED_WITH_TIMESTAMP
+    #       },
     #     },
     #     client_token: "IdempotencyToken",
     #     description: "ResourceDescription",
@@ -2199,6 +2202,7 @@ module Aws::MediaPackageV2
     #   resp.segment.encryption.speke_key_provider.speke_version #=> String, one of "V2_0", "V2_1"
     #   resp.segment.encryption.speke_key_provider.content_key_period_configuration.content_key_period_timing #=> String, one of "INDEX_ONLY", "START_END_ONLY", "INDEX_WITH_START_END"
     #   resp.segment.output_timestamp_mode #=> String, one of "PASSTHROUGH", "REBASED_TO_CHANNEL_START"
+    #   resp.segment.ts_id_3_configuration.sample_aes_audio_setup_information_tag #=> String, one of "SEPARATE", "COMBINED_WITH_TIMESTAMP"
     #   resp.created_at #=> Time
     #   resp.modified_at #=> Time
     #   resp.description #=> String
@@ -3224,6 +3228,7 @@ module Aws::MediaPackageV2
     #   resp.segment.encryption.speke_key_provider.speke_version #=> String, one of "V2_0", "V2_1"
     #   resp.segment.encryption.speke_key_provider.content_key_period_configuration.content_key_period_timing #=> String, one of "INDEX_ONLY", "START_END_ONLY", "INDEX_WITH_START_END"
     #   resp.segment.output_timestamp_mode #=> String, one of "PASSTHROUGH", "REBASED_TO_CHANNEL_START"
+    #   resp.segment.ts_id_3_configuration.sample_aes_audio_setup_information_tag #=> String, one of "SEPARATE", "COMBINED_WITH_TIMESTAMP"
     #   resp.created_at #=> Time
     #   resp.modified_at #=> Time
     #   resp.reset_at #=> Time
@@ -5296,6 +5301,9 @@ module Aws::MediaPackageV2
     #         },
     #       },
     #       output_timestamp_mode: "PASSTHROUGH", # accepts PASSTHROUGH, REBASED_TO_CHANNEL_START
+    #       ts_id_3_configuration: {
+    #         sample_aes_audio_setup_information_tag: "SEPARATE", # accepts SEPARATE, COMBINED_WITH_TIMESTAMP
+    #       },
     #     },
     #     description: "ResourceDescription",
     #     startover_window_seconds: 1,
@@ -5493,6 +5501,7 @@ module Aws::MediaPackageV2
     #   resp.segment.encryption.speke_key_provider.speke_version #=> String, one of "V2_0", "V2_1"
     #   resp.segment.encryption.speke_key_provider.content_key_period_configuration.content_key_period_timing #=> String, one of "INDEX_ONLY", "START_END_ONLY", "INDEX_WITH_START_END"
     #   resp.segment.output_timestamp_mode #=> String, one of "PASSTHROUGH", "REBASED_TO_CHANNEL_START"
+    #   resp.segment.ts_id_3_configuration.sample_aes_audio_setup_information_tag #=> String, one of "SEPARATE", "COMBINED_WITH_TIMESTAMP"
     #   resp.created_at #=> Time
     #   resp.modified_at #=> Time
     #   resp.description #=> String
@@ -5636,7 +5645,7 @@ module Aws::MediaPackageV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mediapackagev2'
-      context[:gem_version] = '1.90.0'
+      context[:gem_version] = '1.91.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

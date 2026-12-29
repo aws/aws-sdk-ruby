@@ -362,6 +362,12 @@ module Aws
                               {
                                 metric_group: ("STATEMENT_STATISTICS")
                               }
+                            ],
+                            ?versions: Array[
+                              {
+                                version: ::String,
+                                action: ("DEFAULT" | "ALLOW" | "DRAIN" | "CANCEL" | "DECOMMISSION")
+                              }
                             ]
                           ) -> _UpdateClusterResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateClusterResponseSuccess

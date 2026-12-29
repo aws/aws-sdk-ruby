@@ -459,7 +459,8 @@ module Aws
 
       type mcp_lambda_target_configuration = {
       lambda_arn: ::String,
-      tool_schema: Params::tool_schema
+      tool_schema: Params::tool_schema,
+      propagated_headers_encoding: ("JSON_NESTED" | "JSON_STRING")?
     }
 
       type mcp_server_target_configuration = {

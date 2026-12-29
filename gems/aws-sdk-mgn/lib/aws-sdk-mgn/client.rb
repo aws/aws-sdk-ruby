@@ -2945,6 +2945,7 @@ module Aws::Mgn
     #   resp.construct.configuration.security_group.associations.user_provided_i_ds #=> Array
     #   resp.construct.configuration.security_group.associations.user_provided_i_ds[0] #=> String
     #   resp.construct.configuration.security_group_rule.enable_referencing #=> Boolean
+    #   resp.construct.resource_configuration.subnet.availability_zone_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mgn-2020-02-26/GetNetworkMigrationMapperSegmentConstruct AWS API Documentation
     #
@@ -4422,6 +4423,7 @@ module Aws::Mgn
     #   resp.items[0].configuration.security_group.associations.user_provided_i_ds #=> Array
     #   resp.items[0].configuration.security_group.associations.user_provided_i_ds[0] #=> String
     #   resp.items[0].configuration.security_group_rule.enable_referencing #=> Boolean
+    #   resp.items[0].resource_configuration.subnet.availability_zone_id #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mgn-2020-02-26/ListNetworkMigrationMapperSegmentConstructs AWS API Documentation
@@ -8765,7 +8767,7 @@ module Aws::Mgn
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mgn'
-      context[:gem_version] = '1.95.0'
+      context[:gem_version] = '1.96.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

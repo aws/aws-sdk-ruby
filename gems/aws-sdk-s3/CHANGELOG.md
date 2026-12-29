@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.251.0 (2026-12-29)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 * Issue - Fix caching of S3 Access Grants credentials for grants that end in `*` without a preceding `/`, such as `s3://bucket/prefix*`.
 
 * Issue - Bound CPU cost of S3 Access Grants credential cache lookups and common prefix computation for very long object keys.

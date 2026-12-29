@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.138.0 (2026-12-29)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 * Feature - Raise `ArgumentError` in `MessageVerifier` when its `:http_proxy` option or the `http_proxy` environment variable uses the `https` scheme, which it does not support, instead of downloading the signing certificate through that proxy without TLS.
 
 1.137.0 (2026-12-22)

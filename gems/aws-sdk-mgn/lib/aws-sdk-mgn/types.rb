@@ -5544,6 +5544,10 @@ module Aws::Mgn
     #   Get, and by List when includeConfiguration is true.
     #   @return [Types::OperationConfigurationUnion]
     #
+    # @!attribute [rw] resource_configuration
+    #   Details of the AWS resource that the construct represents.
+    #   @return [Types::ResourceConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mgn-2020-02-26/NetworkMigrationMapperSegmentConstruct AWS API Documentation
     #
     class NetworkMigrationMapperSegmentConstruct < Struct.new(
@@ -5557,7 +5561,8 @@ module Aws::Mgn
       :updated_at,
       :properties,
       :enriched_properties,
-      :configuration)
+      :configuration,
+      :resource_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6496,6 +6501,21 @@ module Aws::Mgn
       :outpost_snapshot_location,
       :storage_configuration)
       SENSITIVE = [:staging_area_tags, :tags]
+      include Aws::Structure
+    end
+
+    # Details of the AWS resource that a mapper segment construct
+    # represents.
+    #
+    # @!attribute [rw] subnet
+    #   Details of the subnet, if the construct is a subnet.
+    #   @return [Types::SubnetConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mgn-2020-02-26/ResourceConfiguration AWS API Documentation
+    #
+    class ResourceConfiguration < Struct.new(
+      :subnet)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -7774,6 +7794,20 @@ module Aws::Mgn
     class StorageConfiguration < Struct.new(
       :storage_type,
       :fsx_ontap_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details of a subnet construct.
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the subnet's Availability Zone.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mgn-2020-02-26/SubnetConfiguration AWS API Documentation
+    #
+    class SubnetConfiguration < Struct.new(
+      :availability_zone_id)
       SENSITIVE = []
       include Aws::Structure
     end

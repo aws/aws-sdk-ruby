@@ -425,6 +425,7 @@ module Aws::DSQL
       attr_accessor multi_region_properties: Types::MultiRegionProperties
       attr_accessor recovery_period_in_days: ::Integer
       attr_accessor metric_groups: ::Array[Types::MetricGroupRequest]
+      attr_accessor versions: ::Array[Types::VersionEntryRequest]
       SENSITIVE: []
     end
 
@@ -446,6 +447,12 @@ module Aws::DSQL
     class ValidationExceptionField
       attr_accessor name: ::String
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class VersionEntryRequest
+      attr_accessor version: ::String
+      attr_accessor action: ("DEFAULT" | "ALLOW" | "DRAIN" | "CANCEL" | "DECOMMISSION")
       SENSITIVE: []
     end
 
