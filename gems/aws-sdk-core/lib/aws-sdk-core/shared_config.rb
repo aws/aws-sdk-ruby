@@ -355,6 +355,8 @@ module Aws
         provider if provider.credentials.set?
       elsif (provider = sso_credentials_from_config_with_metrics(profile))
         provider if provider.credentials.set?
+      elsif (provider = login_credentials_from_config(profile: profile))
+        provider if provider.credentials.set?
       end
     end
 

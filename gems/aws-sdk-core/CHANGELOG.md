@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Support `login_session` profiles as the `source_profile` for role assumption.
+
 3.279.0 (2026-12-29)
 ------------------
 
