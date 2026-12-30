@@ -101,7 +101,7 @@ and 10485780 bytes inclusive.
           when 'gzip'
             Aws::Plugins::UserAgent.metric('GZIP_REQUEST_COMPRESSION', &block)
           else
-            block.call
+            yield
           end
         end
 

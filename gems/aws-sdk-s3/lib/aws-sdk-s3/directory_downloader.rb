@@ -215,7 +215,7 @@ module Aws
           end
 
           segments = validation_key.split(File::SEPARATOR)
-          return unless segments.any? { |s| %w[. ..].include?(s) }
+          return unless segments.include?('.') || segments.include?('..')
 
           DirectoryDownloadError.new("invalid key '#{key}': contains '.' or '..' path segments")
         end

@@ -19,7 +19,7 @@ module Aws
           msg_raw = SpecHelper.convert_msg(path) # msg to be encoded
 
           it "encode suit: #{suit_name} correctly" do
-            test_io = StringIO.new(String.new)
+            test_io = StringIO.new(''.b)
             Encoder.new.encode(msg_raw, test_io)
             expectation = File.read(expect_path, mode: 'rb').freeze
             expect(test_io.string.freeze).to eq(expectation)
@@ -168,7 +168,7 @@ module Aws
           message = message_with_header(
             'n', Aws::EventStream::HeaderValue.new(value: 'a' * 32_768, type: 'string')
           )
-          test_io = StringIO.new(String.new)
+          test_io = StringIO.new(''.b)
           expect {
             Encoder.new.encode(message, test_io)
           }.to raise_error(Aws::EventStream::Errors::EventHeaderValueLengthExceedError)
@@ -242,7 +242,7 @@ module Aws
           message = message_with_header(
             'n', Aws::EventStream::HeaderValue.new(value: 2**31, type: 'integer')
           )
-          test_io = StringIO.new(String.new)
+          test_io = StringIO.new(''.b)
           expect {
             Encoder.new.encode(message, test_io)
           }.to raise_error(Aws::EventStream::Errors::EventHeaderValueWidthError)

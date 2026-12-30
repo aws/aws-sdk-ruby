@@ -17,7 +17,7 @@ module Seahorse
         describe '#format' do
 
           it 'provides a :client_class replacement' do
-            response.context.client = String.new
+            response.context.client = ''
             expect(format(':client_class')).to eq('String')
           end
 
@@ -183,7 +183,7 @@ module Seahorse
           end
 
           it 'provides a :error_class replacement' do
-            response.error = String.new
+            response.error = ''
             expect(format(':error_class')).to eq('String')
           end
 

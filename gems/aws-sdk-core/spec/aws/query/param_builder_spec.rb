@@ -15,7 +15,7 @@ module Aws
       def query(params = {})
         param_list = ParamList.new
         ParamBuilder.new(param_list).apply(rules, params)
-        param_list.map { |param| [param.name, param.value ] }.sort
+        param_list.map { |param| [param.name, param.value] }.sort!
       end
 
       it 'returns an empty list when there are no params' do

@@ -95,7 +95,7 @@ module Seahorse
       end
 
       def set_priority(priority)
-        if (0..99).include?(priority)
+        if (0..99).cover?(priority)
           @priority = priority
         else
           msg = "invalid :priority `%s', must be between 0 and 99"

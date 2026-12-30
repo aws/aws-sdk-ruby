@@ -8,6 +8,8 @@ module AwsSdkCodeGenerator
 
       SKIP_TRAITS = Set.new(%w(shape deprecated location locationName documentation))
 
+      SHAPE_REFERENCE_KEYS = %w(input output).freeze
+
       SHAPE_CLASSES = {
         'blob' => 'BlobShape',
         'byte' => 'IntegerShape',
@@ -227,7 +229,7 @@ module AwsSdkCodeGenerator
               end
             end
 
-            %w(input output).each do |key|
+            SHAPE_REFERENCE_KEYS.each do |key|
               if operation[key]
                 o.shape_references << "o.#{key} = #{operation_ref(operation[key])}"
               else

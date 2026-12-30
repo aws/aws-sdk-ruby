@@ -93,7 +93,7 @@ module BuildTools
       # @option options [required, Array<Entry>] :entries
       def initialize(options)
         @name = options.fetch(:name)
-        if @name.match(/^(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)$/)
+        if @name =~ /^(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)$/
           @version = $1
           @date = $2
         else
@@ -210,17 +210,17 @@ module BuildTools
                 entries: [],
                 current_entry: nil
               }
-            elsif line.match(/^-+$/)
+            elsif /^-+$/.match?(line)
               # diving line of dashes, e.g. "------------------"
               next
-            elsif line.match(/^\* (Feature|Issue) - (.*\n)$/)
+            elsif line =~ /^\* (Feature|Issue) - (.*\n)$/
               # start of the next entry
               close_entry(changes)
               changes[:current_entry] = {
                 type: $1 == 'Feature' ? :feature : :issue,
                 text: [$2]
               }
-            elsif line.match(/^  See related \[GitHub (issue|pull request) #(\d+)/)
+            elsif line =~ /^  See related \[GitHub (issue|pull request) #(\d+)/
               # Reference to github issue or pull request
               reference = $1 == 'issue' ? :issue : :pull
               changes[:current_entry][reference] = $2.to_i

@@ -19,7 +19,7 @@ module Aws
           @max_bytes = options[:encrypted_content_length]
           @bytes_written = 0
           @cipher = options[:cipher]
-          @auth_tag = String.new
+          @auth_tag = ''.b
         end
 
         def write(chunk)

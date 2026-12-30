@@ -390,7 +390,7 @@ module Aws
 
           if expect['type'] == 'error'
             error = ArgumentError
-            if expect['reason'] =~ /failed to read authorization token/
+            if expect['reason'].include?('failed to read authorization token')
               error = ECSCredentials::TokenFileReadError
             end
             expect { ECSCredentials.new }.to raise_error(error)

@@ -13,9 +13,9 @@ module Aws
       COMPLETE_OPTIONS = Set.new(Client.api.operation(:complete_multipart_upload).input.shape.member_names)
       UPLOAD_PART_OPTIONS = Set.new(Client.api.operation(:upload_part).input.shape.member_names)
       CHECKSUM_KEYS = Set.new(
-        Client.api.operation(:upload_part).input.shape.members.map do |n, s|
+        Client.api.operation(:upload_part).input.shape.members.filter_map do |n, s|
           n if s.location == 'header' && s.location_name.start_with?('x-amz-checksum-')
-        end.compact
+        end
       )
 
       # @option options [Client] :client

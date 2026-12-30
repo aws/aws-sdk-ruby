@@ -431,7 +431,7 @@ module Aws
         # duplicated messages will have a different receipt handle
         # so we need to provide the most recent receipt to
         # delete a batch - thus, filtering below by message_id
-        messages = messages.reverse.uniq(&:message_id).reverse!
+        messages = messages.reverse_each.uniq(&:message_id).reverse!
         catch(:skip_delete) do
           yield_messages(config, messages, stats, &block)
           delete_messages(messages) unless config.skip_delete

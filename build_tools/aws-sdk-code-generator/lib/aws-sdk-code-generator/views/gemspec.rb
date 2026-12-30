@@ -80,7 +80,7 @@ module AwsSdkCodeGenerator
 
       Dependency = Struct.new(:gem, :version) do
         def gem_version
-          [gem, version].compact.map { |s| "'#{s}'"}.join(', ')
+          [gem, version].compact.map! { |s| "'#{s}'" }.join(', ')
         end
       end
 

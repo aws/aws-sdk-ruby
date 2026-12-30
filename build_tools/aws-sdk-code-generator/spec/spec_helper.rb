@@ -29,21 +29,21 @@ module SpecHelper
 
     def option_tags(code_object)
       code_object.to_s.lines.inject([]) do |lines, line|
-        lines << line if line.match(/^# @option/)
+        lines << line if /^# @option/.match?(line)
         lines
       end.join
     end
 
     def return_tags(code_object)
       code_object.to_s.lines.inject([]) do |lines, line|
-        lines << line if line.match(/^# @return/)
+        lines << line if /^# @return/.match?(line)
         lines
       end.join
     end
 
     def method_signature(code_object)
       code_object.to_s.lines.inject([]) do |lines, line|
-        lines << line if line.match(/^def \w+/)
+        lines << line if /^def \w+/.match?(line)
         lines
       end.join
     end

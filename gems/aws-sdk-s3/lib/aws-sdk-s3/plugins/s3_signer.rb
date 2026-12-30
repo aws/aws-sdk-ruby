@@ -110,7 +110,7 @@ module Aws
           end
 
           def expired_credentials?(resp)
-            resp.context.http_response.body_contents.match(/<Code>ExpiredToken<\/Code>/)
+            resp.context.http_response.body_contents.include?('<Code>ExpiredToken</Code>')
           end
 
           def wrong_sigv4_region?(resp)
