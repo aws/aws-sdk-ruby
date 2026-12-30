@@ -10252,6 +10252,12 @@ module Aws::Connect
     #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
     #   @return [String]
     #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. For example, \{ "Tags": \{"key1":"value1",
+    #   "key2":"value2"} }.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateTaskTemplateRequest AWS API Documentation
     #
     class CreateTaskTemplateRequest < Struct.new(
@@ -10265,7 +10271,8 @@ module Aws::Connect
       :defaults,
       :status,
       :fields,
-      :client_token)
+      :client_token,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -36889,6 +36896,83 @@ module Aws::Connect
     end
 
     # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] search_filter
+    #   Filters to be applied to search results.
+    #   @return [Types::TaskTemplateSearchFilter]
+    #
+    # @!attribute [rw] search_criteria
+    #   The search criteria to be used to return task templates. Supports
+    #   STARTS\_WITH, CONTAINS, EXACT, and RELEVANCE comparison types.
+    #
+    #   <note markdown="1"> The `name` and `description` fields support "contains" queries
+    #   with a minimum of 2 characters and a maximum of 25 characters. Any
+    #   queries with character lengths outside of this range will throw
+    #   invalid results.
+    #
+    #    </note>
+    #
+    #   The `RELEVANCE` comparison type cannot find words that are not
+    #   separated by a supported delimiter. Supported delimiters include
+    #   space, tab, newline, hyphen, forward slash, and backslash. They also
+    #   include pipe, parentheses, brackets, and curly braces. Other
+    #   supported delimiters are `<`, `>`, `"`, `!`, `?`, `#`, `@`, `&`,
+    #   `*`, `+`, `=`, `%`, `^`, `~`, comma, and semicolon.
+    #   @return [Types::TaskTemplateSearchCriteria]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplatesRequest AWS API Documentation
+    #
+    class SearchTaskTemplatesRequest < Struct.new(
+      :instance_id,
+      :next_token,
+      :max_results,
+      :search_filter,
+      :search_criteria)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] task_templates
+    #   Information about the task templates.
+    #   @return [Array<Types::TaskTemplateSearchSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] approximate_total_count
+    #   The total number of task templates which matched your search query.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplatesResponse AWS API Documentation
+    #
+    class SearchTaskTemplatesResponse < Struct.new(
+      :task_templates,
+      :next_token,
+      :approximate_total_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] instance_id
     #   The identifier of the Amazon Connect instance. You can find the
     #   instance ID in the Amazon Resource Name (ARN) of the instance.
     #   @return [String]
@@ -40762,6 +40846,56 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # A list of conditions which would be applied together with an `AND`
+    # condition.
+    #
+    # @!attribute [rw] tag_conditions
+    #   A leaf node condition which can be used to specify a tag condition.
+    #   @return [Array<Types::TagCondition>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/TaskTemplateAttributeAndCondition AWS API Documentation
+    #
+    class TaskTemplateAttributeAndCondition < Struct.new(
+      :tag_conditions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An object that can be used to specify Tag conditions inside the
+    # `SearchFilter`. This accepts an `OR` of `AND` input, expressed as a
+    # list of lists, where:
+    #
+    # * The top level list specifies conditions that need to be applied with
+    #   `OR` operator.
+    #
+    # * The inner list specifies conditions that need to be applied with
+    #   `AND` operator.
+    #
+    # @!attribute [rw] or_conditions
+    #   A list of conditions which would be applied together with an `OR`
+    #   condition.
+    #   @return [Array<Types::TaskTemplateAttributeAndCondition>]
+    #
+    # @!attribute [rw] and_condition
+    #   A list of conditions which would be applied together with an `AND`
+    #   condition.
+    #   @return [Types::TaskTemplateAttributeAndCondition]
+    #
+    # @!attribute [rw] tag_condition
+    #   A leaf node condition which can be used to specify a tag condition,
+    #   for example, `HAVE BPO = 123`.
+    #   @return [Types::TagCondition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/TaskTemplateAttributeFilter AWS API Documentation
+    #
+    class TaskTemplateAttributeFilter < Struct.new(
+      :or_conditions,
+      :and_condition,
+      :tag_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes constraints that apply to the template fields.
     #
     # @!attribute [rw] required_fields
@@ -40940,6 +41074,151 @@ module Aws::Connect
       :name,
       :description,
       :status,
+      :last_modified_time,
+      :created_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The search criteria to be used to return task templates.
+    #
+    # @!attribute [rw] or_conditions
+    #   A list of conditions which would be applied together with an `OR`
+    #   condition.
+    #   @return [Array<Types::TaskTemplateSearchCriteria>]
+    #
+    # @!attribute [rw] and_conditions
+    #   A list of conditions which would be applied together with an `AND`
+    #   condition.
+    #   @return [Array<Types::TaskTemplateSearchCriteria>]
+    #
+    # @!attribute [rw] string_condition
+    #   A leaf node condition which can be used to specify a string
+    #   condition.
+    #   @return [Types::StringCondition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/TaskTemplateSearchCriteria AWS API Documentation
+    #
+    class TaskTemplateSearchCriteria < Struct.new(
+      :or_conditions,
+      :and_conditions,
+      :string_condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Filters to be applied to search results.
+    #
+    # @!attribute [rw] attribute_filter
+    #   An object that can be used to specify Tag conditions inside the
+    #   `SearchFilter`. This accepts an `OR` or `AND` (List of List) input
+    #   where:
+    #
+    #   * The top level list specifies conditions that need to be applied
+    #     with `OR` operator.
+    #
+    #   * The inner list specifies conditions that need to be applied with
+    #     `AND` operator.
+    #   @return [Types::ControlPlaneAttributeFilter]
+    #
+    # @!attribute [rw] task_template_attribute_filter
+    #   An object that can be used to specify Tag conditions inside the
+    #   `SearchFilter`.
+    #
+    #   This accepts an `OR` of `AND` input, expressed as a list of lists,
+    #   where:
+    #
+    #   * The top level list specifies conditions that need to be applied
+    #     with `OR` operator.
+    #
+    #   * The inner list specifies conditions that need to be applied with
+    #     `AND` operator.
+    #
+    #   <note markdown="1"> Only one of `AttributeFilter` or `TaskTemplateAttributeFilter` can
+    #   be specified in the `SearchFilter`. A combination of both is not
+    #   supported.
+    #
+    #    </note>
+    #   @return [Types::TaskTemplateAttributeFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/TaskTemplateSearchFilter AWS API Documentation
+    #
+    class TaskTemplateSearchFilter < Struct.new(
+      :attribute_filter,
+      :task_template_attribute_filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about the task template.
+    #
+    # @!attribute [rw] id
+    #   A unique identifier for the task template.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the task template.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_id
+    #   The identifier of the Connect Customer instance.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the task template.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the task template.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Marks a template as `ACTIVE` or `INACTIVE` for a task to refer to
+    #   it. Tasks can only be created from `ACTIVE` templates. If a template
+    #   is marked as `INACTIVE`, then a task that refers to this template
+    #   cannot be created.
+    #   @return [String]
+    #
+    # @!attribute [rw] contact_flow_id
+    #   The identifier of the flow that runs by default when a task is
+    #   created by referencing this template.
+    #   @return [String]
+    #
+    # @!attribute [rw] self_assign_flow_id
+    #   The ContactFlowId for the flow that will be run if this template is
+    #   used to create a self-assigned task.
+    #   @return [String]
+    #
+    # @!attribute [rw] fields
+    #   Fields that are part of the template.
+    #   @return [Array<Types::TaskTemplateField>]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The timestamp when the task template was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_time
+    #   The timestamp when the task template was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/TaskTemplateSearchSummary AWS API Documentation
+    #
+    class TaskTemplateSearchSummary < Struct.new(
+      :id,
+      :arn,
+      :instance_id,
+      :name,
+      :description,
+      :status,
+      :contact_flow_id,
+      :self_assign_flow_id,
+      :fields,
+      :tags,
       :last_modified_time,
       :created_time)
       SENSITIVE = []
@@ -45866,7 +46145,12 @@ module Aws::Connect
     #   @return [String]
     #
     # @!attribute [rw] level
-    #   The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.
+    #   The level of the proficiency. Valid values are whole numbers from 0
+    #   to 10:
+    #
+    #   * `0` - The lowest proficiency level.
+    #
+    #   * `10` - The highest proficiency level.
     #   @return [Float]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UserProficiency AWS API Documentation

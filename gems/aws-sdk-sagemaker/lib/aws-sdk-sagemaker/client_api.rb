@@ -1610,6 +1610,7 @@ module Aws::SageMaker
     HubS3StorageConfig = Shapes::StructureShape.new(name: 'HubS3StorageConfig')
     HubSearchKeyword = Shapes::StringShape.new(name: 'HubSearchKeyword')
     HubSearchKeywordList = Shapes::ListShape.new(name: 'HubSearchKeywordList')
+    HubSecurityConfig = Shapes::StructureShape.new(name: 'HubSecurityConfig')
     HubSortBy = Shapes::StringShape.new(name: 'HubSortBy')
     HubStatus = Shapes::StringShape.new(name: 'HubStatus')
     HumanLoopActivationConditions = Shapes::StringShape.new(name: 'HumanLoopActivationConditions')
@@ -5675,6 +5676,7 @@ module Aws::SageMaker
     CreateHubRequest.add_member(:hub_display_name, Shapes::ShapeRef.new(shape: HubDisplayName, location_name: "HubDisplayName"))
     CreateHubRequest.add_member(:hub_search_keywords, Shapes::ShapeRef.new(shape: HubSearchKeywordList, location_name: "HubSearchKeywords"))
     CreateHubRequest.add_member(:s3_storage_config, Shapes::ShapeRef.new(shape: HubS3StorageConfig, location_name: "S3StorageConfig"))
+    CreateHubRequest.add_member(:security_config, Shapes::ShapeRef.new(shape: HubSecurityConfig, location_name: "SecurityConfig"))
     CreateHubRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateHubRequest.struct_class = Types::CreateHubRequest
 
@@ -7411,6 +7413,7 @@ module Aws::SageMaker
     DescribeHubContentRequest.add_member(:hub_content_type, Shapes::ShapeRef.new(shape: HubContentType, required: true, location_name: "HubContentType"))
     DescribeHubContentRequest.add_member(:hub_content_name, Shapes::ShapeRef.new(shape: HubContentName, required: true, location_name: "HubContentName"))
     DescribeHubContentRequest.add_member(:hub_content_version, Shapes::ShapeRef.new(shape: HubContentVersion, location_name: "HubContentVersion"))
+    DescribeHubContentRequest.add_member(:included_data, Shapes::ShapeRef.new(shape: IncludedData, location_name: "IncludedData"))
     DescribeHubContentRequest.struct_class = Types::DescribeHubContentRequest
 
     DescribeHubContentResponse.add_member(:hub_content_name, Shapes::ShapeRef.new(shape: HubContentName, required: true, location_name: "HubContentName"))
@@ -7446,6 +7449,7 @@ module Aws::SageMaker
     DescribeHubResponse.add_member(:hub_description, Shapes::ShapeRef.new(shape: HubDescription, location_name: "HubDescription"))
     DescribeHubResponse.add_member(:hub_search_keywords, Shapes::ShapeRef.new(shape: HubSearchKeywordList, location_name: "HubSearchKeywords"))
     DescribeHubResponse.add_member(:s3_storage_config, Shapes::ShapeRef.new(shape: HubS3StorageConfig, location_name: "S3StorageConfig"))
+    DescribeHubResponse.add_member(:security_config, Shapes::ShapeRef.new(shape: HubSecurityConfig, location_name: "SecurityConfig"))
     DescribeHubResponse.add_member(:hub_status, Shapes::ShapeRef.new(shape: HubStatus, required: true, location_name: "HubStatus"))
     DescribeHubResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: FailureReason, location_name: "FailureReason"))
     DescribeHubResponse.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreationTime"))
@@ -9278,6 +9282,9 @@ module Aws::SageMaker
     HubS3StorageConfig.struct_class = Types::HubS3StorageConfig
 
     HubSearchKeywordList.member = Shapes::ShapeRef.new(shape: HubSearchKeyword)
+
+    HubSecurityConfig.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "KmsKeyId"))
+    HubSecurityConfig.struct_class = Types::HubSecurityConfig
 
     HumanLoopActivationConditionsConfig.add_member(:human_loop_activation_conditions, Shapes::ShapeRef.new(shape: HumanLoopActivationConditions, required: true, location_name: "HumanLoopActivationConditions", metadata: {"jsonvalue" => true}))
     HumanLoopActivationConditionsConfig.struct_class = Types::HumanLoopActivationConditionsConfig

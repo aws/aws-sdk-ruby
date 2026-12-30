@@ -13091,6 +13091,14 @@ module Aws::SageMaker
     #   The Amazon S3 storage configuration for the hub.
     #   @return [Types::HubS3StorageConfig]
     #
+    # @!attribute [rw] security_config
+    #   The security configuration for the hub, including the customer
+    #   managed key that encrypts hub content. If you don't specify a
+    #   customer managed key, an Amazon Web Services owned key encrypts hub
+    #   content. You can't add, change, or remove the key after you create
+    #   the hub.
+    #   @return [Types::HubSecurityConfig]
+    #
     # @!attribute [rw] tags
     #   Any tags to associate with the hub.
     #   @return [Array<Types::Tag>]
@@ -13103,6 +13111,7 @@ module Aws::SageMaker
       :hub_display_name,
       :hub_search_keywords,
       :s3_storage_config,
+      :security_config,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -22699,13 +22708,42 @@ module Aws::SageMaker
     #   The version of the content to describe.
     #   @return [String]
     #
+    # @!attribute [rw] included_data
+    #   The hub content data to include in the response. Use this parameter
+    #   to call `DescribeHubContent` without `kms:Decrypt` permission on the
+    #   hub's customer managed key in KMS.
+    #
+    #   * `AllData`: Returns the full hub content, including the full
+    #     `HubContentDocument` and `HubContentMarkdown`. If the hub uses a
+    #     customer managed key, you need `kms:Decrypt` permission on the
+    #     key. This is the default.
+    #
+    #   * `MetadataOnly`: Returns a `HubContentDocument` that holds only the
+    #     document fields that a customer managed key doesn't protect, and
+    #     no `HubContentMarkdown`. For hub content encrypted with a customer
+    #     managed key, it also returns no `HubContentDependencies`. The
+    #     response includes every other member that `AllData` returns. This
+    #     option makes no call to the key, so you don't need any KMS
+    #     permission. For the document fields that it returns, see
+    #     `HubContentDocument`.
+    #
+    #   If you don't specify a value, SageMaker returns `AllData`.
+    #
+    #   If a hub that another account shares with you uses a customer
+    #   managed key, SageMaker doesn't support `MetadataOnly` for DataSet
+    #   content in that hub and returns a `ValidationException`. To read
+    #   that content, set `IncludedData` to `AllData`. For that read, you
+    #   need `kms:Decrypt` permission on the hub's customer managed key.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeHubContentRequest AWS API Documentation
     #
     class DescribeHubContentRequest < Struct.new(
       :hub_name,
       :hub_content_type,
       :hub_content_name,
-      :hub_content_version)
+      :hub_content_version,
+      :included_data)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -22754,6 +22792,17 @@ module Aws::SageMaker
     # @!attribute [rw] hub_content_document
     #   The hub content document that describes information about the hub
     #   content such as type, associated containers, scripts, and more.
+    #
+    #   When you set `IncludedData` to `MetadataOnly` in the request,
+    #   `HubContentDocument` holds only the document fields that a customer
+    #   managed key doesn't protect, and can be an empty JSON object
+    #   (`{}`). For JsonDoc content, SageMaker returns `SubType`,
+    #   `ArtifactType`, and `Metadata`, and doesn't return `JsonContent`.
+    #   For other content types, SageMaker returns at most the top-level
+    #   `Metadata` object.
+    #
+    #   To retrieve the complete document, set `IncludedData` to `AllData`
+    #   or omit the parameter.
     #   @return [String]
     #
     # @!attribute [rw] sage_maker_public_hub_content_arn
@@ -22866,6 +22915,13 @@ module Aws::SageMaker
     #   The Amazon S3 storage configuration for the hub.
     #   @return [Types::HubS3StorageConfig]
     #
+    # @!attribute [rw] security_config
+    #   The security configuration used to protect hub content, including
+    #   the customer managed key that encrypts it. If the hub uses an Amazon
+    #   Web Services owned key, the response doesn't include
+    #   `SecurityConfig`.
+    #   @return [Types::HubSecurityConfig]
+    #
     # @!attribute [rw] hub_status
     #   The status of the hub.
     #   @return [String]
@@ -22899,6 +22955,7 @@ module Aws::SageMaker
       :hub_description,
       :hub_search_keywords,
       :s3_storage_config,
+      :security_config,
       :hub_status,
       :failure_reason,
       :creation_time,
@@ -32665,6 +32722,31 @@ module Aws::SageMaker
     #
     class HubS3StorageConfig < Struct.new(
       :s3_output_path)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The security settings for a hub, such as the customer managed key that
+    # encrypts hub content.
+    #
+    # @!attribute [rw] kms_key_id
+    #   The Key Management Service (KMS) customer managed key that encrypts
+    #   hub content. The key must be an enabled, symmetric encryption,
+    #   customer managed key in the same Amazon Web Services Region as the
+    #   hub. In a `CreateHub` request, you can specify a key ID, key ARN,
+    #   alias name, or alias ARN. For a key in another account, specify a
+    #   key ARN or an alias ARN. `DescribeHub` returns the key ARN. For more
+    #   information about key identifiers, see [Key identifiers (KeyId)][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/HubSecurityConfig AWS API Documentation
+    #
+    class HubSecurityConfig < Struct.new(
+      :kms_key_id)
       SENSITIVE = []
       include Aws::Structure
     end

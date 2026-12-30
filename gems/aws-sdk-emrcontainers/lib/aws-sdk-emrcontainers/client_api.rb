@@ -569,9 +569,11 @@ module Aws::EMRContainers
     ParametricMonitoringConfiguration.add_member(:persistent_app_ui, Shapes::ShapeRef.new(shape: TemplateParameter, location_name: "persistentAppUI"))
     ParametricMonitoringConfiguration.add_member(:cloud_watch_monitoring_configuration, Shapes::ShapeRef.new(shape: ParametricCloudWatchMonitoringConfiguration, location_name: "cloudWatchMonitoringConfiguration"))
     ParametricMonitoringConfiguration.add_member(:s3_monitoring_configuration, Shapes::ShapeRef.new(shape: ParametricS3MonitoringConfiguration, location_name: "s3MonitoringConfiguration"))
+    ParametricMonitoringConfiguration.add_member(:managed_logs, Shapes::ShapeRef.new(shape: ManagedLogs, location_name: "managedLogs"))
     ParametricMonitoringConfiguration.struct_class = Types::ParametricMonitoringConfiguration
 
     ParametricS3MonitoringConfiguration.add_member(:log_uri, Shapes::ShapeRef.new(shape: UriString, location_name: "logUri"))
+    ParametricS3MonitoringConfiguration.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     ParametricS3MonitoringConfiguration.struct_class = Types::ParametricS3MonitoringConfiguration
 
     RequestThrottledException.add_member(:message, Shapes::ShapeRef.new(shape: String1024, location_name: "message"))

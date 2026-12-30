@@ -1514,6 +1514,9 @@ module Aws
                         ?s3_storage_config: {
                           s3_output_path: ::String?
                         },
+                        ?security_config: {
+                          kms_key_id: ::String?
+                        },
                         ?tags: Array[
                           {
                             key: ::String,
@@ -4628,6 +4631,7 @@ module Aws
         def hub_description: () -> ::String
         def hub_search_keywords: () -> ::Array[::String]
         def s3_storage_config: () -> Types::HubS3StorageConfig
+        def security_config: () -> Types::HubSecurityConfig
         def hub_status: () -> ("InService" | "Creating" | "Updating" | "Deleting" | "CreateFailed" | "UpdateFailed" | "DeleteFailed")
         def failure_reason: () -> ::String
         def creation_time: () -> ::Time
@@ -4671,7 +4675,8 @@ module Aws
                                   hub_name: ::String,
                                   hub_content_type: ("Model" | "Notebook" | "ModelReference" | "DataSet" | "JsonDoc"),
                                   hub_content_name: ::String,
-                                  ?hub_content_version: ::String
+                                  ?hub_content_version: ::String,
+                                  ?included_data: ("AllData" | "MetadataOnly")
                                 ) -> _DescribeHubContentResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeHubContentResponseSuccess
 

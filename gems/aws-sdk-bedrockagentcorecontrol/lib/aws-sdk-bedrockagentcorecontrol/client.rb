@@ -2032,6 +2032,9 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             additional_model_request_fields: {
     #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
+    #             },
     #           },
     #           responses_evaluator_model_config: {
     #             model_id: "ModelId", # required
@@ -2040,6 +2043,9 @@ module Aws::BedrockAgentCoreControl
     #             top_p: 1.0,
     #             reasoning: {
     #               effort: "ReasoningConfigurationEffortString",
+    #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
     #             },
     #           },
     #         },
@@ -2063,6 +2069,9 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             additional_model_request_fields: {
     #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
+    #             },
     #           },
     #           responses_evaluator_model_config: {
     #             model_id: "ModelId", # required
@@ -2071,6 +2080,9 @@ module Aws::BedrockAgentCoreControl
     #             top_p: 1.0,
     #             reasoning: {
     #               effort: "ReasoningConfigurationEffortString",
+    #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
     #             },
     #           },
     #         },
@@ -7601,9 +7613,9 @@ module Aws::BedrockAgentCoreControl
       req.send_request(options)
     end
 
-    # Returns the account's service-defined default Agent Insight Store.
-    # The logical default exists for every enrolled account; its backing
-    # state may be initialized on first access.
+    # Gets the default Agent Insight Store for your account. AgentCore
+    # provides one Agent Insight Store for each account, so you don't
+    # create it yourself.
     #
     # @option params [required, String] :agent_insight_store_id
     #   Specifies the unique identifier of the Agent Insight Store to
@@ -8497,11 +8509,13 @@ module Aws::BedrockAgentCoreControl
     #   resp.evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config.inference_config.top_p #=> Float
     #   resp.evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config.inference_config.stop_sequences #=> Array
     #   resp.evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config.inference_config.stop_sequences[0] #=> String
+    #   resp.evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config.prompt_caching_config.mode #=> String, one of "MODEL_DEFAULT", "SERVICE_MANAGED", "DISABLED"
     #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.model_id #=> String
     #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.max_output_tokens #=> Integer
     #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.temperature #=> Float
     #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.top_p #=> Float
     #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.reasoning.effort #=> String
+    #   resp.evaluator_config.llm_as_a_judge.model_config.responses_evaluator_model_config.prompt_caching_config.mode #=> String, one of "MODEL_DEFAULT", "SERVICE_MANAGED", "DISABLED"
     #   resp.evaluator_config.code_based.lambda_config.lambda_arn #=> String
     #   resp.evaluator_config.code_based.lambda_config.lambda_timeout_in_seconds #=> Integer
     #   resp.evaluator_config.derived.base_evaluator_id #=> String
@@ -8511,11 +8525,13 @@ module Aws::BedrockAgentCoreControl
     #   resp.evaluator_config.derived.model_config.bedrock_evaluator_model_config.inference_config.top_p #=> Float
     #   resp.evaluator_config.derived.model_config.bedrock_evaluator_model_config.inference_config.stop_sequences #=> Array
     #   resp.evaluator_config.derived.model_config.bedrock_evaluator_model_config.inference_config.stop_sequences[0] #=> String
+    #   resp.evaluator_config.derived.model_config.bedrock_evaluator_model_config.prompt_caching_config.mode #=> String, one of "MODEL_DEFAULT", "SERVICE_MANAGED", "DISABLED"
     #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.model_id #=> String
     #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.max_output_tokens #=> Integer
     #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.temperature #=> Float
     #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.top_p #=> Float
     #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.reasoning.effort #=> String
+    #   resp.evaluator_config.derived.model_config.responses_evaluator_model_config.prompt_caching_config.mode #=> String, one of "MODEL_DEFAULT", "SERVICE_MANAGED", "DISABLED"
     #   resp.evaluator_type #=> String, one of "Builtin", "ThirdParty", "Custom", "CustomCode", "CustomDerived"
     #   resp.provider #=> String, one of "AWS", "DeepEval", "AutoEval", "Custom"
     #   resp.level #=> String, one of "TOOL_CALL", "TRACE", "SESSION"
@@ -10566,8 +10582,9 @@ module Aws::BedrockAgentCoreControl
       req.send_request(options)
     end
 
-    # Lists the account's service-defined default Agent Insight Store. The
-    # singleton backing state may be initialized on first access.
+    # Lists the Agent Insight Stores in your account. Each account has one
+    # default Agent Insight Store, so the response contains at most one
+    # store.
     #
     # @option params [String] :next_token
     #   If the total number of results is greater than the `maxResults` value
@@ -14433,6 +14450,9 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             additional_model_request_fields: {
     #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
+    #             },
     #           },
     #           responses_evaluator_model_config: {
     #             model_id: "ModelId", # required
@@ -14441,6 +14461,9 @@ module Aws::BedrockAgentCoreControl
     #             top_p: 1.0,
     #             reasoning: {
     #               effort: "ReasoningConfigurationEffortString",
+    #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
     #             },
     #           },
     #         },
@@ -14464,6 +14487,9 @@ module Aws::BedrockAgentCoreControl
     #             },
     #             additional_model_request_fields: {
     #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
+    #             },
     #           },
     #           responses_evaluator_model_config: {
     #             model_id: "ModelId", # required
@@ -14472,6 +14498,9 @@ module Aws::BedrockAgentCoreControl
     #             top_p: 1.0,
     #             reasoning: {
     #               effort: "ReasoningConfigurationEffortString",
+    #             },
+    #             prompt_caching_config: {
+    #               mode: "MODEL_DEFAULT", # required, accepts MODEL_DEFAULT, SERVICE_MANAGED, DISABLED
     #             },
     #           },
     #         },
@@ -18710,7 +18739,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.106.0'
+      context[:gem_version] = '1.107.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

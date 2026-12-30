@@ -519,11 +519,13 @@ module Aws::EMRContainers
       attr_accessor persistent_app_ui: ::String
       attr_accessor cloud_watch_monitoring_configuration: Types::ParametricCloudWatchMonitoringConfiguration
       attr_accessor s3_monitoring_configuration: Types::ParametricS3MonitoringConfiguration
+      attr_accessor managed_logs: Types::ManagedLogs
       SENSITIVE: []
     end
 
     class ParametricS3MonitoringConfiguration
       attr_accessor log_uri: ::String
+      attr_accessor encryption_key_arn: ::String
       SENSITIVE: []
     end
 

@@ -2300,6 +2300,7 @@ module Aws::Connect
       attr_accessor status: ("ACTIVE" | "INACTIVE")
       attr_accessor fields: ::Array[Types::TaskTemplateField]
       attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -8425,6 +8426,22 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class SearchTaskTemplatesRequest
+      attr_accessor instance_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor search_filter: Types::TaskTemplateSearchFilter
+      attr_accessor search_criteria: Types::TaskTemplateSearchCriteria
+      SENSITIVE: []
+    end
+
+    class SearchTaskTemplatesResponse
+      attr_accessor task_templates: ::Array[Types::TaskTemplateSearchSummary]
+      attr_accessor next_token: ::String
+      attr_accessor approximate_total_count: ::Integer
+      SENSITIVE: []
+    end
+
     class SearchTestCasesRequest
       attr_accessor instance_id: ::String
       attr_accessor next_token: ::String
@@ -9154,7 +9171,7 @@ module Aws::Connect
     class StringCondition
       attr_accessor field_name: ::String
       attr_accessor value: ::String
-      attr_accessor comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")
+      attr_accessor comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")
       SENSITIVE: []
     end
 
@@ -9266,8 +9283,8 @@ module Aws::Connect
     class TagSearchCondition
       attr_accessor tag_key: ::String
       attr_accessor tag_value: ::String
-      attr_accessor tag_key_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")
-      attr_accessor tag_value_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")
+      attr_accessor tag_key_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")
+      attr_accessor tag_value_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")
       SENSITIVE: []
     end
 
@@ -9288,6 +9305,18 @@ module Aws::Connect
     class TaskAttachment
       attr_accessor file_name: ::String
       attr_accessor s3_url: ::String
+      SENSITIVE: []
+    end
+
+    class TaskTemplateAttributeAndCondition
+      attr_accessor tag_conditions: ::Array[Types::TagCondition]
+      SENSITIVE: []
+    end
+
+    class TaskTemplateAttributeFilter
+      attr_accessor or_conditions: ::Array[Types::TaskTemplateAttributeAndCondition]
+      attr_accessor and_condition: Types::TaskTemplateAttributeAndCondition
+      attr_accessor tag_condition: Types::TagCondition
       SENSITIVE: []
     end
 
@@ -9339,6 +9368,35 @@ module Aws::Connect
       attr_accessor name: ::String
       attr_accessor description: ::String
       attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor last_modified_time: ::Time
+      attr_accessor created_time: ::Time
+      SENSITIVE: []
+    end
+
+    class TaskTemplateSearchCriteria
+      attr_accessor or_conditions: ::Array[Types::TaskTemplateSearchCriteria]
+      attr_accessor and_conditions: ::Array[Types::TaskTemplateSearchCriteria]
+      attr_accessor string_condition: Types::StringCondition
+      SENSITIVE: []
+    end
+
+    class TaskTemplateSearchFilter
+      attr_accessor attribute_filter: Types::ControlPlaneAttributeFilter
+      attr_accessor task_template_attribute_filter: Types::TaskTemplateAttributeFilter
+      SENSITIVE: []
+    end
+
+    class TaskTemplateSearchSummary
+      attr_accessor id: ::String
+      attr_accessor arn: ::String
+      attr_accessor instance_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor contact_flow_id: ::String
+      attr_accessor self_assign_flow_id: ::String
+      attr_accessor fields: ::Array[Types::TaskTemplateField]
+      attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor last_modified_time: ::Time
       attr_accessor created_time: ::Time
       SENSITIVE: []

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.107.0 (2026-12-30)
+------------------
+
+* Feature - Prompt Caching support for custom evaluators
+
 1.106.0 (2026-12-29)
 ------------------
 

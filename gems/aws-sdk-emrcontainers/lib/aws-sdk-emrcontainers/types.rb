@@ -1763,12 +1763,20 @@ module Aws::EMRContainers
     #   Amazon S3 configuration for monitoring log publishing.
     #   @return [Types::ParametricS3MonitoringConfiguration]
     #
+    # @!attribute [rw] managed_logs
+    #   The managed logs configuration for the job run. Use this parameter
+    #   to configure managed logs settings, such as whether logs can be
+    #   retained by Amazon Web Services and the encryption key to use,
+    #   through job template parameters.
+    #   @return [Types::ManagedLogs]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/ParametricMonitoringConfiguration AWS API Documentation
     #
     class ParametricMonitoringConfiguration < Struct.new(
       :persistent_app_ui,
       :cloud_watch_monitoring_configuration,
-      :s3_monitoring_configuration)
+      :s3_monitoring_configuration,
+      :managed_logs)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1781,10 +1789,17 @@ module Aws::EMRContainers
     #   Amazon S3 destination URI for log publishing.
     #   @return [String]
     #
+    # @!attribute [rw] encryption_key_arn
+    #   The Amazon Resource Name (ARN) of the encryption key used to encrypt
+    #   the logs stored in Amazon S3, specified using job template
+    #   parameters.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/ParametricS3MonitoringConfiguration AWS API Documentation
     #
     class ParametricS3MonitoringConfiguration < Struct.new(
-      :log_uri)
+      :log_uri,
+      :encryption_key_arn)
       SENSITIVE = []
       include Aws::Structure
     end

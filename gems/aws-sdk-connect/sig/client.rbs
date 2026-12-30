@@ -1228,7 +1228,8 @@ module Aws
                                   fields: Array[
                                     Params::task_template_field
                                   ],
-                                  ?client_token: ::String
+                                  ?client_token: ::String,
+                                  ?tags: Hash[::String, ::String]
                                 ) -> _CreateTaskTemplateResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTaskTemplateResponseSuccess
 
@@ -4557,8 +4558,8 @@ module Aws
                                     tag_search_condition: {
                                       tag_key: ::String?,
                                       tag_value: ::String?,
-                                      tag_key_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?,
-                                      tag_value_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+                                      tag_key_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?,
+                                      tag_value_comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
                                     }?
                                   }
                                 ) -> _SearchResourceTagsResponseSuccess
@@ -4640,6 +4641,48 @@ module Aws
                                       }
                                     ) -> _SearchSecurityProfilesResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchSecurityProfilesResponseSuccess
+
+      interface _SearchTaskTemplatesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SearchTaskTemplatesResponse]
+        def task_templates: () -> ::Array[Types::TaskTemplateSearchSummary]
+        def next_token: () -> ::String
+        def approximate_total_count: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Connect/Client.html#search_task_templates-instance_method
+      def search_task_templates: (
+                                   instance_id: ::String,
+                                   ?next_token: ::String,
+                                   ?max_results: ::Integer,
+                                   ?search_filter: {
+                                     attribute_filter: Params::control_plane_attribute_filter?,
+                                     task_template_attribute_filter: {
+                                       or_conditions: Array[
+                                         {
+                                           tag_conditions: Array[
+                                             {
+                                               tag_key: ::String?,
+                                               tag_value: ::String?
+                                             }
+                                           ]?
+                                         }
+                                       ]?,
+                                       and_condition: {
+                                         tag_conditions: Array[
+                                           {
+                                             tag_key: ::String?,
+                                             tag_value: ::String?
+                                           }
+                                         ]?
+                                       }?,
+                                       tag_condition: {
+                                         tag_key: ::String?,
+                                         tag_value: ::String?
+                                       }?
+                                     }?
+                                   },
+                                   ?search_criteria: Params::task_template_search_criteria
+                                 ) -> _SearchTaskTemplatesResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchTaskTemplatesResponseSuccess
 
       interface _SearchTestCasesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SearchTestCasesResponse]

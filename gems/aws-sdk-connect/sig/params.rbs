@@ -1112,7 +1112,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1123,14 +1123,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1163,7 +1163,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_time_condition: {
             field_name: ::String?,
@@ -1180,7 +1180,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_time_condition: {
             field_name: ::String?,
@@ -1193,7 +1193,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       date_time_condition: {
         field_name: ::String?,
@@ -1211,7 +1211,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_time_condition: {
             field_name: ::String?,
@@ -1228,7 +1228,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_time_condition: {
             field_name: ::String?,
@@ -1241,7 +1241,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       date_time_condition: {
         field_name: ::String?,
@@ -1259,7 +1259,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           number_condition: {
             field_name: ::String?,
@@ -1292,7 +1292,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           number_condition: {
             field_name: ::String?,
@@ -1321,7 +1321,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       number_condition: {
         field_name: ::String?,
@@ -1373,7 +1373,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           state_condition: ("ACTIVE" | "ARCHIVED")?,
           status_condition: ("PUBLISHED" | "SAVED")?
@@ -1386,7 +1386,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           state_condition: ("ACTIVE" | "ARCHIVED")?,
           status_condition: ("PUBLISHED" | "SAVED")?
@@ -1395,7 +1395,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       state_condition: ("ACTIVE" | "ARCHIVED")?,
       status_condition: ("PUBLISHED" | "SAVED")?
@@ -1421,7 +1421,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           type_condition: ("CONTACT_FLOW" | "CUSTOMER_QUEUE" | "CUSTOMER_HOLD" | "CUSTOMER_WHISPER" | "AGENT_HOLD" | "AGENT_WHISPER" | "OUTBOUND_WHISPER" | "AGENT_TRANSFER" | "QUEUE_TRANSFER" | "CAMPAIGN")?,
           state_condition: ("ACTIVE" | "ARCHIVED")?,
@@ -1435,7 +1435,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           type_condition: ("CONTACT_FLOW" | "CUSTOMER_QUEUE" | "CUSTOMER_HOLD" | "CUSTOMER_WHISPER" | "AGENT_HOLD" | "AGENT_WHISPER" | "OUTBOUND_WHISPER" | "AGENT_TRANSFER" | "QUEUE_TRANSFER" | "CAMPAIGN")?,
           state_condition: ("ACTIVE" | "ARCHIVED")?,
@@ -1445,7 +1445,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       type_condition: ("CONTACT_FLOW" | "CUSTOMER_QUEUE" | "CUSTOMER_HOLD" | "CUSTOMER_WHISPER" | "AGENT_HOLD" | "AGENT_WHISPER" | "OUTBOUND_WHISPER" | "AGENT_TRANSFER" | "QUEUE_TRANSFER" | "CAMPAIGN")?,
       state_condition: ("ACTIVE" | "ARCHIVED")?,
@@ -1460,7 +1460,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1471,14 +1471,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1490,7 +1490,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1501,14 +1501,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1520,7 +1520,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           number_condition: {
             field_name: ::String?,
@@ -1547,7 +1547,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           number_condition: {
             field_name: ::String?,
@@ -1570,7 +1570,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       number_condition: {
         field_name: ::String?,
@@ -1602,7 +1602,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_condition: {
             field_name: ::String?,
@@ -1618,7 +1618,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           date_condition: {
             field_name: ::String?,
@@ -1630,7 +1630,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       date_condition: {
         field_name: ::String?,
@@ -1647,7 +1647,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1658,14 +1658,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1677,7 +1677,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           boolean_condition: {
             field_name: ::String?,
@@ -1698,7 +1698,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           boolean_condition: {
             field_name: ::String?,
@@ -1715,7 +1715,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       boolean_condition: {
         field_name: ::String?,
@@ -1737,7 +1737,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1748,14 +1748,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1767,7 +1767,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1778,14 +1778,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1797,7 +1797,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1808,14 +1808,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1827,7 +1827,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           queue_type_condition: ("STANDARD")?
         }
@@ -1839,7 +1839,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           queue_type_condition: ("STANDARD")?
         }
@@ -1847,7 +1847,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       queue_type_condition: ("STANDARD")?
     }
@@ -1860,7 +1860,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1871,14 +1871,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1890,7 +1890,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1901,14 +1901,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1920,7 +1920,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1931,14 +1931,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1950,7 +1950,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -1961,14 +1961,44 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
+      }?
+    }
+
+      type task_template_search_criteria = {
+      or_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
+          }?
+        }
+      ]?,
+      and_conditions: Array[
+        {
+          or_conditions: untyped?,
+          and_conditions: untyped?,
+          string_condition: {
+            field_name: ::String?,
+            value: ::String?,
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
+          }?
+        }
+      ]?,
+      string_condition: {
+        field_name: ::String?,
+        value: ::String?,
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -1980,7 +2010,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           status_condition: ("PUBLISHED" | "SAVED")?
         }
@@ -1992,7 +2022,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           status_condition: ("PUBLISHED" | "SAVED")?
         }
@@ -2000,7 +2030,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       status_condition: ("PUBLISHED" | "SAVED")?
     }
@@ -2013,7 +2043,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -2024,14 +2054,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -2056,7 +2086,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           list_condition: {
             target_list_type: ("PROFICIENCIES")?,
@@ -2065,7 +2095,7 @@ module Aws
                 string_condition: {
                   field_name: ::String?,
                   value: ::String?,
-                  comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+                  comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
                 }?,
                 number_condition: {
                   field_name: ::String?,
@@ -2089,7 +2119,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           list_condition: {
             target_list_type: ("PROFICIENCIES")?,
@@ -2098,7 +2128,7 @@ module Aws
                 string_condition: {
                   field_name: ::String?,
                   value: ::String?,
-                  comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+                  comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
                 }?,
                 number_condition: {
                   field_name: ::String?,
@@ -2118,7 +2148,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       list_condition: {
         target_list_type: ("PROFICIENCIES")?,
@@ -2127,7 +2157,7 @@ module Aws
             string_condition: {
               field_name: ::String?,
               value: ::String?,
-              comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+              comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
             }?,
             number_condition: {
               field_name: ::String?,
@@ -2152,7 +2182,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           view_type_condition: ("CUSTOMER_MANAGED" | "AWS_MANAGED")?,
           view_status_condition: ("PUBLISHED" | "SAVED")?
@@ -2165,7 +2195,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?,
           view_type_condition: ("CUSTOMER_MANAGED" | "AWS_MANAGED")?,
           view_status_condition: ("PUBLISHED" | "SAVED")?
@@ -2174,7 +2204,7 @@ module Aws
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?,
       view_type_condition: ("CUSTOMER_MANAGED" | "AWS_MANAGED")?,
       view_status_condition: ("PUBLISHED" | "SAVED")?
@@ -2188,7 +2218,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -2199,14 +2229,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 
@@ -2218,7 +2248,7 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
@@ -2229,14 +2259,14 @@ module Aws
           string_condition: {
             field_name: ::String?,
             value: ::String?,
-            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+            comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
           }?
         }
       ]?,
       string_condition: {
         field_name: ::String?,
         value: ::String?,
-        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT")?
+        comparison_type: ("STARTS_WITH" | "CONTAINS" | "EXACT" | "RELEVANCE")?
       }?
     }
 

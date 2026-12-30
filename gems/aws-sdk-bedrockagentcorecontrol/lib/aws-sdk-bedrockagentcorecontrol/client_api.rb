@@ -1190,6 +1190,8 @@ module Aws::BedrockAgentCoreControl
     PrivateKeySource = Shapes::UnionShape.new(name: 'PrivateKeySource')
     PrivilegeMode = Shapes::StringShape.new(name: 'PrivilegeMode')
     Prompt = Shapes::StringShape.new(name: 'Prompt')
+    PromptCachingConfiguration = Shapes::StructureShape.new(name: 'PromptCachingConfiguration')
+    PromptCachingMode = Shapes::StringShape.new(name: 'PromptCachingMode')
     PropagatedHeadersEncoding = Shapes::StringShape.new(name: 'PropagatedHeadersEncoding')
     ProtocolConfiguration = Shapes::StructureShape.new(name: 'ProtocolConfiguration')
     Provider = Shapes::StringShape.new(name: 'Provider')
@@ -1838,6 +1840,7 @@ module Aws::BedrockAgentCoreControl
     BedrockEvaluatorModelConfig.add_member(:model_id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "modelId"))
     BedrockEvaluatorModelConfig.add_member(:inference_config, Shapes::ShapeRef.new(shape: InferenceConfiguration, location_name: "inferenceConfig"))
     BedrockEvaluatorModelConfig.add_member(:additional_model_request_fields, Shapes::ShapeRef.new(shape: AdditionalModelRequestFields, location_name: "additionalModelRequestFields"))
+    BedrockEvaluatorModelConfig.add_member(:prompt_caching_config, Shapes::ShapeRef.new(shape: PromptCachingConfiguration, location_name: "promptCachingConfig"))
     BedrockEvaluatorModelConfig.struct_class = Types::BedrockEvaluatorModelConfig
 
     BrowserEnterprisePolicies.member = Shapes::ShapeRef.new(shape: BrowserEnterprisePolicy)
@@ -5484,6 +5487,7 @@ module Aws::BedrockAgentCoreControl
     OpenResponsesEvaluatorModelConfig.add_member(:temperature, Shapes::ShapeRef.new(shape: OpenResponsesEvaluatorModelConfigTemperatureFloat, location_name: "temperature"))
     OpenResponsesEvaluatorModelConfig.add_member(:top_p, Shapes::ShapeRef.new(shape: OpenResponsesEvaluatorModelConfigTopPFloat, location_name: "topP"))
     OpenResponsesEvaluatorModelConfig.add_member(:reasoning, Shapes::ShapeRef.new(shape: ReasoningConfiguration, location_name: "reasoning"))
+    OpenResponsesEvaluatorModelConfig.add_member(:prompt_caching_config, Shapes::ShapeRef.new(shape: PromptCachingConfiguration, location_name: "promptCachingConfig"))
     OpenResponsesEvaluatorModelConfig.struct_class = Types::OpenResponsesEvaluatorModelConfig
 
     OperatingSystemConfiguration.add_member(:linux, Shapes::ShapeRef.new(shape: LinuxOperatingSystemConfiguration, location_name: "linux"))
@@ -5775,6 +5779,9 @@ module Aws::BedrockAgentCoreControl
     PrivateKeySource.add_member_subclass(:kms_key_source, Types::PrivateKeySource::KmsKeySource)
     PrivateKeySource.add_member_subclass(:unknown, Types::PrivateKeySource::Unknown)
     PrivateKeySource.struct_class = Types::PrivateKeySource
+
+    PromptCachingConfiguration.add_member(:mode, Shapes::ShapeRef.new(shape: PromptCachingMode, required: true, location_name: "mode"))
+    PromptCachingConfiguration.struct_class = Types::PromptCachingConfiguration
 
     ProtocolConfiguration.add_member(:server_protocol, Shapes::ShapeRef.new(shape: ServerProtocol, required: true, location_name: "serverProtocol"))
     ProtocolConfiguration.add_member(:port, Shapes::ShapeRef.new(shape: ServerPort, location_name: "port"))

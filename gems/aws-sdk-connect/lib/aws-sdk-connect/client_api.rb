@@ -2068,6 +2068,8 @@ module Aws::Connect
     SearchRulesResponse = Shapes::StructureShape.new(name: 'SearchRulesResponse')
     SearchSecurityProfilesRequest = Shapes::StructureShape.new(name: 'SearchSecurityProfilesRequest')
     SearchSecurityProfilesResponse = Shapes::StructureShape.new(name: 'SearchSecurityProfilesResponse')
+    SearchTaskTemplatesRequest = Shapes::StructureShape.new(name: 'SearchTaskTemplatesRequest')
+    SearchTaskTemplatesResponse = Shapes::StructureShape.new(name: 'SearchTaskTemplatesResponse')
     SearchTestCasesRequest = Shapes::StructureShape.new(name: 'SearchTestCasesRequest')
     SearchTestCasesResponse = Shapes::StructureShape.new(name: 'SearchTestCasesResponse')
     SearchText = Shapes::StringShape.new(name: 'SearchText')
@@ -2273,6 +2275,9 @@ module Aws::Connect
     TaskDescriptionExpression = Shapes::StringShape.new(name: 'TaskDescriptionExpression')
     TaskNameExpression = Shapes::StringShape.new(name: 'TaskNameExpression')
     TaskTemplateArn = Shapes::StringShape.new(name: 'TaskTemplateArn')
+    TaskTemplateAttributeAndCondition = Shapes::StructureShape.new(name: 'TaskTemplateAttributeAndCondition')
+    TaskTemplateAttributeFilter = Shapes::StructureShape.new(name: 'TaskTemplateAttributeFilter')
+    TaskTemplateAttributeOrConditionList = Shapes::ListShape.new(name: 'TaskTemplateAttributeOrConditionList')
     TaskTemplateConstraints = Shapes::StructureShape.new(name: 'TaskTemplateConstraints')
     TaskTemplateContactHooks = Shapes::StructureShape.new(name: 'TaskTemplateContactHooks')
     TaskTemplateDefaultFieldValue = Shapes::StructureShape.new(name: 'TaskTemplateDefaultFieldValue')
@@ -2291,6 +2296,11 @@ module Aws::Connect
     TaskTemplateList = Shapes::ListShape.new(name: 'TaskTemplateList')
     TaskTemplateMetadata = Shapes::StructureShape.new(name: 'TaskTemplateMetadata')
     TaskTemplateName = Shapes::StringShape.new(name: 'TaskTemplateName')
+    TaskTemplateSearchConditionList = Shapes::ListShape.new(name: 'TaskTemplateSearchConditionList')
+    TaskTemplateSearchCriteria = Shapes::StructureShape.new(name: 'TaskTemplateSearchCriteria')
+    TaskTemplateSearchFilter = Shapes::StructureShape.new(name: 'TaskTemplateSearchFilter')
+    TaskTemplateSearchSummary = Shapes::StructureShape.new(name: 'TaskTemplateSearchSummary')
+    TaskTemplateSearchSummaryList = Shapes::ListShape.new(name: 'TaskTemplateSearchSummaryList')
     TaskTemplateSingleSelectOption = Shapes::StringShape.new(name: 'TaskTemplateSingleSelectOption')
     TaskTemplateStatus = Shapes::StringShape.new(name: 'TaskTemplateStatus')
     TelephonyConfig = Shapes::StructureShape.new(name: 'TelephonyConfig')
@@ -4567,6 +4577,7 @@ module Aws::Connect
     CreateTaskTemplateRequest.add_member(:status, Shapes::ShapeRef.new(shape: TaskTemplateStatus, location_name: "Status"))
     CreateTaskTemplateRequest.add_member(:fields, Shapes::ShapeRef.new(shape: TaskTemplateFields, required: true, location_name: "Fields"))
     CreateTaskTemplateRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateTaskTemplateRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     CreateTaskTemplateRequest.struct_class = Types::CreateTaskTemplateRequest
 
     CreateTaskTemplateResponse.add_member(:id, Shapes::ShapeRef.new(shape: TaskTemplateId, required: true, location_name: "Id"))
@@ -9388,6 +9399,18 @@ module Aws::Connect
     SearchSecurityProfilesResponse.add_member(:approximate_total_count, Shapes::ShapeRef.new(shape: ApproximateTotalCount, location_name: "ApproximateTotalCount"))
     SearchSecurityProfilesResponse.struct_class = Types::SearchSecurityProfilesResponse
 
+    SearchTaskTemplatesRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
+    SearchTaskTemplatesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken2500, location_name: "NextToken"))
+    SearchTaskTemplatesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location_name: "MaxResults", metadata: {"box" => true}))
+    SearchTaskTemplatesRequest.add_member(:search_filter, Shapes::ShapeRef.new(shape: TaskTemplateSearchFilter, location_name: "SearchFilter"))
+    SearchTaskTemplatesRequest.add_member(:search_criteria, Shapes::ShapeRef.new(shape: TaskTemplateSearchCriteria, location_name: "SearchCriteria"))
+    SearchTaskTemplatesRequest.struct_class = Types::SearchTaskTemplatesRequest
+
+    SearchTaskTemplatesResponse.add_member(:task_templates, Shapes::ShapeRef.new(shape: TaskTemplateSearchSummaryList, required: true, location_name: "TaskTemplates"))
+    SearchTaskTemplatesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken2500, location_name: "NextToken"))
+    SearchTaskTemplatesResponse.add_member(:approximate_total_count, Shapes::ShapeRef.new(shape: ApproximateTotalCount, location_name: "ApproximateTotalCount"))
+    SearchTaskTemplatesResponse.struct_class = Types::SearchTaskTemplatesResponse
+
     SearchTestCasesRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceIdOrArn, required: true, location_name: "InstanceId"))
     SearchTestCasesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken2500, location_name: "NextToken"))
     SearchTestCasesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResult100, location_name: "MaxResults", metadata: {"box" => true}))
@@ -10110,6 +10133,16 @@ module Aws::Connect
 
     TaskAttachments.member = Shapes::ShapeRef.new(shape: TaskAttachment)
 
+    TaskTemplateAttributeAndCondition.add_member(:tag_conditions, Shapes::ShapeRef.new(shape: TagAndConditionList, location_name: "TagConditions"))
+    TaskTemplateAttributeAndCondition.struct_class = Types::TaskTemplateAttributeAndCondition
+
+    TaskTemplateAttributeFilter.add_member(:or_conditions, Shapes::ShapeRef.new(shape: TaskTemplateAttributeOrConditionList, location_name: "OrConditions"))
+    TaskTemplateAttributeFilter.add_member(:and_condition, Shapes::ShapeRef.new(shape: TaskTemplateAttributeAndCondition, location_name: "AndCondition"))
+    TaskTemplateAttributeFilter.add_member(:tag_condition, Shapes::ShapeRef.new(shape: TagCondition, location_name: "TagCondition"))
+    TaskTemplateAttributeFilter.struct_class = Types::TaskTemplateAttributeFilter
+
+    TaskTemplateAttributeOrConditionList.member = Shapes::ShapeRef.new(shape: TaskTemplateAttributeAndCondition)
+
     TaskTemplateConstraints.add_member(:required_fields, Shapes::ShapeRef.new(shape: RequiredTaskTemplateFields, location_name: "RequiredFields"))
     TaskTemplateConstraints.add_member(:read_only_fields, Shapes::ShapeRef.new(shape: ReadOnlyTaskTemplateFields, location_name: "ReadOnlyFields"))
     TaskTemplateConstraints.add_member(:invisible_fields, Shapes::ShapeRef.new(shape: InvisibleTaskTemplateFields, location_name: "InvisibleFields"))
@@ -10152,6 +10185,33 @@ module Aws::Connect
     TaskTemplateMetadata.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastModifiedTime"))
     TaskTemplateMetadata.add_member(:created_time, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreatedTime"))
     TaskTemplateMetadata.struct_class = Types::TaskTemplateMetadata
+
+    TaskTemplateSearchConditionList.member = Shapes::ShapeRef.new(shape: TaskTemplateSearchCriteria)
+
+    TaskTemplateSearchCriteria.add_member(:or_conditions, Shapes::ShapeRef.new(shape: TaskTemplateSearchConditionList, location_name: "OrConditions"))
+    TaskTemplateSearchCriteria.add_member(:and_conditions, Shapes::ShapeRef.new(shape: TaskTemplateSearchConditionList, location_name: "AndConditions"))
+    TaskTemplateSearchCriteria.add_member(:string_condition, Shapes::ShapeRef.new(shape: StringCondition, location_name: "StringCondition"))
+    TaskTemplateSearchCriteria.struct_class = Types::TaskTemplateSearchCriteria
+
+    TaskTemplateSearchFilter.add_member(:attribute_filter, Shapes::ShapeRef.new(shape: ControlPlaneAttributeFilter, location_name: "AttributeFilter"))
+    TaskTemplateSearchFilter.add_member(:task_template_attribute_filter, Shapes::ShapeRef.new(shape: TaskTemplateAttributeFilter, location_name: "TaskTemplateAttributeFilter"))
+    TaskTemplateSearchFilter.struct_class = Types::TaskTemplateSearchFilter
+
+    TaskTemplateSearchSummary.add_member(:id, Shapes::ShapeRef.new(shape: TaskTemplateId, required: true, location_name: "Id"))
+    TaskTemplateSearchSummary.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "Arn"))
+    TaskTemplateSearchSummary.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, location_name: "InstanceId"))
+    TaskTemplateSearchSummary.add_member(:name, Shapes::ShapeRef.new(shape: TaskTemplateName, required: true, location_name: "Name"))
+    TaskTemplateSearchSummary.add_member(:description, Shapes::ShapeRef.new(shape: TaskTemplateDescription, location_name: "Description"))
+    TaskTemplateSearchSummary.add_member(:status, Shapes::ShapeRef.new(shape: TaskTemplateStatus, location_name: "Status"))
+    TaskTemplateSearchSummary.add_member(:contact_flow_id, Shapes::ShapeRef.new(shape: ContactFlowId, location_name: "ContactFlowId"))
+    TaskTemplateSearchSummary.add_member(:self_assign_flow_id, Shapes::ShapeRef.new(shape: ContactFlowId, location_name: "SelfAssignFlowId"))
+    TaskTemplateSearchSummary.add_member(:fields, Shapes::ShapeRef.new(shape: TaskTemplateFields, location_name: "Fields"))
+    TaskTemplateSearchSummary.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    TaskTemplateSearchSummary.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    TaskTemplateSearchSummary.add_member(:created_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedTime"))
+    TaskTemplateSearchSummary.struct_class = Types::TaskTemplateSearchSummary
+
+    TaskTemplateSearchSummaryList.member = Shapes::ShapeRef.new(shape: TaskTemplateSearchSummary)
 
     TelephonyConfig.add_member(:distributions, Shapes::ShapeRef.new(shape: DistributionList, required: true, location_name: "Distributions"))
     TelephonyConfig.struct_class = Types::TelephonyConfig
@@ -16140,6 +16200,26 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:search_task_templates, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "SearchTaskTemplates"
+        o.http_method = "POST"
+        o.http_request_uri = "/search-task-templates"
+        o.input = Shapes::ShapeRef.new(shape: SearchTaskTemplatesRequest)
+        o.output = Shapes::ShapeRef.new(shape: SearchTaskTemplatesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
