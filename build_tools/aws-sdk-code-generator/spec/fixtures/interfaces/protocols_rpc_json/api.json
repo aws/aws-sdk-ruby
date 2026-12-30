@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "endpointPrefix": "svc",
+    "serviceId": "sample_svc",
+    "protocols": ["smithy-rpc-v2-cbor", "json"],
+    "jsonVersion": "1.0",
+    "protocol": "smithy-rpc-v2-cbor"
+  },
+  "operations": {
+    "Operation": {
+      "http": {
+        "method": "POST",
+        "requestUri": "/"
+      },
+      "output": { "shape": "OperationOutput" }
+    }
+  },
+  "shapes": {
+    "OperationOutput": {
+      "type": "structure",
+      "members": {
+        "Name": { "shape": "String" }
+      }
+    },
+    "String": { "type": "string" }
+  }
+}

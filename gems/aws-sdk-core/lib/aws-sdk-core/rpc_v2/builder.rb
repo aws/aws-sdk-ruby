@@ -181,7 +181,7 @@ module Aws
       end
 
       def blob(value)
-        (String === value ? value : value.read).force_encoding(Encoding::BINARY)
+        (String === value ? value : value.read).dup.force_encoding(Encoding::BINARY)
       end
 
       def format(ref, value)
