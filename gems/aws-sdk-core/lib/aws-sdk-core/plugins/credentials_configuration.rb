@@ -120,7 +120,7 @@ module Aws
           ENV['AWS_AUTH_SCHEME_PREFERENCE'] ||
           Aws.shared_config.auth_scheme_preference(profile: config.profile) ||
           ''
-        value.gsub(' ', '').gsub("\t", '').split(',')
+        value.delete(" \t").split(',')
       end
     end
   end

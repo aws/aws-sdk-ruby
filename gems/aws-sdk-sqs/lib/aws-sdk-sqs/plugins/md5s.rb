@@ -44,7 +44,7 @@ module Aws
               body = entry[:message_body]
               attributes = entry[:message_attributes]
               system_attributes = entry[:message_system_attributes]
-              message_response = response.successful.select { |r| r.id == id }[0]
+              message_response = response.successful.find { |r| r.id == id }
               unless message_response.nil?
                 validate_single_message(body, attributes, system_attributes, message_response)
               end
@@ -115,7 +115,7 @@ module Aws
             encoded = {}
             message_attributes.each do |name, attribute|
               name = name.to_s
-              encoded[name] = String.new
+              encoded[name] = ''.b
               data_type_without_label = DATA_TYPE.match(attribute[:data_type])[1]
               encoded[name] << encode_length_and_bytes(name) <<
                 encode_length_and_bytes(attribute[:data_type]) <<
@@ -128,7 +128,7 @@ module Aws
               end
             end
 
-            buffer = encoded.keys.sort.reduce(String.new) do |string, name|
+            buffer = encoded.keys.sort.reduce(''.b) do |string, name|
               string << encoded[name]
             end
             OpenSSL::Digest::MD5.hexdigest(buffer)
@@ -138,7 +138,7 @@ module Aws
             encoded = {}
             message_system_attributes.each do |name, attribute|
               name = name.to_s
-              encoded[name] = String.new
+              encoded[name] = ''.b
               data_type_without_label = DATA_TYPE.match(attribute[:data_type])[1]
               encoded[name] << encode_length_and_bytes(name) <<
                 encode_length_and_bytes(attribute[:data_type]) <<
@@ -151,7 +151,7 @@ module Aws
               end
             end
 
-            buffer = encoded.keys.sort.reduce(String.new) do |string, name|
+            buffer = encoded.keys.sort.reduce(''.b) do |string, name|
               string << encoded[name]
             end
             OpenSSL::Digest::MD5.hexdigest(buffer)

@@ -97,7 +97,7 @@ setting, caching, and fallback behavior.
           private
 
           def with_metric(credentials, &block)
-            return block.call unless credentials
+            return yield unless credentials
 
             Aws::Plugins::UserAgent.metric('S3_ACCESS_GRANTS', &block)
           end

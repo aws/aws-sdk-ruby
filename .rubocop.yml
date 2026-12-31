@@ -1,2 +1,68 @@
+plugins:
+  - rubocop-performance
+
 AllCops:
   TargetRubyVersion: 2.7
+
+# Performance cops that are pending or disabled upstream but work on Ruby 2.7.
+Performance/AncestorsInclude:
+  Enabled: true
+Performance/CaseWhenSplat:
+  Enabled: true
+Performance/Casecmp:
+  Enabled: true
+Performance/ChainArrayAllocation:
+  Enabled: true
+Performance/CollectionLiteralInLoop:
+  Enabled: true
+Performance/ConcurrentMonotonicTime:
+  Enabled: true
+Performance/ConstantRegexp:
+  Enabled: true
+Performance/IoReadlines:
+  Enabled: true
+Performance/MapCompact:
+  Enabled: true
+Performance/MapMethodChain:
+  Enabled: true
+Performance/MethodObjectAsBlock:
+  Enabled: true
+Performance/OpenStruct:
+  Enabled: true
+Performance/RedundantEqualityComparisonBlock:
+  Enabled: true
+Performance/RedundantSortBlock:
+  Enabled: true
+Performance/RedundantSplitRegexpArgument:
+  Enabled: true
+Performance/RedundantStringChars:
+  Enabled: true
+Performance/ReverseFirst:
+  Enabled: true
+Performance/SelectMap:
+  Enabled: true
+Performance/SortReverse:
+  Enabled: true
+Performance/Squeeze:
+  Enabled: true
+Performance/StringBytesize:
+  Enabled: true
+Performance/StringIdentifierArgument:
+  Enabled: true
+Performance/StringInclude:
+  Enabled: true
+Performance/Sum:
+  Enabled: true
+Performance/ZipWithoutBlock:
+  Enabled: true
+
+# Requires Ruby 3.1.
+Performance/BigDecimalWithNumericArgument:
+  Enabled: false
+
+# Upstream documents these as giving wrong or slower advice.
+# https://github.com/rubocop/rubocop-performance/pull/175#issuecomment-731892717
+Performance/ArraySemiInfiniteRangeSlice:
+  Enabled: false
+Performance/BlockGivenWithExplicitBlock:
+  Enabled: false

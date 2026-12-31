@@ -47,6 +47,13 @@ module OpsCpuSec
 
   # Writes fixtures/ from the model's Smithy JSON AST.
   module Generate
+    TEST_TRAITS = {
+      'request' => 'smithy.test#httpRequestTests',
+      'response' => 'smithy.test#httpResponseTests'
+    }.freeze
+    REQUEST_KEYS = %w[method uri headers queryParams body bodyMediaType].freeze
+    NESTED_SHAPE_KEYS = %w[member key value].freeze
+
     class << self
       def local(id)
         id.split('#').last
@@ -58,8 +65,7 @@ module OpsCpuSec
           next unless shape['type'] == 'operation'
 
           traits = shape['traits'] || {}
-          { 'request' => 'smithy.test#httpRequestTests',
-            'response' => 'smithy.test#httpResponseTests' }.each do |kind, trait|
+          TEST_TRAITS.each do |kind, trait|
             (traits[trait] || []).each do |test|
               next unless (test['tags'] || []).include?('serde-benchmark')
               next if EXCLUDED_IDS.include?(test['id'])
@@ -68,7 +74,7 @@ module OpsCpuSec
                     'kind' => kind }
               if kind == 'request'
                 c['params'] = test['params'] || {}
-                %w[method uri headers queryParams body bodyMediaType].each { |k| c[k] = test[k] if test.key?(k) }
+                REQUEST_KEYS.each { |k| c[k] = test[k] if test.key?(k) }
               else
                 c['code'] = test['code']
                 c['headers'] = test['headers'] || {}
@@ -99,7 +105,8 @@ module OpsCpuSec
         seen = Set.new
         stack = api['operations'].values.flat_map do |o|
           [o.dig('input', 'shape'), o.dig('output', 'shape'), *(o['errors'] || []).map { |e| e['shape'] }]
-        end.compact
+        end
+        stack.compact!
         until stack.empty?
           name = stack.pop
           next if seen.include?(name)
@@ -107,7 +114,7 @@ module OpsCpuSec
           seen << name
           s = api['shapes'].fetch(name)
           (s['members'] || {}).each_value { |m| stack << m['shape'] }
-          %w[member key value].each { |k| stack << s[k]['shape'] if s[k] }
+          NESTED_SHAPE_KEYS.each { |k| stack << s[k]['shape'] if s[k] }
         end
         seen
       end

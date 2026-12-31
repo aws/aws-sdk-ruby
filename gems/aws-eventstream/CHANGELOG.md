@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Fix `rubocop-performance` offenses (no functional change).
+
 1.4.1 (2026-10-21)
 ------------------
 

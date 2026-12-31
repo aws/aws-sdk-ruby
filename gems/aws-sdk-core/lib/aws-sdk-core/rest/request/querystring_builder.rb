@@ -32,9 +32,10 @@ module Aws
         def build(params)
           # keys in query maps must NOT override other keys
           query_keys = query_keys(params)
-          params.map do |(shape_ref, param_value)|
-            build_part(shape_ref, param_value, query_keys)
-          end.reject { |p| p.nil? || p.empty? }.join('&')
+          params.filter_map do |(shape_ref, param_value)|
+            part = build_part(shape_ref, param_value, query_keys)
+            part unless part.nil? || part.empty?
+          end.join('&')
         end
 
         private
@@ -49,13 +50,13 @@ module Aws
 
         def build_part(shape_ref, param_value, query_keys)
           case shape_ref.shape
-          # supported scalar types
-          when *SUPPORTED_TYPES
-            "#{shape_ref.location_name}=#{query_value(shape_ref, param_value)}"
           when MapShape
             generate_query_map(shape_ref, param_value, query_keys)
           when ListShape
             generate_query_list(shape_ref, param_value)
+          # supported scalar types
+          when *SUPPORTED_TYPES
+            "#{shape_ref.location_name}=#{query_value(shape_ref, param_value)}"
           else
             raise NotImplementedError
           end

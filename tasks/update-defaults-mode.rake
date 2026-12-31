@@ -22,12 +22,12 @@ task 'update-defaults-mode', [:defaults_file] do |t, args|
   default_mode_docs << "<p>Based on the provided mode, the SDK will vend sensible default values tailored to the mode for the following settings:</p>"
   default_mode_docs << "<ul>"
   cfg_name_map = Aws::DefaultsModeConfigResolver::CFG_OPTIONS.map { |k, v| [v[:name], k]}.to_h
-  default_mode_docs += defaults['documentation']['configuration'].map do |cfg_name, docs|
+  default_mode_docs += defaults['documentation']['configuration'].filter_map do |cfg_name, docs|
     ruby_name = cfg_name_map[cfg_name]
     if ruby_name
       "<li><code>:#{ruby_name}</code> - #{docs}</li>"
     end
-  end.compact
+  end
   default_mode_docs << "</ul>"
   default_mode_docs << "All options above can be configured by users, and the overridden value will take precedence."
   default_mode_docs << "\n"

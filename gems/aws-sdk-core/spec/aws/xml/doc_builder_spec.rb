@@ -8,7 +8,7 @@ module Aws
   module Xml
     describe DocBuilder do
 
-      let(:result) { String.new }
+      let(:result) { +'' }
 
       let(:options) { { target: result, indent: '' } }
 

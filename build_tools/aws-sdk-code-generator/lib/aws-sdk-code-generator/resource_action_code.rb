@@ -43,7 +43,7 @@ module AwsSdkCodeGenerator
       if resource_action?
         paths = (@resource['identifiers'] || []).map {|i| i['path'] }
         paths << @resource['path']
-        paths.compact.any? { |path| path.match(/\[/) }
+        paths.compact.any? { |path| path.include?('[') }
       else
         false
       end

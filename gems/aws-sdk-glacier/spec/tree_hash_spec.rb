@@ -75,7 +75,7 @@ module Aws
             chunks[0, 2].each { |c| first.update(c) }
             second = TreeHash.new
             chunks[2, 2].each { |c| second.update(c) }
-            joined = TreeHash.new([first, second].map(&:hashes).flatten)
+            joined = TreeHash.new([first, second].flat_map(&:hashes))
             expect(joined.digest).to eq(whole.digest)
           end
         end

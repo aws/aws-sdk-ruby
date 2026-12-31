@@ -15,6 +15,7 @@ module AwsSdkCodeGenerator
       query
       ec2
     ]
+    VERSIONED_JSON_PROTOCOLS = %w[json_1.0 json_1.1].freeze
 
     # @param [Hash] options
     # @option options [required, String] :name The service name, e.g. "S3"
@@ -203,7 +204,7 @@ module AwsSdkCodeGenerator
     def select_protocol(metadata)
       protocols = metadata.fetch('protocols', [metadata['protocol']])
       protocol = SUPPORTED_PROTOCOLS.find do |supported_protocol|
-        if %w[json_1.0 json_1.1].include?(supported_protocol)
+        if VERSIONED_JSON_PROTOCOLS.include?(supported_protocol)
           supported_protocol, version = supported_protocol.split('_')
         end
 

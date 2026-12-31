@@ -656,8 +656,9 @@ module Aws
           '<RequestId>id</RequestId></ErrorResponse>'
       end
 
+      codes = %w[ExpiredToken InvalidClientTokenId]
       %w[standard legacy].each do |retry_mode|
-        %w[ExpiredToken InvalidClientTokenId].each do |code|
+        codes.each do |code|
           it "keeps cached credentials and applies the backoff for #{code} (#{retry_mode} retries)" do
             stub_request(:post, 'https://sts.us-east-1.amazonaws.com/')
               .to_return(status: 403, body: error_body(code))

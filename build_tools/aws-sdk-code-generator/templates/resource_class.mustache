@@ -206,7 +206,7 @@ module {{module_name}}
       options[:delay] ||= 10
       options[:poller] = Proc.new do
         attempts += 1
-        if block.call(self_copy)
+        if yield(self_copy)
           [:success, self_copy]
         else
           self_copy.reload unless attempts == options[:max_attempts]

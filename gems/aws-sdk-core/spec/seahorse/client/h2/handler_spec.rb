@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 require_relative '../../../spec_helper'
-require 'ostruct'
 
 module Seahorse
   module Client
     module H2
       describe Handler do
-        let(:config) { OpenStruct.new }
+        let(:config) { Struct.new(:validate_params, :stub_responses, :raise_response_errors).new }
         let(:handler) { Handler.new }
         let(:stream) { double('stream', headers: true, on: true, data: true, close: true) }
         let(:endpoint) { 'https://test.endpoint.api:1234/foo/path?query=abc' }

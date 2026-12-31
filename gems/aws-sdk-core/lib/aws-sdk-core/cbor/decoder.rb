@@ -37,9 +37,13 @@ module Aws
 
         case (next_type = peek_type)
         when :array
-          read_array.times.map { decode_item }
+          value = []
+          read_array.times { value << decode_item }
+          value
         when :map
-          read_map.times.map { [read_string, decode_item] }.to_h
+          value = {}
+          read_map.times { value[read_string] = decode_item }
+          value
         when :indefinite_array
           read_start_indefinite_array
           value = []
@@ -54,13 +58,13 @@ module Aws
           value
         when :indefinite_binary_string
           read_info
-          value = String.new
+          value = ''.b
           value << read_binary_string until peek_type == :break_stop_code
           read_end_indefinite_collection
           value
         when :indefinite_string
           read_info
-          value = String.new
+          value = +''
           value << read_string until peek_type == :break_stop_code
           read_end_indefinite_collection
           value.force_encoding(Encoding::UTF_8)

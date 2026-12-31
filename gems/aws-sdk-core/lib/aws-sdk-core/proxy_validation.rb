@@ -32,7 +32,7 @@ module Aws
           else
             configured_proxy&.scheme
           end
-        return unless scheme.to_s.downcase == 'https'
+        return unless scheme.to_s.casecmp?('https')
 
         raise ArgumentError,
               'HTTPS proxies are not supported by the Net::HTTP handler: ' \

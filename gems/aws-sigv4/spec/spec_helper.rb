@@ -45,7 +45,7 @@ module SpecHelper
         line = lines.shift
         if line.strip == ''
           break
-        elsif line =~ /^\s+/ # multiline header value
+        elsif /^\s+/.match?(line) # multiline header value
           headers[prev_key][0] = "#{headers[prev_key][0]} #{line.strip}"
         else
           key, value = line.strip.split(':')

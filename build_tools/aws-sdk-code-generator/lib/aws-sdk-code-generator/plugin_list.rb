@@ -145,7 +145,7 @@ module AwsSdkCodeGenerator
         }
       else
         auth_types  = [options.fetch(:signature_version)]
-        auth_types += options[:api]['operations'].map { |_n, o| o['authtype'] }.compact
+        auth_types += options[:api]['operations'].filter_map { |_n, o| o['authtype'] }
         plugins = {}
         auth_types.each do |auth_type|
           case auth_type

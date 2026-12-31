@@ -52,7 +52,7 @@ Given(/^I create a 10MB source object in a different bucket$/) do
 end
 
 Given("I have {int} {int}MB chunks") do |number, size|
-  @chunks = number.to_i.times.map {'.' * size.to_i * 1024 * 1024}
+  @chunks = Array.new(number.to_i) { '.' * size.to_i * 1024 * 1024 }
 end
 
 Given("I have a {int}MB stream") do |size|

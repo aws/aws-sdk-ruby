@@ -189,7 +189,7 @@ module Aws
     def configured_endpoint(opts = {})
       # services section is only allowed in the shared config file (not credentials)
       profile = opts[:profile] || @profile_name
-      service_id = opts[:service_id]&.gsub(" ", "_")&.downcase
+      service_id = opts[:service_id]&.tr(" ", "_")&.downcase
       if @parsed_config && (prof_config = @parsed_config[profile])
         services_section_name = prof_config['services']
         if (services_config = @parsed_config["services #{services_section_name}"]) &&

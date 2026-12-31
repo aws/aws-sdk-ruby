@@ -124,7 +124,7 @@ module Seahorse
         describe 'IO object target' do
 
           it 'writes to the given object' do
-            buffer = StringIO.new(String.new)
+            buffer = StringIO.new(''.b)
             request.send_request(target: buffer)
             expect(buffer.string).to eq("part1part2part3")
           end

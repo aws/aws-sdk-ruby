@@ -64,7 +64,7 @@ module Aws
 
       describe 'request ids' do
         it 'populates request id and host id in the response context' do
-          options.merge!(stub_responses: true)
+          options[:stub_responses] = true
           client.handle(step: :send) do |context|
             context.http_response.signal_done(
               status_code: 200,
@@ -308,7 +308,7 @@ module Aws
 
       describe 'https required for sse cpk' do
         it 'raises a runtime error when attempting SSE CPK over HTTP' do
-          options.merge!(endpoint: 'http://s3.amazonaws.com')
+          options[:endpoint] = 'http://s3.amazonaws.com'
 
           # put_object
           expect do
@@ -353,22 +353,18 @@ module Aws
 
           it 'accepts a stubbed Expires header as a Time value' do
             now = Time.at(Time.now.to_i)
-            options.merge!(
-              stub_responses: {
-                method.to_sym => { expires: now }
-              }
-            )
+            options[:stub_responses] = {
+              method.to_sym => { expires: now }
+            }
             resp = client.send(method, bucket: 'b', key: 'k')
             expect(resp.expires).to eq(now)
             expect(resp.expires_string).to eq(now.httpdate)
           end
 
           it 'accepts a stubbed Expires header as String value' do
-            options.merge!(
-              stub_responses: {
-                method.to_sym => { expires_string: 'abc' }
-              }
-            )
+            options[:stub_responses] = {
+              method.to_sym => { expires_string: 'abc' }
+            }
             resp = client.send(method, bucket: 'b', key: 'k')
             expect(resp.expires).to be(nil)
             expect(resp.expires_string).to eq('abc')
@@ -378,7 +374,7 @@ module Aws
 
       describe '#create_bucket' do
         it 'omits location constraint for the classic region', rbs_test: :skip do
-          options.merge!(region: 'us-east-1')
+          options[:region] = 'us-east-1'
           client.handle(step: :send) do |context|
             context.http_response.status_code = 200
             Seahorse::Client::Response.new(context: context)
@@ -388,7 +384,7 @@ module Aws
         end
 
         it 'populates the bucket location constraint for non-classic regions', rbs_test: :skip do
-          options.merge!(region: 'us-west-2')
+          options[:region] = 'us-west-2'
           client.handle(step: :send) do |context|
             context.http_response.status_code = 200
             Seahorse::Client::Response.new(context: context)
@@ -403,7 +399,7 @@ module Aws
         end
 
         it 'does not override bucket location constraint params', rbs_test: :skip do
-          options.merge!(region: 'eu-west-1')
+          options[:region] = 'eu-west-1'
           client.handle(step: :send) do |context|
             context.http_response.status_code = 200
             Seahorse::Client::Response.new(context: context)
@@ -423,7 +419,7 @@ module Aws
         end
 
         it 'does not apply location constraint if location is set', rbs_test: :skip do
-          options.merge!(region: 'eu-west-1')
+          options[:region] = 'eu-west-1'
           client.handle(step: :send) do |context|
             context.http_response.status_code = 200
             Seahorse::Client::Response.new(context: context)
@@ -822,8 +818,9 @@ module Aws
             end
             resp = client.send(operation_name, {
               bucket: 'bucket',
-              key: 'key'
-            }.merge(params))
+              key: 'key',
+              **params
+            })
             expect(resp.error).to be_kind_of(S3::Errors::InternalError)
             expect(resp.context.retries).to eq(2)
             expect(resp.data).to be(nil)
@@ -841,8 +838,9 @@ module Aws
             end
             resp = client.send(operation_name, {
               bucket: 'bucket',
-              key: 'key'
-            }.merge(params))
+              key: 'key',
+              **params
+            })
             expect(resp.error).to be_kind_of(Seahorse::Client::NetworkingError)
             expect(resp.context.retries).to eq(2)
             expect(resp.data).to be(nil)

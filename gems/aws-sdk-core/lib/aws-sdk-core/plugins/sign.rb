@@ -59,7 +59,7 @@ module Aws
           when Bearer
             Aws::Plugins::UserAgent.metric(*signer.token_provider.metrics, &block)
           else
-            block.call
+            yield
           end
         end
 

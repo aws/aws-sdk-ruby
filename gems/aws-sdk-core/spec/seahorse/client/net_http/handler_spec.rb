@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative '../../../spec_helper'
-require 'ostruct'
 
 module Seahorse
   module Client
@@ -10,7 +9,7 @@ module Seahorse
 
         before(:each) { WebMock.disable_net_connect! }
 
-        let(:config) { OpenStruct.new }
+        let(:config) { Struct.new(*ConnectionPool::OPTIONS.keys, :stub_responses).new }
 
         let(:handler) { Handler.new }
 

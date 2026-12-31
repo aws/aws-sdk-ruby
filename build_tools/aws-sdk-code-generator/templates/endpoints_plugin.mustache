@@ -78,7 +78,7 @@ The endpoint provider used to resolve endpoints. Any object that responds to
           headers.each do |key, values|
             value = values
               .compact
-              .map { |s| Seahorse::Util.escape_header_list_string(s.to_s) }
+              .map! { |s| Seahorse::Util.escape_header_list_string(s.to_s) }
               .join(',')
 
             context.http_request.headers[key] = value

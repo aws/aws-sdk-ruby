@@ -160,6 +160,7 @@ module BuildTools
     api('S3') do |api|
       api['metadata'].delete('signatureVersion')
 
+      unsigned_payload_operations = %w[PutObject UploadPart]
       # handled by endpoints 2.0
       api['operations'].each do |key, operation|
         # requestUri should always exist. Remove bucket from path
@@ -169,7 +170,7 @@ module BuildTools
           operation['http']['requestUri'].gsub!('//', '/')
         end
 
-        next unless %w[PutObject UploadPart].include?(key)
+        next unless unsigned_payload_operations.include?(key)
 
         operation['authType'] = 'v4-unsigned-body'
         operation['unsignedPayload'] = true

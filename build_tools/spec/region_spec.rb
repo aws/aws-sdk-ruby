@@ -35,7 +35,7 @@ describe 'ensure no hard-coded region' do
       next if File.basename(path) == "endpoint_provider.rb"
 
       it "#{path} has no hard-coded region" do
-        File.readlines(path, encoding: 'UTF-8').each_with_index do |val, idx|
+        File.readlines(path, encoding: 'UTF-8').each_with_index do |val, idx| # rubocop:disable Performance/IoReadlines
           # skip comment code
           next if val.strip[0] == '#'
 

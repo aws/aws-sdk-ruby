@@ -26,20 +26,20 @@ module OpsCpuSec
   module Cases
     class << self
       def ids(filter)
-        select(specs, filter).map { |spec| spec['id'] }
+        matching(specs, filter).map { |spec| spec['id'] }
       end
 
       # transport: StubTransport or an HttpsLoopback; capture: add the
       # validator's request capture.
       def load(filter, transport: StubTransport, capture: false)
-        select(specs, filter).map { |spec| build(spec, transport, capture) }
+        matching(specs, filter).map { |spec| build(spec, transport, capture) }
       end
 
       def specs
         JSON.parse(File.read(File.join(FIXTURES, 'cases.json'), encoding: 'UTF-8'))
       end
 
-      def select(specs, filter)
+      def matching(specs, filter)
         filter ? specs.select { |spec| spec['id'].match?(filter) } : specs
       end
 

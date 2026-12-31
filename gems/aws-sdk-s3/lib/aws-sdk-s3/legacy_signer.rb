@@ -84,13 +84,15 @@ module Aws
       #       CanonicalizedAmzHeaders + CanonicalizedResource;
       #
       def string_to_sign(request)
-        [
+        parts = [
           request.http_method,
           request.headers.values_at('Content-Md5', 'Content-Type').join("\n"),
           signing_string_date(request),
           canonicalized_headers(request),
           canonicalized_resource(request.endpoint),
-        ].flatten.compact.join("\n")
+        ].flatten
+        parts.compact!
+        parts.join("\n")
       end
 
       def signing_string_date(request)
@@ -148,16 +150,16 @@ module Aws
 
         unless params.empty?
           parts << '?'
-          parts << params.sort.collect{|p| p.to_s }.join('&')
+          parts << params.sort.map!(&:to_s).join('&')
         end
 
         parts.join
       end
 
       def signed_querystring_params(endpoint)
-        endpoint.query.to_s.split('&').select do |p|
-          SIGNED_QUERYSTRING_PARAMS.include?(p.split('=')[0])
-        end.map { |p| CGI.unescape(p) }
+        endpoint.query.to_s.split('&').filter_map do |p|
+          CGI.unescape(p) if SIGNED_QUERYSTRING_PARAMS.include?(p.split('=')[0])
+        end
       end
 
       def uri_escape(s)

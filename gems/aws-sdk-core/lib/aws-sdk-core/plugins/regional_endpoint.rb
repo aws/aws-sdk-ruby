@@ -99,7 +99,7 @@ to test or custom endpoints. This should be a valid HTTP(S) URI.
         return if region_set.nil?
         raise Errors::InvalidRegionSetError unless region_set.is_a?(Array)
 
-        region_set = region_set.compact.reject(&:empty?)
+        region_set = region_set.reject { |region| region.nil? || region.empty? }
         raise Errors::InvalidRegionSetError if region_set.empty?
 
         client.config.sigv4a_signing_region_set = region_set
@@ -143,7 +143,7 @@ to test or custom endpoints. This should be a valid HTTP(S) URI.
 
         def resolve_region(cfg)
           keys = %w[AWS_REGION AMAZON_REGION AWS_DEFAULT_REGION]
-          env_region = ENV.values_at(*keys).compact.first
+          env_region = ENV.values_at(*keys).find { |region| !region.nil? }
           env_region = nil if env_region == ''
           cfg_region = Aws.shared_config.region(profile: cfg.profile)
           env_region || cfg_region
@@ -209,7 +209,7 @@ to test or custom endpoints. This should be a valid HTTP(S) URI.
 
         def env_service_endpoint(cfg)
           service_id = cfg.api.metadata['serviceId'] || cfg.api.metadata['endpointPrefix']
-          env_service_id = service_id.gsub(" ", "_").upcase
+          env_service_id = service_id.tr(" ", "_").upcase
           return unless endpoint = ENV["AWS_ENDPOINT_URL_#{env_service_id}"]
 
           cfg.logger&.debug(

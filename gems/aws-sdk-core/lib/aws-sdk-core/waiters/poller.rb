@@ -81,13 +81,13 @@ module Aws
 
       def matches_pathAll?(acceptor, response)
         non_empty_array(acceptor, response) do |values|
-          values.all? { |value| value == acceptor['expected'] }
+          values.all?(acceptor['expected'])
         end
       end
 
       def matches_pathAny?(acceptor, response)
         non_empty_array(acceptor, response) do |values|
-          values.any? { |value| value == acceptor['expected'] }
+          values.any?(acceptor['expected'])
         end
       end
 

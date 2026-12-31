@@ -210,7 +210,7 @@ module Aws
 
           query = http_req.endpoint.query ? http_req.endpoint.query.split('&') : []
           http_req.headers.each do |key, value|
-            next unless key =~ /^x-amz/i
+            next unless /^x-amz/i.match?(key)
 
             if hoist
               value = Aws::Sigv4::Signer.uri_escape(value)

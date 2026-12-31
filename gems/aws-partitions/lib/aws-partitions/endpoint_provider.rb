@@ -90,7 +90,7 @@ module Aws
       end
 
       def resolve_variant(region, service, config_variants)
-        tags = Set.new(config_variants.select { |_k,v| v == true }.map { |k,_v| k.to_s })
+        tags = Set.new(config_variants.filter_map { |k, v| k.to_s if v == true })
         is_global_fn = build_is_global_fn # ignore legacy STS config for variants
 
         partition_cfg = get_partition(region)
@@ -116,7 +116,7 @@ module Aws
 
       def validate_variant!(config_variants, resolved_variant)
         unless resolved_variant['hostname'] && resolved_variant['dnsSuffix']
-          enabled_variants = config_variants.select { |_k, v| v}.map { |k, _v| k.to_s }.join(', ')
+          enabled_variants = config_variants.filter_map { |k, v| k.to_s if v }.join(', ')
             raise ArgumentError,
                 "#{enabled_variants} not supported for this region and partition."
         end
