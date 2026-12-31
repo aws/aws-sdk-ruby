@@ -1090,12 +1090,19 @@ module Aws::BedrockAgentCoreControl
     #   beyond the standard inference configuration.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
+    # @!attribute [rw] prompt_caching_config
+    #   The prompt caching configuration for the evaluator's model calls.
+    #   If you don't specify this configuration, the default mode is
+    #   `MODEL_DEFAULT`.
+    #   @return [Types::PromptCachingConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/BedrockEvaluatorModelConfig AWS API Documentation
     #
     class BedrockEvaluatorModelConfig < Struct.new(
       :model_id,
       :inference_config,
-      :additional_model_request_fields)
+      :additional_model_request_fields,
+      :prompt_caching_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -17109,10 +17116,13 @@ module Aws::BedrockAgentCoreControl
     # @!attribute [rw] disable_mcp_list_tools_pagination
     #   Specifies whether the gateway disables pagination for the Model
     #   Context Protocol (MCP) `tools/list` operation. When set to `true`,
-    #   the gateway returns the complete list of tools in a single response
-    #   without a pagination cursor. When set to `false` or omitted, the
-    #   gateway returns tools in paginated responses. For information about
-    #   changing this value on an existing gateway, see [UpdateGateway][1].
+    #   the gateway returns the complete list of tools (up to 200) in a
+    #   single response without a pagination cursor. When set to `false` or
+    #   omitted, the gateway returns tools in paginated responses. To set
+    #   this value to `true`, the account must be allowlisted. The
+    #   `tools/list` request with pagination disabled fails if the gateway
+    #   has more than 200 tools. For information about changing this value
+    #   on an existing gateway, see [UpdateGateway][1].
     #
     #
     #
@@ -18752,6 +18762,12 @@ module Aws::BedrockAgentCoreControl
     #   models ignore this configuration.
     #   @return [Types::ReasoningConfiguration]
     #
+    # @!attribute [rw] prompt_caching_config
+    #   The prompt caching configuration for the evaluator's model calls.
+    #   If you don't specify this configuration, the default mode is
+    #   `MODEL_DEFAULT`.
+    #   @return [Types::PromptCachingConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/OpenResponsesEvaluatorModelConfig AWS API Documentation
     #
     class OpenResponsesEvaluatorModelConfig < Struct.new(
@@ -18759,7 +18775,8 @@ module Aws::BedrockAgentCoreControl
       :max_output_tokens,
       :temperature,
       :top_p,
-      :reasoning)
+      :reasoning,
+      :prompt_caching_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -20169,6 +20186,31 @@ module Aws::BedrockAgentCoreControl
 
       class KmsKeySource < PrivateKeySource; end
       class Unknown < PrivateKeySource; end
+    end
+
+    # This configuration controls how prompt caching applies to an
+    # evaluator's model calls.
+    #
+    # @!attribute [rw] mode
+    #   The prompt caching mode for the evaluator's model calls. Valid
+    #   values are:
+    #
+    #   * `MODEL_DEFAULT` – The service doesn't add cache points, and the
+    #     model's own caching behavior applies.
+    #
+    #   * `SERVICE_MANAGED` – The service manages prompt caching for the
+    #     evaluator's model calls.
+    #
+    #   * `DISABLED` – The service turns off prompt caching for models that
+    #     support it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PromptCachingConfiguration AWS API Documentation
+    #
+    class PromptCachingConfiguration < Struct.new(
+      :mode)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # The protocol configuration for an agent runtime. This structure
@@ -22987,7 +23029,7 @@ module Aws::BedrockAgentCoreControl
     #   remaining lifetime of a stored access token is at or below this
     #   value, AgentCore Identity no longer returns the stored access token
     #   from the token vault. Instead, AgentCore Identity attempts to obtain
-    #   a new access token. Valid values are 0 to 3600.
+    #   a new access token.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/TokenRefreshConfigType AWS API Documentation

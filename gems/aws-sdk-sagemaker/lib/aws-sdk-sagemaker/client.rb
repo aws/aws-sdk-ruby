@@ -5957,6 +5957,12 @@ module Aws::SageMaker
     # @option params [Types::HubS3StorageConfig] :s3_storage_config
     #   The Amazon S3 storage configuration for the hub.
     #
+    # @option params [Types::HubSecurityConfig] :security_config
+    #   The security configuration for the hub, including the customer managed
+    #   key that encrypts hub content. If you don't specify a customer
+    #   managed key, an Amazon Web Services owned key encrypts hub content.
+    #   You can't add, change, or remove the key after you create the hub.
+    #
     # @option params [Array<Types::Tag>] :tags
     #   Any tags to associate with the hub.
     #
@@ -5973,6 +5979,9 @@ module Aws::SageMaker
     #     hub_search_keywords: ["HubSearchKeyword"],
     #     s3_storage_config: {
     #       s3_output_path: "S3OutputPath",
+    #     },
+    #     security_config: {
+    #       kms_key_id: "KmsKeyId",
     #     },
     #     tags: [
     #       {
@@ -18657,6 +18666,7 @@ module Aws::SageMaker
     #   * {Types::DescribeHubResponse#hub_description #hub_description} => String
     #   * {Types::DescribeHubResponse#hub_search_keywords #hub_search_keywords} => Array&lt;String&gt;
     #   * {Types::DescribeHubResponse#s3_storage_config #s3_storage_config} => Types::HubS3StorageConfig
+    #   * {Types::DescribeHubResponse#security_config #security_config} => Types::HubSecurityConfig
     #   * {Types::DescribeHubResponse#hub_status #hub_status} => String
     #   * {Types::DescribeHubResponse#failure_reason #failure_reason} => String
     #   * {Types::DescribeHubResponse#creation_time #creation_time} => Time
@@ -18679,6 +18689,7 @@ module Aws::SageMaker
     #   resp.hub_search_keywords #=> Array
     #   resp.hub_search_keywords[0] #=> String
     #   resp.s3_storage_config.s3_output_path #=> String
+    #   resp.security_config.kms_key_id #=> String
     #   resp.hub_status #=> String, one of "InService", "Creating", "Updating", "Deleting", "CreateFailed", "UpdateFailed", "DeleteFailed"
     #   resp.failure_reason #=> String
     #   resp.creation_time #=> Time
@@ -18707,6 +18718,12 @@ module Aws::SageMaker
 
     # Describe the content of a hub.
     #
+    # To read hub content metadata without `kms:Decrypt` permission on the
+    # hub's customer managed key in KMS, set `IncludedData` to
+    # `MetadataOnly`. The default is `AllData`, which returns the full hub
+    # content. If the hub uses a customer managed key, you need
+    # `kms:Decrypt` permission on the key for `AllData`.
+    #
     # @option params [required, String] :hub_name
     #   The name of the hub that contains the content to describe.
     #
@@ -18718,6 +18735,33 @@ module Aws::SageMaker
     #
     # @option params [String] :hub_content_version
     #   The version of the content to describe.
+    #
+    # @option params [String] :included_data
+    #   The hub content data to include in the response. Use this parameter to
+    #   call `DescribeHubContent` without `kms:Decrypt` permission on the
+    #   hub's customer managed key in KMS.
+    #
+    #   * `AllData`: Returns the full hub content, including the full
+    #     `HubContentDocument` and `HubContentMarkdown`. If the hub uses a
+    #     customer managed key, you need `kms:Decrypt` permission on the key.
+    #     This is the default.
+    #
+    #   * `MetadataOnly`: Returns a `HubContentDocument` that holds only the
+    #     document fields that a customer managed key doesn't protect, and no
+    #     `HubContentMarkdown`. For hub content encrypted with a customer
+    #     managed key, it also returns no `HubContentDependencies`. The
+    #     response includes every other member that `AllData` returns. This
+    #     option makes no call to the key, so you don't need any KMS
+    #     permission. For the document fields that it returns, see
+    #     `HubContentDocument`.
+    #
+    #   If you don't specify a value, SageMaker returns `AllData`.
+    #
+    #   If a hub that another account shares with you uses a customer managed
+    #   key, SageMaker doesn't support `MetadataOnly` for DataSet content in
+    #   that hub and returns a `ValidationException`. To read that content,
+    #   set `IncludedData` to `AllData`. For that read, you need `kms:Decrypt`
+    #   permission on the hub's customer managed key.
     #
     # @return [Types::DescribeHubContentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -18751,6 +18795,7 @@ module Aws::SageMaker
     #     hub_content_type: "Model", # required, accepts Model, Notebook, ModelReference, DataSet, JsonDoc
     #     hub_content_name: "HubContentName", # required
     #     hub_content_version: "HubContentVersion",
+    #     included_data: "AllData", # accepts AllData, MetadataOnly
     #   })
     #
     # @example Response structure
@@ -38496,7 +38541,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.432.0'
+      context[:gem_version] = '1.433.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

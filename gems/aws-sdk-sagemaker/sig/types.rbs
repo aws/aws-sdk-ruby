@@ -2624,6 +2624,7 @@ module Aws::SageMaker
       attr_accessor hub_display_name: ::String
       attr_accessor hub_search_keywords: ::Array[::String]
       attr_accessor s3_storage_config: Types::HubS3StorageConfig
+      attr_accessor security_config: Types::HubSecurityConfig
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -4912,6 +4913,7 @@ module Aws::SageMaker
       attr_accessor hub_content_type: ("Model" | "Notebook" | "ModelReference" | "DataSet" | "JsonDoc")
       attr_accessor hub_content_name: ::String
       attr_accessor hub_content_version: ::String
+      attr_accessor included_data: ("AllData" | "MetadataOnly")
       SENSITIVE: []
     end
 
@@ -4953,6 +4955,7 @@ module Aws::SageMaker
       attr_accessor hub_description: ::String
       attr_accessor hub_search_keywords: ::Array[::String]
       attr_accessor s3_storage_config: Types::HubS3StorageConfig
+      attr_accessor security_config: Types::HubSecurityConfig
       attr_accessor hub_status: ("InService" | "Creating" | "Updating" | "Deleting" | "CreateFailed" | "UpdateFailed" | "DeleteFailed")
       attr_accessor failure_reason: ::String
       attr_accessor creation_time: ::Time
@@ -7133,6 +7136,11 @@ module Aws::SageMaker
 
     class HubS3StorageConfig
       attr_accessor s3_output_path: ::String
+      SENSITIVE: []
+    end
+
+    class HubSecurityConfig
+      attr_accessor kms_key_id: ::String
       SENSITIVE: []
     end
 

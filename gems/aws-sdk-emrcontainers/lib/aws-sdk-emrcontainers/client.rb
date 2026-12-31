@@ -576,6 +576,11 @@ module Aws::EMRContainers
     #           },
     #           s3_monitoring_configuration: {
     #             log_uri: "UriString",
+    #             encryption_key_arn: "KmsKeyArn",
+    #           },
+    #           managed_logs: {
+    #             allow_aws_to_retain_logs: "ENABLED", # accepts ENABLED, DISABLED
+    #             encryption_key_arn: "KmsKeyArn",
     #           },
     #         },
     #       },
@@ -1149,6 +1154,9 @@ module Aws::EMRContainers
     #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.cloud_watch_monitoring_configuration.log_group_name #=> String
     #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.cloud_watch_monitoring_configuration.log_stream_name_prefix #=> String
     #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.s3_monitoring_configuration.log_uri #=> String
+    #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.s3_monitoring_configuration.encryption_key_arn #=> String
+    #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.managed_logs.allow_aws_to_retain_logs #=> String, one of "ENABLED", "DISABLED"
+    #   resp.job_template.job_template_data.configuration_overrides.monitoring_configuration.managed_logs.encryption_key_arn #=> String
     #   resp.job_template.job_template_data.job_driver.spark_submit_job_driver.entry_point #=> String
     #   resp.job_template.job_template_data.job_driver.spark_submit_job_driver.entry_point_arguments #=> Array
     #   resp.job_template.job_template_data.job_driver.spark_submit_job_driver.entry_point_arguments[0] #=> String
@@ -1558,6 +1566,9 @@ module Aws::EMRContainers
     #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.cloud_watch_monitoring_configuration.log_group_name #=> String
     #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.cloud_watch_monitoring_configuration.log_stream_name_prefix #=> String
     #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.s3_monitoring_configuration.log_uri #=> String
+    #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.s3_monitoring_configuration.encryption_key_arn #=> String
+    #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.managed_logs.allow_aws_to_retain_logs #=> String, one of "ENABLED", "DISABLED"
+    #   resp.templates[0].job_template_data.configuration_overrides.monitoring_configuration.managed_logs.encryption_key_arn #=> String
     #   resp.templates[0].job_template_data.job_driver.spark_submit_job_driver.entry_point #=> String
     #   resp.templates[0].job_template_data.job_driver.spark_submit_job_driver.entry_point_arguments #=> Array
     #   resp.templates[0].job_template_data.job_driver.spark_submit_job_driver.entry_point_arguments[0] #=> String
@@ -2142,7 +2153,7 @@ module Aws::EMRContainers
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-emrcontainers'
-      context[:gem_version] = '1.97.0'
+      context[:gem_version] = '1.98.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

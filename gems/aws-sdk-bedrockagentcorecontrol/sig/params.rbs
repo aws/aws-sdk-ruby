@@ -235,6 +235,9 @@ module Aws
         stop_sequences: Array[::String]?
       }?,
       additional_model_request_fields: {
+      }?,
+      prompt_caching_config: {
+        mode: ("MODEL_DEFAULT" | "SERVICE_MANAGED" | "DISABLED")
       }?
     }
 
@@ -245,6 +248,9 @@ module Aws
       top_p: ::Float?,
       reasoning: {
         effort: ::String?
+      }?,
+      prompt_caching_config: {
+        mode: ("MODEL_DEFAULT" | "SERVICE_MANAGED" | "DISABLED")
       }?
     }
 

@@ -6447,6 +6447,11 @@ module Aws::Connect
     #
     #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
     #
+    # @option params [Hash<String,String>] :tags
+    #   The tags used to organize, track, or control access for this resource.
+    #   For example, \{ "Tags": \{"key1":"value1", "key2":"value2"}
+    #   }.
+    #
     # @return [Types::CreateTaskTemplateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateTaskTemplateResponse#id #id} => String
@@ -6508,6 +6513,9 @@ module Aws::Connect
     #       },
     #     ],
     #     client_token: "ClientToken",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
     #   })
     #
     # @example Response structure
@@ -23058,7 +23066,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -23166,7 +23174,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       date_time_condition: {
     #         field_name: "String",
@@ -23474,7 +23482,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       date_time_condition: {
     #         field_name: "String",
@@ -23761,7 +23769,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       number_condition: {
     #         field_name: "String",
@@ -23986,7 +23994,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       state_condition: "ACTIVE", # accepts ACTIVE, ARCHIVED
     #       status_condition: "PUBLISHED", # accepts PUBLISHED, SAVED
@@ -24133,7 +24141,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       type_condition: "CONTACT_FLOW", # accepts CONTACT_FLOW, CUSTOMER_QUEUE, CUSTOMER_HOLD, CUSTOMER_WHISPER, AGENT_HOLD, AGENT_WHISPER, OUTBOUND_WHISPER, AGENT_TRANSFER, QUEUE_TRANSFER, CAMPAIGN
     #       state_condition: "ACTIVE", # accepts ACTIVE, ARCHIVED
@@ -24475,7 +24483,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -24563,7 +24571,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #     search_filter: {
@@ -24690,7 +24698,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       number_condition: {
     #         field_name: "String",
@@ -24842,7 +24850,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       date_condition: {
     #         field_name: "String",
@@ -24964,7 +24972,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25079,7 +25087,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       boolean_condition: {
     #         field_name: "String",
@@ -25258,7 +25266,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25360,7 +25368,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25464,7 +25472,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25574,7 +25582,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       queue_type_condition: "STANDARD", # accepts STANDARD
     #     },
@@ -25685,7 +25693,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25785,8 +25793,8 @@ module Aws::Connect
     #       tag_search_condition: {
     #         tag_key: "TagKeyString",
     #         tag_value: "TagValueString",
-    #         tag_key_comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
-    #         tag_value_comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         tag_key_comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
+    #         tag_value_comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -25900,7 +25908,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -26043,7 +26051,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #     search_filter: {
@@ -26183,7 +26191,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #     search_filter: {
@@ -26230,6 +26238,214 @@ module Aws::Connect
     # @param [Hash] params ({})
     def search_security_profiles(params = {}, options = {})
       req = build_request(:search_security_profiles, params)
+      req.send_request(options)
+    end
+
+    # Searches task templates in an Connect Customer instance, with optional
+    # filtering.
+    #
+    # @option params [required, String] :instance_id
+    #   The identifier of the Connect Customer instance. You can [find the
+    #   instance ID][1] in the Amazon Resource Name (ARN) of the instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [Types::TaskTemplateSearchFilter] :search_filter
+    #   Filters to be applied to search results.
+    #
+    # @option params [Types::TaskTemplateSearchCriteria] :search_criteria
+    #   The search criteria to be used to return task templates. Supports
+    #   STARTS\_WITH, CONTAINS, EXACT, and RELEVANCE comparison types.
+    #
+    #   <note markdown="1"> The `name` and `description` fields support "contains" queries with
+    #   a minimum of 2 characters and a maximum of 25 characters. Any queries
+    #   with character lengths outside of this range will throw invalid
+    #   results.
+    #
+    #    </note>
+    #
+    #   The `RELEVANCE` comparison type cannot find words that are not
+    #   separated by a supported delimiter. Supported delimiters include
+    #   space, tab, newline, hyphen, forward slash, and backslash. They also
+    #   include pipe, parentheses, brackets, and curly braces. Other supported
+    #   delimiters are `<`, `>`, `"`, `!`, `?`, `#`, `@`, `&`, `*`, `+`, `=`,
+    #   `%`, `^`, `~`, comma, and semicolon.
+    #
+    # @return [Types::SearchTaskTemplatesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::SearchTaskTemplatesResponse#task_templates #task_templates} => Array&lt;Types::TaskTemplateSearchSummary&gt;
+    #   * {Types::SearchTaskTemplatesResponse#next_token #next_token} => String
+    #   * {Types::SearchTaskTemplatesResponse#approximate_total_count #approximate_total_count} => Integer
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: SearchTaskTemplates
+    #
+    #   # Searches for task templates in an Amazon Connect instance whose name starts with a given value.
+    #
+    #   resp = client.search_task_templates({
+    #     instance_id: "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333", 
+    #     max_results: 10, 
+    #     search_criteria: {
+    #       string_condition: {
+    #         comparison_type: "STARTS_WITH", 
+    #         field_name: "templateName", 
+    #         value: "Customer", 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     approximate_total_count: 1, 
+    #     task_templates: [
+    #       {
+    #         arn: "arn:aws:connect:aa-example-1:111122223333:instance/a1b2c3d4-5678-90ab-cdef-EXAMPLE33333/task-template/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #         contact_flow_id: "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222", 
+    #         created_time: Time.parse("2026-11-15T14:30:00Z"), 
+    #         description: "Task template for customer follow-up requests.", 
+    #         fields: [
+    #           {
+    #             id: {
+    #               name: "Name", 
+    #             }, 
+    #             type: "NAME", 
+    #           }, 
+    #           {
+    #             id: {
+    #               name: "Description", 
+    #             }, 
+    #             type: "DESCRIPTION", 
+    #           }, 
+    #         ], 
+    #         id: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #         instance_id: "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333", 
+    #         last_modified_time: Time.parse("2026-12-01T10:00:00Z"), 
+    #         name: "Customer follow-up", 
+    #         status: "ACTIVE", 
+    #         tags: {
+    #           "Team" => "Support", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.search_task_templates({
+    #     instance_id: "InstanceId", # required
+    #     next_token: "NextToken2500",
+    #     max_results: 1,
+    #     search_filter: {
+    #       attribute_filter: {
+    #         or_conditions: [
+    #           {
+    #             tag_conditions: [
+    #               {
+    #                 tag_key: "String",
+    #                 tag_value: "String",
+    #               },
+    #             ],
+    #           },
+    #         ],
+    #         and_condition: {
+    #           tag_conditions: [
+    #             {
+    #               tag_key: "String",
+    #               tag_value: "String",
+    #             },
+    #           ],
+    #         },
+    #         tag_condition: {
+    #           tag_key: "String",
+    #           tag_value: "String",
+    #         },
+    #       },
+    #       task_template_attribute_filter: {
+    #         or_conditions: [
+    #           {
+    #             tag_conditions: [
+    #               {
+    #                 tag_key: "String",
+    #                 tag_value: "String",
+    #               },
+    #             ],
+    #           },
+    #         ],
+    #         and_condition: {
+    #           tag_conditions: [
+    #             {
+    #               tag_key: "String",
+    #               tag_value: "String",
+    #             },
+    #           ],
+    #         },
+    #         tag_condition: {
+    #           tag_key: "String",
+    #           tag_value: "String",
+    #         },
+    #       },
+    #     },
+    #     search_criteria: {
+    #       or_conditions: [
+    #         {
+    #           # recursive TaskTemplateSearchCriteria
+    #         },
+    #       ],
+    #       and_conditions: [
+    #         {
+    #           # recursive TaskTemplateSearchCriteria
+    #         },
+    #       ],
+    #       string_condition: {
+    #         field_name: "String",
+    #         value: "String",
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.task_templates #=> Array
+    #   resp.task_templates[0].id #=> String
+    #   resp.task_templates[0].arn #=> String
+    #   resp.task_templates[0].instance_id #=> String
+    #   resp.task_templates[0].name #=> String
+    #   resp.task_templates[0].description #=> String
+    #   resp.task_templates[0].status #=> String, one of "ACTIVE", "INACTIVE"
+    #   resp.task_templates[0].contact_flow_id #=> String
+    #   resp.task_templates[0].self_assign_flow_id #=> String
+    #   resp.task_templates[0].fields #=> Array
+    #   resp.task_templates[0].fields[0].id.name #=> String
+    #   resp.task_templates[0].fields[0].description #=> String
+    #   resp.task_templates[0].fields[0].type #=> String, one of "NAME", "DESCRIPTION", "SCHEDULED_TIME", "QUICK_CONNECT", "URL", "NUMBER", "TEXT", "TEXT_AREA", "DATE_TIME", "BOOLEAN", "SINGLE_SELECT", "EMAIL", "SELF_ASSIGN", "EXPIRY_DURATION"
+    #   resp.task_templates[0].fields[0].single_select_options #=> Array
+    #   resp.task_templates[0].fields[0].single_select_options[0] #=> String
+    #   resp.task_templates[0].tags #=> Hash
+    #   resp.task_templates[0].tags["TagKey"] #=> String
+    #   resp.task_templates[0].last_modified_time #=> Time
+    #   resp.task_templates[0].created_time #=> Time
+    #   resp.next_token #=> String
+    #   resp.approximate_total_count #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplates AWS API Documentation
+    #
+    # @overload search_task_templates(params = {})
+    # @param [Hash] params ({})
+    def search_task_templates(params = {}, options = {})
+      req = build_request(:search_task_templates, params)
       req.send_request(options)
     end
 
@@ -26304,7 +26520,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       status_condition: "PUBLISHED", # accepts PUBLISHED, SAVED
     #     },
@@ -26440,7 +26656,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -26615,7 +26831,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       list_condition: {
     #         target_list_type: "PROFICIENCIES", # accepts PROFICIENCIES
@@ -26624,7 +26840,7 @@ module Aws::Connect
     #             string_condition: {
     #               field_name: "String",
     #               value: "String",
-    #               comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #               comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #             },
     #             number_condition: {
     #               field_name: "String",
@@ -26772,7 +26988,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #       view_type_condition: "CUSTOMER_MANAGED", # accepts CUSTOMER_MANAGED, AWS_MANAGED
     #       view_status_condition: "PUBLISHED", # accepts PUBLISHED, SAVED
@@ -26964,7 +27180,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -27068,7 +27284,7 @@ module Aws::Connect
     #       string_condition: {
     #         field_name: "String",
     #         value: "String",
-    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT
+    #         comparison_type: "STARTS_WITH", # accepts STARTS_WITH, CONTAINS, EXACT, RELEVANCE
     #       },
     #     },
     #   })
@@ -35878,7 +36094,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.313.0'
+      context[:gem_version] = '1.314.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -3,6 +3,11 @@ Unreleased Changes
 
 * Issue - Fix `rubocop-performance` offenses (no functional change).
 
+1.1330.0 (2026-12-30)
+------------------
+
+* Feature - Updated the partitions source data that determines the AWS service regions and endpoints.
+
 1.1329.0 (2026-12-29)
 ------------------
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.98.0 (2026-12-30)
+------------------
+
+* Feature - This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.
+
 1.97.0 (2026-12-29)
 ------------------
 

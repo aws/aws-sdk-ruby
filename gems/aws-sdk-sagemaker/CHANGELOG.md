@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.433.0 (2026-12-30)
+------------------
+
+* Feature - Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content).
+
 1.432.0 (2026-12-29)
 ------------------
 

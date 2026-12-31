@@ -299,6 +299,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor model_id: ::String
       attr_accessor inference_config: Types::InferenceConfiguration
       attr_accessor additional_model_request_fields: untyped
+      attr_accessor prompt_caching_config: Types::PromptCachingConfiguration
       SENSITIVE: []
     end
 
@@ -5080,6 +5081,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor temperature: ::Float
       attr_accessor top_p: ::Float
       attr_accessor reasoning: Types::ReasoningConfiguration
+      attr_accessor prompt_caching_config: Types::PromptCachingConfiguration
       SENSITIVE: []
     end
 
@@ -5426,6 +5428,11 @@ module Aws::BedrockAgentCoreControl
       end
       class Unknown < PrivateKeySource
       end
+    end
+
+    class PromptCachingConfiguration
+      attr_accessor mode: ("MODEL_DEFAULT" | "SERVICE_MANAGED" | "DISABLED")
+      SENSITIVE: []
     end
 
     class ProtocolConfiguration

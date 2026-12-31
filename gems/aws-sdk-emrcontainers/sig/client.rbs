@@ -120,7 +120,12 @@ module Aws
                                          log_stream_name_prefix: ::String?
                                        }?,
                                        s3_monitoring_configuration: {
-                                         log_uri: ::String?
+                                         log_uri: ::String?,
+                                         encryption_key_arn: ::String?
+                                       }?,
+                                       managed_logs: {
+                                         allow_aws_to_retain_logs: ("ENABLED" | "DISABLED")?,
+                                         encryption_key_arn: ::String?
                                        }?
                                      }?
                                    }?,
