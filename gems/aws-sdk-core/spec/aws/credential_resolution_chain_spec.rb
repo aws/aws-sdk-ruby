@@ -551,6 +551,46 @@ module Aws
           )
         end
 
+        it 'supports :source_profile from login credentials' do
+          mock_login_cached_token
+
+          assume_role_stub(
+            'arn:aws:iam::123456789012:role/bar',
+            'AK_LOGIN',
+            'AR_AKID',
+            'SECRET_AK',
+            'TOKEN'
+          )
+
+          client = ApiHelper.sample_rest_xml::Client.new(
+            profile: 'ar_login_src', region: 'us-east-1'
+          )
+          expect(
+            client.config.credentials.credentials.access_key_id
+          ).to eq('AR_AKID')
+          expect(metric_values(client.config.credentials.metrics)).to include('o', 'AC', 'AD', 'i', 'e')
+        end
+
+        it 'emits correct UserAgent metrics during STS calls for :source_profile from login credentials' do
+          mock_login_cached_token
+
+          assume_role_stub(
+            'arn:aws:iam::123456789012:role/bar',
+            'AK_LOGIN',
+            'AR_AKID',
+            'SECRET_AK',
+            'TOKEN'
+          )
+          expect_any_instance_of(STS::Client).to receive(:assume_role).and_wrap_original do |m, *args|
+            resp = m.call(*args)
+            expect(metrics_from_user_agent_header(resp)).to include('o', 'AC', 'AD', 'e')
+            resp
+          end
+          ApiHelper.sample_rest_xml::Client.new(
+            profile: 'ar_login_src', region: 'us-east-1'
+          )
+        end
+
         it 'supports :source_profile from sso credentials' do
           sso_stub
 
